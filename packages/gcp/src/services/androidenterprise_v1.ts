@@ -148,19 +148,19 @@ export interface AcknowledgeNotificationSetEnterprisesRequest {
   notificationSetId?: string | undefined;
 }
 export interface AcknowledgeNotificationSetEnterprisesResponse {}
-export type ProductsApproveRequestApprovedPermissionsEnum =
-  | "currentPermissionsOnly"
-  | "allPermissions";
 /** Information on an approval URL. */
 export interface ApprovalUrlInfo {
   /** A URL that displays a product's permissions and that can also be used to approve the product with the Products.approve call. */
   approvalUrl?: string | undefined;
 }
+export type ProductsApproveRequestApprovedPermissionsEnum =
+  | "currentPermissionsOnly"
+  | "allPermissions";
 export interface ProductsApproveRequest {
-  /** Sets how new permission requests for the product are handled. "allPermissions" automatically approves all current and future permissions for the product. "currentPermissionsOnly" approves the current set of permissions for the product, but any future permissions added through updates will require manual reapproval. If not specified, only the current set of permissions will be approved. */
-  approvedPermissions?: ProductsApproveRequestApprovedPermissionsEnum | (string & {}) | undefined;
   /** The approval URL that was shown to the user. Only the permissions shown to the user with that URL will be accepted, which may not be the product's entire set of permissions. For example, the URL may only display new permissions from an update after the product was approved, or not include new permissions if the product was updated since the URL was generated. */
   approvalUrlInfo?: ApprovalUrlInfo | undefined;
+  /** Sets how new permission requests for the product are handled. "allPermissions" automatically approves all current and future permissions for the product. "currentPermissionsOnly" approves the current set of permissions for the product, but any future permissions added through updates will require manual reapproval. If not specified, only the current set of permissions will be approved. */
+  approvedPermissions?: ProductsApproveRequestApprovedPermissionsEnum | (string & {}) | undefined;
 }
 export interface ApproveProductsRequest extends ProductsApproveRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -179,20 +179,6 @@ export interface CompleteSignupEnterprisesRequest {
   /** The Enterprise token appended to the Callback URL. */
   enterpriseToken?: Redacted.Redacted<string> | undefined;
 }
-export type EnterpriseManagedGoogleDomainTypeEnum =
-  | "managedGoogleDomainTypeUnspecified"
-  | "typeTeam"
-  | "typeDomain";
-export type EnterpriseEnterpriseTypeEnum =
-  | "enterpriseTypeUnspecified"
-  | "managedGoogleDomain"
-  | "managedGooglePlayAccountsEnterprise";
-/** This represents an enterprise admin who can manage the enterprise in the managed Google Play store. */
-export interface Administrator {
-  /** The admin's email address. */
-  email?: string | undefined;
-}
-export type AdministratorList = Array<Administrator>;
 export type GoogleAuthenticationSettingsGoogleAuthenticationRequiredEnum =
   | "googleAuthenticationRequiredUnspecified"
   | "notRequired"
@@ -205,22 +191,36 @@ export interface GoogleAuthenticationSettings {
     | (string & {})
     | undefined;
 }
+export type EnterpriseEnterpriseTypeEnum =
+  | "enterpriseTypeUnspecified"
+  | "managedGoogleDomain"
+  | "managedGooglePlayAccountsEnterprise";
+export type EnterpriseManagedGoogleDomainTypeEnum =
+  | "managedGoogleDomainTypeUnspecified"
+  | "typeTeam"
+  | "typeDomain";
+/** This represents an enterprise admin who can manage the enterprise in the managed Google Play store. */
+export interface Administrator {
+  /** The admin's email address. */
+  email?: string | undefined;
+}
+export type AdministratorList = Array<Administrator>;
 /** An Enterprises resource represents the binding between an EMM and a specific organization. That binding can be instantiated in one of two different ways using this API as follows: - For Google managed domain customers, the process involves using Enterprises.enroll and Enterprises.setAccount (in conjunction with artifacts obtained from the Admin console and the Google API Console) and submitted to the EMM through a more-or-less manual process. - For managed Google Play Accounts customers, the process involves using Enterprises.generateSignupUrl and Enterprises.completeSignup in conjunction with the managed Google Play sign-up UI (Google-provided mechanism) to create the binding without manual steps. As an EMM, you can support either or both approaches in your EMM console. See Create an Enterprise for details. */
 export interface Enterprise {
-  /** The type of managed Google domain */
-  managedGoogleDomainType?: EnterpriseManagedGoogleDomainTypeEnum | (string & {}) | undefined;
-  /** The name of the enterprise, for example, "Example, Inc". */
-  name?: string | undefined;
+  /** Output only. Settings for Google-provided user authentication. */
+  googleAuthenticationSettings?: GoogleAuthenticationSettings | undefined;
   /** The type of the enterprise. */
   enterpriseType?: EnterpriseEnterpriseTypeEnum | (string & {}) | undefined;
   /** The enterprise's primary domain, such as "example.com". */
   primaryDomain?: string | undefined;
-  /** Admins of the enterprise. This is only supported for enterprises created via the EMM-initiated flow. */
-  administrator?: AdministratorList | undefined;
+  /** The name of the enterprise, for example, "Example, Inc". */
+  name?: string | undefined;
+  /** The type of managed Google domain */
+  managedGoogleDomainType?: EnterpriseManagedGoogleDomainTypeEnum | (string & {}) | undefined;
   /** The unique ID for the enterprise. */
   id?: string | undefined;
-  /** Output only. Settings for Google-provided user authentication. */
-  googleAuthenticationSettings?: GoogleAuthenticationSettings | undefined;
+  /** Admins of the enterprise. This is only supported for enterprises created via the EMM-initiated flow. */
+  administrator?: AdministratorList | undefined;
 }
 export type EnrollmentTokenEnrollmentTokenTypeEnum =
   | "enrollmentTokenTypeUnspecified"
@@ -232,24 +232,24 @@ export type EnrollmentTokenGoogleAuthenticationOptionsAuthenticationRequirementE
   | "required";
 /** Options for Google authentication during the enrollment. */
 export interface EnrollmentTokenGoogleAuthenticationOptions {
-  /** [Optional] Specifies the managed Google account that the user must use during enrollment.`AuthenticationRequirement` must be set to`REQUIRED` if this field is set. */
-  requiredAccountEmail?: string | undefined;
   /** [Optional] Specifies whether user should authenticate with Google during enrollment. This setting, if specified,`GoogleAuthenticationSettings` specified for the enterprise resource is ignored for devices enrolled with this token. */
   authenticationRequirement?:
     | EnrollmentTokenGoogleAuthenticationOptionsAuthenticationRequirementEnum
     | (string & {})
     | undefined;
+  /** [Optional] Specifies the managed Google account that the user must use during enrollment.`AuthenticationRequirement` must be set to`REQUIRED` if this field is set. */
+  requiredAccountEmail?: string | undefined;
 }
 /** A token used to enroll a device. */
 export interface EnrollmentToken {
   /** [Required] The type of the enrollment token. */
   enrollmentTokenType?: EnrollmentTokenEnrollmentTokenTypeEnum | (string & {}) | undefined;
-  /** [Optional] The length of time the enrollment token is valid, ranging from 1 minute to [`Durations.MAX_VALUE`](https://developers.google.com/protocol-buffers/docs/reference/java/com/google/protobuf/util/Durations.html#MAX_VALUE), approximately 10,000 years. If not specified, the default duration is 1 hour. In the JSON REST API, this is represented as a string (e.g., `3600s`). */
-  duration?: string | undefined;
   /** The token value that's passed to the device and authorizes the device to enroll. This is a read-only field generated by the server. */
   token?: Redacted.Redacted<string> | undefined;
   /** [Optional] Provides options related to Google authentication during the enrollment. */
   googleAuthenticationOptions?: EnrollmentTokenGoogleAuthenticationOptions | undefined;
+  /** [Optional] The length of time the enrollment token is valid, ranging from 1 minute to [`Durations.MAX_VALUE`](https://developers.google.com/protocol-buffers/docs/reference/java/com/google/protobuf/util/Durations.html#MAX_VALUE), approximately 10,000 years. If not specified, the default duration is 1 hour. In the JSON REST API, this is represented as a string (e.g., `3600s`). */
+  duration?: string | undefined;
 }
 export interface CreateEnrollmentTokensRequest extends EnrollmentToken {
   /** Selector specifying which fields to include in a partial response. */
@@ -261,22 +261,8 @@ export interface AdministratorWebTokenSpecWebApps {
   /** Whether the Web Apps page is displayed. Default is true. */
   enabled?: boolean | undefined;
 }
-export interface AdministratorWebTokenSpecPlaySearch {
-  /** Whether the managed Play Search apps page is displayed. Default is true. */
-  enabled?: boolean | undefined;
-  /** Allow access to the iframe in approve mode. Default is false. */
-  approveApps?: boolean | undefined;
-}
 export interface AdministratorWebTokenSpecStoreBuilder {
   /** Whether the Organize apps page is displayed. Default is true. */
-  enabled?: boolean | undefined;
-}
-export interface AdministratorWebTokenSpecZeroTouch {
-  /** Whether zero-touch embedded UI is usable with this token. If enabled, the admin can link zero-touch customers to this enterprise. */
-  enabled?: boolean | undefined;
-}
-export interface AdministratorWebTokenSpecManagedConfigurations {
-  /** Whether the Managed Configuration page is displayed. Default is true. */
   enabled?: boolean | undefined;
 }
 export interface AdministratorWebTokenSpecPrivateApps {
@@ -287,24 +273,38 @@ export type AdministratorWebTokenSpecPermissionItemEnum = "unknown" | "approveAp
 export type AdministratorWebTokenSpecPermissionItemEnumList = Array<
   AdministratorWebTokenSpecPermissionItemEnum | (string & {})
 >;
+export interface AdministratorWebTokenSpecPlaySearch {
+  /** Allow access to the iframe in approve mode. Default is false. */
+  approveApps?: boolean | undefined;
+  /** Whether the managed Play Search apps page is displayed. Default is true. */
+  enabled?: boolean | undefined;
+}
+export interface AdministratorWebTokenSpecManagedConfigurations {
+  /** Whether the Managed Configuration page is displayed. Default is true. */
+  enabled?: boolean | undefined;
+}
+export interface AdministratorWebTokenSpecZeroTouch {
+  /** Whether zero-touch embedded UI is usable with this token. If enabled, the admin can link zero-touch customers to this enterprise. */
+  enabled?: boolean | undefined;
+}
 /** Specification for a token used to generate iframes. The token specifies what data the admin is allowed to modify and the URI the iframe is allowed to communiate with. */
 export interface AdministratorWebTokenSpec {
-  /** The URI of the parent frame hosting the iframe. To prevent XSS, the iframe may not be hosted at other URIs. This URI must be https. Use whitespaces to separate multiple parent URIs. */
-  parent?: string | undefined;
   /** Options for displaying the Web Apps page. */
   webApps?: AdministratorWebTokenSpecWebApps | undefined;
-  /** Options for displaying the managed Play Search apps page. */
-  playSearch?: AdministratorWebTokenSpecPlaySearch | undefined;
   /** Options for displaying the Organize apps page. */
   storeBuilder?: AdministratorWebTokenSpecStoreBuilder | undefined;
-  /** Options for displaying the Zero Touch page. */
-  zeroTouch?: AdministratorWebTokenSpecZeroTouch | undefined;
-  /** Options for displaying the Managed Configuration page. */
-  managedConfigurations?: AdministratorWebTokenSpecManagedConfigurations | undefined;
   /** Options for displaying the Private Apps page. */
   privateApps?: AdministratorWebTokenSpecPrivateApps | undefined;
   /** Deprecated. Use PlaySearch.approveApps. */
   permission?: AdministratorWebTokenSpecPermissionItemEnumList | undefined;
+  /** Options for displaying the managed Play Search apps page. */
+  playSearch?: AdministratorWebTokenSpecPlaySearch | undefined;
+  /** The URI of the parent frame hosting the iframe. To prevent XSS, the iframe may not be hosted at other URIs. This URI must be https. Use whitespaces to separate multiple parent URIs. */
+  parent?: string | undefined;
+  /** Options for displaying the Managed Configuration page. */
+  managedConfigurations?: AdministratorWebTokenSpecManagedConfigurations | undefined;
+  /** Options for displaying the Zero Touch page. */
+  zeroTouch?: AdministratorWebTokenSpecZeroTouch | undefined;
 }
 export interface CreateWebTokenEnterprisesRequest extends AdministratorWebTokenSpec {
   /** Selector specifying which fields to include in a partial response. */
@@ -331,25 +331,25 @@ export interface DeleteEntitlementsResponse {}
 export interface DeleteInstallsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the enterprise. */
-  enterpriseId: string;
   /** The Android ID of the device. */
   deviceId: string;
-  /** The ID of the user. */
-  userId: string;
   /** The ID of the product represented by the install, e.g. "app:com.google.android.gm". */
   installId: string;
+  /** The ID of the enterprise. */
+  enterpriseId: string;
+  /** The ID of the user. */
+  userId: string;
 }
 export interface DeleteInstallsResponse {}
 export interface DeleteManagedconfigurationsfordeviceRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The ID of the user. */
+  userId: string;
   /** The ID of the managed configuration (a product ID), e.g. "app:com.google.android.gm". */
   managedConfigurationForDeviceId: string;
   /** The ID of the enterprise. */
   enterpriseId: string;
-  /** The ID of the user. */
-  userId: string;
   /** The Android ID of the device. */
   deviceId: string;
 }
@@ -359,28 +359,28 @@ export interface DeleteManagedconfigurationsforuserRequest {
   fields?: string | undefined;
   /** The ID of the user. */
   userId: string;
-  /** The ID of the managed configuration (a product ID), e.g. "app:com.google.android.gm". */
-  managedConfigurationForUserId: string;
   /** The ID of the enterprise. */
   enterpriseId: string;
+  /** The ID of the managed configuration (a product ID), e.g. "app:com.google.android.gm". */
+  managedConfigurationForUserId: string;
 }
 export interface DeleteManagedconfigurationsforuserResponse {}
 export interface DeleteServiceaccountkeysRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the enterprise. */
-  enterpriseId: string;
   /** The ID of the key. */
   keyId: string;
+  /** The ID of the enterprise. */
+  enterpriseId: string;
 }
 export interface DeleteServiceaccountkeysResponse {}
 export interface DeleteStorelayoutclustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the page. */
-  pageId: string;
   /** The ID of the enterprise. */
   enterpriseId: string;
+  /** The ID of the page. */
+  pageId: string;
   /** The ID of the cluster. */
   clusterId: string;
 }
@@ -388,19 +388,19 @@ export interface DeleteStorelayoutclustersResponse {}
 export interface DeleteStorelayoutpagesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the enterprise. */
-  enterpriseId: string;
   /** The ID of the page. */
   pageId: string;
+  /** The ID of the enterprise. */
+  enterpriseId: string;
 }
 export interface DeleteStorelayoutpagesResponse {}
 export interface DeleteUsersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the enterprise. */
-  enterpriseId: string;
   /** The ID of the user. */
   userId: string;
+  /** The ID of the enterprise. */
+  enterpriseId: string;
 }
 export interface DeleteUsersResponse {}
 export interface DeleteWebappsRequest {
@@ -421,10 +421,10 @@ export interface EnrollEnterprisesRequest extends Enterprise {
 export interface ForceReportUploadDevicesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the user. */
-  userId: string;
   /** The ID of the enterprise. */
   enterpriseId: string;
+  /** The ID of the user. */
+  userId: string;
   /** The ID of the device. */
   deviceId: string;
 }
@@ -446,10 +446,10 @@ export interface ProductsGenerateApprovalUrlResponse {
 export interface GenerateAuthenticationTokenUsersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the enterprise. */
-  enterpriseId: string;
   /** The ID of the user. */
   userId: string;
+  /** The ID of the enterprise. */
+  enterpriseId: string;
 }
 /** An AuthenticationToken is used by the EMM's device policy client on a device to provision the given EMM-managed user on that device. */
 export interface AuthenticationToken {
@@ -460,10 +460,10 @@ export type StringList = Array<string>;
 export interface GenerateEnterpriseUpgradeUrlEnterprisesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The ID of the enterprise. */
-  enterpriseId: string;
   /** Optional. A list of domains that are permitted for the admin email. The IT admin cannot enter an email address with a domain name that is not in this list. Subdomains of domains in this list are not allowed but can be allowed by adding a second entry which has `*.` prefixed to the domain name (e.g. *.example.com). If the field is not present or is an empty list then the IT admin is free to use any valid domain name. Personal email domains are not allowed. */
   allowedDomains?: StringList | undefined;
+  /** Required. The ID of the enterprise. */
+  enterpriseId: string;
   /** Optional. Email address used to prefill the admin field of the enterprise signup form as part of the upgrade process. This value is a hint only and can be altered by the user. Personal email addresses are not allowed. If `allowedDomains` is non-empty then this must belong to one of the `allowedDomains`. */
   adminEmail?: string | undefined;
 }
@@ -477,10 +477,10 @@ export interface GenerateSignupUrlEnterprisesRequest {
   fields?: string | undefined;
   /** Optional. Email address used to prefill the admin field of the enterprise signup form. This value is a hint only and can be altered by the user. If `allowedDomains` is non-empty then this must belong to one of the `allowedDomains`. */
   adminEmail?: string | undefined;
-  /** The callback URL to which the Admin will be redirected after successfully creating an enterprise. Before redirecting there the system will add a single query parameter to this URL named "enterpriseToken" which will contain an opaque token to be used for the CompleteSignup request. Beware that this means that the URL will be parsed, the parameter added and then a new URL formatted, i.e. there may be some minor formatting changes and, more importantly, the URL must be well-formed so that it can be parsed. */
-  callbackUrl?: string | undefined;
   /** Optional. A list of domains that are permitted for the admin email. The IT admin cannot enter an email address with a domain name that is not in this list. Subdomains of domains in this list are not allowed but can be allowed by adding a second entry which has `*.` prefixed to the domain name (e.g. *.example.com). If the field is not present or is an empty list then the IT admin is free to use any valid domain name. Personal email domains are always allowed, but will result in the creation of a managed Google Play Accounts enterprise. */
   allowedDomains?: StringList | undefined;
+  /** The callback URL to which the Admin will be redirected after successfully creating an enterprise. Before redirecting there the system will add a single query parameter to this URL named "enterpriseToken" which will contain an opaque token to be used for the CompleteSignup request. Beware that this means that the URL will be parsed, the parameter added and then a new URL formatted, i.e. there may be some minor formatting changes and, more importantly, the URL must be well-formed so that it can be parsed. */
+  callbackUrl?: string | undefined;
 }
 /** A resource returned by the GenerateSignupUrl API, which contains the Signup URL and Completion Token. */
 export interface SignupInfo {
@@ -494,13 +494,22 @@ export interface SignupInfo {
 export interface GetAppRestrictionsSchemaProductsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the product. */
-  productId: string;
   /** The BCP47 tag for the user's preferred language (e.g. "en-US", "de"). */
   language?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
+  /** The ID of the product. */
+  productId: string;
 }
+export type AppRestrictionsSchemaRestrictionRestrictionTypeEnum =
+  | "bool"
+  | "string"
+  | "integer"
+  | "choice"
+  | "multiselect"
+  | "hidden"
+  | "bundle"
+  | "bundleArray";
 export type AppRestrictionsSchemaRestrictionRestrictionValueTypeEnum =
   | "bool"
   | "string"
@@ -512,44 +521,35 @@ export type AppRestrictionsSchemaRestrictionRestrictionValueTypeEnum =
   | "bundleArray";
 /** A typed value for the restriction. */
 export interface AppRestrictionsSchemaRestrictionRestrictionValue {
-  /** The integer value - this will only be present if type is integer. */
-  valueInteger?: number | undefined;
   /** The boolean value - this will only be present if type is bool. */
   valueBool?: boolean | undefined;
-  /** The type of the value being provided. */
-  type?: AppRestrictionsSchemaRestrictionRestrictionValueTypeEnum | undefined;
   /** The string value - this will be present for types string, choice and hidden. */
   valueString?: string | undefined;
   /** The list of string values - this will only be present if type is multiselect. */
   valueMultiselect?: StringList | undefined;
+  /** The integer value - this will only be present if type is integer. */
+  valueInteger?: number | undefined;
+  /** The type of the value being provided. */
+  type?: AppRestrictionsSchemaRestrictionRestrictionValueTypeEnum | undefined;
 }
-export type AppRestrictionsSchemaRestrictionRestrictionTypeEnum =
-  | "bool"
-  | "string"
-  | "integer"
-  | "choice"
-  | "multiselect"
-  | "hidden"
-  | "bundle"
-  | "bundleArray";
 /** A restriction in the App Restriction Schema represents a piece of configuration that may be pre-applied. */
 export interface AppRestrictionsSchemaRestriction {
+  /** A longer description of the restriction, giving more detail of what it affects. */
+  description?: string | undefined;
+  /** The unique key that the product uses to identify the restriction, e.g. "com.google.android.gm.fieldname". */
+  key?: string | undefined;
   /** For bundle or bundleArray restrictions, the list of nested restrictions. A bundle restriction is always nested within a bundleArray restriction, and a bundleArray restriction is at most two levels deep. */
   nestedRestriction?: AppRestrictionsSchemaRestrictionList | undefined;
+  /** The type of the restriction. */
+  restrictionType?: AppRestrictionsSchemaRestrictionRestrictionTypeEnum | undefined;
+  /** For choice or multiselect restrictions, the list of possible entries' human-readable names. */
+  entry?: StringList | undefined;
+  /** The name of the restriction. */
+  title?: string | undefined;
   /** The default value of the restriction. bundle and bundleArray restrictions never have a default value. */
   defaultValue?: AppRestrictionsSchemaRestrictionRestrictionValue | undefined;
   /** For choice or multiselect restrictions, the list of possible entries' machine-readable values. These values should be used in the configuration, either as a single string value for a choice restriction or in a stringArray for a multiselect restriction. */
   entryValue?: StringList | undefined;
-  /** The unique key that the product uses to identify the restriction, e.g. "com.google.android.gm.fieldname". */
-  key?: string | undefined;
-  /** The name of the restriction. */
-  title?: string | undefined;
-  /** For choice or multiselect restrictions, the list of possible entries' human-readable names. */
-  entry?: StringList | undefined;
-  /** The type of the restriction. */
-  restrictionType?: AppRestrictionsSchemaRestrictionRestrictionTypeEnum | undefined;
-  /** A longer description of the restriction, giving more detail of what it affects. */
-  description?: string | undefined;
 }
 export type AppRestrictionsSchemaRestrictionList = Array<AppRestrictionsSchemaRestriction>;
 /** Represents the list of app restrictions available to be pre-configured for the product. */
@@ -592,10 +592,10 @@ export type ProductSetProductSetBehaviorEnum =
   | "allApproved";
 /** A set of products. */
 export interface ProductSet {
-  /** The list of product IDs making up the set of products. */
-  productId?: StringList | undefined;
   /** Additional list of product IDs making up the product set. Unlike the productID array, in this list It's possible to specify which tracks (alpha, beta, production) of a product are visible to the user. See ProductVisibility and its fields for more information. Specifying the same product ID both here and in the productId array is not allowed and it will result in an error. */
   productVisibility?: ProductVisibilityList | undefined;
+  /** The list of product IDs making up the set of products. */
+  productId?: StringList | undefined;
   /** The interpretation of this product set. "unknown" should never be sent and is ignored if received. "whitelist" means that the user is entitled to access the product set. "includeAll" means that all products are accessible, including products that are approved, products with revoked approval, and products that have never been approved. "allApproved" means that the user is entitled to access all products that are approved for the enterprise. If the value is "allApproved" or "includeAll", the productId field is ignored. If no value is provided, it is interpreted as "whitelist" for backwards compatibility. Further "allApproved" or "includeAll" does not enable automatic visibility of "alpha" or "beta" tracks for Android app. Use ProductVisibility to enable "alpha" or "beta" tracks per user. */
   productSetBehavior?: ProductSetProductSetBehaviorEnum | (string & {}) | undefined;
 }
@@ -604,55 +604,57 @@ export interface GetDevicesRequest {
   fields?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
-  /** The ID of the user. */
-  userId: string;
   /** The ID of the device. */
   deviceId: string;
-}
-export type KeyedAppStateSeverityEnum = "severityUnknown" | "severityInfo" | "severityError";
-/** Represents a keyed app state containing a key, timestamp, severity level, optional description, and optional data. */
-export interface KeyedAppState {
-  /** Additional field intended for machine-readable data. For example, a number or JSON object. To prevent XSS, we recommend removing any HTML from the data before displaying it. */
-  data?: string | undefined;
-  /** Free-form, human-readable message describing the app state. For example, an error message. To prevent XSS, we recommend removing any HTML from the message before displaying it. */
-  message?: string | undefined;
-  /** Key indicating what the app is providing a state for. The content of the key is set by the app's developer. To prevent XSS, we recommend removing any HTML from the key before displaying it. This field will always be present. */
-  key?: string | undefined;
-  /** Timestamp of when the app set the state in milliseconds since epoch. This field will always be present. */
-  stateTimestampMillis?: string | undefined;
-  /** Severity of the app state. This field will always be present. */
-  severity?: KeyedAppStateSeverityEnum | (string & {}) | undefined;
-}
-export type KeyedAppStateList = Array<KeyedAppState>;
-/** List of states set by the app. */
-export interface AppState {
-  /** The package name of the app. This field will always be present. */
-  packageName?: string | undefined;
-  /** List of keyed app states. This field will always be present. */
-  keyedAppState?: KeyedAppStateList | undefined;
-}
-export type AppStateList = Array<AppState>;
-/** Device report updated with the latest app states for managed apps on the device. */
-export interface DeviceReport {
-  /** List of app states set by managed apps on the device. App states are defined by the app's developers. This field will always be present. */
-  appState?: AppStateList | undefined;
-  /** The timestamp of the last report update in milliseconds since epoch. This field will always be present. */
-  lastUpdatedTimestampMillis?: string | undefined;
+  /** The ID of the user. */
+  userId: string;
 }
 export type DeviceManagementTypeEnum =
   | "managedDevice"
   | "managedProfile"
   | "containerApp"
   | "unmanagedProfile";
-export type AutoInstallPolicyAutoInstallModeEnum =
-  | "autoInstallModeUnspecified"
-  | "doNotAutoInstall"
-  | "autoInstallOnce"
-  | "forceAutoInstall";
-export type AutoInstallConstraintDeviceIdleStateConstraintEnum =
-  | "deviceIdleStateConstraintUnspecified"
-  | "deviceIdleNotRequired"
-  | "deviceIdleRequired";
+export type KeyedAppStateSeverityEnum = "severityUnknown" | "severityInfo" | "severityError";
+/** Represents a keyed app state containing a key, timestamp, severity level, optional description, and optional data. */
+export interface KeyedAppState {
+  /** Severity of the app state. This field will always be present. */
+  severity?: KeyedAppStateSeverityEnum | (string & {}) | undefined;
+  /** Timestamp of when the app set the state in milliseconds since epoch. This field will always be present. */
+  stateTimestampMillis?: string | undefined;
+  /** Additional field intended for machine-readable data. For example, a number or JSON object. To prevent XSS, we recommend removing any HTML from the data before displaying it. */
+  data?: string | undefined;
+  /** Key indicating what the app is providing a state for. The content of the key is set by the app's developer. To prevent XSS, we recommend removing any HTML from the key before displaying it. This field will always be present. */
+  key?: string | undefined;
+  /** Free-form, human-readable message describing the app state. For example, an error message. To prevent XSS, we recommend removing any HTML from the message before displaying it. */
+  message?: string | undefined;
+}
+export type KeyedAppStateList = Array<KeyedAppState>;
+/** List of states set by the app. */
+export interface AppState {
+  /** List of keyed app states. This field will always be present. */
+  keyedAppState?: KeyedAppStateList | undefined;
+  /** The package name of the app. This field will always be present. */
+  packageName?: string | undefined;
+}
+export type AppStateList = Array<AppState>;
+/** Device report updated with the latest app states for managed apps on the device. */
+export interface DeviceReport {
+  /** The timestamp of the last report update in milliseconds since epoch. This field will always be present. */
+  lastUpdatedTimestampMillis?: string | undefined;
+  /** List of app states set by managed apps on the device. App states are defined by the app's developers. This field will always be present. */
+  appState?: AppStateList | undefined;
+}
+export type PolicyDeviceReportPolicyEnum =
+  | "deviceReportPolicyUnspecified"
+  | "deviceReportDisabled"
+  | "deviceReportEnabled";
+/** Maintenance window for managed Google Play Accounts. This allows Play store to update the apps on the foreground in the designated window. */
+export interface MaintenanceWindow {
+  /** Start time of the maintenance window, in milliseconds after midnight on the device. Windows can span midnight. */
+  startTimeAfterMidnightMs?: string | undefined;
+  /** Duration of the maintenance window, in milliseconds. The duration must be between 30 minutes and 24 hours (inclusive). */
+  durationMs?: string | undefined;
+}
 export type AutoInstallConstraintNetworkTypeConstraintEnum =
   | "networkTypeConstraintUnspecified"
   | "anyNetwork"
@@ -661,13 +663,12 @@ export type AutoInstallConstraintChargingStateConstraintEnum =
   | "chargingStateConstraintUnspecified"
   | "chargingNotRequired"
   | "chargingRequired";
+export type AutoInstallConstraintDeviceIdleStateConstraintEnum =
+  | "deviceIdleStateConstraintUnspecified"
+  | "deviceIdleNotRequired"
+  | "deviceIdleRequired";
 /** The auto-install constraint. Defines a set of restrictions for installation. At least one of the fields must be set. */
 export interface AutoInstallConstraint {
-  /** Device idle state constraint. */
-  deviceIdleStateConstraint?:
-    | AutoInstallConstraintDeviceIdleStateConstraintEnum
-    | (string & {})
-    | undefined;
   /** Network type constraint. */
   networkTypeConstraint?:
     | AutoInstallConstraintNetworkTypeConstraintEnum
@@ -678,33 +679,41 @@ export interface AutoInstallConstraint {
     | AutoInstallConstraintChargingStateConstraintEnum
     | (string & {})
     | undefined;
+  /** Device idle state constraint. */
+  deviceIdleStateConstraint?:
+    | AutoInstallConstraintDeviceIdleStateConstraintEnum
+    | (string & {})
+    | undefined;
 }
 export type AutoInstallConstraintList = Array<AutoInstallConstraint>;
+export type AutoInstallPolicyAutoInstallModeEnum =
+  | "autoInstallModeUnspecified"
+  | "doNotAutoInstall"
+  | "autoInstallOnce"
+  | "forceAutoInstall";
 export interface AutoInstallPolicy {
-  /** The auto-install mode. If unset, defaults to "doNotAutoInstall". An app is automatically installed regardless of a set maintenance window. */
-  autoInstallMode?: AutoInstallPolicyAutoInstallModeEnum | (string & {}) | undefined;
-  /** The constraints for auto-installing the app. You can specify a maximum of one constraint. */
-  autoInstallConstraint?: AutoInstallConstraintList | undefined;
-  /** The minimum version of the app. If a lower version of the app is installed, then the app will be auto-updated according to the auto-install constraints, instead of waiting for the regular auto-update. You can set a minimum version code for at most 20 apps per device. */
-  minimumVersionCode?: number | undefined;
   /** The priority of the install, as an unsigned integer. A lower number means higher priority. */
   autoInstallPriority?: number | undefined;
+  /** The constraints for auto-installing the app. You can specify a maximum of one constraint. */
+  autoInstallConstraint?: AutoInstallConstraintList | undefined;
+  /** The auto-install mode. If unset, defaults to "doNotAutoInstall". An app is automatically installed regardless of a set maintenance window. */
+  autoInstallMode?: AutoInstallPolicyAutoInstallModeEnum | (string & {}) | undefined;
+  /** The minimum version of the app. If a lower version of the app is installed, then the app will be auto-updated according to the auto-install constraints, instead of waiting for the regular auto-update. You can set a minimum version code for at most 20 apps per device. */
+  minimumVersionCode?: number | undefined;
 }
-/** An authentication URL configuration for the authenticator app of an identity provider. */
-export interface EnterpriseAuthenticationAppLinkConfig {
-  /** An authentication url. */
-  uri?: string | undefined;
-}
-export type EnterpriseAuthenticationAppLinkConfigList =
-  Array<EnterpriseAuthenticationAppLinkConfig>;
 export type ProductPolicyTracksItemEnum = "appTrackUnspecified" | "production" | "beta" | "alpha";
 export type ProductPolicyTracksItemEnumList = Array<ProductPolicyTracksItemEnum | (string & {})>;
+export type ProductPolicyAutoUpdateModeEnum =
+  | "autoUpdateModeUnspecified"
+  | "autoUpdateDefault"
+  | "autoUpdatePostponed"
+  | "autoUpdateHighPriority";
 /** A variable set is a key-value pair of EMM-provided placeholders and its corresponding value, which is attributed to a user. For example, $FIRSTNAME could be a placeholder, and its value could be Alice. Placeholders should start with a '$' sign and should be alphanumeric only. */
 export interface VariableSet {
-  /** The value of the placeholder, specific to the user. */
-  userValue?: string | undefined;
   /** The placeholder string; defined by EMM. */
   placeholder?: string | undefined;
+  /** The value of the placeholder, specific to the user. */
+  userValue?: string | undefined;
 }
 export type VariableSetList = Array<VariableSet>;
 /** A configuration variables resource contains the managed configuration settings ID to be applied to a single user, as well as the variable set that is attributed to the user. The variable set will be used to replace placeholders in the managed configuration settings. */
@@ -722,71 +731,62 @@ export interface ManagedPropertyBundle {
 export type ManagedPropertyBundleList = Array<ManagedPropertyBundle>;
 /** A managed property of a managed configuration. The property must match one of the properties in the app restrictions schema of the product. Exactly one of the value fields must be populated, and it must match the property's type in the app restrictions schema. */
 export interface ManagedProperty {
-  /** The boolean value - this will only be present if type of the property is bool. */
-  valueBool?: boolean | undefined;
-  /** The list of bundles of properties - this will only be present if type of the property is bundle_array. */
-  valueBundleArray?: ManagedPropertyBundleList | undefined;
-  /** The string value - this will only be present if type of the property is string, choice or hidden. */
-  valueString?: string | undefined;
-  /** The unique key that identifies the property. */
-  key?: string | undefined;
-  /** The bundle of managed properties - this will only be present if type of the property is bundle. */
-  valueBundle?: ManagedPropertyBundle | undefined;
-  /** The list of string values - this will only be present if type of the property is multiselect. */
-  valueStringArray?: StringList | undefined;
   /** The integer value - this will only be present if type of the property is integer. */
   valueInteger?: number | undefined;
+  /** The boolean value - this will only be present if type of the property is bool. */
+  valueBool?: boolean | undefined;
+  /** The list of string values - this will only be present if type of the property is multiselect. */
+  valueStringArray?: StringList | undefined;
+  /** The unique key that identifies the property. */
+  key?: string | undefined;
+  /** The string value - this will only be present if type of the property is string, choice or hidden. */
+  valueString?: string | undefined;
+  /** The bundle of managed properties - this will only be present if type of the property is bundle. */
+  valueBundle?: ManagedPropertyBundle | undefined;
+  /** The list of bundles of properties - this will only be present if type of the property is bundle_array. */
+  valueBundleArray?: ManagedPropertyBundleList | undefined;
 }
 export type ManagedPropertyList = Array<ManagedProperty>;
 /** *Deprecated:* New integrations cannot use this method and can refer to our new recommendations */
 export interface ManagedConfiguration {
-  /** Contains the ID of the managed configuration profile and the set of configuration variables (if any) defined for the user. */
-  configurationVariables?: ConfigurationVariables | undefined;
-  /** The set of managed properties for this configuration. */
-  managedProperty?: ManagedPropertyList | undefined;
-  /** The ID of the product that the managed configuration is for, e.g. "app:com.google.android.gm". */
-  productId?: string | undefined;
   /** Deprecated. */
   kind?: string | undefined;
+  /** Contains the ID of the managed configuration profile and the set of configuration variables (if any) defined for the user. */
+  configurationVariables?: ConfigurationVariables | undefined;
+  /** The ID of the product that the managed configuration is for, e.g. "app:com.google.android.gm". */
+  productId?: string | undefined;
+  /** The set of managed properties for this configuration. */
+  managedProperty?: ManagedPropertyList | undefined;
 }
-export type ProductPolicyAutoUpdateModeEnum =
-  | "autoUpdateModeUnspecified"
-  | "autoUpdateDefault"
-  | "autoUpdatePostponed"
-  | "autoUpdateHighPriority";
+/** An authentication URL configuration for the authenticator app of an identity provider. */
+export interface EnterpriseAuthenticationAppLinkConfig {
+  /** An authentication url. */
+  uri?: string | undefined;
+}
+export type EnterpriseAuthenticationAppLinkConfigList =
+  Array<EnterpriseAuthenticationAppLinkConfig>;
 /** The policy for a product. */
 export interface ProductPolicy {
   /** The auto-install policy for the product. */
   autoInstallPolicy?: AutoInstallPolicy | undefined;
-  /** An authentication URL configuration for the authenticator app of an identity provider. This helps to launch the identity provider's authenticator app during the authentication happening in a private app using Android WebView. Authenticator app should already be the default handler for the authentication url on the device. */
-  enterpriseAuthenticationAppLinkConfigs?: EnterpriseAuthenticationAppLinkConfigList | undefined;
-  /** Deprecated. Use trackIds instead. */
-  tracks?: ProductPolicyTracksItemEnumList | undefined;
   /** Grants the device visibility to the specified product release track(s), identified by trackIds. The list of release tracks of a product can be obtained by calling Products.Get. */
   trackIds?: StringList | undefined;
+  /** Deprecated. Use trackIds instead. */
+  tracks?: ProductPolicyTracksItemEnumList | undefined;
   /** The ID of the product. For example, "app:com.google.android.gm". */
   productId?: string | undefined;
-  /** The managed configuration for the product. */
-  managedConfiguration?: ManagedConfiguration | undefined;
   /** The auto-update mode for the product. When autoUpdateMode is used, it always takes precedence over the user's choice. So when a user makes changes to the device settings manually, these changes are ignored. */
   autoUpdateMode?: ProductPolicyAutoUpdateModeEnum | (string & {}) | undefined;
+  /** The managed configuration for the product. */
+  managedConfiguration?: ManagedConfiguration | undefined;
+  /** An authentication URL configuration for the authenticator app of an identity provider. This helps to launch the identity provider's authenticator app during the authentication happening in a private app using Android WebView. Authenticator app should already be the default handler for the authentication url on the device. */
+  enterpriseAuthenticationAppLinkConfigs?: EnterpriseAuthenticationAppLinkConfigList | undefined;
 }
 export type ProductPolicyList = Array<ProductPolicy>;
 export type PolicyProductAvailabilityPolicyEnum =
   | "productAvailabilityPolicyUnspecified"
   | "whitelist"
   | "all";
-export type PolicyDeviceReportPolicyEnum =
-  | "deviceReportPolicyUnspecified"
-  | "deviceReportDisabled"
-  | "deviceReportEnabled";
-/** Maintenance window for managed Google Play Accounts. This allows Play store to update the apps on the foreground in the designated window. */
-export interface MaintenanceWindow {
-  /** Duration of the maintenance window, in milliseconds. The duration must be between 30 minutes and 24 hours (inclusive). */
-  durationMs?: string | undefined;
-  /** Start time of the maintenance window, in milliseconds after midnight on the device. Windows can span midnight. */
-  startTimeAfterMidnightMs?: string | undefined;
-}
 export type PolicyAutoUpdatePolicyEnum =
   | "autoUpdatePolicyUnspecified"
   | "choiceToTheUser"
@@ -795,43 +795,43 @@ export type PolicyAutoUpdatePolicyEnum =
   | "always";
 /** The device policy for a given managed device. */
 export interface Policy {
+  /** Whether the device reports app states to the EMM. The default value is "deviceReportDisabled". */
+  deviceReportPolicy?: PolicyDeviceReportPolicyEnum | (string & {}) | undefined;
   /** An identifier for the policy that will be passed with the app install feedback sent from the Play Store. */
   policyId?: string | undefined;
+  /** The maintenance window defining when apps running in the foreground should be updated. */
+  maintenanceWindow?: MaintenanceWindow | undefined;
   /** The list of product policies. The productAvailabilityPolicy needs to be set to WHITELIST or ALL for the product policies to be applied. */
   productPolicy?: ProductPolicyList | undefined;
   /** The availability granted to the device for the specified products. "all" gives the device access to all products, regardless of approval status. "all" does not enable automatic visibility of "alpha" or "beta" tracks. "whitelist" grants the device access the products specified in productPolicy[]. Only products that are approved or products that were previously approved (products with revoked approval) by the enterprise can be whitelisted. If no value is provided, the availability set at the user level is applied by default. */
   productAvailabilityPolicy?: PolicyProductAvailabilityPolicyEnum | (string & {}) | undefined;
-  /** Whether the device reports app states to the EMM. The default value is "deviceReportDisabled". */
-  deviceReportPolicy?: PolicyDeviceReportPolicyEnum | (string & {}) | undefined;
-  /** The maintenance window defining when apps running in the foreground should be updated. */
-  maintenanceWindow?: MaintenanceWindow | undefined;
   /** Controls when automatic app updates on the device can be applied. Recommended alternative: autoUpdateMode which is set per app, provides greater flexibility around update frequency. When autoUpdateMode is set to AUTO_UPDATE_POSTPONED or AUTO_UPDATE_HIGH_PRIORITY, autoUpdatePolicy has no effect. - choiceToTheUser allows the device's user to configure the app update policy. - always enables auto updates. - never disables auto updates. - wifiOnly enables auto updates only when the device is connected to wifi. *Important:* Changes to app update policies don't affect updates that are in progress. Any policy changes will apply to subsequent app updates. */
   autoUpdatePolicy?: PolicyAutoUpdatePolicyEnum | (string & {}) | undefined;
 }
 /** A Devices resource represents a mobile device managed by the EMM and belonging to a specific enterprise user. */
 export interface Device {
-  /** The product name of the device. This comes from android.os.Build.PRODUCT. */
-  product?: string | undefined;
   /** The manufacturer of the device. This comes from android.os.Build.MANUFACTURER. */
   maker?: string | undefined;
   /** Retail brand for the device, if set. See android.os.Build.BRAND */
   retailBrand?: string | undefined;
-  /** The build fingerprint of the device if known. */
-  latestBuildFingerprint?: string | undefined;
-  /** The device report updated with the latest app states. */
-  report?: DeviceReport | undefined;
-  /** API compatibility version. */
-  sdkVersion?: number | undefined;
-  /** The Google Play Services Android ID for the device encoded as a lowercase hex string. For example, "123456789abcdef0". */
-  androidId?: string | undefined;
   /** Identifies the extent to which the device is controlled by a managed Google Play EMM in various deployment configurations. Possible values include: - "managedDevice", a device that has the EMM's device policy controller (DPC) as the device owner. - "managedProfile", a device that has a profile managed by the DPC (DPC is profile owner) in addition to a separate, personal profile that is unavailable to the DPC. - "containerApp", no longer used (deprecated). - "unmanagedProfile", a device that has been allowed (by the domain's admin, using the Admin Console to enable the privilege) to use managed Google Play, but the profile is itself not owned by a DPC. */
   managementType?: DeviceManagementTypeEnum | (string & {}) | undefined;
+  /** API compatibility version. */
+  sdkVersion?: number | undefined;
+  /** The device report updated with the latest app states. */
+  report?: DeviceReport | undefined;
+  /** The product name of the device. This comes from android.os.Build.PRODUCT. */
+  product?: string | undefined;
+  /** The build fingerprint of the device if known. */
+  latestBuildFingerprint?: string | undefined;
+  /** The Google Play Services Android ID for the device encoded as a lowercase hex string. For example, "123456789abcdef0". */
+  androidId?: string | undefined;
   /** The internal hardware codename of the device. This comes from android.os.Build.DEVICE. (field named "device" per logs/wireless/android/android_checkin.proto) */
   device?: string | undefined;
-  /** The policy enforced on the device. */
-  policy?: Policy | undefined;
   /** The model name of the device. This comes from android.os.Build.MODEL. */
   model?: string | undefined;
+  /** The policy enforced on the device. */
+  policy?: Policy | undefined;
 }
 export interface GetEnterprisesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -844,18 +844,18 @@ export interface GetEntitlementsRequest {
   fields?: string | undefined;
   /** The ID of the user. */
   userId: string;
-  /** The ID of the entitlement (a product ID), e.g. "app:com.google.android.gm". */
-  entitlementId: string;
   /** The ID of the enterprise. */
   enterpriseId: string;
+  /** The ID of the entitlement (a product ID), e.g. "app:com.google.android.gm". */
+  entitlementId: string;
 }
 export type EntitlementReasonEnum = "free" | "groupLicense" | "userPurchase";
 /** *Deprecated:* New integrations cannot use this method and can refer to our new recommendations. */
 export interface Entitlement {
-  /** The reason for the entitlement. For example, "free" for free apps. This property is temporary: it will be replaced by the acquisition kind field of group licenses. */
-  reason?: EntitlementReasonEnum | (string & {}) | undefined;
   /** The ID of the product that the entitlement is for. For example, "app:com.google.android.gm". */
   productId?: string | undefined;
+  /** The reason for the entitlement. For example, "free" for free apps. This property is temporary: it will be replaced by the acquisition kind field of group licenses. */
+  reason?: EntitlementReasonEnum | (string & {}) | undefined;
 }
 export interface GetGrouplicensesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -866,37 +866,37 @@ export interface GetGrouplicensesRequest {
   enterpriseId: string;
 }
 export type GroupLicenseAcquisitionKindEnum = "free" | "bulkPurchase";
+export type GroupLicenseApprovalEnum = "approved" | "unapproved";
 export type GroupLicensePermissionsEnum =
   | "currentApproved"
   | "needsReapproval"
   | "allCurrentAndFutureApproved";
-export type GroupLicenseApprovalEnum = "approved" | "unapproved";
 /** *Deprecated:* New integrations cannot use this method and can refer to our new recommendations */
 export interface GroupLicense {
-  /** The ID of the product that the license is for. For example, "app:com.google.android.gm". */
-  productId?: string | undefined;
   /** How this group license was acquired. "bulkPurchase" means that this Grouplicenses resource was created because the enterprise purchased licenses for this product; otherwise, the value is "free" (for free products). */
   acquisitionKind?: GroupLicenseAcquisitionKindEnum | undefined;
-  /** The total number of provisioned licenses for this product. Returned by read operations, but ignored in write operations. */
-  numProvisioned?: number | undefined;
-  /** The permission approval status of the product. This field is only set if the product is approved. Possible states are: - "currentApproved", the current set of permissions is approved, but additional permissions will require the administrator to reapprove the product (If the product was approved without specifying the approved permissions setting, then this is the default behavior.), - "needsReapproval", the product has unapproved permissions. No additional product licenses can be assigned until the product is reapproved, - "allCurrentAndFutureApproved", the current permissions are approved and any future permission updates will be automatically approved without administrator review. */
-  permissions?: GroupLicensePermissionsEnum | undefined;
   /** Whether the product to which this group license relates is currently approved by the enterprise. Products are approved when a group license is first created, but this approval may be revoked by an enterprise admin via Google Play. Unapproved products will not be visible to end users in collections, and new entitlements to them should not normally be created. */
   approval?: GroupLicenseApprovalEnum | undefined;
+  /** The ID of the product that the license is for. For example, "app:com.google.android.gm". */
+  productId?: string | undefined;
+  /** The permission approval status of the product. This field is only set if the product is approved. Possible states are: - "currentApproved", the current set of permissions is approved, but additional permissions will require the administrator to reapprove the product (If the product was approved without specifying the approved permissions setting, then this is the default behavior.), - "needsReapproval", the product has unapproved permissions. No additional product licenses can be assigned until the product is reapproved, - "allCurrentAndFutureApproved", the current permissions are approved and any future permission updates will be automatically approved without administrator review. */
+  permissions?: GroupLicensePermissionsEnum | undefined;
   /** The number of purchased licenses (possibly in multiple purchases). If this field is omitted, then there is no limit on the number of licenses that can be provisioned (for example, if the acquisition kind is "free"). */
   numPurchased?: number | undefined;
+  /** The total number of provisioned licenses for this product. Returned by read operations, but ignored in write operations. */
+  numProvisioned?: number | undefined;
 }
 export interface GetInstallsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the enterprise. */
-  enterpriseId: string;
   /** The ID of the product represented by the install, e.g. "app:com.google.android.gm". */
   installId: string;
-  /** The Android ID of the device. */
-  deviceId: string;
   /** The ID of the user. */
   userId: string;
+  /** The Android ID of the device. */
+  deviceId: string;
+  /** The ID of the enterprise. */
+  enterpriseId: string;
 }
 export type InstallInstallStateEnum = "installed" | "installPending";
 /** The existence of an Installs resource indicates that an app is installed on a particular device (or that an install is pending). The API can be used to create an install resource using the update method. This triggers the actual install of the app on the device. If the user does not already have an entitlement for the app, then an attempt is made to create one. If this fails (for example, because the app is not free and there is no available license), then the creation of the install fails. The API can also be used to update an installed app. If the update method is used on an existing install, then the app will be updated to the latest available version. Note that it is not possible to force the installation of a specific version of an app: the version code is read-only. If a user installs an app themselves (as permitted by the enterprise), then again an install resource and possibly an entitlement resource are automatically created. The API can also be used to delete an install resource, which triggers the removal of the app from the device. Note that deleting an install does not automatically remove the corresponding entitlement, even if there are no remaining installs. The install resource will also be deleted if the user uninstalls the app themselves. */
@@ -911,24 +911,24 @@ export interface Install {
 export interface GetManagedconfigurationsfordeviceRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The ID of the enterprise. */
+  enterpriseId: string;
+  /** The ID of the user. */
+  userId: string;
   /** The ID of the managed configuration (a product ID), e.g. "app:com.google.android.gm". */
   managedConfigurationForDeviceId: string;
   /** The Android ID of the device. */
   deviceId: string;
-  /** The ID of the user. */
-  userId: string;
-  /** The ID of the enterprise. */
-  enterpriseId: string;
 }
 export interface GetManagedconfigurationsforuserRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The ID of the managed configuration (a product ID), e.g. "app:com.google.android.gm". */
+  managedConfigurationForUserId: string;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the user. */
   userId: string;
-  /** The ID of the managed configuration (a product ID), e.g. "app:com.google.android.gm". */
-  managedConfigurationForUserId: string;
 }
 export interface GetPermissionsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -940,12 +940,12 @@ export interface GetPermissionsRequest {
 }
 /** A Permissions resource represents some extra capability, to be granted to an Android app, which requires explicit consent. An enterprise admin must consent to these permissions on behalf of their users before an entitlement for the app can be created. The permissions collection is read-only. The information provided for each permission (localized name and description) is intended to be used in the MDM user interface when obtaining consent from the enterprise. */
 export interface Permission {
-  /** A longer description of the Permissions resource, giving more details of what it affects. */
-  description?: string | undefined;
-  /** An opaque string uniquely identifying the permission. */
-  permissionId?: string | undefined;
   /** The name of the permission. */
   name?: string | undefined;
+  /** An opaque string uniquely identifying the permission. */
+  permissionId?: string | undefined;
+  /** A longer description of the Permissions resource, giving more details of what it affects. */
+  description?: string | undefined;
 }
 export interface GetPermissionsProductsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -958,36 +958,33 @@ export interface GetPermissionsProductsRequest {
 export type ProductPermissionStateEnum = "required" | "accepted";
 /** A product permissions resource represents the set of permissions required by a specific app and whether or not they have been accepted by an enterprise admin. The API can be used to read the set of permissions, and also to update the set to indicate that permissions have been accepted. */
 export interface ProductPermission {
-  /** Whether the permission has been accepted or not. */
-  state?: ProductPermissionStateEnum | undefined;
   /** An opaque string uniquely identifying the permission. */
   permissionId?: string | undefined;
+  /** Whether the permission has been accepted or not. */
+  state?: ProductPermissionStateEnum | undefined;
 }
 export type ProductPermissionList = Array<ProductPermission>;
 /** Information about the permissions required by a specific app and whether they have been accepted by the enterprise. */
 export interface ProductPermissions {
-  /** The ID of the app that the permissions relate to, e.g. "app:com.google.android.gm". */
-  productId?: string | undefined;
   /** The permissions required by the app. */
   permission?: ProductPermissionList | undefined;
+  /** The ID of the app that the permissions relate to, e.g. "app:com.google.android.gm". */
+  productId?: string | undefined;
 }
 export interface GetProductsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The ID of the enterprise. */
+  enterpriseId: string;
   /** The ID of the product, e.g. "app:com.google.android.gm". */
   productId: string;
   /** The BCP47 tag for the user's preferred language (e.g. "en-US", "de"). */
   language?: string | undefined;
-  /** The ID of the enterprise. */
-  enterpriseId: string;
 }
-export interface ProductSigningCertificate {
-  /** The base64 urlsafe encoded SHA2-256 hash of the certificate. */
-  certificateHashSha256?: string | undefined;
-  /** The base64 urlsafe encoded SHA1 hash of the certificate. (This field is deprecated in favor of SHA2-256. It should not be used and may be removed at any time.) */
-  certificateHashSha1?: string | undefined;
-}
-export type ProductContentRatingEnum = "ratingUnknown" | "all" | "preTeen" | "teen" | "mature";
+export type ProductDistributionChannelEnum =
+  | "publicGoogleHosted"
+  | "privateGoogleHosted"
+  | "privateSelfHosted";
 /** Id to name association of a track. */
 export interface TrackInfo {
   /** A modifiable name for a track. This is the visible name in the play developer console. */
@@ -996,19 +993,22 @@ export interface TrackInfo {
   trackId?: string | undefined;
 }
 export type TrackInfoList = Array<TrackInfo>;
-export type ProductProductPricingEnum = "unknown" | "free" | "freeWithInAppPurchase" | "paid";
-export type ProductFeaturesItemEnum = "featureUnknown" | "vpnApp";
-export type ProductFeaturesItemEnumList = Array<ProductFeaturesItemEnum>;
-export type ProductDistributionChannelEnum =
-  | "publicGoogleHosted"
-  | "privateGoogleHosted"
-  | "privateSelfHosted";
 export type ProductAvailableTracksItemEnum =
   | "appTrackUnspecified"
   | "production"
   | "beta"
   | "alpha";
 export type ProductAvailableTracksItemEnumList = Array<ProductAvailableTracksItemEnum>;
+export type ProductContentRatingEnum = "ratingUnknown" | "all" | "preTeen" | "teen" | "mature";
+export interface ProductSigningCertificate {
+  /** The base64 urlsafe encoded SHA1 hash of the certificate. (This field is deprecated in favor of SHA2-256. It should not be used and may be removed at any time.) */
+  certificateHashSha1?: string | undefined;
+  /** The base64 urlsafe encoded SHA2-256 hash of the certificate. */
+  certificateHashSha256?: string | undefined;
+}
+export type ProductProductPricingEnum = "unknown" | "free" | "freeWithInAppPurchase" | "paid";
+export type ProductFeaturesItemEnum = "featureUnknown" | "vpnApp";
+export type ProductFeaturesItemEnumList = Array<ProductFeaturesItemEnum>;
 export type AppVersionTrackEnum = "appTrackUnspecified" | "production" | "beta" | "alpha";
 /** This represents a single version of the app. */
 export interface AppVersion {
@@ -1016,68 +1016,68 @@ export interface AppVersion {
   isProduction?: boolean | undefined;
   /** Unique increasing identifier for the app version. */
   versionCode?: number | undefined;
-  /** Deprecated, use trackId instead. */
-  track?: AppVersionTrackEnum | undefined;
   /** The SDK version this app targets, as specified in the manifest of the APK. See http://developer.android.com/guide/topics/manifest/uses-sdk-element.html */
   targetSdkVersion?: number | undefined;
-  /** Track ids that the app version is published in. Replaces the track field (deprecated), but doesn't include the production track (see isProduction instead). */
-  trackId?: StringList | undefined;
   /** The string used in the Play store by the app developer to identify the version. The string is not necessarily unique or localized (for example, the string could be "1.4"). */
   versionString?: string | undefined;
+  /** Deprecated, use trackId instead. */
+  track?: AppVersionTrackEnum | undefined;
+  /** Track ids that the app version is published in. Replaces the track field (deprecated), but doesn't include the production track (see isProduction instead). */
+  trackId?: StringList | undefined;
 }
 export type AppVersionList = Array<AppVersion>;
 /** A Products resource represents an app in the Google Play store that is available to at least some users in the enterprise. (Some apps are restricted to a single enterprise, and no information about them is made available outside that enterprise.) The information provided for each product (localized name, icon, link to the full Google Play details page) is intended to allow a basic representation of the product within an EMM user interface. */
 export interface Product {
-  /** A link to the (consumer) Google Play details page for the product. */
-  detailsUrl?: string | undefined;
-  /** The localized promotional description, if available. */
-  description?: string | undefined;
-  /** The certificate used to sign this product. */
-  signingCertificate?: ProductSigningCertificate | undefined;
-  /** A link to the managed Google Play details page for the product, for use by an Enterprise admin. */
-  workDetailsUrl?: string | undefined;
-  /** The content rating for this app. */
-  contentRating?: ProductContentRatingEnum | undefined;
-  /** A link to a smaller image that can be used as an icon for the product. This image is suitable for use at up to 128px x 128px. */
-  smallIconUrl?: string | undefined;
-  /** The countries which this app is available in. */
-  availableCountries?: StringList | undefined;
-  /** The app restriction schema */
-  appRestrictionsSchema?: AppRestrictionsSchema | undefined;
-  /** A string of the form *app:<package name>*. For example, app:com.google.android.gm represents the Gmail app. */
-  productId?: string | undefined;
-  /** The name of the product. */
-  title?: string | undefined;
-  /** The tracks visible to the enterprise. */
-  appTracks?: TrackInfoList | undefined;
-  /** The approximate time (within 7 days) the app was last published, expressed in milliseconds since epoch. */
-  lastUpdatedTimestampMillis?: string | undefined;
-  /** Whether this product is free, free with in-app purchases, or paid. If the pricing is unknown, this means the product is not generally available anymore (even though it might still be available to people who own it). */
-  productPricing?: ProductProductPricingEnum | undefined;
-  /** The minimum Android SDK necessary to run the app. */
-  minAndroidSdkVersion?: number | undefined;
-  /** A link to an image that can be used as an icon for the product. This image is suitable for use at up to 512px x 512px. */
-  iconUrl?: string | undefined;
-  /** A list of permissions required by the app. */
-  permissions?: ProductPermissionList | undefined;
-  /** The localized full app store description, if available. */
-  fullDescription?: string | undefined;
-  /** Deprecated. */
-  requiresContainerApp?: boolean | undefined;
-  /** The name of the author of the product (for example, the app developer). */
-  authorName?: string | undefined;
-  /** Noteworthy features (if any) of this product. */
-  features?: ProductFeaturesItemEnumList | undefined;
-  /** A list of screenshot links representing the app. */
-  screenshotUrls?: StringList | undefined;
   /** How and to whom the package is made available. The value publicGoogleHosted means that the package is available through the Play store and not restricted to a specific enterprise. The value privateGoogleHosted means that the package is a private app (restricted to an enterprise) but hosted by Google. The value privateSelfHosted means that the package is a private app (restricted to an enterprise) and is privately hosted. */
   distributionChannel?: ProductDistributionChannelEnum | undefined;
-  /** The app category (e.g. RACING, SOCIAL, etc.) */
-  category?: string | undefined;
+  /** The tracks visible to the enterprise. */
+  appTracks?: TrackInfoList | undefined;
+  /** The countries which this app is available in. */
+  availableCountries?: StringList | undefined;
   /** Deprecated, use appTracks instead. */
   availableTracks?: ProductAvailableTracksItemEnumList | undefined;
+  /** The approximate time (within 7 days) the app was last published, expressed in milliseconds since epoch. */
+  lastUpdatedTimestampMillis?: string | undefined;
+  /** The app category (e.g. RACING, SOCIAL, etc.) */
+  category?: string | undefined;
+  /** A string of the form *app:<package name>*. For example, app:com.google.android.gm represents the Gmail app. */
+  productId?: string | undefined;
+  /** The content rating for this app. */
+  contentRating?: ProductContentRatingEnum | undefined;
+  /** The certificate used to sign this product. */
+  signingCertificate?: ProductSigningCertificate | undefined;
+  /** The app restriction schema */
+  appRestrictionsSchema?: AppRestrictionsSchema | undefined;
+  /** The localized promotional description, if available. */
+  description?: string | undefined;
+  /** The localized full app store description, if available. */
+  fullDescription?: string | undefined;
+  /** Whether this product is free, free with in-app purchases, or paid. If the pricing is unknown, this means the product is not generally available anymore (even though it might still be available to people who own it). */
+  productPricing?: ProductProductPricingEnum | undefined;
+  /** Deprecated. */
+  requiresContainerApp?: boolean | undefined;
+  /** A link to an image that can be used as an icon for the product. This image is suitable for use at up to 512px x 512px. */
+  iconUrl?: string | undefined;
+  /** The minimum Android SDK necessary to run the app. */
+  minAndroidSdkVersion?: number | undefined;
+  /** Noteworthy features (if any) of this product. */
+  features?: ProductFeaturesItemEnumList | undefined;
   /** A description of the recent changes made to the app. */
   recentChanges?: string | undefined;
+  /** The name of the product. */
+  title?: string | undefined;
+  /** A link to a smaller image that can be used as an icon for the product. This image is suitable for use at up to 128px x 128px. */
+  smallIconUrl?: string | undefined;
+  /** A list of screenshot links representing the app. */
+  screenshotUrls?: StringList | undefined;
+  /** The name of the author of the product (for example, the app developer). */
+  authorName?: string | undefined;
+  /** A link to the (consumer) Google Play details page for the product. */
+  detailsUrl?: string | undefined;
+  /** A link to the managed Google Play details page for the product, for use by an Enterprise admin. */
+  workDetailsUrl?: string | undefined;
+  /** A list of permissions required by the app. */
+  permissions?: ProductPermissionList | undefined;
   /** App versions currently available for this product. */
   appVersion?: AppVersionList | undefined;
 }
@@ -1093,21 +1093,21 @@ export interface GetServiceAccountEnterprisesRequest {
 export type ServiceAccountKeyTypeEnum = "googleCredentials" | "pkcs12";
 /** *Deprecated:* New integrations cannot use this method and can refer to our new recommendations */
 export interface ServiceAccountKey {
+  /** An opaque, unique identifier for this ServiceAccountKey. Assigned by the server. */
+  id?: string | undefined;
   /** Public key data for the credentials file. This is an X.509 cert. If you are using the googleCredentials key type, this is identical to the cert that can be retrieved by using the X.509 cert url inside of the credentials file. */
   publicData?: string | undefined;
   /** The file format of the generated key data. */
   type?: ServiceAccountKeyTypeEnum | (string & {}) | undefined;
   /** The body of the private key credentials file, in string format. This is only populated when the ServiceAccountKey is created, and is not stored by Google. When type is "pkcs12", the contents of the data field is base64 encoded and has the password "notasecret". */
   data?: Redacted.Redacted<string> | undefined;
-  /** An opaque, unique identifier for this ServiceAccountKey. Assigned by the server. */
-  id?: string | undefined;
 }
 /** A service account identity, including the name and credentials that can be used to authenticate as the service account. */
 export interface ServiceAccount {
-  /** Credentials that can be used to authenticate as this ServiceAccount. */
-  key?: ServiceAccountKey | undefined;
   /** The account name of the service account, in the form of an email address. Assigned by the server. */
   name?: string | undefined;
+  /** Credentials that can be used to authenticate as this ServiceAccount. */
+  key?: ServiceAccountKey | undefined;
 }
 export interface GetStateDevicesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1128,12 +1128,12 @@ export interface DeviceState {
 export interface GetStorelayoutclustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The ID of the enterprise. */
+  enterpriseId: string;
   /** The ID of the page. */
   pageId: string;
   /** The ID of the cluster. */
   clusterId: string;
-  /** The ID of the enterprise. */
-  enterpriseId: string;
 }
 /** A localized string with its locale. */
 export interface LocalizedText {
@@ -1147,12 +1147,12 @@ export type LocalizedTextList = Array<LocalizedText>;
 export interface StoreCluster {
   /** Unique ID of this cluster. Assigned by the server. Immutable once assigned. */
   id?: string | undefined;
-  /** Ordered list of localized strings giving the name of this page. The text displayed is the one that best matches the user locale, or the first entry if there is no good match. There needs to be at least one entry. */
-  name?: LocalizedTextList | undefined;
   /** List of products in the order they are displayed in the cluster. There should not be duplicates within a cluster. */
   productId?: StringList | undefined;
   /** String (US-ASCII only) used to determine order of this cluster within the parent page's elements. Page elements are sorted in lexicographic order of this field. Duplicated values are allowed, but ordering between elements with duplicate order is undefined. The value of this field is never visible to a user, it is used solely for the purpose of defining an ordering. Maximum length is 256 characters. */
   orderInPage?: string | undefined;
+  /** Ordered list of localized strings giving the name of this page. The text displayed is the one that best matches the user locale, or the first entry if there is no good match. There needs to be at least one entry. */
+  name?: LocalizedTextList | undefined;
 }
 export interface GetStoreLayoutEnterprisesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1171,19 +1171,19 @@ export interface StoreLayout {
 export interface GetStorelayoutpagesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the enterprise. */
-  enterpriseId: string;
   /** The ID of the page. */
   pageId: string;
+  /** The ID of the enterprise. */
+  enterpriseId: string;
 }
 /** Definition of a managed Google Play store page, made of a localized name and links to other pages. A page also contains clusters defined as a subcollection. */
 export interface StorePage {
   /** Unique ID of this page. Assigned by the server. Immutable once assigned. */
   id?: string | undefined;
-  /** Ordered list of pages a user should be able to reach from this page. The list can't include this page. It is recommended that the basic pages are created first, before adding the links between pages. The API doesn't verify that the pages exist or the pages are reachable. */
-  link?: StringList | undefined;
   /** Ordered list of localized strings giving the name of this page. The text displayed is the one that best matches the user locale, or the first entry if there is no good match. There needs to be at least one entry. */
   name?: LocalizedTextList | undefined;
+  /** Ordered list of pages a user should be able to reach from this page. The list can't include this page. It is recommended that the basic pages are created first, before adding the links between pages. The API doesn't verify that the pages exist or the pages are reachable. */
+  link?: StringList | undefined;
 }
 export interface GetUsersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1193,58 +1193,58 @@ export interface GetUsersRequest {
   /** The ID of the user. */
   userId: string;
 }
-export type UserManagementTypeEnum = "googleManaged" | "emmManaged";
 export type UserAccountTypeEnum = "deviceAccount" | "userAccount";
+export type UserManagementTypeEnum = "googleManaged" | "emmManaged";
 /** A Users resource represents an account associated with an enterprise. The account may be specific to a device or to an individual user (who can then use the account across multiple devices). The account may provide access to managed Google Play only, or to other Google services, depending on the identity model: - The Google managed domain identity model requires synchronization to Google account sources (via primaryEmail). - The managed Google Play Accounts identity model provides a dynamic means for enterprises to create user or device accounts as needed. These accounts provide access to managed Google Play. */
 export interface User {
-  /** The entity that manages the user. With googleManaged users, the source of truth is Google so EMMs have to make sure a Google Account exists for the user. With emmManaged users, the EMM is in charge. */
-  managementType?: UserManagementTypeEnum | (string & {}) | undefined;
   /** The type of account that this user represents. A userAccount can be installed on multiple devices, but a deviceAccount is specific to a single device. An EMM-managed user (emmManaged) can be either type (userAccount, deviceAccount), but a Google-managed user (googleManaged) is always a userAccount. */
   accountType?: UserAccountTypeEnum | (string & {}) | undefined;
-  /** The name that will appear in user interfaces. Setting this property is optional when creating EMM-managed users. If you do set this property, use something generic about the organization (such as "Example, Inc.") or your name (as EMM). Not used for Google-managed user accounts. @mutable androidenterprise.users.update */
-  displayName?: string | undefined;
   /** A unique identifier you create for this user, such as "user342" or "asset#44418". Do not use personally identifiable information (PII) for this property. Must always be set for EMM-managed users. Not set for Google-managed users. */
   accountIdentifier?: string | undefined;
-  /** The unique ID for the user. */
-  id?: string | undefined;
+  /** The name that will appear in user interfaces. Setting this property is optional when creating EMM-managed users. If you do set this property, use something generic about the organization (such as "Example, Inc.") or your name (as EMM). Not used for Google-managed user accounts. @mutable androidenterprise.users.update */
+  displayName?: string | undefined;
+  /** The entity that manages the user. With googleManaged users, the source of truth is Google so EMMs have to make sure a Google Account exists for the user. With emmManaged users, the EMM is in charge. */
+  managementType?: UserManagementTypeEnum | (string & {}) | undefined;
   /** The user's primary email address, for example, "jsmith@example.com". Will always be set for Google managed users and not set for EMM managed users. */
   primaryEmail?: string | undefined;
+  /** The unique ID for the user. */
+  id?: string | undefined;
 }
 export interface GetWebappsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the enterprise. */
-  enterpriseId: string;
   /** The ID of the web app. */
   webAppId: string;
+  /** The ID of the enterprise. */
+  enterpriseId: string;
 }
+export type WebAppDisplayModeEnum =
+  | "displayModeUnspecified"
+  | "minimalUi"
+  | "standalone"
+  | "fullScreen";
 /** Icon for a web app. */
 export interface WebAppIcon {
   /** The actual bytes of the image in a base64url encoded string (c.f. RFC4648, section 5 "Base 64 Encoding with URL and Filename Safe Alphabet"). - The image type can be png or jpg. - The image should ideally be square. - The image should ideally have a size of 512x512. */
   imageData?: string | undefined;
 }
 export type WebAppIconList = Array<WebAppIcon>;
-export type WebAppDisplayModeEnum =
-  | "displayModeUnspecified"
-  | "minimalUi"
-  | "standalone"
-  | "fullScreen";
 /** A WebApps resource represents a web app created for an enterprise. Web apps are published to managed Google Play and can be distributed like other Android apps. On a user's device, a web app opens its specified URL. */
 export interface WebApp {
-  /** The current version of the app. Note that the version can automatically increase during the lifetime of the web app, while Google does internal housekeeping to keep the web app up-to-date. */
-  versionCode?: string | undefined;
-  /** The start URL, i.e. the URL that should load when the user opens the application. */
-  startUrl?: string | undefined;
   /** The ID of the application. A string of the form "app:<package name>" where the package name always starts with the prefix "com.google.enterprise.webapp." followed by a random id. */
   webAppId?: string | undefined;
-  /** The title of the web app as displayed to the user (e.g., amongst a list of other applications, or as a label for an icon). */
-  title?: string | undefined;
-  /** A flag whether the app has been published to the Play store yet. */
-  isPublished?: boolean | undefined;
-  /** A list of icons representing this website. If absent, a default icon (for create) or the current icon (for update) will be used. */
-  icons?: WebAppIconList | undefined;
   /** The display mode of the web app. Possible values include: - "minimalUi", the device's status bar, navigation bar, the app's URL, and a refresh button are visible when the app is open. For HTTP URLs, you can only select this option. - "standalone", the device's status bar and navigation bar are visible when the app is open. - "fullScreen", the app opens in full screen mode, hiding the device's status and navigation bars. All browser UI elements, page URL, system status bar and back button are not visible, and the web app takes up the entirety of the available display area. */
   displayMode?: WebAppDisplayModeEnum | (string & {}) | undefined;
+  /** The current version of the app. Note that the version can automatically increase during the lifetime of the web app, while Google does internal housekeeping to keep the web app up-to-date. */
+  versionCode?: string | undefined;
+  /** The title of the web app as displayed to the user (e.g., amongst a list of other applications, or as a label for an icon). */
+  title?: string | undefined;
+  /** A list of icons representing this website. If absent, a default icon (for create) or the current icon (for update) will be used. */
+  icons?: WebAppIconList | undefined;
+  /** A flag whether the app has been published to the Play store yet. */
+  isPublished?: boolean | undefined;
+  /** The start URL, i.e. the URL that should load when the user opens the application. */
+  startUrl?: string | undefined;
 }
 export interface InsertServiceaccountkeysRequest extends ServiceAccountKey {
   /** Selector specifying which fields to include in a partial response. */
@@ -1255,10 +1255,10 @@ export interface InsertServiceaccountkeysRequest extends ServiceAccountKey {
 export interface InsertStorelayoutclustersRequest extends StoreCluster {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the page. */
-  pageId: string;
   /** The ID of the enterprise. */
   enterpriseId: string;
+  /** The ID of the page. */
+  pageId: string;
 }
 export interface InsertStorelayoutpagesRequest extends StorePage {
   /** Selector specifying which fields to include in a partial response. */
@@ -1342,12 +1342,12 @@ export interface GroupLicenseUsersListResponse {
 export interface ListInstallsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The ID of the enterprise. */
+  enterpriseId: string;
   /** The Android ID of the device. */
   deviceId: string;
   /** The ID of the user. */
   userId: string;
-  /** The ID of the enterprise. */
-  enterpriseId: string;
 }
 export type InstallList = Array<Install>;
 export interface InstallsListResponse {
@@ -1372,10 +1372,10 @@ export interface ManagedConfigurationsForDeviceListResponse {
 export interface ListManagedconfigurationsforuserRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the enterprise. */
-  enterpriseId: string;
   /** The ID of the user. */
   userId: string;
+  /** The ID of the enterprise. */
+  enterpriseId: string;
 }
 export interface ManagedConfigurationsForUserListResponse {
   /** A managed configuration for an app for a specific user. */
@@ -1393,10 +1393,10 @@ export interface ListManagedconfigurationssettingsRequest {
 export interface ManagedConfigurationsSettings {
   /** The ID of the managed configurations settings. */
   mcmId?: string | undefined;
-  /** The last updated time of the managed configuration settings in milliseconds since 1970-01-01T00:00:00Z. */
-  lastUpdatedTimestampMillis?: string | undefined;
   /** The name of the managed configurations settings. */
   name?: string | undefined;
+  /** The last updated time of the managed configuration settings in milliseconds since 1970-01-01T00:00:00Z. */
+  lastUpdatedTimestampMillis?: string | undefined;
 }
 export type ManagedConfigurationsSettingsList = Array<ManagedConfigurationsSettings>;
 export interface ManagedConfigurationsSettingsListResponse {
@@ -1408,40 +1408,40 @@ export interface ListProductsRequest {
   fields?: string | undefined;
   /** The search query as typed in the Google Play store search box. If omitted, all approved apps will be returned (using the pagination parameters), including apps that are not available in the store (e.g. unpublished apps). */
   query?: string | undefined;
+  /** Defines the token of the page to return, usually taken from TokenPagination. This can only be used if token paging is enabled. */
+  token?: string | undefined;
+  /** Specifies whether to search among all products (false) or among only products that have been approved (true). Only "true" is supported, and should be specified. */
+  approved?: boolean | undefined;
+  /** Defines how many results the list operation should return. The default number depends on the resource collection. */
+  maxResults?: number | undefined;
   /** The BCP47 tag for the user's preferred language (e.g. "en-US", "de"). Results are returned in the language best matching the preferred language. */
   language?: string | undefined;
   /** The ID of the enterprise. */
   enterpriseId: string;
-  /** Specifies whether to search among all products (false) or among only products that have been approved (true). Only "true" is supported, and should be specified. */
-  approved?: boolean | undefined;
-  /** Defines the token of the page to return, usually taken from TokenPagination. This can only be used if token paging is enabled. */
-  token?: string | undefined;
-  /** Defines how many results the list operation should return. The default number depends on the resource collection. */
-  maxResults?: number | undefined;
 }
+/** Information about the current page. List operations that supports paging return only one "page" of results. This protocol buffer message describes the page that has been returned. */
+export interface PageInfo {
+  /** Total number of results available on the backend ! The total number of results in the result set. */
+  totalResults?: number | undefined;
+  /** Index of the first result returned in the current page. */
+  startIndex?: number | undefined;
+  /** Maximum number of results returned in one page. ! The number of results included in the API response. */
+  resultPerPage?: number | undefined;
+}
+export type ProductList = Array<Product>;
 /** Pagination information returned by a List operation when token pagination is enabled. List operations that supports paging return only one "page" of results. This protocol buffer message describes the page that has been returned. When using token pagination, clients should use the next/previous token to get another page of the result. The presence or absence of next/previous token indicates whether a next/previous page is available and provides a mean of accessing this page. ListRequest.page_token should be set to either next_page_token or previous_page_token to access another page. */
 export interface TokenPagination {
   /** Tokens to pass to the standard list field 'page_token'. Whenever available, tokens are preferred over manipulating start_index. */
   nextPageToken?: string | undefined;
   previousPageToken?: string | undefined;
 }
-export type ProductList = Array<Product>;
-/** Information about the current page. List operations that supports paging return only one "page" of results. This protocol buffer message describes the page that has been returned. */
-export interface PageInfo {
-  /** Index of the first result returned in the current page. */
-  startIndex?: number | undefined;
-  /** Maximum number of results returned in one page. ! The number of results included in the API response. */
-  resultPerPage?: number | undefined;
-  /** Total number of results available on the backend ! The total number of results in the result set. */
-  totalResults?: number | undefined;
-}
 export interface ProductsListResponse {
-  /** Pagination information for token pagination. */
-  tokenPagination?: TokenPagination | undefined;
-  /** Information about a product (e.g. an app) in the Google Play store, for display to an enterprise admin. */
-  product?: ProductList | undefined;
   /** General pagination information. */
   pageInfo?: PageInfo | undefined;
+  /** Information about a product (e.g. an app) in the Google Play store, for display to an enterprise admin. */
+  product?: ProductList | undefined;
+  /** Pagination information for token pagination. */
+  tokenPagination?: TokenPagination | undefined;
 }
 export interface ListServiceaccountkeysRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1457,10 +1457,10 @@ export interface ServiceAccountKeysListResponse {
 export interface ListStorelayoutclustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the page. */
-  pageId: string;
   /** The ID of the enterprise. */
   enterpriseId: string;
+  /** The ID of the page. */
+  pageId: string;
 }
 export type StoreClusterList = Array<StoreCluster>;
 export interface StoreLayoutClustersListResponse {
@@ -1510,26 +1510,52 @@ export interface PullNotificationSetEnterprisesRequest {
   /** The request mode for pulling notifications. Specifying waitForNotifications will cause the request to block and wait until one or more notifications are present, or return an empty notification list if no notifications are present after some time. Specifying returnImmediately will cause the request to immediately return the pending notifications, or an empty list if no notifications are present. If omitted, defaults to waitForNotifications. */
   requestMode?: PullNotificationSetEnterprisesRequestModeEnum | (string & {}) | undefined;
 }
-export type ProductAvailabilityChangeEventAvailabilityStatusEnum =
-  | "unknown"
-  | "available"
-  | "removed"
-  | "unpublished";
-/** An event generated whenever a product's availability changes. */
-export interface ProductAvailabilityChangeEvent {
-  /** The new state of the product. This field will always be present. */
-  availabilityStatus?: ProductAvailabilityChangeEventAvailabilityStatusEnum | undefined;
-  /** The id of the product (e.g. "app:com.google.android.gm") for which the product availability changed. This field will always be present. */
-  productId?: string | undefined;
-}
-/** An event generated when an updated device report is available. */
-export interface DeviceReportUpdateEvent {
-  /** The device report updated with the latest app states. This field will always be present. */
-  report?: DeviceReport | undefined;
+export type NewDeviceEventManagementTypeEnum = "managedDevice" | "managedProfile";
+/** An event generated when a new device is ready to be managed. */
+export interface NewDeviceEvent {
   /** The ID of the user. This field will always be present. */
   userId?: string | undefined;
+  /** Policy app on the device. */
+  dpcPackageName?: string | undefined;
+  /** Identifies the extent to which the device is controlled by an Android EMM in various deployment configurations. Possible values include: - "managedDevice", a device where the DPC is set as device owner, - "managedProfile", a device where the DPC is set as profile owner. */
+  managementType?: NewDeviceEventManagementTypeEnum | undefined;
   /** The Android ID of the device. This field will always be present. */
   deviceId?: string | undefined;
+}
+export type EnterpriseUpgradeEventUpgradeStateEnum =
+  | "upgradeStateUnspecified"
+  | "upgradeStateSucceeded";
+/** An event generated when an enterprise is upgraded. */
+export interface EnterpriseUpgradeEvent {
+  /** The upgrade state. */
+  upgradeState?: EnterpriseUpgradeEventUpgradeStateEnum | undefined;
+}
+/** An event generated when new permissions are added to an app. */
+export interface NewPermissionsEvent {
+  /** The set of permissions that the enterprise admin has already approved for this application. Use Permissions.Get on the EMM API to retrieve details about these permissions. */
+  approvedPermissions?: StringList | undefined;
+  /** The id of the product (e.g. "app:com.google.android.gm") for which new permissions were added. This field will always be present. */
+  productId?: string | undefined;
+  /** The set of permissions that the app is currently requesting. Use Permissions.Get on the EMM API to retrieve details about these permissions. */
+  requestedPermissions?: StringList | undefined;
+}
+/** An event generated when a new version of an app is uploaded to Google Play. Notifications are sent for new public versions only: alpha, beta, or canary versions do not generate this event. To fetch up-to-date version history for an app, use Products.Get on the EMM API. */
+export interface AppUpdateEvent {
+  /** The id of the product (e.g. "app:com.google.android.gm") that was updated. This field will always be present. */
+  productId?: string | undefined;
+}
+/** An event generated when a new app version is uploaded to Google Play and its app restrictions schema changed. To fetch the app restrictions schema for an app, use Products.getAppRestrictionsSchema on the EMM API. */
+export interface AppRestrictionsSchemaChangeEvent {
+  /** The id of the product (e.g. "app:com.google.android.gm") for which the app restriction schema changed. This field will always be present. */
+  productId?: string | undefined;
+}
+export type ProductApprovalEventApprovedEnum = "unknown" | "approved" | "unapproved";
+/** An event generated when a product's approval status is changed. */
+export interface ProductApprovalEvent {
+  /** The id of the product (e.g. "app:com.google.android.gm") for which the approval status has changed. This field will always be present. */
+  productId?: string | undefined;
+  /** Whether the product was approved or unapproved. This field will always be present. */
+  approved?: ProductApprovalEventApprovedEnum | undefined;
 }
 export type NotificationNotificationTypeEnum =
   | "unknown"
@@ -1543,93 +1569,67 @@ export type NotificationNotificationTypeEnum =
   | "newDevice"
   | "deviceReportUpdate"
   | "enterpriseUpgrade";
-/** An event generated when a new app version is uploaded to Google Play and its app restrictions schema changed. To fetch the app restrictions schema for an app, use Products.getAppRestrictionsSchema on the EMM API. */
-export interface AppRestrictionsSchemaChangeEvent {
-  /** The id of the product (e.g. "app:com.google.android.gm") for which the app restriction schema changed. This field will always be present. */
-  productId?: string | undefined;
-}
-/** An event generated when a new version of an app is uploaded to Google Play. Notifications are sent for new public versions only: alpha, beta, or canary versions do not generate this event. To fetch up-to-date version history for an app, use Products.Get on the EMM API. */
-export interface AppUpdateEvent {
-  /** The id of the product (e.g. "app:com.google.android.gm") that was updated. This field will always be present. */
-  productId?: string | undefined;
-}
-export type EnterpriseUpgradeEventUpgradeStateEnum =
-  | "upgradeStateUnspecified"
-  | "upgradeStateSucceeded";
-/** An event generated when an enterprise is upgraded. */
-export interface EnterpriseUpgradeEvent {
-  /** The upgrade state. */
-  upgradeState?: EnterpriseUpgradeEventUpgradeStateEnum | undefined;
-}
-export type ProductApprovalEventApprovedEnum = "unknown" | "approved" | "unapproved";
-/** An event generated when a product's approval status is changed. */
-export interface ProductApprovalEvent {
-  /** The id of the product (e.g. "app:com.google.android.gm") for which the approval status has changed. This field will always be present. */
-  productId?: string | undefined;
-  /** Whether the product was approved or unapproved. This field will always be present. */
-  approved?: ProductApprovalEventApprovedEnum | undefined;
-}
-export type NewDeviceEventManagementTypeEnum = "managedDevice" | "managedProfile";
-/** An event generated when a new device is ready to be managed. */
-export interface NewDeviceEvent {
-  /** The Android ID of the device. This field will always be present. */
-  deviceId?: string | undefined;
-  /** Policy app on the device. */
-  dpcPackageName?: string | undefined;
-  /** Identifies the extent to which the device is controlled by an Android EMM in various deployment configurations. Possible values include: - "managedDevice", a device where the DPC is set as device owner, - "managedProfile", a device where the DPC is set as profile owner. */
-  managementType?: NewDeviceEventManagementTypeEnum | undefined;
-  /** The ID of the user. This field will always be present. */
-  userId?: string | undefined;
-}
 export type InstallFailureEventFailureReasonEnum = "unknown" | "timeout";
 /** An event generated when an app installation failed on a device */
 export interface InstallFailureEvent {
   /** Additional details on the failure if applicable. */
   failureDetails?: string | undefined;
-  /** The Android ID of the device. This field will always be present. */
-  deviceId?: string | undefined;
+  /** The id of the product (e.g. "app:com.google.android.gm") for which the install failure event occured. This field will always be present. */
+  productId?: string | undefined;
   /** The ID of the user. This field will always be present. */
   userId?: string | undefined;
   /** The reason for the installation failure. This field will always be present. */
   failureReason?: InstallFailureEventFailureReasonEnum | undefined;
-  /** The id of the product (e.g. "app:com.google.android.gm") for which the install failure event occured. This field will always be present. */
-  productId?: string | undefined;
+  /** The Android ID of the device. This field will always be present. */
+  deviceId?: string | undefined;
 }
-/** An event generated when new permissions are added to an app. */
-export interface NewPermissionsEvent {
-  /** The id of the product (e.g. "app:com.google.android.gm") for which new permissions were added. This field will always be present. */
+/** An event generated when an updated device report is available. */
+export interface DeviceReportUpdateEvent {
+  /** The ID of the user. This field will always be present. */
+  userId?: string | undefined;
+  /** The Android ID of the device. This field will always be present. */
+  deviceId?: string | undefined;
+  /** The device report updated with the latest app states. This field will always be present. */
+  report?: DeviceReport | undefined;
+}
+export type ProductAvailabilityChangeEventAvailabilityStatusEnum =
+  | "unknown"
+  | "available"
+  | "removed"
+  | "unpublished";
+/** An event generated whenever a product's availability changes. */
+export interface ProductAvailabilityChangeEvent {
+  /** The id of the product (e.g. "app:com.google.android.gm") for which the product availability changed. This field will always be present. */
   productId?: string | undefined;
-  /** The set of permissions that the enterprise admin has already approved for this application. Use Permissions.Get on the EMM API to retrieve details about these permissions. */
-  approvedPermissions?: StringList | undefined;
-  /** The set of permissions that the app is currently requesting. Use Permissions.Get on the EMM API to retrieve details about these permissions. */
-  requestedPermissions?: StringList | undefined;
+  /** The new state of the product. This field will always be present. */
+  availabilityStatus?: ProductAvailabilityChangeEventAvailabilityStatusEnum | undefined;
 }
 /** A notification of one event relating to an enterprise. */
 export interface Notification {
-  /** Notifications about product availability changes. */
-  productAvailabilityChangeEvent?: ProductAvailabilityChangeEvent | undefined;
-  /** Notifications about device report updates. */
-  deviceReportUpdateEvent?: DeviceReportUpdateEvent | undefined;
-  /** The ID of the enterprise for which the notification is sent. This will always be present. */
-  enterpriseId?: string | undefined;
-  /** Type of the notification. */
-  notificationType?: NotificationNotificationTypeEnum | undefined;
-  /** Notifications about new app restrictions schema changes. */
-  appRestrictionsSchemaChangeEvent?: AppRestrictionsSchemaChangeEvent | undefined;
-  /** Notifications about app updates. */
-  appUpdateEvent?: AppUpdateEvent | undefined;
+  /** Notifications about new devices. */
+  newDeviceEvent?: NewDeviceEvent | undefined;
   /** Notifications about enterprise upgrade. */
   enterpriseUpgradeEvent?: EnterpriseUpgradeEvent | undefined;
   /** The time when the notification was published in milliseconds since 1970-01-01T00:00:00Z. This will always be present. */
   timestampMillis?: string | undefined;
-  /** Notifications about changes to a product's approval status. */
-  productApprovalEvent?: ProductApprovalEvent | undefined;
-  /** Notifications about new devices. */
-  newDeviceEvent?: NewDeviceEvent | undefined;
-  /** Notifications about an app installation failure. */
-  installFailureEvent?: InstallFailureEvent | undefined;
   /** Notifications about new app permissions. */
   newPermissionsEvent?: NewPermissionsEvent | undefined;
+  /** Notifications about app updates. */
+  appUpdateEvent?: AppUpdateEvent | undefined;
+  /** Notifications about new app restrictions schema changes. */
+  appRestrictionsSchemaChangeEvent?: AppRestrictionsSchemaChangeEvent | undefined;
+  /** Notifications about changes to a product's approval status. */
+  productApprovalEvent?: ProductApprovalEvent | undefined;
+  /** Type of the notification. */
+  notificationType?: NotificationNotificationTypeEnum | undefined;
+  /** Notifications about an app installation failure. */
+  installFailureEvent?: InstallFailureEvent | undefined;
+  /** Notifications about device report updates. */
+  deviceReportUpdateEvent?: DeviceReportUpdateEvent | undefined;
+  /** Notifications about product availability changes. */
+  productAvailabilityChangeEvent?: ProductAvailabilityChangeEvent | undefined;
+  /** The ID of the enterprise for which the notification is sent. This will always be present. */
+  enterpriseId?: string | undefined;
 }
 export type NotificationList = Array<Notification>;
 /** A resource returned by the PullNotificationSet API, which contains a collection of notifications for enterprises associated with the service account authenticated for the request. */
@@ -1642,10 +1642,10 @@ export interface NotificationSet {
 export interface RevokeDeviceAccessUsersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the user. */
-  userId: string;
   /** The ID of the enterprise. */
   enterpriseId: string;
+  /** The ID of the user. */
+  userId: string;
 }
 export interface RevokeDeviceAccessUsersResponse {}
 export interface SendTestPushNotificationEnterprisesRequest {
@@ -1674,18 +1674,18 @@ export interface SetAccountEnterprisesRequest extends EnterpriseAccount {
 export interface SetAvailableProductSetUsersRequest extends ProductSet {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the enterprise. */
-  enterpriseId: string;
   /** The ID of the user. */
   userId: string;
+  /** The ID of the enterprise. */
+  enterpriseId: string;
 }
 export interface SetStateDevicesRequest extends DeviceState {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the user. */
-  userId: string;
   /** The ID of the enterprise. */
   enterpriseId: string;
+  /** The ID of the user. */
+  userId: string;
   /** The ID of the device. */
   deviceId: string;
 }
@@ -1714,38 +1714,38 @@ export interface UnenrollEnterprisesResponse {}
 export interface UpdateDevicesRequest extends Device {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Mask that identifies which fields to update. If not set, all modifiable fields will be modified. When set in a query parameter, this field should be specified as updateMask=<field1>,<field2>,... */
-  updateMask?: string | undefined;
   /** The ID of the device. */
   deviceId: string;
   /** The ID of the enterprise. */
   enterpriseId: string;
+  /** Mask that identifies which fields to update. If not set, all modifiable fields will be modified. When set in a query parameter, this field should be specified as updateMask=<field1>,<field2>,... */
+  updateMask?: string | undefined;
   /** The ID of the user. */
   userId: string;
 }
 export interface UpdateEntitlementsRequest extends Entitlement {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the enterprise. */
-  enterpriseId: string;
-  /** The ID of the entitlement (a product ID), e.g. "app:com.google.android.gm". */
-  entitlementId: string;
   /** The ID of the user. */
   userId: string;
   /** Set to true to also install the product on all the user's devices where possible. Failure to install on one or more devices will not prevent this operation from returning successfully, as long as the entitlement was successfully assigned to the user. */
   install?: boolean | undefined;
+  /** The ID of the enterprise. */
+  enterpriseId: string;
+  /** The ID of the entitlement (a product ID), e.g. "app:com.google.android.gm". */
+  entitlementId: string;
 }
 export interface UpdateInstallsRequest extends Install {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the enterprise. */
-  enterpriseId: string;
   /** The Android ID of the device. */
   deviceId: string;
-  /** The ID of the product represented by the install, e.g. "app:com.google.android.gm". */
-  installId: string;
   /** The ID of the user. */
   userId: string;
+  /** The ID of the enterprise. */
+  enterpriseId: string;
+  /** The ID of the product represented by the install, e.g. "app:com.google.android.gm". */
+  installId: string;
 }
 export interface UpdateManagedconfigurationsfordeviceRequest extends ManagedConfiguration {
   /** Selector specifying which fields to include in a partial response. */
@@ -1762,30 +1762,30 @@ export interface UpdateManagedconfigurationsfordeviceRequest extends ManagedConf
 export interface UpdateManagedconfigurationsforuserRequest extends ManagedConfiguration {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The ID of the user. */
+  userId: string;
   /** The ID of the enterprise. */
   enterpriseId: string;
   /** The ID of the managed configuration (a product ID), e.g. "app:com.google.android.gm". */
   managedConfigurationForUserId: string;
-  /** The ID of the user. */
-  userId: string;
 }
 export interface UpdateStorelayoutclustersRequest extends StoreCluster {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the cluster. */
-  clusterId: string;
-  /** The ID of the enterprise. */
-  enterpriseId: string;
   /** The ID of the page. */
   pageId: string;
+  /** The ID of the enterprise. */
+  enterpriseId: string;
+  /** The ID of the cluster. */
+  clusterId: string;
 }
 export interface UpdateStorelayoutpagesRequest extends StorePage {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the page. */
-  pageId: string;
   /** The ID of the enterprise. */
   enterpriseId: string;
+  /** The ID of the page. */
+  pageId: string;
 }
 export interface UpdateUsersRequest extends User {
   /** Selector specifying which fields to include in a partial response. */
@@ -1798,10 +1798,10 @@ export interface UpdateUsersRequest extends User {
 export interface UpdateWebappsRequest extends Omit<WebApp, "webAppId"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the web app. */
-  webAppId: string;
   /** The ID of the enterprise. */
   enterpriseId: string;
+  /** The ID of the web app. */
+  webAppId: string;
 }
 export type AcknowledgeNotificationSetEnterprisesError =
   | NotFound
@@ -3384,10 +3384,10 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          enterpriseId: S.String.pipe(T.Label()),
           deviceId: S.String.pipe(T.Label()),
-          userId: S.String.pipe(T.Label()),
           installId: S.String.pipe(T.Label()),
+          enterpriseId: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3404,9 +3404,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          userId: S.String.pipe(T.Label()),
           managedConfigurationForDeviceId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
-          userId: S.String.pipe(T.Label()),
           deviceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3425,8 +3425,8 @@ function __c3(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
-          managedConfigurationForUserId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
+          managedConfigurationForUserId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3443,8 +3443,8 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          enterpriseId: S.String.pipe(T.Label()),
           keyId: S.String.pipe(T.Label()),
+          enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3461,8 +3461,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
+          pageId: S.String.pipe(T.Label()),
           clusterId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3480,8 +3480,8 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          enterpriseId: S.String.pipe(T.Label()),
           pageId: S.String.pipe(T.Label()),
+          enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3498,8 +3498,8 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          enterpriseId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
+          enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3554,8 +3554,8 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          userId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
           deviceId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3602,8 +3602,8 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          enterpriseId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
+          enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3620,8 +3620,8 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          enterpriseId: S.String.pipe(T.Label()),
           allowedDomains: S.optional(__S(240, __c15, 0).pipe(T.Query())),
+          enterpriseId: S.String.pipe(T.Label()),
           adminEmail: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3646,8 +3646,8 @@ function __c16(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           adminEmail: S.optional(S.String.pipe(T.Query())),
-          callbackUrl: S.optional(S.String.pipe(T.Query())),
           allowedDomains: S.optional(__S(240, __c15, 0).pipe(T.Query())),
+          callbackUrl: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3672,9 +3672,9 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          productId: S.String.pipe(T.Label()),
           language: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
+          productId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3690,24 +3690,24 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          valueInteger: S.optional(S.Number),
           valueBool: S.optional(S.Boolean),
-          type: S.optional(S.String),
           valueString: S.optional(S.String),
           valueMultiselect: S.optional(__S(240, __c15, 0)),
+          valueInteger: S.optional(S.Number),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppRestrictionsSchemaRestrictionRestrictionValue" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          description: S.optional(S.String),
+          key: S.optional(S.String),
           nestedRestriction: S.optional(S.suspend(() => __S(290, __c18, 2))),
+          restrictionType: S.optional(S.String),
+          entry: S.optional(__S(240, __c15, 0)),
+          title: S.optional(S.String),
           defaultValue: S.optional(__S(288, __c18, 0)),
           entryValue: S.optional(__S(240, __c15, 0)),
-          key: S.optional(S.String),
-          title: S.optional(S.String),
-          entry: S.optional(__S(240, __c15, 0)),
-          restrictionType: S.optional(S.String),
-          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppRestrictionsSchemaRestriction" });
     case 2:
@@ -3754,8 +3754,8 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          productId: S.optional(__S(240, __c15, 0)),
           productVisibility: S.optional(__S(321, __c20, 1)),
+          productId: S.optional(__S(240, __c15, 0)),
           productSetBehavior: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductSet" });
@@ -3768,8 +3768,8 @@ function __c21(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
-          userId: S.String.pipe(T.Label()),
           deviceId: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3785,8 +3785,8 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userValue: S.optional(S.String),
           placeholder: S.optional(S.String),
+          userValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "VariableSet" });
     case 1:
@@ -3809,13 +3809,13 @@ function __c22(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          valueBool: S.optional(S.Boolean),
-          valueBundleArray: S.optional(__S(356, __c22, 4)),
-          valueString: S.optional(S.String),
-          key: S.optional(S.String),
-          valueBundle: S.optional(__S(355, __c22, 3)),
-          valueStringArray: S.optional(__S(240, __c15, 0)),
           valueInteger: S.optional(S.Number),
+          valueBool: S.optional(S.Boolean),
+          valueStringArray: S.optional(__S(240, __c15, 0)),
+          key: S.optional(S.String),
+          valueString: S.optional(S.String),
+          valueBundle: S.optional(__S(355, __c22, 3)),
+          valueBundleArray: S.optional(__S(356, __c22, 4)),
         }),
       ).annotate({ identifier: "ManagedProperty" });
     case 6:
@@ -3823,10 +3823,10 @@ function __c22(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          configurationVariables: S.optional(__S(354, __c22, 2)),
-          managedProperty: S.optional(__S(358, __c22, 6)),
-          productId: S.optional(S.String),
           kind: S.optional(S.String),
+          configurationVariables: S.optional(__S(354, __c22, 2)),
+          productId: S.optional(S.String),
+          managedProperty: S.optional(__S(358, __c22, 6)),
         }),
       ).annotate({ identifier: "ManagedConfiguration" });
   }
@@ -3836,11 +3836,11 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.String),
-          message: S.optional(S.String),
-          key: S.optional(S.String),
-          stateTimestampMillis: S.optional(S.String),
           severity: S.optional(S.String),
+          stateTimestampMillis: S.optional(S.String),
+          data: S.optional(S.String),
+          key: S.optional(S.String),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "KeyedAppState" });
     case 1:
@@ -3848,8 +3848,8 @@ function __c23(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          packageName: S.optional(S.String),
           keyedAppState: S.optional(__S(369, __c23, 1)),
+          packageName: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppState" });
     case 3:
@@ -3857,8 +3857,8 @@ function __c23(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          appState: S.optional(__S(371, __c23, 3)),
           lastUpdatedTimestampMillis: S.optional(S.String),
+          appState: S.optional(__S(371, __c23, 3)),
         }),
       ).annotate({ identifier: "DeviceReport" });
   }
@@ -3868,76 +3868,76 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deviceIdleStateConstraint: S.optional(S.String),
-          networkTypeConstraint: S.optional(S.String),
-          chargingStateConstraint: S.optional(S.String),
+          startTimeAfterMidnightMs: S.optional(S.String),
+          durationMs: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AutoInstallConstraint" });
+      ).annotate({ identifier: "MaintenanceWindow" });
     case 1:
-      return S.Array(__S(384, __c24, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          autoInstallMode: S.optional(S.String),
-          autoInstallConstraint: S.optional(__S(385, __c24, 1)),
-          minimumVersionCode: S.optional(S.Number),
+          networkTypeConstraint: S.optional(S.String),
+          chargingStateConstraint: S.optional(S.String),
+          deviceIdleStateConstraint: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AutoInstallConstraint" });
+    case 2:
+      return S.Array(__S(385, __c24, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           autoInstallPriority: S.optional(S.Number),
+          autoInstallConstraint: S.optional(__S(386, __c24, 2)),
+          autoInstallMode: S.optional(S.String),
+          minimumVersionCode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AutoInstallPolicy" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseAuthenticationAppLinkConfig" });
-    case 4:
-      return S.Array(__S(387, __c24, 3));
     case 5:
+      return S.Array(__S(388, __c24, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          autoInstallPolicy: S.optional(__S(386, __c24, 2)),
-          enterpriseAuthenticationAppLinkConfigs: S.optional(__S(388, __c24, 4)),
-          tracks: S.optional(__S(1632, __c102, 0)),
+          autoInstallPolicy: S.optional(__S(387, __c24, 3)),
           trackIds: S.optional(__S(240, __c15, 0)),
+          tracks: S.optional(__S(1632, __c102, 0)),
           productId: S.optional(S.String),
-          managedConfiguration: S.optional(__S(359, __c22, 7)),
           autoUpdateMode: S.optional(S.String),
+          managedConfiguration: S.optional(__S(359, __c22, 7)),
+          enterpriseAuthenticationAppLinkConfigs: S.optional(__S(389, __c24, 5)),
         }),
       ).annotate({ identifier: "ProductPolicy" });
-    case 6:
-      return S.Array(__S(389, __c24, 5));
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          durationMs: S.optional(S.String),
-          startTimeAfterMidnightMs: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MaintenanceWindow" });
+      return S.Array(__S(390, __c24, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          policyId: S.optional(S.String),
-          productPolicy: S.optional(__S(390, __c24, 6)),
-          productAvailabilityPolicy: S.optional(S.String),
           deviceReportPolicy: S.optional(S.String),
-          maintenanceWindow: S.optional(__S(391, __c24, 7)),
+          policyId: S.optional(S.String),
+          maintenanceWindow: S.optional(__S(384, __c24, 0)),
+          productPolicy: S.optional(__S(391, __c24, 7)),
+          productAvailabilityPolicy: S.optional(S.String),
           autoUpdatePolicy: S.optional(S.String),
         }),
       ).annotate({ identifier: "Policy" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          product: S.optional(S.String),
           maker: S.optional(S.String),
           retailBrand: S.optional(S.String),
-          latestBuildFingerprint: S.optional(S.String),
-          report: S.optional(__S(372, __c23, 4)),
-          sdkVersion: S.optional(S.Number),
-          androidId: S.optional(S.String),
           managementType: S.optional(S.String),
+          sdkVersion: S.optional(S.Number),
+          report: S.optional(__S(372, __c23, 4)),
+          product: S.optional(S.String),
+          latestBuildFingerprint: S.optional(S.String),
+          androidId: S.optional(S.String),
           device: S.optional(S.String),
-          policy: S.optional(__S(392, __c24, 8)),
           model: S.optional(S.String),
+          policy: S.optional(__S(392, __c24, 8)),
         }),
       ).annotate({ identifier: "Device" });
   }
@@ -3966,8 +3966,8 @@ function __c26(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
-          entitlementId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
+          entitlementId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3983,8 +3983,8 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reason: S.optional(S.String),
           productId: S.optional(S.String),
+          reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "Entitlement" });
   }
@@ -4012,12 +4012,12 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          productId: S.optional(S.String),
           acquisitionKind: S.optional(S.String),
-          numProvisioned: S.optional(S.Number),
-          permissions: S.optional(S.String),
           approval: S.optional(S.String),
+          productId: S.optional(S.String),
+          permissions: S.optional(S.String),
           numPurchased: S.optional(S.Number),
+          numProvisioned: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GroupLicense" });
   }
@@ -4028,10 +4028,10 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          enterpriseId: S.String.pipe(T.Label()),
           installId: S.String.pipe(T.Label()),
-          deviceId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
+          deviceId: S.String.pipe(T.Label()),
+          enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4060,10 +4060,10 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          enterpriseId: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
           managedConfigurationForDeviceId: S.String.pipe(T.Label()),
           deviceId: S.String.pipe(T.Label()),
-          userId: S.String.pipe(T.Label()),
-          enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4080,9 +4080,9 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          managedConfigurationForUserId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
-          managedConfigurationForUserId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4112,9 +4112,9 @@ function __c34(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          permissionId: S.optional(S.String),
           name: S.optional(S.String),
+          permissionId: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Permission" });
   }
@@ -4138,8 +4138,8 @@ function __c35(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          productId: S.optional(S.String),
           permission: S.optional(__S(577, __c36, 1)),
+          productId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductPermissions" });
   }
@@ -4149,8 +4149,8 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
           permissionId: S.optional(S.String),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductPermission" });
     case 1:
@@ -4163,9 +4163,9 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          enterpriseId: S.String.pipe(T.Label()),
           productId: S.String.pipe(T.Label()),
           language: S.optional(S.String.pipe(T.Query())),
-          enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4181,28 +4181,28 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          certificateHashSha256: S.optional(S.String),
-          certificateHashSha1: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ProductSigningCertificate" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           trackAlias: S.optional(S.String),
           trackId: S.optional(S.String),
         }),
       ).annotate({ identifier: "TrackInfo" });
+    case 1:
+      return S.Array(__S(608, __c38, 0));
     case 2:
-      return S.Array(__S(609, __c38, 1));
+      return S.suspend(() =>
+        S.Struct({
+          certificateHashSha1: S.optional(S.String),
+          certificateHashSha256: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProductSigningCertificate" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           isProduction: S.optional(S.Boolean),
           versionCode: S.optional(S.Number),
-          track: S.optional(S.String),
           targetSdkVersion: S.optional(S.Number),
-          trackId: S.optional(__S(240, __c15, 0)),
           versionString: S.optional(S.String),
+          track: S.optional(S.String),
+          trackId: S.optional(__S(240, __c15, 0)),
         }),
       ).annotate({ identifier: "AppVersion" });
     case 4:
@@ -4210,31 +4210,31 @@ function __c38(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          detailsUrl: S.optional(S.String),
-          description: S.optional(S.String),
-          signingCertificate: S.optional(__S(608, __c38, 0)),
-          workDetailsUrl: S.optional(S.String),
-          contentRating: S.optional(S.String),
-          smallIconUrl: S.optional(S.String),
-          availableCountries: S.optional(__S(240, __c15, 0)),
-          appRestrictionsSchema: S.optional(__S(291, __c18, 3)),
-          productId: S.optional(S.String),
-          title: S.optional(S.String),
-          appTracks: S.optional(__S(610, __c38, 2)),
-          lastUpdatedTimestampMillis: S.optional(S.String),
-          productPricing: S.optional(S.String),
-          minAndroidSdkVersion: S.optional(S.Number),
-          iconUrl: S.optional(S.String),
-          permissions: S.optional(__S(577, __c36, 1)),
-          fullDescription: S.optional(S.String),
-          requiresContainerApp: S.optional(S.Boolean),
-          authorName: S.optional(S.String),
-          features: S.optional(__S(1632, __c102, 0)),
-          screenshotUrls: S.optional(__S(240, __c15, 0)),
           distributionChannel: S.optional(S.String),
-          category: S.optional(S.String),
+          appTracks: S.optional(__S(609, __c38, 1)),
+          availableCountries: S.optional(__S(240, __c15, 0)),
           availableTracks: S.optional(__S(1632, __c102, 0)),
+          lastUpdatedTimestampMillis: S.optional(S.String),
+          category: S.optional(S.String),
+          productId: S.optional(S.String),
+          contentRating: S.optional(S.String),
+          signingCertificate: S.optional(__S(610, __c38, 2)),
+          appRestrictionsSchema: S.optional(__S(291, __c18, 3)),
+          description: S.optional(S.String),
+          fullDescription: S.optional(S.String),
+          productPricing: S.optional(S.String),
+          requiresContainerApp: S.optional(S.Boolean),
+          iconUrl: S.optional(S.String),
+          minAndroidSdkVersion: S.optional(S.Number),
+          features: S.optional(__S(1632, __c102, 0)),
           recentChanges: S.optional(S.String),
+          title: S.optional(S.String),
+          smallIconUrl: S.optional(S.String),
+          screenshotUrls: S.optional(__S(240, __c15, 0)),
+          authorName: S.optional(S.String),
+          detailsUrl: S.optional(S.String),
+          workDetailsUrl: S.optional(S.String),
+          permissions: S.optional(__S(577, __c36, 1)),
           appVersion: S.optional(__S(612, __c38, 4)),
         }),
       ).annotate({ identifier: "Product" });
@@ -4259,8 +4259,8 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(__S(640, __c40, 0)),
           name: S.optional(S.String),
+          key: S.optional(__S(640, __c40, 0)),
         }),
       ).annotate({ identifier: "ServiceAccount" });
   }
@@ -4270,10 +4270,10 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.String),
           publicData: S.optional(S.String),
           type: S.optional(S.String),
           data: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceAccountKey" });
   }
@@ -4313,9 +4313,9 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          enterpriseId: S.String.pipe(T.Label()),
           pageId: S.String.pipe(T.Label()),
           clusterId: S.String.pipe(T.Label()),
-          enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4345,9 +4345,9 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          name: S.optional(__S(705, __c44, 1)),
           productId: S.optional(__S(240, __c15, 0)),
           orderInPage: S.optional(S.String),
+          name: S.optional(__S(705, __c44, 1)),
         }),
       ).annotate({ identifier: "StoreCluster" });
   }
@@ -4386,8 +4386,8 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          enterpriseId: S.String.pipe(T.Label()),
           pageId: S.String.pipe(T.Label()),
+          enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4404,8 +4404,8 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          link: S.optional(__S(240, __c15, 0)),
           name: S.optional(__S(705, __c44, 1)),
+          link: S.optional(__S(240, __c15, 0)),
         }),
       ).annotate({ identifier: "StorePage" });
   }
@@ -4433,12 +4433,12 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          managementType: S.optional(S.String),
           accountType: S.optional(S.String),
-          displayName: S.optional(S.String),
           accountIdentifier: S.optional(S.String),
-          id: S.optional(S.String),
+          displayName: S.optional(S.String),
+          managementType: S.optional(S.String),
           primaryEmail: S.optional(S.String),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "User" });
   }
@@ -4449,8 +4449,8 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          enterpriseId: S.String.pipe(T.Label()),
           webAppId: S.String.pipe(T.Label()),
+          enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4474,13 +4474,13 @@ function __c53(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          versionCode: S.optional(S.String),
-          startUrl: S.optional(S.String),
           webAppId: S.optional(S.String),
-          title: S.optional(S.String),
-          isPublished: S.optional(S.Boolean),
-          icons: S.optional(__S(849, __c53, 1)),
           displayMode: S.optional(S.String),
+          versionCode: S.optional(S.String),
+          title: S.optional(S.String),
+          icons: S.optional(__S(849, __c53, 1)),
+          isPublished: S.optional(S.Boolean),
+          startUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "WebApp" });
   }
@@ -4513,8 +4513,8 @@ function __c55(j: number): any {
           __S(720, __c45, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            pageId: S.String.pipe(T.Label()),
             enterpriseId: S.String.pipe(T.Label()),
+            pageId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4749,9 +4749,9 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          enterpriseId: S.String.pipe(T.Label()),
           deviceId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
-          enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4807,8 +4807,8 @@ function __c70(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          enterpriseId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
+          enterpriseId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4845,8 +4845,8 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mcmId: S.optional(S.String),
-          lastUpdatedTimestampMillis: S.optional(S.String),
           name: S.optional(S.String),
+          lastUpdatedTimestampMillis: S.optional(S.String),
         }),
       ).annotate({ identifier: "ManagedConfigurationsSettings" });
     case 2:
@@ -4866,11 +4866,11 @@ function __c72(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
+          token: S.optional(S.String.pipe(T.Query())),
+          approved: S.optional(S.Boolean.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
           enterpriseId: S.String.pipe(T.Label()),
-          approved: S.optional(S.Boolean.pipe(T.Query())),
-          token: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4882,26 +4882,26 @@ function __c72(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          previousPageToken: S.optional(S.String),
+          totalResults: S.optional(S.Number),
+          startIndex: S.optional(S.Number),
+          resultPerPage: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "TokenPagination" });
+      ).annotate({ identifier: "PageInfo" });
     case 2:
       return S.Array(__S(613, __c38, 5));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          startIndex: S.optional(S.Number),
-          resultPerPage: S.optional(S.Number),
-          totalResults: S.optional(S.Number),
+          nextPageToken: S.optional(S.String),
+          previousPageToken: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PageInfo" });
+      ).annotate({ identifier: "TokenPagination" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          tokenPagination: S.optional(__S(1153, __c72, 1)),
+          pageInfo: S.optional(__S(1153, __c72, 1)),
           product: S.optional(__S(1154, __c72, 2)),
-          pageInfo: S.optional(__S(1155, __c72, 3)),
+          tokenPagination: S.optional(__S(1155, __c72, 3)),
         }),
       ).annotate({ identifier: "ProductsListResponse" });
   }
@@ -4942,8 +4942,8 @@ function __c74(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          approvedPermissions: S.optional(S.String),
           approvalUrlInfo: S.optional(__S(1184, __c74, 0)),
+          approvedPermissions: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductsApproveRequest" });
     case 2:
@@ -4971,8 +4971,8 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
+          pageId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5077,30 +5077,32 @@ function __c79(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          availabilityStatus: S.optional(S.String),
-          productId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ProductAvailabilityChangeEvent" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          report: S.optional(__S(372, __c23, 4)),
           userId: S.optional(S.String),
+          dpcPackageName: S.optional(S.String),
+          managementType: S.optional(S.String),
           deviceId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DeviceReportUpdateEvent" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          productId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AppRestrictionsSchemaChangeEvent" });
-    case 4:
+      ).annotate({ identifier: "NewDeviceEvent" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           upgradeState: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseUpgradeEvent" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          approvedPermissions: S.optional(__S(240, __c15, 0)),
+          productId: S.optional(S.String),
+          requestedPermissions: S.optional(__S(240, __c15, 0)),
+        }),
+      ).annotate({ identifier: "NewPermissionsEvent" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          productId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppUpdateEvent" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -5111,45 +5113,43 @@ function __c79(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          deviceId: S.optional(S.String),
-          dpcPackageName: S.optional(S.String),
-          managementType: S.optional(S.String),
+          failureDetails: S.optional(S.String),
+          productId: S.optional(S.String),
           userId: S.optional(S.String),
+          failureReason: S.optional(S.String),
+          deviceId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NewDeviceEvent" });
+      ).annotate({ identifier: "InstallFailureEvent" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          failureDetails: S.optional(S.String),
-          deviceId: S.optional(S.String),
           userId: S.optional(S.String),
-          failureReason: S.optional(S.String),
-          productId: S.optional(S.String),
+          deviceId: S.optional(S.String),
+          report: S.optional(__S(372, __c23, 4)),
         }),
-      ).annotate({ identifier: "InstallFailureEvent" });
+      ).annotate({ identifier: "DeviceReportUpdateEvent" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           productId: S.optional(S.String),
-          approvedPermissions: S.optional(__S(240, __c15, 0)),
-          requestedPermissions: S.optional(__S(240, __c15, 0)),
+          availabilityStatus: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NewPermissionsEvent" });
+      ).annotate({ identifier: "ProductAvailabilityChangeEvent" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          productAvailabilityChangeEvent: S.optional(__S(1265, __c79, 1)),
-          deviceReportUpdateEvent: S.optional(__S(1266, __c79, 2)),
-          enterpriseId: S.optional(S.String),
-          notificationType: S.optional(S.String),
-          appRestrictionsSchemaChangeEvent: S.optional(__S(1267, __c79, 3)),
-          appUpdateEvent: S.optional(__S(1267, __c79, 3)),
-          enterpriseUpgradeEvent: S.optional(__S(1268, __c79, 4)),
+          newDeviceEvent: S.optional(__S(1265, __c79, 1)),
+          enterpriseUpgradeEvent: S.optional(__S(1266, __c79, 2)),
           timestampMillis: S.optional(S.String),
+          newPermissionsEvent: S.optional(__S(1267, __c79, 3)),
+          appUpdateEvent: S.optional(__S(1268, __c79, 4)),
+          appRestrictionsSchemaChangeEvent: S.optional(__S(1268, __c79, 4)),
           productApprovalEvent: S.optional(__S(1269, __c79, 5)),
-          newDeviceEvent: S.optional(__S(1270, __c79, 6)),
-          installFailureEvent: S.optional(__S(1271, __c79, 7)),
-          newPermissionsEvent: S.optional(__S(1272, __c79, 8)),
+          notificationType: S.optional(S.String),
+          installFailureEvent: S.optional(__S(1270, __c79, 6)),
+          deviceReportUpdateEvent: S.optional(__S(1271, __c79, 7)),
+          productAvailabilityChangeEvent: S.optional(__S(1272, __c79, 8)),
+          enterpriseId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Notification" });
     case 10:
@@ -5169,8 +5169,8 @@ function __c80(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          userId: S.String.pipe(T.Label()),
           enterpriseId: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5239,8 +5239,8 @@ function __c83(j: number): any {
           __S(322, __c20, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            enterpriseId: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
+            enterpriseId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5260,8 +5260,8 @@ function __c84(j: number): any {
           __S(672, __c42, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            userId: S.String.pipe(T.Label()),
             enterpriseId: S.String.pipe(T.Label()),
+            userId: S.String.pipe(T.Label()),
             deviceId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5297,27 +5297,27 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Administrator" });
-    case 1:
-      return S.Array(__S(1376, __c86, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           googleAuthenticationRequired: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAuthenticationSettings" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Administrator" });
+    case 2:
+      return S.Array(__S(1377, __c86, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          managedGoogleDomainType: S.optional(S.String),
-          name: S.optional(S.String),
+          googleAuthenticationSettings: S.optional(__S(1376, __c86, 0)),
           enterpriseType: S.optional(S.String),
           primaryDomain: S.optional(S.String),
-          administrator: S.optional(__S(1377, __c86, 1)),
+          name: S.optional(S.String),
+          managedGoogleDomainType: S.optional(S.String),
           id: S.optional(S.String),
-          googleAuthenticationSettings: S.optional(__S(1378, __c86, 2)),
+          administrator: S.optional(__S(1378, __c86, 2)),
         }),
       ).annotate({ identifier: "Enterprise" });
   }
@@ -5385,9 +5385,9 @@ function __c90(j: number): any {
           __S(393, __c24, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             deviceId: S.String.pipe(T.Label()),
             enterpriseId: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5408,10 +5408,10 @@ function __c91(j: number): any {
           __S(432, __c27, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            enterpriseId: S.String.pipe(T.Label()),
-            entitlementId: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
             install: S.optional(S.Boolean.pipe(T.Query())),
+            enterpriseId: S.String.pipe(T.Label()),
+            entitlementId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5431,10 +5431,10 @@ function __c92(j: number): any {
           __S(496, __c31, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            enterpriseId: S.String.pipe(T.Label()),
             deviceId: S.String.pipe(T.Label()),
-            installId: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
+            enterpriseId: S.String.pipe(T.Label()),
+            installId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5477,9 +5477,9 @@ function __c94(j: number): any {
           __S(359, __c22, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            userId: S.String.pipe(T.Label()),
             enterpriseId: S.String.pipe(T.Label()),
             managedConfigurationForUserId: S.String.pipe(T.Label()),
-            userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5499,9 +5499,9 @@ function __c95(j: number): any {
           __S(720, __c45, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            clusterId: S.String.pipe(T.Label()),
-            enterpriseId: S.String.pipe(T.Label()),
             pageId: S.String.pipe(T.Label()),
+            enterpriseId: S.String.pipe(T.Label()),
+            clusterId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5521,8 +5521,8 @@ function __c96(j: number): any {
           __S(784, __c49, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            pageId: S.String.pipe(T.Label()),
             enterpriseId: S.String.pipe(T.Label()),
+            pageId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5539,17 +5539,17 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requiredAccountEmail: S.optional(S.String),
           authenticationRequirement: S.optional(S.String),
+          requiredAccountEmail: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnrollmentTokenGoogleAuthenticationOptions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           enrollmentTokenType: S.optional(S.String),
-          duration: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           googleAuthenticationOptions: S.optional(__S(1552, __c97, 0)),
+          duration: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnrollmentToken" });
     case 2:
@@ -5599,8 +5599,8 @@ function __c99(j: number): any {
           __S(850, __c53, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            webAppId: S.String.pipe(T.Label()),
             enterpriseId: S.String.pipe(T.Label()),
+            webAppId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5623,21 +5623,21 @@ function __c100(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
           approveApps: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AdministratorWebTokenSpecPlaySearch" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          parent: S.optional(S.String),
           webApps: S.optional(__S(1600, __c100, 0)),
-          playSearch: S.optional(__S(1601, __c100, 1)),
           storeBuilder: S.optional(__S(1600, __c100, 0)),
-          zeroTouch: S.optional(__S(1600, __c100, 0)),
-          managedConfigurations: S.optional(__S(1600, __c100, 0)),
           privateApps: S.optional(__S(1600, __c100, 0)),
           permission: S.optional(__S(1632, __c102, 0)),
+          playSearch: S.optional(__S(1601, __c100, 1)),
+          parent: S.optional(S.String),
+          managedConfigurations: S.optional(__S(1600, __c100, 0)),
+          zeroTouch: S.optional(__S(1600, __c100, 0)),
         }),
       ).annotate({ identifier: "AdministratorWebTokenSpec" });
     case 3:

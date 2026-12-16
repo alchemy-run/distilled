@@ -127,6 +127,8 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
+export type StringList = Array<string>;
+export type StringMap = { [key: string]: string | undefined };
 export type HubStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -134,22 +136,20 @@ export type HubStateEnum =
   | "DELETING"
   | "UPDATING"
   | "FAILED";
-export type StringList = Array<string>;
-export type StringMap = { [key: string]: string | undefined };
 /** Network Connectivity Center is a hub-and-spoke abstraction for network connectivity management in Google Cloud. It reduces operational complexity through a simple, centralized connectivity management model. Following is the resource message of a hub. */
 export interface Hub {
-  /** Immutable. The name of a Hub resource. */
-  name?: string | undefined;
+  /** Output only. A list of the URIs of all attached spokes. This field is deprecated and will not be included in future API versions. Call ListSpokes on each region instead. */
+  spokes?: StringList | undefined;
+  /** Time when the Hub was created. */
+  createTime?: string | undefined;
+  /** User-defined labels. */
+  labels?: StringMap | undefined;
   /** Short description of the hub resource. */
   description?: string | undefined;
   /** Output only. The current lifecycle state of this Hub. */
   state?: HubStateEnum | (string & {}) | undefined;
-  /** Output only. A list of the URIs of all attached spokes. This field is deprecated and will not be included in future API versions. Call ListSpokes on each region instead. */
-  spokes?: StringList | undefined;
-  /** User-defined labels. */
-  labels?: StringMap | undefined;
-  /** Time when the Hub was created. */
-  createTime?: string | undefined;
+  /** Immutable. The name of a Hub resource. */
+  name?: string | undefined;
   /** Time when the Hub was updated. */
   updateTime?: string | undefined;
   /** Output only. Google-generated UUID for this resource. This is unique across all Hub resources. If a Hub resource is deleted and another with the same name is created, it gets a different unique_id. */
@@ -158,37 +158,53 @@ export interface Hub {
 export interface CreateProjectsLocationsGlobalHubsRequest extends Hub {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Optional. Unique id for the Hub to create. */
   hubId?: string | undefined;
   /** Required. The parent resource's name of the Hub. */
   parent: string;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface GoogleRpcStatus {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: GoogleRpcStatus | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
 }
+export type InternalRangePeeringEnum =
+  | "PEERING_UNSPECIFIED"
+  | "FOR_SELF"
+  | "FOR_PEER"
+  | "NOT_SHARED";
+export type InternalRangeUsageEnum =
+  | "USAGE_UNSPECIFIED"
+  | "FOR_VPC"
+  | "EXTERNAL_TO_VPC"
+  | "FOR_MIGRATION";
+export type InternalRangeRangeStatusEnum =
+  | "RANGE_STATUS_UNSPECIFIED"
+  | "ACTIVE"
+  | "OBSOLETE"
+  | "CREATING"
+  | "DELETING";
 /** Specification for migration with source and target resource names. */
 export interface Migration {
   /** Immutable. Resource path of the target resource. The target project can be different, as in the cases when migrating to peer networks. For example: /projects/{project}/regions/{region}/subnetworks/{subnet} */
@@ -196,6 +212,14 @@ export interface Migration {
   /** Immutable. Resource path as an URI of the source resource, for example a subnet. The project for the source resource should match the project for the InternalRange. An example: /projects/{project}/regions/{region}/subnetworks/{subnet} */
   source?: string | undefined;
 }
+export type InternalRangeOverlapsItemEnum =
+  | "OVERLAP_UNSPECIFIED"
+  | "OVERLAP_ROUTE_RANGE"
+  | "OVERLAP_EXISTING_SUBNET_RANGE";
+export type InternalRangeOverlapsItemEnumList = Array<
+  InternalRangeOverlapsItemEnum | (string & {})
+>;
+export type InternalRangePurposeEnum = "PURPOSE_UNSPECIFIED" | "VPC_SUBNET" | "INTERNAL_ADDRESS";
 export type AllocationOptionsAllocationStrategyEnum =
   | "ALLOCATION_STRATEGY_UNSPECIFIED"
   | "RANDOM"
@@ -209,70 +233,46 @@ export interface AllocationOptions {
   /** Optional. Allocation strategy. Not setting this field when the allocation is requested means an implementation defined strategy is used. */
   allocationStrategy?: AllocationOptionsAllocationStrategyEnum | (string & {}) | undefined;
 }
-export type InternalRangeUsageEnum =
-  | "USAGE_UNSPECIFIED"
-  | "FOR_VPC"
-  | "EXTERNAL_TO_VPC"
-  | "FOR_MIGRATION";
-export type InternalRangePurposeEnum = "PURPOSE_UNSPECIFIED" | "VPC_SUBNET" | "INTERNAL_ADDRESS";
-export type InternalRangePeeringEnum =
-  | "PEERING_UNSPECIFIED"
-  | "FOR_SELF"
-  | "FOR_PEER"
-  | "NOT_SHARED";
-export type InternalRangeOverlapsItemEnum =
-  | "OVERLAP_UNSPECIFIED"
-  | "OVERLAP_ROUTE_RANGE"
-  | "OVERLAP_EXISTING_SUBNET_RANGE";
-export type InternalRangeOverlapsItemEnumList = Array<
-  InternalRangeOverlapsItemEnum | (string & {})
->;
-export type InternalRangeRangeStatusEnum =
-  | "RANGE_STATUS_UNSPECIFIED"
-  | "ACTIVE"
-  | "OBSOLETE"
-  | "CREATING"
-  | "DELETING";
 /** The internal range resource for IPAM operations within a VPC network. Used to represent a private address range along with behavioral characteristics of that range (its usage and peering behavior). Networking resources can link to this range if they are created as belonging to it. */
 export interface InternalRange {
-  /** Optional. IP range that this internal range defines. NOTE: IPv6 ranges are limited to usage=EXTERNAL_TO_VPC and peering=FOR_SELF. NOTE: For IPv6 Ranges this field is compulsory, i.e. the address range must be specified explicitly. */
-  ipCidrRange?: string | undefined;
-  /** Optional. Must be present if usage is set to FOR_MIGRATION. */
-  migration?: Migration | undefined;
-  /** Optional. Range auto-allocation options, may be set only when auto-allocation is selected by not setting ip_cidr_range (and setting prefix_length). */
-  allocationOptions?: AllocationOptions | undefined;
-  /** Optional. Can be set to narrow down or pick a different address space while searching for a free range. If not set, defaults to the ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"] address space (for auto-mode networks, the "10.0.0.0/9" range is used instead of "10.0.0.0/8"). This can be used to target the search in other rfc-1918 address spaces like "172.16.0.0/12" and "192.168.0.0/16" or non-rfc-1918 address spaces used in the VPC. */
-  targetCidrRange?: StringList | undefined;
-  /** Output only. Time when the internal range was created. */
-  createTime?: string | undefined;
-  /** Optional. The type of usage set for this internal range. */
-  usage?: InternalRangeUsageEnum | (string & {}) | undefined;
-  /** Output only. Time when the internal range was updated. */
-  updateTime?: string | undefined;
-  /** Optional. The purpose of this internal range. Defines the intended use of the range and any restrictions associated with it. If not specified, it defaults to VPC_SUBNET. */
-  purpose?: InternalRangePurposeEnum | (string & {}) | undefined;
-  /** Output only. The list of resources that refer to this internal range. Resources that use the internal range for their range allocation are referred to as users of the range. Other resources mark themselves as users while doing so by creating a reference to this internal range. Having a user, based on this reference, prevents deletion of the internal range that is referred to. Can be empty. */
-  users?: StringList | undefined;
-  /** Optional. User-defined labels. */
-  labels?: StringMap | undefined;
-  /** Optional. An alternative to ip_cidr_range. Can be set when trying to create an IPv4 reservation that automatically finds a free range of the given size. If both ip_cidr_range and prefix_length are set, there is an error if the range sizes do not match. Can also be used during updates to change the range size. NOTE: For IPv6 this field only works if ip_cidr_range is set as well, and both fields must match. In other words, with IPv6 this field only works as a redundant parameter. */
-  prefixLength?: number | undefined;
-  /** Optional. ExcludeCidrRanges flag. Specifies a set of CIDR blocks that allows exclusion of particular CIDR ranges from the auto-allocation process, without having to reserve these blocks */
-  excludeCidrRanges?: StringList | undefined;
-  /** Optional. The URL or resource ID of the network in which to reserve the internal range. The network cannot be deleted if there are any reserved internal ranges referring to it. Legacy networks are not supported. For example: https://www.googleapis.com/compute/v1/projects/{project}/locations/global/networks/{network} projects/{project}/locations/global/networks/{network} {network} */
-  network?: string | undefined;
-  /** Optional. The type of peering set for this internal range. */
-  peering?: InternalRangePeeringEnum | (string & {}) | undefined;
   /** Identifier. The name of an internal range. Format: projects/{project}/locations/{location}/internalRanges/{internal_range} See: https://google.aip.dev/122#fields-representing-resource-names */
   name?: string | undefined;
-  /** Optional. Types of resources that are allowed to overlap with the current internal range. */
-  overlaps?: InternalRangeOverlapsItemEnumList | undefined;
-  /** Optional. A description of this resource. */
-  description?: string | undefined;
+  /** Optional. The type of peering set for this internal range. */
+  peering?: InternalRangePeeringEnum | (string & {}) | undefined;
+  /** Optional. An alternative to ip_cidr_range. Can be set when trying to create an IPv4 reservation that automatically finds a free range of the given size. If both ip_cidr_range and prefix_length are set, there is an error if the range sizes do not match. Can also be used during updates to change the range size. NOTE: For IPv6 this field only works if ip_cidr_range is set as well, and both fields must match. In other words, with IPv6 this field only works as a redundant parameter. */
+  prefixLength?: number | undefined;
+  /** Optional. The URL or resource ID of the network in which to reserve the internal range. The network cannot be deleted if there are any reserved internal ranges referring to it. Legacy networks are not supported. For example: https://www.googleapis.com/compute/v1/projects/{project}/locations/global/networks/{network} projects/{project}/locations/global/networks/{network} {network} */
+  network?: string | undefined;
+  /** Optional. The type of usage set for this internal range. */
+  usage?: InternalRangeUsageEnum | (string & {}) | undefined;
+  /** Optional. Can be set to narrow down or pick a different address space while searching for a free range. If not set, defaults to the ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"] address space (for auto-mode networks, the "10.0.0.0/9" range is used instead of "10.0.0.0/8"). This can be used to target the search in other rfc-1918 address spaces like "172.16.0.0/12" and "192.168.0.0/16" or non-rfc-1918 address spaces used in the VPC. */
+  targetCidrRange?: StringList | undefined;
   /** Output only. Status of the Internal Range. */
   rangeStatus?: InternalRangeRangeStatusEnum | (string & {}) | undefined;
+  /** Optional. A description of this resource. */
+  description?: string | undefined;
+  /** Output only. Time when the internal range was created. */
+  createTime?: string | undefined;
   /** Optional. Immutable ranges cannot have their fields modified, except for labels and description. */
   immutable?: boolean | undefined;
+  /** Optional. ExcludeCidrRanges flag. Specifies a set of CIDR blocks that allows exclusion of particular CIDR ranges from the auto-allocation process, without having to reserve these blocks */
+  excludeCidrRanges?: StringList | undefined;
+  /** Optional. Must be present if usage is set to FOR_MIGRATION. */
+  migration?: Migration | undefined;
+  /** Optional. Types of resources that are allowed to overlap with the current internal range. */
+  overlaps?: InternalRangeOverlapsItemEnumList | undefined;
+  /** Optional. IP range that this internal range defines. NOTE: IPv6 ranges are limited to usage=EXTERNAL_TO_VPC and peering=FOR_SELF. NOTE: For IPv6 Ranges this field is compulsory, i.e. the address range must be specified explicitly. */
+  ipCidrRange?: string | undefined;
+  /** Optional. The purpose of this internal range. Defines the intended use of the range and any restrictions associated with it. If not specified, it defaults to VPC_SUBNET. */
+  purpose?: InternalRangePurposeEnum | (string & {}) | undefined;
+  /** Optional. User-defined labels. */
+  labels?: StringMap | undefined;
+  /** Output only. Time when the internal range was updated. */
+  updateTime?: string | undefined;
+  /** Output only. The list of resources that refer to this internal range. Resources that use the internal range for their range allocation are referred to as users of the range. Other resources mark themselves as users while doing so by creating a reference to this internal range. Having a user, based on this reference, prevents deletion of the internal range that is referred to. Can be empty. */
+  users?: StringList | undefined;
+  /** Optional. Range auto-allocation options, may be set only when auto-allocation is selected by not setting ip_cidr_range (and setting prefix_length). */
+  allocationOptions?: AllocationOptions | undefined;
 }
 export interface CreateProjectsLocationsInternalRangesRequest extends InternalRange {
   /** Selector specifying which fields to include in a partial response. */
@@ -286,11 +286,11 @@ export interface CreateProjectsLocationsInternalRangesRequest extends InternalRa
 }
 /** RouterAppliance represents a Router appliance which is specified by a VM URI and a NIC address. */
 export interface RouterApplianceInstance {
-  /** The URI of the virtual machine resource */
-  virtualMachine?: string | undefined;
+  networkInterface?: string | undefined;
   /** The IP address of the network interface to use for peering. */
   ipAddress?: string | undefined;
-  networkInterface?: string | undefined;
+  /** The URI of the virtual machine resource */
+  virtualMachine?: string | undefined;
 }
 export type RouterApplianceInstanceList = Array<RouterApplianceInstance>;
 export type SpokeStateEnum =
@@ -302,38 +302,38 @@ export type SpokeStateEnum =
   | "FAILED";
 /** A Spoke is an abstraction of a network attachment being attached to a Hub. A Spoke can be underlying a VPN tunnel, a VLAN (interconnect) attachment, a Router appliance, etc. */
 export interface Spoke {
-  /** The URIs of linked Router appliance resources */
-  linkedRouterApplianceInstances?: RouterApplianceInstanceList | undefined;
-  /** User-defined labels. */
-  labels?: StringMap | undefined;
-  /** The time when the Spoke was updated. */
-  updateTime?: string | undefined;
-  /** The resource URL of the hub resource that the spoke is attached to */
-  hub?: string | undefined;
-  /** The URIs of linked interconnect attachment resources */
-  linkedInterconnectAttachments?: StringList | undefined;
-  /** The URIs of linked VPN tunnel resources */
-  linkedVpnTunnels?: StringList | undefined;
-  /** Immutable. The name of a Spoke resource. */
-  name?: string | undefined;
-  /** Output only. Google-generated UUID for this resource. This is unique across all Spoke resources. If a Spoke resource is deleted and another with the same name is created, it gets a different unique_id. */
-  uniqueId?: string | undefined;
-  /** Short description of the spoke resource */
-  description?: string | undefined;
   /** The time when the Spoke was created. */
   createTime?: string | undefined;
+  /** The resource URL of the hub resource that the spoke is attached to */
+  hub?: string | undefined;
+  /** The URIs of linked VPN tunnel resources */
+  linkedVpnTunnels?: StringList | undefined;
+  /** The URIs of linked Router appliance resources */
+  linkedRouterApplianceInstances?: RouterApplianceInstanceList | undefined;
+  /** Short description of the spoke resource */
+  description?: string | undefined;
   /** Output only. The current lifecycle state of this Hub. */
   state?: SpokeStateEnum | (string & {}) | undefined;
+  /** The URIs of linked interconnect attachment resources */
+  linkedInterconnectAttachments?: StringList | undefined;
+  /** The time when the Spoke was updated. */
+  updateTime?: string | undefined;
+  /** User-defined labels. */
+  labels?: StringMap | undefined;
+  /** Output only. Google-generated UUID for this resource. This is unique across all Spoke resources. If a Spoke resource is deleted and another with the same name is created, it gets a different unique_id. */
+  uniqueId?: string | undefined;
+  /** Immutable. The name of a Spoke resource. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsSpokesRequest extends Spoke {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Unique id for the Spoke to create. */
+  spokeId?: string | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The parent's resource name of the Spoke. */
   parent: string;
-  /** Optional. Unique id for the Spoke to create. */
-  spokeId?: string | undefined;
 }
 export interface DeleteProjectsLocationsGlobalHubsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -368,21 +368,21 @@ export interface DeleteProjectsLocationsSpokesRequest {
 export interface GetIamPolicyProjectsLocationsGlobalHubsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
   /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
   description?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
@@ -401,18 +401,18 @@ export type AuditLogConfigLogTypeEnum =
   | "DATA_READ";
 /** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
 export interface AuditLogConfig {
-  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
-  exemptedMembers?: StringList | undefined;
   /** The log type that this config enables. */
   logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
+  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
+  exemptedMembers?: StringList | undefined;
 }
 export type AuditLogConfigList = Array<AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
 export interface AuditConfig {
-  /** The configuration for logging of each type of permission. */
-  auditLogConfigs?: AuditLogConfigList | undefined;
   /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
   service?: string | undefined;
+  /** The configuration for logging of each type of permission. */
+  auditLogConfigs?: AuditLogConfigList | undefined;
 }
 export type AuditConfigList = Array<AuditConfig>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
@@ -429,18 +429,18 @@ export interface Policy {
 export interface GetIamPolicyProjectsLocationsInternalRangesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export interface GetIamPolicyProjectsLocationsSpokesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export interface GetProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -450,16 +450,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
 }
 export interface GetProjectsLocationsGlobalHubsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -494,10 +494,10 @@ export interface ListProjectsLocationsRequest {
   name: string;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -510,24 +510,24 @@ export interface ListLocationsResponse {
 export interface ListProjectsLocationsGlobalHubsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A filter expression that filters the results listed in the response. */
-  filter?: string | undefined;
+  /** Required. The parent resource's name. */
+  parent: string;
   /** Sort the results by a certain order. */
   orderBy?: string | undefined;
   /** The maximum number of results per page that should be returned. */
   pageSize?: number | undefined;
   /** The page token. */
   pageToken?: string | undefined;
-  /** Required. The parent resource's name. */
-  parent: string;
+  /** A filter expression that filters the results listed in the response. */
+  filter?: string | undefined;
 }
 export type HubList = Array<Hub>;
 /** Response for HubService.ListHubs method. */
 export interface ListHubsResponse {
-  /** The next pagination token in the List response. It should be used as page_token for the following request. An empty value means no more result. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The next pagination token in the List response. It should be used as page_token for the following request. An empty value means no more result. */
+  nextPageToken?: string | undefined;
   /** Hubs to be returned. */
   hubs?: HubList | undefined;
 }
@@ -536,109 +536,109 @@ export interface ListProjectsLocationsInternalRangesRequest {
   fields?: string | undefined;
   /** A filter expression that filters the results listed in the response. */
   filter?: string | undefined;
-  /** The page token. */
-  pageToken?: string | undefined;
-  /** Sort the results by a certain order. */
-  orderBy?: string | undefined;
-  /** The maximum number of results per page that should be returned. */
-  pageSize?: number | undefined;
   /** Required. The parent resource's name. */
   parent: string;
+  /** The page token. */
+  pageToken?: string | undefined;
+  /** The maximum number of results per page that should be returned. */
+  pageSize?: number | undefined;
+  /** Sort the results by a certain order. */
+  orderBy?: string | undefined;
 }
 export type InternalRangeList = Array<InternalRange>;
 /** Response for InternalRange.ListInternalRanges */
 export interface ListInternalRangesResponse {
-  /** Internal range to be returned. */
-  internalRanges?: InternalRangeList | undefined;
   /** The next pagination token in the List response. It should be used as page_token for the following request. An empty value means no more result. */
   nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** Internal range to be returned. */
+  internalRanges?: InternalRangeList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** The standard list filter. */
   filter?: string | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleLongrunningOperationList = Array<GoogleLongrunningOperation>;
 /** The response message for Operations.ListOperations. */
 export interface GoogleLongrunningListOperationsResponse {
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: GoogleLongrunningOperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsSpokesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The page token. */
-  pageToken?: string | undefined;
-  /** A filter expression that filters the results listed in the response. */
-  filter?: string | undefined;
-  /** The maximum number of results per page that should be returned. */
-  pageSize?: number | undefined;
-  /** Sort the results by a certain order. */
-  orderBy?: string | undefined;
   /** Required. The parent's resource name. */
   parent: string;
+  /** The page token. */
+  pageToken?: string | undefined;
+  /** Sort the results by a certain order. */
+  orderBy?: string | undefined;
+  /** The maximum number of results per page that should be returned. */
+  pageSize?: number | undefined;
+  /** A filter expression that filters the results listed in the response. */
+  filter?: string | undefined;
 }
 export type SpokeList = Array<Spoke>;
 /** The response for HubService.ListSpokes. */
 export interface ListSpokesResponse {
-  /** The next pagination token in the List response. It should be used as page_token for the following request. An empty value means no more result. */
-  nextPageToken?: string | undefined;
   /** Spokes to be returned. */
   spokes?: SpokeList | undefined;
+  /** The next pagination token in the List response. It should be used as page_token for the following request. An empty value means no more result. */
+  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
 }
 export interface PatchProjectsLocationsGlobalHubsRequest extends Omit<Hub, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Immutable. The name of a Hub resource. */
   name: string;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Hub resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsInternalRangesRequest extends Omit<InternalRange, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Identifier. The name of an internal range. Format: projects/{project}/locations/{location}/internalRanges/{internal_range} See: https://google.aip.dev/122#fields-representing-resource-names */
   name: string;
   /** Optional. Field mask is used to specify the fields to be overwritten in the internal range resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsSpokesRequest extends Omit<Spoke, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Immutable. The name of a Spoke resource. */
+  name: string;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Spoke resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
-  /** Immutable. The name of a Spoke resource. */
-  name: string;
 }
 /** Request message for `SetIamPolicy` method. */
 export interface SetIamPolicyRequest {
-  /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
-  updateMask?: string | undefined;
   /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
   policy?: Policy | undefined;
+  /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
+  updateMask?: string | undefined;
 }
 export interface SetIamPolicyProjectsLocationsGlobalHubsRequest extends SetIamPolicyRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1377,8 +1377,8 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1394,10 +1394,10 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          location: S.optional(S.String),
           title: S.optional(S.String),
           description: S.optional(S.String),
           expression: S.optional(S.String),
-          location: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 1:
@@ -1413,8 +1413,8 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          exemptedMembers: S.optional(__S(256, __c32, 0)),
           logType: S.optional(S.String),
+          exemptedMembers: S.optional(__S(256, __c32, 0)),
         }),
       ).annotate({ identifier: "AuditLogConfig" });
     case 4:
@@ -1422,8 +1422,8 @@ function __c3(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          auditLogConfigs: S.optional(__S(28, __c3, 4)),
           service: S.optional(S.String),
+          auditLogConfigs: S.optional(__S(28, __c3, 4)),
         }),
       ).annotate({ identifier: "AuditConfig" });
     case 6:
@@ -1445,8 +1445,8 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1463,8 +1463,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1497,11 +1497,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          metadata: S.optional(__S(272, __c34, 0)),
-          labels: S.optional(__S(264, __c33, 0)),
-          locationId: S.optional(S.String),
           displayName: S.optional(S.String),
+          labels: S.optional(__S(264, __c33, 0)),
+          metadata: S.optional(__S(272, __c34, 0)),
+          locationId: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1583,8 +1583,8 @@ function __c12(j: number): any {
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           extraLocationTypes: S.optional(__S(256, __c32, 0).pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1610,11 +1610,11 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1628,8 +1628,8 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(256, __c32, 0)),
+          nextPageToken: S.optional(S.String),
           hubs: S.optional(__S(105, __c13, 1)),
         }),
       ).annotate({ identifier: "ListHubsResponse" });
@@ -1642,10 +1642,10 @@ function __c14(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1659,9 +1659,9 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          internalRanges: S.optional(__S(113, __c14, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(256, __c32, 0)),
+          internalRanges: S.optional(__S(113, __c14, 1)),
         }),
       ).annotate({ identifier: "ListInternalRangesResponse" });
   }
@@ -1672,11 +1672,11 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1690,9 +1690,9 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(256, __c32, 0)),
           operations: S.optional(__S(121, __c15, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(256, __c32, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningListOperationsResponse" });
   }
@@ -1703,11 +1703,11 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1721,8 +1721,8 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           spokes: S.optional(__S(129, __c16, 1)),
+          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(256, __c32, 0)),
         }),
       ).annotate({ identifier: "ListSpokesResponse" });
@@ -1736,9 +1736,9 @@ function __c17(j: number): any {
           __S(248, __c31, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1758,9 +1758,9 @@ function __c18(j: number): any {
           __S(299, __c37, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1780,9 +1780,9 @@ function __c19(j: number): any {
           __S(314, __c39, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1819,8 +1819,8 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateMask: S.optional(S.String),
           policy: S.optional(__S(31, __c3, 7)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetIamPolicyRequest" });
   }
@@ -1969,9 +1969,9 @@ function __c30(j: number): any {
           __S(248, __c31, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             hubId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1988,12 +1988,12 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          spokes: S.optional(__S(256, __c32, 0)),
+          createTime: S.optional(S.String),
+          labels: S.optional(__S(264, __c33, 0)),
           description: S.optional(S.String),
           state: S.optional(S.String),
-          spokes: S.optional(__S(256, __c32, 0)),
-          labels: S.optional(__S(264, __c33, 0)),
-          createTime: S.optional(S.String),
+          name: S.optional(S.String),
           updateTime: S.optional(S.String),
           uniqueId: S.optional(S.String),
         }),
@@ -2025,19 +2025,19 @@ function __c35(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(280, __c35, 0)),
           code: S.optional(S.Number),
           message: S.optional(S.String),
+          details: S.optional(__S(280, __c35, 0)),
         }),
       ).annotate({ identifier: "GoogleRpcStatus" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(272, __c34, 0)),
           metadata: S.optional(__S(272, __c34, 0)),
-          name: S.optional(S.String),
+          response: S.optional(__S(272, __c34, 0)),
           error: S.optional(__S(281, __c35, 1)),
           done: S.optional(S.Boolean),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -2074,36 +2074,36 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "Migration" });
     case 1:
+      return S.Array(S.String);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           firstAvailableRangesLookupSize: S.optional(S.Number),
           allocationStrategy: S.optional(S.String),
         }),
       ).annotate({ identifier: "AllocationOptions" });
-    case 2:
-      return S.Array(S.String);
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ipCidrRange: S.optional(S.String),
-          migration: S.optional(__S(296, __c37, 0)),
-          allocationOptions: S.optional(__S(297, __c37, 1)),
-          targetCidrRange: S.optional(__S(256, __c32, 0)),
-          createTime: S.optional(S.String),
-          usage: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          purpose: S.optional(S.String),
-          users: S.optional(__S(256, __c32, 0)),
-          labels: S.optional(__S(264, __c33, 0)),
-          prefixLength: S.optional(S.Number),
-          excludeCidrRanges: S.optional(__S(256, __c32, 0)),
-          network: S.optional(S.String),
-          peering: S.optional(S.String),
           name: S.optional(S.String),
-          overlaps: S.optional(__S(298, __c37, 2)),
-          description: S.optional(S.String),
+          peering: S.optional(S.String),
+          prefixLength: S.optional(S.Number),
+          network: S.optional(S.String),
+          usage: S.optional(S.String),
+          targetCidrRange: S.optional(__S(256, __c32, 0)),
           rangeStatus: S.optional(S.String),
+          description: S.optional(S.String),
+          createTime: S.optional(S.String),
           immutable: S.optional(S.Boolean),
+          excludeCidrRanges: S.optional(__S(256, __c32, 0)),
+          migration: S.optional(__S(296, __c37, 0)),
+          overlaps: S.optional(__S(297, __c37, 1)),
+          ipCidrRange: S.optional(S.String),
+          purpose: S.optional(S.String),
+          labels: S.optional(__S(264, __c33, 0)),
+          updateTime: S.optional(S.String),
+          users: S.optional(__S(256, __c32, 0)),
+          allocationOptions: S.optional(__S(298, __c37, 2)),
         }),
       ).annotate({ identifier: "InternalRange" });
   }
@@ -2116,9 +2116,9 @@ function __c38(j: number): any {
           __S(314, __c39, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            spokeId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            spokeId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2135,9 +2135,9 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          virtualMachine: S.optional(S.String),
-          ipAddress: S.optional(S.String),
           networkInterface: S.optional(S.String),
+          ipAddress: S.optional(S.String),
+          virtualMachine: S.optional(S.String),
         }),
       ).annotate({ identifier: "RouterApplianceInstance" });
     case 1:
@@ -2145,17 +2145,17 @@ function __c39(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          linkedRouterApplianceInstances: S.optional(__S(313, __c39, 1)),
-          labels: S.optional(__S(264, __c33, 0)),
-          updateTime: S.optional(S.String),
-          hub: S.optional(S.String),
-          linkedInterconnectAttachments: S.optional(__S(256, __c32, 0)),
-          linkedVpnTunnels: S.optional(__S(256, __c32, 0)),
-          name: S.optional(S.String),
-          uniqueId: S.optional(S.String),
-          description: S.optional(S.String),
           createTime: S.optional(S.String),
+          hub: S.optional(S.String),
+          linkedVpnTunnels: S.optional(__S(256, __c32, 0)),
+          linkedRouterApplianceInstances: S.optional(__S(313, __c39, 1)),
+          description: S.optional(S.String),
           state: S.optional(S.String),
+          linkedInterconnectAttachments: S.optional(__S(256, __c32, 0)),
+          updateTime: S.optional(S.String),
+          labels: S.optional(__S(264, __c33, 0)),
+          uniqueId: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Spoke" });
   }

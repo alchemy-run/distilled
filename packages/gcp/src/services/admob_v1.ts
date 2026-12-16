@@ -117,34 +117,43 @@ export class NotFound
 
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface Admob_Date {
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
   day?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
 }
 /** Specification of a single date range. Both dates are inclusive. */
 export interface DateRange {
-  /** End date of the date range, inclusive. Must be greater than or equal to the start date. */
-  endDate?: Admob_Date | undefined;
   /** Start date of the date range, inclusive. Must be less than or equal to the end date. */
   startDate?: Admob_Date | undefined;
+  /** End date of the date range, inclusive. Must be greater than or equal to the start date. */
+  endDate?: Admob_Date | undefined;
 }
 /** Localization settings for reports, such as currency and language. It affects how metrics are calculated. */
 export interface LocalizationSettings {
-  /** Language used for any localized text, such as some dimension value display labels. The language tag defined in the IETF BCP47. Defaults to 'en-US' if unspecified. */
-  languageCode?: string | undefined;
   /** Currency code of the earning related metrics, which is the 3-letter code defined in ISO 4217. The daily average rate is used for the currency conversion. Defaults to the account currency code if unspecified. */
   currencyCode?: string | undefined;
+  /** Language used for any localized text, such as some dimension value display labels. The language tag defined in the IETF BCP47. Defaults to 'en-US' if unspecified. */
+  languageCode?: string | undefined;
 }
-export type StringList_ = Array<string>;
-/** List of string values. */
-export interface StringList {
-  /** The string values. */
-  values?: StringList_ | undefined;
-}
-export type MediationReportSpecDimensionFilterDimensionEnum =
+export type MediationReportSpecSortConditionMetricEnum =
+  | "METRIC_UNSPECIFIED"
+  | "AD_REQUESTS"
+  | "CLICKS"
+  | "ESTIMATED_EARNINGS"
+  | "IMPRESSIONS"
+  | "IMPRESSION_CTR"
+  | "MATCHED_REQUESTS"
+  | "MATCH_RATE"
+  | "OBSERVED_ECPM"
+  | "AD_LOAD_LATENCY";
+export type MediationReportSpecSortConditionOrderEnum =
+  | "SORT_ORDER_UNSPECIFIED"
+  | "ASCENDING"
+  | "DESCENDING";
+export type MediationReportSpecSortConditionDimensionEnum =
   | "DIMENSION_UNSPECIFIED"
   | "DATE"
   | "MONTH"
@@ -161,14 +170,16 @@ export type MediationReportSpecDimensionFilterDimensionEnum =
   | "GMA_SDK_VERSION"
   | "APP_VERSION_NAME"
   | "SERVING_RESTRICTION";
-/** Describes which report rows to match based on their dimension values. */
-export interface MediationReportSpecDimensionFilter {
-  /** Matches a row if its value for the specified dimension is in one of the values specified in this condition. */
-  matchesAny?: StringList | undefined;
-  /** Applies the filter criterion to the specified dimension. */
-  dimension?: MediationReportSpecDimensionFilterDimensionEnum | (string & {}) | undefined;
+/** Sorting direction to be applied on a dimension or a metric. */
+export interface MediationReportSpecSortCondition {
+  /** Sort by the specified metric. */
+  metric?: MediationReportSpecSortConditionMetricEnum | (string & {}) | undefined;
+  /** Sorting order of the dimension or metric. */
+  order?: MediationReportSpecSortConditionOrderEnum | (string & {}) | undefined;
+  /** Sort by the specified dimension. */
+  dimension?: MediationReportSpecSortConditionDimensionEnum | (string & {}) | undefined;
 }
-export type MediationReportSpecDimensionFilterList = Array<MediationReportSpecDimensionFilter>;
+export type MediationReportSpecSortConditionList = Array<MediationReportSpecSortCondition>;
 export type MediationReportSpecDimensionsItemEnum =
   | "DIMENSION_UNSPECIFIED"
   | "DATE"
@@ -203,11 +214,7 @@ export type MediationReportSpecMetricsItemEnum =
 export type MediationReportSpecMetricsItemEnumList = Array<
   MediationReportSpecMetricsItemEnum | (string & {})
 >;
-export type MediationReportSpecSortConditionOrderEnum =
-  | "SORT_ORDER_UNSPECIFIED"
-  | "ASCENDING"
-  | "DESCENDING";
-export type MediationReportSpecSortConditionDimensionEnum =
+export type MediationReportSpecDimensionFilterDimensionEnum =
   | "DIMENSION_UNSPECIFIED"
   | "DATE"
   | "MONTH"
@@ -224,45 +231,38 @@ export type MediationReportSpecSortConditionDimensionEnum =
   | "GMA_SDK_VERSION"
   | "APP_VERSION_NAME"
   | "SERVING_RESTRICTION";
-export type MediationReportSpecSortConditionMetricEnum =
-  | "METRIC_UNSPECIFIED"
-  | "AD_REQUESTS"
-  | "CLICKS"
-  | "ESTIMATED_EARNINGS"
-  | "IMPRESSIONS"
-  | "IMPRESSION_CTR"
-  | "MATCHED_REQUESTS"
-  | "MATCH_RATE"
-  | "OBSERVED_ECPM"
-  | "AD_LOAD_LATENCY";
-/** Sorting direction to be applied on a dimension or a metric. */
-export interface MediationReportSpecSortCondition {
-  /** Sorting order of the dimension or metric. */
-  order?: MediationReportSpecSortConditionOrderEnum | (string & {}) | undefined;
-  /** Sort by the specified dimension. */
-  dimension?: MediationReportSpecSortConditionDimensionEnum | (string & {}) | undefined;
-  /** Sort by the specified metric. */
-  metric?: MediationReportSpecSortConditionMetricEnum | (string & {}) | undefined;
+export type StringList_ = Array<string>;
+/** List of string values. */
+export interface StringList {
+  /** The string values. */
+  values?: StringList_ | undefined;
 }
-export type MediationReportSpecSortConditionList = Array<MediationReportSpecSortCondition>;
+/** Describes which report rows to match based on their dimension values. */
+export interface MediationReportSpecDimensionFilter {
+  /** Applies the filter criterion to the specified dimension. */
+  dimension?: MediationReportSpecDimensionFilterDimensionEnum | (string & {}) | undefined;
+  /** Matches a row if its value for the specified dimension is in one of the values specified in this condition. */
+  matchesAny?: StringList | undefined;
+}
+export type MediationReportSpecDimensionFilterList = Array<MediationReportSpecDimensionFilter>;
 /** The specification for generating an AdMob Mediation report. For example, the specification to get observed ECPM sliced by ad source and app for the 'US' and 'CN' countries can look like the following example: { "date_range": { "start_date": {"year": 2021, "month": 9, "day": 1}, "end_date": {"year": 2021, "month": 9, "day": 30} }, "dimensions": ["AD_SOURCE", "APP", "COUNTRY"], "metrics": ["OBSERVED_ECPM"], "dimension_filters": [ { "dimension": "COUNTRY", "matches_any": {"values": [{"value": "US", "value": "CN"}]} } ], "sort_conditions": [ {"dimension":"APP", order: "ASCENDING"} ], "localization_settings": { "currency_code": "USD", "language_code": "en-US" } } For a better understanding, you can treat the preceding specification like the following pseudo SQL: SELECT AD_SOURCE, APP, COUNTRY, OBSERVED_ECPM FROM MEDIATION_REPORT WHERE DATE >= '2021-09-01' AND DATE <= '2021-09-30' AND COUNTRY IN ('US', 'CN') GROUP BY AD_SOURCE, APP, COUNTRY ORDER BY APP ASC; */
 export interface MediationReportSpec {
   /** The date range for which the report is generated. */
   dateRange?: DateRange | undefined;
-  /** A report time zone. Accepts an IANA TZ name values, such as "America/Los_Angeles." If no time zone is defined, the account default takes effect. Check default value by the get account action. **Warning:** The "America/Los_Angeles" is the only supported value at the moment. */
-  timeZone?: string | undefined;
   /** Localization settings of the report. */
   localizationSettings?: LocalizationSettings | undefined;
-  /** Describes which report rows to match based on their dimension values. */
-  dimensionFilters?: MediationReportSpecDimensionFilterList | undefined;
-  /** List of dimensions of the report. The value combination of these dimensions determines the row of the report. If no dimensions are specified, the report returns a single row of requested metrics for the entire account. */
-  dimensions?: MediationReportSpecDimensionsItemEnumList | undefined;
-  /** List of metrics of the report. A report must specify at least one metric. */
-  metrics?: MediationReportSpecMetricsItemEnumList | undefined;
   /** Maximum number of report data rows to return. If the value is not set, the API returns as many rows as possible, up to 100000. Acceptable values are 1-100000, inclusive. Values larger than 100000 return an error. */
   maxReportRows?: number | undefined;
   /** Describes the sorting of report rows. The order of the condition in the list defines its precedence; the earlier the condition, the higher its precedence. If no sort conditions are specified, the row ordering is undefined. */
   sortConditions?: MediationReportSpecSortConditionList | undefined;
+  /** A report time zone. Accepts an IANA TZ name values, such as "America/Los_Angeles." If no time zone is defined, the account default takes effect. Check default value by the get account action. **Warning:** The "America/Los_Angeles" is the only supported value at the moment. */
+  timeZone?: string | undefined;
+  /** List of dimensions of the report. The value combination of these dimensions determines the row of the report. If no dimensions are specified, the report returns a single row of requested metrics for the entire account. */
+  dimensions?: MediationReportSpecDimensionsItemEnumList | undefined;
+  /** List of metrics of the report. A report must specify at least one metric. */
+  metrics?: MediationReportSpecMetricsItemEnumList | undefined;
+  /** Describes which report rows to match based on their dimension values. */
+  dimensionFilters?: MediationReportSpecDimensionFilterList | undefined;
 }
 /** Request to generate an AdMob Mediation report. */
 export interface GenerateMediationReportRequest {
@@ -287,10 +287,10 @@ export type ReportRowDimensionValueMap = { [key: string]: ReportRowDimensionValu
 export interface ReportRowMetricValue {
   /** Metric integer value. */
   integerValue?: string | undefined;
-  /** Amount in micros. One million is equivalent to one unit. Currency value is in the unit (USD, EUR or other) specified by the request. For example, $6.50 whould be represented as 6500000 micros. */
-  microsValue?: string | undefined;
   /** Double precision (approximate) decimal values. Rates are from 0 to 1. */
   doubleValue?: number | undefined;
+  /** Amount in micros. One million is equivalent to one unit. Currency value is in the unit (USD, EUR or other) specified by the request. For example, $6.50 whould be represented as 6500000 micros. */
+  microsValue?: string | undefined;
 }
 export type ReportRowMetricValueMap = { [key: string]: ReportRowMetricValue | undefined };
 /** A row of the returning report. */
@@ -302,10 +302,10 @@ export interface ReportRow {
 }
 /** Groups data helps to treat the generated report. Always sent as a first message in the stream response. */
 export interface ReportHeader {
-  /** The report time zone. The value is a time-zone ID as specified by the CLDR project, for example, "America/Los_Angeles". */
-  reportingTimeZone?: string | undefined;
   /** The date range for which the report is generated. This is identical to the range specified in the report request. */
   dateRange?: DateRange | undefined;
+  /** The report time zone. The value is a time-zone ID as specified by the CLDR project, for example, "America/Los_Angeles". */
+  reportingTimeZone?: string | undefined;
   /** Localization settings of the report. This is identical to the settings in the report request. */
   localizationSettings?: LocalizationSettings | undefined;
 }
@@ -317,10 +317,10 @@ export type ReportWarningTypeEnum =
   | "REPORT_CURRENCY_NOT_ACCOUNT_CURRENCY";
 /** Warnings associated with generation of the report. */
 export interface ReportWarning {
-  /** Describes the details of the warning message, in English. */
-  description?: string | undefined;
   /** Type of the warning. */
   type?: ReportWarningTypeEnum | undefined;
+  /** Describes the details of the warning message, in English. */
+  description?: string | undefined;
 }
 export type ReportWarningList = Array<ReportWarning>;
 /** Groups data available after report generation, for example, warnings and row counts. Always sent as the last message in the stream response. */
@@ -339,49 +339,6 @@ export interface GenerateMediationReportResponse {
   /** Additional information about the generated report, such as warnings about the data. */
   footer?: ReportFooter | undefined;
 }
-export type NetworkReportSpecMetricsItemEnum =
-  | "METRIC_UNSPECIFIED"
-  | "AD_REQUESTS"
-  | "CLICKS"
-  | "ESTIMATED_EARNINGS"
-  | "IMPRESSIONS"
-  | "IMPRESSION_CTR"
-  | "IMPRESSION_RPM"
-  | "MATCHED_REQUESTS"
-  | "MATCH_RATE"
-  | "SHOW_RATE";
-export type NetworkReportSpecMetricsItemEnumList = Array<
-  NetworkReportSpecMetricsItemEnum | (string & {})
->;
-export type NetworkReportSpecDimensionsItemEnum =
-  | "DIMENSION_UNSPECIFIED"
-  | "DATE"
-  | "MONTH"
-  | "WEEK"
-  | "AD_UNIT"
-  | "APP"
-  | "AD_TYPE"
-  | "COUNTRY"
-  | "FORMAT"
-  | "PLATFORM"
-  | "MOBILE_OS_VERSION"
-  | "GMA_SDK_VERSION"
-  | "APP_VERSION_NAME"
-  | "SERVING_RESTRICTION";
-export type NetworkReportSpecDimensionsItemEnumList = Array<
-  NetworkReportSpecDimensionsItemEnum | (string & {})
->;
-export type NetworkReportSpecSortConditionMetricEnum =
-  | "METRIC_UNSPECIFIED"
-  | "AD_REQUESTS"
-  | "CLICKS"
-  | "ESTIMATED_EARNINGS"
-  | "IMPRESSIONS"
-  | "IMPRESSION_CTR"
-  | "IMPRESSION_RPM"
-  | "MATCHED_REQUESTS"
-  | "MATCH_RATE"
-  | "SHOW_RATE";
 export type NetworkReportSpecSortConditionDimensionEnum =
   | "DIMENSION_UNSPECIFIED"
   | "DATE"
@@ -401,16 +358,41 @@ export type NetworkReportSpecSortConditionOrderEnum =
   | "SORT_ORDER_UNSPECIFIED"
   | "ASCENDING"
   | "DESCENDING";
+export type NetworkReportSpecSortConditionMetricEnum =
+  | "METRIC_UNSPECIFIED"
+  | "AD_REQUESTS"
+  | "CLICKS"
+  | "ESTIMATED_EARNINGS"
+  | "IMPRESSIONS"
+  | "IMPRESSION_CTR"
+  | "IMPRESSION_RPM"
+  | "MATCHED_REQUESTS"
+  | "MATCH_RATE"
+  | "SHOW_RATE";
 /** Sorting direction to be applied on a dimension or a metric. */
 export interface NetworkReportSpecSortCondition {
-  /** Sort by the specified metric. */
-  metric?: NetworkReportSpecSortConditionMetricEnum | (string & {}) | undefined;
   /** Sort by the specified dimension. */
   dimension?: NetworkReportSpecSortConditionDimensionEnum | (string & {}) | undefined;
   /** Sorting order of the dimension or metric. */
   order?: NetworkReportSpecSortConditionOrderEnum | (string & {}) | undefined;
+  /** Sort by the specified metric. */
+  metric?: NetworkReportSpecSortConditionMetricEnum | (string & {}) | undefined;
 }
 export type NetworkReportSpecSortConditionList = Array<NetworkReportSpecSortCondition>;
+export type NetworkReportSpecMetricsItemEnum =
+  | "METRIC_UNSPECIFIED"
+  | "AD_REQUESTS"
+  | "CLICKS"
+  | "ESTIMATED_EARNINGS"
+  | "IMPRESSIONS"
+  | "IMPRESSION_CTR"
+  | "IMPRESSION_RPM"
+  | "MATCHED_REQUESTS"
+  | "MATCH_RATE"
+  | "SHOW_RATE";
+export type NetworkReportSpecMetricsItemEnumList = Array<
+  NetworkReportSpecMetricsItemEnum | (string & {})
+>;
 export type NetworkReportSpecDimensionFilterDimensionEnum =
   | "DIMENSION_UNSPECIFIED"
   | "DATE"
@@ -428,30 +410,48 @@ export type NetworkReportSpecDimensionFilterDimensionEnum =
   | "SERVING_RESTRICTION";
 /** Describes which report rows to match based on their dimension values. */
 export interface NetworkReportSpecDimensionFilter {
-  /** Matches a row if its value for the specified dimension is in one of the values specified in this condition. */
-  matchesAny?: StringList | undefined;
   /** Applies the filter criterion to the specified dimension. */
   dimension?: NetworkReportSpecDimensionFilterDimensionEnum | (string & {}) | undefined;
+  /** Matches a row if its value for the specified dimension is in one of the values specified in this condition. */
+  matchesAny?: StringList | undefined;
 }
 export type NetworkReportSpecDimensionFilterList = Array<NetworkReportSpecDimensionFilter>;
+export type NetworkReportSpecDimensionsItemEnum =
+  | "DIMENSION_UNSPECIFIED"
+  | "DATE"
+  | "MONTH"
+  | "WEEK"
+  | "AD_UNIT"
+  | "APP"
+  | "AD_TYPE"
+  | "COUNTRY"
+  | "FORMAT"
+  | "PLATFORM"
+  | "MOBILE_OS_VERSION"
+  | "GMA_SDK_VERSION"
+  | "APP_VERSION_NAME"
+  | "SERVING_RESTRICTION";
+export type NetworkReportSpecDimensionsItemEnumList = Array<
+  NetworkReportSpecDimensionsItemEnum | (string & {})
+>;
 /** The specification for generating an AdMob Network report. For example, the specification to get clicks and estimated earnings for only the 'US' and 'CN' countries can look like the following example: { 'date_range': { 'start_date': {'year': 2021, 'month': 9, 'day': 1}, 'end_date': {'year': 2021, 'month': 9, 'day': 30} }, 'dimensions': ['DATE', 'APP', 'COUNTRY'], 'metrics': ['CLICKS', 'ESTIMATED_EARNINGS'], 'dimension_filters': [ { 'dimension': 'COUNTRY', 'matches_any': {'values': [{'value': 'US', 'value': 'CN'}]} } ], 'sort_conditions': [ {'dimension':'APP', order: 'ASCENDING'}, {'metric':'CLICKS', order: 'DESCENDING'} ], 'localization_settings': { 'currency_code': 'USD', 'language_code': 'en-US' } } For a better understanding, you can treat the preceding specification like the following pseudo SQL: SELECT DATE, APP, COUNTRY, CLICKS, ESTIMATED_EARNINGS FROM NETWORK_REPORT WHERE DATE >= '2021-09-01' AND DATE <= '2021-09-30' AND COUNTRY IN ('US', 'CN') GROUP BY DATE, APP, COUNTRY ORDER BY APP ASC, CLICKS DESC; */
 export interface NetworkReportSpec {
-  /** The date range for which the report is generated. */
-  dateRange?: DateRange | undefined;
-  /** Maximum number of report data rows to return. If the value is not set, the API returns as many rows as possible, up to 100000. Acceptable values are 1-100000, inclusive. Values larger than 100000 return an error. */
-  maxReportRows?: number | undefined;
+  /** Describes the sorting of report rows. The order of the condition in the list defines its precedence; the earlier the condition, the higher its precedence. If no sort conditions are specified, the row ordering is undefined. */
+  sortConditions?: NetworkReportSpecSortConditionList | undefined;
   /** List of metrics of the report. A report must specify at least one metric. */
   metrics?: NetworkReportSpecMetricsItemEnumList | undefined;
+  /** A report time zone. Accepts an IANA TZ name values, such as "America/Los_Angeles." If no time zone is defined, the account default takes effect. Check default value by the get account action. **Warning:** The "America/Los_Angeles" is the only supported value at the moment. */
+  timeZone?: string | undefined;
+  /** The date range for which the report is generated. */
+  dateRange?: DateRange | undefined;
+  /** Describes which report rows to match based on their dimension values. */
+  dimensionFilters?: NetworkReportSpecDimensionFilterList | undefined;
+  /** Maximum number of report data rows to return. If the value is not set, the API returns as many rows as possible, up to 100000. Acceptable values are 1-100000, inclusive. Values larger than 100000 return an error. */
+  maxReportRows?: number | undefined;
   /** Localization settings of the report. */
   localizationSettings?: LocalizationSettings | undefined;
   /** List of dimensions of the report. The value combination of these dimensions determines the row of the report. If no dimensions are specified, the report returns a single row of requested metrics for the entire account. */
   dimensions?: NetworkReportSpecDimensionsItemEnumList | undefined;
-  /** Describes the sorting of report rows. The order of the condition in the list defines its precedence; the earlier the condition, the higher its precedence. If no sort conditions are specified, the row ordering is undefined. */
-  sortConditions?: NetworkReportSpecSortConditionList | undefined;
-  /** Describes which report rows to match based on their dimension values. */
-  dimensionFilters?: NetworkReportSpecDimensionFilterList | undefined;
-  /** A report time zone. Accepts an IANA TZ name values, such as "America/Los_Angeles." If no time zone is defined, the account default takes effect. Check default value by the get account action. **Warning:** The "America/Los_Angeles" is the only supported value at the moment. */
-  timeZone?: string | undefined;
 }
 /** Request to generate an AdMob Network report. */
 export interface GenerateNetworkReportRequest {
@@ -481,14 +481,14 @@ export interface GetAccountsRequest {
 }
 /** A publisher account contains information relevant to the use of this API, such as the time zone used for the reports. */
 export interface PublisherAccount {
-  /** Resource name of this account. Format is accounts/{publisher_id}. */
-  name?: string | undefined;
-  /** Currency code of the earning-related metrics, which is the 3-letter code defined in ISO 4217. The daily average rate is used for the currency conversion. */
-  currencyCode?: string | undefined;
   /** The unique ID by which this publisher account can be identified in the API requests (for example, pub-1234567890). */
   publisherId?: string | undefined;
   /** The time zone that is used in reports that are generated for this account. The value is a time-zone ID as specified by the CLDR project, for example, "America/Los_Angeles". */
   reportingTimeZone?: string | undefined;
+  /** Resource name of this account. Format is accounts/{publisher_id}. */
+  name?: string | undefined;
+  /** Currency code of the earning-related metrics, which is the 3-letter code defined in ISO 4217. The daily average rate is used for the currency conversion. */
+  currencyCode?: string | undefined;
 }
 export interface ListAccountsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -509,27 +509,27 @@ export interface ListPublisherAccountsResponse {
 export interface ListAccountsAdUnitsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The value returned by the last `ListAdUnitsResponse`; indicates that this is a continuation of a prior `ListAdUnits` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
   /** Required. Resource name of the account to list ad units for. Example: accounts/pub-9876543210987654 */
   parent: string;
   /** The maximum number of ad units to return. If unspecified or 0, at most 10,000 ad units will be returned. The maximum value is 20,000; values above 20,000 will be coerced to 20,000. */
   pageSize?: number | undefined;
+  /** The value returned by the last `ListAdUnitsResponse`; indicates that this is a continuation of a prior `ListAdUnits` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
 }
 /** Describes an AdMob ad unit. */
 export interface AdUnit {
   /** The display name of the ad unit as shown in the AdMob UI, which is provided by the user. The maximum length allowed is 80 characters. */
   displayName?: string | undefined;
-  /** Ad media type supported by this ad unit. Possible values as follows: "RICH_MEDIA" - Text, image, and other non-video media. "VIDEO" - Video media. */
-  adTypes?: StringList_ | undefined;
   /** The externally visible ID of the app this ad unit is associated with. Example: ca-app-pub-9876543210987654~0123456789 */
   appId?: string | undefined;
   /** AdFormat of the ad unit. Possible values are as follows: "APP_OPEN" - App Open ad format. "BANNER" - Banner ad format. "BANNER_INTERSTITIAL" - Legacy format that can be used as either banner or interstitial. This format can no longer be created but can be targeted by mediation groups. "INTERSTITIAL" - A full screen ad. Supported ad types are "RICH_MEDIA" and "VIDEO". "NATIVE" - Native ad format. "REWARDED" - An ad that, once viewed, gets a callback verifying the view so that a reward can be given to the user. Supported ad types are "RICH_MEDIA" (interactive) and video where video can not be excluded. "REWARDED_INTERSTITIAL" - Rewarded Interstitial ad format. Only supports video ad type. See https://support.google.com/admob/answer/9884467. */
   adFormat?: string | undefined;
-  /** Resource name for this ad unit. Format is accounts/{publisher_id}/adUnits/{ad_unit_id_fragment} Example: accounts/pub-9876543210987654/adUnits/0123456789 */
-  name?: string | undefined;
   /** The externally visible ID of the ad unit which can be used to integrate with AdMob. This is a read only property. Example: ca-app-pub-9876543210987654/0123456789 */
   adUnitId?: string | undefined;
+  /** Resource name for this ad unit. Format is accounts/{publisher_id}/adUnits/{ad_unit_id_fragment} Example: accounts/pub-9876543210987654/adUnits/0123456789 */
+  name?: string | undefined;
+  /** Ad media type supported by this ad unit. Possible values as follows: "RICH_MEDIA" - Text, image, and other non-video media. "VIDEO" - Video media. */
+  adTypes?: StringList_ | undefined;
 }
 export type AdUnitList = Array<AdUnit>;
 /** Response for the ad units list request. */
@@ -556,38 +556,38 @@ export interface AppLinkedAppInfo {
   /** The app store ID of the app; present if and only if the app is linked to an app store. If the app is added to the Google Play store, it will be the application ID of the app. For example: "com.example.myapp". See https://developer.android.com/studio/build/application-id. If the app is added to the Apple App Store, it will be app store ID. For example "105169111". Note that setting the app store id is considered an irreversible action. Once an app is linked, it cannot be unlinked. */
   appStoreId?: string | undefined;
 }
-export type AppAppApprovalStateEnum =
-  | "APP_APPROVAL_STATE_UNSPECIFIED"
-  | "ACTION_REQUIRED"
-  | "IN_REVIEW"
-  | "APPROVED";
 /** Information provided for manual apps which are not linked to an application store (Example: Google Play, App Store). */
 export interface AppManualAppInfo {
   /** The display name of the app as shown in the AdMob UI, which is provided by the user. The maximum length allowed is 80 characters. */
   displayName?: string | undefined;
 }
+export type AppAppApprovalStateEnum =
+  | "APP_APPROVAL_STATE_UNSPECIFIED"
+  | "ACTION_REQUIRED"
+  | "IN_REVIEW"
+  | "APPROVED";
 /** Describes an AdMob app for a specific platform (For example: Android or iOS). */
 export interface App {
-  /** Resource name for this app. Format is accounts/{publisher_id}/apps/{app_id_fragment} Example: accounts/pub-9876543210987654/apps/0123456789 */
-  name?: string | undefined;
   /** Immutable. The information for an app that is linked to an app store. This field is present if and only if the app is linked to an app store. */
   linkedAppInfo?: AppLinkedAppInfo | undefined;
-  /** Output only. The approval state for the app. The field is read-only. */
-  appApprovalState?: AppAppApprovalStateEnum | undefined;
   /** The externally visible ID of the app which can be used to integrate with AdMob. This is a read only property. Example: ca-app-pub-9876543210987654~0123456789 */
   appId?: string | undefined;
   /** Describes the platform of the app. Limited to "IOS" and "ANDROID". */
   platform?: string | undefined;
+  /** Resource name for this app. Format is accounts/{publisher_id}/apps/{app_id_fragment} Example: accounts/pub-9876543210987654/apps/0123456789 */
+  name?: string | undefined;
   /** The information for an app that is not linked to any app store. After an app is linked, this information is still retrivable. If no name is provided for the app upon creation, a placeholder name will be used. */
   manualAppInfo?: AppManualAppInfo | undefined;
+  /** Output only. The approval state for the app. The field is read-only. */
+  appApprovalState?: AppAppApprovalStateEnum | undefined;
 }
 export type AppList = Array<App>;
 /** Response for the apps list request. */
 export interface ListAppsResponse {
-  /** The resulting apps for the requested account. */
-  apps?: AppList | undefined;
   /** If not empty, indicates that there may be more apps for the request; this value should be passed in a new `ListAppsRequest`. */
   nextPageToken?: string | undefined;
+  /** The resulting apps for the requested account. */
+  apps?: AppList | undefined;
 }
 export type GenerateAccountsMediationReportError =
   | NotFound
@@ -719,9 +719,9 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          metric: S.optional(S.String),
           order: S.optional(S.String),
           dimension: S.optional(S.String),
-          metric: S.optional(S.String),
         }),
       ).annotate({ identifier: "MediationReportSpecSortCondition" });
     case 1:
@@ -730,13 +730,13 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dateRange: S.optional(__S(17, __c1, 1)),
-          timeZone: S.optional(S.String),
           localizationSettings: S.optional(__S(18, __c1, 2)),
-          dimensionFilters: S.optional(__S(21, __c1, 5)),
-          dimensions: S.optional(__S(22, __c1, 6)),
-          metrics: S.optional(__S(22, __c1, 6)),
           maxReportRows: S.optional(S.Number),
           sortConditions: S.optional(__S(1, __c0, 1)),
+          timeZone: S.optional(S.String),
+          dimensions: S.optional(__S(19, __c1, 3)),
+          metrics: S.optional(__S(19, __c1, 3)),
+          dimensionFilters: S.optional(__S(22, __c1, 6)),
         }),
       ).annotate({ identifier: "MediationReportSpec" });
     case 3:
@@ -776,42 +776,42 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          month: S.optional(S.Number),
-          year: S.optional(S.Number),
           day: S.optional(S.Number),
+          year: S.optional(S.Number),
+          month: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Admob_Date" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          endDate: S.optional(__S(16, __c1, 0)),
           startDate: S.optional(__S(16, __c1, 0)),
+          endDate: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "DateRange" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          languageCode: S.optional(S.String),
           currencyCode: S.optional(S.String),
+          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "LocalizationSettings" });
     case 3:
+      return S.Array(S.String);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           values: S.optional(__S(32, __c2, 0)),
         }),
       ).annotate({ identifier: "StringList" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          matchesAny: S.optional(__S(19, __c1, 3)),
           dimension: S.optional(S.String),
+          matchesAny: S.optional(__S(20, __c1, 4)),
         }),
       ).annotate({ identifier: "MediationReportSpecDimensionFilter" });
-    case 5:
-      return S.Array(__S(20, __c1, 4));
     case 6:
-      return S.Array(S.String);
+      return S.Array(__S(21, __c1, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -825,8 +825,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           integerValue: S.optional(S.String),
-          microsValue: S.optional(S.String),
           doubleValue: S.optional(S.Number),
+          microsValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportRowMetricValue" });
     case 10:
@@ -841,16 +841,16 @@ function __c1(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          reportingTimeZone: S.optional(S.String),
           dateRange: S.optional(__S(17, __c1, 1)),
+          reportingTimeZone: S.optional(S.String),
           localizationSettings: S.optional(__S(18, __c1, 2)),
         }),
       ).annotate({ identifier: "ReportHeader" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
           type: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportWarning" });
     case 14:
@@ -875,9 +875,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metric: S.optional(S.String),
           dimension: S.optional(S.String),
           order: S.optional(S.String),
+          metric: S.optional(S.String),
         }),
       ).annotate({ identifier: "NetworkReportSpecSortCondition" });
     case 1:
@@ -885,14 +885,14 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dateRange: S.optional(__S(17, __c1, 1)),
-          maxReportRows: S.optional(S.Number),
-          metrics: S.optional(__S(22, __c1, 6)),
-          localizationSettings: S.optional(__S(18, __c1, 2)),
-          dimensions: S.optional(__S(22, __c1, 6)),
           sortConditions: S.optional(__S(49, __c3, 1)),
-          dimensionFilters: S.optional(__S(21, __c1, 5)),
+          metrics: S.optional(__S(19, __c1, 3)),
           timeZone: S.optional(S.String),
+          dateRange: S.optional(__S(17, __c1, 1)),
+          dimensionFilters: S.optional(__S(22, __c1, 6)),
+          maxReportRows: S.optional(S.Number),
+          localizationSettings: S.optional(__S(18, __c1, 2)),
+          dimensions: S.optional(__S(19, __c1, 3)),
         }),
       ).annotate({ identifier: "NetworkReportSpec" });
     case 3:
@@ -945,10 +945,10 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          currencyCode: S.optional(S.String),
           publisherId: S.optional(S.String),
           reportingTimeZone: S.optional(S.String),
+          name: S.optional(S.String),
+          currencyCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "PublisherAccount" });
   }
@@ -982,9 +982,9 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -997,11 +997,11 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          adTypes: S.optional(__S(32, __c2, 0)),
           appId: S.optional(S.String),
           adFormat: S.optional(S.String),
-          name: S.optional(S.String),
           adUnitId: S.optional(S.String),
+          name: S.optional(S.String),
+          adTypes: S.optional(__S(32, __c2, 0)),
         }),
       ).annotate({ identifier: "AdUnit" });
     case 2:
@@ -1048,12 +1048,12 @@ function __c8(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           linkedAppInfo: S.optional(__S(129, __c8, 1)),
-          appApprovalState: S.optional(S.String),
           appId: S.optional(S.String),
           platform: S.optional(S.String),
+          name: S.optional(S.String),
           manualAppInfo: S.optional(__S(130, __c8, 2)),
+          appApprovalState: S.optional(S.String),
         }),
       ).annotate({ identifier: "App" });
     case 4:
@@ -1061,8 +1061,8 @@ function __c8(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          apps: S.optional(__S(132, __c8, 4)),
           nextPageToken: S.optional(S.String),
+          apps: S.optional(__S(132, __c8, 4)),
         }),
       ).annotate({ identifier: "ListAppsResponse" });
   }
