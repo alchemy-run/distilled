@@ -1,0 +1,133 @@
+{
+  "description": "Page the Jira Software list operations (https://developer.atlassian.com/cloud/jira/software/rest/intro/#pagination); the spec marks none. Board, quick filter and sprint lists take `startAt`/`maxResults` and return `startAt`, `maxResults`, `total` and `isLast` beside `values`; src/pagination.ts advances `startAt` by the items received and stops on `isLast`, `total` or an empty page. The `/rest/software/1.0/...` issue lists (backlog, board, sprint and epic issues) take `nextPageToken`/`maxResults` and return `nextPageToken`, absent on the last page, beside `issues`. All read off the spec's own parameter and response schemas; `getAllSprints` reads the response `patches/software/sprint-responses.json` adds. Left out: `getEpics`, `getProjects` and `getAllVersions`, whose responses the spec gives no schema.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira.software#GetAllBoards/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "startAt",
+        "outputToken": "total",
+        "items": "values",
+        "pageSize": "maxResults"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira.software#GetBoardByFilterId/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "startAt",
+        "outputToken": "total",
+        "items": "values",
+        "pageSize": "maxResults"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira.software#GetAllQuickFilters/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "startAt",
+        "outputToken": "total",
+        "items": "values",
+        "pageSize": "maxResults"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira.software#GetAllSprints/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "startAt",
+        "outputToken": "total",
+        "items": "values",
+        "pageSize": "maxResults"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira.software#GetIssuesForBacklogJSIS/traits/smithy.api#paginated",
+      "value": {
+        "mode": "token",
+        "inputToken": "nextPageToken",
+        "outputToken": "nextPageToken",
+        "items": "issues",
+        "pageSize": "maxResults"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira.software#GetIssuesWithoutEpicForBoardJSIS/traits/smithy.api#paginated",
+      "value": {
+        "mode": "token",
+        "inputToken": "nextPageToken",
+        "outputToken": "nextPageToken",
+        "items": "issues",
+        "pageSize": "maxResults"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira.software#GetBoardIssuesForEpicJSIS/traits/smithy.api#paginated",
+      "value": {
+        "mode": "token",
+        "inputToken": "nextPageToken",
+        "outputToken": "nextPageToken",
+        "items": "issues",
+        "pageSize": "maxResults"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira.software#GetIssuesForBoardJSIS/traits/smithy.api#paginated",
+      "value": {
+        "mode": "token",
+        "inputToken": "nextPageToken",
+        "outputToken": "nextPageToken",
+        "items": "issues",
+        "pageSize": "maxResults"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira.software#GetBoardIssuesForSprintJSIS/traits/smithy.api#paginated",
+      "value": {
+        "mode": "token",
+        "inputToken": "nextPageToken",
+        "outputToken": "nextPageToken",
+        "items": "issues",
+        "pageSize": "maxResults"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira.software#GetIssuesWithoutEpicJSIS/traits/smithy.api#paginated",
+      "value": {
+        "mode": "token",
+        "inputToken": "nextPageToken",
+        "outputToken": "nextPageToken",
+        "items": "issues",
+        "pageSize": "maxResults"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira.software#GetIssuesForEpicJSIS/traits/smithy.api#paginated",
+      "value": {
+        "mode": "token",
+        "inputToken": "nextPageToken",
+        "outputToken": "nextPageToken",
+        "items": "issues",
+        "pageSize": "maxResults"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira.software#GetIssuesForSprintJSIS/traits/smithy.api#paginated",
+      "value": {
+        "mode": "token",
+        "inputToken": "nextPageToken",
+        "outputToken": "nextPageToken",
+        "items": "issues",
+        "pageSize": "maxResults"
+      }
+    }
+  ]
+}
