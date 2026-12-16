@@ -116,129 +116,10 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** Connection properties specific to Cloud Spanner. */
-export interface CloudSpannerProperties {
-  /** Allows setting max parallelism per query when executing on Spanner independent compute resources. If unspecified, default values of parallelism are chosen that are dependent on the Cloud Spanner instance configuration. REQUIRES: `use_parallelism` must be set. REQUIRES: `use_data_boost` must be set. */
-  maxParallelism?: number | undefined;
-  /** If parallelism should be used when reading from Cloud Spanner */
-  useParallelism?: boolean | undefined;
-  /** Cloud Spanner database in the form `project/instance/database' */
-  database?: string | undefined;
-  /** If set, the request will be executed via Spanner independent compute resources. REQUIRES: `use_parallelism` must be set. */
-  useDataBoost?: boolean | undefined;
-  /** Deprecated: prefer use_data_boost instead. If the serverless analytics service should be used to read data from Cloud Spanner. Note: `use_parallelism` must be set when using serverless analytics. */
-  useServerlessAnalytics?: boolean | undefined;
-  /** Optional. Cloud Spanner database role for fine-grained access control. The Cloud Spanner admin should have provisioned the database role with appropriate permissions, such as `SELECT` and `INSERT`. Other users should only use roles provided by their Cloud Spanner admins. For more details, see [About fine-grained access control] (https://cloud.google.com/spanner/docs/fgac-about). REQUIRES: The database role name must start with a letter, and can only contain letters, numbers, and underscores. */
-  databaseRole?: string | undefined;
-}
-/** Authentication method for Amazon Web Services (AWS) that uses Google owned Google service account to assume into customer's AWS IAM Role. */
-export interface AwsAccessRole {
-  /** The user's AWS IAM Role that trusts the Google-owned AWS IAM user Connection. */
-  iamRoleId?: string | undefined;
-  /** A unique Google-owned and Google-generated identity for the Connection. This identity will be used to access the user's AWS IAM Role. */
-  identity?: string | undefined;
-  /** Output only. The email address of the Google-owned service account that represents the connection's identity. Grant IAM roles to this service account, for example, to let the connection resolve the Service Directory service in `AwsProperties.service_directory_service`. */
-  serviceAccountId?: string | undefined;
-}
-/** Options for caching cross-cloud data and metadata files. */
-export interface CrossCloudCacheOptions {
-  /** Optional. Whether cross-cloud caching is enabled. This only affects queries through BigQuery. If this value is `true`, read data and metadata are stored in a cache, which can increase performance and decrease network egress costs for cross-cloud queries. If this value is `false`, cross-cloud caching is disabled. */
-  enabled?: boolean | undefined;
-}
-/** Connection properties specific to Amazon Web Services (AWS). */
-export interface AwsProperties {
-  /** Optional. The Service Directory resource name for routing traffic to AWS over a private network connection through Cross-Cloud Interconnect, in the format `projects/{project_id}/locations/{location}/namespaces/{namespace_id}/services/{service_id}`. If both this field and `s3_service_directory_service` are set, this field takes precedence. */
-  serviceDirectoryService?: string | undefined;
-  /** Authentication using Google owned service account to assume into customer's AWS IAM Role. */
-  accessRole?: AwsAccessRole | undefined;
-  /** Optional. Configuration options for cross-cloud caching of data and metadata files. */
-  crossCloudCacheOptions?: CrossCloudCacheOptions | undefined;
-}
-/** Configuration of the Dataproc Metastore Service. */
-export interface MetastoreServiceConfig {
-  /** Optional. Resource name of an existing Dataproc Metastore service. Example: * `projects/[project_id]/locations/[region]/services/[service_id]` */
-  metastoreService?: string | undefined;
-}
-/** Configuration of the Spark History Server. */
-export interface SparkHistoryServerConfig {
-  /** Optional. Resource name of an existing Dataproc Cluster to act as a Spark History Server for the connection. Example: * `projects/[project_id]/regions/[region]/clusters/[cluster_name]` */
-  dataprocCluster?: string | undefined;
-}
-/** Container for connection properties to execute stored procedures for Apache Spark. */
-export interface SparkProperties {
-  /** Optional. Dataproc Metastore Service configuration for the connection. */
-  metastoreServiceConfig?: MetastoreServiceConfig | undefined;
-  /** Output only. The account ID of the service created for the purpose of this connection. The service account does not have any permissions associated with it when it is created. After creation, customers delegate permissions to the service account. When the connection is used in the context of a stored procedure for Apache Spark in BigQuery, the service account is used to connect to the desired resources in Google Cloud. The account ID is in the form of: bqcx--@gcp-sa-bigquery-consp.iam.gserviceaccount.com */
-  serviceAccountId?: string | undefined;
-  /** Optional. Spark History Server configuration for the connection. */
-  sparkHistoryServerConfig?: SparkHistoryServerConfig | undefined;
-}
-/** Container for connection properties specific to Azure. */
-export interface AzureProperties {
-  /** The id of customer's directory that host the data. */
-  customerTenantId?: string | undefined;
-  /** Output only. The client id of the Azure Active Directory Application. */
-  clientId?: string | undefined;
-  /** The URL user will be redirected to after granting consent during connection setup. */
-  redirectUri?: string | undefined;
-  /** Output only. The object id of the Azure Active Directory Application. */
-  objectId?: string | undefined;
-  /** Output only. A unique Google-owned and Google-generated identity for the Connection. This identity will be used to access the user's Azure Active Directory Application. */
-  identity?: string | undefined;
-  /** Output only. The name of the Azure Active Directory Application. */
-  application?: string | undefined;
-  /** Optional. Configuration options for cross-cloud caching of data and metadata files. */
-  crossCloudCacheOptions?: CrossCloudCacheOptions | undefined;
-  /** The client ID of the user's Azure Active Directory Application used for a federated connection. */
-  federatedApplicationClientId?: string | undefined;
-  /** Optional. The service directory resource name for routing traffic over a private network connection through Cross-Cloud Interconnect, in the format `projects/{project_id}/locations/{location}/namespaces/{namespace_id}/services/{service_id}`. */
-  serviceDirectoryService?: string | undefined;
-  /** Output only. The email address of the Google-owned service account that represents the connection's identity. Grant IAM roles to this service account, for example, to let the connection resolve the Service Directory service in `AzureProperties.service_directory_service`. */
-  serviceAccountId?: string | undefined;
-}
-/** Container for connection properties for delegation of access to GCP resources. */
-export interface CloudResourceProperties {
-  /** Output only. The account ID of the service created for the purpose of this connection. The service account does not have any permissions associated with it when it is created. After creation, customers delegate permissions to the service account. When the connection is used in the context of an operation in BigQuery, the service account will be used to connect to the desired resources in GCP. The account ID is in the form of: @gcp-sa-bigquery-cloudresource.iam.gserviceaccount.com */
-  serviceAccountId?: string | undefined;
-}
-/** Credential info for the Cloud SQL. */
-export interface CloudSqlCredential {
-  /** The username for the credential. */
-  username?: string | undefined;
-  /** The password for the credential. */
-  password?: Redacted.Redacted<string> | undefined;
-}
-export type CloudSqlPropertiesTypeEnum = "DATABASE_TYPE_UNSPECIFIED" | "POSTGRES" | "MYSQL";
-/** Connection properties specific to the Cloud SQL. */
-export interface CloudSqlProperties {
-  /** Input only. Cloud SQL credential. */
-  credential?: CloudSqlCredential | undefined;
-  /** Type of the Cloud SQL database. */
-  type?: CloudSqlPropertiesTypeEnum | (string & {}) | undefined;
-  /** Cloud SQL instance ID in the form `project:location:instance`. */
-  instanceId?: string | undefined;
-  /** Output only. The account ID of the service used for the purpose of this connection. When the connection is used in the context of an operation in BigQuery, this service account will serve as the identity being used for connecting to the CloudSQL instance specified in this connection. */
-  serviceAccountId?: string | undefined;
-  /** Database name. */
-  database?: string | undefined;
-}
-/** Connection properties specific to Salesforce DataCloud. This is intended for use only by Salesforce partner projects. */
-export interface SalesforceDataCloudProperties {
-  /** The URL to the user's Salesforce DataCloud instance. */
-  instanceUri?: string | undefined;
-  /** Optional. Configuration options for cross-cloud caching of data and metadata files. */
-  crossCloudCacheOptions?: CrossCloudCacheOptions | undefined;
-  /** Output only. A unique Google-owned and Google-generated service account identity for the connection. */
-  identity?: string | undefined;
-  /** The ID of the user's Salesforce tenant. */
-  tenantId?: string | undefined;
-}
-/** Data Asset - a resource within instance of the system, reachable under specified endpoint. For example a database name in a SQL DB. */
-export interface ConnectorConfigurationAsset {
-  /** Full Google Cloud resource name - https://cloud.google.com/apis/design/resource_names#full_resource_name. Example: `//library.googleapis.com/shelves/shelf1/books/book2` */
-  googleCloudResource?: string | undefined;
-  /** Name of the database. */
-  database?: string | undefined;
+/** Remote endpoint specification. */
+export interface ConnectorConfigurationEndpoint {
+  /** Host and port in a format of `hostname:port` as defined in https://www.ietf.org/rfc/rfc3986.html#section-3.2.2 and https://www.ietf.org/rfc/rfc3986.html#section-3.2.3. */
+  hostPort?: string | undefined;
 }
 /** Private Service Connect configuration. */
 export interface ConnectorConfigurationPrivateServiceConnect {
@@ -258,6 +139,22 @@ export interface ConnectorConfigurationSecret {
   /** Output only. Indicates type of secret. Can be used to check type of stored secret value even if it's `INPUT_ONLY`. */
   secretType?: ConnectorConfigurationSecretSecretTypeEnum | (string & {}) | undefined;
 }
+/** Represents a value for a connector parameter. */
+export interface ConnectorConfigurationParameterValue {
+  /** A secret parameter value. Allowed only for Authentication parameters. */
+  secretValue?: ConnectorConfigurationSecret | undefined;
+  /** An int32 parameter value. */
+  int32Value?: number | undefined;
+  /** A boolean parameter value. */
+  boolValue?: boolean | undefined;
+  /** A double parameter value. */
+  doubleValue?: number | undefined;
+  /** A string parameter value. */
+  stringValue?: string | undefined;
+}
+export type ConnectorConfigurationParameterValueMap = {
+  [key: string]: ConnectorConfigurationParameterValue | undefined;
+};
 /** Username and Password authentication. */
 export interface ConnectorConfigurationUsernamePassword {
   /** Required. Username. */
@@ -265,30 +162,21 @@ export interface ConnectorConfigurationUsernamePassword {
   /** Required. Password. */
   password?: ConnectorConfigurationSecret | undefined;
 }
-/** Represents a value for a connector parameter. */
-export interface ConnectorConfigurationParameterValue {
-  /** A boolean parameter value. */
-  boolValue?: boolean | undefined;
-  /** An int32 parameter value. */
-  int32Value?: number | undefined;
-  /** A string parameter value. */
-  stringValue?: string | undefined;
-  /** A double parameter value. */
-  doubleValue?: number | undefined;
-  /** A secret parameter value. Allowed only for Authentication parameters. */
-  secretValue?: ConnectorConfigurationSecret | undefined;
-}
-export type ConnectorConfigurationParameterValueMap = {
-  [key: string]: ConnectorConfigurationParameterValue | undefined;
-};
 /** Client authentication. */
 export interface ConnectorConfigurationAuthentication {
-  /** Username/password authentication. */
-  usernamePassword?: ConnectorConfigurationUsernamePassword | undefined;
   /** Output only. Google-managed service account associated with this connection, e.g., `service-{project_number}@gcp-sa-bigqueryconnection.iam.gserviceaccount.com`. BigQuery jobs using this connection will act as `service_account` identity while connecting to the datasource. */
   serviceAccount?: string | undefined;
   /** Optional. A map of name-value pairs for connector-specific parameters. These extra configuration parameters aren't standardized in the configuration sections. To update a single parameter value, call ConnectionService.UpdateConnection with `update_mask` set to `configuration.parameters.parameter_id`. If ``parameter_id`` doesn't fit the `[a-zA-Z0-9_]+` pattern, ``parameter_id`` should be escaped with backticks--for example, ``configuration.parameters.`parameter id` ``. */
   parameters?: ConnectorConfigurationParameterValueMap | undefined;
+  /** Username/password authentication. */
+  usernamePassword?: ConnectorConfigurationUsernamePassword | undefined;
+}
+/** Data Asset - a resource within instance of the system, reachable under specified endpoint. For example a database name in a SQL DB. */
+export interface ConnectorConfigurationAsset {
+  /** Full Google Cloud resource name - https://cloud.google.com/apis/design/resource_names#full_resource_name. Example: `//library.googleapis.com/shelves/shelf1/books/book2` */
+  googleCloudResource?: string | undefined;
+  /** Name of the database. */
+  database?: string | undefined;
 }
 export type ConnectorConfigurationTlsModeEnum =
   | "MODE_UNSPECIFIED"
@@ -296,84 +184,239 @@ export type ConnectorConfigurationTlsModeEnum =
   | "ENCRYPT_VERIFY_NONE"
   | "ENCRYPT_VERIFY_CA"
   | "ENCRYPT_VERIFY_CA_AND_HOST";
+/** Web PKI. */
+export interface ConnectorConfigurationTlsWebPki {}
 /** Private PKI. */
 export interface ConnectorConfigurationTlsPrivatePki {
   /** Optional. a PEM-encoded list of certificates to trust */
   trustedCertificatesPem?: string | undefined;
 }
-/** Web PKI. */
-export interface ConnectorConfigurationTlsWebPki {}
 /** TLS configuration options. */
 export interface ConnectorConfigurationTls {
   /** Optional. The mode of TLS configuration. */
   mode?: ConnectorConfigurationTlsModeEnum | (string & {}) | undefined;
-  /** Optional. Private PKI. */
-  privatePki?: ConnectorConfigurationTlsPrivatePki | undefined;
   /** Optional. Web PKI. */
   webPki?: ConnectorConfigurationTlsWebPki | undefined;
-}
-/** Remote endpoint specification. */
-export interface ConnectorConfigurationEndpoint {
-  /** Host and port in a format of `hostname:port` as defined in https://www.ietf.org/rfc/rfc3986.html#section-3.2.2 and https://www.ietf.org/rfc/rfc3986.html#section-3.2.3. */
-  hostPort?: string | undefined;
+  /** Optional. Private PKI. */
+  privatePki?: ConnectorConfigurationTlsPrivatePki | undefined;
 }
 /** Represents concrete parameter values for Connector Configuration. */
 export interface ConnectorConfiguration {
-  /** Data asset. */
-  asset?: ConnectorConfigurationAsset | undefined;
+  /** Specifies how to reach the remote system this connection is pointing to. */
+  endpoint?: ConnectorConfigurationEndpoint | undefined;
   /** Networking configuration. */
   network?: ConnectorConfigurationNetwork | undefined;
   /** Client authentication. */
   authentication?: ConnectorConfigurationAuthentication | undefined;
-  /** Optional. A map of name-value pairs for connector-specific parameters. These extra configuration parameters aren't standardized in the configuration sections. To update a single parameter value, call ConnectionService.UpdateConnection with `update_mask` set to `configuration.parameters.parameter_id`. If ``parameter_id`` doesn't fit the `[a-zA-Z0-9_]+` pattern, ``parameter_id`` should be escaped with backticks--for example, ``configuration.parameters.`parameter id` ``. */
-  parameters?: ConnectorConfigurationParameterValueMap | undefined;
-  /** Optional. TLS configuration options. */
-  tls?: ConnectorConfigurationTls | undefined;
-  /** Specifies how to reach the remote system this connection is pointing to. */
-  endpoint?: ConnectorConfigurationEndpoint | undefined;
   /** Required. Immutable. The ID of the Connector these parameters are configured for. */
   connectorId?: string | undefined;
+  /** Data asset. */
+  asset?: ConnectorConfigurationAsset | undefined;
+  /** Optional. TLS configuration options. */
+  tls?: ConnectorConfigurationTls | undefined;
+  /** Optional. A map of name-value pairs for connector-specific parameters. These extra configuration parameters aren't standardized in the configuration sections. To update a single parameter value, call ConnectionService.UpdateConnection with `update_mask` set to `configuration.parameters.parameter_id`. If ``parameter_id`` doesn't fit the `[a-zA-Z0-9_]+` pattern, ``parameter_id`` should be escaped with backticks--for example, ``configuration.parameters.`parameter id` ``. */
+  parameters?: ConnectorConfigurationParameterValueMap | undefined;
+}
+/** Options for caching cross-cloud data and metadata files. */
+export interface CrossCloudCacheOptions {
+  /** Optional. Whether cross-cloud caching is enabled. This only affects queries through BigQuery. If this value is `true`, read data and metadata are stored in a cache, which can increase performance and decrease network egress costs for cross-cloud queries. If this value is `false`, cross-cloud caching is disabled. */
+  enabled?: boolean | undefined;
+}
+/** Connection properties specific to Salesforce DataCloud. This is intended for use only by Salesforce partner projects. */
+export interface SalesforceDataCloudProperties {
+  /** Optional. Configuration options for cross-cloud caching of data and metadata files. */
+  crossCloudCacheOptions?: CrossCloudCacheOptions | undefined;
+  /** The ID of the user's Salesforce tenant. */
+  tenantId?: string | undefined;
+  /** The URL to the user's Salesforce DataCloud instance. */
+  instanceUri?: string | undefined;
+  /** Output only. A unique Google-owned and Google-generated service account identity for the connection. */
+  identity?: string | undefined;
+}
+/** Connection properties specific to Cloud Spanner. */
+export interface CloudSpannerProperties {
+  /** Allows setting max parallelism per query when executing on Spanner independent compute resources. If unspecified, default values of parallelism are chosen that are dependent on the Cloud Spanner instance configuration. REQUIRES: `use_parallelism` must be set. REQUIRES: `use_data_boost` must be set. */
+  maxParallelism?: number | undefined;
+  /** Cloud Spanner database in the form `project/instance/database' */
+  database?: string | undefined;
+  /** If parallelism should be used when reading from Cloud Spanner */
+  useParallelism?: boolean | undefined;
+  /** Deprecated: prefer use_data_boost instead. If the serverless analytics service should be used to read data from Cloud Spanner. Note: `use_parallelism` must be set when using serverless analytics. */
+  useServerlessAnalytics?: boolean | undefined;
+  /** Optional. Cloud Spanner database role for fine-grained access control. The Cloud Spanner admin should have provisioned the database role with appropriate permissions, such as `SELECT` and `INSERT`. Other users should only use roles provided by their Cloud Spanner admins. For more details, see [About fine-grained access control] (https://cloud.google.com/spanner/docs/fgac-about). REQUIRES: The database role name must start with a letter, and can only contain letters, numbers, and underscores. */
+  databaseRole?: string | undefined;
+  /** If set, the request will be executed via Spanner independent compute resources. REQUIRES: `use_parallelism` must be set. */
+  useDataBoost?: boolean | undefined;
+}
+/** Container for connection properties specific to Azure. */
+export interface AzureProperties {
+  /** The client ID of the user's Azure Active Directory Application used for a federated connection. */
+  federatedApplicationClientId?: string | undefined;
+  /** Output only. The client id of the Azure Active Directory Application. */
+  clientId?: string | undefined;
+  /** Output only. A unique Google-owned and Google-generated identity for the Connection. This identity will be used to access the user's Azure Active Directory Application. */
+  identity?: string | undefined;
+  /** Output only. The object id of the Azure Active Directory Application. */
+  objectId?: string | undefined;
+  /** The URL user will be redirected to after granting consent during connection setup. */
+  redirectUri?: string | undefined;
+  /** Optional. The service directory resource name for routing traffic over a private network connection through Cross-Cloud Interconnect, in the format `projects/{project_id}/locations/{location}/namespaces/{namespace_id}/services/{service_id}`. */
+  serviceDirectoryService?: string | undefined;
+  /** Output only. The name of the Azure Active Directory Application. */
+  application?: string | undefined;
+  /** Output only. The email address of the Google-owned service account that represents the connection's identity. Grant IAM roles to this service account, for example, to let the connection resolve the Service Directory service in `AzureProperties.service_directory_service`. */
+  serviceAccountId?: string | undefined;
+  /** Optional. Configuration options for cross-cloud caching of data and metadata files. */
+  crossCloudCacheOptions?: CrossCloudCacheOptions | undefined;
+  /** The id of customer's directory that host the data. */
+  customerTenantId?: string | undefined;
+}
+export type CloudSqlPropertiesTypeEnum = "DATABASE_TYPE_UNSPECIFIED" | "POSTGRES" | "MYSQL";
+/** Credential info for the Cloud SQL. */
+export interface CloudSqlCredential {
+  /** The password for the credential. */
+  password?: Redacted.Redacted<string> | undefined;
+  /** The username for the credential. */
+  username?: string | undefined;
+}
+/** Connection properties specific to the Cloud SQL. */
+export interface CloudSqlProperties {
+  /** Type of the Cloud SQL database. */
+  type?: CloudSqlPropertiesTypeEnum | (string & {}) | undefined;
+  /** Input only. Cloud SQL credential. */
+  credential?: CloudSqlCredential | undefined;
+  /** Database name. */
+  database?: string | undefined;
+  /** Output only. The account ID of the service used for the purpose of this connection. When the connection is used in the context of an operation in BigQuery, this service account will serve as the identity being used for connecting to the CloudSQL instance specified in this connection. */
+  serviceAccountId?: string | undefined;
+  /** Cloud SQL instance ID in the form `project:location:instance`. */
+  instanceId?: string | undefined;
+}
+export type McpPropertiesAllowedToolsEnum =
+  | "ALLOWED_TOOLS_UNSPECIFIED"
+  | "READ_ONLY_TOOLS"
+  | "ALL_TOOLS";
+export type OAuthConfigGrantTypeEnum =
+  | "GRANT_TYPE_UNSPECIFIED"
+  | "AUTHORIZATION_CODE"
+  | "CLIENT_CREDENTIALS";
+export type StringList = Array<string>;
+/** Configures authentication to a remote service using OAuth 2.0. */
+export interface OAuthConfig {
+  /** Optional. Input only. The plaintext OAuth 2.0 client secret corresponding to `client_id`. This value is write-only: it is securely stored for token exchanges and is never returned in read responses (see `client_secret_set` to check whether a secret has been configured). Required for third-party services unless `client_secret_version` is specified instead. Mutually exclusive with `client_secret_version`. */
+  clientSecret?: Redacted.Redacted<string> | undefined;
+  /** Output only. The OAuth 2.0 redirect URI (callback URL) generated by BigQuery for this connection. Populated when connecting to a third-party service with `grant_type` set to `AUTHORIZATION_CODE`. The connection administrator must register this URL as an allowed redirect URI in their third-party OAuth application settings so that the identity provider can redirect users back to Google Cloud after they grant consent via `consent_url`. */
+  redirectUrl?: string | undefined;
+  /** Optional. The OAuth 2.0 grant type that determines how credentials are obtained and whose identity is presented to the remote service. If omitted or set to `GRANT_TYPE_UNSPECIFIED`, defaults to `AUTHORIZATION_CODE`. */
+  grantType?: OAuthConfigGrantTypeEnum | (string & {}) | undefined;
+  /** Optional. The OAuth 2.0 token endpoint URL of the external identity provider (for example, `https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token`), used to exchange authorization codes or client credentials for access tokens. Required when connecting to a third-party service (for both `AUTHORIZATION_CODE` and `CLIENT_CREDENTIALS` grant types). Omit for Google (`*.googleapis.com`) services, which use Google's built-in OAuth endpoints automatically. */
+  tokenUrl?: string | undefined;
+  /** Output only. The per-user OAuth 2.0 consent URL that the caller must visit in a browser to grant consent for this connection. This field is dynamically computed for the calling principal on `ConnectionService.GetConnection` and is not persisted on the connection. It is populated only when the connection's `grant_type` requires per-user consent. */
+  consentUrl?: string | undefined;
+  /** Optional. The OAuth 2.0 authorization endpoint URL of the external identity provider (for example, `https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize` or `https://github.com/login/oauth/authorize?allow_signup=true`), where users are directed to grant consent. This URL can include query parameters required or supported by the identity provider (for example, `?prompt=consent`, `?access_type=offline`, or `?allow_signup=true`). Required when connecting to a third-party service with `grant_type` set to `AUTHORIZATION_CODE`. Omit for Google (`*.googleapis.com`) services or when `grant_type` is `CLIENT_CREDENTIALS`. Unlike `consent_url` (which is an output-only, per-user link containing dynamic session parameters), this field is the static endpoint URL configured by the connection administrator. */
+  authorizationUrl?: string | undefined;
+  /** Optional. The Secret Manager resource name of a secret version containing the OAuth 2.0 client secret corresponding to `client_id`. Format: `projects/{project}/secrets/{secret}/versions/{version}` Use this field instead of `client_secret` to manage and rotate the client secret in your own Secret Manager project. Mutually exclusive with `client_secret`. */
+  clientSecretVersion?: string | undefined;
+  /** Optional. The OAuth 2.0 scopes to request from the authorization server when obtaining credentials (for example, `https://www.googleapis.com/auth/drive.readonly`). When per-user consent is required, the user is prompted to grant the union of these scopes on the authorization server's consent screen. */
+  scopes?: StringList | undefined;
+  /** Output only. Indicates whether a `client_secret` has been configured on this connection (since `client_secret` itself is input-only and omitted from read responses). */
+  clientSecretSet?: boolean | undefined;
+  /** Optional. The OAuth 2.0 client ID issued by the external identity provider when registering the OAuth application. Required when connecting to a third-party service (for both `AUTHORIZATION_CODE` and `CLIENT_CREDENTIALS` grant types). Omit for Google (`*.googleapis.com`) services. */
+  clientId?: string | undefined;
+}
+/** Contains connection properties specific to Model Context Protocol (MCP) servers. */
+export interface McpProperties {
+  /** Optional. Specifies which tools on the remote MCP server can be called. If omitted or set to `ALLOWED_TOOLS_UNSPECIFIED`, defaults to `READ_ONLY_TOOLS`. */
+  allowedTools?: McpPropertiesAllowedToolsEnum | (string & {}) | undefined;
+  /** Optional. OAuth 2.0 configuration for authenticating to the remote MCP server. */
+  oauthConfig?: OAuthConfig | undefined;
+  /** Optional. The base URL of the remote MCP server, including the `https://` scheme, host, and optional path (for example, `https://example.googleapis.com/mcp`). */
+  serverUrl?: string | undefined;
+}
+/** Authentication method for Amazon Web Services (AWS) that uses Google owned Google service account to assume into customer's AWS IAM Role. */
+export interface AwsAccessRole {
+  /** Output only. The email address of the Google-owned service account that represents the connection's identity. Grant IAM roles to this service account, for example, to let the connection resolve the Service Directory service in `AwsProperties.service_directory_service`. */
+  serviceAccountId?: string | undefined;
+  /** A unique Google-owned and Google-generated identity for the Connection. This identity will be used to access the user's AWS IAM Role. */
+  identity?: string | undefined;
+  /** The user's AWS IAM Role that trusts the Google-owned AWS IAM user Connection. */
+  iamRoleId?: string | undefined;
+}
+/** Connection properties specific to Amazon Web Services (AWS). */
+export interface AwsProperties {
+  /** Optional. The Service Directory resource name for routing traffic to AWS over a private network connection through Cross-Cloud Interconnect, in the format `projects/{project_id}/locations/{location}/namespaces/{namespace_id}/services/{service_id}`. */
+  serviceDirectoryService?: string | undefined;
+  /** Optional. Configuration options for cross-cloud caching of data and metadata files. */
+  crossCloudCacheOptions?: CrossCloudCacheOptions | undefined;
+  /** Authentication using Google owned service account to assume into customer's AWS IAM Role. */
+  accessRole?: AwsAccessRole | undefined;
+}
+/** Configuration of the Spark History Server. */
+export interface SparkHistoryServerConfig {
+  /** Optional. Resource name of an existing Dataproc Cluster to act as a Spark History Server for the connection. Example: * `projects/[project_id]/regions/[region]/clusters/[cluster_name]` */
+  dataprocCluster?: string | undefined;
+}
+/** Configuration of the Dataproc Metastore Service. */
+export interface MetastoreServiceConfig {
+  /** Optional. Resource name of an existing Dataproc Metastore service. Example: * `projects/[project_id]/locations/[region]/services/[service_id]` */
+  metastoreService?: string | undefined;
+}
+/** Container for connection properties to execute stored procedures for Apache Spark. */
+export interface SparkProperties {
+  /** Optional. Spark History Server configuration for the connection. */
+  sparkHistoryServerConfig?: SparkHistoryServerConfig | undefined;
+  /** Optional. Dataproc Metastore Service configuration for the connection. */
+  metastoreServiceConfig?: MetastoreServiceConfig | undefined;
+  /** Output only. The account ID of the service created for the purpose of this connection. The service account does not have any permissions associated with it when it is created. After creation, customers delegate permissions to the service account. When the connection is used in the context of a stored procedure for Apache Spark in BigQuery, the service account is used to connect to the desired resources in Google Cloud. The account ID is in the form of: bqcx--@gcp-sa-bigquery-consp.iam.gserviceaccount.com */
+  serviceAccountId?: string | undefined;
+}
+/** Container for connection properties for delegation of access to GCP resources. */
+export interface CloudResourceProperties {
+  /** Output only. The account ID of the service created for the purpose of this connection. The service account does not have any permissions associated with it when it is created. After creation, customers delegate permissions to the service account. When the connection is used in the context of an operation in BigQuery, the service account will be used to connect to the desired resources in GCP. The account ID is in the form of: @gcp-sa-bigquery-cloudresource.iam.gserviceaccount.com */
+  serviceAccountId?: string | undefined;
 }
 /** Configuration parameters to establish connection with an external data source, except the credential attributes. */
 export interface Connection {
-  /** Output only. The creation timestamp of the connection. */
-  creationTime?: string | undefined;
-  /** User provided display name for the connection. */
-  friendlyName?: string | undefined;
-  /** Cloud Spanner properties. */
-  cloudSpanner?: CloudSpannerProperties | undefined;
-  /** Amazon Web Services (AWS) properties. */
-  aws?: AwsProperties | undefined;
-  /** Output only. The last update timestamp of the connection. */
-  lastModifiedTime?: string | undefined;
-  /** Spark properties. */
-  spark?: SparkProperties | undefined;
-  /** Azure properties. */
-  azure?: AzureProperties | undefined;
-  /** Cloud Resource properties. */
-  cloudResource?: CloudResourceProperties | undefined;
-  /** Cloud SQL properties. */
-  cloudSql?: CloudSqlProperties | undefined;
   /** User provided description. */
   description?: string | undefined;
-  /** Optional. Salesforce DataCloud properties. This field is intended for use only by Salesforce partner projects. This field contains properties for your Salesforce DataCloud connection. */
-  salesforceDataCloud?: SalesforceDataCloudProperties | undefined;
-  /** Optional. The Cloud KMS key that is used for credentials encryption. If omitted, internal Google owned encryption keys are used. Example: `projects/[kms_project_id]/locations/[region]/keyRings/[key_region]/cryptoKeys/[key]` */
-  kmsKeyName?: string | undefined;
-  /** Output only. The resource name of the connection in the form of: `projects/{project_id}/locations/{location_id}/connections/{connection_id}` */
-  name?: string | undefined;
+  /** Output only. The last update timestamp of the connection. */
+  lastModifiedTime?: string | undefined;
   /** Optional. Connector configuration. */
   configuration?: ConnectorConfiguration | undefined;
+  /** Optional. Salesforce DataCloud properties. This field is intended for use only by Salesforce partner projects. This field contains properties for your Salesforce DataCloud connection. */
+  salesforceDataCloud?: SalesforceDataCloudProperties | undefined;
   /** Output only. True, if credential is configured for this connection. */
   hasCredential?: boolean | undefined;
+  /** Optional. The Cloud KMS key that is used for credentials encryption. If omitted, internal Google owned encryption keys are used. Example: `projects/[kms_project_id]/locations/[region]/keyRings/[key_region]/cryptoKeys/[key]` */
+  kmsKeyName?: string | undefined;
+  /** Cloud Spanner properties. */
+  cloudSpanner?: CloudSpannerProperties | undefined;
+  /** Azure properties. */
+  azure?: AzureProperties | undefined;
+  /** Cloud SQL properties. */
+  cloudSql?: CloudSqlProperties | undefined;
+  /** Output only. The creation timestamp of the connection. */
+  creationTime?: string | undefined;
+  /** Optional. Model Context Protocol (MCP) properties. */
+  mcp?: McpProperties | undefined;
+  /** Amazon Web Services (AWS) properties. */
+  aws?: AwsProperties | undefined;
+  /** Spark properties. */
+  spark?: SparkProperties | undefined;
+  /** Output only. The resource name of the connection in the form of: `projects/{project_id}/locations/{location_id}/connections/{connection_id}` */
+  name?: string | undefined;
+  /** User provided display name for the connection. */
+  friendlyName?: string | undefined;
+  /** Cloud Resource properties. */
+  cloudResource?: CloudResourceProperties | undefined;
 }
 export interface CreateProjectsLocationsConnectionsRequest extends Connection {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Parent resource name. Must be in the format `projects/{project_id}/locations/{location_id}` */
-  parent: string;
   /** Optional. Connection id that should be assigned to the created connection. */
   connectionId?: string | undefined;
+  /** Required. Parent resource name. Must be in the format `projects/{project_id}/locations/{location_id}` */
+  parent: string;
 }
 export interface DeleteProjectsLocationsConnectionsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -399,24 +442,23 @@ export interface GetIamPolicyProjectsLocationsConnectionsRequest extends GetIamP
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
-export type StringList = Array<string>;
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
   /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
   members?: StringList | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
   /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   condition?: Expr | undefined;
 }
@@ -480,10 +522,10 @@ export interface ListConnectionsResponse {
 export interface PatchProjectsLocationsConnectionsRequest extends Omit<Connection, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Name of the connection to update, for example: `projects/{project_id}/locations/{location_id}/connections/{connection_id}` */
-  name: string;
   /** Required. Update mask for the connection fields to be updated. */
   updateMask?: string | undefined;
+  /** Required. Name of the connection to update, for example: `projects/{project_id}/locations/{location_id}/connections/{connection_id}` */
+  name: string;
 }
 /** Request message for `SetIamPolicy` method. */
 export interface SetIamPolicyRequest {
@@ -528,7 +570,7 @@ export const createProjectsLocationsConnections: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<CreateProjectsLocationsConnectionsRequest>,
-  output: __S(152, __c4, 24) as any as S.Schema<Connection>,
+  output: __S(186, __c5, 26) as any as S.Schema<Connection>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -551,7 +593,7 @@ export const deleteProjectsLocationsConnections: API.OperationMethod<
   DeleteProjectsLocationsConnectionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<DeleteProjectsLocationsConnectionsRequest>,
+  input: __S(192, __c6, 0) as any as S.Schema<DeleteProjectsLocationsConnectionsRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -574,8 +616,8 @@ export const getIamPolicyProjectsLocationsConnections: API.OperationMethod<
   GetIamPolicyProjectsLocationsConnectionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(194, __c6, 2) as any as S.Schema<GetIamPolicyProjectsLocationsConnectionsRequest>,
-  output: __S(231, __c7, 7) as any as S.Schema<Policy>,
+  input: __S(226, __c7, 2) as any as S.Schema<GetIamPolicyProjectsLocationsConnectionsRequest>,
+  output: __S(263, __c8, 7) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -594,7 +636,7 @@ export const getProjectsLocationsConnections: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<GetProjectsLocationsConnectionsRequest>,
-  output: __S(152, __c4, 24) as any as S.Schema<Connection>,
+  output: __S(186, __c5, 26) as any as S.Schema<Connection>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -637,7 +679,7 @@ export const patchProjectsLocationsConnections: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<PatchProjectsLocationsConnectionsRequest>,
-  output: __S(152, __c4, 24) as any as S.Schema<Connection>,
+  output: __S(186, __c5, 26) as any as S.Schema<Connection>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -661,7 +703,7 @@ export const setIamPolicyProjectsLocationsConnections: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1, __c0, 1) as any as S.Schema<SetIamPolicyProjectsLocationsConnectionsRequest>,
-  output: __S(231, __c7, 7) as any as S.Schema<Policy>,
+  output: __S(263, __c8, 7) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -702,7 +744,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           updateMask: S.optional(S.String),
-          policy: S.optional(__S(231, __c7, 7)),
+          policy: S.optional(__S(263, __c8, 7)),
         }),
       ).annotate({ identifier: "SetIamPolicyRequest" });
     case 1:
@@ -728,7 +770,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          permissions: S.optional(__S(256, __c8, 0)),
+          permissions: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "TestIamPermissionsRequest" });
     case 1:
@@ -754,11 +796,11 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(152, __c4, 24),
+          __S(186, __c5, 26),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             connectionId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -781,213 +823,243 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          maxParallelism: S.optional(S.Number),
-          useParallelism: S.optional(S.Boolean),
-          database: S.optional(S.String),
-          useDataBoost: S.optional(S.Boolean),
-          useServerlessAnalytics: S.optional(S.Boolean),
-          databaseRole: S.optional(S.String),
+          hostPort: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CloudSpannerProperties" });
+      ).annotate({ identifier: "ConnectorConfigurationEndpoint" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          iamRoleId: S.optional(S.String),
-          identity: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AwsAccessRole" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CrossCloudCacheOptions" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          serviceDirectoryService: S.optional(S.String),
-          accessRole: S.optional(__S(129, __c4, 1)),
-          crossCloudCacheOptions: S.optional(__S(130, __c4, 2)),
-        }),
-      ).annotate({ identifier: "AwsProperties" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          metastoreService: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MetastoreServiceConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          dataprocCluster: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SparkHistoryServerConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          metastoreServiceConfig: S.optional(__S(132, __c4, 4)),
-          serviceAccountId: S.optional(S.String),
-          sparkHistoryServerConfig: S.optional(__S(133, __c4, 5)),
-        }),
-      ).annotate({ identifier: "SparkProperties" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          customerTenantId: S.optional(S.String),
-          clientId: S.optional(S.String),
-          redirectUri: S.optional(S.String),
-          objectId: S.optional(S.String),
-          identity: S.optional(S.String),
-          application: S.optional(S.String),
-          crossCloudCacheOptions: S.optional(__S(130, __c4, 2)),
-          federatedApplicationClientId: S.optional(S.String),
-          serviceDirectoryService: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AzureProperties" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          serviceAccountId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CloudResourceProperties" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          username: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "CloudSqlCredential" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          credential: S.optional(__S(137, __c4, 9)),
-          type: S.optional(S.String),
-          instanceId: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
-          database: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CloudSqlProperties" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          instanceUri: S.optional(S.String),
-          crossCloudCacheOptions: S.optional(__S(130, __c4, 2)),
-          identity: S.optional(S.String),
-          tenantId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SalesforceDataCloudProperties" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          googleCloudResource: S.optional(S.String),
-          database: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ConnectorConfigurationAsset" });
-    case 13:
       return S.suspend(() =>
         S.Struct({
           networkAttachment: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectorConfigurationPrivateServiceConnect" });
-    case 14:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          privateServiceConnect: S.optional(__S(141, __c4, 13)),
+          privateServiceConnect: S.optional(__S(161, __c5, 1)),
         }),
       ).annotate({ identifier: "ConnectorConfigurationNetwork" });
-    case 15:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           plaintext: S.optional(S.String.pipe(T.SensitiveValue({}))),
           secretType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectorConfigurationSecret" });
-    case 16:
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          secretValue: S.optional(__S(163, __c5, 3)),
+          int32Value: S.optional(S.Number),
+          boolValue: S.optional(S.Boolean),
+          doubleValue: S.optional(S.Number),
+          stringValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectorConfigurationParameterValue" });
+    case 5:
+      return S.Record(S.String, __S(164, __c5, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           username: S.optional(S.String),
-          password: S.optional(__S(143, __c4, 15)),
+          password: S.optional(__S(163, __c5, 3)),
         }),
       ).annotate({ identifier: "ConnectorConfigurationUsernamePassword" });
-    case 17:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          boolValue: S.optional(S.Boolean),
-          int32Value: S.optional(S.Number),
-          stringValue: S.optional(S.String),
-          doubleValue: S.optional(S.Number),
-          secretValue: S.optional(__S(143, __c4, 15)),
-        }),
-      ).annotate({ identifier: "ConnectorConfigurationParameterValue" });
-    case 18:
-      return S.Record(S.String, __S(145, __c4, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          usernamePassword: S.optional(__S(144, __c4, 16)),
           serviceAccount: S.optional(S.String),
-          parameters: S.optional(__S(146, __c4, 18)),
+          parameters: S.optional(__S(165, __c5, 5)),
+          usernamePassword: S.optional(__S(166, __c5, 6)),
         }),
       ).annotate({ identifier: "ConnectorConfigurationAuthentication" });
-    case 20:
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          googleCloudResource: S.optional(S.String),
+          database: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectorConfigurationAsset" });
+    case 9:
       return S.suspend(() =>
         S.Struct({
           trustedCertificatesPem: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectorConfigurationTlsPrivatePki" });
-    case 21:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           mode: S.optional(S.String),
-          privatePki: S.optional(__S(148, __c4, 20)),
           webPki: S.optional(__S(96, __c3, 0)),
+          privatePki: S.optional(__S(169, __c5, 9)),
         }),
       ).annotate({ identifier: "ConnectorConfigurationTls" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          endpoint: S.optional(__S(160, __c5, 0)),
+          network: S.optional(__S(162, __c5, 2)),
+          authentication: S.optional(__S(167, __c5, 7)),
+          connectorId: S.optional(S.String),
+          asset: S.optional(__S(168, __c5, 8)),
+          tls: S.optional(__S(170, __c5, 10)),
+          parameters: S.optional(__S(165, __c5, 5)),
+        }),
+      ).annotate({ identifier: "ConnectorConfiguration" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CrossCloudCacheOptions" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          crossCloudCacheOptions: S.optional(__S(172, __c5, 12)),
+          tenantId: S.optional(S.String),
+          instanceUri: S.optional(S.String),
+          identity: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SalesforceDataCloudProperties" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          maxParallelism: S.optional(S.Number),
+          database: S.optional(S.String),
+          useParallelism: S.optional(S.Boolean),
+          useServerlessAnalytics: S.optional(S.Boolean),
+          databaseRole: S.optional(S.String),
+          useDataBoost: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CloudSpannerProperties" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          federatedApplicationClientId: S.optional(S.String),
+          clientId: S.optional(S.String),
+          identity: S.optional(S.String),
+          objectId: S.optional(S.String),
+          redirectUri: S.optional(S.String),
+          serviceDirectoryService: S.optional(S.String),
+          application: S.optional(S.String),
+          serviceAccountId: S.optional(S.String),
+          crossCloudCacheOptions: S.optional(__S(172, __c5, 12)),
+          customerTenantId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AzureProperties" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudSqlCredential" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          credential: S.optional(__S(176, __c5, 16)),
+          database: S.optional(S.String),
+          serviceAccountId: S.optional(S.String),
+          instanceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudSqlProperties" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          redirectUrl: S.optional(S.String),
+          grantType: S.optional(S.String),
+          tokenUrl: S.optional(S.String),
+          consentUrl: S.optional(S.String),
+          authorizationUrl: S.optional(S.String),
+          clientSecretVersion: S.optional(S.String),
+          scopes: S.optional(__S(128, __c4, 0)),
+          clientSecretSet: S.optional(S.Boolean),
+          clientId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OAuthConfig" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          allowedTools: S.optional(S.String),
+          oauthConfig: S.optional(__S(178, __c5, 18)),
+          serverUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "McpProperties" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          serviceAccountId: S.optional(S.String),
+          identity: S.optional(S.String),
+          iamRoleId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AwsAccessRole" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          serviceDirectoryService: S.optional(S.String),
+          crossCloudCacheOptions: S.optional(__S(172, __c5, 12)),
+          accessRole: S.optional(__S(180, __c5, 20)),
+        }),
+      ).annotate({ identifier: "AwsProperties" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          hostPort: S.optional(S.String),
+          dataprocCluster: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConnectorConfigurationEndpoint" });
+      ).annotate({ identifier: "SparkHistoryServerConfig" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          asset: S.optional(__S(140, __c4, 12)),
-          network: S.optional(__S(142, __c4, 14)),
-          authentication: S.optional(__S(147, __c4, 19)),
-          parameters: S.optional(__S(146, __c4, 18)),
-          tls: S.optional(__S(149, __c4, 21)),
-          endpoint: S.optional(__S(150, __c4, 22)),
-          connectorId: S.optional(S.String),
+          metastoreService: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConnectorConfiguration" });
+      ).annotate({ identifier: "MetastoreServiceConfig" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          creationTime: S.optional(S.String),
-          friendlyName: S.optional(S.String),
-          cloudSpanner: S.optional(__S(128, __c4, 0)),
-          aws: S.optional(__S(131, __c4, 3)),
-          lastModifiedTime: S.optional(S.String),
-          spark: S.optional(__S(134, __c4, 6)),
-          azure: S.optional(__S(135, __c4, 7)),
-          cloudResource: S.optional(__S(136, __c4, 8)),
-          cloudSql: S.optional(__S(138, __c4, 10)),
+          sparkHistoryServerConfig: S.optional(__S(182, __c5, 22)),
+          metastoreServiceConfig: S.optional(__S(183, __c5, 23)),
+          serviceAccountId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SparkProperties" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          serviceAccountId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudResourceProperties" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
           description: S.optional(S.String),
-          salesforceDataCloud: S.optional(__S(139, __c4, 11)),
-          kmsKeyName: S.optional(S.String),
-          name: S.optional(S.String),
-          configuration: S.optional(__S(151, __c4, 23)),
+          lastModifiedTime: S.optional(S.String),
+          configuration: S.optional(__S(171, __c5, 11)),
+          salesforceDataCloud: S.optional(__S(173, __c5, 13)),
           hasCredential: S.optional(S.Boolean),
+          kmsKeyName: S.optional(S.String),
+          cloudSpanner: S.optional(__S(174, __c5, 14)),
+          azure: S.optional(__S(175, __c5, 15)),
+          cloudSql: S.optional(__S(177, __c5, 17)),
+          creationTime: S.optional(S.String),
+          mcp: S.optional(__S(179, __c5, 19)),
+          aws: S.optional(__S(181, __c5, 21)),
+          spark: S.optional(__S(184, __c5, 24)),
+          name: S.optional(S.String),
+          friendlyName: S.optional(S.String),
+          cloudResource: S.optional(__S(185, __c5, 25)),
         }),
       ).annotate({ identifier: "Connection" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1004,7 +1076,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsConnectionsRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1015,13 +1087,13 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          options: S.optional(__S(192, __c6, 0)),
+          options: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "GetIamPolicyRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(193, __c6, 1),
+          __S(225, __c7, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -1036,60 +1108,54 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsConnectionsRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          title: S.optional(S.String),
+          description: S.optional(S.String),
           expression: S.optional(S.String),
           location: S.optional(S.String),
-          description: S.optional(S.String),
-          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          members: S.optional(__S(128, __c4, 0)),
           role: S.optional(S.String),
-          members: S.optional(__S(256, __c8, 0)),
-          condition: S.optional(__S(224, __c7, 0)),
+          condition: S.optional(__S(256, __c8, 0)),
         }),
       ).annotate({ identifier: "Binding" });
     case 2:
-      return S.Array(__S(225, __c7, 1));
+      return S.Array(__S(257, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          exemptedMembers: S.optional(__S(256, __c8, 0)),
+          exemptedMembers: S.optional(__S(128, __c4, 0)),
           logType: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditLogConfig" });
     case 4:
-      return S.Array(__S(227, __c7, 3));
+      return S.Array(__S(259, __c8, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          auditLogConfigs: S.optional(__S(228, __c7, 4)),
+          auditLogConfigs: S.optional(__S(260, __c8, 4)),
           service: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditConfig" });
     case 6:
-      return S.Array(__S(229, __c7, 5));
+      return S.Array(__S(261, __c8, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(__S(226, __c7, 2)),
+          bindings: S.optional(__S(258, __c8, 2)),
           etag: S.optional(S.String),
-          auditConfigs: S.optional(__S(230, __c7, 6)),
+          auditConfigs: S.optional(__S(262, __c8, 6)),
           version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Policy" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c9(j: number): any {
@@ -1127,7 +1193,7 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsConnectionsRequest" });
     case 1:
-      return S.Array(__S(152, __c4, 24));
+      return S.Array(__S(186, __c5, 26));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1142,11 +1208,11 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(152, __c4, 24),
+          __S(186, __c5, 26),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
