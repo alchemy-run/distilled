@@ -305,6 +305,12 @@
       "path": "./packages/adyen/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/confluence/tsconfig.json"
+    },
+    {
+      "path": "./packages/confluence/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/convex/tsconfig.json"
     },
     {
