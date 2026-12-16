@@ -59,10 +59,18 @@ export interface BatchReposRequest {
 /** Default-branch commits, oldest first. By default, 52 weeks starting Monday UTC. With activity_interval=day, 30 UTC days ending today. Present only when include has activity. */
 export type RepoListItemActivityList = Array<number>;
 export interface RepoListItemCapabilities {
-  /** Whether the caller can manage who has access to the repository. Always false for a repository mirrored from GitHub, whose access GitHub controls. */
-  can_manage_access: boolean;
+  /** Whether the caller can invite people to the repository. Present only on the single-repository read. */
+  can_invite_members?: boolean | undefined;
+  /** Whether the caller can manage who has access to the repository: true when any of can_manage_members, can_invite_members, can_manage_teams, or can_manage_service_accounts is. Core decides it, for mirrored repositories too. Present only on the single-repository read, where it is false for a caller who cannot manage settings. */
+  can_manage_access?: boolean | undefined;
+  /** Whether the caller can add, change, and remove the repository's members. Present only on the single-repository read. */
+  can_manage_members?: boolean | undefined;
+  /** Whether the caller can manage the service accounts that have access to the repository. Present only on the single-repository read. */
+  can_manage_service_accounts?: boolean | undefined;
   /** Whether the caller can change the repository's settings. */
   can_manage_settings: boolean;
+  /** Whether the caller can manage the teams that have access to the repository. Present only on the single-repository read. */
+  can_manage_teams?: boolean | undefined;
   /** The caller's git access: read or write. Independent of can_manage_settings. */
   data_role: string;
 }
@@ -589,8 +597,12 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          can_manage_access: S.Boolean,
+          can_invite_members: S.optional(S.Boolean),
+          can_manage_access: S.optional(S.Boolean),
+          can_manage_members: S.optional(S.Boolean),
+          can_manage_service_accounts: S.optional(S.Boolean),
           can_manage_settings: S.Boolean,
+          can_manage_teams: S.optional(S.Boolean),
           data_role: S.String,
         }),
       ).annotate({ identifier: "RepoListItemCapabilities" });

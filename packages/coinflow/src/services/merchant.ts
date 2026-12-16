@@ -663,6 +663,11 @@ export interface IMerchantStringApiKeysItems {
 export type IMerchantStringApiKeysList = Array<IMerchantStringApiKeysItems>;
 export type KycType = "person" | "business" | "both";
 export type StableCoin = "USDC" | "SBC" | "EUROe" | "FXUSD" | "HSUSD" | "CFUSD" | "YPUSD";
+/** The parent ISV's claim that it controls a settlement wallet it set for its sub-merchant. */
+export interface SettlementWalletIsvAttestation {
+  merchantId: string;
+  attestedAt: string;
+}
 export type DirectVendorSettlement = "brale";
 export type MpcWalletProvider = "metakeep" | "brale" | "turnkey";
 export interface IMerchantStringSettlementAddressesRecipientAddressesItems {
@@ -683,6 +688,7 @@ export interface IMerchantStringSettlementAddresses {
   stellar?: string | undefined;
   monad?: string | undefined;
   tempo?: string | undefined;
+  isvAttestation?: SettlementWalletIsvAttestation | undefined;
   directVendor?: DirectVendorSettlement | undefined;
   mpcWalletProvider?: MpcWalletProvider | undefined;
   recipientAddresses?: IMerchantStringSettlementAddressesRecipientAddressesList | undefined;
@@ -755,6 +761,7 @@ export interface MerchantGoLiveChecklist {
   corporateStructureSubmitted?: boolean | undefined;
   applicationSubmitted?: boolean | undefined;
   applicationSubmittedAt?: string | undefined;
+  applicationReopenedAt?: string | undefined;
   lockIndustry?: boolean | undefined;
 }
 export interface MerchantKybVendorAccount {
@@ -806,6 +813,7 @@ export type WebhookEventType =
   | "Sub-merchant RFI Sent"
   | "Sub-merchant RFI Submitted"
   | "Sub-merchant Bank Account Rejected"
+  | "Sub-merchant Requirements Changed"
   | "Withdraw Pending"
   | "Withdraw Success"
   | "Withdraw Failure"
@@ -851,7 +859,14 @@ export type WebhookEventType =
   | "Unknown Wire Payment Reconciled"
   | "Unknown Wire Payment Returned"
   | "Config Method Status Changed"
-  | "Config Fee Changed";
+  | "Config Fee Changed"
+  | "Invoice Issued"
+  | "Invoice Reopened"
+  | "Invoice Reissued"
+  | "Invoice Paid"
+  | "Invoice Payment Failed"
+  | "Invoice Voided"
+  | "Invoice Written Off";
 export type WebhookSettingsSubscriptionsList = Array<WebhookEventType>;
 export interface WebhookSettings {
   webhookUrls: WebhookSettingsWebhookUrlsList;
@@ -1352,6 +1367,7 @@ export interface CardSettings {
   saveCardDefault?: boolean | undefined;
   ignoreProcessorLimit?: boolean | undefined;
   nameMatchThreshold?: number | undefined;
+  individualNameMatchThreshold?: number | undefined;
   verificationSettings?: CardSettingsVerificationSettings | undefined;
   avsCheck: boolean;
   threeDsChallengePreference: ThreeDsChallengePreference;
@@ -1468,7 +1484,7 @@ export interface PixSettings {
   merchantEmailNotifications: boolean;
   refundFeeSettings?: RefundFeeSettings | undefined;
 }
-export type IbanProcessor = "merge" | "ivy" | "mock";
+export type IbanProcessor = "merge" | "ivy" | "conduit" | "mock";
 export interface IbanSettings {
   rebateBps?: number | undefined;
   rebateFixed?: Cents | undefined;
@@ -2155,6 +2171,8 @@ export interface ConduitSettings {
   /** UK domestic deposit details of the GBP virtual account. */
   sortCode?: string | undefined;
   accountNumber?: string | undefined;
+  /** Beneficiary name payers must use for Confirmation of Payee to match. */
+  accountHolderName?: string | undefined;
 }
 /** Outstanding requirements blocking PAY_WITH_PAYPAL. */
 export type PayPalVendorSettingsRequirementsList = Array<string>;
@@ -2589,9 +2607,14 @@ export interface DoPayoutRequest {
 }
 /** The transactions to be signed by the user and sent to the blockchain. Solana - Transactions are base58 encoded. You can reconstruct them by calling `Transaction.from(base58.decode(transaction))` Evm - Transactions are JSON stringified. You can reconstruct them by calling `JSON.parse(transaction)` */
 export type GetWithdrawTransactionResponseTransactionsList = Array<string>;
+/** Why a payout is sent at a slower speed than the one requested. */
+export type WithdrawSpeedChangeReason = "account_not_rtp_eligible" | "amount_over_same_day_limit";
 export interface GetWithdrawTransactionResponse {
   /** The transactions to be signed by the user and sent to the blockchain. Solana - Transactions are base58 encoded. You can reconstruct them by calling `Transaction.from(base58.decode(transaction))` Evm - Transactions are JSON stringified. You can reconstruct them by calling `JSON.parse(transaction)` */
   transactions: GetWithdrawTransactionResponseTransactionsList;
+  effectiveSpeed?: WithdrawSpeed | undefined;
+  requestedSpeed?: WithdrawSpeed | undefined;
+  speedChangeReason?: WithdrawSpeedChangeReason | undefined;
 }
 export type EditMerchantRequestFraudEmailsList = Array<string>;
 export type EditMerchantRequestChargebackEmailsList = Array<string>;
@@ -2809,6 +2832,7 @@ export interface ExternalMerchantResponseCardSettings {
   threeDsChallengePreference: ThreeDsChallengePreference;
   avsCheck: boolean;
   verificationSettings?: CardSettingsVerificationSettings | undefined;
+  individualNameMatchThreshold?: number | undefined;
   nameMatchThreshold?: number | undefined;
   saveCardDefault?: boolean | undefined;
   supportsApplePay?: boolean | undefined;
@@ -4002,6 +4026,7 @@ export interface PaymentListResponseCardInfoSecureTransactionItems {
 }
 export type PaymentListResponseCardInfoSecureTransactionList =
   Array<PaymentListResponseCardInfoSecureTransactionItems>;
+export type NameMatchFailedCheck = "fullName" | "firstName" | "lastName";
 export type PanType = "DPAN" | "PAN" | "NetworkToken";
 /** How the Smart BIN node treated the processor order for a payment's first attempt. Same vocabulary as the `arm` column on `smart_bin_first_attempts`. `randomized` = training shuffle; `preserveOrder` = cost order kept (holdout, no issuer, fail-open, or a ranking that separated nothing); `reordered` = the ranking produced tiers and the cascade follows them. */
 export type SmartBinArm = "randomized" | "preserveOrder" | "reordered";
@@ -4199,6 +4224,10 @@ export type CardPaymentStatus =
   | "VOIDED";
 export interface PaymentListResponseCardInfo {
   secureTransaction?: PaymentListResponseCardInfoSecureTransactionList | undefined;
+  nameMatchFailedCheck?: NameMatchFailedCheck | undefined;
+  individualNameMatchThreshold?: number | undefined;
+  nameMatchLastNameScore?: number | undefined;
+  nameMatchFirstNameScore?: number | undefined;
   nameMatchThreshold?: number | undefined;
   nameMatchScore?: number | undefined;
   panType?: PanType | undefined;
@@ -4242,6 +4271,7 @@ export interface PaymentListResponse {
   updatedAt?: string | undefined;
   idempotencyKey?: string | undefined;
   userLocation?: PaymentListResponseUserLocation | undefined;
+  signature?: string | undefined;
   error?: string | undefined;
   webhookInfo?: AnyObject | undefined;
   paymentId: string;
@@ -4255,7 +4285,6 @@ export interface PaymentListResponse {
   doNotReviewChargebackProtection: boolean;
   cart: PaymentListResponseCartList;
   sessionInfo: PaymentListResponseSessionInfo;
-  signature?: string | undefined;
   velocityDate?: string | undefined;
   bankTransferInfo?: PaymentListResponseBankTransferInfo | undefined;
   pixInfo?: PaymentListResponsePixInfo | undefined;
@@ -4637,6 +4666,10 @@ export interface TokenSubtotal {
   decimals?: number | undefined;
 }
 export interface IPaymentCardInfo {
+  nameMatchFailedCheck?: NameMatchFailedCheck | undefined;
+  individualNameMatchThreshold?: number | undefined;
+  nameMatchLastNameScore?: number | undefined;
+  nameMatchFirstNameScore?: number | undefined;
   nameMatchThreshold?: number | undefined;
   nameMatchScore?: number | undefined;
   /** Network-assigned card account reference (PAR); stable across the FPAN and its wallet/network tokens. Not PCI data. */
@@ -4706,6 +4739,18 @@ export interface IPaymentPixInfo {
   processor: PixProcessor;
   status: PixPaymentStatus;
 }
+/** The Conduit deposit that paid an IBAN payment. */
+export interface ConduitDepositDetails {
+  rail: string;
+  senderName?: string | undefined;
+  senderSortCode?: string | undefined;
+  senderAccountLast4?: string | undefined;
+  /** The reference as the payer's bank sent it. */
+  rawReference?: string | undefined;
+  sent: CurrencyCents;
+  credited: CurrencyCents;
+  fee: CurrencyCents;
+}
 export interface FailedIbanAttempt {
   transactionId: string;
   processed: string;
@@ -4713,6 +4758,7 @@ export interface FailedIbanAttempt {
 }
 export type IPaymentIbanInfoFailedAttemptsList = Array<FailedIbanAttempt>;
 export interface IPaymentIbanInfo {
+  conduitDeposit?: ConduitDepositDetails | undefined;
   reference?: string | undefined;
   failedAttempts?: IPaymentIbanInfoFailedAttemptsList | undefined;
   accountHolder?: string | undefined;
@@ -5166,6 +5212,10 @@ export type IPaymentStringCustomer = string | ICustomerString;
 export type IPaymentStringMerchant = string | IMerchantString;
 export type IPaymentStringCardInfoProcessorModifiersList = Array<ProcessorModifierKind>;
 export interface IPaymentStringCardInfo {
+  nameMatchFailedCheck?: NameMatchFailedCheck | undefined;
+  individualNameMatchThreshold?: number | undefined;
+  nameMatchLastNameScore?: number | undefined;
+  nameMatchFirstNameScore?: number | undefined;
   nameMatchThreshold?: number | undefined;
   nameMatchScore?: number | undefined;
   /** Network-assigned card account reference (PAR); stable across the FPAN and its wallet/network tokens. Not PCI data. */
@@ -5212,6 +5262,7 @@ export type IPaymentStringBankTransferInfo = IPaymentBankTransferInfo;
 export type IPaymentStringPixInfo = IPaymentPixInfo;
 export type IPaymentStringIbanInfoFailedAttemptsList = Array<FailedIbanAttempt>;
 export interface IPaymentStringIbanInfo {
+  conduitDeposit?: ConduitDepositDetails | undefined;
   reference?: string | undefined;
   failedAttempts?: IPaymentStringIbanInfoFailedAttemptsList | undefined;
   accountHolder?: string | undefined;
@@ -5487,7 +5538,8 @@ export type WebhookCategory =
   | "KYC"
   | "Withdraw"
   | "Marketplace"
-  | "Configuration";
+  | "Configuration"
+  | "Invoice";
 export type IPopulatedSubscriptionStringCustomer = string | ICustomerString;
 export type IPopulatedSubscriptionStringMerchant = string | IMerchantString;
 export interface IPopulatedSubscriptionString {
@@ -5790,6 +5842,7 @@ export interface SettledWebhookData3 {
   gasFees: Cents;
   fxFees: Cents;
   id: string;
+  signature: string;
   cardToken?: Redacted.Redacted<string> | undefined;
   webhookInfo: AnyObject;
   subscription?: IPopulatedSubscriptionString | undefined;
@@ -5810,7 +5863,6 @@ export interface SettledWebhookData3 {
   invoicedNetworkFees: Cents;
   rebate: Cents;
   invoicedRebate: Cents;
-  signature: string;
   networkTransactionId?: string | undefined;
   bin?: string | undefined;
   avsResponseCode: string;
@@ -5979,6 +6031,8 @@ export interface SubMerchantOnboardingWebhookData {
   timestamp: string;
   /** Only on {@link WebhookEventType.SubMerchantRfiSent} and {@link WebhookEventType.SubMerchantRfiSubmitted}. */
   rfiId?: string | undefined;
+  /** Only on {@link WebhookEventType.SubMerchantRequirementsChanged}. The `requirementsRevision` `GET /onboarding` returns. */
+  requirementsRevision?: number | undefined;
 }
 export interface WithdrawWebhookData {
   wallet: string;
@@ -6195,6 +6249,66 @@ export interface ConfigChangeWebhookData {
   changes: ConfigChangeWebhookDataChangesList;
   changedAt: string;
 }
+export type AccruingInvoiceStatus =
+  | "Accruing"
+  | "Open"
+  | "Invoiced"
+  | "Voided"
+  | "WrittenOff"
+  | "Paid";
+export interface InvoiceWebhookDataBillingPeriod {
+  end: string;
+  start: string;
+}
+export type AccruingInvoiceWriteOffClassification =
+  | "BadDebt"
+  | "Courtesy"
+  | "BillingError"
+  | "Dispute"
+  | "Other";
+export type InvoicePaymentFailureCode =
+  | "InsufficientBalance"
+  | "InsufficientAllowance"
+  | "NotDelegated"
+  | "NoTokenAccount"
+  | "TransferFailed";
+export interface InvoicePaymentFailure {
+  code: InvoicePaymentFailureCode;
+  message: string;
+  availableCents?: number | undefined;
+  requiredCents?: number | undefined;
+}
+/** Payload for every {@link InvoiceWebhookEvent}: a snapshot of the invoice Coinflow billed the merchant, as of the event. Amounts are USD cents. */
+export interface InvoiceWebhookData {
+  invoiceId: string;
+  /** Reference printed on the invoice email, e.g. `INV-3F9A1C2B`. */
+  invoiceNumber: string;
+  status: AccruingInvoiceStatus;
+  merchantId: string;
+  /** Set when the invoice belongs to a sub-merchant. */
+  parentMerchantId?: string | undefined;
+  currency: string;
+  billingPeriod: InvoiceWebhookDataBillingPeriod;
+  /** When the current issue of the invoice was sent; absent while reopened. */
+  issuedAt?: string | undefined;
+  /** Absent while reopened. Overdue from the following UTC day. */
+  dueDate?: string | undefined;
+  /** Amount billed as last issued, after credits and rebates. */
+  totalCents?: number | undefined;
+  amountPaidCents: number;
+  /** Credits applied to this invoice, as a positive amount. */
+  creditsCents: number;
+  /** Fee rebates netted off this invoice's payment fees, as a positive amount. */
+  rebatesCents: number;
+  /** Credit left over when this invoice was issued below zero, moved to the next invoice. */
+  carriedForwardCents: number;
+  paidAt?: string | undefined;
+  voidedAt?: string | undefined;
+  voidReason?: string | undefined;
+  writtenOffAt?: string | undefined;
+  writeOffClassification?: AccruingInvoiceWriteOffClassification | undefined;
+  failure?: InvoicePaymentFailure | undefined;
+}
 export type WebhookData =
   | PaymentWebhookData
   | PaymentWebhookData3
@@ -6225,7 +6339,8 @@ export type WebhookData =
   | PayoutAccountLinkedWebhookData
   | BankAccountNameMatchFailedWebhookData
   | BankAccountStatusUpdatedWebhookData
-  | ConfigChangeWebhookData;
+  | ConfigChangeWebhookData
+  | InvoiceWebhookData;
 export type WebhookPacketDataCase1Map = { [key: string]: unknown | undefined };
 export type WebhookPacketData = WebhookData | WebhookPacketDataCase1Map;
 export interface WebhookPacket {
@@ -6341,6 +6456,8 @@ export interface WithdrawalResponse {
   merchant: PaymentListResponseMerchant;
   updatedAt: string;
   speed: WithdrawSpeed;
+  requestedSpeed?: WithdrawSpeed | undefined;
+  speedChangeReason?: WithdrawSpeedChangeReason | undefined;
   returnTransaction?: string | undefined;
   returnedAt?: string | undefined;
   returnAddress?: string | undefined;
@@ -6370,6 +6487,8 @@ export interface PickIInteracExcludeKeyofIInteracVendorData {
   alias: string;
   token: Redacted.Redacted<string>;
   type: PickIInteracExcludeKeyofIInteracVendorDataType;
+  linkedAt?: string | undefined;
+  deletedAt?: string | undefined;
 }
 export type PickIPayPalExcludeKeyofIPayPalVendorDataType = "paypal";
 /** From T, pick a set of properties whose keys are in the union K */
@@ -6677,6 +6796,8 @@ export interface PickIWithdrawExcludeKeyofIWithdrawProvider {
   merchant: PickIWithdrawExcludeKeyofIWithdrawProviderMerchant;
   updatedAt: string;
   speed: WithdrawSpeed;
+  requestedSpeed?: WithdrawSpeed | undefined;
+  speedChangeReason?: WithdrawSpeedChangeReason | undefined;
   returnTransaction?: string | undefined;
   returnedAt?: string | undefined;
   /** Optional end-user address to send a failed-withdraw refund to instead of the originating wallet. Copied from the CryptoWithdrawSession at creation. */
@@ -6778,6 +6899,10 @@ export interface PickPaymentResponseExcludeKeyofPaymentResponseMerchantCardInfoT
   address: string;
 }
 export interface PickPaymentResponseExcludeKeyofPaymentResponseMerchantCardInfo {
+  nameMatchFailedCheck?: NameMatchFailedCheck | undefined;
+  individualNameMatchThreshold?: number | undefined;
+  nameMatchLastNameScore?: number | undefined;
+  nameMatchFirstNameScore?: number | undefined;
   nameMatchThreshold?: number | undefined;
   nameMatchScore?: number | undefined;
   panType?: PanType | undefined;
@@ -7071,6 +7196,7 @@ export interface PickPaymentResponseExcludeKeyofPaymentResponseMerchant {
   updatedAt?: string | undefined;
   idempotencyKey?: string | undefined;
   userLocation?: PaymentListResponseUserLocation | undefined;
+  signature?: string | undefined;
   error?: string | undefined;
   webhookInfo?: AnyObject | undefined;
   cardInfo?: PickPaymentResponseExcludeKeyofPaymentResponseMerchantCardInfo | undefined;
@@ -7085,7 +7211,6 @@ export interface PickPaymentResponseExcludeKeyofPaymentResponseMerchant {
   doNotReviewChargebackProtection: boolean;
   cart: PickPaymentResponseExcludeKeyofPaymentResponseMerchantCartList;
   sessionInfo: PaymentListResponseSessionInfo;
-  signature?: string | undefined;
   velocityDate?: string | undefined;
   bankTransferInfo?: PaymentListResponseBankTransferInfo | undefined;
   pixInfo?: PickPaymentResponseExcludeKeyofPaymentResponseMerchantPixInfo | undefined;
@@ -7147,6 +7272,7 @@ export interface ChargebackWithShouldFight {
   invoiceId?: string | undefined;
   outstanding?: CurrencyCents | undefined;
   movementSeq?: number | undefined;
+  responseMaxBytes: number;
   responsePageLimit: number | null;
   /** True when Coinflow will fight this chargeback on the merchant's behalf. */
   shouldFight: boolean;
@@ -7350,6 +7476,8 @@ export interface WithdrawQuoteFeesAndLimit {
   customFee?: CustomFeePresentment | undefined;
   accountIneligible?: boolean | undefined;
   localEstimate?: LocalPayoutEstimate | undefined;
+  effectiveSpeed?: WithdrawSpeed | undefined;
+  speedChangeReason?: WithdrawSpeedChangeReason | undefined;
 }
 /** Represents an estimate of gas fees for a transaction. */
 export interface GasFeeEstimate {
@@ -7377,6 +7505,9 @@ export interface DelegatedPayoutQuote {
   totalMerchantDebit: CurrencyCents;
   userPayout: CurrencyCents;
   merchantFees: CurrencyCents;
+  effectiveSpeed: WithdrawSpeed;
+  requestedSpeed: WithdrawSpeed;
+  speedChangeReason?: WithdrawSpeedChangeReason | undefined;
 }
 export interface GetEnhancedTxInformationRequest {
   paymentId: string;
@@ -7600,6 +7731,10 @@ export interface PaymentWithEnhancedResponseCardInfoTokenSubtotal {
   address: string;
 }
 export interface PaymentWithEnhancedResponseCardInfo {
+  nameMatchFailedCheck?: NameMatchFailedCheck | undefined;
+  individualNameMatchThreshold?: number | undefined;
+  nameMatchLastNameScore?: number | undefined;
+  nameMatchFirstNameScore?: number | undefined;
   nameMatchThreshold?: number | undefined;
   nameMatchScore?: number | undefined;
   panType?: PanType | undefined;
@@ -7893,6 +8028,7 @@ export interface PaymentWithEnhancedResponse {
   updatedAt?: string | undefined;
   idempotencyKey?: string | undefined;
   userLocation?: PaymentListResponseUserLocation | undefined;
+  signature?: string | undefined;
   error?: string | undefined;
   webhookInfo?: AnyObject | undefined;
   cardInfo?: PaymentWithEnhancedResponseCardInfo | undefined;
@@ -7906,7 +8042,6 @@ export interface PaymentWithEnhancedResponse {
   doNotReviewChargebackProtection: boolean;
   cart: PaymentWithEnhancedResponseCartList;
   sessionInfo: PaymentListResponseSessionInfo;
-  signature?: string | undefined;
   velocityDate?: string | undefined;
   bankTransferInfo?: PaymentListResponseBankTransferInfo | undefined;
   pixInfo?: PaymentWithEnhancedResponsePixInfo | undefined;
@@ -7985,9 +8120,12 @@ export interface GetWithdrawersRequest {
   /** Comma separated merchant ids */
   merchantId?: string | undefined;
 }
+/** From T, pick a set of properties whose keys are in the union K */
+export type PickIMerchantMongooseTypesObjectIdIdOrMerchantId = PaymentListResponseMerchant;
 export type IWithdrawerWalletsList = Array<IWallet>;
-export type IWithdrawerMerchant = string | IMerchantString;
-export interface IWithdrawer {
+/** From T, pick a set of properties whose keys are in the union K */
+export interface WithMerchantRefIWithdrawerMongooseTypesObjectId {
+  merchant: PaymentListResponseMerchant;
   _id: string;
   wallet: string;
   blockchain: Blockchain;
@@ -7996,7 +8134,6 @@ export interface IWithdrawer {
   availability: IAvailability;
   currency: Currency;
   originalCurrency?: WithdrawCurrency | undefined;
-  merchant: IWithdrawerMerchant;
   verification: Verification;
   riskScoreOverride: boolean;
   country: string;
@@ -8007,7 +8144,7 @@ export interface IWithdrawer {
   duplicateIdentityExempt?: boolean | undefined;
   createdAt?: string | undefined;
 }
-export type GetWithdrawersResponseBodyList = Array<IWithdrawer>;
+export type GetWithdrawersResponseBodyList = Array<WithMerchantRefIWithdrawerMongooseTypesObjectId>;
 export type GetWithdrawersResponse = GetWithdrawersResponseBodyList;
 export interface ListExportsRequest {
   page?: number | undefined;
@@ -8076,6 +8213,8 @@ export interface PayoutFromDelegatedSettlementWalletRequest {
 export interface DelegatedPayoutResponse {
   signature?: string | undefined;
   effectiveSpeed: WithdrawSpeed;
+  requestedSpeed: WithdrawSpeed;
+  speedChangeReason?: WithdrawSpeedChangeReason | undefined;
 }
 export interface RefundPaymentRequest {
   /** - ID of the payment to refund */
@@ -8526,7 +8665,7 @@ export const getChargeback: API.OperationMethod<
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1153, __c36, 1) as any as S.Schema<GetChargebackRequest>,
-  output: __S(1194, __c37, 10) as any as S.Schema<MerchantGetChargebackResponse200>,
+  output: __S(1193, __c37, 9) as any as S.Schema<MerchantGetChargebackResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -9378,6 +9517,9 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           transactions: __S(2656, __c83, 0),
+          effectiveSpeed: S.optional(S.String),
+          requestedSpeed: S.optional(S.String),
+          speedChangeReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetWithdrawTransactionResponse" });
   }
@@ -9599,6 +9741,7 @@ function __c9(j: number): any {
           corporateStructureSubmitted: S.optional(S.Boolean),
           applicationSubmitted: S.optional(S.Boolean),
           applicationSubmittedAt: S.optional(S.String),
+          applicationReopenedAt: S.optional(S.String),
           lockIndustry: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MerchantGoLiveChecklist" });
@@ -9867,6 +10010,7 @@ function __c10(j: number): any {
           threeDsChallengePreference: S.String,
           avsCheck: S.Boolean,
           verificationSettings: S.optional(__S(302, __c9, 14)),
+          individualNameMatchThreshold: S.optional(S.Number),
           nameMatchThreshold: S.optional(S.Number),
           saveCardDefault: S.optional(S.Boolean),
           supportsApplePay: S.optional(S.Boolean),
@@ -10434,6 +10578,10 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           secureTransaction: S.optional(__S(648, __c20, 8)),
+          nameMatchFailedCheck: S.optional(S.String),
+          individualNameMatchThreshold: S.optional(S.Number),
+          nameMatchLastNameScore: S.optional(S.Number),
+          nameMatchFirstNameScore: S.optional(S.Number),
           nameMatchThreshold: S.optional(S.Number),
           nameMatchScore: S.optional(S.Number),
           panType: S.optional(S.String),
@@ -10480,6 +10628,7 @@ function __c20(j: number): any {
           updatedAt: S.optional(S.String),
           idempotencyKey: S.optional(S.String),
           userLocation: S.optional(__S(512, __c16, 0)),
+          signature: S.optional(S.String),
           error: S.optional(S.String),
           webhookInfo: S.optional(__S(576, __c18, 0)),
           paymentId: S.String,
@@ -10493,7 +10642,6 @@ function __c20(j: number): any {
           doNotReviewChargebackProtection: S.Boolean,
           cart: __S(577, __c18, 1),
           sessionInfo: __S(769, __c24, 1),
-          signature: S.optional(S.String),
           velocityDate: S.optional(S.String),
           bankTransferInfo: S.optional(__S(770, __c24, 2)),
           pixInfo: S.optional(__S(641, __c20, 1)),
@@ -10968,35 +11116,35 @@ function __c26(j: number): any {
           cardInfo: S.optional(__S(878, __c27, 14)),
           bankTransferInfo: S.optional(__S(879, __c27, 15)),
           pixInfo: S.optional(__S(880, __c27, 16)),
-          ibanInfo: S.optional(__S(883, __c27, 19)),
-          wireInfo: S.optional(__S(884, __c27, 20)),
-          cashAppInfo: S.optional(__S(885, __c27, 21)),
-          paypalInfo: S.optional(__S(886, __c27, 22)),
-          venmoInfo: S.optional(__S(887, __c27, 23)),
-          apaInfo: S.optional(__S(888, __c27, 24)),
-          interacInfo: S.optional(__S(889, __c27, 25)),
-          cryptoInfo: S.optional(__S(890, __c27, 26)),
-          exchangeInfo: S.optional(__S(892, __c27, 28)),
+          ibanInfo: S.optional(__S(884, __c27, 20)),
+          wireInfo: S.optional(__S(885, __c27, 21)),
+          cashAppInfo: S.optional(__S(886, __c27, 22)),
+          paypalInfo: S.optional(__S(887, __c27, 23)),
+          venmoInfo: S.optional(__S(888, __c27, 24)),
+          apaInfo: S.optional(__S(889, __c27, 25)),
+          interacInfo: S.optional(__S(890, __c27, 26)),
+          cryptoInfo: S.optional(__S(891, __c27, 27)),
+          exchangeInfo: S.optional(__S(893, __c27, 29)),
           subscription: S.optional(S.Unknown),
           settlementType: S.optional(S.String),
           blockchain: S.optional(S.Unknown),
           wallet: S.optional(S.String),
-          marketplaceInfo: S.optional(__S(893, __c27, 29)),
+          marketplaceInfo: S.optional(__S(894, __c27, 30)),
           destination: S.optional(S.Unknown),
           destinationSettlementToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           overrideAuditLog: S.optional(__S(928, __c29, 0)),
-          customerUsdcTransferData: S.optional(__S(894, __c27, 30)),
-          customerUsdcTransferDataV2: S.optional(__S(895, __c27, 31)),
+          customerUsdcTransferData: S.optional(__S(895, __c27, 31)),
+          customerUsdcTransferDataV2: S.optional(__S(896, __c28, 0)),
           referrer: S.optional(S.String),
           alertStatus: S.optional(S.String),
           fundsReturnedAt: S.optional(S.String),
           capturedAt: S.optional(S.String),
-          refundInfo: S.optional(__S(898, __c28, 2)),
+          refundInfo: S.optional(__S(899, __c28, 3)),
           movementSeq: S.optional(S.Number),
           userLocation: S.optional(__S(512, __c16, 0)),
-          entityTag: S.optional(__S(899, __c28, 3)),
-          visionBlock: S.optional(__S(900, __c28, 4)),
-          vendorTransfer: S.optional(__S(903, __c28, 7)),
+          entityTag: S.optional(__S(900, __c28, 4)),
+          visionBlock: S.optional(__S(901, __c28, 5)),
+          vendorTransfer: S.optional(__S(904, __c28, 8)),
           feesInvoicedPeriod: S.optional(S.String),
           invoiceId: S.optional(S.String),
           outstanding: S.optional(__S(480, __c15, 0)),
@@ -11103,7 +11251,7 @@ function __c26(j: number): any {
           loadedOn: S.optional(S.String),
           lateArrival: S.optional(S.Boolean),
           decidedAt: S.optional(S.String),
-          updates: S.optional(__S(905, __c28, 9)),
+          updates: S.optional(__S(906, __c28, 10)),
           disputedAmount: S.optional(__S(480, __c15, 0)),
           disputedSettlementAmount: S.optional(__S(480, __c15, 0)),
           autoDebitStatus: S.optional(S.String),
@@ -11294,6 +11442,10 @@ function __c27(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
+          nameMatchFailedCheck: S.optional(S.String),
+          individualNameMatchThreshold: S.optional(S.Number),
+          nameMatchLastNameScore: S.optional(S.Number),
+          nameMatchFirstNameScore: S.optional(S.Number),
           nameMatchThreshold: S.optional(S.Number),
           nameMatchScore: S.optional(S.Number),
           paymentAccountReference: S.optional(S.String),
@@ -11365,18 +11517,32 @@ function __c27(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
+          rail: S.String,
+          senderName: S.optional(S.String),
+          senderSortCode: S.optional(S.String),
+          senderAccountLast4: S.optional(S.String),
+          rawReference: S.optional(S.String),
+          sent: __S(480, __c15, 0),
+          credited: __S(480, __c15, 0),
+          fee: __S(480, __c15, 0),
+        }),
+      ).annotate({ identifier: "ConduitDepositDetails" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
           transactionId: S.String,
           processed: S.String,
           reason: S.String,
         }),
       ).annotate({ identifier: "FailedIbanAttempt" });
-    case 18:
-      return S.Array(__S(881, __c27, 17));
     case 19:
+      return S.Array(__S(882, __c27, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
+          conduitDeposit: S.optional(__S(881, __c27, 17)),
           reference: S.optional(S.String),
-          failedAttempts: S.optional(__S(882, __c27, 18)),
+          failedAttempts: S.optional(__S(883, __c27, 19)),
           accountHolder: S.optional(S.String),
           reason: S.optional(S.String),
           transactionId: S.optional(S.String),
@@ -11389,7 +11555,7 @@ function __c27(j: number): any {
           status: S.String,
         }),
       ).annotate({ identifier: "IPaymentIbanInfo" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
@@ -11405,7 +11571,7 @@ function __c27(j: number): any {
           reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "IWirePaymentInfo" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
@@ -11417,7 +11583,7 @@ function __c27(j: number): any {
           expiresAt: S.String,
         }),
       ).annotate({ identifier: "ICashAppPaymentInfo" });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           payerId: S.optional(S.String),
@@ -11445,7 +11611,7 @@ function __c27(j: number): any {
           clientMetadataId: S.optional(S.String),
         }),
       ).annotate({ identifier: "IPayPalPaymentInfo" });
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           payerId: S.optional(S.String),
@@ -11472,7 +11638,7 @@ function __c27(j: number): any {
           sandboxSimulations: S.optional(__S(578, __c18, 2)),
         }),
       ).annotate({ identifier: "IVenmoPaymentInfo" });
-    case 24:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
@@ -11487,7 +11653,7 @@ function __c27(j: number): any {
           processed: S.optional(S.String),
         }),
       ).annotate({ identifier: "IApaPaymentInfo" });
-    case 25:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
@@ -11502,7 +11668,7 @@ function __c27(j: number): any {
           reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "IInteracPaymentInfo" });
-    case 26:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           finalizedAt: S.optional(S.String),
@@ -11539,7 +11705,7 @@ function __c27(j: number): any {
           status: S.String,
         }),
       ).annotate({ identifier: "IPaymentCryptoInfo" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           fxFees: __S(480, __c15, 0),
@@ -11565,15 +11731,15 @@ function __c27(j: number): any {
           subtotal: S.optional(__S(480, __c15, 0)),
         }),
       ).annotate({ identifier: "ExchangeTotalsResponse" });
-    case 28:
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          amount: __S(891, __c27, 27),
+          amount: __S(892, __c27, 28),
           rate: S.Number,
           base: S.optional(__S(480, __c15, 0)),
         }),
       ).annotate({ identifier: "ExchangeInfo" });
-    case 29:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           marketplaceFee: S.optional(__S(480, __c15, 0)),
@@ -11583,7 +11749,7 @@ function __c27(j: number): any {
           fixedFee: S.optional(__S(480, __c15, 0)),
         }),
       ).annotate({ identifier: "MarketplaceInfo" });
-    case 30:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           from: S.String,
@@ -11597,7 +11763,11 @@ function __c27(j: number): any {
           s: S.String,
         }),
       ).annotate({ identifier: "CustomerUsdcTransferData" });
-    case 31:
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           from: S.String,
@@ -11609,11 +11779,7 @@ function __c27(j: number): any {
           signature: S.String,
         }),
       ).annotate({ identifier: "CustomerUsdcTransferDataV2" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           refundId: S.String,
@@ -11621,48 +11787,48 @@ function __c28(j: number): any {
           failedAt: S.String,
         }),
       ).annotate({ identifier: "PaymentRefundFailureString" });
-    case 1:
-      return S.Array(__S(896, __c28, 0));
     case 2:
+      return S.Array(__S(897, __c28, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          failures: S.optional(__S(897, __c28, 1)),
+          failures: S.optional(__S(898, __c28, 2)),
           statusBeforeRefunds: S.optional(S.String),
           count: S.Number,
           refundedAt: S.String,
           amount: __S(480, __c15, 0),
         }),
       ).annotate({ identifier: "IPaymentRefundInfo" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           coinflowEntity: S.String,
         }),
       ).annotate({ identifier: "EntityTag" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           source: S.String,
           ruleIds: __S(2656, __c83, 0),
         }),
       ).annotate({ identifier: "IPaymentVisionBlock" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           signature: S.optional(S.String),
           id: S.String,
         }),
       ).annotate({ identifier: "IPaymentVendorTransferExternalItems" });
-    case 6:
-      return S.Array(__S(901, __c28, 5));
     case 7:
+      return S.Array(__S(902, __c28, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          external: S.optional(__S(902, __c28, 6)),
+          external: S.optional(__S(903, __c28, 7)),
           internal: S.String,
         }),
       ).annotate({ identifier: "IPaymentVendorTransfer" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           transactionType: S.String,
@@ -11671,8 +11837,8 @@ function __c28(j: number): any {
           postedAt: S.String,
         }),
       ).annotate({ identifier: "IChargebackUpdate" });
-    case 9:
-      return S.Array(__S(904, __c28, 8));
+    case 10:
+      return S.Array(__S(905, __c28, 9));
   }
 }
 function __c29(j: number): any {
@@ -11871,6 +12037,8 @@ function __c35(j: number): any {
           merchant: __S(672, __c21, 0),
           updatedAt: S.String,
           speed: S.String,
+          requestedSpeed: S.optional(S.String),
+          speedChangeReason: S.optional(S.String),
           returnTransaction: S.optional(S.String),
           returnedAt: S.optional(S.String),
           returnAddress: S.optional(S.String),
@@ -11918,35 +12086,35 @@ function __c36(j: number): any {
           cardInfo: S.optional(__S(878, __c27, 14)),
           bankTransferInfo: S.optional(__S(879, __c27, 15)),
           pixInfo: S.optional(__S(880, __c27, 16)),
-          ibanInfo: S.optional(__S(883, __c27, 19)),
-          wireInfo: S.optional(__S(884, __c27, 20)),
-          cashAppInfo: S.optional(__S(885, __c27, 21)),
-          paypalInfo: S.optional(__S(886, __c27, 22)),
-          venmoInfo: S.optional(__S(887, __c27, 23)),
-          apaInfo: S.optional(__S(888, __c27, 24)),
-          interacInfo: S.optional(__S(889, __c27, 25)),
-          cryptoInfo: S.optional(__S(890, __c27, 26)),
-          exchangeInfo: S.optional(__S(892, __c27, 28)),
+          ibanInfo: S.optional(__S(884, __c27, 20)),
+          wireInfo: S.optional(__S(885, __c27, 21)),
+          cashAppInfo: S.optional(__S(886, __c27, 22)),
+          paypalInfo: S.optional(__S(887, __c27, 23)),
+          venmoInfo: S.optional(__S(888, __c27, 24)),
+          apaInfo: S.optional(__S(889, __c27, 25)),
+          interacInfo: S.optional(__S(890, __c27, 26)),
+          cryptoInfo: S.optional(__S(891, __c27, 27)),
+          exchangeInfo: S.optional(__S(893, __c27, 29)),
           subscription: S.optional(S.Unknown),
           settlementType: S.optional(S.String),
           blockchain: S.optional(S.Unknown),
           wallet: S.optional(S.String),
-          marketplaceInfo: S.optional(__S(893, __c27, 29)),
+          marketplaceInfo: S.optional(__S(894, __c27, 30)),
           destination: S.optional(S.Unknown),
           destinationSettlementToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           overrideAuditLog: S.optional(__S(928, __c29, 0)),
-          customerUsdcTransferData: S.optional(__S(894, __c27, 30)),
-          customerUsdcTransferDataV2: S.optional(__S(895, __c27, 31)),
+          customerUsdcTransferData: S.optional(__S(895, __c27, 31)),
+          customerUsdcTransferDataV2: S.optional(__S(896, __c28, 0)),
           referrer: S.optional(S.String),
           alertStatus: S.optional(S.String),
           fundsReturnedAt: S.optional(S.String),
           capturedAt: S.optional(S.String),
-          refundInfo: S.optional(__S(898, __c28, 2)),
+          refundInfo: S.optional(__S(899, __c28, 3)),
           movementSeq: S.optional(S.Number),
           userLocation: S.optional(__S(512, __c16, 0)),
-          entityTag: S.optional(__S(899, __c28, 3)),
-          visionBlock: S.optional(__S(900, __c28, 4)),
-          vendorTransfer: S.optional(__S(903, __c28, 7)),
+          entityTag: S.optional(__S(900, __c28, 4)),
+          visionBlock: S.optional(__S(901, __c28, 5)),
+          vendorTransfer: S.optional(__S(904, __c28, 8)),
           feesInvoicedPeriod: S.optional(S.String),
           invoiceId: S.optional(S.String),
           outstanding: S.optional(__S(480, __c15, 0)),
@@ -11968,20 +12136,11 @@ function __c36(j: number): any {
           alias: S.String,
           token: S.String.pipe(T.SensitiveValue({})),
           type: S.String,
-        }),
-      ).annotate({ identifier: "PickIInteracExcludeKeyofIInteracVendorData" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          isDeleted: S.optional(S.Boolean),
-          alias: S.String,
-          token: S.String.pipe(T.SensitiveValue({})),
-          type: S.String,
           linkedAt: S.optional(S.String),
           deletedAt: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PickIPayPalExcludeKeyofIPayPalVendorData" });
-    case 5:
+      ).annotate({ identifier: "PickIInteracExcludeKeyofIInteracVendorData" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           address1: S.String,
@@ -11992,15 +12151,15 @@ function __c36(j: number): any {
           country: S.String,
         }),
       ).annotate({ identifier: "Address" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           swiftCode: S.String,
-          bankAddress: __S(1157, __c36, 5),
+          bankAddress: __S(1156, __c36, 4),
           bankName: S.String,
         }),
       ).annotate({ identifier: "ISwiftAccountIntermediaryBank" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           alias: S.String,
@@ -12009,14 +12168,14 @@ function __c36(j: number): any {
           last4: S.String,
           accountHash: S.String,
           beneficiaryBankName: S.String,
-          beneficiaryBankAddress: __S(1157, __c36, 5),
+          beneficiaryBankAddress: __S(1156, __c36, 4),
           swiftCode: S.String,
-          intermediaryBank: S.optional(__S(1158, __c36, 6)),
+          intermediaryBank: S.optional(__S(1157, __c36, 5)),
         }),
       ).annotate({ identifier: "ISwiftAccount" });
+    case 7:
+      return S.Array(__S(1158, __c36, 6));
     case 8:
-      return S.Array(__S(1159, __c36, 7));
-    case 9:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
@@ -12024,9 +12183,9 @@ function __c36(j: number): any {
           token: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "IPixAccount" });
+    case 9:
+      return S.Array(__S(1160, __c36, 8));
     case 10:
-      return S.Array(__S(1161, __c36, 9));
-    case 11:
       return S.suspend(() =>
         S.Struct({
           accountOwnerNames: S.optional(__S(2656, __c83, 0)),
@@ -12043,9 +12202,9 @@ function __c36(j: number): any {
           bic: S.optional(S.String),
         }),
       ).annotate({ identifier: "PickIIbanAccountExcludeKeyofIIbanAccountVendorData" });
+    case 11:
+      return S.Array(__S(1162, __c36, 10));
     case 12:
-      return S.Array(__S(1163, __c36, 11));
-    case 13:
       return S.suspend(() =>
         S.Struct({
           token: S.String.pipe(T.SensitiveValue({})),
@@ -12061,7 +12220,7 @@ function __c36(j: number): any {
           country: S.String,
         }),
       ).annotate({ identifier: "IPopulatedCard" });
-    case 14:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           last4: S.String,
@@ -12075,12 +12234,12 @@ function __c36(j: number): any {
           walletGenus: S.optional(S.String),
           retiredTokens: S.optional(__S(2656, __c83, 0)),
           funding: S.optional(S.String),
-          data: S.optional(__S(1165, __c36, 13)),
+          data: S.optional(__S(1164, __c36, 12)),
         }),
       ).annotate({ identifier: "ICleanPurseStringCardsItems" });
+    case 14:
+      return S.Array(__S(1165, __c36, 13));
     case 15:
-      return S.Array(__S(1166, __c36, 14));
-    case 16:
       return S.suspend(() =>
         S.Struct({
           accountOwnerNames: S.optional(__S(2656, __c83, 0)),
@@ -12102,44 +12261,44 @@ function __c36(j: number): any {
           plaidLinked: S.Boolean,
         }),
       ).annotate({ identifier: "ICleanPurseStringAccountsItems" });
+    case 16:
+      return S.Array(__S(1167, __c36, 15));
     case 17:
-      return S.Array(__S(1168, __c36, 16));
-    case 18:
       return S.suspend(() =>
         S.Struct({
           referenceId: S.String,
           merchantId: S.String,
         }),
       ).annotate({ identifier: "ReferenceKey" });
+    case 18:
+      return S.Array(__S(1169, __c36, 17));
     case 19:
-      return S.Array(__S(1170, __c36, 18));
-    case 20:
       return S.suspend(() =>
         S.Struct({
           interac: S.optional(__S(1155, __c36, 3)),
-          paypal: S.optional(__S(1156, __c36, 4)),
-          venmo: S.optional(__S(1156, __c36, 4)),
-          swifts: __S(1160, __c36, 8),
-          pixes: __S(1162, __c36, 10),
-          ibans: __S(1164, __c36, 12),
-          cards: __S(1167, __c36, 15),
-          accounts: __S(1169, __c36, 17),
-          keys: __S(1171, __c36, 19),
+          paypal: S.optional(__S(1155, __c36, 3)),
+          venmo: S.optional(__S(1155, __c36, 3)),
+          swifts: __S(1159, __c36, 7),
+          pixes: __S(1161, __c36, 9),
+          ibans: __S(1163, __c36, 11),
+          cards: __S(1166, __c36, 14),
+          accounts: __S(1168, __c36, 16),
+          keys: __S(1170, __c36, 18),
           _id: S.String,
         }),
       ).annotate({ identifier: "ICleanPurseString" });
+    case 20:
+      return S.Array(__S(1171, __c36, 19));
     case 21:
-      return S.Array(__S(1172, __c36, 20));
-    case 22:
       return S.Array(__S(1216, __c38, 0));
-    case 23:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.String),
           at: S.String,
         }),
       ).annotate({ identifier: "IWithdrawLocalPayoutLateFailure" });
-    case 24:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           country: S.String,
@@ -12151,10 +12310,10 @@ function __c36(j: number): any {
           rate: S.optional(S.Number),
           receivedAmount: S.optional(__S(480, __c15, 0)),
           providerFee: S.optional(__S(480, __c15, 0)),
-          lateFailure: S.optional(__S(1175, __c36, 23)),
+          lateFailure: S.optional(__S(1174, __c36, 22)),
         }),
       ).annotate({ identifier: "IWithdrawLocalPayout" });
-    case 25:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           editor: S.String,
@@ -12163,7 +12322,7 @@ function __c36(j: number): any {
           failedAt: S.String,
         }),
       ).annotate({ identifier: "IWithdrawManualFailAudit" });
-    case 26:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           editor: S.String,
@@ -12172,7 +12331,7 @@ function __c36(j: number): any {
           succeededAt: S.String,
         }),
       ).annotate({ identifier: "IWithdrawManualSuccessAudit" });
-    case 27:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           transaction: S.String,
@@ -12191,7 +12350,7 @@ function __c36(j: number): any {
           invoiceId: S.String,
           outstanding: __S(480, __c15, 0),
           returnStatus: S.optional(S.String),
-          localPayout: S.optional(__S(1176, __c36, 24)),
+          localPayout: S.optional(__S(1175, __c36, 23)),
           unclaimedAt: S.optional(S.String),
           awaitingProviderReturnAt: S.optional(S.String),
           cryptoPayoutInfo: S.optional(__S(1090, __c34, 2)),
@@ -12199,6 +12358,8 @@ function __c36(j: number): any {
           merchant: S.Unknown,
           updatedAt: S.String,
           speed: S.String,
+          requestedSpeed: S.optional(S.String),
+          speedChangeReason: S.optional(S.String),
           returnTransaction: S.optional(S.String),
           returnedAt: S.optional(S.String),
           returnAddress: S.optional(S.String),
@@ -12214,30 +12375,30 @@ function __c36(j: number): any {
           payoutInitiatedAt: S.optional(S.String),
           payoutRetries: S.optional(S.Number),
           idempotencyKey: S.optional(S.String),
-          manuallyFailedBy: S.optional(__S(1177, __c36, 25)),
-          manuallySucceededBy: S.optional(__S(1178, __c36, 26)),
+          manuallyFailedBy: S.optional(__S(1176, __c36, 24)),
+          manuallySucceededBy: S.optional(__S(1177, __c36, 25)),
           userLocation: S.optional(__S(512, __c16, 0)),
           orchestrationTraceId: S.optional(S.String),
           movementSeq: S.optional(S.Number),
           achTraceId: S.String,
-          entityTag: S.optional(__S(899, __c28, 3)),
+          entityTag: S.optional(__S(900, __c28, 4)),
         }),
       ).annotate({ identifier: "PickIWithdrawExcludeKeyofIWithdrawProvider" });
+    case 27:
+      return S.Array(__S(1178, __c36, 26));
     case 28:
-      return S.Array(__S(1179, __c36, 27));
-    case 29:
       return S.suspend(() =>
         S.Struct({
           customerInfo: S.optional(S.Unknown),
           payments: __S(1154, __c36, 2),
           emails: __S(2656, __c83, 0),
-          purses: __S(1173, __c36, 21),
-          verifications: __S(1174, __c36, 22),
+          purses: __S(1172, __c36, 20),
+          verifications: __S(1173, __c36, 21),
           kycName: S.optional(S.String),
-          payouts: __S(1180, __c36, 28),
+          payouts: __S(1179, __c36, 27),
         }),
       ).annotate({ identifier: "CustomerDataResponse" });
-    case 30:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           decimals: S.optional(S.Number),
@@ -12247,9 +12408,13 @@ function __c36(j: number): any {
       ).annotate({
         identifier: "PickPaymentResponseExcludeKeyofPaymentResponseMerchantCardInfoTokenSubtotal",
       });
-    case 31:
+    case 30:
       return S.suspend(() =>
         S.Struct({
+          nameMatchFailedCheck: S.optional(S.String),
+          individualNameMatchThreshold: S.optional(S.Number),
+          nameMatchLastNameScore: S.optional(S.Number),
+          nameMatchFirstNameScore: S.optional(S.Number),
           nameMatchThreshold: S.optional(S.Number),
           nameMatchScore: S.optional(S.Number),
           panType: S.optional(S.String),
@@ -12269,7 +12434,7 @@ function __c36(j: number): any {
           interchangeKey: S.optional(S.String),
           fraudReport: S.optional(__S(784, __c24, 16)),
           enhancedTxInfo: S.optional(__S(785, __c24, 17)),
-          tokenSubtotal: S.optional(__S(1182, __c36, 30)),
+          tokenSubtotal: S.optional(__S(1181, __c36, 29)),
           transaction: S.optional(S.String),
           secureTransactionId: S.optional(S.String),
           processed3DS: S.optional(S.String),
@@ -12283,11 +12448,7 @@ function __c36(j: number): any {
           authOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PickPaymentResponseExcludeKeyofPaymentResponseMerchantCardInfo" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           decimals: S.optional(S.Number),
@@ -12297,18 +12458,22 @@ function __c37(j: number): any {
       ).annotate({
         identifier: "PickPaymentResponseExcludeKeyofPaymentResponseMerchantPixInfoTokenSubtotal",
       });
-    case 1:
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           reason: S.optional(S.String),
           processed: S.optional(S.String),
           transaction: S.optional(S.String),
-          tokenSubtotal: S.optional(__S(1184, __c37, 0)),
+          tokenSubtotal: S.optional(__S(1183, __c36, 31)),
           expiration: S.String,
           status: S.String,
         }),
       ).annotate({ identifier: "PickPaymentResponseExcludeKeyofPaymentResponseMerchantPixInfo" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           decimals: S.optional(S.Number),
@@ -12318,7 +12483,7 @@ function __c37(j: number): any {
       ).annotate({
         identifier: "PickPaymentResponseExcludeKeyofPaymentResponseMerchantIbanInfoTokenSubtotal",
       });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           reference: S.optional(S.String),
@@ -12326,14 +12491,14 @@ function __c37(j: number): any {
           reason: S.optional(S.String),
           transactionId: S.optional(S.String),
           processed: S.optional(S.String),
-          tokenSubtotal: S.optional(__S(1186, __c37, 2)),
+          tokenSubtotal: S.optional(__S(1185, __c37, 1)),
           transaction: S.optional(S.String),
           expiration: S.String,
           token: S.String.pipe(T.SensitiveValue({})),
           status: S.String,
         }),
       ).annotate({ identifier: "PickPaymentResponseExcludeKeyofPaymentResponseMerchantIbanInfo" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           decimals: S.optional(S.Number),
@@ -12343,21 +12508,21 @@ function __c37(j: number): any {
       ).annotate({
         identifier: "PickPaymentResponseExcludeKeyofPaymentResponseMerchantWireInfoTokenSubtotal",
       });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           reason: S.optional(S.String),
           transactionId: S.optional(S.String),
           expiration: S.String,
           processed: S.optional(S.String),
-          tokenSubtotal: S.optional(__S(1188, __c37, 4)),
+          tokenSubtotal: S.optional(__S(1187, __c37, 3)),
           transaction: S.optional(S.String),
           memo: S.String,
           token: S.String.pipe(T.SensitiveValue({})),
           status: S.String,
         }),
       ).annotate({ identifier: "PickPaymentResponseExcludeKeyofPaymentResponseMerchantWireInfo" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           decimals: S.optional(S.Number),
@@ -12367,7 +12532,7 @@ function __c37(j: number): any {
       ).annotate({
         identifier: "PickPaymentResponseExcludeKeyofPaymentResponseMerchantCryptoInfoTokenSubtotal",
       });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           destinationWallet: S.optional(S.String),
@@ -12392,7 +12557,7 @@ function __c37(j: number): any {
           originatingWallet: S.optional(S.String),
           processed: S.optional(S.String),
           transaction: S.optional(S.String),
-          tokenSubtotal: S.optional(__S(1190, __c37, 6)),
+          tokenSubtotal: S.optional(__S(1189, __c37, 5)),
           chainName: S.optional(S.String),
           tokenId: S.optional(S.String),
           chainId: S.optional(S.String),
@@ -12401,7 +12566,7 @@ function __c37(j: number): any {
       ).annotate({
         identifier: "PickPaymentResponseExcludeKeyofPaymentResponseMerchantCryptoInfo",
       });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.String,
@@ -12413,9 +12578,10 @@ function __c37(j: number): any {
           updatedAt: S.optional(S.String),
           idempotencyKey: S.optional(S.String),
           userLocation: S.optional(__S(512, __c16, 0)),
+          signature: S.optional(S.String),
           error: S.optional(S.String),
           webhookInfo: S.optional(__S(576, __c18, 0)),
-          cardInfo: S.optional(__S(1183, __c36, 31)),
+          cardInfo: S.optional(__S(1182, __c36, 30)),
           paymentId: S.String,
           paymentIntentId: S.optional(S.String),
           totals: __S(768, __c24, 0),
@@ -12427,18 +12593,17 @@ function __c37(j: number): any {
           doNotReviewChargebackProtection: S.Boolean,
           cart: __S(577, __c18, 1),
           sessionInfo: __S(769, __c24, 1),
-          signature: S.optional(S.String),
           velocityDate: S.optional(S.String),
           bankTransferInfo: S.optional(__S(770, __c24, 2)),
-          pixInfo: S.optional(__S(1185, __c37, 1)),
-          ibanInfo: S.optional(__S(1187, __c37, 3)),
-          wireInfo: S.optional(__S(1189, __c37, 5)),
+          pixInfo: S.optional(__S(1184, __c37, 0)),
+          ibanInfo: S.optional(__S(1186, __c37, 2)),
+          wireInfo: S.optional(__S(1188, __c37, 4)),
           cashAppInfo: S.optional(__S(771, __c24, 3)),
           paypalInfo: S.optional(__S(772, __c24, 4)),
           venmoInfo: S.optional(__S(773, __c24, 5)),
           apaInfo: S.optional(__S(774, __c24, 6)),
           interacInfo: S.optional(__S(775, __c24, 7)),
-          cryptoInfo: S.optional(__S(1191, __c37, 7)),
+          cryptoInfo: S.optional(__S(1190, __c37, 6)),
           exchangeInfo: S.optional(__S(777, __c24, 9)),
           settlementType: S.optional(S.String),
           marketplaceInfo: S.optional(__S(778, __c24, 10)),
@@ -12452,7 +12617,7 @@ function __c37(j: number): any {
           feesInvoicedPeriod: S.optional(S.String),
         }),
       ).annotate({ identifier: "PickPaymentResponseExcludeKeyofPaymentResponseMerchant" });
-    case 9:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           _id: S.String,
@@ -12476,7 +12641,7 @@ function __c37(j: number): any {
           createdAt: S.String,
           updatedAt: S.String,
           decidedAt: S.optional(S.String),
-          updates: S.optional(__S(905, __c28, 9)),
+          updates: S.optional(__S(906, __c28, 10)),
           disputedAmount: S.optional(__S(480, __c15, 0)),
           disputedSettlementAmount: S.optional(__S(480, __c15, 0)),
           autoDebitStatus: S.optional(S.String),
@@ -12489,16 +12654,17 @@ function __c37(j: number): any {
           invoiceId: S.optional(S.String),
           outstanding: S.optional(__S(480, __c15, 0)),
           movementSeq: S.optional(S.Number),
+          responseMaxBytes: S.Number,
           responsePageLimit: S.NullOr(S.Number),
           shouldFight: S.Boolean,
         }),
       ).annotate({ identifier: "ChargebackWithShouldFight" });
-    case 10:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          customer: __S(1181, __c36, 29),
-          payment: __S(1192, __c37, 8),
-          chargeback: __S(1193, __c37, 9),
+          customer: __S(1180, __c36, 28),
+          payment: __S(1191, __c37, 7),
+          chargeback: __S(1192, __c37, 8),
         }),
       ).annotate({ identifier: "MerchantGetChargebackResponse200" });
   }
@@ -12965,6 +13131,8 @@ function __c45(j: number): any {
           customFee: S.optional(__S(1441, __c45, 1)),
           accountIneligible: S.optional(S.Boolean),
           localEstimate: S.optional(__S(1442, __c45, 2)),
+          effectiveSpeed: S.optional(S.String),
+          speedChangeReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "WithdrawQuoteFeesAndLimit" });
     case 4:
@@ -12997,6 +13165,9 @@ function __c45(j: number): any {
           totalMerchantDebit: __S(480, __c15, 0),
           userPayout: __S(480, __c15, 0),
           merchantFees: __S(480, __c15, 0),
+          effectiveSpeed: S.String,
+          requestedSpeed: S.String,
+          speedChangeReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "DelegatedPayoutQuote" });
   }
@@ -13236,6 +13407,10 @@ function __c53(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nameMatchFailedCheck: S.optional(S.String),
+          individualNameMatchThreshold: S.optional(S.Number),
+          nameMatchLastNameScore: S.optional(S.Number),
+          nameMatchFirstNameScore: S.optional(S.Number),
           nameMatchThreshold: S.optional(S.Number),
           nameMatchScore: S.optional(S.Number),
           panType: S.optional(S.String),
@@ -13415,6 +13590,7 @@ function __c53(j: number): any {
           updatedAt: S.optional(S.String),
           idempotencyKey: S.optional(S.String),
           userLocation: S.optional(__S(512, __c16, 0)),
+          signature: S.optional(S.String),
           error: S.optional(S.String),
           webhookInfo: S.optional(__S(576, __c18, 0)),
           cardInfo: S.optional(__S(1698, __c53, 2)),
@@ -13428,7 +13604,6 @@ function __c53(j: number): any {
           doNotReviewChargebackProtection: S.Boolean,
           cart: __S(577, __c18, 1),
           sessionInfo: __S(769, __c24, 1),
-          signature: S.optional(S.String),
           velocityDate: S.optional(S.String),
           bankTransferInfo: S.optional(__S(770, __c24, 2)),
           pixInfo: S.optional(__S(1700, __c53, 4)),
@@ -13605,6 +13780,7 @@ function __c60(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          merchant: __S(672, __c21, 0),
           _id: S.String,
           wallet: S.String,
           blockchain: S.String,
@@ -13613,7 +13789,6 @@ function __c60(j: number): any {
           availability: __S(1376, __c43, 0),
           currency: S.String,
           originalCurrency: S.optional(S.Unknown),
-          merchant: S.Unknown,
           verification: __S(1216, __c38, 0),
           riskScoreOverride: S.Boolean,
           country: S.String,
@@ -13622,7 +13797,7 @@ function __c60(j: number): any {
           duplicateIdentityExempt: S.optional(S.Boolean),
           createdAt: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IWithdrawer" });
+      ).annotate({ identifier: "WithMerchantRefIWithdrawerMongooseTypesObjectId" });
     case 4:
       return S.Array(__S(1923, __c60, 3));
     case 5:
@@ -13731,6 +13906,8 @@ function __c65(j: number): any {
         S.Struct({
           signature: S.optional(S.String),
           effectiveSpeed: S.String,
+          requestedSpeed: S.String,
+          speedChangeReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "DelegatedPayoutResponse" });
   }

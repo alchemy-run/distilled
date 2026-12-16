@@ -266,10 +266,13 @@ export interface EnvironmentListItem {
   createdByAvatarUrl?: string | undefined;
   createdByUserId?: string | undefined;
   isIsolated?: boolean | undefined;
+  /** string repr of default_member_role for use in the client */
+  defaultMemberRoleStr?: string | undefined;
 }
 export type EnvironmentListItemList = Array<EnvironmentListItem>;
 export interface ListEnvironmentResponse {
   items: EnvironmentListItemList;
+  restrictedEnvironmentIsolationExempt: boolean;
 }
 export interface SetEnvironmentRoleRequest {
   environmentId?: string | undefined;
@@ -329,6 +332,8 @@ export interface UpdateEnvironmentResponse {
   createdByAvatarUrl?: string | undefined;
   createdByUserId?: string | undefined;
   isIsolated?: boolean | undefined;
+  /** string repr of default_member_role for use in the client */
+  defaultMemberRoleStr?: string | undefined;
 }
 export type CreateEnvironmentError = EnvironmentAlreadyExists | ModalOpError;
 export const createEnvironment: API.OperationMethod<
@@ -626,6 +631,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(25, __c3, 1),
+          restrictedEnvironmentIsolationExempt: S.Boolean,
         }),
       ).annotate({ identifier: "ListEnvironmentResponse" });
   }
@@ -659,6 +665,7 @@ function __c4(j: number): any {
           createdByAvatarUrl: S.optional(S.String),
           createdByUserId: S.optional(S.String),
           isIsolated: S.optional(S.Boolean),
+          defaultMemberRoleStr: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnvironmentListItem" });
   }

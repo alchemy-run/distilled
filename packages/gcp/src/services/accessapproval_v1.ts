@@ -115,8 +115,36 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export type DataAccessPermissionRulesCustomerDataRuleEnum =
+  | "CUSTOMER_DATA_RULE_UNSPECIFIED"
+  | "CUSTOMER_DATA_RULE_WRITE"
+  | "CUSTOMER_DATA_RULE_READ"
+  | "CUSTOMER_DATA_RULE_NONE";
+export type DataAccessPermissionRulesCustomerDataLogsPermissionRuleEnum =
+  | "CUSTOMER_DATA_LOGS_PERMISSION_RULE_UNSPECIFIED"
+  | "CUSTOMER_DATA_LOGS_PERMISSION_RULE_CUSTOMER_DATA"
+  | "CUSTOMER_DATA_LOGS_PERMISSION_RULE_METADATA";
+export type DataAccessPermissionRulesMetadataRuleEnum =
+  | "METADATA_RULE_UNSPECIFIED"
+  | "METADATA_RULE_WRITE"
+  | "METADATA_RULE_READ"
+  | "METADATA_RULE_NONE";
+/** Rules defining data access permissions for an access ticket or request. */
+export interface DataAccessPermissionRules {
+  /** Optional. Permission rule for accessing customer data on an access ticket or request. */
+  customerDataRule?: DataAccessPermissionRulesCustomerDataRuleEnum | (string & {}) | undefined;
+  /** Optional. Permission rule governing Customer Data Logs access requests. */
+  customerDataLogsPermissionRule?:
+    | DataAccessPermissionRulesCustomerDataLogsPermissionRuleEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Permission rule for accessing config and metadata on an access ticket or request. */
+  metadataRule?: DataAccessPermissionRulesMetadataRuleEnum | (string & {}) | undefined;
+}
 /** Request to approve an ApprovalRequest. */
 export interface ApproveApprovalRequestMessage {
+  /** Optional. The set of data access permission rules (e.g., metadata/customer data read/write) to apply to the approval. */
+  permissionRules?: DataAccessPermissionRules | undefined;
   /** The expiration time of this approval. */
   expireTime?: string | undefined;
 }
@@ -126,36 +154,27 @@ export interface ApproveFoldersApprovalRequestsRequest extends ApproveApprovalRe
   /** Name of the approval request to approve. */
   name: string;
 }
-/** Physical assigned office and physical location of the Google administrator performing the access. */
-export interface AccessLocations {
-  /** Physical location of the Google administrator at the time of the access. A two-letter country code (ISO 3166-1 alpha-2), such as "US", "DE" or "GB" or a region code. In some limited situations Google systems may refer refer to a region code instead of a country code. Possible Region Codes: * ASI: Asia * EUR: Europe * OCE: Oceania * AFR: Africa * NAM: North America * SAM: South America * ANT: Antarctica * ANY: Any location */
-  principalPhysicalLocationCountry?: string | undefined;
-  /** The "home office" location of the Google administrator. A two-letter country code (ISO 3166-1 alpha-2), such as "US", "DE" or "GB" or a region code. In some limited situations Google systems may refer refer to a region code instead of a country code. Possible Region Codes: * ASI: Asia * EUR: Europe * OCE: Oceania * AFR: Africa * NAM: North America * SAM: South America * ANT: Antarctica * ANY: Any location */
-  principalOfficeCountry?: string | undefined;
+/** This field contains the augmented information of the request. Requires augmented administrative access to be enabled. */
+export interface AugmentedInfo {
+  /** For command-line tools, the full command-line exactly as entered by the actor without adding any additional characters (such as quotation marks). */
+  command?: string | undefined;
 }
 /** The properties associated with the resource of the request. */
 export interface ResourceProperties {
   /** Whether an approval will exclude the descendants of the resource being requested. */
   excludesDescendants?: boolean | undefined;
 }
-export type AccessReasonTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "CUSTOMER_INITIATED_SUPPORT"
-  | "GOOGLE_INITIATED_SERVICE"
-  | "GOOGLE_INITIATED_REVIEW"
-  | "THIRD_PARTY_DATA_REQUEST"
-  | "GOOGLE_RESPONSE_TO_PRODUCTION_ALERT"
-  | "CLOUD_INITIATED_ACCESS";
-export interface AccessReason {
-  /** More detail about certain reason types. See comments for each type above. */
-  detail?: string | undefined;
-  /** Type of access reason. */
-  type?: AccessReasonTypeEnum | undefined;
-}
-/** This field contains the augmented information of the request. Requires augmented administrative access to be enabled. */
-export interface AugmentedInfo {
-  /** For command-line tools, the full command-line exactly as entered by the actor without adding any additional characters (such as quotation marks). */
-  command?: string | undefined;
+export type ApprovalRequestRequestedPrincipalTypeEnum =
+  | "PRINCIPAL_TYPE_UNSPECIFIED"
+  | "PRINCIPAL_TYPE_EMPLOYEE"
+  | "PRINCIPAL_TYPE_EMPLOYEE_AGENT"
+  | "PRINCIPAL_TYPE_AGENT";
+/** Physical assigned office and physical location of the Google administrator performing the access. */
+export interface AccessLocations {
+  /** Physical location of the Google administrator at the time of the access. A two-letter country code (ISO 3166-1 alpha-2), such as "US", "DE" or "GB" or a region code. In some limited situations Google systems may refer refer to a region code instead of a country code. Possible Region Codes: * ASI: Asia * EUR: Europe * OCE: Oceania * AFR: Africa * NAM: North America * SAM: South America * ANT: Antarctica * ANY: Any location */
+  principalPhysicalLocationCountry?: string | undefined;
+  /** The "home office" location of the Google administrator. A two-letter country code (ISO 3166-1 alpha-2), such as "US", "DE" or "GB" or a region code. In some limited situations Google systems may refer refer to a region code instead of a country code. Possible Region Codes: * ASI: Asia * EUR: Europe * OCE: Oceania * AFR: Africa * NAM: North America * SAM: South America * ANT: Antarctica * ANY: Any location */
+  principalOfficeCountry?: string | undefined;
 }
 export type SignatureInfoGoogleKeyAlgorithmEnum =
   | "CRYPTO_KEY_VERSION_ALGORITHM_UNSPECIFIED"
@@ -210,31 +229,47 @@ export type SignatureInfoGoogleKeyAlgorithmEnum =
   | "AES_256_KWP";
 /** Information about the digital signature of the resource. */
 export interface SignatureInfo {
-  /** The resource name of the customer CryptoKeyVersion used for signing. */
-  customerKmsKeyVersion?: string | undefined;
-  /** The digital signature. */
-  signature?: string | undefined;
-  /** The hashing algorithm used for signature verification. It will only be present in the case of Google managed keys. */
-  googleKeyAlgorithm?: SignatureInfoGoogleKeyAlgorithmEnum | undefined;
-  /** The public key for the Google default signing, encoded in PEM format. The signature was created using a private key which may be verified using this public key. */
-  googlePublicKeyPem?: string | undefined;
   /** The ApprovalRequest that is serialized without the SignatureInfo message field. This data is used with the hashing algorithm to generate the digital signature, and it can be used for signature verification. */
   serializedApprovalRequest?: string | undefined;
+  /** The public key for the Google default signing, encoded in PEM format. The signature was created using a private key which may be verified using this public key. */
+  googlePublicKeyPem?: string | undefined;
+  /** The hashing algorithm used for signature verification. It will only be present in the case of Google managed keys. */
+  googleKeyAlgorithm?: SignatureInfoGoogleKeyAlgorithmEnum | undefined;
+  /** The digital signature. */
+  signature?: string | undefined;
+  /** The resource name of the customer CryptoKeyVersion used for signing. */
+  customerKmsKeyVersion?: string | undefined;
 }
 /** A decision that has been made to approve access to a resource. */
 export interface ApproveDecision {
-  /** The time at which the approval expires. */
-  expireTime?: string | undefined;
+  /** The set of data access permission rules (e.g., metadata/customer data read/write) that were approved. */
+  permissionRules?: DataAccessPermissionRules | undefined;
   /** If set, denotes the timestamp at which the approval is invalidated. */
   invalidateTime?: string | undefined;
-  /** True when the request has been auto-approved. */
-  autoApproved?: boolean | undefined;
-  /** True when the request has been approved by the customer's defined policy. */
-  policyApproved?: boolean | undefined;
-  /** The signature for the ApprovalRequest and details on how it was signed. */
-  signatureInfo?: SignatureInfo | undefined;
   /** The time at which approval was granted. */
   approveTime?: string | undefined;
+  /** The time at which the approval expires. */
+  expireTime?: string | undefined;
+  /** The signature for the ApprovalRequest and details on how it was signed. */
+  signatureInfo?: SignatureInfo | undefined;
+  /** True when the request has been approved by the customer's defined policy. */
+  policyApproved?: boolean | undefined;
+  /** True when the request has been auto-approved. */
+  autoApproved?: boolean | undefined;
+}
+export type AccessReasonTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "CUSTOMER_INITIATED_SUPPORT"
+  | "GOOGLE_INITIATED_SERVICE"
+  | "GOOGLE_INITIATED_REVIEW"
+  | "THIRD_PARTY_DATA_REQUEST"
+  | "GOOGLE_RESPONSE_TO_PRODUCTION_ALERT"
+  | "CLOUD_INITIATED_ACCESS";
+export interface AccessReason {
+  /** Type of access reason. */
+  type?: AccessReasonTypeEnum | undefined;
+  /** More detail about certain reason types. See comments for each type above. */
+  detail?: string | undefined;
 }
 /** A decision that has been made to dismiss an approval request. */
 export interface DismissDecision {
@@ -245,28 +280,32 @@ export interface DismissDecision {
 }
 /** A request for the customer to approve access to a resource. */
 export interface ApprovalRequest {
-  /** The locations for which approval is being requested. */
-  requestedLocations?: AccessLocations | undefined;
   /** The time at which approval was requested. */
   requestTime?: string | undefined;
-  /** Properties related to the resource represented by requested_resource_name. */
-  requestedResourceProperties?: ResourceProperties | undefined;
-  /** The access reason for which approval is being requested. */
-  requestedReason?: AccessReason | undefined;
   /** This field contains the augmented information of the request. */
   requestedAugmentedInfo?: AugmentedInfo | undefined;
-  /** The original requested expiration for the approval. Calculated by adding the requested_duration to the request_time. */
-  requestedExpiration?: string | undefined;
+  /** The resource name of the request. Format is "{projects|folders|organizations}/{id}/approvalRequests/{approval_request}". */
+  name?: string | undefined;
+  /** Properties related to the resource represented by requested_resource_name. */
+  requestedResourceProperties?: ResourceProperties | undefined;
+  /** The type of principal initiating access. */
+  requestedPrincipalType?: ApprovalRequestRequestedPrincipalTypeEnum | undefined;
+  /** The set of data access permission rules (e.g., metadata/customer data read/write) that apply to the approval request. */
+  requestedPermissionRules?: DataAccessPermissionRules | undefined;
+  /** The locations for which approval is being requested. */
+  requestedLocations?: AccessLocations | undefined;
   /** Access was approved. */
   approve?: ApproveDecision | undefined;
-  /** The requested access duration. */
-  requestedDuration?: string | undefined;
+  /** The access reason for which approval is being requested. */
+  requestedReason?: AccessReason | undefined;
   /** The resource for which approval is being requested. The format of the resource name is defined at https://cloud.google.com/apis/design/resource_names. The resource name here may either be a "full" resource name (e.g. "//library.googleapis.com/shelves/shelf1/books/book2") or a "relative" resource name (e.g. "shelves/shelf1/books/book2") as described in the resource name specification. */
   requestedResourceName?: string | undefined;
   /** The request was dismissed. */
   dismiss?: DismissDecision | undefined;
-  /** The resource name of the request. Format is "{projects|folders|organizations}/{id}/approvalRequests/{approval_request}". */
-  name?: string | undefined;
+  /** The original requested expiration for the approval. Calculated by adding the requested_duration to the request_time. */
+  requestedExpiration?: string | undefined;
+  /** The requested access duration. */
+  requestedDuration?: string | undefined;
 }
 export interface ApproveOrganizationsApprovalRequestsRequest extends ApproveApprovalRequestMessage {
   /** Selector specifying which fields to include in a partial response. */
@@ -332,11 +371,31 @@ export interface GetAccessApprovalSettingsFoldersRequest {
   /** The name of the AccessApprovalSettings to retrieve. Format: "{projects|folders|organizations}/{id}/accessApprovalSettings" */
   name: string;
 }
-export type AccessApprovalSettingsRequestScopeMaxWidthPreferenceEnum =
-  | "REQUEST_SCOPE_MAX_WIDTH_PREFERENCE_UNSPECIFIED"
-  | "ORGANIZATION"
-  | "FOLDER"
-  | "PROJECT";
+export type StringList = Array<string>;
+export type EnrolledServiceEnrollmentLevelEnum = "ENROLLMENT_LEVEL_UNSPECIFIED" | "BLOCK_ALL";
+/** Represents the enrollment of a cloud resource into a specific service. */
+export interface EnrolledService {
+  /** The enrollment level of the service. */
+  enrollmentLevel?: EnrolledServiceEnrollmentLevelEnum | (string & {}) | undefined;
+  /** The product for which Access Approval will be enrolled. Allowed values are listed below (case-sensitive): * all * GA * Access Context Manager * Anthos Identity Service * AlloyDB for PostgreSQL * Apigee * Application Integration * App Hub * Artifact Registry * Anthos Service Mesh * Access Transparency * BigQuery * Certificate Authority Service * Cloud Bigtable * CCAI Assist and Knowledge * Cloud Dataflow * Cloud Dataproc * CEP Security Gateway * Compliance Evaluation Service * Cloud Firestore * Cloud Healthcare API * Chronicle * Cloud AI Companion Gateway - Titan * Google Cloud Armor * Cloud Asset Inventory * Cloud Asset Search * Cloud Deploy * Cloud DNS * Cloud Latency * Cloud Memorystore for Redis * CloudNet Control * Cloud Riptide * Cloud Tasks * Cloud Trace * Cloud Data Transfer * Cloud Composer * Integration Connectors * Contact Center AI Insights * Cloud Pub/Sub * Cloud Run * Resource Manager * Cloud Spanner * Database Center * Cloud Dataform * Cloud Data Fusion * Dataplex * Dialogflow Customer Experience Edition * Cloud DLP * Document AI * Edge Container * Edge Network * Cloud EKM * Eventarc * Firebase Data Connect * Firebase Rules * App Engine * Cloud Build * Compute Engine * Cloud Functions (2nd Gen) * Cloud Filestore * Cloud Interconnect * Cloud NetApp Volumes * Cloud Storage * Generative AI App Builder * Google Kubernetes Engine * Backup for GKE API * GKE Connect * GKE Hub * Hoverboard * Cloud HSM * Cloud Identity and Access Management * Cloud Identity-Aware Proxy * Infrastructure Manager * Identity Storage Service * Key Access Justifications * Cloud Key Management Service * Cloud Logging * Looker (Google Cloud core) * Looker Studio * Management Hub * Model Armor * Cloud Monitoring * Cloud NAT * Connectivity Hub * External passthrough Network Load Balancer * OIDC One * Organization Policy Service * Org Lifecycle * Persistent Disk * Parameter Manager * Private Services Access * Regional Internal Application Load Balancer * Storage Batch Operations * Cloud Security Command Center * Secure Source Manager * Seeker * Service Provisioning * Speaker ID * Secret Manager * Cloud SQL * Cloud Speech-to-Text * Traffic Director * Cloud Text-to-Speech * USPS Andromeda * Vertex AI * Virtual Private Cloud (VPC) * VPC Access * VPC Service Controls Troubleshooter * VPC virtnet * Cloud Workstations * Web Risk Note: These values are supported as input for legacy purposes, but will not be returned from the API. * all * ga-only * appengine.googleapis.com * artifactregistry.googleapis.com * bigquery.googleapis.com * bigtable.googleapis.com * container.googleapis.com * cloudkms.googleapis.com * cloudresourcemanager.googleapis.com * cloudsql.googleapis.com * compute.googleapis.com * dataflow.googleapis.com * dataproc.googleapis.com * dlp.googleapis.com * iam.googleapis.com * logging.googleapis.com * orgpolicy.googleapis.com * pubsub.googleapis.com * spanner.googleapis.com * secretmanager.googleapis.com * speakerid.googleapis.com * storage.googleapis.com Calls to UpdateAccessApprovalSettings using 'all' or any of the XXX.googleapis.com will be translated to the associated product name ('all', 'App Engine', etc.). Note: 'all' will enroll the resource in all products supported at both 'GA' and 'Preview' levels. More information about levels of support is available at https://cloud.google.com/access-approval/docs/supported-services */
+  cloudProduct?: string | undefined;
+}
+export type EnrolledServiceList = Array<EnrolledService>;
+export type CustomerApprovalApprovalPolicyConfigAndMetadataPermissionRuleEnum =
+  | "CONFIG_AND_METADATA_PERMISSION_RULE_UNSPECIFIED"
+  | "CONFIG_AND_METADATA_PERMISSION_RULE_READ_AND_WRITE"
+  | "CONFIG_AND_METADATA_PERMISSION_RULE_READ_ONLY"
+  | "CONFIG_AND_METADATA_PERMISSION_RULE_INHERITED";
+export type CustomerApprovalApprovalPolicyCustomerDataLogsPermissionRuleEnum =
+  | "CUSTOMER_DATA_LOGS_PERMISSION_RULE_UNSPECIFIED"
+  | "CUSTOMER_DATA_LOGS_PERMISSION_RULE_CUSTOMER_DATA"
+  | "CUSTOMER_DATA_LOGS_PERMISSION_RULE_METADATA";
+export type CustomerApprovalApprovalPolicyCustomerDataPermissionRuleEnum =
+  | "CUSTOMER_DATA_PERMISSION_RULE_UNSPECIFIED"
+  | "CUSTOMER_DATA_PERMISSION_RULE_READ_AND_WRITE"
+  | "CUSTOMER_DATA_PERMISSION_RULE_READ_ONLY"
+  | "CUSTOMER_DATA_PERMISSION_RULE_NO_ACCESS"
+  | "CUSTOMER_DATA_PERMISSION_RULE_INHERITED";
 export type CustomerApprovalApprovalPolicyJustificationBasedApprovalPolicyEnum =
   | "JUSTIFICATION_BASED_APPROVAL_POLICY_UNSPECIFIED"
   | "JUSTIFICATION_BASED_APPROVAL_ENABLED_ALL"
@@ -345,57 +404,71 @@ export type CustomerApprovalApprovalPolicyJustificationBasedApprovalPolicyEnum =
   | "JUSTIFICATION_BASED_APPROVAL_INHERITED";
 /** Represents all the policies that can be set for Customer Approval. */
 export interface CustomerApprovalApprovalPolicy {
+  /** Optional. Permission Rule tiers governing Config and Metadata access requests. */
+  configAndMetadataPermissionRule?:
+    | CustomerApprovalApprovalPolicyConfigAndMetadataPermissionRuleEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Controls whether Customer Data logs are governed by Metadata rules or Customer Data rules. */
+  customerDataLogsPermissionRule?:
+    | CustomerApprovalApprovalPolicyCustomerDataLogsPermissionRuleEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Permission Rule tiers governing Customer Data access requests. */
+  customerDataPermissionRule?:
+    | CustomerApprovalApprovalPolicyCustomerDataPermissionRuleEnum
+    | (string & {})
+    | undefined;
   /** Optional. Policy for approval based on the justification given. */
   justificationBasedApprovalPolicy?:
     | CustomerApprovalApprovalPolicyJustificationBasedApprovalPolicyEnum
     | (string & {})
     | undefined;
 }
-export type EnrolledServiceEnrollmentLevelEnum = "ENROLLMENT_LEVEL_UNSPECIFIED" | "BLOCK_ALL";
-/** Represents the enrollment of a cloud resource into a specific service. */
-export interface EnrolledService {
-  /** The product for which Access Approval will be enrolled. Allowed values are listed below (case-sensitive): * all * GA * Access Context Manager * Anthos Identity Service * AlloyDB for PostgreSQL * Apigee * Application Integration * App Hub * Artifact Registry * Anthos Service Mesh * Access Transparency * BigQuery * Certificate Authority Service * Cloud Bigtable * CCAI Assist and Knowledge * Cloud Dataflow * Cloud Dataproc * CEP Security Gateway * Compliance Evaluation Service * Cloud Firestore * Cloud Healthcare API * Chronicle * Cloud AI Companion Gateway - Titan * Google Cloud Armor * Cloud Asset Inventory * Cloud Asset Search * Cloud Deploy * Cloud DNS * Cloud Latency * Cloud Memorystore for Redis * CloudNet Control * Cloud Riptide * Cloud Tasks * Cloud Trace * Cloud Data Transfer * Cloud Composer * Integration Connectors * Contact Center AI Insights * Cloud Pub/Sub * Cloud Run * Resource Manager * Cloud Spanner * Database Center * Cloud Dataform * Cloud Data Fusion * Dataplex * Dialogflow Customer Experience Edition * Cloud DLP * Document AI * Edge Container * Edge Network * Cloud EKM * Eventarc * Firebase Data Connect * Firebase Rules * App Engine * Cloud Build * Compute Engine * Cloud Functions (2nd Gen) * Cloud Filestore * Cloud Interconnect * Cloud NetApp Volumes * Cloud Storage * Generative AI App Builder * Google Kubernetes Engine * Backup for GKE API * GKE Connect * GKE Hub * Hoverboard * Cloud HSM * Cloud Identity and Access Management * Cloud Identity-Aware Proxy * Infrastructure Manager * Identity Storage Service * Key Access Justifications * Cloud Key Management Service * Cloud Logging * Looker (Google Cloud core) * Looker Studio * Management Hub * Model Armor * Cloud Monitoring * Cloud NAT * Connectivity Hub * External passthrough Network Load Balancer * OIDC One * Organization Policy Service * Org Lifecycle * Persistent Disk * Parameter Manager * Private Services Access * Regional Internal Application Load Balancer * Storage Batch Operations * Cloud Security Command Center * Secure Source Manager * Seeker * Service Provisioning * Speaker ID * Secret Manager * Cloud SQL * Cloud Speech-to-Text * Traffic Director * Cloud Text-to-Speech * USPS Andromeda * Vertex AI * Virtual Private Cloud (VPC) * VPC Access * VPC Service Controls Troubleshooter * VPC virtnet * Cloud Workstations * Web Risk Note: These values are supported as input for legacy purposes, but will not be returned from the API. * all * ga-only * appengine.googleapis.com * artifactregistry.googleapis.com * bigquery.googleapis.com * bigtable.googleapis.com * container.googleapis.com * cloudkms.googleapis.com * cloudresourcemanager.googleapis.com * cloudsql.googleapis.com * compute.googleapis.com * dataflow.googleapis.com * dataproc.googleapis.com * dlp.googleapis.com * iam.googleapis.com * logging.googleapis.com * orgpolicy.googleapis.com * pubsub.googleapis.com * spanner.googleapis.com * secretmanager.googleapis.com * speakerid.googleapis.com * storage.googleapis.com Calls to UpdateAccessApprovalSettings using 'all' or any of the XXX.googleapis.com will be translated to the associated product name ('all', 'App Engine', etc.). Note: 'all' will enroll the resource in all products supported at both 'GA' and 'Preview' levels. More information about levels of support is available at https://cloud.google.com/access-approval/docs/supported-services */
-  cloudProduct?: string | undefined;
-  /** The enrollment level of the service. */
-  enrollmentLevel?: EnrolledServiceEnrollmentLevelEnum | (string & {}) | undefined;
-}
-export type EnrolledServiceList = Array<EnrolledService>;
-export type StringList = Array<string>;
+export type AccessApprovalSettingsRequestScopeMaxWidthPreferenceEnum =
+  | "REQUEST_SCOPE_MAX_WIDTH_PREFERENCE_UNSPECIFIED"
+  | "ORGANIZATION"
+  | "FOLDER"
+  | "PROJECT";
 /** Settings on a Project/Folder/Organization related to Access Approval. */
 export interface AccessApprovalSettings {
+  /** This field is used to set a preference for granularity of an access approval request. If true, Google personnel will be asked to send resource-level requests when possible. If false, Google personnel will be asked to send requests at the project level. */
+  preferNoBroadApprovalRequests?: boolean | undefined;
+  /** A list of email addresses to which notifications relating to approval requests should be sent. Notifications relating to a resource will be sent to all emails in the settings of ancestor resources of that resource. A maximum of 50 email addresses are allowed. */
+  notificationEmails?: StringList | undefined;
+  /** The asymmetric crypto key version to use for signing approval requests. Empty active_key_version indicates that a Google-managed key should be used for signing. This property will be ignored if set by an ancestor of this resource, and new non-empty values may not be set. */
+  activeKeyVersion?: string | undefined;
+  /** Output only. This field is read only (not settable via UpdateAccessApprovalSettings method). If the field is true, that indicates that an ancestor of this Project or Folder has set active_key_version (this field will always be unset for the organization since organizations do not have ancestors). */
+  ancestorHasActiveKeyVersion?: boolean | undefined;
+  /** Output only. Field to differentiate ancestor enrolled services from locally enrolled services. */
+  ancestorsEnrolledServices?: EnrolledServiceList | undefined;
+  /** Optional. Policy configuration for Access Approval that sets the operating mode. The available policies are Transparency, Streamlined Support, and Approval Required. */
+  approvalPolicy?: CustomerApprovalApprovalPolicy | undefined;
+  /** Output only. Effective policy applied for automated agent accesses, inclusive of inheritance. If no agent_approval_policy is configured anywhere in the resource hierarchy, this defaults to effective_approval_policy. */
+  effectiveAgentApprovalPolicy?: CustomerApprovalApprovalPolicy | undefined;
+  /** A list of Google Cloud Services for which the given resource has Access Approval enrolled. Access requests for the resource given by name against any of these services contained here will be required to have explicit approval. If name refers to an organization, enrollment can be done for individual services. If name refers to a folder or project, enrollment can only be done on an all or nothing basis. If a cloud_product is repeated in this list, the first entry will be honored and all following entries will be discarded. */
+  enrolledServices?: EnrolledServiceList | undefined;
+  /** Optional. When enabled, Google will only be able to send approval requests for access reasons with a customer accessible case ID in the reason detail. Also known as "Require customer initiated support case justification" */
+  requireCustomerVisibleJustification?: boolean | undefined;
+  /** Output only. This field is read only (not settable via UpdateAccessApprovalSettings method). If the field is true, that indicates that there is some configuration issue with the active_key_version configured at this level in the resource hierarchy (e.g. it doesn't exist or the Access Approval service account doesn't have the correct permissions on it, etc.) This key version is not necessarily the effective key version at this level, as key versions are inherited top-down. */
+  invalidKeyVersion?: boolean | undefined;
+  /** Optional. Optional policy configuration governing automated agent accesses. If no agent_approval_policy is configured anywhere in the resource hierarchy, effective_approval_policy is applied to automated agent accesses instead. */
+  agentApprovalPolicy?: CustomerApprovalApprovalPolicy | undefined;
+  /** Set the default access approval request expiration time. This value is able to be set directly by the customer at the time of approval, overriding this suggested value. We recommend setting this value to 30 days. */
+  preferredRequestExpirationDays?: number | undefined;
   /** Optional. A setting that indicates the maximum scope of an Access Approval request: either organization, folder, or project. Google administrators will be asked to send requests no broader than the configured scope. */
   requestScopeMaxWidthPreference?:
     | AccessApprovalSettingsRequestScopeMaxWidthPreferenceEnum
     | (string & {})
     | undefined;
-  /** Optional. A pubsub topic that notifications relating to access approval are published to. Notifications include pre-approved accesses. */
-  notificationPubsubTopic?: string | undefined;
-  /** The resource name of the settings. Format is one of: * "projects/{project}/accessApprovalSettings" * "folders/{folder}/accessApprovalSettings" * "organizations/{organization}/accessApprovalSettings" */
-  name?: string | undefined;
-  /** Optional. Policy configuration for Access Approval that sets the operating mode. The available policies are Transparency, Streamlined Support, and Approval Required. */
-  approvalPolicy?: CustomerApprovalApprovalPolicy | undefined;
-  /** Output only. This field is read only (not settable via UpdateAccessApprovalSettings method). If the field is true, that indicates that there is some configuration issue with the active_key_version configured at this level in the resource hierarchy (e.g. it doesn't exist or the Access Approval service account doesn't have the correct permissions on it, etc.) This key version is not necessarily the effective key version at this level, as key versions are inherited top-down. */
-  invalidKeyVersion?: boolean | undefined;
-  /** Output only. Field to differentiate ancestor enrolled services from locally enrolled services. */
-  ancestorsEnrolledServices?: EnrolledServiceList | undefined;
-  /** A list of Google Cloud Services for which the given resource has Access Approval enrolled. Access requests for the resource given by name against any of these services contained here will be required to have explicit approval. If name refers to an organization, enrollment can be done for individual services. If name refers to a folder or project, enrollment can only be done on an all or nothing basis. If a cloud_product is repeated in this list, the first entry will be honored and all following entries will be discarded. */
-  enrolledServices?: EnrolledServiceList | undefined;
-  /** Optional. When enabled, Google will only be able to send approval requests for access reasons with a customer accessible case ID in the reason detail. Also known as "Require customer initiated support case justification" */
-  requireCustomerVisibleJustification?: boolean | undefined;
-  /** This field is used to set a preference for granularity of an access approval request. If true, Google personnel will be asked to send resource-level requests when possible. If false, Google personnel will be asked to send requests at the project level. */
-  preferNoBroadApprovalRequests?: boolean | undefined;
-  /** Set the default access approval request expiration time. This value is able to be set directly by the customer at the time of approval, overriding this suggested value. We recommend setting this value to 30 days. */
-  preferredRequestExpirationDays?: number | undefined;
-  /** A list of email addresses to which notifications relating to approval requests should be sent. Notifications relating to a resource will be sent to all emails in the settings of ancestor resources of that resource. A maximum of 50 email addresses are allowed. */
-  notificationEmails?: StringList | undefined;
-  /** Output only. This field is read only (not settable via UpdateAccessApprovalSettings method). If the field is true, that indicates that an ancestor of this Project or Folder has set active_key_version (this field will always be unset for the organization since organizations do not have ancestors). */
-  ancestorHasActiveKeyVersion?: boolean | undefined;
   /** Output only. Effective policy applied for Access Approval, inclusive of inheritance. */
   effectiveApprovalPolicy?: CustomerApprovalApprovalPolicy | undefined;
-  /** The asymmetric crypto key version to use for signing approval requests. Empty active_key_version indicates that a Google-managed key should be used for signing. This property will be ignored if set by an ancestor of this resource, and new non-empty values may not be set. */
-  activeKeyVersion?: string | undefined;
+  /** Optional. A pubsub topic that notifications relating to access approval are published to. Notifications include pre-approved accesses. */
+  notificationPubsubTopic?: string | undefined;
   /** Output only. This field is read only (not settable via UpdateAccessApprovalSettings method). If the field is true, that indicates that at least one service is enrolled for Access Approval in one or more ancestors of the Project or Folder (this field will always be unset for the organization since organizations do not have ancestors). */
   enrolledAncestor?: boolean | undefined;
+  /** The resource name of the settings. Format is one of: * "projects/{project}/accessApprovalSettings" * "folders/{folder}/accessApprovalSettings" * "organizations/{organization}/accessApprovalSettings" */
+  name?: string | undefined;
 }
 export interface GetAccessApprovalSettingsOrganizationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -435,10 +508,10 @@ export interface GetServiceAccountFoldersRequest {
 }
 /** Access Approval service account related to a project/folder/organization. */
 export interface AccessApprovalServiceAccount {
-  /** The resource name of the Access Approval service account. Format is one of: * "projects/{project}/serviceAccount" * "folders/{folder}/serviceAccount" * "organizations/{organization}/serviceAccount" */
-  name?: string | undefined;
   /** Email address of the service account. */
   accountEmail?: string | undefined;
+  /** The resource name of the Access Approval service account. Format is one of: * "projects/{project}/serviceAccount" * "folders/{folder}/serviceAccount" * "organizations/{organization}/serviceAccount" */
+  name?: string | undefined;
 }
 export interface GetServiceAccountOrganizationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -481,46 +554,46 @@ export interface InvalidateProjectsApprovalRequestsRequest {
 export interface ListFoldersApprovalRequestsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A token identifying the page of results to return. */
-  pageToken?: string | undefined;
-  /** Requested page size. */
-  pageSize?: number | undefined;
-  /** The parent resource. This may be "projects/{project}", "folders/{folder}", or "organizations/{organization}". */
-  parent: string;
   /** A filter on the type of approval requests to retrieve. Must be one of the following values: * [not set]: Requests that are pending or have active approvals. * ALL: All requests. * PENDING: Only pending requests. * ACTIVE: Only active (i.e. currently approved) requests. * DISMISSED: Only requests that have been dismissed, or requests that are not approved and past expiration. * EXPIRED: Only requests that have been approved, and the approval has expired. * HISTORY: Active, dismissed and expired requests. */
   filter?: string | undefined;
+  /** A token identifying the page of results to return. */
+  pageToken?: string | undefined;
+  /** The parent resource. This may be "projects/{project}", "folders/{folder}", or "organizations/{organization}". */
+  parent: string;
+  /** Requested page size. */
+  pageSize?: number | undefined;
 }
 export type ApprovalRequestList = Array<ApprovalRequest>;
 /** Response to listing of ApprovalRequest objects. */
 export interface ListApprovalRequestsResponse {
-  /** Approval request details. */
-  approvalRequests?: ApprovalRequestList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more. */
   nextPageToken?: string | undefined;
+  /** Approval request details. */
+  approvalRequests?: ApprovalRequestList | undefined;
 }
 export interface ListOrganizationsApprovalRequestsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Requested page size. */
-  pageSize?: number | undefined;
   /** A token identifying the page of results to return. */
   pageToken?: string | undefined;
-  /** The parent resource. This may be "projects/{project}", "folders/{folder}", or "organizations/{organization}". */
-  parent: string;
   /** A filter on the type of approval requests to retrieve. Must be one of the following values: * [not set]: Requests that are pending or have active approvals. * ALL: All requests. * PENDING: Only pending requests. * ACTIVE: Only active (i.e. currently approved) requests. * DISMISSED: Only requests that have been dismissed, or requests that are not approved and past expiration. * EXPIRED: Only requests that have been approved, and the approval has expired. * HISTORY: Active, dismissed and expired requests. */
   filter?: string | undefined;
+  /** Requested page size. */
+  pageSize?: number | undefined;
+  /** The parent resource. This may be "projects/{project}", "folders/{folder}", or "organizations/{organization}". */
+  parent: string;
 }
 export interface ListProjectsApprovalRequestsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The parent resource. This may be "projects/{project}", "folders/{folder}", or "organizations/{organization}". */
-  parent: string;
+  /** A token identifying the page of results to return. */
+  pageToken?: string | undefined;
   /** A filter on the type of approval requests to retrieve. Must be one of the following values: * [not set]: Requests that are pending or have active approvals. * ALL: All requests. * PENDING: Only pending requests. * ACTIVE: Only active (i.e. currently approved) requests. * DISMISSED: Only requests that have been dismissed, or requests that are not approved and past expiration. * EXPIRED: Only requests that have been approved, and the approval has expired. * HISTORY: Active, dismissed and expired requests. */
   filter?: string | undefined;
   /** Requested page size. */
   pageSize?: number | undefined;
-  /** A token identifying the page of results to return. */
-  pageToken?: string | undefined;
+  /** The parent resource. This may be "projects/{project}", "folders/{folder}", or "organizations/{organization}". */
+  parent: string;
 }
 export interface UpdateAccessApprovalSettingsFoldersRequest extends Omit<
   AccessApprovalSettings,
@@ -528,10 +601,10 @@ export interface UpdateAccessApprovalSettingsFoldersRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The resource name of the settings. Format is one of: * "projects/{project}/accessApprovalSettings" * "folders/{folder}/accessApprovalSettings" * "organizations/{organization}/accessApprovalSettings" */
-  name: string;
   /** The update mask applies to the settings. Only the top level fields of AccessApprovalSettings (notification_emails & enrolled_services) are supported. For each field, if it is included, the currently stored value will be entirely overwritten with the value of the field passed in this request. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask If this field is left unset, only the notification_emails field will be updated. */
   updateMask?: string | undefined;
+  /** The resource name of the settings. Format is one of: * "projects/{project}/accessApprovalSettings" * "folders/{folder}/accessApprovalSettings" * "organizations/{organization}/accessApprovalSettings" */
+  name: string;
 }
 export interface UpdateAccessApprovalSettingsOrganizationsRequest extends Omit<
   AccessApprovalSettings,
@@ -539,10 +612,10 @@ export interface UpdateAccessApprovalSettingsOrganizationsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The resource name of the settings. Format is one of: * "projects/{project}/accessApprovalSettings" * "folders/{folder}/accessApprovalSettings" * "organizations/{organization}/accessApprovalSettings" */
-  name: string;
   /** The update mask applies to the settings. Only the top level fields of AccessApprovalSettings (notification_emails & enrolled_services) are supported. For each field, if it is included, the currently stored value will be entirely overwritten with the value of the field passed in this request. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask If this field is left unset, only the notification_emails field will be updated. */
   updateMask?: string | undefined;
+  /** The resource name of the settings. Format is one of: * "projects/{project}/accessApprovalSettings" * "folders/{folder}/accessApprovalSettings" * "organizations/{organization}/accessApprovalSettings" */
+  name: string;
 }
 export interface UpdateAccessApprovalSettingsProjectsRequest extends Omit<
   AccessApprovalSettings,
@@ -550,10 +623,10 @@ export interface UpdateAccessApprovalSettingsProjectsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The update mask applies to the settings. Only the top level fields of AccessApprovalSettings (notification_emails & enrolled_services) are supported. For each field, if it is included, the currently stored value will be entirely overwritten with the value of the field passed in this request. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask If this field is left unset, only the notification_emails field will be updated. */
-  updateMask?: string | undefined;
   /** The resource name of the settings. Format is one of: * "projects/{project}/accessApprovalSettings" * "folders/{folder}/accessApprovalSettings" * "organizations/{organization}/accessApprovalSettings" */
   name: string;
+  /** The update mask applies to the settings. Only the top level fields of AccessApprovalSettings (notification_emails & enrolled_services) are supported. For each field, if it is included, the currently stored value will be entirely overwritten with the value of the field passed in this request. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask If this field is left unset, only the notification_emails field will be updated. */
+  updateMask?: string | undefined;
 }
 export type ApproveFoldersApprovalRequestsError =
   | NotFound
@@ -568,8 +641,8 @@ export const approveFoldersApprovalRequests: API.OperationMethod<
   ApproveFoldersApprovalRequestsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<ApproveFoldersApprovalRequestsRequest>,
-  output: __S(215, __c26, 7) as any as S.Schema<ApprovalRequest>,
+  input: __S(384, __c24, 0) as any as S.Schema<ApproveFoldersApprovalRequestsRequest>,
+  output: __S(424, __c26, 8) as any as S.Schema<ApprovalRequest>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -592,8 +665,8 @@ export const approveOrganizationsApprovalRequests: API.OperationMethod<
   ApproveOrganizationsApprovalRequestsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<ApproveOrganizationsApprovalRequestsRequest>,
-  output: __S(215, __c26, 7) as any as S.Schema<ApprovalRequest>,
+  input: __S(432, __c27, 0) as any as S.Schema<ApproveOrganizationsApprovalRequestsRequest>,
+  output: __S(424, __c26, 8) as any as S.Schema<ApprovalRequest>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -616,8 +689,8 @@ export const approveProjectsApprovalRequests: API.OperationMethod<
   ApproveProjectsApprovalRequestsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<ApproveProjectsApprovalRequestsRequest>,
-  output: __S(215, __c26, 7) as any as S.Schema<ApprovalRequest>,
+  input: __S(448, __c28, 0) as any as S.Schema<ApproveProjectsApprovalRequestsRequest>,
+  output: __S(424, __c26, 8) as any as S.Schema<ApprovalRequest>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -640,8 +713,8 @@ export const deleteAccessApprovalSettingsFolders: API.OperationMethod<
   DeleteAccessApprovalSettingsFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<DeleteAccessApprovalSettingsFoldersRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<Empty>,
+  input: __S(464, __c29, 0) as any as S.Schema<DeleteAccessApprovalSettingsFoldersRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -664,8 +737,8 @@ export const deleteAccessApprovalSettingsOrganizations: API.OperationMethod<
   DeleteAccessApprovalSettingsOrganizationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<DeleteAccessApprovalSettingsOrganizationsRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<Empty>,
+  input: __S(496, __c31, 0) as any as S.Schema<DeleteAccessApprovalSettingsOrganizationsRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -688,8 +761,8 @@ export const deleteAccessApprovalSettingsProjects: API.OperationMethod<
   DeleteAccessApprovalSettingsProjectsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<DeleteAccessApprovalSettingsProjectsRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<Empty>,
+  input: __S(512, __c32, 0) as any as S.Schema<DeleteAccessApprovalSettingsProjectsRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -713,7 +786,7 @@ export const dismissFoldersApprovalRequests: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DismissFoldersApprovalRequestsRequest>,
-  output: __S(215, __c26, 7) as any as S.Schema<ApprovalRequest>,
+  output: __S(424, __c26, 8) as any as S.Schema<ApprovalRequest>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -736,8 +809,8 @@ export const dismissOrganizationsApprovalRequests: API.OperationMethod<
   DismissOrganizationsApprovalRequestsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<DismissOrganizationsApprovalRequestsRequest>,
-  output: __S(215, __c26, 7) as any as S.Schema<ApprovalRequest>,
+  input: __S(16, __c1, 0) as any as S.Schema<DismissOrganizationsApprovalRequestsRequest>,
+  output: __S(424, __c26, 8) as any as S.Schema<ApprovalRequest>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -760,8 +833,8 @@ export const dismissProjectsApprovalRequests: API.OperationMethod<
   DismissProjectsApprovalRequestsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<DismissProjectsApprovalRequestsRequest>,
-  output: __S(215, __c26, 7) as any as S.Schema<ApprovalRequest>,
+  input: __S(32, __c2, 0) as any as S.Schema<DismissProjectsApprovalRequestsRequest>,
+  output: __S(424, __c26, 8) as any as S.Schema<ApprovalRequest>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -779,8 +852,8 @@ export const getAccessApprovalSettingsFolders: API.OperationMethod<
   GetAccessApprovalSettingsFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetAccessApprovalSettingsFoldersRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AccessApprovalSettings>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetAccessApprovalSettingsFoldersRequest>,
+  output: __S(68, __c4, 4) as any as S.Schema<AccessApprovalSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -797,8 +870,8 @@ export const getAccessApprovalSettingsOrganizations: API.OperationMethod<
   GetAccessApprovalSettingsOrganizationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetAccessApprovalSettingsOrganizationsRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AccessApprovalSettings>,
+  input: __S(80, __c5, 0) as any as S.Schema<GetAccessApprovalSettingsOrganizationsRequest>,
+  output: __S(68, __c4, 4) as any as S.Schema<AccessApprovalSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -815,8 +888,8 @@ export const getAccessApprovalSettingsProjects: API.OperationMethod<
   GetAccessApprovalSettingsProjectsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetAccessApprovalSettingsProjectsRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AccessApprovalSettings>,
+  input: __S(96, __c6, 0) as any as S.Schema<GetAccessApprovalSettingsProjectsRequest>,
+  output: __S(68, __c4, 4) as any as S.Schema<AccessApprovalSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -833,8 +906,8 @@ export const getFoldersApprovalRequests: API.OperationMethod<
   GetFoldersApprovalRequestsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetFoldersApprovalRequestsRequest>,
-  output: __S(215, __c26, 7) as any as S.Schema<ApprovalRequest>,
+  input: __S(112, __c7, 0) as any as S.Schema<GetFoldersApprovalRequestsRequest>,
+  output: __S(424, __c26, 8) as any as S.Schema<ApprovalRequest>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -851,8 +924,8 @@ export const getOrganizationsApprovalRequests: API.OperationMethod<
   GetOrganizationsApprovalRequestsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetOrganizationsApprovalRequestsRequest>,
-  output: __S(215, __c26, 7) as any as S.Schema<ApprovalRequest>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetOrganizationsApprovalRequestsRequest>,
+  output: __S(424, __c26, 8) as any as S.Schema<ApprovalRequest>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -869,8 +942,8 @@ export const getProjectsApprovalRequests: API.OperationMethod<
   GetProjectsApprovalRequestsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetProjectsApprovalRequestsRequest>,
-  output: __S(215, __c26, 7) as any as S.Schema<ApprovalRequest>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetProjectsApprovalRequestsRequest>,
+  output: __S(424, __c26, 8) as any as S.Schema<ApprovalRequest>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -887,8 +960,8 @@ export const getServiceAccountFolders: API.OperationMethod<
   GetServiceAccountFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetServiceAccountFoldersRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<AccessApprovalServiceAccount>,
+  input: __S(160, __c10, 0) as any as S.Schema<GetServiceAccountFoldersRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<AccessApprovalServiceAccount>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -905,8 +978,8 @@ export const getServiceAccountOrganizations: API.OperationMethod<
   GetServiceAccountOrganizationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetServiceAccountOrganizationsRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<AccessApprovalServiceAccount>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetServiceAccountOrganizationsRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<AccessApprovalServiceAccount>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -923,8 +996,8 @@ export const getServiceAccountProjects: API.OperationMethod<
   GetServiceAccountProjectsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetServiceAccountProjectsRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<AccessApprovalServiceAccount>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetServiceAccountProjectsRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<AccessApprovalServiceAccount>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -946,8 +1019,8 @@ export const invalidateFoldersApprovalRequests: API.OperationMethod<
   InvalidateFoldersApprovalRequestsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<InvalidateFoldersApprovalRequestsRequest>,
-  output: __S(215, __c26, 7) as any as S.Schema<ApprovalRequest>,
+  input: __S(224, __c14, 0) as any as S.Schema<InvalidateFoldersApprovalRequestsRequest>,
+  output: __S(424, __c26, 8) as any as S.Schema<ApprovalRequest>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -970,8 +1043,8 @@ export const invalidateOrganizationsApprovalRequests: API.OperationMethod<
   InvalidateOrganizationsApprovalRequestsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<InvalidateOrganizationsApprovalRequestsRequest>,
-  output: __S(215, __c26, 7) as any as S.Schema<ApprovalRequest>,
+  input: __S(240, __c15, 0) as any as S.Schema<InvalidateOrganizationsApprovalRequestsRequest>,
+  output: __S(424, __c26, 8) as any as S.Schema<ApprovalRequest>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -994,8 +1067,8 @@ export const invalidateProjectsApprovalRequests: API.OperationMethod<
   InvalidateProjectsApprovalRequestsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<InvalidateProjectsApprovalRequestsRequest>,
-  output: __S(215, __c26, 7) as any as S.Schema<ApprovalRequest>,
+  input: __S(256, __c16, 0) as any as S.Schema<InvalidateProjectsApprovalRequestsRequest>,
+  output: __S(424, __c26, 8) as any as S.Schema<ApprovalRequest>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1014,8 +1087,8 @@ export const listFoldersApprovalRequests: API.PaginatedOperationMethod<
   GcpOpContext,
   ListApprovalRequestsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<ListFoldersApprovalRequestsRequest>,
-  output: __S(145, __c18, 1) as any as S.Schema<ListApprovalRequestsResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<ListFoldersApprovalRequestsRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<ListApprovalRequestsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1034,8 +1107,8 @@ export const listOrganizationsApprovalRequests: API.PaginatedOperationMethod<
   GcpOpContext,
   ListApprovalRequestsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<ListOrganizationsApprovalRequestsRequest>,
-  output: __S(145, __c18, 1) as any as S.Schema<ListApprovalRequestsResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<ListOrganizationsApprovalRequestsRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<ListApprovalRequestsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1054,8 +1127,8 @@ export const listProjectsApprovalRequests: API.PaginatedOperationMethod<
   GcpOpContext,
   ListApprovalRequestsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<ListProjectsApprovalRequestsRequest>,
-  output: __S(145, __c18, 1) as any as S.Schema<ListApprovalRequestsResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<ListProjectsApprovalRequestsRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<ListApprovalRequestsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1078,8 +1151,8 @@ export const updateAccessApprovalSettingsFolders: API.OperationMethod<
   UpdateAccessApprovalSettingsFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<UpdateAccessApprovalSettingsFoldersRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AccessApprovalSettings>,
+  input: __S(336, __c21, 0) as any as S.Schema<UpdateAccessApprovalSettingsFoldersRequest>,
+  output: __S(68, __c4, 4) as any as S.Schema<AccessApprovalSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1102,8 +1175,8 @@ export const updateAccessApprovalSettingsOrganizations: API.OperationMethod<
   UpdateAccessApprovalSettingsOrganizationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<UpdateAccessApprovalSettingsOrganizationsRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AccessApprovalSettings>,
+  input: __S(352, __c22, 0) as any as S.Schema<UpdateAccessApprovalSettingsOrganizationsRequest>,
+  output: __S(68, __c4, 4) as any as S.Schema<AccessApprovalSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1126,8 +1199,8 @@ export const updateAccessApprovalSettingsProjects: API.OperationMethod<
   UpdateAccessApprovalSettingsProjectsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<UpdateAccessApprovalSettingsProjectsRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AccessApprovalSettings>,
+  input: __S(368, __c23, 0) as any as S.Schema<UpdateAccessApprovalSettingsProjectsRequest>,
+  output: __S(68, __c4, 4) as any as S.Schema<AccessApprovalSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1145,7 +1218,7 @@ function __c0(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(240, __c30, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(480, __c30, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1163,7 +1236,7 @@ function __c1(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(240, __c30, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(480, __c30, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1181,7 +1254,7 @@ function __c2(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(240, __c30, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(480, __c30, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1212,40 +1285,45 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          justificationBasedApprovalPolicy: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CustomerApprovalApprovalPolicy" });
+      return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cloudProduct: S.optional(S.String),
           enrollmentLevel: S.optional(S.String),
+          cloudProduct: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnrolledService" });
     case 2:
-      return S.Array(__S(33, __c4, 1));
+      return S.Array(__S(65, __c4, 1));
     case 3:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          configAndMetadataPermissionRule: S.optional(S.String),
+          customerDataLogsPermissionRule: S.optional(S.String),
+          customerDataPermissionRule: S.optional(S.String),
+          justificationBasedApprovalPolicy: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CustomerApprovalApprovalPolicy" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          requestScopeMaxWidthPreference: S.optional(S.String),
-          notificationPubsubTopic: S.optional(S.String),
-          name: S.optional(S.String),
-          approvalPolicy: S.optional(__S(32, __c4, 0)),
-          invalidKeyVersion: S.optional(S.Boolean),
-          ancestorsEnrolledServices: S.optional(__S(34, __c4, 2)),
-          enrolledServices: S.optional(__S(34, __c4, 2)),
-          requireCustomerVisibleJustification: S.optional(S.Boolean),
           preferNoBroadApprovalRequests: S.optional(S.Boolean),
-          preferredRequestExpirationDays: S.optional(S.Number),
-          notificationEmails: S.optional(__S(35, __c4, 3)),
-          ancestorHasActiveKeyVersion: S.optional(S.Boolean),
-          effectiveApprovalPolicy: S.optional(__S(32, __c4, 0)),
+          notificationEmails: S.optional(__S(64, __c4, 0)),
           activeKeyVersion: S.optional(S.String),
+          ancestorHasActiveKeyVersion: S.optional(S.Boolean),
+          ancestorsEnrolledServices: S.optional(__S(66, __c4, 2)),
+          approvalPolicy: S.optional(__S(67, __c4, 3)),
+          effectiveAgentApprovalPolicy: S.optional(__S(67, __c4, 3)),
+          enrolledServices: S.optional(__S(66, __c4, 2)),
+          requireCustomerVisibleJustification: S.optional(S.Boolean),
+          invalidKeyVersion: S.optional(S.Boolean),
+          agentApprovalPolicy: S.optional(__S(67, __c4, 3)),
+          preferredRequestExpirationDays: S.optional(S.Number),
+          requestScopeMaxWidthPreference: S.optional(S.String),
+          effectiveApprovalPolicy: S.optional(__S(67, __c4, 3)),
+          notificationPubsubTopic: S.optional(S.String),
           enrolledAncestor: S.optional(S.Boolean),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccessApprovalSettings" });
   }
@@ -1357,8 +1435,8 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           accountEmail: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccessApprovalServiceAccount" });
   }
@@ -1404,7 +1482,7 @@ function __c14(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(240, __c30, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(480, __c30, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1422,7 +1500,7 @@ function __c15(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(240, __c30, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(480, __c30, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1440,7 +1518,7 @@ function __c16(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(240, __c30, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(480, __c30, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1457,10 +1535,10 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1474,12 +1552,12 @@ function __c17(j: number): any {
 function __c18(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(215, __c26, 7));
+      return S.Array(__S(424, __c26, 8));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          approvalRequests: S.optional(__S(144, __c18, 0)),
           nextPageToken: S.optional(S.String),
+          approvalRequests: S.optional(__S(288, __c18, 0)),
         }),
       ).annotate({ identifier: "ListApprovalRequestsResponse" });
   }
@@ -1490,10 +1568,10 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1510,10 +1588,10 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1529,11 +1607,11 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(36, __c4, 4),
+          __S(68, __c4, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1550,11 +1628,11 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(36, __c4, 4),
+          __S(68, __c4, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1571,11 +1649,11 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(36, __c4, 4),
+          __S(68, __c4, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1592,7 +1670,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(200, __c25, 0),
+          __S(400, __c25, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1612,6 +1690,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          permissionRules: S.optional(__S(416, __c26, 0)),
           expireTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApproveApprovalRequestMessage" });
@@ -1622,71 +1701,82 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          principalPhysicalLocationCountry: S.optional(S.String),
-          principalOfficeCountry: S.optional(S.String),
+          customerDataRule: S.optional(S.String),
+          customerDataLogsPermissionRule: S.optional(S.String),
+          metadataRule: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AccessLocations" });
+      ).annotate({ identifier: "DataAccessPermissionRules" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          excludesDescendants: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ResourceProperties" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          detail: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AccessReason" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           command: S.optional(S.String),
         }),
       ).annotate({ identifier: "AugmentedInfo" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          excludesDescendants: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ResourceProperties" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          principalPhysicalLocationCountry: S.optional(S.String),
+          principalOfficeCountry: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AccessLocations" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          customerKmsKeyVersion: S.optional(S.String),
-          signature: S.optional(S.String),
-          googleKeyAlgorithm: S.optional(S.String),
-          googlePublicKeyPem: S.optional(S.String),
           serializedApprovalRequest: S.optional(S.String),
+          googlePublicKeyPem: S.optional(S.String),
+          googleKeyAlgorithm: S.optional(S.String),
+          signature: S.optional(S.String),
+          customerKmsKeyVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "SignatureInfo" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          expireTime: S.optional(S.String),
+          permissionRules: S.optional(__S(416, __c26, 0)),
           invalidateTime: S.optional(S.String),
-          autoApproved: S.optional(S.Boolean),
-          policyApproved: S.optional(S.Boolean),
-          signatureInfo: S.optional(__S(212, __c26, 4)),
           approveTime: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          signatureInfo: S.optional(__S(420, __c26, 4)),
+          policyApproved: S.optional(S.Boolean),
+          autoApproved: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ApproveDecision" });
     case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          detail: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AccessReason" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           implicit: S.optional(S.Boolean),
           dismissTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "DismissDecision" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          requestedLocations: S.optional(__S(208, __c26, 0)),
           requestTime: S.optional(S.String),
-          requestedResourceProperties: S.optional(__S(209, __c26, 1)),
-          requestedReason: S.optional(__S(210, __c26, 2)),
-          requestedAugmentedInfo: S.optional(__S(211, __c26, 3)),
-          requestedExpiration: S.optional(S.String),
-          approve: S.optional(__S(213, __c26, 5)),
-          requestedDuration: S.optional(S.String),
-          requestedResourceName: S.optional(S.String),
-          dismiss: S.optional(__S(214, __c26, 6)),
+          requestedAugmentedInfo: S.optional(__S(417, __c26, 1)),
           name: S.optional(S.String),
+          requestedResourceProperties: S.optional(__S(418, __c26, 2)),
+          requestedPrincipalType: S.optional(S.String),
+          requestedPermissionRules: S.optional(__S(416, __c26, 0)),
+          requestedLocations: S.optional(__S(419, __c26, 3)),
+          approve: S.optional(__S(421, __c26, 5)),
+          requestedReason: S.optional(__S(422, __c26, 6)),
+          requestedResourceName: S.optional(S.String),
+          dismiss: S.optional(__S(423, __c26, 7)),
+          requestedExpiration: S.optional(S.String),
+          requestedDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApprovalRequest" });
   }
@@ -1696,7 +1786,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(200, __c25, 0),
+          __S(400, __c25, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1716,7 +1806,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(200, __c25, 0),
+          __S(400, __c25, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),

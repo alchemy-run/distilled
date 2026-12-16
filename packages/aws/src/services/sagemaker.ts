@@ -6027,11 +6027,16 @@ export interface RoleGroupAssignment {
   GroupPatterns: string[];
 }
 export type RoleGroupAssignmentsList = RoleGroupAssignment[];
+export type EventBusName = string;
+export interface PartnerAppEventBridgeConfiguration {
+  EventBusName: string;
+}
 export interface PartnerAppConfig {
   AdminUsers?: string[] | undefined;
   Arguments?: { [key: string]: string | undefined } | undefined;
   AssignedGroupPatterns?: string[] | undefined;
   RoleGroupAssignments?: RoleGroupAssignment[] | undefined;
+  EventBridgeConfiguration?: PartnerAppEventBridgeConfiguration | undefined;
 }
 export type InstanceArn = string;
 export interface IdcConfigInput {
@@ -6545,6 +6550,28 @@ export interface ModelPackageConfig {
   ModelPackageGroupArn: string;
   SourceModelPackageArn?: string | undefined;
 }
+export type DcgmMetricLevel = "DISABLED" | "BASIC" | "ADVANCED" | (string & {});
+export interface DcgmMetrics {
+  MetricLevel?: DcgmMetricLevel | undefined;
+}
+export type HostMetricLevel = "DISABLED" | "BASIC" | "ADVANCED" | (string & {});
+export interface HostMetrics {
+  MetricLevel?: HostMetricLevel | undefined;
+}
+export type NcclMetricLevel = "DISABLED" | "ENABLED" | (string & {});
+export interface NcclMetrics {
+  MetricLevel?: NcclMetricLevel | undefined;
+}
+export type NetworkMetricLevel = "DISABLED" | "ENABLED" | (string & {});
+export interface NetworkMetrics {
+  MetricLevel?: NetworkMetricLevel | undefined;
+}
+export interface DetailedObservabilityConfig {
+  DcgmMetrics?: DcgmMetrics | undefined;
+  HostMetrics?: HostMetrics | undefined;
+  NcclMetrics?: NcclMetrics | undefined;
+  NetworkMetrics?: NetworkMetrics | undefined;
+}
 export interface CreateTrainingJobRequest {
   TrainingJobName?: string | undefined;
   HyperParameters?: { [key: string]: string | undefined } | undefined;
@@ -6574,6 +6601,7 @@ export interface CreateTrainingJobRequest {
   ServerlessJobConfig?: ServerlessJobConfig | undefined;
   MlflowConfig?: MlflowConfig | undefined;
   ModelPackageConfig?: ModelPackageConfig | undefined;
+  DetailedObservabilityConfig?: DetailedObservabilityConfig | undefined;
 }
 export type TrainingJobArn = string;
 export interface CreateTrainingJobResponse {
@@ -11881,6 +11909,14 @@ export interface DescribeTrainingJobResponse {
   MlflowDetails?: MlflowDetails | undefined;
   ProgressInfo?: TrainingProgressInfo | undefined;
   OutputModelPackageArn?: string | undefined;
+  DetailedObservabilityConfig?:
+    | (DetailedObservabilityConfig & {
+        DcgmMetrics: DcgmMetrics & { MetricLevel: DcgmMetricLevel };
+        HostMetrics: HostMetrics & { MetricLevel: HostMetricLevel };
+        NcclMetrics: NcclMetrics & { MetricLevel: NcclMetricLevel };
+        NetworkMetrics: NetworkMetrics & { MetricLevel: NetworkMetricLevel };
+      })
+    | undefined;
 }
 export type TrainingPlanNameOrArn = string;
 export interface DescribeTrainingPlanRequest {
@@ -26031,7 +26067,7 @@ export const listLabelingJobsForWorkteam: API.PaginatedOperationMethod<
 
 export type ListLeaderboardsError = CommonErrors;
 /**
- * Lists the leaderboards in the caller's account and Region.
+ * Lists the leaderboards in your account in the current Region.
  */
 export const listLeaderboards: API.PaginatedOperationMethod<
   ListLeaderboardsRequest & RegionInput,
@@ -33895,7 +33931,7 @@ function __c186(j: number): any {
           MaintenanceConfig: S.optional(__S(19296, __c603, 0)),
           Tier: S.optional(S.String),
           Version: S.optional(S.String),
-          ApplicationConfig: S.optional(__S(19299, __c603, 3)),
+          ApplicationConfig: S.optional(__S(19300, __c603, 4)),
           AuthType: S.optional(S.String),
           EnableIamSessionBasedIdentity: S.optional(S.Boolean),
           Error: S.optional(__S(5953, __c186, 1)),
@@ -34435,6 +34471,7 @@ function __c205(j: number): any {
           MlflowDetails: S.optional(__S(6561, __c205, 1)),
           ProgressInfo: S.optional(__S(6562, __c205, 2)),
           OutputModelPackageArn: S.optional(S.String),
+          DetailedObservabilityConfig: S.optional(__S(20068, __c627, 4)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeTrainingJobResponse" });
   }
@@ -42701,7 +42738,7 @@ function __c491(j: number): any {
           Arn: S.optional(S.String),
           MaintenanceConfig: S.optional(__S(19296, __c603, 0)),
           Tier: S.optional(S.String),
-          ApplicationConfig: S.optional(__S(19299, __c603, 3)),
+          ApplicationConfig: S.optional(__S(19300, __c603, 4)),
           IdcConfig: S.optional(__S(19328, __c604, 0)),
           AuthType: S.optional(S.String),
           EnableIamSessionBasedIdentity: S.optional(S.Boolean),
@@ -45058,7 +45095,7 @@ function __c602(j: number): any {
           KmsKeyId: S.optional(S.String),
           MaintenanceConfig: S.optional(__S(19296, __c603, 0)),
           Tier: S.optional(S.String),
-          ApplicationConfig: S.optional(__S(19299, __c603, 3)),
+          ApplicationConfig: S.optional(__S(19300, __c603, 4)),
           IdcConfig: S.optional(__S(19328, __c604, 0)),
           AuthType: S.optional(S.String),
           EnableIamSessionBasedIdentity: S.optional(S.Boolean),
@@ -45082,12 +45119,17 @@ function __c603(j: number): any {
     case 2:
       return S.Array(__S(19297, __c603, 1));
     case 3:
+      return S.suspend(() => S.Struct({ EventBusName: S.String })).annotate({
+        identifier: "PartnerAppEventBridgeConfiguration",
+      });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           AdminUsers: S.optional(__S(387, __c12, 3)),
           Arguments: S.optional(__S(384, __c12, 0)),
           AssignedGroupPatterns: S.optional(__S(387, __c12, 3)),
           RoleGroupAssignments: S.optional(__S(19298, __c603, 2)),
+          EventBridgeConfiguration: S.optional(__S(19299, __c603, 3)),
         }),
       ).annotate({ identifier: "PartnerAppConfig" });
   }
@@ -45583,6 +45625,7 @@ function __c626(j: number): any {
           ServerlessJobConfig: S.optional(__S(20065, __c627, 1)),
           MlflowConfig: S.optional(__S(20066, __c627, 2)),
           ModelPackageConfig: S.optional(__S(20103, __c628, 7)),
+          DetailedObservabilityConfig: S.optional(__S(20068, __c627, 4)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateTrainingJobRequest" });
   }
@@ -45614,6 +45657,19 @@ function __c627(j: number): any {
           MlflowRunName: S.optional(S.String),
         }),
       ).annotate({ identifier: "MlflowConfig" });
+    case 3:
+      return S.suspend(() => S.Struct({ MetricLevel: S.optional(S.String) })).annotate({
+        identifier: "DcgmMetrics",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          DcgmMetrics: S.optional(__S(20067, __c627, 3)),
+          HostMetrics: S.optional(__S(20067, __c627, 3)),
+          NcclMetrics: S.optional(__S(20067, __c627, 3)),
+          NetworkMetrics: S.optional(__S(20067, __c627, 3)),
+        }),
+      ).annotate({ identifier: "DetailedObservabilityConfig" });
   }
 }
 function __c628(j: number): any {

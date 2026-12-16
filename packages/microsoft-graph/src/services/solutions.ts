@@ -381,6 +381,7 @@ export interface BrowseRequest {
   browseResourceType?: BrowsableResourceType | (string & {}) | null | undefined;
   filter?: string | null | undefined;
   orderBy?: BrowseQueryOrder | (string & {}) | null | undefined;
+  optimizedBrowse?: boolean | null | undefined;
   /** The `@odata.nextLink` of the previous page. When set, the request goes to this URL as-is and the other query members are ignored. */
   nextLink?: string | undefined;
 }
@@ -38554,6 +38555,7 @@ function __c505(j: number): any {
           browseResourceType: S.optional(S.NullOr(S.String)),
           filter: S.optional(S.NullOr(S.String)),
           orderBy: S.optional(S.NullOr(S.String)),
+          optimizedBrowse: S.optional(S.NullOr(S.Boolean)),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({

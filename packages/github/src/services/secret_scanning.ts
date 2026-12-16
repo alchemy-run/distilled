@@ -242,12 +242,15 @@ export interface GetAlertRequest {
 }
 /** Sets the state of the secret scanning alert. You must provide `resolution` when you set the state to `resolved`. */
 export type SecretScanningAlertState = "open" | "resolved";
-/** **Required when the `state` is `resolved`.** The reason for resolving the alert. */
-export type SecretScanningAlertResolution =
+/** The reason the alert was resolved, or `null` if the alert is open. Only GitHub can set `pattern_edited`, `pattern_deleted`, or `hidden_by_config`. */
+export type SecretScanningAlertResolutionResponse =
   | "false_positive"
   | "wont_fix"
   | "revoked"
-  | "used_in_tests";
+  | "used_in_tests"
+  | "pattern_edited"
+  | "pattern_deleted"
+  | "hidden_by_config";
 /** A GitHub user. */
 export interface NullableSimpleUser {
   name?: string | null | undefined;
@@ -352,7 +355,7 @@ export interface SecretScanningLocationDiscussionBody {
 }
 /** Represents a 'discussion_comment' secret scanning location type. This location type shows that a secret was detected in a comment on a discussion. */
 export interface SecretScanningLocationDiscussionComment {
-  /** The API URL to get the discussion comment where the secret was detected. */
+  /** The browser URL for the discussion comment where the secret was detected. */
   discussion_comment_url: string;
 }
 /** Represents a 'pull_request_title' secret scanning location type. This location type shows that a secret was detected in the title of a pull request. */
@@ -444,7 +447,7 @@ export interface SecretScanningAlertWithMetadata {
   /** The REST API URL of the code locations for this alert. */
   locations_url?: string | undefined;
   state?: SecretScanningAlertState | undefined;
-  resolution?: SecretScanningAlertResolution | null | undefined;
+  resolution?: SecretScanningAlertResolutionResponse | null | undefined;
   /** The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
   resolved_at?: string | null | undefined;
   resolved_by?: NullableSimpleUser | null | undefined;
@@ -559,7 +562,7 @@ export interface GetScanHistoryRequest {
 }
 /** Information on a single scan performed by secret scanning on the repository */
 export interface SecretScanningScan {
-  /** The type of scan */
+  /** The type of content scanned: `git`, `issues`, `pull-requests`, `discussions`, `wiki`, or `mixed`. */
   type?: string | undefined;
   /** The state of the scan. Either "completed", "running", "pending", "failed", or "unknown". "failed": this scan type has hit its retry limit and has been marked permanently failed. This usually resolves on its own at the next scheduled scan attempt. If "failed" persists, contact Support. "unknown": the scan is in an unrecognized or currently unhandled state. */
   status?: string | undefined;
@@ -572,7 +575,7 @@ export type SecretScanningScanHistoryIncrementalScansList = Array<SecretScanning
 export type SecretScanningScanHistoryPatternUpdateScansList = Array<SecretScanningScan>;
 export type SecretScanningScanHistoryBackfillScansList = Array<SecretScanningScan>;
 export interface SecretScanningScanHistoryCustomPatternBackfillScansItem {
-  /** The type of scan */
+  /** The type of content scanned: `git`, `issues`, `pull-requests`, `discussions`, `wiki`, or `mixed`. */
   type?: string | undefined;
   /** The state of the scan. Either "completed", "running", "pending", "failed", or "unknown". "failed": this scan type has hit its retry limit and has been marked permanently failed. This usually resolves on its own at the next scheduled scan attempt. If "failed" persists, contact Support. "unknown": the scan is in an unrecognized or currently unhandled state. */
   status?: string | undefined;
@@ -615,7 +618,7 @@ export interface ListAlertsForOrgRequest {
   exclude_providers?: string | undefined;
   /** A comma-separated list of provider slugs to filter by. Provider slugs use lowercase with underscores (e.g., `github_secret_scanning`, `clojars`). You can find the provider slug in the `provider_slug` field of each alert. Cannot be combined with the `exclude_providers` parameter. */
   providers?: string | undefined;
-  /** A comma-separated list of resolutions. Only secret scanning alerts with one of these resolutions are listed. Valid resolutions are `false_positive`, `wont_fix`, `revoked`, `pattern_edited`, `pattern_deleted` or `used_in_tests`. */
+  /** A comma-separated list of resolutions. Only secret scanning alerts with one of these resolutions are listed. Valid resolutions are `false_positive`, `wont_fix`, `revoked`, `used_in_tests`, `pattern_edited`, `pattern_deleted`, or `hidden_by_config`. */
   resolution?: string | undefined;
   /** Filters alerts by assignee. Use `*` to get all assigned alerts, `none` to get all unassigned alerts, or a GitHub username to get alerts assigned to a specific user. */
   assignee?: string | undefined;
@@ -753,7 +756,7 @@ export interface OrganizationSecretScanningAlert {
   /** The REST API URL of the code locations for this alert. */
   locations_url?: string | undefined;
   state?: SecretScanningAlertState | undefined;
-  resolution?: SecretScanningAlertResolution | null | undefined;
+  resolution?: SecretScanningAlertResolutionResponse | null | undefined;
   /** The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
   resolved_at?: string | null | undefined;
   resolved_by?: NullableSimpleUser | null | undefined;
@@ -820,7 +823,7 @@ export interface ListAlertsForRepoRequest {
   exclude_providers?: string | undefined;
   /** A comma-separated list of provider slugs to filter by. Provider slugs use lowercase with underscores (e.g., `github_secret_scanning`, `clojars`). You can find the provider slug in the `provider_slug` field of each alert. Cannot be combined with the `exclude_providers` parameter. */
   providers?: string | undefined;
-  /** A comma-separated list of resolutions. Only secret scanning alerts with one of these resolutions are listed. Valid resolutions are `false_positive`, `wont_fix`, `revoked`, `pattern_edited`, `pattern_deleted` or `used_in_tests`. */
+  /** A comma-separated list of resolutions. Only secret scanning alerts with one of these resolutions are listed. Valid resolutions are `false_positive`, `wont_fix`, `revoked`, `used_in_tests`, `pattern_edited`, `pattern_deleted`, or `hidden_by_config`. */
   resolution?: string | undefined;
   /** Filters alerts by assignee. Use `*` to get all assigned alerts, `none` to get all unassigned alerts, or a GitHub username to get alerts assigned to a specific user. */
   assignee?: string | undefined;
@@ -862,7 +865,7 @@ export interface SecretScanningAlert {
   /** The REST API URL of the code locations for this alert. */
   locations_url?: string | undefined;
   state?: SecretScanningAlertState | undefined;
-  resolution?: SecretScanningAlertResolution | null | undefined;
+  resolution?: SecretScanningAlertResolutionResponse | null | undefined;
   /** The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
   resolved_at?: string | null | undefined;
   resolved_by?: NullableSimpleUser | null | undefined;
@@ -1051,8 +1054,8 @@ export interface ListOrgPatternConfigsRequest {
   /** The organization name. The name is not case sensitive. */
   org: string;
 }
-/** The default push protection setting for this pattern. */
-export type SecretScanningPatternOverrideDefaultSetting = "disabled" | "enabled";
+/** The default push protection setting for this pattern. Always `not-set` for custom patterns. */
+export type SecretScanningPatternOverrideDefaultSetting = "not-set" | "disabled" | "enabled";
 /** The push protection setting for this pattern set at the enterprise level. Only present for partner patterns when the organization has a parent enterprise. */
 export type SecretScanningPatternOverrideEnterpriseSetting = "not-set" | "disabled" | "enabled";
 /** The current push protection setting for this pattern. If this is `not-set`, then it inherits either the enterprise setting if it exists or the default setting. */
@@ -1068,15 +1071,15 @@ export interface SecretScanningPatternOverride {
   display_name?: string | undefined;
   /** The total number of alerts generated by this pattern. */
   alert_total?: number | undefined;
-  /** The percentage of all alerts that this pattern represents, rounded to the nearest integer. */
+  /** The percentage of all alerts that this pattern represents, rounded down to an integer. */
   alert_total_percentage?: number | undefined;
   /** The number of false positive alerts generated by this pattern. */
   false_positives?: number | undefined;
-  /** The percentage of alerts from this pattern that are false positives, rounded to the nearest integer. */
+  /** The percentage of alerts from this pattern that are false positives, rounded down to an integer. */
   false_positive_rate?: number | undefined;
-  /** The percentage of blocks for this pattern that were bypassed, rounded to the nearest integer. */
+  /** The percentage of blocks for this pattern that were bypassed, rounded down to an integer. */
   bypass_rate?: number | undefined;
-  /** The default push protection setting for this pattern. */
+  /** The default push protection setting for this pattern. Always `not-set` for custom patterns. */
   default_setting?: SecretScanningPatternOverrideDefaultSetting | undefined;
   /** The push protection setting for this pattern set at the enterprise level. Only present for partner patterns when the organization has a parent enterprise. */
   enterprise_setting?: SecretScanningPatternOverrideEnterpriseSetting | null | undefined;
@@ -1133,6 +1136,12 @@ export interface ListRepoCustomPatternsRequest {
 }
 export type ListRepoCustomPatternsResponseBodyList = Array<SecretScanningCustomPatternWithDryRun>;
 export type ListRepoCustomPatternsResponse = ListRepoCustomPatternsResponseBodyList;
+/** **Required when the `state` is `resolved`.** The reason for resolving the alert. */
+export type SecretScanningAlertResolution =
+  | "false_positive"
+  | "wont_fix"
+  | "revoked"
+  | "used_in_tests";
 /** Sets the validity of the secret scanning alert. Can be `active`, `inactive`, or `null` to clear the override. */
 export type UpdateAlertRequestValidity = "active" | "inactive";
 export interface UpdateAlertRequest {
@@ -1184,7 +1193,7 @@ export interface UpdateOrgPatternConfigsRequestProviderPatternSettingsItem {
     | (string & {})
     | undefined;
 }
-/** Pattern settings for provider patterns. */
+/** Settings for provider patterns. `token_type` and `push_protection_setting` are required for each pattern. */
 export type UpdateOrgPatternConfigsRequestProviderPatternSettingsList =
   Array<UpdateOrgPatternConfigsRequestProviderPatternSettingsItem>;
 /** Push protection setting to set for the pattern. */
@@ -1201,16 +1210,16 @@ export interface UpdateOrgPatternConfigsRequestCustomPatternSettingsItem {
     | (string & {})
     | undefined;
 }
-/** Pattern settings for custom patterns. */
+/** Settings for custom patterns. `token_type`, `push_protection_setting`, and a non-empty `custom_pattern_version` are required for each pattern. */
 export type UpdateOrgPatternConfigsRequestCustomPatternSettingsList =
   Array<UpdateOrgPatternConfigsRequestCustomPatternSettingsItem>;
 export interface UpdateOrgPatternConfigsRequest {
   /** The organization name. The name is not case sensitive. */
   org: string;
   pattern_config_version?: string | null | undefined;
-  /** Pattern settings for provider patterns. */
+  /** Settings for provider patterns. `token_type` and `push_protection_setting` are required for each pattern. */
   provider_pattern_settings?: UpdateOrgPatternConfigsRequestProviderPatternSettingsList | undefined;
-  /** Pattern settings for custom patterns. */
+  /** Settings for custom patterns. `token_type`, `push_protection_setting`, and a non-empty `custom_pattern_version` are required for each pattern. */
   custom_pattern_settings?: UpdateOrgPatternConfigsRequestCustomPatternSettingsList | undefined;
 }
 export interface UpdateOrgPatternConfigsResponse {
@@ -1403,7 +1412,7 @@ export const createPushProtectionBypass: API.OperationMethod<
 }));
 
 export type GetAlertError = GithubOpError;
-/** Get a secret scanning alert Gets a single secret scanning alert detected in an eligible repository. The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead. */
+/** Get a secret scanning alert Gets a single secret scanning alert detected in an eligible repository. The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts. OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead. */
 export const getAlert: API.OperationMethod<
   GetAlertRequest,
   SecretScanningAlertWithMetadata,
@@ -1457,7 +1466,7 @@ export const getBulkDryRunRepoCustomPatterns: API.OperationMethod<
 }));
 
 export type GetScanHistoryError = GithubOpError;
-/** Get secret scanning scan history for a repository Lists the latest default incremental and backfill scans by type for a repository. > [!NOTE] > This endpoint requires [GitHub Advanced Security](https://docs.github.com/get-started/learning-about-github/about-github-advanced-security). OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead. */
+/** Get secret scanning scan history for a repository Lists the latest default incremental and backfill scans by type for a repository. Each custom pattern backfill appears as a single entry in `custom_pattern_backfill_scans` with `type` set to `mixed`. Its status covers all scanned content types. > [!NOTE] > This endpoint requires [GitHub Advanced Security](https://docs.github.com/get-started/learning-about-github/about-github-advanced-security). OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead. */
 export const getScanHistory: API.OperationMethod<
   GetScanHistoryRequest,
   SecretScanningScanHistory,
@@ -1498,7 +1507,7 @@ export const listAlertsForOrg: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListAlertsForRepoError = GithubOpError;
-/** List secret scanning alerts for a repository Lists secret scanning alerts for an eligible repository, from newest to oldest. The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead. */
+/** List secret scanning alerts for a repository Lists secret scanning alerts for an eligible repository, from newest to oldest. The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts. OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead. */
 export const listAlertsForRepo: API.PaginatedOperationMethod<
   ListAlertsForRepoRequest,
   ListAlertsForRepoResponse,
@@ -1521,7 +1530,7 @@ export const listAlertsForRepo: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListLocationsForAlertError = GithubOpError;
-/** List locations for a secret scanning alert Lists all locations for a given secret scanning alert for an eligible repository. The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead. */
+/** List locations for a secret scanning alert Lists all locations for a given secret scanning alert for an eligible repository. The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts. OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead. */
 export const listLocationsForAlert: API.PaginatedOperationMethod<
   ListLocationsForAlertRequest,
   ListLocationsForAlertResponse,
@@ -1598,7 +1607,7 @@ export const listRepoCustomPatterns: API.OperationMethod<
 }));
 
 export type UpdateAlertError = GithubOpError;
-/** Update a secret scanning alert Updates the status of a secret scanning alert in an eligible repository. You can also use this endpoint to assign or unassign an alert to a user who has write access to the repository. The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead. > [!NOTE] > If [delegated alert dismissal](https://docs.github.com/code-security/how-tos/manage-security-alerts/manage-secret-scanning-alerts/enable-delegated-dismissal) is enabled, resolving or reopening an alert also requires write access to the "Secret scanning alert dismissal requests" permission. Granting the permission to the app alone is not sufficient if the token's permissions exclude it. */
+/** Update a secret scanning alert Updates the status of a secret scanning alert in an eligible repository. You can also use this endpoint to assign or unassign an alert to a user who has write access to the repository. The response omits `metadata`. To retrieve available metadata, use [Get a secret scanning alert](https://docs.github.com/rest/secret-scanning/secret-scanning#get-a-secret-scanning-alert). The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view and resolve secret scanning alerts. OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead. > [!NOTE] > If [delegated alert dismissal](https://docs.github.com/code-security/how-tos/manage-security-alerts/manage-secret-scanning-alerts/enable-delegated-dismissal) is enabled, resolving or reopening an alert also requires write access to the "Secret scanning alert dismissal requests" permission. Granting the permission to the app alone is not sufficient if the token's permissions exclude it. */
 export const updateAlert: API.OperationMethod<
   UpdateAlertRequest,
   SecretScanningAlertWithMetadata,
@@ -1634,7 +1643,7 @@ export const updateOrgCustomPattern: API.OperationMethod<
 }));
 
 export type UpdateOrgPatternConfigsError = GithubOpError;
-/** Update organization pattern configurations Updates the secret scanning pattern configurations for an organization. Personal access tokens (classic) need the `write:org` scope to use this endpoint. */
+/** Update organization pattern configurations Updates the secret scanning pattern configurations for an organization. At least one of `provider_pattern_settings` or `custom_pattern_settings` must be a non-empty array. Omit `pattern_config_version` when creating a configuration. When updating an existing configuration, provide its current `pattern_config_version`. Personal access tokens (classic) need the `write:org` scope to use this endpoint. */
 export const updateOrgPatternConfigs: API.OperationMethod<
   UpdateOrgPatternConfigsRequest,
   UpdateOrgPatternConfigsResponse,

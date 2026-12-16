@@ -162,41 +162,41 @@ export interface Target {
 export type StringList = Array<string>;
 /** The AuthProvider of the Binding. */
 export interface AuthProviderBinding {
+  /** Required. The resource name of the target AuthProvider. Format: * `projects/{project}/locations/{location}/authProviders/{auth_provider}` */
+  authProvider?: string | undefined;
   /** Optional. The continue URI of the AuthProvider. The URI is used to reauthenticate the user and finalize the managed OAuth flow. */
   continueUri?: string | undefined;
   /** Optional. The list of OAuth2 scopes of the AuthProvider. */
   scopes?: StringList | undefined;
-  /** Required. The resource name of the target AuthProvider. Format: * `projects/{project}/locations/{location}/authProviders/{auth_provider}` */
-  authProvider?: string | undefined;
 }
 /** Represents a user-defined Binding. */
 export interface Binding {
   /** Optional. The source Agent of the Binding. */
   source?: Source | undefined;
-  /** Output only. Timestamp when this binding was last updated. */
-  updateTime?: string | undefined;
+  /** Required. The target Agent Registry Resource of the Binding. */
+  target?: Target | undefined;
+  /** Optional. User-defined display name for the Binding. Can have a maximum length of `63` characters. */
+  displayName?: string | undefined;
   /** Optional. User-defined description of a Binding. Can have a maximum length of `2048` characters. */
   description?: string | undefined;
   /** Output only. Timestamp when this binding was created. */
   createTime?: string | undefined;
-  /** Required. The target Agent Registry Resource of the Binding. */
-  target?: Target | undefined;
-  /** Required. Identifier. The resource name of the Binding. Format: `projects/{project}/locations/{location}/bindings/{binding}`. */
-  name?: string | undefined;
-  /** Optional. User-defined display name for the Binding. Can have a maximum length of `63` characters. */
-  displayName?: string | undefined;
+  /** Output only. Timestamp when this binding was last updated. */
+  updateTime?: string | undefined;
   /** The binding for AuthProvider. */
   authProviderBinding?: AuthProviderBinding | undefined;
+  /** Required. Identifier. The resource name of the Binding. Format: `projects/{project}/locations/{location}/bindings/{binding}`. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsBindingsRequest extends Binding {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The project and location to create the Binding in. Expected format: `projects/{project}/locations/{location}`. */
   parent: string;
-  /** Required. The ID to use for the binding, which will become the final component of the binding's resource name. This value should be 4-63 characters, and must conform to RFC-1034. Specifically, it must match the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. */
-  bindingId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The ID to use for the binding, which will become the final component of the binding's resource name. This value should be 4-63 characters, and must conform to RFC-1034. Specifically, it must match the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. */
+  bindingId?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -211,40 +211,32 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-}
-export type AgentSpecTypeEnum = "TYPE_UNSPECIFIED" | "NO_SPEC" | "A2A_AGENT_CARD";
-/** The spec of the agent. */
-export interface AgentSpec {
-  /** Required. Immutable. The type of the agent spec content. */
-  type?: AgentSpecTypeEnum | (string & {}) | undefined;
-  /** Optional. The content of the Agent spec in the JSON format. This payload is validated against the schema for the specified type. The content size is limited to `10KB`. */
-  content?: DocumentMap | undefined;
-}
-export type EndpointSpecTypeEnum = "TYPE_UNSPECIFIED" | "NO_SPEC";
-/** The spec of the endpoint. */
-export interface EndpointSpec {
-  /** Optional. The content of the endpoint spec. Reserved for future use. */
-  content?: DocumentMap | undefined;
-  /** Required. Immutable. The type of the endpoint spec content. */
-  type?: EndpointSpecTypeEnum | (string & {}) | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
 }
 export type McpServerSpecTypeEnum = "TYPE_UNSPECIFIED" | "NO_SPEC" | "TOOL_SPEC";
 /** The spec of the MCP Server. */
 export interface McpServerSpec {
-  /** Required. Immutable. The type of the MCP Server spec content. */
-  type?: McpServerSpecTypeEnum | (string & {}) | undefined;
   /** Optional. The content of the MCP Server spec. This payload is validated against the schema for the specified type. The content size is limited to `10KB`. */
   content?: DocumentMap | undefined;
+  /** Required. Immutable. The type of the MCP Server spec content. */
+  type?: McpServerSpecTypeEnum | (string & {}) | undefined;
+}
+export type AgentSpecTypeEnum = "TYPE_UNSPECIFIED" | "NO_SPEC" | "A2A_AGENT_CARD";
+/** The spec of the agent. */
+export interface AgentSpec {
+  /** Optional. The content of the Agent spec in the JSON format. This payload is validated against the schema for the specified type. The content size is limited to `10KB`. */
+  content?: DocumentMap | undefined;
+  /** Required. Immutable. The type of the agent spec content. */
+  type?: AgentSpecTypeEnum | (string & {}) | undefined;
 }
 export type InterfaceProtocolBindingEnum =
   | "PROTOCOL_BINDING_UNSPECIFIED"
@@ -253,44 +245,133 @@ export type InterfaceProtocolBindingEnum =
   | "HTTP_JSON";
 /** Represents the connection details for an Agent or MCP Server. */
 export interface Interface {
-  /** Required. The protocol binding of the interface. */
-  protocolBinding?: InterfaceProtocolBindingEnum | (string & {}) | undefined;
   /** Required. The destination URL. */
   url?: string | undefined;
+  /** Required. The protocol binding of the interface. */
+  protocolBinding?: InterfaceProtocolBindingEnum | (string & {}) | undefined;
 }
 export type InterfaceList = Array<Interface>;
+export type EndpointSpecTypeEnum = "TYPE_UNSPECIFIED" | "NO_SPEC";
+/** The spec of the endpoint. */
+export interface EndpointSpec {
+  /** Required. Immutable. The type of the endpoint spec content. */
+  type?: EndpointSpecTypeEnum | (string & {}) | undefined;
+  /** Optional. The content of the endpoint spec. Reserved for future use. */
+  content?: DocumentMap | undefined;
+}
 /** Represents a user-defined Service. */
 export interface Service {
-  /** Output only. Update time. */
-  updateTime?: string | undefined;
-  /** Optional. The spec of the Agent. When `agent_spec` is set, the type of the service is Agent. */
-  agentSpec?: AgentSpec | undefined;
-  /** Optional. The spec of the Endpoint. When `endpoint_spec` is set, the type of the service is Endpoint. */
-  endpointSpec?: EndpointSpec | undefined;
   /** Optional. The spec of the MCP Server. When `mcp_server_spec` is set, the type of the service is MCP Server. */
   mcpServerSpec?: McpServerSpec | undefined;
-  /** Optional. User-defined description of an Service. Can have a maximum length of `2048` characters. */
-  description?: string | undefined;
+  /** Output only. Update time. */
+  updateTime?: string | undefined;
   /** Identifier. The resource name of the Service. Format: `projects/{project}/locations/{location}/services/{service}`. */
   name?: string | undefined;
-  /** Optional. User-defined display name for the Service. Can have a maximum length of `63` characters. */
-  displayName?: string | undefined;
-  /** Output only. Create time. */
-  createTime?: string | undefined;
+  /** Optional. The spec of the Agent. When `agent_spec` is set, the type of the service is Agent. */
+  agentSpec?: AgentSpec | undefined;
   /** Optional. The connection details for the Service. */
   interfaces?: InterfaceList | undefined;
+  /** Output only. Create time. */
+  createTime?: string | undefined;
+  /** Optional. User-defined display name for the Service. Can have a maximum length of `63` characters. */
+  displayName?: string | undefined;
+  /** Optional. User-defined description of an Service. Can have a maximum length of `2048` characters. */
+  description?: string | undefined;
+  /** Optional. The spec of the Endpoint. When `endpoint_spec` is set, the type of the service is Endpoint. */
+  endpointSpec?: EndpointSpec | undefined;
   /** Output only. The resource name of the resulting Agent, MCP Server, or Endpoint. Format: * `projects/{project}/locations/{location}/mcpServers/{mcp_server}` * `projects/{project}/locations/{location}/agents/{agent}` * `projects/{project}/locations/{location}/endpoints/{endpoint}` */
   registryResource?: string | undefined;
 }
 export interface CreateProjectsLocationsServicesRequest extends Service {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The project and location to create the Service in. Expected format: `projects/{project}/locations/{location}`. */
+  parent: string;
   /** Required. The ID to use for the service, which will become the final component of the service's resource name. This value should be 4-63 characters, and valid characters are `/a-z-/`. */
   serviceId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. The project and location to create the Service in. Expected format: `projects/{project}/locations/{location}`. */
-  parent: string;
+}
+export type SkillTypeEnum = "TYPE_UNSPECIFIED" | "SIMPLE";
+export type SkillTargetStateEnum =
+  | "TARGET_STATE_UNSPECIFIED"
+  | "TARGET_STATE_DRAFT"
+  | "TARGET_STATE_ACTIVE"
+  | "TARGET_STATE_DISABLED"
+  | "TARGET_STATE_DEPRECATED"
+  | "TARGET_STATE_DECOMMISSIONED";
+export type StringMap = { [key: string]: string | undefined };
+/** Structured metadata attributes extracted from the package's local SKILL.md frontmatter. */
+export interface Frontmatter {
+  /** Optional. License. */
+  license?: string | undefined;
+  /** Optional. Extensible flattened map mapping custom tags, authors, and version parameters. */
+  metadata?: StringMap | undefined;
+  /** Required. The name of the skill. */
+  name?: string | undefined;
+  /** Optional. Environmental dependencies or companion services. */
+  compatibility?: string | undefined;
+  /** Required. Functional description. */
+  description?: string | undefined;
+}
+export type ScanResultScanStateEnum =
+  | "SCAN_STATE_UNSPECIFIED"
+  | "FAILED"
+  | "UNSUPPORTED_FORMAT"
+  | "SUCCEEDED"
+  | "DISABLED"
+  | "RUNNING";
+/** Scan result of the skill revision. */
+export interface ScanResult {
+  /** Output only. The finding resource names for the skill revision. */
+  findings?: StringList | undefined;
+  /** Output only. The error message if the scan failed. */
+  errorMessage?: string | undefined;
+  /** Output only. The time when the scan was completed. */
+  scanTime?: string | undefined;
+  /** Output only. The state of the vulnerability check. */
+  scanState?: ScanResultScanStateEnum | (string & {}) | undefined;
+}
+export type SkillRevisionStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "FAILED"
+  | "DELETING";
+/** Specifications for Cloud Storage objects. */
+export interface GcsSource {
+  /** Required. Cloud Storage object URI. Format: `gs://{bucket_name}/{object_name}` */
+  uri?: string | undefined;
+  /** Optional. Cloud Storage object generation ID. If not specified, the latest generation is used. */
+  generation?: string | undefined;
+}
+/** Direct write-only raw archive payload upload. */
+export interface ArchiveUploadSource {
+  /** Required. Input only. Write-only raw ZIP/TAR archive payload bytes containing the skill package. */
+  archiveContent?: string | undefined;
+}
+/** Represents an immutable, versioned snapshot of a Skill package. */
+export interface SkillRevision {
+  /** Output only. Scan result of the skill revision. */
+  scanResult?: ScanResult | undefined;
+  /** Output only. The system-managed lifecycle state of this revision. */
+  state?: SkillRevisionStateEnum | (string & {}) | undefined;
+  /** Output only. Cryptographic SHA-256 integrity and deduplication digest of the payload zip. */
+  sha256Hash?: string | undefined;
+  /** Output only. Extracted YAML frontmatter configuration snapshot. */
+  frontmatter?: Frontmatter | undefined;
+  /** Identifier. Resource name of the SkillRevision. Format: `projects/{project}/locations/{location}/skills/{skill}/revisions/{revision}` */
+  name?: string | undefined;
+  /** Optional. Immutable. Cloud Storage object generation URI. */
+  gcsSource?: GcsSource | undefined;
+  /** Optional. Immutable. Direct write-only raw archive upload source. */
+  archiveUploadSource?: ArchiveUploadSource | undefined;
+  /** Output only. Universally unique identifier (UUID4) for the skill revision. */
+  uid?: string | undefined;
+  /** Output only. Revision creation timestamp. */
+  createTime?: string | undefined;
+  /** Output only. Size of the compiled zip payload in bytes (assists client download progress). */
+  sizeBytes?: string | undefined;
 }
 export type SkillStateEnum =
   | "STATE_UNSPECIFIED"
@@ -311,119 +392,38 @@ export interface ScanningConfig {
   /** Optional. The security scanning policy. */
   policy?: ScanningConfigPolicyEnum | (string & {}) | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
-/** Structured metadata attributes extracted from the package's local SKILL.md frontmatter. */
-export interface Frontmatter {
-  /** Optional. Extensible flattened map mapping custom tags, authors, and version parameters. */
-  metadata?: StringMap | undefined;
-  /** Optional. Environmental dependencies or companion services. */
-  compatibility?: string | undefined;
-  /** Required. Functional description. */
-  description?: string | undefined;
-  /** Required. The name of the skill. */
-  name?: string | undefined;
-  /** Optional. License. */
-  license?: string | undefined;
-}
-export type SkillTypeEnum = "TYPE_UNSPECIFIED" | "SIMPLE";
-export type SkillTargetStateEnum =
-  | "TARGET_STATE_UNSPECIFIED"
-  | "TARGET_STATE_DRAFT"
-  | "TARGET_STATE_ACTIVE"
-  | "TARGET_STATE_DISABLED"
-  | "TARGET_STATE_DEPRECATED"
-  | "TARGET_STATE_DECOMMISSIONED";
-/** Specifications for Cloud Storage objects. */
-export interface GcsSource {
-  /** Required. Cloud Storage object URI. Format: `gs://{bucket_name}/{object_name}` */
-  uri?: string | undefined;
-  /** Optional. Cloud Storage object generation ID. If not specified, the latest generation is used. */
-  generation?: string | undefined;
-}
-export type SkillRevisionStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "FAILED"
-  | "DELETING";
-export type ScanResultScanStateEnum =
-  | "SCAN_STATE_UNSPECIFIED"
-  | "FAILED"
-  | "UNSUPPORTED_FORMAT"
-  | "SUCCEEDED"
-  | "DISABLED"
-  | "RUNNING";
-/** Scan result of the skill revision. */
-export interface ScanResult {
-  /** Output only. The error message if the scan failed. */
-  errorMessage?: string | undefined;
-  /** Output only. The finding resource names for the skill revision. */
-  findings?: StringList | undefined;
-  /** Output only. The state of the vulnerability check. */
-  scanState?: ScanResultScanStateEnum | (string & {}) | undefined;
-  /** Output only. The time when the scan was completed. */
-  scanTime?: string | undefined;
-}
-/** Direct write-only raw archive payload upload. */
-export interface ArchiveUploadSource {
-  /** Required. Input only. Write-only raw ZIP/TAR archive payload bytes containing the skill package. */
-  archiveContent?: string | undefined;
-}
-/** Represents an immutable, versioned snapshot of a Skill package. */
-export interface SkillRevision {
-  /** Optional. Immutable. Cloud Storage object generation URI. */
-  gcsSource?: GcsSource | undefined;
-  /** Output only. Revision creation timestamp. */
-  createTime?: string | undefined;
-  /** Output only. Extracted YAML frontmatter configuration snapshot. */
-  frontmatter?: Frontmatter | undefined;
-  /** Output only. Universally unique identifier (UUID4) for the skill revision. */
-  uid?: string | undefined;
-  /** Output only. Size of the compiled zip payload in bytes (assists client download progress). */
-  sizeBytes?: string | undefined;
-  /** Output only. The system-managed lifecycle state of this revision. */
-  state?: SkillRevisionStateEnum | (string & {}) | undefined;
-  /** Output only. Cryptographic SHA-256 integrity and deduplication digest of the payload zip. */
-  sha256Hash?: string | undefined;
-  /** Output only. Scan result of the skill revision. */
-  scanResult?: ScanResult | undefined;
-  /** Optional. Immutable. Direct write-only raw archive upload source. */
-  archiveUploadSource?: ArchiveUploadSource | undefined;
-  /** Identifier. Resource name of the SkillRevision. Format: `projects/{project}/locations/{location}/skills/{skill}/revisions/{revision}` */
-  name?: string | undefined;
-}
 /** Represents an Executable Agent Skill or a Composite Tool Suite (Bundle). Sibling resource with Agent and McpServer under agentregistry.googleapis.com. */
 export interface Skill {
-  /** Output only. Create time. */
-  createTime?: string | undefined;
-  /** Output only. The system-managed state of the skill. */
-  state?: SkillStateEnum | (string & {}) | undefined;
+  /** Required. Structural deployment type (SIMPLE leaf vs COMPOSITE bundle). */
+  type?: SkillTypeEnum | (string & {}) | undefined;
   /** Output only. A stable, globally unique logical identifier for the skill. It is securely constructed by the backend by combining the associated `publisher`'s verified namespace and the skill's resource ID to enforce strict ownership. For example, the prefix `google-` is reserved exclusively for first-party Google publishers to prevent namespace squatting. Example: `urn:skill:google-workspace:create-docs` */
   skillId?: string | undefined;
-  /** Identifier. Resource name of the Skill. Format: `projects/{project}/locations/{location}/skills/{skill}` The `{skill}` segment acts as the resource ID. If the skill is associated with a Publisher, this segment typically uses a hyphenated namespace prefix corresponding to the publisher (e.g., `google-workspace-create-docs`). */
-  name?: string | undefined;
-  /** Optional. Human-readable display name of the skill. Maximum length is 128 characters. */
-  displayName?: string | undefined;
+  /** Required. User-managed target state of the skill. */
+  targetState?: SkillTargetStateEnum | (string & {}) | undefined;
+  /** Output only. Lightweight frontmatter metadata attributes copied from the default revision. */
+  frontmatter?: Frontmatter | undefined;
+  /** Optional. The full resource name of the revision currently served by default (floating track). Format: `projects/{project}/locations/{location}/skills/{skill}/revisions/{revision}` */
+  defaultRevision?: string | undefined;
   /** Optional. The publisher resource associated with this skill. Format: `projects/{project}/locations/{location}/publishers/{publisher}` The publisher dictates the allowed namespace prefixes for the skill's name and logical `skill_id` (e.g., Publisher `google` authorizes the `google-*` prefix). */
   publisher?: string | undefined;
   /** Output only. Update time. */
   updateTime?: string | undefined;
+  /** Optional. Human-readable display name of the skill. Maximum length is 128 characters. */
+  displayName?: string | undefined;
+  /** Optional. Brief summary describing the capabilities of the skill. Maximum length is 2048 characters. */
+  description?: string | undefined;
+  /** Optional. Input only. Optional nested initial revision payload to support standard one-shot creation. The server processes this field on input during creation but must never return it in responses. */
+  initialRevision?: SkillRevision | undefined;
+  /** Output only. Create time. */
+  createTime?: string | undefined;
+  /** Identifier. Resource name of the Skill. Format: `projects/{project}/locations/{location}/skills/{skill}` The `{skill}` segment acts as the resource ID. If the skill is associated with a Publisher, this segment typically uses a hyphenated namespace prefix corresponding to the publisher (e.g., `google-workspace-create-docs`). */
+  name?: string | undefined;
+  /** Output only. The system-managed state of the skill. */
+  state?: SkillStateEnum | (string & {}) | undefined;
   /** Output only. Universally unique identifier (UUID4) for the logical container. */
   uid?: string | undefined;
   /** Optional. Optional. Scanning configuration for the skill. */
   scanningConfig?: ScanningConfig | undefined;
-  /** Output only. Lightweight frontmatter metadata attributes copied from the default revision. */
-  frontmatter?: Frontmatter | undefined;
-  /** Required. Structural deployment type (SIMPLE leaf vs COMPOSITE bundle). */
-  type?: SkillTypeEnum | (string & {}) | undefined;
-  /** Required. User-managed target state of the skill. */
-  targetState?: SkillTargetStateEnum | (string & {}) | undefined;
-  /** Optional. Brief summary describing the capabilities of the skill. Maximum length is 2048 characters. */
-  description?: string | undefined;
-  /** Optional. The full resource name of the revision currently served by default (floating track). Format: `projects/{project}/locations/{location}/skills/{skill}/revisions/{revision}` */
-  defaultRevision?: string | undefined;
-  /** Optional. Input only. Optional nested initial revision payload to support standard one-shot creation. The server processes this field on input during creation but must never return it in responses. */
-  initialRevision?: SkillRevision | undefined;
 }
 export interface CreateProjectsLocationsSkillsRequest extends Omit<Skill, "skillId"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -438,12 +438,12 @@ export interface CreateProjectsLocationsSkillsRequest extends Omit<Skill, "skill
 export interface CreateProjectsLocationsSkillsRevisionsRequest extends SkillRevision {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Signed UUID request idempotency token. */
-  requestId?: string | undefined;
-  /** Required. Parent logical container name. */
-  parent: string;
   /** Optional. Custom, user-defined unique revision identifier. Format: 4-63 characters, matching regex `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$` */
   skillRevisionId?: string | undefined;
+  /** Required. Parent logical container name. */
+  parent: string;
+  /** Optional. Signed UUID request idempotency token. */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsBindingsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -480,20 +480,20 @@ export interface DeleteProjectsLocationsSkillsRequest {
 export interface DeleteProjectsLocationsSkillsRevisionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Signed UUID request idempotency token. */
-  requestId?: string | undefined;
   /** Required. Target revision name to remove. */
   name: string;
+  /** Optional. Signed UUID request idempotency token. */
+  requestId?: string | undefined;
 }
 export interface FetchAvailableProjectsLocationsBindingsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. The identifier of the target Agent, MCP Server, or Endpoint. Format: * `urn:agent:{publisher}:{namespace}:{name}` * `urn:mcp:{publisher}:{namespace}:{name}` * `urn:endpoint:{publisher}:{namespace}:{name}` */
+  targetIdentifier?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
   /** The identifier of the source Agent. Format: * `urn:agent:{publisher}:{namespace}:{name}` */
   sourceIdentifier?: string | undefined;
-  /** Optional. The identifier of the target Agent, MCP Server, or Endpoint. Format: * `urn:agent:{publisher}:{namespace}:{name}` * `urn:mcp:{publisher}:{namespace}:{name}` * `urn:endpoint:{publisher}:{namespace}:{name}` */
-  targetIdentifier?: string | undefined;
   /** Required. The parent, in the format `projects/{project}/locations/{location}`. */
   parent: string;
   /** Optional. Requested page size. Server may return fewer items than requested. Page size is 500 if unspecified and is capped at `500` even if a larger value is given. */
@@ -515,27 +515,6 @@ export interface GetIamPolicyProjectsLocationsAiApplicationsRequest {
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
-/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
-export interface Expr {
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-}
-/** Associates `members`, or principals, with a `role`. */
-export interface GoogleIamV1Binding {
-  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
-  members?: StringList | undefined;
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
-}
-export type GoogleIamV1BindingList = Array<GoogleIamV1Binding>;
 export type GoogleIamV1AuditLogConfigLogTypeEnum =
   | "LOG_TYPE_UNSPECIFIED"
   | "ADMIN_READ"
@@ -543,10 +522,10 @@ export type GoogleIamV1AuditLogConfigLogTypeEnum =
   | "DATA_READ";
 /** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
 export interface GoogleIamV1AuditLogConfig {
-  /** The log type that this config enables. */
-  logType?: GoogleIamV1AuditLogConfigLogTypeEnum | (string & {}) | undefined;
   /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
   exemptedMembers?: StringList | undefined;
+  /** The log type that this config enables. */
+  logType?: GoogleIamV1AuditLogConfigLogTypeEnum | (string & {}) | undefined;
 }
 export type GoogleIamV1AuditLogConfigList = Array<GoogleIamV1AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
@@ -557,16 +536,37 @@ export interface GoogleIamV1AuditConfig {
   auditLogConfigs?: GoogleIamV1AuditLogConfigList | undefined;
 }
 export type GoogleIamV1AuditConfigList = Array<GoogleIamV1AuditConfig>;
+/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
+export interface Expr {
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+}
+/** Associates `members`, or principals, with a `role`. */
+export interface GoogleIamV1Binding {
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
+  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
+  members?: StringList | undefined;
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
+}
+export type GoogleIamV1BindingList = Array<GoogleIamV1Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface GoogleIamV1Policy {
+  /** Specifies cloud audit logging configuration for this policy. */
+  auditConfigs?: GoogleIamV1AuditConfigList | undefined;
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: GoogleIamV1BindingList | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: GoogleIamV1BindingList | undefined;
-  /** Specifies cloud audit logging configuration for this policy. */
-  auditConfigs?: GoogleIamV1AuditConfigList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsSkillsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -584,16 +584,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
 }
 export interface GetProjectsLocationsAgentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -612,6 +612,21 @@ export interface Protocol {
   interfaces?: InterfaceList | undefined;
 }
 export type ProtocolList = Array<Protocol>;
+/** Represents the skills of an Agent. */
+export interface A2ASkill {
+  /** Output only. A unique identifier for the agent's skill. */
+  id?: string | undefined;
+  /** Output only. Keywords describing the skill. */
+  tags?: StringList | undefined;
+  /** Output only. Example prompts or scenarios this skill can handle. */
+  examples?: StringList | undefined;
+  /** Output only. A more detailed description of the skill. */
+  description?: string | undefined;
+  /** Output only. A human-readable name for the agent's skill. */
+  name?: string | undefined;
+}
+export type A2ASkillList = Array<A2ASkill>;
+export type DocumentMapMap = { [key: string]: DocumentMap | undefined };
 export type CardTypeEnum = "TYPE_UNSPECIFIED" | "A2A_AGENT_CARD";
 /** Full Agent Card payload, often obtained from the A2A Agent Card. */
 export interface Card {
@@ -620,47 +635,32 @@ export interface Card {
   /** Output only. The type of agent card. */
   type?: CardTypeEnum | undefined;
 }
-export type DocumentMapMap = { [key: string]: DocumentMap | undefined };
-/** Represents the skills of an Agent. */
-export interface A2ASkill {
-  /** Output only. Example prompts or scenarios this skill can handle. */
-  examples?: StringList | undefined;
-  /** Output only. A human-readable name for the agent's skill. */
-  name?: string | undefined;
-  /** Output only. A unique identifier for the agent's skill. */
-  id?: string | undefined;
-  /** Output only. A more detailed description of the skill. */
-  description?: string | undefined;
-  /** Output only. Keywords describing the skill. */
-  tags?: StringList | undefined;
-}
-export type A2ASkillList = Array<A2ASkill>;
 /** Represents an Agent. "A2A" below refers to the Agent-to-Agent protocol. */
 export interface Agent {
   /** Output only. Create time. */
   createTime?: string | undefined;
-  /** Identifier. The resource name of an Agent. Format: `projects/{project}/locations/{location}/agents/{agent}`. */
-  name?: string | undefined;
   /** Output only. The connection details for the Agent. */
   protocols?: ProtocolList | undefined;
   /** Output only. Update time. */
   updateTime?: string | undefined;
-  /** Output only. A universally unique identifier for the Agent. */
-  uid?: string | undefined;
-  /** Output only. The description of the Agent, often obtained from the A2A Agent Card. Empty if Agent Card has no description. */
-  description?: string | undefined;
-  /** Output only. The display name of the agent, often obtained from the A2A Agent Card. */
-  displayName?: string | undefined;
-  /** Output only. The location where agent is hosted. The value is defined by the hosting environment (i.e. cloud provider). */
-  location?: string | undefined;
   /** Output only. The version of the Agent, often obtained from the A2A Agent Card. Empty if Agent Card has no version or agent is not an A2A Agent. */
   version?: string | undefined;
-  /** Output only. Full Agent Card payload, when available. */
-  card?: Card | undefined;
-  /** Output only. Attributes of the Agent. Valid values: * `agentregistry.googleapis.com/system/Framework`: {"framework": "google-adk"} - the agent framework used to develop the Agent. Example values: "google-adk", "langchain", "custom". * `agentregistry.googleapis.com/system/RuntimeIdentity`: {"principal": "principal://..."} - the runtime identity associated with the Agent. * `agentregistry.googleapis.com/system/RuntimeReference`: {"uri": "//..."} - the URI of the underlying resource hosting the Agent, for example, the Reasoning Engine URI. */
-  attributes?: DocumentMapMap | undefined;
+  /** Output only. The display name of the agent, often obtained from the A2A Agent Card. */
+  displayName?: string | undefined;
+  /** Output only. The description of the Agent, often obtained from the A2A Agent Card. Empty if Agent Card has no description. */
+  description?: string | undefined;
   /** Output only. Skills the agent possesses, often obtained from the A2A Agent Card. */
   skills?: A2ASkillList | undefined;
+  /** Output only. Attributes of the Agent. Valid values: * `agentregistry.googleapis.com/system/Framework`: {"framework": "google-adk"} - the agent framework used to develop the Agent. Example values: "google-adk", "langchain", "custom". * `agentregistry.googleapis.com/system/RuntimeIdentity`: {"principal": "principal://..."} - the runtime identity associated with the Agent. * `agentregistry.googleapis.com/system/RuntimeReference`: {"uri": "//..."} - the URI of the underlying resource hosting the Agent, for example, the Reasoning Engine URI. */
+  attributes?: DocumentMapMap | undefined;
+  /** Output only. A universally unique identifier for the Agent. */
+  uid?: string | undefined;
+  /** Output only. The location where agent is hosted. The value is defined by the hosting environment (i.e. cloud provider). */
+  location?: string | undefined;
+  /** Identifier. The resource name of an Agent. Format: `projects/{project}/locations/{location}/agents/{agent}`. */
+  name?: string | undefined;
+  /** Output only. Full Agent Card payload, when available. */
+  card?: Card | undefined;
   /** Output only. A stable, globally unique identifier for agents. */
   agentId?: string | undefined;
 }
@@ -684,10 +684,10 @@ export interface ApplicationProperties {
 }
 /** Contact information of stakeholders. */
 export interface ContactInfo {
-  /** Required. Email address of the contacts. */
-  email?: string | undefined;
   /** Optional. Contact's name. Can have a maximum length of 63 characters. */
   displayName?: string | undefined;
+  /** Required. Email address of the contacts. */
+  email?: string | undefined;
 }
 export type ContactInfoList = Array<ContactInfo>;
 export type EnvironmentTypeEnum =
@@ -714,37 +714,37 @@ export interface Criticality {
 }
 /** Consumer provided attributes. */
 export interface Attributes {
-  /** Optional. Developer team that owns development and coding. */
-  developerOwners?: ContactInfoList | undefined;
   /** Optional. Operator team that ensures runtime and operations. */
   operatorOwners?: ContactInfoList | undefined;
-  /** Optional. Business team that ensures user needs are met and value is delivered */
-  businessOwners?: ContactInfoList | undefined;
+  /** Optional. Developer team that owns development and coding. */
+  developerOwners?: ContactInfoList | undefined;
   /** Optional. User-defined environment information. */
   environment?: Environment | undefined;
   /** Optional. User-defined criticality information. */
   criticality?: Criticality | undefined;
+  /** Optional. Business team that ensures user needs are met and value is delivered */
+  businessOwners?: ContactInfoList | undefined;
 }
 /** Represents an AI Application. */
 export interface AiApplication {
-  /** Output only. Universally unique identifier (UUID4) for the AI Application. */
-  uid?: string | undefined;
   /** Identifier. Resource name of the AI Application. Format: `projects/{project}/locations/{location}/aiApplications/{ai_application}` */
   name?: string | undefined;
-  /** Output only. The current state of the AI Application. */
-  state?: AiApplicationStateEnum | undefined;
+  /** Output only. Last update time. */
+  updateTime?: string | undefined;
+  /** Optional. User-defined name for the AI Application. */
+  displayName?: string | undefined;
   /** Optional. User-defined description of the AI Application. */
   description?: string | undefined;
+  /** Output only. The current state of the AI Application. */
+  state?: AiApplicationStateEnum | undefined;
   /** Output only. Properties of an underlying cloud resource that can comprise an AI Application. */
   applicationProperties?: ApplicationProperties | undefined;
   /** Optional. Consumer provided attributes. */
   attributes?: Attributes | undefined;
-  /** Output only. Last update time. */
-  updateTime?: string | undefined;
   /** Output only. Creation time. */
   createTime?: string | undefined;
-  /** Optional. User-defined name for the AI Application. */
-  displayName?: string | undefined;
+  /** Output only. Universally unique identifier (UUID4) for the AI Application. */
+  uid?: string | undefined;
 }
 export interface GetProjectsLocationsAiApplicationsAgentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -762,20 +762,20 @@ export interface GetProjectsLocationsAiApplicationsEndpointsRequest {
 export interface Endpoint {
   /** Output only. Display name for the Endpoint. */
   displayName?: string | undefined;
+  /** Output only. Description of an Endpoint. */
+  description?: string | undefined;
+  /** Required. The connection details for the Endpoint. */
+  interfaces?: InterfaceList | undefined;
   /** Output only. Create time. */
   createTime?: string | undefined;
   /** Output only. Update time. */
   updateTime?: string | undefined;
-  /** Identifier. The resource name of the Endpoint. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}`. */
-  name?: string | undefined;
-  /** Output only. Description of an Endpoint. */
-  description?: string | undefined;
-  /** Output only. A stable, globally unique identifier for Endpoint. */
-  endpointId?: string | undefined;
-  /** Required. The connection details for the Endpoint. */
-  interfaces?: InterfaceList | undefined;
   /** Output only. Attributes of the Endpoint. Valid values: * `agentregistry.googleapis.com/system/RuntimeReference`: {"uri": "//..."} - the URI of the underlying resource hosting the Endpoint, for example, the GKE Deployment. */
   attributes?: DocumentMapMap | undefined;
+  /** Identifier. The resource name of the Endpoint. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}`. */
+  name?: string | undefined;
+  /** Output only. A stable, globally unique identifier for Endpoint. */
+  endpointId?: string | undefined;
 }
 export interface GetProjectsLocationsAiApplicationsMcpServersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -785,47 +785,47 @@ export interface GetProjectsLocationsAiApplicationsMcpServersRequest {
 }
 /** Annotations describing the characteristics and behavior of a tool or operation. */
 export interface Annotations {
-  /** Output only. If true, the tool does not modify its environment. Default: false */
-  readOnlyHint?: boolean | undefined;
   /** Output only. If true, calling the tool repeatedly with the same arguments will have no additional effect on its environment. NOTE: This property is meaningful only when `read_only_hint == false` Default: false */
   idempotentHint?: boolean | undefined;
-  /** Output only. A human-readable title for the tool. */
-  title?: string | undefined;
   /** Output only. If true, this tool may interact with an "open world" of external entities. If false, the tool's domain of interaction is closed. For example, the world of a web search tool is open, whereas that of a memory tool is not. Default: true */
   openWorldHint?: boolean | undefined;
   /** Output only. If true, the tool may perform destructive updates to its environment. If false, the tool performs only additive updates. NOTE: This property is meaningful only when `read_only_hint == false` Default: true */
   destructiveHint?: boolean | undefined;
+  /** Output only. If true, the tool does not modify its environment. Default: false */
+  readOnlyHint?: boolean | undefined;
+  /** Output only. A human-readable title for the tool. */
+  title?: string | undefined;
 }
 /** Represents a single tool provided by an MCP Server. */
 export interface Tool {
-  /** Output only. Description of what the tool does. */
-  description?: string | undefined;
   /** Output only. Annotations associated with the tool. */
   annotations?: Annotations | undefined;
   /** Output only. Human-readable name of the tool. */
   name?: string | undefined;
+  /** Output only. Description of what the tool does. */
+  description?: string | undefined;
   /** Output only. Protocol-level tool metadata conforming to MCP _meta specification. Output only. */
   _meta?: DocumentMap | undefined;
 }
 export type ToolList = Array<Tool>;
 /** Represents an MCP (Model Context Protocol) Server. */
 export interface McpServer {
-  /** Output only. Attributes of the MCP Server. Valid values: * `agentregistry.googleapis.com/system/RuntimeIdentity`: {"principal": "principal://..."} - the runtime identity associated with the MCP Server. * `agentregistry.googleapis.com/system/RuntimeReference`: {"uri": "//..."} - the URI of the underlying resource hosting the MCP Server, for example, the GKE Deployment. */
-  attributes?: DocumentMapMap | undefined;
-  /** Output only. The description of the MCP Server. */
-  description?: string | undefined;
   /** Identifier. The resource name of the MCP Server. Format: `projects/{project}/locations/{location}/mcpServers/{mcp_server}`. */
   name?: string | undefined;
+  /** Output only. The display name of the MCP Server. */
+  displayName?: string | undefined;
+  /** Output only. The description of the MCP Server. */
+  description?: string | undefined;
   /** Output only. Update time. */
   updateTime?: string | undefined;
   /** Output only. A stable, globally unique identifier for MCP Servers. */
   mcpServerId?: string | undefined;
+  /** Output only. Attributes of the MCP Server. Valid values: * `agentregistry.googleapis.com/system/RuntimeIdentity`: {"principal": "principal://..."} - the runtime identity associated with the MCP Server. * `agentregistry.googleapis.com/system/RuntimeReference`: {"uri": "//..."} - the URI of the underlying resource hosting the MCP Server, for example, the GKE Deployment. */
+  attributes?: DocumentMapMap | undefined;
   /** Output only. The connection details for the MCP Server. */
   interfaces?: InterfaceList | undefined;
   /** Output only. Create time. */
   createTime?: string | undefined;
-  /** Output only. The display name of the MCP Server. */
-  displayName?: string | undefined;
   /** Output only. Tools provided by the MCP Server. */
   tools?: ToolList | undefined;
 }
@@ -847,6 +847,14 @@ export interface GetProjectsLocationsFindingsRequest {
   /** Required. The name of the Finding to retrieve. Format: `projects/{project}/locations/{location}/findings/{finding}`. */
   name: string;
 }
+/** File location of the finding. */
+export interface File {
+  /** Optional. Relative path of the file containing the finding. */
+  path?: string | undefined;
+  /** Optional. Line number (1-based), or 0 if whole File / unknown. */
+  lineNumber?: string | undefined;
+}
+export type FileList = Array<File>;
 export type FindingFindingClassEnum = "FINDING_CLASS_UNSPECIFIED" | "VULNERABILITY" | "SECRET";
 export type FindingSeverityEnum =
   | "SEVERITY_UNSPECIFIED"
@@ -854,34 +862,26 @@ export type FindingSeverityEnum =
   | "SEVERITY_HIGH"
   | "SEVERITY_MEDIUM"
   | "SEVERITY_LOW";
-/** File location of the finding. */
-export interface File {
-  /** Optional. Line number (1-based), or 0 if whole File / unknown. */
-  lineNumber?: string | undefined;
-  /** Optional. Relative path of the file containing the finding. */
-  path?: string | undefined;
-}
-export type FileList = Array<File>;
 /** Represents a security Finding. */
 export interface Finding {
-  /** Optional. Class of the finding. */
-  findingClass?: FindingFindingClassEnum | undefined;
-  /** Output only. Update time. */
-  updateTime?: string | undefined;
-  /** Optional. The resource that the finding is associated with. */
-  resource?: string | undefined;
-  /** Output only. Create time. */
-  createTime?: string | undefined;
-  /** Output only. Universally unique identifier (UUID4) for the Finding. */
-  uid?: string | undefined;
-  /** Optional. Severity of the finding. */
-  severity?: FindingSeverityEnum | undefined;
   /** Optional. File associated with the finding. */
   files?: FileList | undefined;
+  /** Output only. Universally unique identifier (UUID4) for the Finding. */
+  uid?: string | undefined;
+  /** Output only. Update time. */
+  updateTime?: string | undefined;
+  /** Optional. Class of the finding. */
+  findingClass?: FindingFindingClassEnum | undefined;
   /** Identifier. Resource name of the Finding. Format: `projects/{project}/locations/{location}/findings/{finding}`. */
   name?: string | undefined;
+  /** Optional. The resource that the finding is associated with. */
+  resource?: string | undefined;
+  /** Optional. Severity of the finding. */
+  severity?: FindingSeverityEnum | undefined;
   /** Optional. Detailed description of the finding. */
   detail?: string | undefined;
+  /** Output only. Create time. */
+  createTime?: string | undefined;
 }
 export interface GetProjectsLocationsMcpServersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -908,14 +908,14 @@ export type PublisherPublisherTierEnum =
   | "PRIVATE";
 /** Represents a verified Publisher of Skills. Prepopulated publishers include `publishers/cloud.google.com` and `publishers/workspace.google.com`. */
 export interface Publisher {
-  /** Optional. URI pointing to official publisher documentation. */
-  documentationUri?: string | undefined;
-  /** Optional. Human readable display name of the publisher. */
-  displayName?: string | undefined;
   /** Required. The verified prefix (e.g. "snowflake-", "google-") associated with this publisher. The system uses this prefix to enforce name-squatting rules during Skill registration. Must be globally unique across all publishers. */
   verifiedPrefix?: string | undefined;
+  /** Optional. Human readable display name of the publisher. */
+  displayName?: string | undefined;
   /** Optional. URI pointing to the support portal or email. */
   supportUri?: string | undefined;
+  /** Optional. URI pointing to official publisher documentation. */
+  documentationUri?: string | undefined;
   /** Identifier. Resource name of the publisher. Format: `projects/{project}/locations/{location}/publishers/{publisher}` */
   name?: string | undefined;
   /** Output only. The curation tier of the publisher. */
@@ -949,22 +949,22 @@ export interface GetSkillEncryptionSpecProjectsLocationsRequest {
 export interface SkillEncryptionSpec {
   /** Output only. Creation timestamp. */
   createTime?: string | undefined;
-  /** Required. The Cloud KMS CryptoKey resource name used to protect Skill payloads in this project and location. This field can be set or updated only when no Skills exist in the target project and location. Once any Skill exists in the location, updating this field is rejected with `FAILED_PRECONDITION`. Format: `projects/{project}/locations/{location}/keyRings/{keyRing}/cryptoKeys/{cryptoKey}` */
-  cryptoKeyName?: string | undefined;
-  /** Identifier. Resource name of the SkillEncryptionSpec. Format: `projects/{project}/locations/{location}/skillEncryptionSpec` */
-  name?: string | undefined;
   /** Output only. Most recent update timestamp. */
   updateTime?: string | undefined;
+  /** Identifier. Resource name of the SkillEncryptionSpec. Format: `projects/{project}/locations/{location}/skillEncryptionSpec` */
+  name?: string | undefined;
+  /** Required. The Cloud KMS CryptoKey resource name used to protect Skill payloads in this project and location. This field can be set or updated only when no Skills exist in the target project and location. Once any Skill exists in the location, updating this field is rejected with `FAILED_PRECONDITION`. Format: `projects/{project}/locations/{location}/keyRings/{keyRing}/cryptoKeys/{cryptoKey}` */
+  cryptoKeyName?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
@@ -973,36 +973,38 @@ export interface ListProjectsLocationsRequest {
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsAgentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Filtering results */
-  filter?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. Hint for how to order the results */
   orderBy?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Required. Parent value for ListAgentsRequest */
   parent: string;
+  /** Optional. Filtering results */
+  filter?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
 }
 export type AgentList = Array<Agent>;
 /** Message for response to listing Agents */
 export interface ListAgentsResponse {
-  /** The list of Agents. */
-  agents?: AgentList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** The list of Agents. */
+  agents?: AgentList | undefined;
 }
 export interface ListProjectsLocationsAiApplicationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. Filtering results. */
   filter?: string | undefined;
   /** Required. Parent project and location to query. Format: `projects/{project}/locations/{location}` */
@@ -1011,28 +1013,26 @@ export interface ListProjectsLocationsAiApplicationsRequest {
   pageToken?: string | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
 }
 export type AiApplicationList = Array<AiApplication>;
 /** Message for response to listing AiApplications. */
 export interface ListAiApplicationsResponse {
-  /** The list of AiApplications. */
-  aiApplications?: AiApplicationList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of AiApplications. */
+  aiApplications?: AiApplicationList | undefined;
 }
 export interface ListProjectsLocationsAiApplicationsAgentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
   /** Required. Parent value (AI Application) for ListAiApplicationAgentsRequest. Format: `projects/{project}/locations/{location}/aiApplications/{ai_application}` */
   parent: string;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 /** Message for response to listing Agents under an AI Application. */
 export interface ListAiApplicationAgentsResponse {
@@ -1044,12 +1044,12 @@ export interface ListAiApplicationAgentsResponse {
 export interface ListProjectsLocationsAiApplicationsEndpointsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Required. Parent value (AI Application) for ListAiApplicationEndpointsRequest. Format: `projects/{project}/locations/{location}/aiApplications/{ai_application}` */
-  parent: string;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Required. Parent value (AI Application) for ListAiApplicationEndpointsRequest. Format: `projects/{project}/locations/{location}/aiApplications/{ai_application}` */
+  parent: string;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
 }
 export type EndpointList = Array<Endpoint>;
 /** Message for response to listing Endpoints under an AI Application. */
@@ -1062,20 +1062,20 @@ export interface ListAiApplicationEndpointsResponse {
 export interface ListProjectsLocationsAiApplicationsMcpServersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Required. Parent value (AI Application) for ListAiApplicationMcpServersRequest. Format: `projects/{project}/locations/{location}/aiApplications/{ai_application}` */
   parent: string;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
 }
 export type McpServerList = Array<McpServer>;
 /** Message for response to listing McpServers under an AI Application. */
 export interface ListAiApplicationMcpServersResponse {
-  /** The list of McpServers. */
-  mcpServers?: McpServerList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** The list of McpServers. */
+  mcpServers?: McpServerList | undefined;
 }
 export interface ListProjectsLocationsBindingsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1084,12 +1084,12 @@ export interface ListProjectsLocationsBindingsRequest {
   pageToken?: string | undefined;
   /** Optional. Hint for how to order the results */
   orderBy?: string | undefined;
-  /** Optional. A query string used to filter the list of bindings returned. The filter expression must follow AIP-160 syntax. */
-  filter?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. Page size is 500 if unspecified and is capped at `500` even if a larger value is given. */
   pageSize?: number | undefined;
   /** Required. The project and location to list bindings in. Expected format: `projects/{project}/locations/{location}`. */
   parent: string;
+  /** Optional. A query string used to filter the list of bindings returned. The filter expression must follow AIP-160 syntax. */
+  filter?: string | undefined;
 }
 /** Message for response to listing Bindings */
 export interface ListBindingsResponse {
@@ -1105,31 +1105,31 @@ export interface ListProjectsLocationsEndpointsRequest {
   pageSize?: number | undefined;
   /** Required. The project and location to list endpoints in. Expected format: `projects/{project}/locations/{location}`. */
   parent: string;
-  /** Optional. A query string used to filter the list of endpoints returned. The filter expression must follow AIP-160 syntax. Filtering is supported on the `name`, `display_name`, `description`, `version`, and `interfaces` fields. Some examples: * `name = "projects/p1/locations/l1/endpoints/e1"` * `display_name = "my-endpoint"` * `description = "my-endpoint-description"` * `version = "v1"` * `interfaces.transport = "HTTP_JSON"` */
-  filter?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Optional. A query string used to filter the list of endpoints returned. The filter expression must follow AIP-160 syntax. Filtering is supported on the `name`, `display_name`, `description`, `version`, and `interfaces` fields. Some examples: * `name = "projects/p1/locations/l1/endpoints/e1"` * `display_name = "my-endpoint"` * `description = "my-endpoint-description"` * `version = "v1"` * `interfaces.transport = "HTTP_JSON"` */
+  filter?: string | undefined;
 }
 /** Message for response to listing Endpoints */
 export interface ListEndpointsResponse {
-  /** A token identifying a page of results the server should return. Used in page_token. */
-  nextPageToken?: string | undefined;
   /** The list of Endpoint resources matching the parent and filter criteria in the request. Each Endpoint resource follows the format: `projects/{project}/locations/{location}/endpoints/{endpoint}`. */
   endpoints?: EndpointList | undefined;
+  /** A token identifying a page of results the server should return. Used in page_token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsFindingsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. Hint for how to order the results */
-  orderBy?: string | undefined;
   /** Optional. Filtering results */
   filter?: string | undefined;
   /** Required. Parent value for ListFindingsRequest. Format: `projects/{project}/locations/{location}`. */
   parent: string;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Optional. Hint for how to order the results */
+  orderBy?: string | undefined;
 }
 export type FindingList = Array<Finding>;
 /** Message for response to listing Findings. */
@@ -1144,14 +1144,14 @@ export interface ListProjectsLocationsMcpServersRequest {
   fields?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
-  /** Required. Parent value for ListMcpServersRequest. Format: `projects/{project}/locations/{location}`. */
-  parent: string;
-  /** Optional. Filtering results */
-  filter?: string | undefined;
   /** Optional. Hint for how to order the results */
   orderBy?: string | undefined;
+  /** Required. Parent value for ListMcpServersRequest. Format: `projects/{project}/locations/{location}`. */
+  parent: string;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. Filtering results */
+  filter?: string | undefined;
 }
 /** Message for response to listing McpServers */
 export interface ListMcpServersResponse {
@@ -1163,8 +1163,6 @@ export interface ListMcpServersResponse {
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The standard list page size. */
@@ -1173,26 +1171,28 @@ export interface ListProjectsLocationsOperationsRequest {
   pageToken?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsPublishersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Page limit size. */
+  pageSize?: number | undefined;
   /** Required. Parent location to query. Format: `projects/{project}/locations/{location}` */
   parent: string;
   /** Optional. Page offset token. */
   pageToken?: string | undefined;
-  /** Optional. Page limit size. */
-  pageSize?: number | undefined;
 }
 export type PublisherList = Array<Publisher>;
 /** Response listing Publishers. */
@@ -1205,22 +1205,22 @@ export interface ListPublishersResponse {
 export interface ListProjectsLocationsServicesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
-  /** Required. The project and location to list services in. Expected format: `projects/{project}/locations/{location}`. */
-  parent: string;
   /** Optional. A query string used to filter the list of services returned. The filter expression must follow AIP-160 syntax. Filtering is supported on the `name`, `display_name`, `description`, and `labels` fields. Some examples: * `name = "projects/p1/locations/l1/services/s1"` * `display_name = "my-service"` * `description : "myservice description"` * `labels.env = "prod"` */
   filter?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Required. The project and location to list services in. Expected format: `projects/{project}/locations/{location}`. */
+  parent: string;
 }
 export type ServiceList = Array<Service>;
 /** Message for response to listing Services */
 export interface ListServicesResponse {
-  /** The list of Service resources matching the parent and filter criteria in the request. Each Service resource follows the format: `projects/{project}/locations/{location}/services/{service}`. */
-  services?: ServiceList | undefined;
   /** A token identifying a page of results the server should return. Used in page_token. */
   nextPageToken?: string | undefined;
+  /** The list of Service resources matching the parent and filter criteria in the request. Each Service resource follows the format: `projects/{project}/locations/{location}/services/{service}`. */
+  services?: ServiceList | undefined;
 }
 export interface ListProjectsLocationsSkillsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1229,12 +1229,12 @@ export interface ListProjectsLocationsSkillsRequest {
   pageToken?: string | undefined;
   /** Required. Parent value for ListSkillsRequest */
   parent: string;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. Use this field to specify filter criteria on list results. Filter expressions can be used to restrict results based upon filterable fields, where equality operators can be used. See [instructions](https://docs.cloud.google.com/agent-registry/search-agents-and-tools) for more details. Allowed operators: `=`, `<`, `>`, `NOT`, `AND`, `OR`, and `()`. | Field | `=` | `<`, `>` | |--------------|-----|----------| | state | Yes | No | | targetState | Yes | No | | createTime | Yes | Yes | | updateTime | Yes | Yes | Examples: * `state=ACTIVE` to restrict results to skills in the `ACTIVE` state. */
   filter?: string | undefined;
   /** Optional. Hint for how to order the results */
   orderBy?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
 }
 export type SkillList = Array<Skill>;
 /** Response structure listing logical Skills. */
@@ -1249,20 +1249,20 @@ export interface ListSkillsResponse {
 export interface ListProjectsLocationsSkillsRevisionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Page offset token. */
-  pageToken?: string | undefined;
   /** Required. Parent logical container name to query. */
   parent: string;
+  /** Optional. Page offset token. */
+  pageToken?: string | undefined;
   /** Optional. Page limit size. */
   pageSize?: number | undefined;
 }
 export type SkillRevisionList = Array<SkillRevision>;
 /** Response listing Revisions. */
 export interface ListSkillRevisionsResponse {
-  /** Page offset continuation token. */
-  nextPageToken?: string | undefined;
   /** Returned version snapshot list. */
   skillRevisions?: SkillRevisionList | undefined;
+  /** Page offset continuation token. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchProjectsLocationsBindingsRequest extends Omit<Binding, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -1289,19 +1289,19 @@ export interface PatchProjectsLocationsSkillsRequest extends Omit<Skill, "name">
   fields?: string | undefined;
   /** Optional. Standard update target mask mapping relative fields. */
   updateMask?: string | undefined;
-  /** Optional. Signed UUID request idempotency token. */
-  requestId?: string | undefined;
   /** Identifier. Resource name of the Skill. Format: `projects/{project}/locations/{location}/skills/{skill}` The `{skill}` segment acts as the resource ID. If the skill is associated with a Publisher, this segment typically uses a hyphenated namespace prefix corresponding to the publisher (e.g., `google-workspace-create-docs`). */
   name: string;
+  /** Optional. Signed UUID request idempotency token. */
+  requestId?: string | undefined;
 }
 /** Message for searching Agents */
 export interface SearchAgentsRequest {
+  /** Optional. The maximum number of search results to return per page. The page size is capped at `100`, even if a larger value is specified. A negative value will result in an `INVALID_ARGUMENT` error. If unspecified or set to `0`, a default value of `20` will be used. The server may return fewer results than requested. */
+  pageSize?: number | undefined;
   /** Optional. Search criteria used to select the Agents to return. If no search criteria is specified then all accessible Agents will be returned. Search expressions can be used to restrict results based upon searchable fields, where the operators can be used along with the suffix wildcard symbol `*`. See [instructions](https://docs.cloud.google.com/agent-registry/search-agents-and-tools) for more details. Allowed operators: `=`, `:`, `NOT`, `AND`, `OR`, and `()`. Searchable fields: | Field | `=` | `:` | `*` | Keyword Search | |--------------------|-----|-----|-----|----------------| | agentId | Yes | Yes | Yes | Included | | name | No | Yes | Yes | Included | | displayName | No | Yes | Yes | Included | | description | No | Yes | No | Included | | skills | No | Yes | No | Included | | skills.id | No | Yes | No | Included | | skills.name | No | Yes | No | Included | | skills.description | No | Yes | No | Included | | skills.tags | No | Yes | No | Included | | skills.examples | No | Yes | No | Included | Examples: * `agentId="urn:agent:projects-123:projects:123:locations:us-central1:aiplatform:reasoningEngines:1234"` to find the agent with the specified agent ID. * `name:important` to find agents whose name contains `important` as a word. * `displayName:works*` to find agents whose display name contains words that start with `works`. * `skills.tags:test` to find agents whose skills tags contain `test`. * `planner OR booking` to find agents whose metadata contains the words `planner` or `booking`. */
   searchString?: string | undefined;
   /** Optional. If present, retrieve the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of all other method parameters, must be identical to those in the previous call. */
   pageToken?: string | undefined;
-  /** Optional. The maximum number of search results to return per page. The page size is capped at `100`, even if a larger value is specified. A negative value will result in an `INVALID_ARGUMENT` error. If unspecified or set to `0`, a default value of `20` will be used. The server may return fewer results than requested. */
-  pageSize?: number | undefined;
 }
 export interface SearchProjectsLocationsAgentsRequest extends SearchAgentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1311,19 +1311,19 @@ export interface SearchProjectsLocationsAgentsRequest extends SearchAgentsReques
 }
 /** Message for response to searching Agents */
 export interface SearchAgentsResponse {
-  /** If there are more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
-  nextPageToken?: string | undefined;
   /** A list of Agents that match the `search_string`. */
   agents?: AgentList | undefined;
+  /** If there are more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
+  nextPageToken?: string | undefined;
 }
 /** Message for searching MCP Servers */
 export interface SearchMcpServersRequest {
-  /** Optional. Search criteria used to select the MCP Servers to return. If no search criteria is specified then all accessible MCP Servers will be returned. Search expressions can be used to restrict results based upon searchable fields, where the operators can be used along with the suffix wildcard symbol `*`. See [instructions](https://docs.cloud.google.com/agent-registry/search-agents-and-tools) for more details. Allowed operators: `=`, `:`, `NOT`, `AND`, `OR`, and `()`. Searchable fields: | Field | `=` | `:` | `*` | Keyword Search | |--------------------|-----|-----|-----|----------------| | mcpServerId | Yes | Yes | Yes | Included | | name | No | Yes | Yes | Included | | displayName | No | Yes | Yes | Included | Examples: * `mcpServerId="urn:mcp:projects-123:projects:123:locations:us-central1:agentregistry:services:service-id"` to find the MCP Server with the specified MCP Server ID. * `name:important` to find MCP Servers whose name contains `important` as a word. * `displayName:works*` to find MCP Servers whose display name contains words that start with `works`. * `planner OR booking` to find MCP Servers whose metadata contains the words `planner` or `booking`. * `mcpServerId:service-id AND (displayName:planner OR displayName:booking)` to find MCP Servers whose MCP Server ID contains `service-id` and whose display name contains `planner` or `booking`. */
-  searchString?: string | undefined;
   /** Optional. The maximum number of search results to return per page. The page size is capped at `100`, even if a larger value is specified. A negative value will result in an `INVALID_ARGUMENT` error. If unspecified or set to `0`, a default value of `20` will be used. The server may return fewer results than requested. */
   pageSize?: number | undefined;
   /** Optional. If present, retrieve the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of all other method parameters, must be identical to those in the previous call. */
   pageToken?: string | undefined;
+  /** Optional. Search criteria used to select the MCP Servers to return. If no search criteria is specified then all accessible MCP Servers will be returned. Search expressions can be used to restrict results based upon searchable fields, where the operators can be used along with the suffix wildcard symbol `*`. See [instructions](https://docs.cloud.google.com/agent-registry/search-agents-and-tools) for more details. Allowed operators: `=`, `:`, `NOT`, `AND`, `OR`, and `()`. Searchable fields: | Field | `=` | `:` | `*` | Keyword Search | |--------------------|-----|-----|-----|----------------| | mcpServerId | Yes | Yes | Yes | Included | | name | No | Yes | Yes | Included | | displayName | No | Yes | Yes | Included | Examples: * `mcpServerId="urn:mcp:projects-123:projects:123:locations:us-central1:agentregistry:services:service-id"` to find the MCP Server with the specified MCP Server ID. * `name:important` to find MCP Servers whose name contains `important` as a word. * `displayName:works*` to find MCP Servers whose display name contains words that start with `works`. * `planner OR booking` to find MCP Servers whose metadata contains the words `planner` or `booking`. * `mcpServerId:service-id AND (displayName:planner OR displayName:booking)` to find MCP Servers whose MCP Server ID contains `service-id` and whose display name contains `planner` or `booking`. */
+  searchString?: string | undefined;
 }
 export interface SearchProjectsLocationsMcpServersRequest extends SearchMcpServersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1345,25 +1345,25 @@ export type SearchProjectsLocationsSkillsSearchTypeEnum =
 export interface SearchProjectsLocationsSkillsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Parent value for SearchSkillsRequest. Format: `projects/{project}/locations/{location}`. */
-  parent: string;
+  /** Optional. Search criteria used to select the Skills to return. If no search criteria is specified then all accessible Skills will be returned. Search expressions can be used to restrict results based upon searchable fields, where the operators can be used along with the suffix wildcard symbol `*`. See [instructions](https://docs.cloud.google.com/agent-registry/search-agents-and-tools) for more details. Allowed operators: `=`, `:`, `NOT`, `AND`, `OR`, and `()`. Searchable fields: | Field | `=` | `:` | `*` | Keyword Search | |---------------------------|-----|-----|-----|----------------| | skillId | Yes | Yes | Yes | Included | | name | No | Yes | Yes | Included | | displayName | No | Yes | Yes | Included | | description | No | Yes | No | Included | | frontmatter.name | No | Yes | No | Included | | frontmatter.description | No | Yes | No | Included | | frontmatter.compatibility | No | Yes | No | Included | | frontmatter.license | No | Yes | No | Included | Examples: * `skillId="urn:skill:projects-1234:locations:global:private-important-skill"` to find the skill with the specified skill ID. * `name:important` to find skills whose name contains `important` as a word. * `displayName:works*` to find skills whose display name contains words that start with `works`. */
+  searchString?: string | undefined;
   /** Optional. Use this field to specify additional filter criteria on search results. Filter expressions can be used to restrict results based upon filterable fields, where equality operators can be used. See [instructions](https://docs.cloud.google.com/agent-registry/search-agents-and-tools) for more details. Allowed operators: `=`, `<`, `>`, `NOT`, `AND`, `OR`, and `()`. | Field | `=` | `<`, `>` | |--------------|-----|----------| | state | Yes | No | | targetState | Yes | No | | createTime | Yes | Yes | | updateTime | Yes | Yes | Examples: * `state=ACTIVE` to restrict results to skills in the `ACTIVE` state. */
   filter?: string | undefined;
   /** Optional. The maximum number of search results to return per page. The page size is capped at `100`, even if a larger value is specified. A negative value will result in an `INVALID_ARGUMENT` error. If unspecified or set to `0`, a default value of `20` will be used. The server may return fewer results than requested. */
   pageSize?: number | undefined;
-  /** Optional. The type of search. */
-  searchType?: SearchProjectsLocationsSkillsSearchTypeEnum | (string & {}) | undefined;
-  /** Optional. Search criteria used to select the Skills to return. If no search criteria is specified then all accessible Skills will be returned. Search expressions can be used to restrict results based upon searchable fields, where the operators can be used along with the suffix wildcard symbol `*`. See [instructions](https://docs.cloud.google.com/agent-registry/search-agents-and-tools) for more details. Allowed operators: `=`, `:`, `NOT`, `AND`, `OR`, and `()`. Searchable fields: | Field | `=` | `:` | `*` | Keyword Search | |---------------------------|-----|-----|-----|----------------| | skillId | Yes | Yes | Yes | Included | | name | No | Yes | Yes | Included | | displayName | No | Yes | Yes | Included | | description | No | Yes | No | Included | | frontmatter.name | No | Yes | No | Included | | frontmatter.description | No | Yes | No | Included | | frontmatter.compatibility | No | Yes | No | Included | | frontmatter.license | No | Yes | No | Included | Examples: * `skillId="urn:skill:projects-1234:locations:global:private-important-skill"` to find the skill with the specified skill ID. * `name:important` to find skills whose name contains `important` as a word. * `displayName:works*` to find skills whose display name contains words that start with `works`. */
-  searchString?: string | undefined;
+  /** Required. Parent value for SearchSkillsRequest. Format: `projects/{project}/locations/{location}`. */
+  parent: string;
   /** Optional. If present, retrieve the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of all other method parameters, must be identical to those in the previous call. */
   pageToken?: string | undefined;
+  /** Optional. The type of search. */
+  searchType?: SearchProjectsLocationsSkillsSearchTypeEnum | (string & {}) | undefined;
 }
 /** Response listing searched Skills. */
 export interface SearchSkillsResponse {
-  /** Matched Skills list. */
-  skills?: SkillList | undefined;
   /** Query page offset continuation token. */
   nextPageToken?: string | undefined;
+  /** Matched Skills list. */
+  skills?: SkillList | undefined;
 }
 /** Request message for `SetIamPolicy` method. */
 export interface GoogleIamV1SetIamPolicyRequest {
@@ -2051,7 +2051,7 @@ export const listProjectsLocationsAgents: API.PaginatedOperationMethod<
   ListAgentsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(288, __c36, 0) as any as S.Schema<ListProjectsLocationsAgentsRequest>,
-  output: __S(296, __c37, 0) as any as S.Schema<ListAgentsResponse>,
+  output: __S(289, __c36, 1) as any as S.Schema<ListAgentsResponse>,
   errors: [NotFound, Forbidden, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2070,8 +2070,8 @@ export const listProjectsLocationsAiApplications: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAiApplicationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<ListProjectsLocationsAiApplicationsRequest>,
-  output: __S(314, __c39, 2) as any as S.Schema<ListAiApplicationsResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<ListProjectsLocationsAiApplicationsRequest>,
+  output: __S(306, __c38, 2) as any as S.Schema<ListAiApplicationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2090,8 +2090,8 @@ export const listProjectsLocationsAiApplicationsAgents: API.PaginatedOperationMe
   GcpOpContext,
   ListAiApplicationAgentsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<ListProjectsLocationsAiApplicationsAgentsRequest>,
-  output: __S(296, __c37, 0) as any as S.Schema<ListAiApplicationAgentsResponse>,
+  input: __S(312, __c39, 0) as any as S.Schema<ListProjectsLocationsAiApplicationsAgentsRequest>,
+  output: __S(320, __c40, 0) as any as S.Schema<ListAiApplicationAgentsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2111,7 +2111,7 @@ export const listProjectsLocationsAiApplicationsEndpoints: API.PaginatedOperatio
   ListAiApplicationEndpointsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(328, __c41, 0) as any as S.Schema<ListProjectsLocationsAiApplicationsEndpointsRequest>,
-  output: __S(337, __c42, 1) as any as S.Schema<ListAiApplicationEndpointsResponse>,
+  output: __S(329, __c41, 1) as any as S.Schema<ListAiApplicationEndpointsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2135,7 +2135,7 @@ export const listProjectsLocationsAiApplicationsMcpServers: API.PaginatedOperati
     __c43,
     0,
   ) as any as S.Schema<ListProjectsLocationsAiApplicationsMcpServersRequest>,
-  output: __S(352, __c44, 0) as any as S.Schema<ListAiApplicationMcpServersResponse>,
+  output: __S(360, __c45, 0) as any as S.Schema<ListAiApplicationMcpServersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2183,7 +2183,7 @@ export const listProjectsLocationsEndpoints: API.PaginatedOperationMethod<
   ListEndpointsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(376, __c47, 0) as any as S.Schema<ListProjectsLocationsEndpointsRequest>,
-  output: __S(337, __c42, 1) as any as S.Schema<ListEndpointsResponse>,
+  output: __S(377, __c47, 1) as any as S.Schema<ListEndpointsResponse>,
   errors: [NotFound, Forbidden, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2227,7 +2227,7 @@ export const listProjectsLocationsMcpServers: API.PaginatedOperationMethod<
   ListMcpServersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(392, __c49, 0) as any as S.Schema<ListProjectsLocationsMcpServersRequest>,
-  output: __S(352, __c44, 0) as any as S.Schema<ListMcpServersResponse>,
+  output: __S(393, __c49, 1) as any as S.Schema<ListMcpServersResponse>,
   errors: [NotFound, Forbidden, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2434,7 +2434,7 @@ export const searchProjectsLocationsAgents: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(489, __c61, 1) as any as S.Schema<SearchProjectsLocationsAgentsRequest>,
-  output: __S(490, __c61, 2) as any as S.Schema<SearchAgentsResponse>,
+  output: __S(320, __c40, 0) as any as S.Schema<SearchAgentsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2458,7 +2458,7 @@ export const searchProjectsLocationsMcpServers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(497, __c62, 1) as any as S.Schema<SearchProjectsLocationsMcpServersRequest>,
-  output: __S(498, __c62, 2) as any as S.Schema<SearchMcpServersResponse>,
+  output: __S(360, __c45, 0) as any as S.Schema<SearchMcpServersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2686,8 +2686,8 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2704,9 +2704,9 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          targetIdentifier: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           sourceIdentifier: S.optional(S.String.pipe(T.Query())),
-          targetIdentifier: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -2755,47 +2755,47 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          title: S.optional(S.String),
-          expression: S.optional(S.String),
-          location: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Expr" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          members: S.optional(__S(600, __c75, 0)),
-          role: S.optional(S.String),
-          condition: S.optional(__S(64, __c8, 0)),
-        }),
-      ).annotate({ identifier: "GoogleIamV1Binding" });
-    case 2:
-      return S.Array(__S(65, __c8, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          logType: S.optional(S.String),
           exemptedMembers: S.optional(__S(600, __c75, 0)),
+          logType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleIamV1AuditLogConfig" });
-    case 4:
-      return S.Array(__S(67, __c8, 3));
-    case 5:
+    case 1:
+      return S.Array(__S(64, __c8, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           service: S.optional(S.String),
-          auditLogConfigs: S.optional(__S(68, __c8, 4)),
+          auditLogConfigs: S.optional(__S(65, __c8, 1)),
         }),
       ).annotate({ identifier: "GoogleIamV1AuditConfig" });
+    case 3:
+      return S.Array(__S(66, __c8, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          expression: S.optional(S.String),
+          title: S.optional(S.String),
+          location: S.optional(S.String),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Expr" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.optional(S.String),
+          members: S.optional(__S(600, __c75, 0)),
+          condition: S.optional(__S(68, __c8, 4)),
+        }),
+      ).annotate({ identifier: "GoogleIamV1Binding" });
     case 6:
       return S.Array(__S(69, __c8, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
+          auditConfigs: S.optional(__S(67, __c8, 3)),
+          bindings: S.optional(__S(70, __c8, 6)),
           version: S.optional(S.Number),
           etag: S.optional(S.String),
-          bindings: S.optional(__S(66, __c8, 2)),
-          auditConfigs: S.optional(__S(70, __c8, 6)),
         }),
       ).annotate({ identifier: "GoogleIamV1Policy" });
   }
@@ -2840,11 +2840,11 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          labels: S.optional(__S(656, __c82, 0)),
           locationId: S.optional(S.String),
-          displayName: S.optional(S.String),
           metadata: S.optional(__S(584, __c73, 0)),
+          labels: S.optional(__S(656, __c82, 0)),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -2887,11 +2887,11 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          examples: S.optional(__S(600, __c75, 0)),
-          name: S.optional(S.String),
           id: S.optional(S.String),
-          description: S.optional(S.String),
           tags: S.optional(__S(600, __c75, 0)),
+          examples: S.optional(__S(600, __c75, 0)),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "A2ASkill" });
     case 3:
@@ -2900,17 +2900,17 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createTime: S.optional(S.String),
-          name: S.optional(S.String),
           protocols: S.optional(__S(113, __c14, 1)),
           updateTime: S.optional(S.String),
-          uid: S.optional(S.String),
-          description: S.optional(S.String),
-          displayName: S.optional(S.String),
-          location: S.optional(S.String),
           version: S.optional(S.String),
-          card: S.optional(__S(624, __c78, 0)),
-          attributes: S.optional(__S(104, __c13, 0)),
+          displayName: S.optional(S.String),
+          description: S.optional(S.String),
           skills: S.optional(__S(115, __c14, 3)),
+          attributes: S.optional(__S(104, __c13, 0)),
+          uid: S.optional(S.String),
+          location: S.optional(S.String),
+          name: S.optional(S.String),
+          card: S.optional(__S(624, __c78, 0)),
           agentId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Agent" });
@@ -2952,8 +2952,8 @@ function __c16(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.String),
           displayName: S.optional(S.String),
+          email: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContactInfo" });
     case 4:
@@ -2967,25 +2967,25 @@ function __c16(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          developerOwners: S.optional(__S(132, __c16, 4)),
           operatorOwners: S.optional(__S(132, __c16, 4)),
-          businessOwners: S.optional(__S(132, __c16, 4)),
+          developerOwners: S.optional(__S(132, __c16, 4)),
           environment: S.optional(__S(133, __c16, 5)),
           criticality: S.optional(__S(133, __c16, 5)),
+          businessOwners: S.optional(__S(132, __c16, 4)),
         }),
       ).annotate({ identifier: "Attributes" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          uid: S.optional(S.String),
           name: S.optional(S.String),
-          state: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          displayName: S.optional(S.String),
           description: S.optional(S.String),
+          state: S.optional(S.String),
           applicationProperties: S.optional(__S(130, __c16, 2)),
           attributes: S.optional(__S(134, __c16, 6)),
-          updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
-          displayName: S.optional(S.String),
+          uid: S.optional(S.String),
         }),
       ).annotate({ identifier: "AiApplication" });
   }
@@ -3030,13 +3030,13 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
+          description: S.optional(S.String),
+          interfaces: S.optional(__S(617, __c77, 1)),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          endpointId: S.optional(S.String),
-          interfaces: S.optional(__S(617, __c77, 1)),
           attributes: S.optional(__S(104, __c13, 0)),
+          name: S.optional(S.String),
+          endpointId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Endpoint" });
   }
@@ -3063,19 +3063,19 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          readOnlyHint: S.optional(S.Boolean),
           idempotentHint: S.optional(S.Boolean),
-          title: S.optional(S.String),
           openWorldHint: S.optional(S.Boolean),
           destructiveHint: S.optional(S.Boolean),
+          readOnlyHint: S.optional(S.Boolean),
+          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "Annotations" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
           annotations: S.optional(__S(168, __c21, 0)),
           name: S.optional(S.String),
+          description: S.optional(S.String),
           _meta: S.optional(__S(584, __c73, 0)),
         }),
       ).annotate({ identifier: "Tool" });
@@ -3084,14 +3084,14 @@ function __c21(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(104, __c13, 0)),
-          description: S.optional(S.String),
           name: S.optional(S.String),
+          displayName: S.optional(S.String),
+          description: S.optional(S.String),
           updateTime: S.optional(S.String),
           mcpServerId: S.optional(S.String),
+          attributes: S.optional(__S(104, __c13, 0)),
           interfaces: S.optional(__S(617, __c77, 1)),
           createTime: S.optional(S.String),
-          displayName: S.optional(S.String),
           tools: S.optional(__S(170, __c21, 2)),
         }),
       ).annotate({ identifier: "McpServer" });
@@ -3153,8 +3153,8 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lineNumber: S.optional(S.String),
           path: S.optional(S.String),
+          lineNumber: S.optional(S.String),
         }),
       ).annotate({ identifier: "File" });
     case 1:
@@ -3162,15 +3162,15 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          findingClass: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          resource: S.optional(S.String),
-          createTime: S.optional(S.String),
-          uid: S.optional(S.String),
-          severity: S.optional(S.String),
           files: S.optional(__S(201, __c25, 1)),
+          uid: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          findingClass: S.optional(S.String),
           name: S.optional(S.String),
+          resource: S.optional(S.String),
+          severity: S.optional(S.String),
           detail: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Finding" });
   }
@@ -3231,10 +3231,10 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          documentationUri: S.optional(S.String),
-          displayName: S.optional(S.String),
           verifiedPrefix: S.optional(S.String),
+          displayName: S.optional(S.String),
           supportUri: S.optional(S.String),
+          documentationUri: S.optional(S.String),
           name: S.optional(S.String),
           publisherTier: S.optional(S.String),
         }),
@@ -3315,9 +3315,9 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createTime: S.optional(S.String),
-          cryptoKeyName: S.optional(S.String),
-          name: S.optional(S.String),
           updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          cryptoKeyName: S.optional(S.String),
         }),
       ).annotate({ identifier: "SkillEncryptionSpec" });
   }
@@ -3328,9 +3328,9 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(600, __c75, 0).pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(600, __c75, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -3346,8 +3346,8 @@ function __c35(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(281, __c35, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(281, __c35, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -3358,10 +3358,10 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3371,36 +3371,32 @@ function __c36(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListProjectsLocationsAgentsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          agents: S.optional(__S(296, __c37, 0)),
+        }),
+      ).annotate({ identifier: "ListAgentsResponse" });
   }
 }
 function __c37(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          agents: S.optional(__S(304, __c38, 0)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListAgentsResponse" });
+      return S.Array(__S(116, __c14, 4));
   }
 }
 function __c38(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(116, __c14, 4));
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3414,22 +3410,22 @@ function __c39(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          aiApplications: S.optional(__S(313, __c39, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(600, __c75, 0)),
+          aiApplications: S.optional(__S(305, __c38, 1)),
         }),
       ).annotate({ identifier: "ListAiApplicationsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3440,15 +3436,26 @@ function __c40(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsAiApplicationsAgentsRequest" });
   }
 }
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          agents: S.optional(__S(296, __c37, 0)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListAiApplicationAgentsResponse" });
+  }
+}
 function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3457,12 +3464,6 @@ function __c41(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListProjectsLocationsAiApplicationsEndpointsRequest" });
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(152, __c19, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -3472,15 +3473,21 @@ function __c42(j: number): any {
       ).annotate({ identifier: "ListAiApplicationEndpointsResponse" });
   }
 }
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(152, __c19, 0));
+  }
+}
 function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3494,18 +3501,18 @@ function __c43(j: number): any {
 function __c44(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          mcpServers: S.optional(__S(360, __c45, 0)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListAiApplicationMcpServersResponse" });
+      return S.Array(__S(171, __c21, 3));
   }
 }
 function __c45(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(171, __c21, 3));
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          mcpServers: S.optional(__S(352, __c44, 0)),
+        }),
+      ).annotate({ identifier: "ListAiApplicationMcpServersResponse" });
   }
 }
 function __c46(j: number): any {
@@ -3516,9 +3523,9 @@ function __c46(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3544,8 +3551,8 @@ function __c47(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3554,6 +3561,13 @@ function __c47(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListProjectsLocationsEndpointsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          endpoints: S.optional(__S(336, __c42, 0)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListEndpointsResponse" });
   }
 }
 function __c48(j: number): any {
@@ -3563,10 +3577,10 @@ function __c48(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3593,10 +3607,10 @@ function __c49(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3605,6 +3619,13 @@ function __c49(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListProjectsLocationsMcpServersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          mcpServers: S.optional(__S(352, __c44, 0)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListMcpServersResponse" });
   }
 }
 function __c50(j: number): any {
@@ -3613,11 +3634,11 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3632,8 +3653,8 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unreachable: S.optional(__S(600, __c75, 0)),
-          nextPageToken: S.optional(S.String),
           operations: S.optional(__S(401, __c50, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -3644,9 +3665,9 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3672,10 +3693,10 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3689,8 +3710,8 @@ function __c52(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          services: S.optional(__S(417, __c52, 1)),
           nextPageToken: S.optional(S.String),
+          services: S.optional(__S(417, __c52, 1)),
         }),
       ).annotate({ identifier: "ListServicesResponse" });
   }
@@ -3703,9 +3724,9 @@ function __c53(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3736,8 +3757,8 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3752,8 +3773,8 @@ function __c55(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           skillRevisions: S.optional(__S(441, __c55, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSkillRevisionsResponse" });
   }
@@ -3835,8 +3856,8 @@ function __c60(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3853,9 +3874,9 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number),
           searchString: S.optional(S.String),
           pageToken: S.optional(S.String),
-          pageSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchAgentsRequest" });
     case 1:
@@ -3874,13 +3895,6 @@ function __c61(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SearchProjectsLocationsAgentsRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          agents: S.optional(__S(304, __c38, 0)),
-        }),
-      ).annotate({ identifier: "SearchAgentsResponse" });
   }
 }
 function __c62(j: number): any {
@@ -3888,9 +3902,9 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          searchString: S.optional(S.String),
           pageSize: S.optional(S.Number),
           pageToken: S.optional(S.String),
+          searchString: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchMcpServersRequest" });
     case 1:
@@ -3909,13 +3923,6 @@ function __c62(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SearchProjectsLocationsMcpServersRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          mcpServers: S.optional(__S(360, __c45, 0)),
-        }),
-      ).annotate({ identifier: "SearchMcpServersResponse" });
   }
 }
 function __c63(j: number): any {
@@ -3924,12 +3931,12 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          searchString: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          searchType: S.optional(S.String.pipe(T.Query())),
-          searchString: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          searchType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3941,8 +3948,8 @@ function __c63(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          skills: S.optional(__S(432, __c54, 0)),
           nextPageToken: S.optional(S.String),
+          skills: S.optional(__S(432, __c54, 0)),
         }),
       ).annotate({ identifier: "SearchSkillsResponse" });
   }
@@ -4078,8 +4085,8 @@ function __c71(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            bindingId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            bindingId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4102,22 +4109,22 @@ function __c72(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          authProvider: S.optional(S.String),
           continueUri: S.optional(S.String),
           scopes: S.optional(__S(600, __c75, 0)),
-          authProvider: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthProviderBinding" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           source: S.optional(__S(576, __c72, 0)),
-          updateTime: S.optional(S.String),
+          target: S.optional(__S(576, __c72, 0)),
+          displayName: S.optional(S.String),
           description: S.optional(S.String),
           createTime: S.optional(S.String),
-          target: S.optional(__S(576, __c72, 0)),
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
+          updateTime: S.optional(S.String),
           authProviderBinding: S.optional(__S(577, __c72, 1)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Binding" });
   }
@@ -4143,11 +4150,11 @@ function __c74(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(584, __c73, 0)),
-          name: S.optional(S.String),
-          done: S.optional(S.Boolean),
-          error: S.optional(__S(593, __c74, 1)),
           metadata: S.optional(__S(584, __c73, 0)),
+          done: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          response: S.optional(__S(584, __c73, 0)),
+          error: S.optional(__S(593, __c74, 1)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -4166,9 +4173,9 @@ function __c76(j: number): any {
           __S(633, __c79, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             serviceId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4185,8 +4192,8 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          protocolBinding: S.optional(S.String),
           url: S.optional(S.String),
+          protocolBinding: S.optional(S.String),
         }),
       ).annotate({ identifier: "Interface" });
     case 1:
@@ -4201,7 +4208,7 @@ function __c78(j: number): any {
           content: S.optional(__S(584, __c73, 0)),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EndpointSpec" });
+      ).annotate({ identifier: "McpServerSpec" });
   }
 }
 function __c79(j: number): any {
@@ -4212,19 +4219,19 @@ function __c79(j: number): any {
           type: S.optional(S.String),
           content: S.optional(__S(584, __c73, 0)),
         }),
-      ).annotate({ identifier: "AgentSpec" });
+      ).annotate({ identifier: "EndpointSpec" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          mcpServerSpec: S.optional(__S(624, __c78, 0)),
           updateTime: S.optional(S.String),
-          agentSpec: S.optional(__S(632, __c79, 0)),
-          endpointSpec: S.optional(__S(624, __c78, 0)),
-          mcpServerSpec: S.optional(__S(632, __c79, 0)),
-          description: S.optional(S.String),
           name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          createTime: S.optional(S.String),
+          agentSpec: S.optional(__S(624, __c78, 0)),
           interfaces: S.optional(__S(617, __c77, 1)),
+          createTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          description: S.optional(S.String),
+          endpointSpec: S.optional(__S(632, __c79, 0)),
           registryResource: S.optional(S.String),
         }),
       ).annotate({ identifier: "Service" });
@@ -4263,21 +4270,21 @@ function __c81(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          state: S.optional(S.String),
+          type: S.optional(S.String),
           skillId: S.optional(S.String),
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
+          targetState: S.optional(S.String),
+          frontmatter: S.optional(__S(664, __c83, 0)),
+          defaultRevision: S.optional(S.String),
           publisher: S.optional(S.String),
           updateTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          description: S.optional(S.String),
+          initialRevision: S.optional(__S(668, __c83, 4)),
+          createTime: S.optional(S.String),
+          name: S.optional(S.String),
+          state: S.optional(S.String),
           uid: S.optional(S.String),
           scanningConfig: S.optional(__S(648, __c81, 0)),
-          frontmatter: S.optional(__S(664, __c83, 0)),
-          type: S.optional(S.String),
-          targetState: S.optional(S.String),
-          description: S.optional(S.String),
-          defaultRevision: S.optional(S.String),
-          initialRevision: S.optional(__S(668, __c83, 4)),
         }),
       ).annotate({ identifier: "Skill" });
   }
@@ -4293,29 +4300,29 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          license: S.optional(S.String),
           metadata: S.optional(__S(656, __c82, 0)),
+          name: S.optional(S.String),
           compatibility: S.optional(S.String),
           description: S.optional(S.String),
-          name: S.optional(S.String),
-          license: S.optional(S.String),
         }),
       ).annotate({ identifier: "Frontmatter" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          findings: S.optional(__S(600, __c75, 0)),
+          errorMessage: S.optional(S.String),
+          scanTime: S.optional(S.String),
+          scanState: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ScanResult" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           uri: S.optional(S.String),
           generation: S.optional(S.String),
         }),
       ).annotate({ identifier: "GcsSource" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          errorMessage: S.optional(S.String),
-          findings: S.optional(__S(600, __c75, 0)),
-          scanState: S.optional(S.String),
-          scanTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ScanResult" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4325,16 +4332,16 @@ function __c83(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          gcsSource: S.optional(__S(665, __c83, 1)),
-          createTime: S.optional(S.String),
-          frontmatter: S.optional(__S(664, __c83, 0)),
-          uid: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          scanResult: S.optional(__S(665, __c83, 1)),
           state: S.optional(S.String),
           sha256Hash: S.optional(S.String),
-          scanResult: S.optional(__S(666, __c83, 2)),
-          archiveUploadSource: S.optional(__S(667, __c83, 3)),
+          frontmatter: S.optional(__S(664, __c83, 0)),
           name: S.optional(S.String),
+          gcsSource: S.optional(__S(666, __c83, 2)),
+          archiveUploadSource: S.optional(__S(667, __c83, 3)),
+          uid: S.optional(S.String),
+          createTime: S.optional(S.String),
+          sizeBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "SkillRevision" });
   }
@@ -4347,9 +4354,9 @@ function __c84(j: number): any {
           __S(668, __c83, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             skillRevisionId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({

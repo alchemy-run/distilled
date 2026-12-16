@@ -289,7 +289,7 @@ export interface CreateProjectRequestEnvironmentVariablesItem {
 /** Collection of ENV Variables the Project will use */
 export type CreateProjectRequestEnvironmentVariablesList =
   Array<CreateProjectRequestEnvironmentVariablesItem>;
-/** The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework. */
+/** The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the "Other" preset and Vercel does not detect the framework. */
 export type CreateProjectRequestFramework =
   | "container"
   | "blitzjs"
@@ -376,7 +376,7 @@ export type CreateProjectRequestGitRepositoryType =
   | "entire";
 /** The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed */
 export interface CreateProjectRequestGitRepository {
-  /** The name of the git repository. For example: \"vercel/next.js\" */
+  /** The name of the git repository. For example: "vercel/next.js" */
   repo: string;
   /** The Git Provider of the repository */
   type: CreateProjectRequestGitRepositoryType | (string & {});
@@ -386,7 +386,7 @@ export type CreateProjectRequestSsoProtectionDeploymentType =
   | "preview"
   | "prod_deployment_urls_and_all_previews"
   | "all_except_custom_domains";
-/** The Vercel Auth setting for the project (historically named \"SSO Protection\") */
+/** The Vercel Auth setting for the project (historically named "SSO Protection") */
 export interface CreateProjectRequestSsoProtection {
   deploymentType: CreateProjectRequestSsoProtectionDeploymentType | (string & {});
 }
@@ -539,7 +539,7 @@ export interface CreateProjectRequest {
   expiration?: CreateProjectRequestExpiration | undefined;
   /** Specifies whether preview deployments are disabled for this project. */
   previewDeploymentsDisabled?: boolean | null | undefined;
-  /** Custom domain suffix for preview deployments. Takes precedence over team-level suffix. Must be a domain owned by the team. */
+  /** Custom Domain Suffix (formerly Preview Deployment Suffix) for preview deployments of this project. Takes precedence over the team-level suffix. Must be a domain owned by the team. */
   previewDeploymentSuffix?: string | null | undefined;
   /** The build command for this project. When `null` is used this value will be automatically detected */
   buildCommand?: string | null | undefined;
@@ -548,7 +548,7 @@ export interface CreateProjectRequest {
   devCommand?: string | null | undefined;
   /** Collection of ENV Variables the Project will use */
   environmentVariables?: CreateProjectRequestEnvironmentVariablesList | undefined;
-  /** The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework. */
+  /** The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the "Other" preset and Vercel does not detect the framework. */
   framework?: CreateProjectRequestFramework | (string & {}) | undefined;
   /** The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed */
   gitRepository?: CreateProjectRequestGitRepository | undefined;
@@ -558,7 +558,7 @@ export interface CreateProjectRequest {
   name: string;
   /** Opts-out of the message prompting a CLI user to connect a Git repository in `vercel link`. */
   skipGitConnectDuringLink?: boolean | undefined;
-  /** The Vercel Auth setting for the project (historically named \"SSO Protection\") */
+  /** The Vercel Auth setting for the project (historically named "SSO Protection") */
   ssoProtection?: CreateProjectRequestSsoProtection | null | undefined;
   /** Specifies the default region and failover regions for sandboxes created in the project */
   sandbox?: CreateProjectRequestSandbox | undefined;
@@ -637,6 +637,7 @@ export interface CreateProjectResponseAliasItemDeploymentOidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -1581,6 +1582,7 @@ export interface CreateProjectResponseLatestDeploymentsItemOidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -3864,6 +3866,7 @@ export interface CreateProjectResponseTargetsValueOidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -4724,6 +4727,7 @@ export interface DeleteProjectAvatarResponseAliasItemDeploymentOidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -5632,6 +5636,7 @@ export interface DeleteProjectAvatarResponseLatestDeploymentsItemOidcTokenClaims
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -7998,6 +8003,7 @@ export interface DeleteProjectAvatarResponseTargetsValueOidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -8560,7 +8566,7 @@ export interface FilterProjectEnvsRequest {
   idOrName: string;
   /** If defined, the git branch of the environment variable to filter the results (must have target=preview) */
   gitBranch?: string | undefined;
-  /** If true, the environment variable value will be decrypted */
+  /** Deprecated. Use `GET /v1/projects/{idOrName}/env/{id}` to read the decrypted value of one `encrypted` variable. API v9 and later ignore `decrypt`: values of `encrypted` variables stay encrypted, and the `decrypted` field is `false`. */
   decrypt?: boolean | undefined;
   /** The source that is calling the endpoint. */
   source?: string | undefined;
@@ -9161,6 +9167,7 @@ export interface GetProjectResponseAliasItemDeploymentOidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -10035,6 +10042,7 @@ export interface GetProjectResponseLatestDeploymentsItemOidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -12251,6 +12259,7 @@ export interface GetProjectResponseTargetsValueOidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -13219,6 +13228,8 @@ export interface GetProjectsRequest {
   limit?: string | undefined;
   /** Search projects by the name field */
   search?: string | undefined;
+  /** Filter results by project IDs. Accepts up to 100 comma-separated IDs. Without `limit`, returns every requested project. */
+  ids?: string | undefined;
   /** Filter results by repo. Also used for project count */
   repo?: string | undefined;
   /** Filter results by Repository ID. */
@@ -13239,7 +13250,7 @@ export interface GetProjectsRequest {
     | undefined;
   /** Filter results by projects with Static IPs enabled */
   staticIpsEnabled?: GetProjectsRequestStaticIpsEnabled | (string & {}) | undefined;
-  /** Filter results by effective build machine types. Accepts comma-separated values. Use \"elastic\" for projects with elastic selection and \"default\" for projects without a build machine type set. */
+  /** Filter results by effective build machine types. Accepts comma-separated values. Use "elastic" for projects with elastic selection and "default" for projects without a build machine type set. */
   buildMachineTypes?: string | undefined;
   /** Filter results by build queue configuration. SKIP_NAMESPACE_QUEUE includes projects without a configuration set. */
   buildQueueConfiguration?: GetProjectsRequestBuildQueueConfiguration | (string & {}) | undefined;
@@ -13303,6 +13314,7 @@ export interface GetProjectsResponseBodyCase0ItemAliasItemDeploymentOidcTokenCla
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -13825,6 +13837,7 @@ export interface GetProjectsResponseBodyCase0ItemLatestDeploymentsItemOidcTokenC
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -14703,6 +14716,7 @@ export interface GetProjectsResponseBodyCase0ItemTargetsValueOidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -15022,6 +15036,7 @@ export interface GetProjectsResponseBodyCase1ProjectsItemAliasItemDeploymentOidc
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -15572,6 +15587,7 @@ export interface GetProjectsResponseBodyCase1ProjectsItemLatestDeploymentsItemOi
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -16498,6 +16514,7 @@ export interface GetProjectsResponseBodyCase1ProjectsItemTargetsValueOidcTokenCl
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -16834,6 +16851,7 @@ export interface GetProjectsResponseBodyCase2ProjectsItemAliasItemDeploymentOidc
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -17823,6 +17841,7 @@ export interface GetProjectsResponseBodyCase2ProjectsItemLatestDeploymentsItemOi
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -20650,6 +20669,7 @@ export interface GetProjectsResponseBodyCase2ProjectsItemTargetsValueOidcTokenCl
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -21861,6 +21881,7 @@ export interface UpdateMicrofrontendsResponseAliasItemDeploymentOidcTokenClaims 
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -22774,6 +22795,7 @@ export interface UpdateMicrofrontendsResponseLatestDeploymentsItemOidcTokenClaim
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -25169,6 +25191,7 @@ export interface UpdateMicrofrontendsResponseTargetsValueOidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -25535,7 +25558,7 @@ export interface UpdateMicrofrontendsResponse {
   vercelFlags?: CreateProjectResponseVercelFlags | undefined;
   webAnalytics?: CreateProjectResponseWebAnalytics | undefined;
 }
-/** The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework. */
+/** The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the "Other" preset and Vercel does not detect the framework. */
 export type UpdateProjectRequestFramework =
   | "container"
   | "blitzjs"
@@ -26090,7 +26113,7 @@ export interface UpdateProjectRequest {
   /** The dev command for this project. When `null` is used this value will be automatically detected */
   devCommand?: string | null | undefined;
   directoryListing?: boolean | undefined;
-  /** The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework. */
+  /** The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the "Other" preset and Vercel does not detect the framework. */
   framework?: UpdateProjectRequestFramework | (string & {}) | null | undefined;
   /** Specifies whether PRs from Git forks should require a team member's authorization before it can be deployed */
   gitForkProtection?: boolean | undefined;
@@ -26107,7 +26130,7 @@ export interface UpdateProjectRequest {
   outputDirectory?: string | null | undefined;
   /** Specifies whether preview deployments are disabled for this project. */
   previewDeploymentsDisabled?: boolean | null | undefined;
-  /** Custom domain suffix for preview deployments. Takes precedence over team-level suffix. Must be a domain owned by the team. */
+  /** Custom Domain Suffix (formerly Preview Deployment Suffix) for preview deployments of this project. Takes precedence over the team-level suffix. Must be a domain owned by the team. */
   previewDeploymentSuffix?: string | null | undefined;
   /** Specifies resource override configuration for the project */
   resourceConfig?: UpdateProjectRequestResourceConfig | undefined;
@@ -26119,9 +26142,9 @@ export interface UpdateProjectRequest {
   serverlessFunctionRegion?: string | null | undefined;
   /** Specifies whether Zero Config Failover is enabled for this project. */
   serverlessFunctionZeroConfigFailover?: boolean | undefined;
-  /** Deployments created before this absolute datetime have Skew Protection disabled. Value is in milliseconds since epoch to match \"createdAt\" fields. */
+  /** Deployments created before this absolute datetime have Skew Protection disabled. Value is in milliseconds since epoch to match "createdAt" fields. */
   skewProtectionBoundaryAt?: number | undefined;
-  /** Deployments created before this rolling window have Skew Protection disabled. Value is in seconds to match \"revalidate\" fields. */
+  /** Deployments created before this rolling window have Skew Protection disabled. Value is in seconds to match "revalidate" fields. */
   skewProtectionMaxAge?: number | undefined;
   /** Cross-site domains allowed to fetch skew-protected assets (hostnames, optionally with leading wildcard like *.example.com). */
   skewProtectionAllowedDomains?: UpdateProjectRequestSkewProtectionAllowedDomainsList | undefined;
@@ -26215,6 +26238,7 @@ export interface UpdateProjectResponseAliasItemDeploymentOidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -27086,6 +27110,7 @@ export interface UpdateProjectResponseLatestDeploymentsItemOidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -29337,6 +29362,7 @@ export interface UpdateProjectResponseTargetsValueOidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -29873,6 +29899,7 @@ export interface UploadProjectAvatarResponseAliasItemDeploymentOidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -30781,6 +30808,7 @@ export interface UploadProjectAvatarResponseLatestDeploymentsItemOidcTokenClaims
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -33147,6 +33175,7 @@ export interface UploadProjectAvatarResponseTargetsValueOidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -35443,6 +35472,7 @@ function __c15(j: number): any {
           gitForkProtection: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(S.String.pipe(T.Query())),
           repo: S.optional(S.String.pipe(T.Query())),
           repoId: S.optional(S.String.pipe(T.Query())),
           repoUrl: S.optional(S.String.pipe(T.Query())),
@@ -38260,6 +38290,7 @@ function __c45(j: number): any {
           plan: S.optional(S.String),
           project: S.String,
           project_id: S.String,
+          project_tier: S.optional(S.String),
           scope: S.String,
           sub: S.String,
         }),

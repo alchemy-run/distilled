@@ -650,7 +650,6 @@ export interface BuyCreditsResponseBodyCase1PurchaseIntentProvider {
 }
 /** The status of the Purchase Intent. */
 export type BuyCreditsResponseBodyCase1PurchaseIntentStatus = "failed" | "pending" | "succeeded";
-/** The created purchase intent */
 export interface BuyCreditsResponseBodyCase1PurchaseIntent {
   configuration: BuyCreditsResponseBodyCase1PurchaseIntentConfiguration;
   /** The datetime when the Purchase Intent was created. */
@@ -684,7 +683,6 @@ export interface BuyCreditsResponseBodyCase1PurchaseIntent {
   updatedAt: string;
 }
 export interface BuyCreditsResponseBodyCase1 {
-  /** The created purchase intent */
   purchaseIntent: BuyCreditsResponseBodyCase1PurchaseIntent;
 }
 export interface BuyCreditsResponseBodyCase2OrbSubscriptionIntentConfigurationCase0Options {

@@ -609,7 +609,7 @@ export interface UsageBucket {
   storage_byte_sec: number;
   /** Metered S3 DELETE and multi-object delete requests. A batch counts once. */
   storage_delete_requests: number;
-  /** Response payload bytes returned by the storage gateway, including ranged reads. */
+  /** Response payload bytes returned by the storage gateway, including ranged reads. Managed storage egress is free. */
   storage_egress_bytes: number;
   /** Request payload bytes sent through the storage gateway, excluding HTTP and checksum framing. */
   storage_ingress_bytes: number;
@@ -1128,6 +1128,7 @@ export type ChangeFileModeError =
   | SpritesNotEnabled
   | Forbidden
   | NotFound
+  | Conflict
   | SpritesOpError;
 /** Change File Mode Change file or directory permissions. */
 export const changeFileMode: API.OperationMethod<
@@ -1138,7 +1139,7 @@ export const changeFileMode: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<ChangeFileModeRequest>,
   output: __S(11, __c1, 3) as any as S.Schema<ChmodResponse>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1151,6 +1152,7 @@ export type ChangeFileOwnerError =
   | SpritesNotEnabled
   | Forbidden
   | NotFound
+  | Conflict
   | SpritesOpError;
 /** Change File Owner Change file or directory ownership. */
 export const changeFileOwner: API.OperationMethod<
@@ -1161,7 +1163,7 @@ export const changeFileOwner: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(113, __c14, 1) as any as S.Schema<ChangeFileOwnerRequest>,
   output: __S(116, __c14, 4) as any as S.Schema<ChownResponse>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1169,7 +1171,13 @@ export const changeFileOwner: API.OperationMethod<
   span: "ChangeFileOwner",
 }));
 
-export type CopyFileError = BadRequest | SpritesNotEnabled | Forbidden | NotFound | SpritesOpError;
+export type CopyFileError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | Conflict
+  | SpritesOpError;
 /** Copy File or Directory Copy a file or directory. */
 export const copyFile: API.OperationMethod<
   CopyFileRequest,
@@ -1179,7 +1187,7 @@ export const copyFile: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(232, __c29, 0) as any as S.Schema<CopyFileRequest>,
   output: __S(234, __c29, 2) as any as S.Schema<CopyResponse>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1308,6 +1316,7 @@ export type DeleteFileError =
   | SpritesNotEnabled
   | Forbidden
   | NotFound
+  | Conflict
   | SpritesOpError;
 /** Delete File or Directory Delete a file or directory. */
 export const deleteFile: API.OperationMethod<
@@ -1318,7 +1327,7 @@ export const deleteFile: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(536, __c67, 0) as any as S.Schema<DeleteFileRequest>,
   output: __S(537, __c67, 1) as any as S.Schema<DeleteResponse>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1354,6 +1363,7 @@ export type DeletePrivilegesPolicyError =
   | SpritesNotEnabled
   | Forbidden
   | NotFound
+  | Conflict
   | SpritesOpError;
 /** Delete Privileges Policy Remove privileges policy to revert to default (unrestricted) behavior. */
 export const deletePrivilegesPolicy: API.OperationMethod<
@@ -1364,7 +1374,7 @@ export const deletePrivilegesPolicy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<DeletePrivilegesPolicyRequest>,
   output: __S(528, __c66, 0) as any as S.Schema<DeletePrivilegesPolicyResponse>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1377,6 +1387,7 @@ export type DeleteResourcesPolicyError =
   | SpritesNotEnabled
   | Forbidden
   | NotFound
+  | Conflict
   | SpritesOpError;
 /** Delete Resources Policy Remove resources policy to revert to default behavior. */
 export const deleteResourcesPolicy: API.OperationMethod<
@@ -1387,7 +1398,7 @@ export const deleteResourcesPolicy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<DeleteResourcesPolicyRequest>,
   output: __S(528, __c66, 0) as any as S.Schema<DeleteResourcesPolicyResponse>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1585,6 +1596,7 @@ export type GetPrivilegesPolicyError =
   | SpritesNotEnabled
   | Forbidden
   | NotFound
+  | Conflict
   | SpritesOpError;
 /** Get Privileges Policy Get the current privileges policy configuration (capability and device restrictions). */
 export const getPrivilegesPolicy: API.OperationMethod<
@@ -1595,7 +1607,7 @@ export const getPrivilegesPolicy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c16, 0) as any as S.Schema<GetPrivilegesPolicyRequest>,
   output: __S(129, __c16, 1) as any as S.Schema<PrivilegesPolicyDoc>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1608,6 +1620,7 @@ export type GetResourcesPolicyError =
   | SpritesNotEnabled
   | Forbidden
   | NotFound
+  | Conflict
   | SpritesOpError;
 /** Get Resources Policy Get the current resources policy configuration (memory limits). */
 export const getResourcesPolicy: API.OperationMethod<
@@ -1618,7 +1631,7 @@ export const getResourcesPolicy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(136, __c17, 0) as any as S.Schema<GetResourcesPolicyRequest>,
   output: __S(137, __c17, 1) as any as S.Schema<ResourcesPolicyDoc>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1788,6 +1801,7 @@ export type ListDirectoryError =
   | SpritesNotEnabled
   | Forbidden
   | NotFound
+  | Conflict
   | SpritesOpError;
 /** List Directory List directory contents. */
 export const listDirectory: API.OperationMethod<
@@ -1798,7 +1812,7 @@ export const listDirectory: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(248, __c31, 0) as any as S.Schema<ListDirectoryRequest>,
   output: __S(251, __c31, 3) as any as S.Schema<ListResponse>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -2016,7 +2030,13 @@ export const putService: API.OperationMethod<
   span: "PutService",
 }));
 
-export type ReadFileError = BadRequest | SpritesNotEnabled | Forbidden | NotFound | SpritesOpError;
+export type ReadFileError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | Conflict
+  | SpritesOpError;
 /** Read File Read file contents from the sprite filesystem. Returns raw file bytes. */
 export const readFile: API.OperationMethod<
   ReadFileRequest,
@@ -2026,7 +2046,7 @@ export const readFile: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(344, __c43, 0) as any as S.Schema<ReadFileRequest>,
   output: __S(528, __c66, 0) as any as S.Schema<ReadFileResponse>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -2039,6 +2059,7 @@ export type RenameFileError =
   | SpritesNotEnabled
   | Forbidden
   | NotFound
+  | Conflict
   | SpritesOpError;
 /** Rename File or Directory Rename or move a file or directory. */
 export const renameFile: API.OperationMethod<
@@ -2049,7 +2070,7 @@ export const renameFile: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c44, 0) as any as S.Schema<RenameFileRequest>,
   output: __S(240, __c30, 0) as any as S.Schema<RenameResponse>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -2132,6 +2153,7 @@ export type SetPrivilegesPolicyError =
   | SpritesNotEnabled
   | Forbidden
   | NotFound
+  | Conflict
   | SpritesOpError;
 /** Set Privileges Policy Update the privileges policy configuration to restrict capabilities or devices. */
 export const setPrivilegesPolicy: API.OperationMethod<
@@ -2142,7 +2164,7 @@ export const setPrivilegesPolicy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c48, 0) as any as S.Schema<SetPrivilegesPolicyRequest>,
   output: __S(528, __c66, 0) as any as S.Schema<SetPrivilegesPolicyResponse>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -2155,6 +2177,7 @@ export type SetResourcesPolicyError =
   | SpritesNotEnabled
   | Forbidden
   | NotFound
+  | Conflict
   | SpritesOpError;
 /** Set Resources Policy Update the resources policy configuration to set memory limits. */
 export const setResourcesPolicy: API.OperationMethod<
@@ -2165,7 +2188,7 @@ export const setResourcesPolicy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(392, __c49, 0) as any as S.Schema<SetResourcesPolicyRequest>,
   output: __S(528, __c66, 0) as any as S.Schema<SetResourcesPolicyResponse>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,

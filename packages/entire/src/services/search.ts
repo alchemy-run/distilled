@@ -40,7 +40,7 @@ export type BlameRunCheckpointIdsList = Array<string>;
 export interface BlameRun {
   start_line: number;
   end_line: number;
-  /** 40-character hex commit SHA */
+  /** Full hex commit id. 40 characters in a SHA-1 repository, 64 in a SHA-256 one. */
   sha: string;
   author: string;
   timestamp: number;

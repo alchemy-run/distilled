@@ -1242,6 +1242,7 @@ export interface DescribeCloudAppInfoResponse {
 }
 export interface CloudAppFilter {
   ServiceNameList?: StringList | undefined;
+  DeployTypes?: StringList | undefined;
 }
 export interface DescribeCloudAppListRequest {
   EnvId: string;
@@ -1518,6 +1519,11 @@ export interface DescribeCreditsUsageDetailResponse {
   Usages?: EnvPkgCreditsUsageList | undefined;
   RequestId?: string | undefined;
 }
+export interface CurveResource {
+  ResourceID?: string | undefined;
+  SubresourceID?: string | undefined;
+}
+export type CurveResourceList = Array<CurveResource>;
 export interface DescribeCurveDataRequest {
   EnvId: string;
   MetricName: string;
@@ -1528,11 +1534,19 @@ export interface DescribeCurveDataRequest {
   SubresourceID?: string | undefined;
   ThirdResource?: string | undefined;
   Period?: number | undefined;
+  Resources?: CurveResourceList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
 export type LongList = Array<number>;
 export type DoubleList = Array<number>;
+export interface CurveDataItem {
+  ResourceID?: string | undefined;
+  SubresourceID?: string | undefined;
+  Values?: DoubleList | undefined;
+  Time?: LongList | undefined;
+}
+export type CurveDataItemList = Array<CurveDataItem>;
 export interface DescribeCurveDataResponse {
   StartTime?: string | undefined;
   EndTime?: string | undefined;
@@ -1542,6 +1556,7 @@ export interface DescribeCurveDataResponse {
   Time?: LongList | undefined;
   NewValues?: DoubleList | undefined;
   Statistics?: string | undefined;
+  CurveDataList?: CurveDataItemList | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeCustomAuthProviderRequest {
@@ -4303,8 +4318,8 @@ export const describeCurveData: API.OperationMethod<
   DescribeCurveDataError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<DescribeCurveDataRequest>,
-  output: __S(4130, __c129, 2) as any as S.Schema<DescribeCurveDataResponse>,
+  input: __S(4130, __c129, 2) as any as S.Schema<DescribeCurveDataRequest>,
+  output: __S(4134, __c129, 6) as any as S.Schema<DescribeCurveDataResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8654,6 +8669,7 @@ function __c117(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ServiceNameList: S.optional(__S(4288, __c134, 0)),
+          DeployTypes: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "CloudAppFilter" });
     case 1:
@@ -9119,6 +9135,15 @@ function __c129(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ResourceID: S.optional(S.String),
+          SubresourceID: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CurveResource" });
+    case 1:
+      return S.Array(__S(4128, __c129, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           EnvId: S.String,
           MetricName: S.String,
           StartTime: S.String,
@@ -9128,22 +9153,35 @@ function __c129(j: number): any {
           SubresourceID: S.optional(S.String),
           ThirdResource: S.optional(S.String),
           Period: S.optional(S.Number),
+          Resources: S.optional(__S(4129, __c129, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tcb", version: "2018-06-08", action: "DescribeCurveData" })),
       ).annotate({ identifier: "DescribeCurveDataRequest" });
-    case 1:
+    case 3:
       return S.Array(S.Number);
-    case 2:
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          ResourceID: S.optional(S.String),
+          SubresourceID: S.optional(S.String),
+          Values: S.optional(__S(4131, __c129, 3)),
+          Time: S.optional(__S(4131, __c129, 3)),
+        }),
+      ).annotate({ identifier: "CurveDataItem" });
+    case 5:
+      return S.Array(__S(4132, __c129, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           StartTime: S.optional(S.String),
           EndTime: S.optional(S.String),
           MetricName: S.optional(S.String),
           Period: S.optional(S.Number),
-          Values: S.optional(__S(4129, __c129, 1)),
-          Time: S.optional(__S(4129, __c129, 1)),
-          NewValues: S.optional(__S(4129, __c129, 1)),
+          Values: S.optional(__S(4131, __c129, 3)),
+          Time: S.optional(__S(4131, __c129, 3)),
+          NewValues: S.optional(__S(4131, __c129, 3)),
           Statistics: S.optional(S.String),
+          CurveDataList: S.optional(__S(4133, __c129, 5)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCurveDataResponse" });

@@ -154,12 +154,12 @@ export interface ContentAdsSettings {
 }
 /** Representation of an ad unit. An ad unit represents a saved ad unit with a specific set of ad settings that have been customized within an account. */
 export interface AdUnit {
-  /** Output only. Unique ID of the ad unit as used in the `AD_UNIT_ID` reporting dimension. */
-  reportingDimensionId?: string | undefined;
   /** Required. Display name of the ad unit, as provided when the ad unit was created. */
   displayName?: string | undefined;
   /** Required. State of the ad unit. */
   state?: AdUnitStateEnum | (string & {}) | undefined;
+  /** Output only. Unique ID of the ad unit as used in the `AD_UNIT_ID` reporting dimension. */
+  reportingDimensionId?: string | undefined;
   /** Output only. Resource name of the ad unit. Format: accounts/{account}/adclients/{adclient}/adunits/{adunit} */
   name?: string | undefined;
   /** Required. Settings specific to content ads (AFC). */
@@ -173,14 +173,14 @@ export interface CreateAccountsAdclientsAdunitsRequest extends AdUnit {
 }
 /** Representation of a custom channel. */
 export interface CustomChannel {
-  /** Whether the custom channel is active and collecting data. See https://support.google.com/adsense/answer/10077192. */
-  active?: boolean | undefined;
   /** Output only. Resource name of the custom channel. Format: accounts/{account}/adclients/{adclient}/customchannels/{customchannel} */
   name?: string | undefined;
   /** Required. Display name of the custom channel. */
   displayName?: string | undefined;
   /** Output only. Unique ID of the custom channel as used in the `CUSTOM_CHANNEL_ID` reporting dimension. */
   reportingDimensionId?: string | undefined;
+  /** Whether the custom channel is active and collecting data. See https://support.google.com/adsense/answer/10077192. */
+  active?: boolean | undefined;
 }
 export interface CreateAccountsAdclientsCustomchannelsRequest extends CustomChannel {
   /** Selector specifying which fields to include in a partial response. */
@@ -196,6 +196,51 @@ export interface DeleteAccountsAdclientsCustomchannelsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
+export type GenerateAccountsReportsReportingTimeZoneEnum =
+  | "REPORTING_TIME_ZONE_UNSPECIFIED"
+  | "ACCOUNT_TIME_ZONE"
+  | "GOOGLE_TIME_ZONE";
+export type GenerateAccountsReportsMetricsEnum =
+  | "METRIC_UNSPECIFIED"
+  | "PAGE_VIEWS"
+  | "AD_REQUESTS"
+  | "MATCHED_AD_REQUESTS"
+  | "TOTAL_IMPRESSIONS"
+  | "IMPRESSIONS"
+  | "INDIVIDUAL_AD_IMPRESSIONS"
+  | "CLICKS"
+  | "PAGE_VIEWS_SPAM_RATIO"
+  | "AD_REQUESTS_SPAM_RATIO"
+  | "MATCHED_AD_REQUESTS_SPAM_RATIO"
+  | "IMPRESSIONS_SPAM_RATIO"
+  | "INDIVIDUAL_AD_IMPRESSIONS_SPAM_RATIO"
+  | "CLICKS_SPAM_RATIO"
+  | "AD_REQUESTS_COVERAGE"
+  | "PAGE_VIEWS_CTR"
+  | "AD_REQUESTS_CTR"
+  | "MATCHED_AD_REQUESTS_CTR"
+  | "IMPRESSIONS_CTR"
+  | "INDIVIDUAL_AD_IMPRESSIONS_CTR"
+  | "ACTIVE_VIEW_MEASURABILITY"
+  | "ACTIVE_VIEW_VIEWABILITY"
+  | "ACTIVE_VIEW_TIME"
+  | "ESTIMATED_EARNINGS"
+  | "PAGE_VIEWS_RPM"
+  | "AD_REQUESTS_RPM"
+  | "MATCHED_AD_REQUESTS_RPM"
+  | "IMPRESSIONS_RPM"
+  | "INDIVIDUAL_AD_IMPRESSIONS_RPM"
+  | "COST_PER_CLICK"
+  | "ADS_PER_IMPRESSION"
+  | "TOTAL_EARNINGS"
+  | "WEBSEARCH_RESULT_PAGES"
+  | "FUNNEL_REQUESTS"
+  | "FUNNEL_IMPRESSIONS"
+  | "FUNNEL_CLICKS"
+  | "FUNNEL_RPM";
+export type GenerateAccountsReportsMetricsEnumList = Array<
+  GenerateAccountsReportsMetricsEnum | (string & {})
+>;
 export type GenerateAccountsReportsDimensionsEnum =
   | "DIMENSION_UNSPECIFIED"
   | "DATE"
@@ -258,47 +303,6 @@ export type GenerateAccountsReportsDimensionsEnumList = Array<
   GenerateAccountsReportsDimensionsEnum | (string & {})
 >;
 export type StringList = Array<string>;
-export type GenerateAccountsReportsMetricsEnum =
-  | "METRIC_UNSPECIFIED"
-  | "PAGE_VIEWS"
-  | "AD_REQUESTS"
-  | "MATCHED_AD_REQUESTS"
-  | "TOTAL_IMPRESSIONS"
-  | "IMPRESSIONS"
-  | "INDIVIDUAL_AD_IMPRESSIONS"
-  | "CLICKS"
-  | "PAGE_VIEWS_SPAM_RATIO"
-  | "AD_REQUESTS_SPAM_RATIO"
-  | "MATCHED_AD_REQUESTS_SPAM_RATIO"
-  | "IMPRESSIONS_SPAM_RATIO"
-  | "INDIVIDUAL_AD_IMPRESSIONS_SPAM_RATIO"
-  | "CLICKS_SPAM_RATIO"
-  | "AD_REQUESTS_COVERAGE"
-  | "PAGE_VIEWS_CTR"
-  | "AD_REQUESTS_CTR"
-  | "MATCHED_AD_REQUESTS_CTR"
-  | "IMPRESSIONS_CTR"
-  | "INDIVIDUAL_AD_IMPRESSIONS_CTR"
-  | "ACTIVE_VIEW_MEASURABILITY"
-  | "ACTIVE_VIEW_VIEWABILITY"
-  | "ACTIVE_VIEW_TIME"
-  | "ESTIMATED_EARNINGS"
-  | "PAGE_VIEWS_RPM"
-  | "AD_REQUESTS_RPM"
-  | "MATCHED_AD_REQUESTS_RPM"
-  | "IMPRESSIONS_RPM"
-  | "INDIVIDUAL_AD_IMPRESSIONS_RPM"
-  | "COST_PER_CLICK"
-  | "ADS_PER_IMPRESSION"
-  | "TOTAL_EARNINGS"
-  | "WEBSEARCH_RESULT_PAGES"
-  | "FUNNEL_REQUESTS"
-  | "FUNNEL_IMPRESSIONS"
-  | "FUNNEL_CLICKS"
-  | "FUNNEL_RPM";
-export type GenerateAccountsReportsMetricsEnumList = Array<
-  GenerateAccountsReportsMetricsEnum | (string & {})
->;
 export type GenerateAccountsReportsDateRangeEnum =
   | "REPORTING_DATE_RANGE_UNSPECIFIED"
   | "CUSTOM"
@@ -308,45 +312,41 @@ export type GenerateAccountsReportsDateRangeEnum =
   | "YEAR_TO_DATE"
   | "LAST_7_DAYS"
   | "LAST_30_DAYS";
-export type GenerateAccountsReportsReportingTimeZoneEnum =
-  | "REPORTING_TIME_ZONE_UNSPECIFIED"
-  | "ACCOUNT_TIME_ZONE"
-  | "GOOGLE_TIME_ZONE";
 export interface GenerateAccountsReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of rows of report data to return. Reports producing more rows than the requested limit will be truncated. If unset, this defaults to 100,000 rows for `Reports.GenerateReport` and 1,000,000 rows for `Reports.GenerateCsvReport`, which are also the maximum values permitted here. Report truncation can be identified (for `Reports.GenerateReport` only) by comparing the number of rows returned to the value returned in `total_matched_rows`. */
-  limit?: number | undefined;
-  /** Dimensions to base the report on. */
-  dimensions?: GenerateAccountsReportsDimensionsEnumList | undefined;
+  /** Timezone in which to generate the report. If unspecified, this defaults to the account timezone. For more information, see [changing the time zone of your reports](https://support.google.com/adsense/answer/9830725). */
+  reportingTimeZone?: GenerateAccountsReportsReportingTimeZoneEnum | (string & {}) | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  "endDate.month"?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  "startDate.day"?: number | undefined;
+  /** Required. The account which owns the collection of reports. Format: accounts/{account} */
+  account: string;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
   "startDate.year"?: number | undefined;
-  /** A list of [filters](/adsense/management/reporting/filtering) to apply to the report. All provided filters must match in order for the data to be included in the report. */
-  filters?: StringList | undefined;
+  /** Required. Reporting metrics. */
+  metrics?: GenerateAccountsReportsMetricsEnumList | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  "endDate.day"?: number | undefined;
+  /** The [ISO-4217 currency code](https://en.wikipedia.org/wiki/ISO_4217) to use when reporting on monetary metrics. Defaults to the account's currency if not set. */
+  currencyCode?: string | undefined;
+  /** Dimensions to base the report on. */
+  dimensions?: GenerateAccountsReportsDimensionsEnumList | undefined;
   /** The name of a dimension or metric to sort the resulting report on, can be prefixed with "+" to sort ascending or "-" to sort descending. If no prefix is specified, the column is sorted ascending. */
   orderBy?: StringList | undefined;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
   "endDate.year"?: number | undefined;
-  /** Required. Reporting metrics. */
-  metrics?: GenerateAccountsReportsMetricsEnumList | undefined;
-  /** Date range of the report, if unset the range will be considered CUSTOM. */
-  dateRange?: GenerateAccountsReportsDateRangeEnum | (string & {}) | undefined;
-  /** Timezone in which to generate the report. If unspecified, this defaults to the account timezone. For more information, see [changing the time zone of your reports](https://support.google.com/adsense/answer/9830725). */
-  reportingTimeZone?: GenerateAccountsReportsReportingTimeZoneEnum | (string & {}) | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  "endDate.day"?: number | undefined;
-  /** The language to use for translating report output. If unspecified, this defaults to English ("en"). If the given language is not supported, report output will be returned in English. The language is specified as an [IETF BCP-47 language code](https://en.wikipedia.org/wiki/IETF_language_tag). */
-  languageCode?: string | undefined;
-  /** The [ISO-4217 currency code](https://en.wikipedia.org/wiki/ISO_4217) to use when reporting on monetary metrics. Defaults to the account's currency if not set. */
-  currencyCode?: string | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  "startDate.day"?: number | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
   "startDate.month"?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  "endDate.month"?: number | undefined;
-  /** Required. The account which owns the collection of reports. Format: accounts/{account} */
-  account: string;
+  /** Date range of the report, if unset the range will be considered CUSTOM. */
+  dateRange?: GenerateAccountsReportsDateRangeEnum | (string & {}) | undefined;
+  /** A list of [filters](/adsense/management/reporting/filtering) to apply to the report. All provided filters must match in order for the data to be included in the report. */
+  filters?: StringList | undefined;
+  /** The language to use for translating report output. If unspecified, this defaults to English ("en"). If the given language is not supported, report output will be returned in English. The language is specified as an [IETF BCP-47 language code](https://en.wikipedia.org/wiki/IETF_language_tag). */
+  languageCode?: string | undefined;
+  /** The maximum number of rows of report data to return. Reports producing more rows than the requested limit will be truncated. If unset, this defaults to 100,000 rows for `Reports.GenerateReport` and 1,000,000 rows for `Reports.GenerateCsvReport`, which are also the maximum values permitted here. Report truncation can be identified (for `Reports.GenerateReport` only) by comparing the number of rows returned to the value returned in `total_matched_rows`. */
+  limit?: number | undefined;
 }
 export type HeaderTypeEnum =
   | "HEADER_TYPE_UNSPECIFIED"
@@ -358,23 +358,14 @@ export type HeaderTypeEnum =
   | "METRIC_DECIMAL";
 /** The header information of the columns requested in the report. */
 export interface Header {
+  /** The [ISO-4217 currency code](https://en.wikipedia.org/wiki/ISO_4217) of this column. Only present if the header type is METRIC_CURRENCY. */
+  currencyCode?: string | undefined;
   /** Required. Name of the header. */
   name?: string | undefined;
   /** Required. Type of the header. */
   type?: HeaderTypeEnum | undefined;
-  /** The [ISO-4217 currency code](https://en.wikipedia.org/wiki/ISO_4217) of this column. Only present if the header type is METRIC_CURRENCY. */
-  currencyCode?: string | undefined;
 }
 export type HeaderList = Array<Header>;
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface Adsense_Date {
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-}
 /** Cell representation. */
 export interface Cell {
   /** Value in the cell. The dimension cells contain strings, and the metric cells contain numbers. */
@@ -387,29 +378,34 @@ export interface Row {
   cells?: CellList | undefined;
 }
 export type RowList = Array<Row>;
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface Adsense_Date {
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+}
 /** Result of a generated report. */
 export interface ReportResult {
-  /** Any warnings associated with generation of the report. These warnings are always returned in English. */
-  warnings?: StringList | undefined;
   /** The header information; one for each dimension in the request, followed by one for each metric in the request. */
   headers?: HeaderList | undefined;
-  /** Required. Start date of the range (inclusive). */
-  startDate?: Adsense_Date | undefined;
   /** The output rows of the report. Each row is a list of cells; one for each dimension in the request, followed by one for each metric in the request. */
   rows?: RowList | undefined;
-  /** The total number of rows matched by the report request. */
-  totalMatchedRows?: string | undefined;
-  /** Required. End date of the range (inclusive). */
-  endDate?: Adsense_Date | undefined;
-  /** The totals of the report. This is the same length as any other row in the report; cells corresponding to dimension columns are empty. */
-  totals?: Row | undefined;
   /** The averages of the report. This is the same length as any other row in the report; cells corresponding to dimension columns are empty. */
   averages?: Row | undefined;
+  /** Required. End date of the range (inclusive). */
+  endDate?: Adsense_Date | undefined;
+  /** Required. Start date of the range (inclusive). */
+  startDate?: Adsense_Date | undefined;
+  /** Any warnings associated with generation of the report. These warnings are always returned in English. */
+  warnings?: StringList | undefined;
+  /** The totals of the report. This is the same length as any other row in the report; cells corresponding to dimension columns are empty. */
+  totals?: Row | undefined;
+  /** The total number of rows matched by the report request. */
+  totalMatchedRows?: string | undefined;
 }
-export type GenerateAccountsReportsSavedReportingTimeZoneEnum =
-  | "REPORTING_TIME_ZONE_UNSPECIFIED"
-  | "ACCOUNT_TIME_ZONE"
-  | "GOOGLE_TIME_ZONE";
 export type GenerateAccountsReportsSavedDateRangeEnum =
   | "REPORTING_DATE_RANGE_UNSPECIFIED"
   | "CUSTOM"
@@ -419,41 +415,36 @@ export type GenerateAccountsReportsSavedDateRangeEnum =
   | "YEAR_TO_DATE"
   | "LAST_7_DAYS"
   | "LAST_30_DAYS";
+export type GenerateAccountsReportsSavedReportingTimeZoneEnum =
+  | "REPORTING_TIME_ZONE_UNSPECIFIED"
+  | "ACCOUNT_TIME_ZONE"
+  | "GOOGLE_TIME_ZONE";
 export interface GenerateAccountsReportsSavedRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  "endDate.day"?: number | undefined;
-  /** The language to use for translating report output. If unspecified, this defaults to English ("en"). If the given language is not supported, report output will be returned in English. The language is specified as an [IETF BCP-47 language code](https://en.wikipedia.org/wiki/IETF_language_tag). */
-  languageCode?: string | undefined;
-  /** Timezone in which to generate the report. If unspecified, this defaults to the account timezone. For more information, see [changing the time zone of your reports](https://support.google.com/adsense/answer/9830725). */
-  reportingTimeZone?: GenerateAccountsReportsSavedReportingTimeZoneEnum | (string & {}) | undefined;
-  /** The [ISO-4217 currency code](https://en.wikipedia.org/wiki/ISO_4217) to use when reporting on monetary metrics. Defaults to the account's currency if not set. */
-  currencyCode?: string | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  "startDate.month"?: number | undefined;
-  /** Required. Name of the saved report. Format: accounts/{account}/reports/{report} */
-  name: string;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  "endDate.year"?: number | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
   "endDate.month"?: number | undefined;
   /** Date range of the report, if unset the range will be considered CUSTOM. */
   dateRange?: GenerateAccountsReportsSavedDateRangeEnum | (string & {}) | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  "startDate.month"?: number | undefined;
+  /** The [ISO-4217 currency code](https://en.wikipedia.org/wiki/ISO_4217) to use when reporting on monetary metrics. Defaults to the account's currency if not set. */
+  currencyCode?: string | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  "startDate.day"?: number | undefined;
+  "endDate.day"?: number | undefined;
+  /** Required. Name of the saved report. Format: accounts/{account}/reports/{report} */
+  name: string;
+  /** The language to use for translating report output. If unspecified, this defaults to English ("en"). If the given language is not supported, report output will be returned in English. The language is specified as an [IETF BCP-47 language code](https://en.wikipedia.org/wiki/IETF_language_tag). */
+  languageCode?: string | undefined;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
   "startDate.year"?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  "startDate.day"?: number | undefined;
+  /** Timezone in which to generate the report. If unspecified, this defaults to the account timezone. For more information, see [changing the time zone of your reports](https://support.google.com/adsense/answer/9830725). */
+  reportingTimeZone?: GenerateAccountsReportsSavedReportingTimeZoneEnum | (string & {}) | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  "endDate.year"?: number | undefined;
 }
-export type GenerateCsvAccountsReportsDateRangeEnum =
-  | "REPORTING_DATE_RANGE_UNSPECIFIED"
-  | "CUSTOM"
-  | "TODAY"
-  | "YESTERDAY"
-  | "MONTH_TO_DATE"
-  | "YEAR_TO_DATE"
-  | "LAST_7_DAYS"
-  | "LAST_30_DAYS";
 export type GenerateCsvAccountsReportsDimensionsEnum =
   | "DIMENSION_UNSPECIFIED"
   | "DATE"
@@ -515,6 +506,19 @@ export type GenerateCsvAccountsReportsDimensionsEnum =
 export type GenerateCsvAccountsReportsDimensionsEnumList = Array<
   GenerateCsvAccountsReportsDimensionsEnum | (string & {})
 >;
+export type GenerateCsvAccountsReportsReportingTimeZoneEnum =
+  | "REPORTING_TIME_ZONE_UNSPECIFIED"
+  | "ACCOUNT_TIME_ZONE"
+  | "GOOGLE_TIME_ZONE";
+export type GenerateCsvAccountsReportsDateRangeEnum =
+  | "REPORTING_DATE_RANGE_UNSPECIFIED"
+  | "CUSTOM"
+  | "TODAY"
+  | "YESTERDAY"
+  | "MONTH_TO_DATE"
+  | "YEAR_TO_DATE"
+  | "LAST_7_DAYS"
+  | "LAST_30_DAYS";
 export type GenerateCsvAccountsReportsMetricsEnum =
   | "METRIC_UNSPECIFIED"
   | "PAGE_VIEWS"
@@ -556,45 +560,41 @@ export type GenerateCsvAccountsReportsMetricsEnum =
 export type GenerateCsvAccountsReportsMetricsEnumList = Array<
   GenerateCsvAccountsReportsMetricsEnum | (string & {})
 >;
-export type GenerateCsvAccountsReportsReportingTimeZoneEnum =
-  | "REPORTING_TIME_ZONE_UNSPECIFIED"
-  | "ACCOUNT_TIME_ZONE"
-  | "GOOGLE_TIME_ZONE";
 export interface GenerateCsvAccountsReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  "endDate.month"?: number | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  "startDate.day"?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  "endDate.year"?: number | undefined;
+  /** The name of a dimension or metric to sort the resulting report on, can be prefixed with "+" to sort ascending or "-" to sort descending. If no prefix is specified, the column is sorted ascending. */
+  orderBy?: StringList | undefined;
+  /** Dimensions to base the report on. */
+  dimensions?: GenerateCsvAccountsReportsDimensionsEnumList | undefined;
+  /** Timezone in which to generate the report. If unspecified, this defaults to the account timezone. For more information, see [changing the time zone of your reports](https://support.google.com/adsense/answer/9830725). */
+  reportingTimeZone?: GenerateCsvAccountsReportsReportingTimeZoneEnum | (string & {}) | undefined;
+  /** The language to use for translating report output. If unspecified, this defaults to English ("en"). If the given language is not supported, report output will be returned in English. The language is specified as an [IETF BCP-47 language code](https://en.wikipedia.org/wiki/IETF_language_tag). */
+  languageCode?: string | undefined;
+  /** A list of [filters](/adsense/management/reporting/filtering) to apply to the report. All provided filters must match in order for the data to be included in the report. */
+  filters?: StringList | undefined;
   /** Date range of the report, if unset the range will be considered CUSTOM. */
   dateRange?: GenerateCsvAccountsReportsDateRangeEnum | (string & {}) | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
   "endDate.day"?: number | undefined;
-  /** A list of [filters](/adsense/management/reporting/filtering) to apply to the report. All provided filters must match in order for the data to be included in the report. */
-  filters?: StringList | undefined;
-  /** The maximum number of rows of report data to return. Reports producing more rows than the requested limit will be truncated. If unset, this defaults to 100,000 rows for `Reports.GenerateReport` and 1,000,000 rows for `Reports.GenerateCsvReport`, which are also the maximum values permitted here. Report truncation can be identified (for `Reports.GenerateReport` only) by comparing the number of rows returned to the value returned in `total_matched_rows`. */
-  limit?: number | undefined;
-  /** Dimensions to base the report on. */
-  dimensions?: GenerateCsvAccountsReportsDimensionsEnumList | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  "endDate.year"?: number | undefined;
-  /** Required. Reporting metrics. */
-  metrics?: GenerateCsvAccountsReportsMetricsEnumList | undefined;
-  /** The name of a dimension or metric to sort the resulting report on, can be prefixed with "+" to sort ascending or "-" to sort descending. If no prefix is specified, the column is sorted ascending. */
-  orderBy?: StringList | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  "startDate.month"?: number | undefined;
-  /** Required. The account which owns the collection of reports. Format: accounts/{account} */
-  account: string;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
   "startDate.year"?: number | undefined;
-  /** The language to use for translating report output. If unspecified, this defaults to English ("en"). If the given language is not supported, report output will be returned in English. The language is specified as an [IETF BCP-47 language code](https://en.wikipedia.org/wiki/IETF_language_tag). */
-  languageCode?: string | undefined;
-  /** Timezone in which to generate the report. If unspecified, this defaults to the account timezone. For more information, see [changing the time zone of your reports](https://support.google.com/adsense/answer/9830725). */
-  reportingTimeZone?: GenerateCsvAccountsReportsReportingTimeZoneEnum | (string & {}) | undefined;
+  /** The maximum number of rows of report data to return. Reports producing more rows than the requested limit will be truncated. If unset, this defaults to 100,000 rows for `Reports.GenerateReport` and 1,000,000 rows for `Reports.GenerateCsvReport`, which are also the maximum values permitted here. Report truncation can be identified (for `Reports.GenerateReport` only) by comparing the number of rows returned to the value returned in `total_matched_rows`. */
+  limit?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  "startDate.day"?: number | undefined;
   /** The [ISO-4217 currency code](https://en.wikipedia.org/wiki/ISO_4217) to use when reporting on monetary metrics. Defaults to the account's currency if not set. */
   currencyCode?: string | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  "endDate.month"?: number | undefined;
+  /** Required. Reporting metrics. */
+  metrics?: GenerateCsvAccountsReportsMetricsEnumList | undefined;
+  /** Required. The account which owns the collection of reports. Format: accounts/{account} */
+  account: string;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  "startDate.month"?: number | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -607,6 +607,10 @@ export interface HttpBody {
   /** Application specific response metadata. Must be set in the first response for streaming APIs. */
   extensions?: DocumentMapList | undefined;
 }
+export type GenerateCsvAccountsReportsSavedReportingTimeZoneEnum =
+  | "REPORTING_TIME_ZONE_UNSPECIFIED"
+  | "ACCOUNT_TIME_ZONE"
+  | "GOOGLE_TIME_ZONE";
 export type GenerateCsvAccountsReportsSavedDateRangeEnum =
   | "REPORTING_DATE_RANGE_UNSPECIFIED"
   | "CUSTOM"
@@ -616,25 +620,19 @@ export type GenerateCsvAccountsReportsSavedDateRangeEnum =
   | "YEAR_TO_DATE"
   | "LAST_7_DAYS"
   | "LAST_30_DAYS";
-export type GenerateCsvAccountsReportsSavedReportingTimeZoneEnum =
-  | "REPORTING_TIME_ZONE_UNSPECIFIED"
-  | "ACCOUNT_TIME_ZONE"
-  | "GOOGLE_TIME_ZONE";
 export interface GenerateCsvAccountsReportsSavedRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Name of the saved report. Format: accounts/{account}/reports/{report} */
-  name: string;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  "startDate.year"?: number | undefined;
-  /** Date range of the report, if unset the range will be considered CUSTOM. */
-  dateRange?: GenerateCsvAccountsReportsSavedDateRangeEnum | (string & {}) | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  "startDate.month"?: number | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
   "endDate.day"?: number | undefined;
+  /** The [ISO-4217 currency code](https://en.wikipedia.org/wiki/ISO_4217) to use when reporting on monetary metrics. Defaults to the account's currency if not set. */
+  currencyCode?: string | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  "startDate.day"?: number | undefined;
+  /** The language to use for translating report output. If unspecified, this defaults to English ("en"). If the given language is not supported, report output will be returned in English. The language is specified as an [IETF BCP-47 language code](https://en.wikipedia.org/wiki/IETF_language_tag). */
+  languageCode?: string | undefined;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  "endDate.year"?: number | undefined;
+  "startDate.year"?: number | undefined;
   /** Timezone in which to generate the report. If unspecified, this defaults to the account timezone. For more information, see [changing the time zone of your reports](https://support.google.com/adsense/answer/9830725). */
   reportingTimeZone?:
     | GenerateCsvAccountsReportsSavedReportingTimeZoneEnum
@@ -642,12 +640,14 @@ export interface GenerateCsvAccountsReportsSavedRequest {
     | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
   "endDate.month"?: number | undefined;
-  /** The [ISO-4217 currency code](https://en.wikipedia.org/wiki/ISO_4217) to use when reporting on monetary metrics. Defaults to the account's currency if not set. */
-  currencyCode?: string | undefined;
-  /** The language to use for translating report output. If unspecified, this defaults to English ("en"). If the given language is not supported, report output will be returned in English. The language is specified as an [IETF BCP-47 language code](https://en.wikipedia.org/wiki/IETF_language_tag). */
-  languageCode?: string | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  "startDate.day"?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  "endDate.year"?: number | undefined;
+  /** Required. Name of the saved report. Format: accounts/{account}/reports/{report} */
+  name: string;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  "startDate.month"?: number | undefined;
+  /** Date range of the report, if unset the range will be considered CUSTOM. */
+  dateRange?: GenerateCsvAccountsReportsSavedDateRangeEnum | (string & {}) | undefined;
 }
 export interface GetAccountsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -655,28 +655,28 @@ export interface GetAccountsRequest {
   /** Required. Account to get information about. Format: accounts/{account} */
   name: string;
 }
-export type AccountStateEnum = "STATE_UNSPECIFIED" | "READY" | "NEEDS_ATTENTION" | "CLOSED";
 /** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
 export interface TimeZone {
-  /** IANA Time Zone Database time zone. For example "America/New_York". */
-  id?: string | undefined;
   /** Optional. IANA Time Zone Database version number. For example "2019a". */
   version?: string | undefined;
+  /** IANA Time Zone Database time zone. For example "America/New_York". */
+  id?: string | undefined;
 }
+export type AccountStateEnum = "STATE_UNSPECIFIED" | "READY" | "NEEDS_ATTENTION" | "CLOSED";
 /** Representation of an account. */
 export interface Account {
-  /** Output only. Creation time of the account. */
-  createTime?: string | undefined;
-  /** Output only. Outstanding tasks that need to be completed as part of the sign-up process for a new account. e.g. "billing-profile-creation", "phone-pin-verification". */
-  pendingTasks?: StringList | undefined;
   /** Output only. Whether this account is premium. Premium accounts have access to additional spam-related metrics. */
   premium?: boolean | undefined;
-  /** Output only. State of the account. */
-  state?: AccountStateEnum | undefined;
+  /** Output only. Outstanding tasks that need to be completed as part of the sign-up process for a new account. e.g. "billing-profile-creation", "phone-pin-verification". */
+  pendingTasks?: StringList | undefined;
   /** Output only. Display name of this account. */
   displayName?: string | undefined;
   /** The account time zone, as used by reporting. For more information, see [changing the time zone of your reports](https://support.google.com/adsense/answer/9830725). */
   timeZone?: TimeZone | undefined;
+  /** Output only. Creation time of the account. */
+  createTime?: string | undefined;
+  /** Output only. State of the account. */
+  state?: AccountStateEnum | undefined;
   /** Output only. Resource name of the account. Format: accounts/pub-[0-9]+ */
   name?: string | undefined;
 }
@@ -689,14 +689,14 @@ export interface GetAccountsAdclientsRequest {
 export type AdClientStateEnum = "STATE_UNSPECIFIED" | "READY" | "GETTING_READY" | "REQUIRES_REVIEW";
 /** Representation of an ad client. An ad client represents a user's subscription with a specific AdSense product. */
 export interface AdClient {
-  /** Output only. Reporting product code of the ad client. For example, "AFC" for AdSense for Content. Corresponds to the `PRODUCT_CODE` dimension, and present only if the ad client supports reporting. */
-  productCode?: string | undefined;
-  /** Output only. State of the ad client. */
-  state?: AdClientStateEnum | undefined;
-  /** Output only. Resource name of the ad client. Format: accounts/{account}/adclients/{adclient} */
-  name?: string | undefined;
   /** Output only. Unique ID of the ad client as used in the `AD_CLIENT_ID` reporting dimension. Present only if the ad client supports reporting. */
   reportingDimensionId?: string | undefined;
+  /** Output only. Reporting product code of the ad client. For example, "AFC" for AdSense for Content. Corresponds to the `PRODUCT_CODE` dimension, and present only if the ad client supports reporting. */
+  productCode?: string | undefined;
+  /** Output only. Resource name of the ad client. Format: accounts/{account}/adclients/{adclient} */
+  name?: string | undefined;
+  /** Output only. State of the ad client. */
+  state?: AdClientStateEnum | undefined;
 }
 export interface GetAccountsAdclientsAdunitsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -718,12 +718,12 @@ export interface GetAccountsAdclientsUrlchannelsRequest {
 }
 /** Representation of a URL channel. URL channels allow you to track the performance of particular pages in your site; see [URL channels](https://support.google.com/adsense/answer/2923836) for more information. */
 export interface UrlChannel {
+  /** Output only. Resource name of the URL channel. Format: accounts/{account}/adclients/{adclient}/urlchannels/{urlchannel} */
+  name?: string | undefined;
   /** Output only. Unique ID of the custom channel as used in the `URL_CHANNEL_ID` reporting dimension. */
   reportingDimensionId?: string | undefined;
   /** URI pattern of the channel. Does not include "http://" or "https://". Example: www.example.com/home */
   uriPattern?: string | undefined;
-  /** Output only. Resource name of the URL channel. Format: accounts/{account}/adclients/{adclient}/urlchannels/{urlchannel} */
-  name?: string | undefined;
 }
 export interface GetAccountsPolicyIssuesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -731,11 +731,6 @@ export interface GetAccountsPolicyIssuesRequest {
   /** Required. Name of the policy issue. Format: accounts/{account}/policyIssues/{policy_issue} */
   name: string;
 }
-export type PolicyIssueEntityTypeEnum =
-  | "ENTITY_TYPE_UNSPECIFIED"
-  | "SITE"
-  | "SITE_SECTION"
-  | "PAGE";
 export type PolicyTopicTypeEnum =
   | "POLICY_TOPIC_TYPE_UNSPECIFIED"
   | "POLICY"
@@ -758,32 +753,37 @@ export type PolicyIssueActionEnum =
   | "AD_SERVING_DISABLED"
   | "AD_SERVED_WITH_CLICK_CONFIRMATION"
   | "AD_PERSONALIZATION_RESTRICTED";
+export type PolicyIssueEntityTypeEnum =
+  | "ENTITY_TYPE_UNSPECIFIED"
+  | "SITE"
+  | "SITE_SECTION"
+  | "PAGE";
 /** Representation of a policy issue for a single entity (site, site-section, or page). All issues for a single entity are represented by a single PolicyIssue resource, though that PolicyIssue can have multiple causes (or "topics") that can change over time. Policy issues are removed if there are no issues detected recently or if there's a recent successful appeal for the entity. */
 export interface PolicyIssue {
-  /** Required. Type of the entity indicating if the entity is a site, site-section, or page. */
-  entityType?: PolicyIssueEntityTypeEnum | undefined;
   /** Required. Resource name of the entity with policy issues. Format: accounts/{account}/policyIssues/{policy_issue} */
   name?: string | undefined;
-  /** Required. The date (in the America/Los_Angeles timezone) when policy violations were first detected on the entity. */
-  firstDetectedDate?: Adsense_Date | undefined;
-  /** Required. Hostname/domain of the entity (for example "foo.com" or "www.foo.com"). This _should_ be a bare domain/host name without any protocol. This will be present for all policy issues. */
-  site?: string | undefined;
-  /** Optional. Prefix of the site-section having policy issues (For example "foo.com/bar-section"). This will be present if the `entity_type` is `SITE_SECTION` and will be absent for other entity types. */
-  siteSection?: string | undefined;
-  /** Required. Total number of ad requests affected by the policy violations over the past seven days. */
-  adRequestCount?: string | undefined;
-  /** Optional. List of ad clients associated with the policy issue (either as the primary ad client or an associated host/secondary ad client). In the latter case, this will be an ad client that is not owned by the current account. */
-  adClients?: StringList | undefined;
-  /** Required. The date (in the America/Los_Angeles timezone) when policy violations were last detected on the entity. */
-  lastDetectedDate?: Adsense_Date | undefined;
   /** Required. Unordered list. The policy topics that this entity was found to violate over the past seven days. */
   policyTopics?: PolicyTopicList | undefined;
-  /** Optional. The date (in the America/Los_Angeles timezone) when the entity will have ad serving demand restricted or ad serving disabled. This is present only for issues with a `WARNED` enforcement action. See https://support.google.com/adsense/answer/11066888. */
-  warningEscalationDate?: Adsense_Date | undefined;
+  /** Required. The date (in the America/Los_Angeles timezone) when policy violations were first detected on the entity. */
+  firstDetectedDate?: Adsense_Date | undefined;
   /** Optional. URI of the page having policy violations (for example "foo.com/bar" or "www.foo.com/bar"). This will be present if the `entity_type` is `PAGE` and will be absent for other entity types. */
   uri?: string | undefined;
+  /** Optional. The date (in the America/Los_Angeles timezone) when the entity will have ad serving demand restricted or ad serving disabled. This is present only for issues with a `WARNED` enforcement action. See https://support.google.com/adsense/answer/11066888. */
+  warningEscalationDate?: Adsense_Date | undefined;
   /** Required. The most severe action taken on the entity over the past seven days. */
   action?: PolicyIssueActionEnum | undefined;
+  /** Required. Type of the entity indicating if the entity is a site, site-section, or page. */
+  entityType?: PolicyIssueEntityTypeEnum | undefined;
+  /** Required. The date (in the America/Los_Angeles timezone) when policy violations were last detected on the entity. */
+  lastDetectedDate?: Adsense_Date | undefined;
+  /** Optional. Prefix of the site-section having policy issues (For example "foo.com/bar-section"). This will be present if the `entity_type` is `SITE_SECTION` and will be absent for other entity types. */
+  siteSection?: string | undefined;
+  /** Required. Hostname/domain of the entity (for example "foo.com" or "www.foo.com"). This _should_ be a bare domain/host name without any protocol. This will be present for all policy issues. */
+  site?: string | undefined;
+  /** Optional. List of ad clients associated with the policy issue (either as the primary ad client or an associated host/secondary ad client). In the latter case, this will be an ad client that is not owned by the current account. */
+  adClients?: StringList | undefined;
+  /** Required. Total number of ad requests affected by the policy violations over the past seven days. */
+  adRequestCount?: string | undefined;
 }
 export interface GetAccountsSitesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -799,16 +799,16 @@ export type SiteStateEnum =
   | "NEEDS_ATTENTION";
 /** Representation of a Site. */
 export interface Site {
-  /** Output only. Resource name of a site. Format: accounts/{account}/sites/{site} */
-  name?: string | undefined;
   /** Output only. Unique ID of the site as used in the `OWNED_SITE_ID` reporting dimension. */
   reportingDimensionId?: string | undefined;
-  /** Output only. State of a site. */
-  state?: SiteStateEnum | undefined;
-  /** Whether auto ads is turned on for the site. */
-  autoAdsEnabled?: boolean | undefined;
   /** Domain (or subdomain) of the site, e.g. "example.com" or "www.example.com". This is used in the `OWNED_SITE_DOMAIN_NAME` reporting dimension. */
   domain?: string | undefined;
+  /** Output only. State of a site. */
+  state?: SiteStateEnum | undefined;
+  /** Output only. Resource name of a site. Format: accounts/{account}/sites/{site} */
+  name?: string | undefined;
+  /** Whether auto ads is turned on for the site. */
+  autoAdsEnabled?: boolean | undefined;
 }
 export interface GetAdBlockingRecoveryTagAccountsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -873,10 +873,10 @@ export interface ListAccountsRequest {
 export type AccountList = Array<Account>;
 /** Response definition for the account list rpc. */
 export interface ListAccountsResponse {
-  /** Continuation token used to page through accounts. To retrieve the next page of the results, set the next request's "page_token" value to this. */
-  nextPageToken?: string | undefined;
   /** The accounts returned in this list response. */
   accounts?: AccountList | undefined;
+  /** Continuation token used to page through accounts. To retrieve the next page of the results, set the next request's "page_token" value to this. */
+  nextPageToken?: string | undefined;
 }
 export interface ListAccountsAdclientsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -899,56 +899,56 @@ export interface ListAdClientsResponse {
 export interface ListAccountsAdclientsAdunitsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The ad client which owns the collection of ad units. Format: accounts/{account}/adclients/{adclient} */
-  parent: string;
   /** The maximum number of ad units to include in the response, used for paging. If unspecified, at most 10000 ad units will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
   pageSize?: number | undefined;
   /** A page token, received from a previous `ListAdUnits` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAdUnits` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Required. The ad client which owns the collection of ad units. Format: accounts/{account}/adclients/{adclient} */
+  parent: string;
 }
 export type AdUnitList = Array<AdUnit>;
 /** Response definition for the adunit list rpc. */
 export interface ListAdUnitsResponse {
-  /** The ad units returned in the list response. */
-  adUnits?: AdUnitList | undefined;
   /** Continuation token used to page through ad units. To retrieve the next page of the results, set the next request's "page_token" value to this. */
   nextPageToken?: string | undefined;
+  /** The ad units returned in the list response. */
+  adUnits?: AdUnitList | undefined;
 }
 export interface ListAccountsAdclientsCustomchannelsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of custom channels to include in the response, used for paging. If unspecified, at most 10000 custom channels will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
-  pageSize?: number | undefined;
   /** A page token, received from a previous `ListCustomChannels` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCustomChannels` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The ad client which owns the collection of custom channels. Format: accounts/{account}/adclients/{adclient} */
   parent: string;
+  /** The maximum number of custom channels to include in the response, used for paging. If unspecified, at most 10000 custom channels will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
+  pageSize?: number | undefined;
 }
 export type CustomChannelList = Array<CustomChannel>;
 /** Response definition for the custom channel list rpc. */
 export interface ListCustomChannelsResponse {
-  /** Continuation token used to page through alerts. To retrieve the next page of the results, set the next request's "page_token" value to this. */
-  nextPageToken?: string | undefined;
   /** The custom channels returned in this list response. */
   customChannels?: CustomChannelList | undefined;
+  /** Continuation token used to page through alerts. To retrieve the next page of the results, set the next request's "page_token" value to this. */
+  nextPageToken?: string | undefined;
 }
 export interface ListAccountsAdclientsUrlchannelsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The ad client which owns the collection of url channels. Format: accounts/{account}/adclients/{adclient} */
   parent: string;
-  /** The maximum number of url channels to include in the response, used for paging. If unspecified, at most 10000 url channels will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
-  pageSize?: number | undefined;
   /** A page token, received from a previous `ListUrlChannels` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListUrlChannels` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** The maximum number of url channels to include in the response, used for paging. If unspecified, at most 10000 url channels will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
+  pageSize?: number | undefined;
 }
 export type UrlChannelList = Array<UrlChannel>;
 /** Response definition for the url channels list rpc. */
 export interface ListUrlChannelsResponse {
-  /** Continuation token used to page through url channels. To retrieve the next page of the results, set the next request's "page_token" value to this. */
-  nextPageToken?: string | undefined;
   /** The url channels returned in this list response. */
   urlChannels?: UrlChannelList | undefined;
+  /** Continuation token used to page through url channels. To retrieve the next page of the results, set the next request's "page_token" value to this. */
+  nextPageToken?: string | undefined;
 }
 export interface ListAccountsAlertsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -961,14 +961,14 @@ export interface ListAccountsAlertsRequest {
 export type AlertSeverityEnum = "SEVERITY_UNSPECIFIED" | "INFO" | "WARNING" | "SEVERE";
 /** Representation of an alert. */
 export interface Alert {
-  /** Output only. Resource name of the alert. Format: accounts/{account}/alerts/{alert} */
-  name?: string | undefined;
+  /** Output only. The localized alert message. This may contain HTML markup, such as phrase elements or links. */
+  message?: string | undefined;
   /** Output only. Severity of this alert. */
   severity?: AlertSeverityEnum | undefined;
   /** Output only. Type of alert. This identifies the broad type of this alert, and provides a stable machine-readable identifier that will not be translated. For example, "payment-hold". */
   type?: string | undefined;
-  /** Output only. The localized alert message. This may contain HTML markup, such as phrase elements or links. */
-  message?: string | undefined;
+  /** Output only. Resource name of the alert. Format: accounts/{account}/alerts/{alert} */
+  name?: string | undefined;
 }
 export type AlertList = Array<Alert>;
 /** Response definition for the alerts list rpc. */
@@ -984,12 +984,12 @@ export interface ListAccountsPaymentsRequest {
 }
 /** Representation of an unpaid or paid payment. See [Payment timelines for AdSense](https://support.google.com/adsense/answer/7164703) for more information about payments and the [YouTube homepage and payments account](https://support.google.com/adsense/answer/11622510) article for information about dedicated payments accounts for YouTube. */
 export interface Payment {
-  /** Output only. Resource name of the payment. Format: - accounts/{account}/payments/unpaid for unpaid (current) AdSense earnings. - accounts/{account}/payments/youtube-unpaid for unpaid (current) YouTube earnings. - accounts/{account}/payments/yyyy-MM-dd for paid AdSense earnings. - accounts/{account}/payments/youtube-yyyy-MM-dd for paid YouTube earnings. */
-  name?: string | undefined;
   /** Output only. For paid earnings, the date that the payment was credited. For unpaid earnings, this field is empty. Payment dates are always returned in the billing timezone (America/Los_Angeles). */
   date?: Adsense_Date | undefined;
   /** Output only. The amount of unpaid or paid earnings, as a formatted string, including the currency. E.g. "¥1,235 JPY", "$1,234.57", "£87.65". */
   amount?: string | undefined;
+  /** Output only. Resource name of the payment. Format: - accounts/{account}/payments/unpaid for unpaid (current) AdSense earnings. - accounts/{account}/payments/youtube-unpaid for unpaid (current) YouTube earnings. - accounts/{account}/payments/yyyy-MM-dd for paid AdSense earnings. - accounts/{account}/payments/youtube-yyyy-MM-dd for paid YouTube earnings. */
+  name?: string | undefined;
 }
 export type PaymentList = Array<Payment>;
 /** Response definition for the payments list rpc. */
@@ -1018,30 +1018,30 @@ export interface ListPolicyIssuesResponse {
 export interface ListAccountsReportsSavedRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A page token, received from a previous `ListSavedReports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSavedReports` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The account which owns the collection of reports. Format: accounts/{account} */
   parent: string;
+  /** A page token, received from a previous `ListSavedReports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSavedReports` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** The maximum number of reports to include in the response, used for paging. If unspecified, at most 10000 reports will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
   pageSize?: number | undefined;
 }
 export type SavedReportList = Array<SavedReport>;
 /** Response definition for the saved reports list rpc. */
 export interface ListSavedReportsResponse {
-  /** The reports returned in this list response. */
-  savedReports?: SavedReportList | undefined;
   /** Continuation token used to page through reports. To retrieve the next page of the results, set the next request's "page_token" value to this. */
   nextPageToken?: string | undefined;
+  /** The reports returned in this list response. */
+  savedReports?: SavedReportList | undefined;
 }
 export interface ListAccountsSitesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of sites to include in the response, used for paging. If unspecified, at most 10000 sites will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
-  pageSize?: number | undefined;
-  /** A page token, received from a previous `ListSites` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSites` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The account which owns the collection of sites. Format: accounts/{account} */
   parent: string;
+  /** A page token, received from a previous `ListSites` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSites` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** The maximum number of sites to include in the response, used for paging. If unspecified, at most 10000 sites will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
+  pageSize?: number | undefined;
 }
 export type SiteList = Array<Site>;
 /** Response definition for the sites list rpc. */
@@ -1054,12 +1054,12 @@ export interface ListSitesResponse {
 export interface ListChildAccountsAccountsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent account, which owns the child accounts. Format: accounts/{account} */
-  parent: string;
-  /** The maximum number of accounts to include in the response, used for paging. If unspecified, at most 10000 accounts will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
-  pageSize?: number | undefined;
   /** A page token, received from a previous `ListChildAccounts` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListChildAccounts` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** The maximum number of accounts to include in the response, used for paging. If unspecified, at most 10000 accounts will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
+  pageSize?: number | undefined;
+  /** Required. The parent account, which owns the child accounts. Format: accounts/{account} */
+  parent: string;
 }
 /** Response definition for the child account list rpc. */
 export interface ListChildAccountsResponse {
@@ -1071,27 +1071,27 @@ export interface ListChildAccountsResponse {
 export interface ListLinkedAdUnitsAccountsAdclientsCustomchannelsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The maximum number of ad units to include in the response, used for paging. If unspecified, at most 10000 ad units will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
+  pageSize?: number | undefined;
   /** A page token, received from a previous `ListLinkedAdUnits` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListLinkedAdUnits` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The custom channel which owns the collection of ad units. Format: accounts/{account}/adclients/{adclient}/customchannels/{customchannel} */
   parent: string;
-  /** The maximum number of ad units to include in the response, used for paging. If unspecified, at most 10000 ad units will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
-  pageSize?: number | undefined;
 }
 /** Response definition for the ad units linked to a custom channel list rpc. */
 export interface ListLinkedAdUnitsResponse {
-  /** The ad units returned in the list response. */
-  adUnits?: AdUnitList | undefined;
   /** Continuation token used to page through ad units. To retrieve the next page of the results, set the next request's "page_token" value to this. */
   nextPageToken?: string | undefined;
+  /** The ad units returned in the list response. */
+  adUnits?: AdUnitList | undefined;
 }
 export interface ListLinkedCustomChannelsAccountsAdclientsAdunitsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The ad unit which owns the collection of custom channels. Format: accounts/{account}/adclients/{adclient}/adunits/{adunit} */
-  parent: string;
   /** The maximum number of custom channels to include in the response, used for paging. If unspecified, at most 10000 custom channels will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
   pageSize?: number | undefined;
+  /** Required. The ad unit which owns the collection of custom channels. Format: accounts/{account}/adclients/{adclient}/adunits/{adunit} */
+  parent: string;
   /** A page token, received from a previous `ListLinkedCustomChannels` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListLinkedCustomChannels` must match the call that provided the page token. */
   pageToken?: string | undefined;
 }
@@ -1506,7 +1506,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   ListAccountsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(160, __c20, 0) as any as S.Schema<ListAccountsRequest>,
-  output: __S(161, __c20, 1) as any as S.Schema<ListAccountsResponse>,
+  output: __S(169, __c21, 1) as any as S.Schema<ListAccountsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1574,7 +1574,7 @@ export const listAccountsAdclientsCustomchannels: API.PaginatedOperationMethod<
   ListCustomChannelsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(200, __c25, 0) as any as S.Schema<ListAccountsAdclientsCustomchannelsRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<ListCustomChannelsResponse>,
+  output: __S(201, __c25, 1) as any as S.Schema<ListCustomChannelsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1714,7 +1714,7 @@ export const listChildAccountsAccounts: API.PaginatedOperationMethod<
   ListChildAccountsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(264, __c33, 0) as any as S.Schema<ListChildAccountsAccountsRequest>,
-  output: __S(265, __c33, 1) as any as S.Schema<ListChildAccountsResponse>,
+  output: __S(169, __c21, 1) as any as S.Schema<ListChildAccountsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1770,7 +1770,7 @@ export const listLinkedCustomChannelsAccountsAdclientsAdunits: API.PaginatedOper
     __c35,
     0,
   ) as any as S.Schema<ListLinkedCustomChannelsAccountsAdclientsAdunitsRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<ListLinkedCustomChannelsResponse>,
+  output: __S(281, __c35, 1) as any as S.Schema<ListLinkedCustomChannelsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1835,22 +1835,22 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "endDate.month": S.optional(S.Number.pipe(T.Query())),
-          "startDate.day": S.optional(S.Number.pipe(T.Query())),
+          "endDate.year": S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(__S(368, __c46, 0).pipe(T.Query())),
+          dimensions: S.optional(__S(352, __c44, 0).pipe(T.Query())),
+          reportingTimeZone: S.optional(S.String.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
+          filters: S.optional(__S(368, __c46, 0).pipe(T.Query())),
           dateRange: S.optional(S.String.pipe(T.Query())),
           "endDate.day": S.optional(S.Number.pipe(T.Query())),
-          filters: S.optional(__S(368, __c46, 0).pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          dimensions: S.optional(__S(352, __c44, 0).pipe(T.Query())),
-          "endDate.year": S.optional(S.Number.pipe(T.Query())),
-          metrics: S.optional(__S(352, __c44, 0).pipe(T.Query())),
-          orderBy: S.optional(__S(368, __c46, 0).pipe(T.Query())),
-          "startDate.month": S.optional(S.Number.pipe(T.Query())),
-          account: S.String.pipe(T.Label()),
           "startDate.year": S.optional(S.Number.pipe(T.Query())),
-          languageCode: S.optional(S.String.pipe(T.Query())),
-          reportingTimeZone: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          "startDate.day": S.optional(S.Number.pipe(T.Query())),
           currencyCode: S.optional(S.String.pipe(T.Query())),
+          "endDate.month": S.optional(S.Number.pipe(T.Query())),
+          metrics: S.optional(__S(352, __c44, 0).pipe(T.Query())),
+          account: S.String.pipe(T.Label()),
+          "startDate.month": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1883,17 +1883,17 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          "startDate.year": S.optional(S.Number.pipe(T.Query())),
-          dateRange: S.optional(S.String.pipe(T.Query())),
-          "startDate.month": S.optional(S.Number.pipe(T.Query())),
           "endDate.day": S.optional(S.Number.pipe(T.Query())),
-          "endDate.year": S.optional(S.Number.pipe(T.Query())),
+          currencyCode: S.optional(S.String.pipe(T.Query())),
+          "startDate.day": S.optional(S.Number.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
+          "startDate.year": S.optional(S.Number.pipe(T.Query())),
           reportingTimeZone: S.optional(S.String.pipe(T.Query())),
           "endDate.month": S.optional(S.Number.pipe(T.Query())),
-          currencyCode: S.optional(S.String.pipe(T.Query())),
-          languageCode: S.optional(S.String.pipe(T.Query())),
-          "startDate.day": S.optional(S.Number.pipe(T.Query())),
+          "endDate.year": S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          "startDate.month": S.optional(S.Number.pipe(T.Query())),
+          dateRange: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1922,19 +1922,19 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
           version: S.optional(S.String),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "TimeZone" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          pendingTasks: S.optional(__S(368, __c46, 0)),
           premium: S.optional(S.Boolean),
-          state: S.optional(S.String),
+          pendingTasks: S.optional(__S(368, __c46, 0)),
           displayName: S.optional(S.String),
           timeZone: S.optional(__S(32, __c4, 0)),
+          createTime: S.optional(S.String),
+          state: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Account" });
@@ -1958,10 +1958,10 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          productCode: S.optional(S.String),
-          state: S.optional(S.String),
-          name: S.optional(S.String),
           reportingDimensionId: S.optional(S.String),
+          productCode: S.optional(S.String),
+          name: S.optional(S.String),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdClient" });
   }
@@ -2010,9 +2010,9 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           reportingDimensionId: S.optional(S.String),
           uriPattern: S.optional(S.String),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "UrlChannel" });
   }
@@ -2045,18 +2045,18 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          entityType: S.optional(S.String),
           name: S.optional(S.String),
-          firstDetectedDate: S.optional(__S(376, __c47, 0)),
-          site: S.optional(S.String),
-          siteSection: S.optional(S.String),
-          adRequestCount: S.optional(S.String),
-          adClients: S.optional(__S(368, __c46, 0)),
-          lastDetectedDate: S.optional(__S(376, __c47, 0)),
           policyTopics: S.optional(__S(97, __c12, 1)),
-          warningEscalationDate: S.optional(__S(376, __c47, 0)),
+          firstDetectedDate: S.optional(__S(376, __c47, 0)),
           uri: S.optional(S.String),
+          warningEscalationDate: S.optional(__S(376, __c47, 0)),
           action: S.optional(S.String),
+          entityType: S.optional(S.String),
+          lastDetectedDate: S.optional(__S(376, __c47, 0)),
+          siteSection: S.optional(S.String),
+          site: S.optional(S.String),
+          adClients: S.optional(__S(368, __c46, 0)),
+          adRequestCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "PolicyIssue" });
   }
@@ -2079,11 +2079,11 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           reportingDimensionId: S.optional(S.String),
-          state: S.optional(S.String),
-          autoAdsEnabled: S.optional(S.Boolean),
           domain: S.optional(S.String),
+          state: S.optional(S.String),
+          name: S.optional(S.String),
+          autoAdsEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Site" });
   }
@@ -2200,19 +2200,19 @@ function __c20(j: number): any {
           T.Http({ method: "GET", uri: "v2/accounts", baseUrl: "https://adsense.googleapis.com/" }),
         ),
       ).annotate({ identifier: "ListAccountsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          accounts: S.optional(__S(168, __c21, 0)),
-        }),
-      ).annotate({ identifier: "ListAccountsResponse" });
   }
 }
 function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(33, __c4, 1));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accounts: S.optional(__S(168, __c21, 0)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListAccountsResponse" });
   }
 }
 function __c22(j: number): any {
@@ -2249,9 +2249,9 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2269,8 +2269,8 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          adUnits: S.optional(__S(192, __c24, 0)),
           nextPageToken: S.optional(S.String),
+          adUnits: S.optional(__S(192, __c24, 0)),
         }),
       ).annotate({ identifier: "ListAdUnitsResponse" });
   }
@@ -2281,9 +2281,9 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2292,19 +2292,19 @@ function __c25(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListAccountsAdclientsCustomchannelsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          customChannels: S.optional(__S(208, __c26, 0)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListCustomChannelsResponse" });
   }
 }
 function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(328, __c41, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          customChannels: S.optional(__S(208, __c26, 0)),
-        }),
-      ).annotate({ identifier: "ListCustomChannelsResponse" });
   }
 }
 function __c27(j: number): any {
@@ -2314,8 +2314,8 @@ function __c27(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2329,8 +2329,8 @@ function __c27(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           urlChannels: S.optional(__S(217, __c27, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListUrlChannelsResponse" });
   }
@@ -2354,10 +2354,10 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          message: S.optional(S.String),
           severity: S.optional(S.String),
           type: S.optional(S.String),
-          message: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Alert" });
     case 2:
@@ -2388,9 +2388,9 @@ function __c29(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           date: S.optional(__S(376, __c47, 0)),
           amount: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Payment" });
     case 2:
@@ -2437,8 +2437,8 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2453,8 +2453,8 @@ function __c31(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          savedReports: S.optional(__S(249, __c31, 1)),
           nextPageToken: S.optional(S.String),
+          savedReports: S.optional(__S(249, __c31, 1)),
         }),
       ).annotate({ identifier: "ListSavedReportsResponse" });
   }
@@ -2465,9 +2465,9 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2493,9 +2493,9 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2504,13 +2504,6 @@ function __c33(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListChildAccountsAccountsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accounts: S.optional(__S(168, __c21, 0)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListChildAccountsResponse" });
   }
 }
 function __c34(j: number): any {
@@ -2519,9 +2512,9 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2538,8 +2531,8 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2549,6 +2542,13 @@ function __c35(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListLinkedCustomChannelsAccountsAdclientsAdunitsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          customChannels: S.optional(__S(208, __c26, 0)),
+        }),
+      ).annotate({ identifier: "ListLinkedCustomChannelsResponse" });
   }
 }
 function __c36(j: number): any {
@@ -2625,9 +2625,9 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          reportingDimensionId: S.optional(S.String),
           displayName: S.optional(S.String),
           state: S.optional(S.String),
+          reportingDimensionId: S.optional(S.String),
           name: S.optional(S.String),
           contentAdsSettings: S.optional(__S(312, __c39, 0)),
         }),
@@ -2659,10 +2659,10 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          active: S.optional(S.Boolean),
           name: S.optional(S.String),
           displayName: S.optional(S.String),
           reportingDimensionId: S.optional(S.String),
+          active: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CustomChannel" });
   }
@@ -2692,22 +2692,22 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          dimensions: S.optional(__S(352, __c44, 0).pipe(T.Query())),
+          reportingTimeZone: S.optional(S.String.pipe(T.Query())),
+          "endDate.month": S.optional(S.Number.pipe(T.Query())),
+          "startDate.day": S.optional(S.Number.pipe(T.Query())),
+          account: S.String.pipe(T.Label()),
           "startDate.year": S.optional(S.Number.pipe(T.Query())),
-          filters: S.optional(__S(368, __c46, 0).pipe(T.Query())),
+          metrics: S.optional(__S(352, __c44, 0).pipe(T.Query())),
+          "endDate.day": S.optional(S.Number.pipe(T.Query())),
+          currencyCode: S.optional(S.String.pipe(T.Query())),
+          dimensions: S.optional(__S(352, __c44, 0).pipe(T.Query())),
           orderBy: S.optional(__S(368, __c46, 0).pipe(T.Query())),
           "endDate.year": S.optional(S.Number.pipe(T.Query())),
-          metrics: S.optional(__S(352, __c44, 0).pipe(T.Query())),
-          dateRange: S.optional(S.String.pipe(T.Query())),
-          reportingTimeZone: S.optional(S.String.pipe(T.Query())),
-          "endDate.day": S.optional(S.Number.pipe(T.Query())),
-          languageCode: S.optional(S.String.pipe(T.Query())),
-          currencyCode: S.optional(S.String.pipe(T.Query())),
-          "startDate.day": S.optional(S.Number.pipe(T.Query())),
           "startDate.month": S.optional(S.Number.pipe(T.Query())),
-          "endDate.month": S.optional(S.Number.pipe(T.Query())),
-          account: S.String.pipe(T.Label()),
+          dateRange: S.optional(S.String.pipe(T.Query())),
+          filters: S.optional(__S(368, __c46, 0).pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2729,9 +2729,9 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          currencyCode: S.optional(S.String),
           name: S.optional(S.String),
           type: S.optional(S.String),
-          currencyCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Header" });
     case 1:
@@ -2755,14 +2755,14 @@ function __c45(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          warnings: S.optional(__S(368, __c46, 0)),
           headers: S.optional(__S(361, __c45, 1)),
-          startDate: S.optional(__S(376, __c47, 0)),
           rows: S.optional(__S(365, __c45, 5)),
-          totalMatchedRows: S.optional(S.String),
-          endDate: S.optional(__S(376, __c47, 0)),
-          totals: S.optional(__S(364, __c45, 4)),
           averages: S.optional(__S(364, __c45, 4)),
+          endDate: S.optional(__S(376, __c47, 0)),
+          startDate: S.optional(__S(376, __c47, 0)),
+          warnings: S.optional(__S(368, __c46, 0)),
+          totals: S.optional(__S(364, __c45, 4)),
+          totalMatchedRows: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportResult" });
   }
@@ -2791,17 +2791,17 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "endDate.day": S.optional(S.Number.pipe(T.Query())),
-          languageCode: S.optional(S.String.pipe(T.Query())),
-          reportingTimeZone: S.optional(S.String.pipe(T.Query())),
-          currencyCode: S.optional(S.String.pipe(T.Query())),
-          "startDate.month": S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          "endDate.year": S.optional(S.Number.pipe(T.Query())),
           "endDate.month": S.optional(S.Number.pipe(T.Query())),
           dateRange: S.optional(S.String.pipe(T.Query())),
-          "startDate.day": S.optional(S.Number.pipe(T.Query())),
+          "startDate.month": S.optional(S.Number.pipe(T.Query())),
+          currencyCode: S.optional(S.String.pipe(T.Query())),
+          "endDate.day": S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          languageCode: S.optional(S.String.pipe(T.Query())),
           "startDate.year": S.optional(S.Number.pipe(T.Query())),
+          "startDate.day": S.optional(S.Number.pipe(T.Query())),
+          reportingTimeZone: S.optional(S.String.pipe(T.Query())),
+          "endDate.year": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

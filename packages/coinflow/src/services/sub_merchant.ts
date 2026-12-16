@@ -93,6 +93,7 @@ export type Industry =
   | "gameOfSkillChance"
   | "healthcareWellness"
   | "nonProfit"
+  | "predictionMarkets"
   | "professionalServices"
   | "remittance"
   | "retailEcommerce"
@@ -107,6 +108,24 @@ export type Industry =
 export type CreateSubmerchantRequestWebsiteUrlsList = Array<string>;
 /** Up to 5 staging or development URLs. Replaces any previously sent list. */
 export type CreateSubmerchantRequestDevelopmentUrlsList = Array<string>;
+export type Blockchain =
+  | "solana"
+  | "eth"
+  | "polygon"
+  | "base"
+  | "user"
+  | "arbitrum"
+  | "stellar"
+  | "monad"
+  | "tempo";
+/** A settlement wallet your platform provides for the sub-merchant. Accepted only when Coinflow has enabled ISV-provided settlement wallets for your account, on the chains enabled for it. It can be set once and can't be changed through the API afterwards. */
+export interface IsvSettlementWallet {
+  blockchain: Blockchain | (string & {});
+  /** On Solana, a wallet address or a USDC token account. */
+  address: string;
+  /** Must be `true`: you confirm that you control this wallet. */
+  attested: boolean;
+}
 export interface CreateSubmerchantRequest {
   /** Doing-business-as name, or the legal name if there is none. */
   dba?: string | undefined;
@@ -137,6 +156,7 @@ export interface CreateSubmerchantRequest {
   merchantId: string;
   /** The sub-merchant account owner's email. Must not already be in use. */
   email: string;
+  settlementWallet?: IsvSettlementWallet | undefined;
 }
 export interface SubmerchantFieldWarning {
   /** The request field the warning is about. */
@@ -145,6 +165,10 @@ export interface SubmerchantFieldWarning {
 }
 /** Values that were accepted but not shown to the sub-merchant, for example a field that isn't part of its onboarding application or a pay-in method that isn't supported. Left out when there are none. */
 export type CreateSubmerchantResponseWarningsList = Array<SubmerchantFieldWarning>;
+export interface IsvSettlementWalletResponse {
+  blockchain: Blockchain;
+  address: string;
+}
 export interface CreateSubmerchantResponse {
   products?: string | undefined;
   endUserJurisdictions?: string | undefined;
@@ -172,6 +196,7 @@ export interface CreateSubmerchantResponse {
   dba?: string | undefined;
   /** Values that were accepted but not shown to the sub-merchant, for example a field that isn't part of its onboarding application or a pay-in method that isn't supported. Left out when there are none. */
   warnings?: CreateSubmerchantResponseWarningsList | undefined;
+  settlementWallet?: IsvSettlementWalletResponse | undefined;
   email: string;
   merchantId: string;
 }
@@ -595,16 +620,6 @@ export interface ExternalMerchantResponseUbosItems {
   ownershipPct?: number | undefined;
 }
 export type ExternalMerchantResponseUbosList = Array<ExternalMerchantResponseUbosItems>;
-export type Blockchain =
-  | "solana"
-  | "eth"
-  | "polygon"
-  | "base"
-  | "user"
-  | "arbitrum"
-  | "stellar"
-  | "monad"
-  | "tempo";
 export type ProgramWhitelistStatus = "approved" | "pending" | "rejected";
 export interface ProgramWhitelistRequest {
   programId: string;
@@ -630,6 +645,7 @@ export interface MerchantGoLiveChecklist {
   corporateStructureSubmitted?: boolean | undefined;
   applicationSubmitted?: boolean | undefined;
   applicationSubmittedAt?: string | undefined;
+  applicationReopenedAt?: string | undefined;
   lockIndustry?: boolean | undefined;
 }
 export type WebhookEventType =
@@ -673,6 +689,7 @@ export type WebhookEventType =
   | "Sub-merchant RFI Sent"
   | "Sub-merchant RFI Submitted"
   | "Sub-merchant Bank Account Rejected"
+  | "Sub-merchant Requirements Changed"
   | "Withdraw Pending"
   | "Withdraw Success"
   | "Withdraw Failure"
@@ -718,7 +735,14 @@ export type WebhookEventType =
   | "Unknown Wire Payment Reconciled"
   | "Unknown Wire Payment Returned"
   | "Config Method Status Changed"
-  | "Config Fee Changed";
+  | "Config Fee Changed"
+  | "Invoice Issued"
+  | "Invoice Reopened"
+  | "Invoice Reissued"
+  | "Invoice Paid"
+  | "Invoice Payment Failed"
+  | "Invoice Voided"
+  | "Invoice Written Off";
 export type ExternalMerchantResponseWebhookSettingsSubscriptionsList = Array<WebhookEventType>;
 export type WebhookVersion = "Legacy" | "Version 1" | "Version 2" | "Version 3";
 export type ExternalMerchantResponseWebhookSettingsDisabledWebhookUrlsList = Array<string>;
@@ -803,6 +827,7 @@ export interface ExternalMerchantResponseCardSettings {
   threeDsChallengePreference: ThreeDsChallengePreference;
   avsCheck: boolean;
   verificationSettings?: ExternalMerchantResponseCardSettingsVerificationSettings | undefined;
+  individualNameMatchThreshold?: number | undefined;
   nameMatchThreshold?: number | undefined;
   saveCardDefault?: boolean | undefined;
   supportsApplePay?: boolean | undefined;
@@ -1460,6 +1485,125 @@ export interface ExternalMerchantResponse {
   customerDefaultExposureLimit?: Cents | undefined;
   createdAt?: string | undefined;
 }
+export interface GetSubmerchantProfileRequest {
+  submerchantId: string;
+}
+export type MerchantProfileFieldType =
+  | "text"
+  | "longText"
+  | "email"
+  | "phone"
+  | "phoneCountryCode"
+  | "url"
+  | "urlList"
+  | "singleSelect"
+  | "multiSelect"
+  | "country"
+  | "geoDistribution"
+  | "money"
+  | "boolean"
+  | "date";
+export type MerchantProfileSection =
+  | "basicBusinessInfo"
+  | "businessInfo"
+  | "productSelections"
+  | "paymentHistory";
+export interface MerchantProfileFieldOption {
+  value: string;
+  label: string;
+  retired?: boolean | undefined;
+}
+/** The options the sub-merchant can pick, after every policy's restrictions. */
+export type SubmerchantProfileFieldOptionsList = Array<MerchantProfileFieldOption>;
+export type MerchantProfileFieldValueCase4List = Array<string>;
+export type MoneyAmountResponseCurrency = "usd";
+export interface MoneyAmountResponse {
+  currency: MoneyAmountResponseCurrency;
+  amount: number;
+}
+export interface EndUserGeoDistributionEntryResponse {
+  region: string;
+  percentage: number;
+}
+export type MerchantProfileFieldValue6 = Array<EndUserGeoDistributionEntryResponse>;
+export type CurrentRunway =
+  | "< 6 months"
+  | "6 - 12 months"
+  | "13 - 18 months"
+  | ">18 months/profitable";
+export type HistoricalChargebackRate = "<0.25%" | " 0.25% - 0.5%" | "0.51% - 0.9%" | ">0.9%";
+export interface HistoricalPaymentBehaviorResponse {
+  acceptedPaymentsBefore: boolean;
+  currentRunway?: CurrentRunway | undefined;
+  historicalChargebackRate?: HistoricalChargebackRate | undefined;
+  averageDollarValueChargeback?: MoneyAmountResponse | undefined;
+  paymentProcessingAgreementTerminated?: boolean | undefined;
+  terminationDate?: string | undefined;
+}
+export type MerchantProfileFieldValue =
+  | string
+  | number
+  | boolean
+  | MerchantProfileFieldValueCase4List
+  | MoneyAmountResponse
+  | MerchantProfileFieldValue6
+  | HistoricalPaymentBehaviorResponse;
+export type MerchantProfileFieldConditionOperatorIncludes = "includes";
+export interface MerchantProfileFieldIncludesCondition {
+  field: string;
+  operator: MerchantProfileFieldConditionOperatorIncludes;
+  value: string;
+}
+export type MerchantProfileFieldConditionOperatorEquals = "equals";
+export interface MerchantProfileFieldEqualsCondition {
+  field: string;
+  operator: MerchantProfileFieldConditionOperatorEquals;
+  value: boolean;
+}
+export type MerchantProfileFieldCondition =
+  | MerchantProfileFieldIncludesCondition
+  | MerchantProfileFieldEqualsCondition;
+export type OnboardingFieldPolicySetter = "admin" | "isv";
+export type OnboardingFieldPolicyLevel = "restricted" | "locked" | "concealed";
+/** Only with `restricted`: the options this party allows. */
+export type SubmerchantProfileFieldPolicyAllowedOptionsList = Array<string>;
+export interface SubmerchantProfileFieldPolicy {
+  setBy: OnboardingFieldPolicySetter;
+  level: OnboardingFieldPolicyLevel;
+  /** Only with `restricted`: the options this party allows. */
+  allowedOptions?: SubmerchantProfileFieldPolicyAllowedOptionsList | undefined;
+}
+/** The policies on this field, at most one set by Coinflow (`admin`) and one by you (`isv`). */
+export type SubmerchantProfileFieldPoliciesList = Array<SubmerchantProfileFieldPolicy>;
+export interface SubmerchantProfileField {
+  /** Stable public identifier. Never changes meaning, type or value shape. */
+  slug: string;
+  label: string;
+  description?: string | undefined;
+  type: MerchantProfileFieldType;
+  section: MerchantProfileSection;
+  /** The options the sub-merchant can pick, after every policy's restrictions. */
+  options?: SubmerchantProfileFieldOptionsList | undefined;
+  maxItems?: number | undefined;
+  value?: MerchantProfileFieldValue | undefined;
+  /** Whether an answer is required right now, given the saved answers. */
+  required: boolean;
+  requiredWhen?: MerchantProfileFieldCondition | undefined;
+  /** Whether the field is shown right now, given the saved answers. */
+  visible: boolean;
+  visibleWhen?: MerchantProfileFieldCondition | undefined;
+  /** Whether a policy, on this field or one it depends on, stops it from being changed. */
+  locked: boolean;
+  /** The policies on this field, at most one set by Coinflow (`admin`) and one by you (`isv`). */
+  policies: SubmerchantProfileFieldPoliciesList;
+}
+export type SubmerchantProfileResponseFieldsList = Array<SubmerchantProfileField>;
+export interface SubmerchantProfileResponse {
+  fields: SubmerchantProfileResponseFieldsList;
+  /** Whether the sub-merchant has submitted its onboarding profile. */
+  submitted: boolean;
+  submittedAt?: string | undefined;
+}
 export interface GetSubmerchantsRequest {
   page?: number | undefined;
   limit?: number | undefined;
@@ -1498,6 +1642,7 @@ export interface UpdateSubmerchantRequest {
   payoutMethods?: string | undefined;
   /** Comma-separated regions the sub-merchant's customers are in, for example `US,EU,UK`. */
   endUserJurisdictions?: string | undefined;
+  settlementWallet?: IsvSettlementWallet | undefined;
 }
 /** Values that were accepted but not shown to the sub-merchant, for example a field that isn't part of its onboarding application or a pay-in method that isn't supported. Left out when there are none. */
 export type PatchSubmerchantResponseWarningsList = Array<SubmerchantFieldWarning>;
@@ -1528,14 +1673,17 @@ export interface PatchSubmerchantResponse {
   dba?: string | undefined;
   /** Values that were accepted but not shown to the sub-merchant, for example a field that isn't part of its onboarding application or a pay-in method that isn't supported. Left out when there are none. */
   warnings?: PatchSubmerchantResponseWarningsList | undefined;
+  settlementWallet?: IsvSettlementWalletResponse | undefined;
   merchantId: string;
 }
 export interface CreateSubmerchantRequestBadRequestError {
   msg: string;
 }
 export type UpdateSubmerchantRequestBadRequestError = CreateSubmerchantRequestBadRequestError;
+export type GetSubmerchantProfileRequestConflictError = CreateSubmerchantRequestBadRequestError;
 export type UpdateSubmerchantRequestConflictError = CreateSubmerchantRequestBadRequestError;
 export type UpdateSubmerchantRequestForbiddenError = CreateSubmerchantRequestBadRequestError;
+export type GetSubmerchantProfileRequestNotFoundError = CreateSubmerchantRequestBadRequestError;
 export type UpdateSubmerchantRequestNotFoundError = CreateSubmerchantRequestBadRequestError;
 export type CreateSubmerchantError = BadRequest | CoinflowOpError;
 /** Create Submerchant Create a sub-merchant under your account and pre-fill its onboarding application. `merchantId` and `email` become the sub-merchant's identity and account owner; every other field is optional and is shown to the sub-merchant pre-filled when it opens onboarding. Fields that don't apply to the sub-merchant are accepted and kept, but not shown. Unknown fields are rejected. Limited to 30 sub-merchants per hour per API key. */
@@ -1591,6 +1739,24 @@ export const getSubmerchant: API.OperationMethod<
   span: "GetSubmerchant",
 }));
 
+export type GetSubmerchantProfileError = NotFound | Conflict | CoinflowOpError;
+/** Get Submerchant Profile Get one of your sub-merchant's onboarding profile as a list of fields. Each field has its stable `slug`, its definition, its saved value, whether it's currently visible and required (and the conditions that decide that), and the policies on it. Retired fields aren't included. Reading the profile never changes it. Only sub-merchants on the global onboarding application have a profile. */
+export const getSubmerchantProfile: API.OperationMethod<
+  GetSubmerchantProfileRequest,
+  SubmerchantProfileResponse,
+  GetSubmerchantProfileError,
+  CoinflowOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(256, __c8, 0) as any as S.Schema<GetSubmerchantProfileRequest>,
+  output: __S(263, __c8, 7) as any as S.Schema<SubmerchantProfileResponse>,
+  errors: [NotFound, Conflict],
+  serviceErrors: CoinflowServiceErrors,
+  protocol: CoinflowProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSubmerchantProfile",
+}));
+
 export type GetSubmerchantsError = CoinflowOpError;
 /** Get All Submerchants */
 export const getSubmerchants: API.OperationMethod<
@@ -1599,8 +1765,8 @@ export const getSubmerchants: API.OperationMethod<
   GetSubmerchantsError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<GetSubmerchantsRequest>,
-  output: __S(258, __c8, 2) as any as S.Schema<GetSubmerchantsResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<GetSubmerchantsRequest>,
+  output: __S(290, __c9, 2) as any as S.Schema<GetSubmerchantsResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -1610,15 +1776,15 @@ export const getSubmerchants: API.OperationMethod<
 }));
 
 export type UpdateSubmerchantError = BadRequest | Forbidden | NotFound | Conflict | CoinflowOpError;
-/** Update Submerchant Update a sub-merchant's pre-filled onboarding application. Only the fields in the body change; `websiteUrls` and `developmentUrls` replace the whole list. Fails with 409 once the sub-merchant has submitted its application. */
+/** Update Submerchant Update a sub-merchant's pre-filled onboarding application. Only the fields in the body change; `websiteUrls` and `developmentUrls` replace the whole list. Fails with 409 once the sub-merchant has submitted its application, unless the body only sets `settlementWallet`. */
 export const updateSubmerchant: API.OperationMethod<
   UpdateSubmerchantRequest,
   PatchSubmerchantResponse,
   UpdateSubmerchantError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<UpdateSubmerchantRequest>,
-  output: __S(289, __c9, 1) as any as S.Schema<PatchSubmerchantResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<UpdateSubmerchantRequest>,
+  output: __S(321, __c10, 1) as any as S.Schema<PatchSubmerchantResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -1650,6 +1816,7 @@ function __c0(j: number): any {
           endUserJurisdictions: S.optional(S.String),
           merchantId: S.String,
           email: S.String,
+          settlementWallet: S.optional(__S(64, __c2, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/submerchant", code: 200 })),
       ).annotate({ identifier: "CreateSubmerchantRequest" });
     case 1:
@@ -1679,7 +1846,8 @@ function __c0(j: number): any {
           businessEmail: S.optional(S.String),
           industry: S.optional(S.String),
           dba: S.optional(S.String),
-          warnings: S.optional(__S(65, __c2, 1)),
+          warnings: S.optional(__S(66, __c2, 2)),
+          settlementWallet: S.optional(__S(67, __c2, 3)),
           email: S.String,
           merchantId: S.String,
         }),
@@ -1697,12 +1865,27 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          blockchain: S.String,
+          address: S.String,
+          attested: S.Boolean,
+        }),
+      ).annotate({ identifier: "IsvSettlementWallet" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           field: S.String,
           message: S.String,
         }),
       ).annotate({ identifier: "SubmerchantFieldWarning" });
-    case 1:
-      return S.Array(__S(64, __c2, 0));
+    case 2:
+      return S.Array(__S(65, __c2, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          blockchain: S.String,
+          address: S.String,
+        }),
+      ).annotate({ identifier: "IsvSettlementWalletResponse" });
   }
 }
 function __c3(j: number): any {
@@ -1984,6 +2167,7 @@ function __c5(j: number): any {
           corporateStructureSubmitted: S.optional(S.Boolean),
           applicationSubmitted: S.optional(S.Boolean),
           applicationSubmittedAt: S.optional(S.String),
+          applicationReopenedAt: S.optional(S.String),
           lockIndustry: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MerchantGoLiveChecklist" });
@@ -2088,6 +2272,7 @@ function __c6(j: number): any {
           threeDsChallengePreference: S.String,
           avsCheck: S.Boolean,
           verificationSettings: S.optional(__S(196, __c6, 4)),
+          individualNameMatchThreshold: S.optional(S.Number),
           nameMatchThreshold: S.optional(S.Number),
           saveCardDefault: S.optional(S.Boolean),
           supportsApplePay: S.optional(S.Boolean),
@@ -2473,6 +2658,65 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          submerchantId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/submerchant/{submerchantId}/profile", code: 200 })),
+      ).annotate({ identifier: "GetSubmerchantProfileRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.String,
+          label: S.String,
+          retired: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "MerchantProfileFieldOption" });
+    case 2:
+      return S.Array(__S(257, __c8, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          setBy: S.String,
+          level: S.String,
+          allowedOptions: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "SubmerchantProfileFieldPolicy" });
+    case 4:
+      return S.Array(__S(259, __c8, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          slug: S.String,
+          label: S.String,
+          description: S.optional(S.String),
+          type: S.String,
+          section: S.String,
+          options: S.optional(__S(258, __c8, 2)),
+          maxItems: S.optional(S.Number),
+          value: S.optional(S.Unknown),
+          required: S.Boolean,
+          requiredWhen: S.optional(S.Unknown),
+          visible: S.Boolean,
+          visibleWhen: S.optional(S.Unknown),
+          locked: S.Boolean,
+          policies: __S(260, __c8, 4),
+        }),
+      ).annotate({ identifier: "SubmerchantProfileField" });
+    case 6:
+      return S.Array(__S(261, __c8, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          fields: __S(262, __c8, 6),
+          submitted: S.Boolean,
+          submittedAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SubmerchantProfileResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
@@ -2481,12 +2725,12 @@ function __c8(j: number): any {
     case 1:
       return S.Array(__S(224, __c7, 0));
     case 2:
-      return S.suspend(() => __S(257, __c8, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(289, __c9, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetSubmerchantsResponse",
       });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2507,6 +2751,7 @@ function __c9(j: number): any {
           payinMethods: S.optional(S.String),
           payoutMethods: S.optional(S.String),
           endUserJurisdictions: S.optional(S.String),
+          settlementWallet: S.optional(__S(64, __c2, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/submerchant/{submerchantId}", code: 200 })),
       ).annotate({ identifier: "UpdateSubmerchantRequest" });
     case 1:
@@ -2536,7 +2781,8 @@ function __c9(j: number): any {
           businessEmail: S.optional(S.String),
           industry: S.optional(S.String),
           dba: S.optional(S.String),
-          warnings: S.optional(__S(65, __c2, 1)),
+          warnings: S.optional(__S(66, __c2, 2)),
+          settlementWallet: S.optional(__S(67, __c2, 3)),
           merchantId: S.String,
         }),
       ).annotate({ identifier: "PatchSubmerchantResponse" });

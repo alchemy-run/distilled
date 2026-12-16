@@ -1237,9 +1237,26 @@ export type SignalScoutConfigWriteScopesList = Array<string>;
 export type SignalScoutConfigReportActionsList = Array<string>;
 /** * `day` - Day * `week` - Week * `month` - Month */
 export type CalendarUnitEnum = "day" | "week" | "month";
+/** Read-only spend in each rolling spend limit window. Private trial runs are left out, as they are from the limits. */
+export interface ScoutSpendByWindow {
+  /** Spend in the last 24 hours, in USD. */
+  day: number;
+  /** Spend in the last 7 days, in USD. */
+  week: number;
+  /** Spend in the last 30 days, in USD. */
+  month: number;
+}
 /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
 export type SignalScoutConfigAllowedMcpToolsList = Array<string>;
 export type ScoutPrecheckQuerySourceEnum = "config" | "skill_default" | "off";
+export interface ScoutExperimentArm {
+  /** The feature flag key of the scout experiment. */
+  flag_key: string;
+  /** The arm this project is in. Every environment of the project is in the same arm. */
+  variant: string;
+}
+/** The scout experiments that change this scout's runs for this project, and the arm of each. An arm can replace the pre-check or the model for a run, so a run can differ from `effective_precheck_query` and `model`, which show this scout's own config. */
+export type SignalScoutConfigExperimentArmsList = Array<ScoutExperimentArm>;
 /** * `run` - Run * `skip` - Skip * `error` - Error */
 export type SignalScoutConfigPrecheckOutcomeEnum = "run" | "skip" | "error";
 /** Free-form labels for grouping the fleet, e.g. `["revenue", "on-call"]`. Normalized to lowercase kebab-case (`On Call` and `on_call` both become `on-call`), deduped, and stored sorted; at most 10 tags, each at most 50 characters once normalized. Pass the full desired set -- a write replaces the existing tags rather than merging into them. Filter the config list with the `tags` query parameter. */
@@ -1317,6 +1334,8 @@ export interface SignalScoutConfig {
   spend_limit_reached: boolean;
   /** The earliest time this scout's spend in its window drops below its limit if it spends nothing more, so runs can start again. An estimate, because a run in progress can still add cost. Null when the scout is under its limit, has none, or spend limits are not available on this project. */
   spend_limit_resumes_at: string | null;
+  /** What this scout spent in each spend limit window, in USD, whether or not it has a limit. Null when spend limits are not available on this project. */
+  spend_by_window_usd: ScoutSpendByWindow | null;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked: boolean;
   /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
@@ -1333,6 +1352,8 @@ export interface SignalScoutConfig {
   effective_precheck_query: string | null;
   /** Where `effective_precheck_query` comes from: `config` (this scout's `precheck_query`), `skill_default` (the default its skill ships), or `off` (no pre-check runs). `skill_default` with a null `effective_precheck_query` means the scout runs a built-in check in code. */
   precheck_query_source: ScoutPrecheckQuerySourceEnum;
+  /** The scout experiments that change this scout's runs for this project, and the arm of each. An arm can replace the pre-check or the model for a run, so a run can differ from `effective_precheck_query` and `model`, which show this scout's own config. */
+  experiment_arms: SignalScoutConfigExperimentArmsList;
   /** When a scheduled run last evaluated this scout's pre-check. A skipped run writes no run row, so this stays recent while `last_run_at` ages. Null if no pre-check has run. */
   last_precheck_at: string | null;
   /** The outcome of the latest scheduled pre-check: `run` (the query found something new), `skip` (nothing new, so the run did not start), or `error` (the query failed and the run started). Null if no pre-check has run. * `run` - Run * `skip` - Skip * `error` - Error */
@@ -2772,6 +2793,16 @@ export interface VariantReadout {
 }
 /** One entry per watched variant, plus any variant still holding observations. */
 export type ExperimentVariantsReadoutVariantsList = Array<VariantReadout>;
+/** One observation id per variant key, at the same step, to open side by side. Ids the scout can't back are dropped, and a pair left with fewer than two variants is dropped with them. */
+export type VariantAnalysisPairObservationsMap = { [key: string]: string | undefined };
+export interface VariantAnalysisPair {
+  /** One observation id per variant key, at the same step, to open side by side. Ids the scout can't back are dropped, and a pair left with fewer than two variants is dropped with them. */
+  observations: VariantAnalysisPairObservationsMap;
+  /** The point in the session the pair is taken at. Null when the scout gave none. */
+  step: string | null;
+}
+/** Observations at the same step in different variants, as the evidence for the mechanism. */
+export type VariantAnalysisDifferencePairedExamplesList = Array<VariantAnalysisPair>;
 /** Summaries the analysis read that show the theme, per variant key, as the scout counted them. */
 export type VariantAnalysisDifferenceCountsMap = { [key: string]: number | undefined };
 /** Per variant key, how many summaries the theme was counted over, for a theme counted over fewer summaries than the analysis read in total. Empty when it was counted over all of them. */
@@ -2781,6 +2812,12 @@ export interface VariantAnalysisDifference {
   theme: string;
   /** What differs between the variants. */
   statement: string;
+  /** What about the variant produces the difference and what it costs the user. Null when the summaries don't show a cause, or when the scout didn't look for one. */
+  mechanism: string | null;
+  /** Whether the scout looked for a mechanism. False for a scout on an older or edited template, so a null mechanism says nothing about the cause. */
+  mechanism_checked: boolean;
+  /** Observations at the same step in different variants, as the evidence for the mechanism. */
+  paired_examples: VariantAnalysisDifferencePairedExamplesList;
   /** Summaries the analysis read that show the theme, per variant key, as the scout counted them. */
   counts: VariantAnalysisDifferenceCountsMap;
   /** Per variant key, how many summaries the theme was counted over, for a theme counted over fewer summaries than the analysis read in total. Empty when it was counted over all of them. */
@@ -3496,7 +3533,7 @@ export const createVisionScannersScout: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(548, __c17, 4) as any as S.Schema<CreateVisionScannersScoutRequest>,
-  output: __S(556, __c17, 12) as any as S.Schema<ScannerScoutCreateResponse>,
+  output: __S(559, __c17, 15) as any as S.Schema<ScannerScoutCreateResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4090,7 +4127,7 @@ export const listVisionScannersVariants: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2080, __c65, 0) as any as S.Schema<ListVisionScannersVariantsRequest>,
-  output: __S(2089, __c65, 9) as any as S.Schema<ExperimentVariantsReadout>,
+  output: __S(2092, __c65, 12) as any as S.Schema<ExperimentVariantsReadout>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5076,6 +5113,23 @@ function __c17(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
+          day: S.Number,
+          week: S.Number,
+          month: S.Number,
+        }),
+      ).annotate({ identifier: "ScoutSpendByWindow" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          flag_key: S.String,
+          variant: S.String,
+        }),
+      ).annotate({ identifier: "ScoutExperimentArm" });
+    case 13:
+      return S.Array(__S(556, __c17, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           skill_name: S.String,
           description: S.String,
@@ -5112,6 +5166,7 @@ function __c17(j: number): any {
           spend_in_window_usd: S.NullOr(S.Number),
           spend_limit_reached: S.Boolean,
           spend_limit_resumes_at: S.NullOr(S.String),
+          spend_by_window_usd: S.NullOr(__S(555, __c17, 11)),
           lifecycle_locked: S.Boolean,
           allowed_mcp_tools: S.NullOr(__S(1376, __c43, 0)),
           tool_preset: S.NullOr(S.String),
@@ -5120,6 +5175,7 @@ function __c17(j: number): any {
           precheck_needs_author: S.Boolean,
           effective_precheck_query: S.NullOr(S.String),
           precheck_query_source: S.String,
+          experiment_arms: __S(557, __c17, 13),
           last_precheck_at: S.NullOr(S.String),
           last_precheck_outcome: S.NullOr(S.String),
           last_precheck_row_count: S.NullOr(S.Number),
@@ -5135,11 +5191,11 @@ function __c17(j: number): any {
           updated_at: S.String,
         }),
       ).annotate({ identifier: "SignalScoutConfig" });
-    case 12:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           created: S.Boolean,
-          config: __S(555, __c17, 11),
+          config: __S(558, __c17, 14),
         }),
       ).annotate({ identifier: "ScannerScoutCreateResponse" });
   }
@@ -6643,17 +6699,31 @@ function __c65(j: number): any {
     case 5:
       return S.Array(__S(2084, __c65, 4));
     case 6:
+      return S.Record(S.String, S.String);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          observations: __S(2086, __c65, 6),
+          step: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "VariantAnalysisPair" });
+    case 8:
+      return S.Array(__S(2087, __c65, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           theme: S.String,
           statement: S.String,
+          mechanism: S.NullOr(S.String),
+          mechanism_checked: S.Boolean,
+          paired_examples: __S(2088, __c65, 8),
           counts: __S(736, __c23, 0),
           read: __S(736, __c23, 0),
         }),
       ).annotate({ identifier: "VariantAnalysisDifference" });
-    case 7:
-      return S.Array(__S(2086, __c65, 6));
-    case 8:
+    case 10:
+      return S.Array(__S(2089, __c65, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           scout_config_id: S.String,
@@ -6663,15 +6733,15 @@ function __c65(j: number): any {
           current: S.Boolean,
         }),
       ).annotate({ identifier: "VariantsAnalysisState" });
-    case 9:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           experiment: S.NullOr(__S(2081, __c65, 1)),
           window: __S(1920, __c60, 0),
           variants: __S(2085, __c65, 5),
-          differences: S.NullOr(__S(2087, __c65, 7)),
+          differences: S.NullOr(__S(2090, __c65, 10)),
           unattributed_count: S.Number,
-          analysis: S.NullOr(__S(2088, __c65, 8)),
+          analysis: S.NullOr(__S(2091, __c65, 11)),
         }),
       ).annotate({ identifier: "ExperimentVariantsReadout" });
   }

@@ -151,9 +151,9 @@ export interface CreateGroupResponse {
 }
 export interface CreateMessageReceiverRequest {
   Name: string;
-  CountryCode: string;
   Email: string;
-  PhoneNumber: string;
+  CountryCode?: string | undefined;
+  PhoneNumber?: string | undefined;
   Remark?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -5067,9 +5067,9 @@ function __c105(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
-          CountryCode: S.String,
           Email: S.String,
-          PhoneNumber: S.String,
+          CountryCode: S.optional(S.String),
+          PhoneNumber: S.optional(S.String),
           Remark: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(

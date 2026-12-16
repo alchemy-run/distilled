@@ -5797,6 +5797,57 @@ export interface CloneViralTask {
   SessionContext?: string | undefined;
   SessionId?: string | undefined;
 }
+export interface FaceSwapPerson {
+  SrcImages?: StringList | undefined;
+  DstImage?: string | undefined;
+}
+export type FaceSwapPersonList = Array<FaceSwapPerson>;
+export type VideoFaceSwapOutputConfig = AigcVideoRedrawOutputConfig;
+export interface VideoFaceSwapInput {
+  Url?: string | undefined;
+  Persons?: FaceSwapPersonList | undefined;
+  OutputConfig?: AigcVideoRedrawOutputConfig | undefined;
+}
+export type VideoFaceSwapOutputFileInfo = AigcImageTaskOutputFileInfo;
+export type VideoFaceSwapOutputFileInfoList = Array<AigcImageTaskOutputFileInfo>;
+export interface VideoFaceSwapOutput {
+  FileInfos?: VideoFaceSwapOutputFileInfoList | undefined;
+}
+export interface VideoFaceSwap {
+  TaskId?: string | undefined;
+  Status?: string | undefined;
+  ErrCode?: number | undefined;
+  ErrCodeExt?: string | undefined;
+  Message?: string | undefined;
+  Progress?: number | undefined;
+  Input?: VideoFaceSwapInput | undefined;
+  Output?: VideoFaceSwapOutput | undefined;
+  SessionId?: string | undefined;
+  SessionContext?: string | undefined;
+}
+export type VideoCharacterSwapOutputConfig = AigcVideoRedrawOutputConfig;
+export interface VideoCharacterSwapInput {
+  Url?: string | undefined;
+  CharacterUrl?: string | undefined;
+  OutputConfig?: AigcVideoRedrawOutputConfig | undefined;
+}
+export type VideoCharacterSwapOutputFileInfo = AigcImageTaskOutputFileInfo;
+export type VideoCharacterSwapOutputFileInfoList = Array<AigcImageTaskOutputFileInfo>;
+export interface VideoCharacterSwapOutput {
+  FileInfos?: VideoCharacterSwapOutputFileInfoList | undefined;
+}
+export interface VideoCharacterSwap {
+  TaskId?: string | undefined;
+  Status?: string | undefined;
+  ErrCode?: number | undefined;
+  ErrCodeExt?: string | undefined;
+  Message?: string | undefined;
+  Progress?: number | undefined;
+  Input?: VideoCharacterSwapInput | undefined;
+  Output?: VideoCharacterSwapOutput | undefined;
+  SessionId?: string | undefined;
+  SessionContext?: string | undefined;
+}
 export interface DescribeTaskDetailResponse {
   TaskType?: string | undefined;
   Status?: string | undefined;
@@ -5849,6 +5900,8 @@ export interface DescribeTaskDetailResponse {
   DNATask?: DNATask | undefined;
   SearchMediaBySemanticsAsync?: SearchMediaBySemanticsAsync | undefined;
   CloneViralTask?: CloneViralTask | undefined;
+  VideoFaceSwapTask?: VideoFaceSwap | undefined;
+  VideoCharacterSwapTask?: VideoCharacterSwap | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeTasksRequest {
@@ -10405,7 +10458,7 @@ export const describeTaskDetail: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2592, __c81, 0) as any as S.Schema<DescribeTaskDetailRequest>,
-  output: __S(2632, __c82, 8) as any as S.Schema<DescribeTaskDetailResponse>,
+  output: __S(2638, __c82, 14) as any as S.Schema<DescribeTaskDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -15046,6 +15099,61 @@ function __c82(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          SrcImages: S.optional(__S(96, __c3, 0)),
+          DstImage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FaceSwapPerson" });
+    case 9:
+      return S.Array(__S(2632, __c82, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          Url: S.optional(S.String),
+          Persons: S.optional(__S(2633, __c82, 9)),
+          OutputConfig: S.optional(__S(4673, __c146, 1)),
+        }),
+      ).annotate({ identifier: "VideoFaceSwapInput" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.String),
+          Status: S.optional(S.String),
+          ErrCode: S.optional(S.Number),
+          ErrCodeExt: S.optional(S.String),
+          Message: S.optional(S.String),
+          Progress: S.optional(S.Number),
+          Input: S.optional(__S(2634, __c82, 10)),
+          Output: S.optional(__S(3004, __c93, 28)),
+          SessionId: S.optional(S.String),
+          SessionContext: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoFaceSwap" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          Url: S.optional(S.String),
+          CharacterUrl: S.optional(S.String),
+          OutputConfig: S.optional(__S(4673, __c146, 1)),
+        }),
+      ).annotate({ identifier: "VideoCharacterSwapInput" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.String),
+          Status: S.optional(S.String),
+          ErrCode: S.optional(S.Number),
+          ErrCodeExt: S.optional(S.String),
+          Message: S.optional(S.String),
+          Progress: S.optional(S.Number),
+          Input: S.optional(__S(2636, __c82, 12)),
+          Output: S.optional(__S(3004, __c93, 28)),
+          SessionId: S.optional(S.String),
+          SessionContext: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoCharacterSwap" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
           TaskType: S.optional(S.String),
           Status: S.optional(S.String),
           CreateTime: S.optional(S.String),
@@ -15097,6 +15205,8 @@ function __c82(j: number): any {
           DNATask: S.optional(__S(2630, __c82, 6)),
           SearchMediaBySemanticsAsync: S.optional(__S(2631, __c82, 7)),
           CloneViralTask: S.optional(__S(3034, __c94, 26)),
+          VideoFaceSwapTask: S.optional(__S(2635, __c82, 11)),
+          VideoCharacterSwapTask: S.optional(__S(2637, __c82, 13)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTaskDetailResponse" });

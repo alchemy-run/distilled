@@ -350,6 +350,7 @@ export interface Group {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -1937,6 +1938,7 @@ export interface GetMemberOfAsGroupResponse {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -2979,6 +2981,7 @@ export interface GetTransitiveMemberOfAsGroupResponse {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -6261,6 +6264,7 @@ function __c35(j: number): any {
           isSubscribedByMail: S.optional(S.NullOr(S.Boolean)),
           licenseProcessingState: S.optional(S.NullOr(__S(1122, __c35, 2))),
           mail: S.optional(S.NullOr(S.String)),
+          mailboxId: S.optional(S.NullOr(S.String)),
           mailEnabled: S.optional(S.NullOr(S.Boolean)),
           mailNickname: S.optional(S.NullOr(S.String)),
           membershipRule: S.optional(S.NullOr(S.String)),

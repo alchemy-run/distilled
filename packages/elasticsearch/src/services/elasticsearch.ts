@@ -2125,10 +2125,10 @@ export interface TypesScoreSort {
 export type TypesSortMode = "min" | "max" | "sum" | "avg" | "median";
 export type TypesDistanceUnit = "in" | "ft" | "yd" | "mi" | "nmi" | "km" | "m" | "cm" | "mm";
 export interface TypesNestedSortValue {
-  filter?: unknown | undefined;
+  filter?: TypesQueryDslQueryContainer | undefined;
   max_children?: number | undefined;
-  nested?: unknown | undefined;
-  path: unknown;
+  nested?: TypesNestedSortValue | undefined;
+  path: string;
 }
 export interface TypesGeoDistanceSort {
   mode?: TypesSortMode | (string & {}) | undefined;
@@ -10840,7 +10840,7 @@ export interface CatShardsShardsRecord {
   node?: string | undefined;
   /** The sync identifier. */
   sync_id?: string | undefined;
-  /** The reason for the last change to the state of an unassigned shard. It does not explain why the shard is currently unassigned; use the cluster allocation explain API for that information. Returned values include: `ALLOCATION_FAILED`: Unassigned as a result of a failed allocation of the shard. `CLUSTER_RECOVERED`: Unassigned as a result of a full cluster recovery. `DANGLING_INDEX_IMPORTED`: Unassigned as a result of importing a dangling index. `EXISTING_INDEX_RESTORED`: Unassigned as a result of restoring into a closed index. `FORCED_EMPTY_PRIMARY`: The shard's allocation was last modified by forcing an empty primary using the cluster reroute API. `INDEX_CLOSED`: Unassigned because the index was closed. `INDEX_CREATED`: Unassigned as a result of an API creation of an index. `INDEX_REOPENED`: Unassigned as a result of opening a closed index. `MANUAL_ALLOCATION`: The shard's allocation was last modified by the cluster reroute API. `NEW_INDEX_RESTORED`: Unassigned as a result of restoring into a new index. `NODE_LEFT`: Unassigned as a result of the node hosting it leaving the cluster. `NODE_RESTARTING`: Similar to `NODE_LEFT`, except that the node was registered as restarting using the node shutdown API. `PRIMARY_FAILED`: The shard was initializing as a replica, but the primary shard failed before the initialization completed. `REALLOCATED_REPLICA`: A better replica location is identified and causes the existing replica allocation to be cancelled. `REINITIALIZED`: When a shard moves from started back to initializing. `REPLICA_ADDED`: Unassigned as a result of explicit addition of a replica. `REROUTE_CANCELLED`: Unassigned as a result of explicit cancel reroute command. */
+  /** The reason the shard became unassigned. It does not explain why the shard is currently unassigned; use the cluster allocation explain API for that information. Returned values include: `ALLOCATION_FAILED`: Unassigned as a result of a failed allocation of the shard. `CLUSTER_RECOVERED`: Unassigned as a result of a full cluster recovery. `DANGLING_INDEX_IMPORTED`: Unassigned as a result of importing a dangling index. `EXISTING_INDEX_RESTORED`: Unassigned as a result of restoring into a closed index. `FORCED_EMPTY_PRIMARY`: The shard's allocation was last modified by forcing an empty primary using the cluster reroute API. `INDEX_CLOSED`: Unassigned because the index was closed. `INDEX_CREATED`: Unassigned as a result of an API creation of an index. `INDEX_REOPENED`: Unassigned as a result of opening a closed index. `MANUAL_ALLOCATION`: The shard's allocation was last modified by the cluster reroute API. `NEW_INDEX_RESTORED`: Unassigned as a result of restoring into a new index. `NODE_LEFT`: Unassigned as a result of the node hosting it leaving the cluster. `NODE_RESTARTING`: Similar to `NODE_LEFT`, except that the node was registered as restarting using the node shutdown API. `PRIMARY_FAILED`: The shard was initializing as a replica, but the primary shard failed before the initialization completed. `REALLOCATED_REPLICA`: A better replica location is identified and causes the existing replica allocation to be cancelled. `REINITIALIZED`: When a shard moves from started back to initializing. `REPLICA_ADDED`: Unassigned as a result of explicit addition of a replica. `REROUTE_CANCELLED`: Unassigned as a result of explicit cancel reroute command. */
   unassigned_reason?: string | undefined;
   /** The time at which the shard became unassigned in Coordinated Universal Time (UTC). */
   unassigned_at?: string | undefined;
@@ -23091,7 +23091,7 @@ export interface IndicesValidateQueryRequest {
   q?: string | undefined;
   /** A custom value used to route operations to a specific shard. Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead. */
   routing?: TypesRouting | undefined;
-  /** Query in the Lucene query string syntax. */
+  /** The query to validate, written in Query DSL. */
   query?: TypesQueryDslQueryContainer | undefined;
 }
 export interface IndicesValidateQueryIndicesValidationExplanation {
@@ -23136,7 +23136,7 @@ export interface IndicesValidateQuery1Request {
   q?: string | undefined;
   /** A custom value used to route operations to a specific shard. Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead. */
   routing?: TypesRouting | undefined;
-  /** Query in the Lucene query string syntax. */
+  /** The query to validate, written in Query DSL. */
   query?: TypesQueryDslQueryContainer | undefined;
 }
 export type IndicesValidateQuery1ResponseExplanationsList =
@@ -23176,7 +23176,7 @@ export interface IndicesValidateQuery2Request {
   q?: string | undefined;
   /** A custom value used to route operations to a specific shard. Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead. */
   routing?: TypesRouting | undefined;
-  /** Query in the Lucene query string syntax. */
+  /** The query to validate, written in Query DSL. */
   query?: TypesQueryDslQueryContainer | undefined;
 }
 export type IndicesValidateQuery2ResponseExplanationsList =
@@ -23216,7 +23216,7 @@ export interface IndicesValidateQuery3Request {
   q?: string | undefined;
   /** A custom value used to route operations to a specific shard. Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead. */
   routing?: TypesRouting | undefined;
-  /** Query in the Lucene query string syntax. */
+  /** The query to validate, written in Query DSL. */
   query?: TypesQueryDslQueryContainer | undefined;
 }
 export type IndicesValidateQuery3ResponseExplanationsList =
@@ -30140,6 +30140,8 @@ export interface MlTypesAnomaly {
   is_interim: boolean;
   /** Identifier for the anomaly detection job. */
   job_id: string;
+  /** An indication of how strongly the anomaly is multi bucket or single bucket. The value is on a scale of -5.0 to +5.0, where -5.0 means the anomaly is purely single bucket and +5.0 means the anomaly is purely multi bucket. It is not the same as `anomaly_score_explanation.multi_bucket_impact`, which is an integer. This field is not present for population analysis results. */
+  multi_bucket_impact?: number | undefined;
   /** The field used to split the data. In particular, this property is used for analyzing the splits with respect to the history of all splits. It is used for finding unusual values in the population of all splits. */
   over_field_name?: string | undefined;
   /** The value of `over_field_name`. */
@@ -51063,7 +51065,7 @@ export const mlPutTrainedModelVocabulary: API.OperationMethod<
 }));
 
 export type MlResetJobError = ElasticsearchOpError;
-/** Reset an anomaly detection job All model state and results are deleted. The job is ready to start over as if it had just been created. It is not currently possible to reset multiple jobs using wildcards or a comma separated list. ## Required authorization * Cluster privileges: `manage_ml` */
+/** Reset an anomaly detection job All model state and results are deleted. The job is ready to start over as if it had just been created. The job must be closed. If it is open, the request returns a `409` conflict error. To close it, use the close anomaly detection jobs API. It is not currently possible to reset multiple jobs using wildcards or a comma separated list. ## Required authorization * Cluster privileges: `manage_ml` */
 export const mlResetJob: API.OperationMethod<
   MlResetJobRequest,
   TypesAcknowledgedResponseBase,
@@ -72424,6 +72426,7 @@ function __c544(j: number): any {
           initial_record_score: S.Number,
           is_interim: S.Boolean,
           job_id: S.String,
+          multi_bucket_impact: S.optional(S.Number),
           over_field_name: S.optional(S.String),
           over_field_value: S.optional(S.String),
           partition_field_name: S.optional(S.String),

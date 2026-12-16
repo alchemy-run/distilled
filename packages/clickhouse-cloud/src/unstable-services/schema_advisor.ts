@@ -71,25 +71,6 @@ export interface SchemaAdvisorBenchmarkQueryTemplate {
 /** Replayed query templates. Empty until `status` is `completed`. */
 export type SchemaAdvisorBenchmarkResponseQueryTemplatesList =
   Array<SchemaAdvisorBenchmarkQueryTemplate>;
-export interface SchemaAdvisorBenchmarkMeasurement {
-  /** ID of the replayed query template. */
-  queryTemplateId: string;
-  /** Schema the query ran against. One of `baseline`, `candidate`. */
-  variant: string;
-  /** Index of the parameter set the query ran with. */
-  parameterSetIndex: number;
-  /** Repetition number of the query run. */
-  iteration: number;
-  /** Rows read, as a decimal string. */
-  readRows: string | null;
-  /** Bytes read, as a decimal string. */
-  readBytes: string | null;
-  /** ClickHouse error code when the query failed. */
-  errorCode: string | null;
-}
-/** Per-query reads and errors for each schema. Empty until `status` is `completed`. */
-export type SchemaAdvisorBenchmarkResponseMeasurementsList =
-  Array<SchemaAdvisorBenchmarkMeasurement>;
 /** Latency on the source schema. */
 export interface SchemaAdvisorBenchmarkSummaryBaseline {
   /** Median latency, in milliseconds. Null when no run succeeded. */
@@ -112,8 +93,8 @@ export type SchemaAdvisorBenchmarkResponseSummariesList = Array<SchemaAdvisorBen
 export interface SchemaAdvisorBenchmarkResponse {
   /** ID of the Schema Advisor benchmark run. */
   benchmarkId: string;
-  /** ID of the Schema Advisor plan. */
-  planId: string;
+  /** Where the benchmark runs. One of `source` (the source service) or `ephemeral` (a temporary service restored from the latest backup). */
+  target: string;
   /** Benchmark run status. One of `queued`, `creating_ephemeral_service`, `extracting_workload`, `materializing_data`, `tables_ready`, `running`, `completed`, `failed`, `cancelled`. */
   status: string;
   /** When the run started. A new start resets it, which tells a client the run it started was replaced. */
@@ -124,8 +105,6 @@ export interface SchemaAdvisorBenchmarkResponse {
   errorMessage: string | null;
   /** Replayed query templates. Empty until `status` is `completed`. */
   queryTemplates: SchemaAdvisorBenchmarkResponseQueryTemplatesList;
-  /** Per-query reads and errors for each schema. Empty until `status` is `completed`. */
-  measurements: SchemaAdvisorBenchmarkResponseMeasurementsList;
   /** Per-template comparison of the source and candidate schemas. Empty until `status` is `completed`. */
   summaries: SchemaAdvisorBenchmarkResponseSummariesList;
 }
@@ -147,7 +126,7 @@ export interface SchemaAdvisorFinalizationAvailabilityApply {
 /** Drops the sandbox tables after the change reached the live table, completing the plan. Dismiss a plan to drop its sandbox tables before then. */
 export type SchemaAdvisorFinalizationAvailabilityCleanup =
   SchemaAdvisorFinalizationAvailabilityApply;
-/** Runs `materializeStatements` to build the added indexes or projections for existing data. In-place plans only, once the schema change is applied, including after cleanup. Not allowed while a materialization is running. */
+/** Runs `materializeSql` to build the added indexes or projections for existing data. In-place plans only, once the schema change is applied, including after cleanup. Not allowed while a materialization is running. */
 export type SchemaAdvisorFinalizationAvailabilityMaterialize =
   SchemaAdvisorFinalizationAvailabilityApply;
 /** Which finalization actions can run now, and why not. */
@@ -156,11 +135,9 @@ export interface SchemaAdvisorFinalizationAvailability {
   apply: SchemaAdvisorFinalizationAvailabilityApply;
   /** Drops the sandbox tables after the change reached the live table, completing the plan. Dismiss a plan to drop its sandbox tables before then. */
   cleanup: SchemaAdvisorFinalizationAvailabilityApply;
-  /** Runs `materializeStatements` to build the added indexes or projections for existing data. In-place plans only, once the schema change is applied, including after cleanup. Not allowed while a materialization is running. */
+  /** Runs `materializeSql` to build the added indexes or projections for existing data. In-place plans only, once the schema change is applied, including after cleanup. Not allowed while a materialization is running. */
   materialize?: SchemaAdvisorFinalizationAvailabilityApply | undefined;
 }
-/** In-place plans only. One MATERIALIZE INDEX or MATERIALIZE PROJECTION statement per added index or projection. The apply covers new data only; run these with the materialize action, or yourself, to build them for existing data. */
-export type SchemaAdvisorFinalizationMaterializeStatementsList = Array<string>;
 /** Progress of the materialize statements, read from `system.mutations` on the source table. In-place plans only, once the schema change is applied. */
 export interface SchemaAdvisorFinalizationMaterialization {
   /** Materialization status. One of `not_started`, `running`, `complete`, `failed`. */
@@ -177,7 +154,7 @@ export interface SchemaAdvisorFinalizationSourceTable {
   /** Table name. */
   table: string;
 }
-/** Sandbox table with the proposed schema. */
+/** Sandbox table with the recommended schema. While a `cutover` plan is `applied`, it holds the previous live table, with the original schema. */
 export type SchemaAdvisorFinalizationCandidateSandboxTable = SchemaAdvisorFinalizationSourceTable;
 export interface SchemaAdvisorFinalization {
   /** ID of the Schema Advisor plan. */
@@ -188,9 +165,7 @@ export interface SchemaAdvisorFinalization {
   availability: SchemaAdvisorFinalizationAvailability;
   /** SQL that applies the schema change to the live table. */
   applySql: string;
-  /** In-place plans only. One MATERIALIZE INDEX or MATERIALIZE PROJECTION statement per added index or projection. The apply covers new data only; run these with the materialize action, or yourself, to build them for existing data. */
-  materializeStatements?: SchemaAdvisorFinalizationMaterializeStatementsList | undefined;
-  /** In-place plans only. `materializeStatements` joined into one string; send it as `expectedSql` to run the materialize action. */
+  /** In-place plans only. One MATERIALIZE INDEX or MATERIALIZE PROJECTION statement per added index or projection, separated by semicolons. The apply covers new data only; send this SQL as `expectedSql` to run the materialize action, or run it yourself, to build them for existing data. */
   materializeSql?: string | undefined;
   /** Progress of the materialize statements, read from `system.mutations` on the source table. In-place plans only, once the schema change is applied. */
   materialization?: SchemaAdvisorFinalizationMaterialization | undefined;
@@ -198,7 +173,7 @@ export interface SchemaAdvisorFinalization {
   cleanupSql: string;
   /** Production table the plan changes. */
   sourceTable: SchemaAdvisorFinalizationSourceTable;
-  /** Sandbox table with the proposed schema. */
+  /** Sandbox table with the recommended schema. While a `cutover` plan is `applied`, it holds the previous live table, with the original schema. */
   candidateSandboxTable: SchemaAdvisorFinalizationSourceTable;
   /** Finalization status. `not_applied`: the schema change has not been applied yet; check `availability.apply` to see whether it can be, and why not. `applied`: the schema change is live and the sandbox table can be cleaned up. `cleaned_up`: the sandbox table has been dropped. Materialization of existing data is tracked separately in `materialization`. One of `not_applied`, `applied`, `cleaned_up`. */
   status: string;
@@ -211,187 +186,95 @@ export interface SchemaAdvisorGetPlanRequest {
   /** ID of the Schema Advisor plan. */
   planId: string;
 }
-/** Production table whose schema the plan changes. */
-export type SchemaAdvisorExecutionPlanMetadataSourceTable = SchemaAdvisorFinalizationSourceTable;
-/** Context the plan was generated for. */
-export interface SchemaAdvisorExecutionPlanMetadata {
-  /** Production table whose schema the plan changes. */
-  sourceTable: SchemaAdvisorFinalizationSourceTable;
-}
-export interface SchemaAdvisorExecutionPlanCompiledStepsCase0BaselineItemColumnChangesItem {
-  /** Column name. */
-  name: string;
-  /** Column type in the source table. */
-  fromType: string;
-  /** Column type in the created table. */
-  toType: string;
-}
-/** Columns whose type differs from the source table. */
-export type SchemaAdvisorExecutionPlanCompiledStepsCase0BaselineItemColumnChangesList =
-  Array<SchemaAdvisorExecutionPlanCompiledStepsCase0BaselineItemColumnChangesItem>;
-export interface SchemaAdvisorExecutionPlanCompiledStepsCase0BaselineItem {
-  /** SQL statement to run in the sandbox. */
+export type SchemaAdvisorGetPlanResponseSourceTable = SchemaAdvisorFinalizationSourceTable;
+export type SchemaAdvisorGetPlanResponseBaselineSandboxTable = SchemaAdvisorFinalizationSourceTable;
+export type SchemaAdvisorGetPlanResponseCandidateSandboxTable =
+  SchemaAdvisorFinalizationSourceTable;
+export interface SchemaAdvisorGetPlanResponseOriginalSchema {
+  /** `CREATE TABLE` statement for the source table. */
   sql: string;
-  /** ID of the plan step the instruction comes from. Absent in `baseline`. */
-  planStepId?: number | undefined;
-  /** Kind of SQL statement. */
-  kind: string;
-  /** Table engine. One of `MergeTree`, `SharedMergeTree`, `ReplacingMergeTree`, `SharedReplacingMergeTree`, `AggregatingMergeTree`, `SharedAggregatingMergeTree`, `SummingMergeTree`, `SharedSummingMergeTree`, `CollapsingMergeTree`, `SharedCollapsingMergeTree`. */
-  engine: string;
-  /** Columns whose type differs from the source table. */
-  columnChanges?:
-    | SchemaAdvisorExecutionPlanCompiledStepsCase0BaselineItemColumnChangesList
-    | undefined;
 }
-/** Definition of the source table, which the candidate is compared against. */
-export type SchemaAdvisorExecutionPlanCompiledStepsCase0BaselineList =
-  Array<SchemaAdvisorExecutionPlanCompiledStepsCase0BaselineItem>;
-export type SchemaAdvisorExecutionPlanCompiledStepsCase0CandidateItemColumnChangesItem =
-  SchemaAdvisorExecutionPlanCompiledStepsCase0BaselineItemColumnChangesItem;
-/** Columns whose type differs from the source table. */
-export type SchemaAdvisorExecutionPlanCompiledStepsCase0CandidateItemColumnChangesList =
-  Array<SchemaAdvisorExecutionPlanCompiledStepsCase0BaselineItemColumnChangesItem>;
-export interface SchemaAdvisorExecutionPlanCompiledStepsCase0CandidateItem {
-  /** SQL statement to run in the sandbox. */
-  sql: string;
-  /** ID of the plan step the instruction comes from. Absent in `baseline`. */
-  planStepId?: number | undefined;
-  /** Kind of SQL statement. */
-  kind: string;
-  /** Table engine. One of `MergeTree`, `SharedMergeTree`, `ReplacingMergeTree`, `SharedReplacingMergeTree`, `AggregatingMergeTree`, `SharedAggregatingMergeTree`, `SummingMergeTree`, `SharedSummingMergeTree`, `CollapsingMergeTree`, `SharedCollapsingMergeTree`. */
-  engine: string;
-  /** Columns whose type differs from the source table. */
-  columnChanges?:
-    | SchemaAdvisorExecutionPlanCompiledStepsCase0CandidateItemColumnChangesList
-    | undefined;
-}
-/** Definition of the proposed table. */
-export type SchemaAdvisorExecutionPlanCompiledStepsCase0CandidateList =
-  Array<SchemaAdvisorExecutionPlanCompiledStepsCase0CandidateItem>;
-export interface SchemaAdvisorExecutionPlanCompiledStepsCase0 {
-  /** Always `true`: the plan steps compiled. */
-  ok: boolean;
-  /** Definition of the source table, which the candidate is compared against. */
-  baseline: SchemaAdvisorExecutionPlanCompiledStepsCase0BaselineList;
-  /** Definition of the proposed table. */
-  candidate: SchemaAdvisorExecutionPlanCompiledStepsCase0CandidateList;
-}
-export interface SchemaAdvisorExecutionPlanCompiledStepsCase1 {
-  /** Always `false`: the plan steps failed to compile. */
-  ok: boolean;
-  /** Why the plan did not compile. One of `MULTI_STATEMENT_STEP`, `PARSE_ERROR`, `UNSUPPORTED_KIND`, `SCHEMA_DRIFT`, `UNSAFE_TABLE_REF`, `UNSAFE_ENGINE`, `SANDBOX_ISOLATION`, `SOURCE_GRAPH_UNAVAILABLE`, `UNSUPPORTED_DEPENDENCY`, `CANDIDATE_SCHEMA`, `UNRECOGNIZED_STEP`, `CANDIDATE_CREATE`, `UNSUPPORTED_TYPE_CHANGE`. */
-  code: string;
-  /** Why the compilation failed. */
-  message: string;
-  /** SQL that failed to compile. */
-  sql?: string | undefined;
-  /** Start offset of the failing fragment in `sql`. */
-  startOffset?: number | undefined;
-  /** End offset of the failing fragment in `sql`. */
-  endOffset?: number | undefined;
-  /** ID of the plan step that failed to compile. */
-  planStepId?: number | undefined;
-}
-/** Sandbox SQL compiled from `steps`, or why compilation failed. Absent until the plan is compiled. */
-export type SchemaAdvisorExecutionPlanCompiledSteps =
-  | SchemaAdvisorExecutionPlanCompiledStepsCase0
-  | SchemaAdvisorExecutionPlanCompiledStepsCase1;
-export interface SchemaAdvisorExecutionPlanStepsItem {
-  /** ID of the step within the plan. */
-  stepId: number;
-  /** What the step does. */
-  description: string;
-  /** SQL statement the step runs. */
-  sql: string;
-  /** Caveats or warnings for the reviewer. */
-  notes?: string | undefined;
-}
-/** The planner's proposed changes, for review. They are not run directly. */
-export type SchemaAdvisorExecutionPlanStepsList = Array<SchemaAdvisorExecutionPlanStepsItem>;
-/** Warnings about the plan as a whole to read before approving it. */
-export type SchemaAdvisorExecutionPlanSummaryCaveatsList = Array<string>;
-/** Plan-wide notes. */
-export interface SchemaAdvisorExecutionPlanSummary {
-  /** Warnings about the plan as a whole to read before approving it. */
-  caveats: SchemaAdvisorExecutionPlanSummaryCaveatsList;
-}
-export interface SchemaAdvisorExecutionPlanUnresolvedIssuesItem {
+export type SchemaAdvisorGetPlanResponseRecommendedSchema =
+  SchemaAdvisorGetPlanResponseOriginalSchema;
+export interface SchemaAdvisorGetPlanResponseUnresolvedIssuesItem {
   /** How serious the issue is. One of `critical`, `warning`, `info`. */
   severity: string;
   /** What the reviewer found. */
   message: string;
 }
-/** Issues the automated review found and the plan still has. While the list is not empty, the plan status is `plan_waiting_for_approval`: read the issues, then approve or dismiss the plan. */
-export type SchemaAdvisorExecutionPlanUnresolvedIssuesList =
-  Array<SchemaAdvisorExecutionPlanUnresolvedIssuesItem>;
-export interface SchemaAdvisorExecutionPlanBenchmarkSupportReasonsItem {
+export type SchemaAdvisorGetPlanResponseUnresolvedIssuesList =
+  Array<SchemaAdvisorGetPlanResponseUnresolvedIssuesItem>;
+export interface SchemaAdvisorGetPlanResponseSupportBenchmarkReasonsItem {
   /** Why benchmarking is not supported. One of `MISSING_BENCHMARK_DECLARATION`, `INVALID_BENCHMARK_DECLARATION`, `MISSING_SOURCE_SCHEMA`, `ACCELERATOR_METADATA_UNAVAILABLE`, `UNSUPPORTED_ENGINE_CHANGE`, `UNSUPPORTED_CANDIDATE_COLUMN_ATTRIBUTE`, `SOURCE_DATA_SKIPPING_INDEX`, `SOURCE_PROJECTION`, `PLANNED_DATA_SKIPPING_INDEX`, `PLANNED_PROJECTION`, `PLANNED_MATERIALIZED_VIEW`, `COLUMN_RENAMED_OR_REORDERED`, `UNSUPPORTED_SOURCE_COLUMN_KIND`, `MISSING_CANDIDATE_SCHEMA`, `INVALID_CANDIDATE_SCHEMA`, `INVALID_CANDIDATE_ORDER_BY`, `INVALID_CANDIDATE_TYPE`, `MISSING_OR_INVALID_ORDER_BY`, `NO_SUPPORTED_CHANGE`. */
   code: string;
   /** Human-readable explanation of `code`. */
   message: string;
 }
 /** Why the plan cannot be benchmarked. Empty when `supported` is `true`. */
-export type SchemaAdvisorExecutionPlanBenchmarkSupportReasonsList =
-  Array<SchemaAdvisorExecutionPlanBenchmarkSupportReasonsItem>;
+export type SchemaAdvisorGetPlanResponseSupportBenchmarkReasonsList =
+  Array<SchemaAdvisorGetPlanResponseSupportBenchmarkReasonsItem>;
 /** Whether you can start a benchmark for this plan. When `supported` is `false`, starting one fails with `BENCHMARK_NOT_SUPPORTED`. */
-export interface SchemaAdvisorExecutionPlanBenchmarkSupport {
+export interface SchemaAdvisorGetPlanResponseSupportBenchmark {
   /** Whether the plan can be benchmarked. */
   supported: boolean;
   /** Why the plan cannot be benchmarked. Empty when `supported` is `true`. */
-  reasons: SchemaAdvisorExecutionPlanBenchmarkSupportReasonsList;
+  reasons: SchemaAdvisorGetPlanResponseSupportBenchmarkReasonsList;
 }
-export interface SchemaAdvisorExecutionPlanDeploymentSupportReasonsItem {
+export interface SchemaAdvisorGetPlanResponseSupportDeploymentReasonsItem {
   /** Why the plan cannot be promoted. One of `MISSING_DEPLOYMENT_DECLARATION`, `INVALID_DEPLOYMENT_DECLARATION`, `IN_PLACE_FINALIZATION`, `SOURCE_TABLE_METRICS_UNAVAILABLE`, `DEPENDENCY_GRAPH_UNAVAILABLE`, `SOURCE_TABLE_TOO_LARGE`, `MULTI_LAYER_MATERIALIZED_VIEW_DEPENDENCIES`, `SOURCE_TABLE_DEFINITION_UNAVAILABLE`, `ROW_COUNT_UNSTABLE`. */
   code: string;
   /** Human-readable explanation of `code`. */
   message: string;
 }
-/** Why the plan cannot be promoted. Empty when `supported` is `true`. */
-export type SchemaAdvisorExecutionPlanDeploymentSupportReasonsList =
-  Array<SchemaAdvisorExecutionPlanDeploymentSupportReasonsItem>;
+/** Why the plan cannot be deployed. Empty when `supported` is `true`. */
+export type SchemaAdvisorGetPlanResponseSupportDeploymentReasonsList =
+  Array<SchemaAdvisorGetPlanResponseSupportDeploymentReasonsItem>;
 /** Whether you can start a promotion or apply this plan. When `supported` is `false`, those requests fail with `DEPLOYMENT_NOT_SUPPORTED`. */
-export interface SchemaAdvisorExecutionPlanDeploymentSupport {
-  /** Whether the plan can be promoted. */
+export interface SchemaAdvisorGetPlanResponseSupportDeployment {
+  /** Whether the plan can be deployed. */
   supported: boolean;
-  /** Why the plan cannot be promoted. Empty when `supported` is `true`. */
-  reasons: SchemaAdvisorExecutionPlanDeploymentSupportReasonsList;
+  /** Why the plan cannot be deployed. Empty when `supported` is `true`. */
+  reasons: SchemaAdvisorGetPlanResponseSupportDeploymentReasonsList;
 }
-export interface SchemaAdvisorExecutionPlan {
-  /** ID of the Schema Advisor plan. */
-  planId: string;
-  /** When the plan was generated. */
-  createdAt: string;
-  /** Short human-readable name for the schema change. */
-  title?: string | undefined;
-  /** Concise phrase adding one concrete detail beyond the plan title. */
-  description?: string | undefined;
-  /** The prompt the plan was generated from. Null when the plan was generated from a recommendation. */
-  prompt: string | null;
-  /** Context the plan was generated for. */
-  metadata?: SchemaAdvisorExecutionPlanMetadata | undefined;
-  /** Sandbox SQL compiled from `steps`, or why compilation failed. Absent until the plan is compiled. */
-  compiledSteps?: SchemaAdvisorExecutionPlanCompiledSteps | undefined;
-  /** The planner's proposed changes, for review. They are not run directly. */
-  steps: SchemaAdvisorExecutionPlanStepsList;
-  /** Plan-wide notes. */
-  summary: SchemaAdvisorExecutionPlanSummary;
-  /** Issues the automated review found and the plan still has. While the list is not empty, the plan status is `plan_waiting_for_approval`: read the issues, then approve or dismiss the plan. */
-  unresolvedIssues: SchemaAdvisorExecutionPlanUnresolvedIssuesList;
+export interface SchemaAdvisorGetPlanResponseSupport {
   /** Whether you can start a benchmark for this plan. When `supported` is `false`, starting one fails with `BENCHMARK_NOT_SUPPORTED`. */
-  benchmarkSupport: SchemaAdvisorExecutionPlanBenchmarkSupport;
+  benchmark: SchemaAdvisorGetPlanResponseSupportBenchmark;
   /** Whether you can start a promotion or apply this plan. When `supported` is `false`, those requests fail with `DEPLOYMENT_NOT_SUPPORTED`. */
-  deploymentSupport: SchemaAdvisorExecutionPlanDeploymentSupport;
+  deployment: SchemaAdvisorGetPlanResponseSupportDeployment;
 }
 export interface SchemaAdvisorGetPlanResponse {
   /** ID of the Schema Advisor plan. */
   planId: string;
   /** Current plan status. One of `planning`, `plan_waiting_for_approval`, `plan_failed`, `ready`, `preparing_benchmark`, `benchmark_ready`, `benchmarking`, `benchmark_complete`, `benchmark_failed`, `deploying`, `deployment_waiting_for_repair`, `deployment_failed`, `promoting`, `promotion_failed`, `ready_for_finalization`, `finalized`, `complete`, `cancelled`, `dismissed`. */
   status: string;
-  plan?: SchemaAdvisorExecutionPlan | undefined;
+  /** Short human-readable name for the schema change. Until the plan is generated, a placeholder naming the source table. Null when the plan has no title. */
+  title: string | null;
+  /** Concise phrase adding one concrete detail beyond the plan title. Null when the plan has none. */
+  description: string | null;
+  /** The prompt the plan was generated from. Null when the plan was generated from a recommendation. */
+  prompt: string | null;
+  /** ID of the recommendation the plan was generated from. Null when the plan was generated from a prompt. */
+  recommendationId: string | null;
+  /** When plan generation started. */
+  createdAt: string;
+  /** Production table whose schema the plan changes. */
+  sourceTable: SchemaAdvisorFinalizationSourceTable | null;
+  /** Sandbox table with the original schema. A benchmark fills it with sample data from the source table. Dismissing the plan or finalization `cleanup` drops it, so it may not exist. Null until the plan is generated. */
+  baselineSandboxTable: SchemaAdvisorFinalizationSourceTable | null;
+  /** Sandbox table with the recommended schema. A benchmark fills it with the same sample data, and a promotion fills it with a full copy of the source table. For `cutover` plans, finalization `apply` swaps it with the source table, so afterwards it holds the previous table. Dismissing the plan or finalization `cleanup` drops it, so it may not exist. Null until the plan is generated. */
+  candidateSandboxTable: SchemaAdvisorFinalizationSourceTable | null;
+  /** Schema of the source table when the plan was generated. Null until the plan is generated. */
+  originalSchema: SchemaAdvisorGetPlanResponseOriginalSchema | null;
+  /** Recommended schema for the source table. Null until the plan is generated. */
+  recommendedSchema: SchemaAdvisorGetPlanResponseOriginalSchema | null;
+  /** Issues the automated review found and the plan still has. While the list is not empty, the plan status is `plan_waiting_for_approval`: read the issues, then approve or dismiss the plan. Null until the plan is generated. */
+  unresolvedIssues: SchemaAdvisorGetPlanResponseUnresolvedIssuesList | null;
+  /** What the plan supports. These capabilities are fixed once the plan is generated. Null until the plan is generated. */
+  support: SchemaAdvisorGetPlanResponseSupport | null;
   /** Why the plan failed. Null when the plan has no error. */
-  errorMessage?: string | null | undefined;
+  errorMessage: string | null;
   /** Machine-readable reason for `errorMessage`. Null when the plan has no error or the reason has no code. One of `PLAN_NOT_FOUND`, `PLAN_NOT_READY`, `PLAN_NOT_COMPILED`, `PLAN_FINALIZED`, `LEGACY_PLAN_UNSUPPORTED`, `BENCHMARK_NOT_SUPPORTED`, `BENCHMARK_NOT_FOUND`, `BENCHMARK_IN_PROGRESS`, `BENCHMARK_ALREADY_COMPLETED`, `DEPLOYMENT_NOT_SUPPORTED`, `DEPLOYMENT_NOT_FOUND`, `DEPLOYMENT_IN_PROGRESS`, `DEPLOYMENT_ALREADY_COMPLETED`, `PROMOTION_NOT_APPLICABLE`, `PROMOTION_NOT_FOUND`, `PROMOTION_IN_PROGRESS`, `PROMOTION_ALREADY_COMPLETED`, `PROMOTION_STARTED`, `FINALIZATION_SQL_CHANGED`, `MATERIALIZE_NOT_APPLICABLE`, `MATERIALIZATION_IN_PROGRESS`, `PLAN_GENERATION_CANCELLED`, `SOURCE_TABLE_NOT_FOUND`, `SOURCE_SCHEMA_CHANGED`, `SOURCE_TABLE_TOO_LARGE`, `SOURCE_HAS_PENDING_DELETES`, `SANDBOX_UNAVAILABLE`, `CANDIDATE_TABLE_CONFLICT`, `BENCHMARK_CANDIDATE_UNAVAILABLE`, `CANDIDATE_DDL_MISMATCH`, `CANDIDATE_COLUMN_MISMATCH`, `TYPE_CONVERSION_FAILED`, `DEPENDENT_MV_INCOMPATIBLE`, `COPY_FAILED`, `VERIFICATION_FAILED`, `PROMOTION_CANCELLED`, `INTERNAL_ERROR`. */
-  errorCode?: string | null | undefined;
+  errorCode: string | null;
 }
 export interface SchemaAdvisorGetPromotionRequest {
   /** ID of the organization that owns the service. */
@@ -430,10 +313,10 @@ export interface SchemaAdvisorPromotionRun {
   bypassedBenchmark: boolean;
   /** How the run checks the new table, and the outcome. */
   verification: SchemaAdvisorPromotionRunVerification | null;
-  /** Machine-readable reason for `errorMessage`. Null when the run has not failed. One of `PLAN_NOT_FOUND`, `PLAN_NOT_READY`, `PLAN_NOT_COMPILED`, `PLAN_FINALIZED`, `LEGACY_PLAN_UNSUPPORTED`, `BENCHMARK_NOT_SUPPORTED`, `BENCHMARK_NOT_FOUND`, `BENCHMARK_IN_PROGRESS`, `BENCHMARK_ALREADY_COMPLETED`, `DEPLOYMENT_NOT_SUPPORTED`, `DEPLOYMENT_NOT_FOUND`, `DEPLOYMENT_IN_PROGRESS`, `DEPLOYMENT_ALREADY_COMPLETED`, `PROMOTION_NOT_APPLICABLE`, `PROMOTION_NOT_FOUND`, `PROMOTION_IN_PROGRESS`, `PROMOTION_ALREADY_COMPLETED`, `PROMOTION_STARTED`, `FINALIZATION_SQL_CHANGED`, `MATERIALIZE_NOT_APPLICABLE`, `MATERIALIZATION_IN_PROGRESS`, `PLAN_GENERATION_CANCELLED`, `SOURCE_TABLE_NOT_FOUND`, `SOURCE_SCHEMA_CHANGED`, `SOURCE_TABLE_TOO_LARGE`, `SOURCE_HAS_PENDING_DELETES`, `SANDBOX_UNAVAILABLE`, `CANDIDATE_TABLE_CONFLICT`, `BENCHMARK_CANDIDATE_UNAVAILABLE`, `CANDIDATE_DDL_MISMATCH`, `CANDIDATE_COLUMN_MISMATCH`, `TYPE_CONVERSION_FAILED`, `DEPENDENT_MV_INCOMPATIBLE`, `COPY_FAILED`, `VERIFICATION_FAILED`, `PROMOTION_CANCELLED`, `INTERNAL_ERROR`. */
+  /** Machine-readable reason for `errorMessage`. Null when the run has not failed. One of `COPY_FAILED`, `VERIFICATION_FAILED`, `PROMOTION_CANCELLED`, `PLAN_NOT_FOUND`, `DEPLOYMENT_NOT_SUPPORTED`, `SOURCE_TABLE_NOT_FOUND`, `SOURCE_SCHEMA_CHANGED`, `SOURCE_TABLE_TOO_LARGE`, `SOURCE_HAS_PENDING_DELETES`, `SANDBOX_UNAVAILABLE`, `BENCHMARK_CANDIDATE_UNAVAILABLE`, `CANDIDATE_DDL_MISMATCH`, `CANDIDATE_COLUMN_MISMATCH`, `TYPE_CONVERSION_FAILED`, `DEPENDENT_MV_INCOMPATIBLE`, `INTERNAL_ERROR`. */
   errorCode: string | null;
-  /** Why the run failed or was cancelled. */
-  errorMessage?: string | undefined;
+  /** Why the run failed or was cancelled. Null while the run is active or after it completes. */
+  errorMessage: string | null;
 }
 export interface SchemaAdvisorGetTableRecommendationRequest {
   /** ID of the organization that owns the service. */
@@ -528,6 +411,8 @@ export interface SchemaAdvisorPlanListItem {
   planId: string;
   /** Current plan status. One of `planning`, `plan_waiting_for_approval`, `plan_failed`, `ready`, `preparing_benchmark`, `benchmark_ready`, `benchmarking`, `benchmark_complete`, `benchmark_failed`, `deploying`, `deployment_waiting_for_repair`, `deployment_failed`, `promoting`, `promotion_failed`, `ready_for_finalization`, `finalized`, `complete`, `cancelled`. */
   status: string;
+  /** When plan generation started. */
+  createdAt: string;
   /** Why the plan failed. Null when the plan has no error. */
   errorMessage: string | null;
   /** Machine-readable reason for `errorMessage`. Null when the plan has no error or the reason has no code. One of `PLAN_NOT_FOUND`, `PLAN_NOT_READY`, `PLAN_NOT_COMPILED`, `PLAN_FINALIZED`, `LEGACY_PLAN_UNSUPPORTED`, `BENCHMARK_NOT_SUPPORTED`, `BENCHMARK_NOT_FOUND`, `BENCHMARK_IN_PROGRESS`, `BENCHMARK_ALREADY_COMPLETED`, `DEPLOYMENT_NOT_SUPPORTED`, `DEPLOYMENT_NOT_FOUND`, `DEPLOYMENT_IN_PROGRESS`, `DEPLOYMENT_ALREADY_COMPLETED`, `PROMOTION_NOT_APPLICABLE`, `PROMOTION_NOT_FOUND`, `PROMOTION_IN_PROGRESS`, `PROMOTION_ALREADY_COMPLETED`, `PROMOTION_STARTED`, `FINALIZATION_SQL_CHANGED`, `MATERIALIZE_NOT_APPLICABLE`, `MATERIALIZATION_IN_PROGRESS`, `PLAN_GENERATION_CANCELLED`, `SOURCE_TABLE_NOT_FOUND`, `SOURCE_SCHEMA_CHANGED`, `SOURCE_TABLE_TOO_LARGE`, `SOURCE_HAS_PENDING_DELETES`, `SANDBOX_UNAVAILABLE`, `CANDIDATE_TABLE_CONFLICT`, `BENCHMARK_CANDIDATE_UNAVAILABLE`, `CANDIDATE_DDL_MISMATCH`, `CANDIDATE_COLUMN_MISMATCH`, `TYPE_CONVERSION_FAILED`, `DEPENDENT_MV_INCOMPATIBLE`, `COPY_FAILED`, `VERIFICATION_FAILED`, `PROMOTION_CANCELLED`, `INTERNAL_ERROR`. */
@@ -670,7 +555,7 @@ export const schemaAdvisorGeneratePlan: API.OperationMethod<
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<SchemaAdvisorGeneratePlanRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<SchemaAdvisorGeneratePlanResponse>,
+  output: __S(8, __c1, 0) as any as S.Schema<SchemaAdvisorGeneratePlanResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -687,8 +572,8 @@ export const schemaAdvisorGeneratePlanFromRecommendation: API.OperationMethod<
   SchemaAdvisorGeneratePlanFromRecommendationError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<SchemaAdvisorGeneratePlanFromRecommendationRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<SchemaAdvisorGeneratePlanFromRecommendationResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<SchemaAdvisorGeneratePlanFromRecommendationRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<SchemaAdvisorGeneratePlanFromRecommendationResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -705,8 +590,8 @@ export const schemaAdvisorGetBenchmark: API.OperationMethod<
   SchemaAdvisorGetBenchmarkError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<SchemaAdvisorGetBenchmarkRequest>,
-  output: __S(359, __c11, 7) as any as S.Schema<SchemaAdvisorBenchmarkResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<SchemaAdvisorGetBenchmarkRequest>,
+  output: __S(93, __c11, 5) as any as S.Schema<SchemaAdvisorBenchmarkResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -723,8 +608,8 @@ export const schemaAdvisorGetFinalization: API.OperationMethod<
   SchemaAdvisorGetFinalizationError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<SchemaAdvisorGetFinalizationRequest>,
-  output: __S(419, __c13, 3) as any as S.Schema<SchemaAdvisorFinalization>,
+  input: __S(96, __c12, 0) as any as S.Schema<SchemaAdvisorGetFinalizationRequest>,
+  output: __S(107, __c13, 3) as any as S.Schema<SchemaAdvisorFinalization>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -741,8 +626,8 @@ export const schemaAdvisorGetPlan: API.OperationMethod<
   SchemaAdvisorGetPlanError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<SchemaAdvisorGetPlanRequest>,
-  output: __S(529, __c16, 17) as any as S.Schema<SchemaAdvisorGetPlanResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<SchemaAdvisorGetPlanRequest>,
+  output: __S(135, __c16, 7) as any as S.Schema<SchemaAdvisorGetPlanResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -759,8 +644,8 @@ export const schemaAdvisorGetPromotion: API.OperationMethod<
   SchemaAdvisorGetPromotionError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<SchemaAdvisorGetPromotionRequest>,
-  output: __S(577, __c18, 1) as any as S.Schema<SchemaAdvisorPromotionRun>,
+  input: __S(136, __c17, 0) as any as S.Schema<SchemaAdvisorGetPromotionRequest>,
+  output: __S(145, __c18, 1) as any as S.Schema<SchemaAdvisorPromotionRun>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -777,8 +662,8 @@ export const schemaAdvisorGetTableRecommendation: API.OperationMethod<
   SchemaAdvisorGetTableRecommendationError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<SchemaAdvisorGetTableRecommendationRequest>,
-  output: __S(643, __c20, 3) as any as S.Schema<SchemaAdvisorTableRecommendationResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<SchemaAdvisorGetTableRecommendationRequest>,
+  output: __S(163, __c20, 3) as any as S.Schema<SchemaAdvisorTableRecommendationResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -797,8 +682,8 @@ export const schemaAdvisorListBenchmarks: API.PaginatedOperationMethod<
   SchemaAdvisorBenchmarkListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(672, __c21, 0) as any as S.Schema<SchemaAdvisorListBenchmarksRequest>,
-    output: __S(675, __c21, 3) as any as S.Schema<SchemaAdvisorListBenchmarksResponse>,
+    input: __S(168, __c21, 0) as any as S.Schema<SchemaAdvisorListBenchmarksRequest>,
+    output: __S(171, __c21, 3) as any as S.Schema<SchemaAdvisorListBenchmarksResponse>,
     errors: [],
     serviceErrors: ClickHouseCloudServiceErrors,
     protocol: ClickHouseCloudPaginatedProtocol,
@@ -826,8 +711,8 @@ export const schemaAdvisorListPlans: API.PaginatedOperationMethod<
   SchemaAdvisorPlanListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(704, __c22, 0) as any as S.Schema<SchemaAdvisorListPlansRequest>,
-    output: __S(707, __c22, 3) as any as S.Schema<SchemaAdvisorListPlansResponse>,
+    input: __S(176, __c22, 0) as any as S.Schema<SchemaAdvisorListPlansRequest>,
+    output: __S(179, __c22, 3) as any as S.Schema<SchemaAdvisorListPlansResponse>,
     errors: [],
     serviceErrors: ClickHouseCloudServiceErrors,
     protocol: ClickHouseCloudPaginatedProtocol,
@@ -855,8 +740,8 @@ export const schemaAdvisorListTableRecommendations: API.PaginatedOperationMethod
   SchemaAdvisorTableRecommendationResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(736, __c23, 0) as any as S.Schema<SchemaAdvisorListTableRecommendationsRequest>,
-    output: __S(738, __c23, 2) as any as S.Schema<SchemaAdvisorListTableRecommendationsResponse>,
+    input: __S(184, __c23, 0) as any as S.Schema<SchemaAdvisorListTableRecommendationsRequest>,
+    output: __S(186, __c23, 2) as any as S.Schema<SchemaAdvisorListTableRecommendationsResponse>,
     errors: [],
     serviceErrors: ClickHouseCloudServiceErrors,
     protocol: ClickHouseCloudPaginatedProtocol,
@@ -882,8 +767,8 @@ export const schemaAdvisorStartBenchmark: API.OperationMethod<
   SchemaAdvisorStartBenchmarkError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<SchemaAdvisorStartBenchmarkRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<SchemaAdvisorStartBenchmarkResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<SchemaAdvisorStartBenchmarkRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<SchemaAdvisorStartBenchmarkResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -900,8 +785,8 @@ export const schemaAdvisorStartPromotion: API.OperationMethod<
   SchemaAdvisorStartPromotionError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<SchemaAdvisorStartPromotionRequest>,
-  output: __S(577, __c18, 1) as any as S.Schema<SchemaAdvisorPromotionRun>,
+  input: __S(32, __c4, 0) as any as S.Schema<SchemaAdvisorStartPromotionRequest>,
+  output: __S(145, __c18, 1) as any as S.Schema<SchemaAdvisorPromotionRun>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -918,8 +803,8 @@ export const schemaAdvisorUpdateBenchmarkStatus: API.OperationMethod<
   SchemaAdvisorUpdateBenchmarkStatusError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<SchemaAdvisorUpdateBenchmarkStatusRequest>,
-  output: __S(359, __c11, 7) as any as S.Schema<SchemaAdvisorBenchmarkResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<SchemaAdvisorUpdateBenchmarkStatusRequest>,
+  output: __S(93, __c11, 5) as any as S.Schema<SchemaAdvisorBenchmarkResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -936,8 +821,8 @@ export const updateSchemaAdvisorFinalizationStatus: API.OperationMethod<
   UpdateSchemaAdvisorFinalizationStatusError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<UpdateSchemaAdvisorFinalizationStatusRequest>,
-  output: __S(419, __c13, 3) as any as S.Schema<SchemaAdvisorFinalization>,
+  input: __S(48, __c6, 0) as any as S.Schema<UpdateSchemaAdvisorFinalizationStatusRequest>,
+  output: __S(107, __c13, 3) as any as S.Schema<SchemaAdvisorFinalization>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -954,8 +839,8 @@ export const updateSchemaAdvisorPlanStatus: API.OperationMethod<
   UpdateSchemaAdvisorPlanStatusError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<UpdateSchemaAdvisorPlanStatusRequest>,
-  output: __S(529, __c16, 17) as any as S.Schema<SchemaAdvisorGetPlanResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<UpdateSchemaAdvisorPlanStatusRequest>,
+  output: __S(135, __c16, 7) as any as S.Schema<SchemaAdvisorGetPlanResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -972,8 +857,8 @@ export const updateSchemaAdvisorPromotionStatus: API.OperationMethod<
   UpdateSchemaAdvisorPromotionStatusError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<UpdateSchemaAdvisorPromotionStatusRequest>,
-  output: __S(577, __c18, 1) as any as S.Schema<SchemaAdvisorPromotionRun>,
+  input: __S(64, __c8, 0) as any as S.Schema<UpdateSchemaAdvisorPromotionStatusRequest>,
+  output: __S(145, __c18, 1) as any as S.Schema<SchemaAdvisorPromotionRun>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -990,8 +875,8 @@ export const updateSchemaAdvisorRecommendationStatus: API.OperationMethod<
   UpdateSchemaAdvisorRecommendationStatusError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<UpdateSchemaAdvisorRecommendationStatusRequest>,
-  output: __S(643, __c20, 3) as any as S.Schema<SchemaAdvisorTableRecommendationResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<UpdateSchemaAdvisorRecommendationStatusRequest>,
+  output: __S(163, __c20, 3) as any as S.Schema<SchemaAdvisorTableRecommendationResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1212,50 +1097,35 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "SchemaAdvisorBenchmarkQueryTemplate" });
     case 1:
-      return S.Array(__S(352, __c11, 0));
+      return S.Array(__S(88, __c11, 0));
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          queryTemplateId: S.String,
-          variant: S.String,
-          parameterSetIndex: S.Number,
-          iteration: S.Number,
-          readRows: S.NullOr(S.String),
-          readBytes: S.NullOr(S.String),
-          errorCode: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "SchemaAdvisorBenchmarkMeasurement" });
-    case 3:
-      return S.Array(__S(354, __c11, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           p50Ms: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "SchemaAdvisorBenchmarkSummaryBaseline" });
-    case 5:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           queryTemplateId: S.String,
-          baseline: __S(356, __c11, 4),
-          candidate: __S(356, __c11, 4),
+          baseline: __S(90, __c11, 2),
+          candidate: __S(90, __c11, 2),
           correctness: S.String,
         }),
       ).annotate({ identifier: "SchemaAdvisorBenchmarkSummary" });
-    case 6:
-      return S.Array(__S(357, __c11, 5));
-    case 7:
+    case 4:
+      return S.Array(__S(91, __c11, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           benchmarkId: S.String,
-          planId: S.String,
+          target: S.String,
           status: S.String,
           startedAt: S.NullOr(S.String),
           completedAt: S.NullOr(S.String),
           errorMessage: S.NullOr(S.String),
-          queryTemplates: __S(353, __c11, 1),
-          measurements: __S(355, __c11, 3),
-          summaries: __S(358, __c11, 6),
+          queryTemplates: __S(89, __c11, 1),
+          summaries: __S(92, __c11, 4),
         }),
       ).annotate({ identifier: "SchemaAdvisorBenchmarkResponse" });
   }
@@ -1290,9 +1160,9 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          apply: __S(416, __c13, 0),
-          cleanup: __S(416, __c13, 0),
-          materialize: S.optional(__S(416, __c13, 0)),
+          apply: __S(104, __c13, 0),
+          cleanup: __S(104, __c13, 0),
+          materialize: S.optional(__S(104, __c13, 0)),
         }),
       ).annotate({ identifier: "SchemaAdvisorFinalizationAvailability" });
     case 2:
@@ -1308,14 +1178,13 @@ function __c13(j: number): any {
         S.Struct({
           planId: S.String,
           mode: S.String,
-          availability: __S(417, __c13, 1),
+          availability: __S(105, __c13, 1),
           applySql: S.String,
-          materializeStatements: S.optional(__S(448, __c14, 0)),
           materializeSql: S.optional(S.String),
-          materialization: S.optional(__S(418, __c13, 2)),
+          materialization: S.optional(__S(106, __c13, 2)),
           cleanupSql: S.String,
-          sourceTable: __S(449, __c14, 1),
-          candidateSandboxTable: __S(449, __c14, 1),
+          sourceTable: __S(112, __c14, 0),
+          candidateSandboxTable: __S(112, __c14, 0),
           status: S.String,
         }),
       ).annotate({ identifier: "SchemaAdvisorFinalization" });
@@ -1324,8 +1193,6 @@ function __c13(j: number): any {
 function __c14(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           database: S.String,
@@ -1357,122 +1224,60 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sourceTable: __S(449, __c14, 1),
+          sql: S.String,
         }),
-      ).annotate({ identifier: "SchemaAdvisorExecutionPlanMetadata" });
+      ).annotate({ identifier: "SchemaAdvisorGetPlanResponseOriginalSchema" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          fromType: S.String,
-          toType: S.String,
-        }),
-      ).annotate({
-        identifier: "SchemaAdvisorExecutionPlanCompiledStepsCase0BaselineItemColumnChangesItem",
-      });
-    case 2:
-      return S.Array(__S(513, __c16, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          sql: S.String,
-          planStepId: S.optional(S.Number),
-          kind: S.String,
-          engine: S.String,
-          columnChanges: S.optional(__S(514, __c16, 2)),
-        }),
-      ).annotate({ identifier: "SchemaAdvisorExecutionPlanCompiledStepsCase0BaselineItem" });
-    case 4:
-      return S.Array(__S(515, __c16, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          baseline: __S(516, __c16, 4),
-          candidate: __S(516, __c16, 4),
-        }),
-      ).annotate({ identifier: "SchemaAdvisorExecutionPlanCompiledStepsCase0" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          code: S.String,
-          message: S.String,
-          sql: S.optional(S.String),
-          startOffset: S.optional(S.Number),
-          endOffset: S.optional(S.Number),
-          planStepId: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "SchemaAdvisorExecutionPlanCompiledStepsCase1" });
-    case 7:
-      return S.Union([__S(517, __c16, 5), __S(518, __c16, 6)]);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          stepId: S.Number,
-          description: S.String,
-          sql: S.String,
-          notes: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SchemaAdvisorExecutionPlanStepsItem" });
-    case 9:
-      return S.Array(__S(520, __c16, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          caveats: __S(448, __c14, 0),
-        }),
-      ).annotate({ identifier: "SchemaAdvisorExecutionPlanSummary" });
-    case 11:
       return S.suspend(() =>
         S.Struct({
           severity: S.String,
           message: S.String,
         }),
-      ).annotate({ identifier: "SchemaAdvisorExecutionPlanUnresolvedIssuesItem" });
-    case 12:
-      return S.Array(__S(523, __c16, 11));
-    case 13:
+      ).annotate({ identifier: "SchemaAdvisorGetPlanResponseUnresolvedIssuesItem" });
+    case 2:
+      return S.Array(__S(129, __c16, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           code: S.String,
           message: S.String,
         }),
-      ).annotate({ identifier: "SchemaAdvisorExecutionPlanBenchmarkSupportReasonsItem" });
-    case 14:
-      return S.Array(__S(525, __c16, 13));
-    case 15:
+      ).annotate({ identifier: "SchemaAdvisorGetPlanResponseSupportBenchmarkReasonsItem" });
+    case 4:
+      return S.Array(__S(131, __c16, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           supported: S.Boolean,
-          reasons: __S(526, __c16, 14),
+          reasons: __S(132, __c16, 4),
         }),
-      ).annotate({ identifier: "SchemaAdvisorExecutionPlanBenchmarkSupport" });
-    case 16:
+      ).annotate({ identifier: "SchemaAdvisorGetPlanResponseSupportBenchmark" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          planId: S.String,
-          createdAt: S.String,
-          title: S.optional(S.String),
-          description: S.optional(S.String),
-          prompt: S.NullOr(S.String),
-          metadata: S.optional(__S(512, __c16, 0)),
-          compiledSteps: S.optional(__S(519, __c16, 7)),
-          steps: __S(521, __c16, 9),
-          summary: __S(522, __c16, 10),
-          unresolvedIssues: __S(524, __c16, 12),
-          benchmarkSupport: __S(527, __c16, 15),
-          deploymentSupport: __S(527, __c16, 15),
+          benchmark: __S(133, __c16, 5),
+          deployment: __S(133, __c16, 5),
         }),
-      ).annotate({ identifier: "SchemaAdvisorExecutionPlan" });
-    case 17:
+      ).annotate({ identifier: "SchemaAdvisorGetPlanResponseSupport" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           planId: S.String,
           status: S.String,
-          plan: S.optional(__S(528, __c16, 16)),
-          errorMessage: S.optional(S.NullOr(S.String)),
-          errorCode: S.optional(S.NullOr(S.String)),
+          title: S.NullOr(S.String),
+          description: S.NullOr(S.String),
+          prompt: S.NullOr(S.String),
+          recommendationId: S.NullOr(S.String),
+          createdAt: S.String,
+          sourceTable: S.NullOr(__S(112, __c14, 0)),
+          baselineSandboxTable: S.NullOr(__S(112, __c14, 0)),
+          candidateSandboxTable: S.NullOr(__S(112, __c14, 0)),
+          originalSchema: S.NullOr(__S(128, __c16, 0)),
+          recommendedSchema: S.NullOr(__S(128, __c16, 0)),
+          unresolvedIssues: S.NullOr(__S(130, __c16, 2)),
+          support: S.NullOr(__S(134, __c16, 6)),
+          errorMessage: S.NullOr(S.String),
+          errorCode: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SchemaAdvisorGetPlanResponse" });
   }
@@ -1517,9 +1322,9 @@ function __c18(j: number): any {
           rowsCopied: S.optional(S.String),
           candidateSource: S.NullOr(S.String),
           bypassedBenchmark: S.Boolean,
-          verification: S.NullOr(__S(576, __c18, 0)),
+          verification: S.NullOr(__S(144, __c18, 0)),
           errorCode: S.NullOr(S.String),
-          errorMessage: S.optional(S.String),
+          errorMessage: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SchemaAdvisorPromotionRun" });
   }
@@ -1554,16 +1359,16 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "SchemaAdvisorTableRecommendationQuery" });
     case 2:
-      return S.Array(__S(641, __c20, 1));
+      return S.Array(__S(161, __c20, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           kind: S.String,
           severity: S.String,
-          metadata: __S(640, __c20, 0),
+          metadata: __S(160, __c20, 0),
           message: S.String,
-          queries: __S(642, __c20, 2),
+          queries: __S(162, __c20, 2),
           createdAt: S.String,
           tableName: S.String,
           status: S.String,
@@ -1600,11 +1405,11 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "SchemaAdvisorBenchmarkListItem" });
     case 2:
-      return S.Array(__S(673, __c21, 1));
+      return S.Array(__S(169, __c21, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(674, __c21, 2),
+          result: __S(170, __c21, 2),
           limit: S.Number,
           totalCount: S.NullOr(S.Number),
           nextCursor: S.NullOr(S.String),
@@ -1636,16 +1441,17 @@ function __c22(j: number): any {
         S.Struct({
           planId: S.String,
           status: S.String,
+          createdAt: S.String,
           errorMessage: S.NullOr(S.String),
           errorCode: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SchemaAdvisorPlanListItem" });
     case 2:
-      return S.Array(__S(705, __c22, 1));
+      return S.Array(__S(177, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(706, __c22, 2),
+          result: __S(178, __c22, 2),
           limit: S.Number,
           totalCount: S.NullOr(S.Number),
           nextCursor: S.NullOr(S.String),
@@ -1674,11 +1480,11 @@ function __c23(j: number): any {
         ),
       ).annotate({ identifier: "SchemaAdvisorListTableRecommendationsRequest" });
     case 1:
-      return S.Array(__S(643, __c20, 3));
+      return S.Array(__S(163, __c20, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(737, __c23, 1),
+          result: __S(185, __c23, 1),
           limit: S.Number,
           totalCount: S.NullOr(S.Number),
           nextCursor: S.NullOr(S.String),

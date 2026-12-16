@@ -1598,7 +1598,7 @@ export interface Sandbox {
   setupStatus?: SandboxSetupStatus | null | undefined;
   /** Short failure detail (exit code plus a stderr tail) when `setupStatus` is `failed`; while `pending`, may carry the last start/upload error from a retry in progress. Otherwise null. */
   setupError?: string | null | undefined;
-  /** Name of the sandbox environment this sandbox is running, or null if it is attached to none (a `noEnv` sandbox, or one whose environment was deleted). A sandbox freezes onto one environment version when it starts and keeps it for life, so this is what the sandbox actually holds, not what the environment says today. */
+  /** Name of the sandbox environment this sandbox is running. A `noEnv` sandbox reports its environment too: `noEnv` withholds your secrets, it does not detach the sandbox. To check that a sandbox holds none of your secrets, read `holdsCreatorLogins`. Null only when the sandbox is pinned to no environment version. A sandbox freezes onto one environment version when it starts and keeps it for life, so this is what the sandbox actually holds, not what the environment says today. */
   environment?: string | null | undefined;
   /** Version number of `environment` that this sandbox is pinned to. Compare it against the environment's latest version to see whether an upgrade is pending: a sandbox below the latest is still running the older configuration until someone calls `POST /environments/{environmentId}/upgrade`. */
   environmentVersion?: number | null | undefined;

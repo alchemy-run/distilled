@@ -105,9 +105,9 @@ export interface WorkflowInstruction {
 export type WorkflowAgentInstructionsList = Array<WorkflowInstruction>;
 /** level only: the levels, lowest first. */
 export type WorkflowOutputFieldLevelsList = Array<string>;
-/** eval only, and always on it: which readings are good, as a run's signal says it; neutral when the file sets none. */
+/** eval only, and always on it: which readings are good, as a run's signal says it. */
 export type WorkflowOutputFieldPolarity = "higher_is_better" | "lower_is_better" | "neutral";
-/** level: one of levels. text_list: a list of texts, written [text] in the file. */
+/** level: one of levels. text_list: a list of texts. */
 export type WorkflowOutputFieldType =
   | "boolean"
   | "percent"
@@ -122,16 +122,16 @@ export interface WorkflowOutputField {
   levels?: WorkflowOutputFieldLevelsList | null | undefined;
   /** The field's name; eval is the reading a Change shows. */
   name: string;
-  /** eval only, and always on it: which readings are good, as a run's signal says it; neutral when the file sets none. */
+  /** eval only, and always on it: which readings are good, as a run's signal says it. */
   polarity?: WorkflowOutputFieldPolarity | undefined;
-  /** level: one of levels. text_list: a list of texts, written [text] in the file. */
+  /** level: one of levels. text_list: a list of texts. */
   type: WorkflowOutputFieldType;
 }
 /** The fields each run reports, in the order the file writes them; the one named eval is the reading a Change shows. */
 export type WorkflowAgentOutputList = Array<WorkflowOutputField>;
 /** Path globs the Change must also match for the agent to run; empty, every Change the workflow runs on. */
 export type WorkflowAgentPathsList = Array<string>;
-/** Null for the model's default. */
+/** Null for a model that takes no reasoning effort. */
 export type WorkflowAgentReasoningEffort = "low" | "medium" | "high";
 export type WorkflowAgentRunsOn = "entire" | "self_hosted";
 export interface WorkflowAgent {
@@ -150,7 +150,7 @@ export interface WorkflowAgent {
   output: WorkflowAgentOutputList | null;
   /** Path globs the Change must also match for the agent to run; empty, every Change the workflow runs on. */
   paths: WorkflowAgentPathsList | null;
-  /** Null for the model's default. */
+  /** Null for a model that takes no reasoning effort. */
   reasoning_effort: WorkflowAgentReasoningEffort | null;
   runs_on: WorkflowAgentRunsOn;
   /** Its time limit as a duration (90s, 10m, 30m). */

@@ -467,6 +467,14 @@ export interface TargetTopicConfig {
 }
 export interface DeliverRule {
   DataScope: number;
+  StartTime?: number | undefined;
+  EndTime?: number | undefined;
+}
+export type CustomField = MetadataItem;
+export type CustomFieldList = Array<MetadataItem>;
+export interface AppendFieldConfigInfo {
+  SourceFields?: StringList | undefined;
+  CustomFields?: CustomFieldList | undefined;
 }
 export interface CreateCLSDeliverTaskRequest {
   TaskName: string;
@@ -475,6 +483,7 @@ export interface CreateCLSDeliverTaskRequest {
   DeliverRule: DeliverRule;
   Compliance: number;
   HasServicesLog?: number | undefined;
+  AppendFieldConfig?: AppendFieldConfigInfo | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2316,6 +2325,7 @@ export interface CLSDeliverTaskInfo {
   HasServicesLog?: number | undefined;
   CreateTime?: number | undefined;
   UpdateTime?: number | undefined;
+  AppendFieldConfig?: AppendFieldConfigInfo | undefined;
 }
 export type CLSDeliverTaskInfoList = Array<CLSDeliverTaskInfo>;
 export interface DescribeCLSDeliverTasksResponse {
@@ -3900,6 +3910,7 @@ export interface TopicInfo {
   IsSourceFrom?: boolean | undefined;
   BillingMode?: number | undefined;
   NewBillingMode?: number | undefined;
+  EnableClsAuditLog?: boolean | undefined;
 }
 export type TopicInfoList = Array<TopicInfo>;
 export interface DescribeTopicsResponse {
@@ -4127,6 +4138,7 @@ export interface ModifyCLSDeliverTaskRequest {
   DeliverRule?: DeliverRule | undefined;
   Enable?: number | undefined;
   HasServicesLog?: number | undefined;
+  AppendFieldConfig?: AppendFieldConfigInfo | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -9373,6 +9385,7 @@ function __c11(j: number): any {
           HasServicesLog: S.optional(S.Number),
           CreateTime: S.optional(S.Number),
           UpdateTime: S.optional(S.Number),
+          AppendFieldConfig: S.optional(__S(965, __c60, 5)),
         }),
       ).annotate({ identifier: "CLSDeliverTaskInfo" });
     case 2:
@@ -10866,6 +10879,7 @@ function __c59(j: number): any {
           DeliverRule: __S(964, __c60, 4),
           Compliance: S.Number,
           HasServicesLog: S.optional(S.Number),
+          AppendFieldConfig: S.optional(__S(965, __c60, 5)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cls", version: "2020-10-16", action: "CreateCLSDeliverTask" }),
@@ -10906,8 +10920,17 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           DataScope: S.Number,
+          StartTime: S.optional(S.Number),
+          EndTime: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DeliverRule" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          SourceFields: S.optional(__S(48, __c3, 0)),
+          CustomFields: S.optional(__S(3185, __c199, 1)),
+        }),
+      ).annotate({ identifier: "AppendFieldConfigInfo" });
   }
 }
 function __c61(j: number): any {
@@ -12369,6 +12392,7 @@ function __c102(j: number): any {
           IsSourceFrom: S.optional(S.Boolean),
           BillingMode: S.optional(S.Number),
           NewBillingMode: S.optional(S.Number),
+          EnableClsAuditLog: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TopicInfo" });
     case 2:
@@ -12841,6 +12865,7 @@ function __c122(j: number): any {
           DeliverRule: S.optional(__S(964, __c60, 4)),
           Enable: S.optional(S.Number),
           HasServicesLog: S.optional(S.Number),
+          AppendFieldConfig: S.optional(__S(965, __c60, 5)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cls", version: "2020-10-16", action: "ModifyCLSDeliverTask" }),

@@ -1337,10 +1337,10 @@ export type TypesSortMode = "min" | "max" | "sum" | "avg" | "median";
 export type TypesGeoDistanceType = "arc" | "plane";
 export type TypesDistanceUnit = "in" | "ft" | "yd" | "mi" | "nmi" | "km" | "m" | "cm" | "mm";
 export interface TypesNestedSortValue {
-  filter?: unknown | undefined;
+  filter?: TypesQueryDslQueryContainer | undefined;
   max_children?: number | undefined;
-  nested?: unknown | undefined;
-  path: unknown;
+  nested?: TypesNestedSortValue | undefined;
+  path: string;
 }
 export interface TypesGeoDistanceSort {
   mode?: TypesSortMode | (string & {}) | undefined;

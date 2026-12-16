@@ -210,6 +210,7 @@ export interface CreateCohortRequest {
   project_id: string;
   name?: string | null | undefined;
   description?: string | undefined;
+  /** Deprecated: use `filters`. Legacy cohort criteria. */
   groups?: unknown | undefined;
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
@@ -312,6 +313,7 @@ export interface CohortOutput {
   id?: number | undefined;
   name?: string | null | undefined;
   description?: string | undefined;
+  /** Deprecated: use `filters`. Legacy cohort criteria. */
   groups?: unknown | undefined;
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
@@ -732,6 +734,7 @@ export interface UpdateCohortRequest {
   id: number;
   name?: string | null | undefined;
   description?: string | undefined;
+  /** Deprecated: use `filters`. Legacy cohort criteria. */
   groups?: unknown | undefined;
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
@@ -756,6 +759,7 @@ export interface UpdateCohortsPartialRequest {
   id: number;
   name?: string | null | undefined;
   description?: string | undefined;
+  /** Deprecated: use `filters`. Legacy cohort criteria. */
   groups?: unknown | undefined;
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;

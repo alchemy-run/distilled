@@ -4725,6 +4725,7 @@ function __c73(j: number): any {
             method: "POST",
             uri: "/v2/bot/richmenu/{richMenuId}/content",
             code: 200,
+            bodyMediaType: "application/octet-stream",
             server: "data",
           }),
         ),

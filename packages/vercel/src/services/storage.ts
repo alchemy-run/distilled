@@ -134,6 +134,10 @@ export type CreateStorageStoresBlobRequestRegion =
   | "yul1";
 export type CreateStorageStoresBlobRequestAccess = "public" | "private";
 export interface CreateStorageStoresBlobRequest {
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
   name: string;
   region?: CreateStorageStoresBlobRequestRegion | (string & {}) | undefined;
   access?: CreateStorageStoresBlobRequestAccess | (string & {}) | undefined;
@@ -320,6 +324,10 @@ export interface CreateStorageStoresBlobResponse {
 }
 export interface DeleteStorageStoresBlobRequest {
   id: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
 }
 export interface DeleteStorageStoresBlobResponse {
   id: string;
@@ -328,6 +336,10 @@ export interface GetStorageStoreRequest {
   id: string;
   skip_metadata?: boolean | undefined;
   include_guides?: boolean | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
 }
 export type GetStorageStoreResponseStoreProjectFilterGitOwnersList = Array<string>;
 export type GetStorageStoreResponseStoreProjectFilterGitProvidersCase0Item =
@@ -544,6 +556,8 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
           name: S.String,
           region: S.optional(S.String),
           access: S.optional(S.String),
@@ -640,6 +654,8 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/storage/stores/blob/{id}", code: 200 })),
       ).annotate({ identifier: "DeleteStorageStoresBlobRequest" });
     case 1:
@@ -658,6 +674,8 @@ function __c3(j: number): any {
           id: S.String.pipe(T.Label()),
           skip_metadata: S.optional(S.Boolean.pipe(T.Query("skip-metadata"))),
           include_guides: S.optional(S.Boolean.pipe(T.Query("include-guides"))),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/storage/stores/{id}", code: 200 })),
       ).annotate({ identifier: "GetStorageStoreRequest" });
     case 1:

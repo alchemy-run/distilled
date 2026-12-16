@@ -332,7 +332,7 @@ export interface Bucket {
 export interface BucketResponse {
   bucket: Bucket;
 }
-/** The function's runtime. Without it, a new function runs on `nodejs24` and an existing one keeps its runtime; a function's runtime never changes, so naming a different one is refused. `python314` runs a Python ASGI app from a bundle the Neon CLI builds. It is available only to accounts it is enabled for; others get HTTP 403. */
+/** The function's runtime. Without it, a new function runs on `nodejs24` and an existing one keeps its runtime; a function's runtime never changes, so naming a different one is refused. `python314` runs a Python ASGI app from a bundle the Neon CLI builds. It is available only to accounts it is enabled for; others get HTTP 403 with code `function_runtime_unavailable`. */
 export type CreateProjectBranchFunctionDeploymentRequestRuntime = "nodejs24" | "python314";
 export interface CreateProjectBranchFunctionDeploymentRequest {
   /** The Neon project ID */
@@ -343,12 +343,14 @@ export interface CreateProjectBranchFunctionDeploymentRequest {
   slug: string;
   /** Optional ZIP archive of the function source code. Omit to reuse the latest successful deployment's bundle (a config-only change). Required for the first deployment of a function. Place `index.mjs` or `index.js` at the archive root, without a containing directory. If both exist, `index.mjs` is loaded. Export a request handler function or an object with a `fetch` method. Use `export default` for ESM or `module.exports` for CommonJS; prefer `index.mjs` for ESM. Upload JavaScript ready to run on Node.js 24. Compile TypeScript before uploading. Bundle dependencies into the entry module, or include the required modules and assets in the archive with their relative paths preserved (including `node_modules` for external packages). Node.js built-in modules do not need to be bundled. The API does not transpile, bundle, or install dependencies. The ZIP is limited to 256 MiB compressed and 1 GiB extracted, with at most 262,144 entries and 262,144 directories (counting those its file paths imply). A single file may be as large as the whole 1 GiB. Archives with more than 65,535 entries need ZIP64, which standard zip tools write automatically. Bundle large dependency trees to keep the archive small. ZIPs larger than 256 MiB are rejected with HTTP 413 before creating a deployment. The extracted-size, entry and directory limits are enforced during the asynchronous build; an accepted upload that exceeds them fails the build. The build also repackages the files into a compressed image that must fit in the build's 256 MiB of scratch space, so a little under 256 MiB in practice. The image is usually no larger than the ZIP, but large, highly compressible files (such as big source maps or generated JavaScript) can make it a few percent larger, so a ZIP close to 256 MiB made mostly of such files can fail the build with an `image_too_large` error. Remove files the function does not need, or split the code across several functions. For example, a self-contained ESM bundle needs only `index.mjs` at the ZIP root. The Neon CLI bundles source into this layout by default; `neon function deploy --no-bundle` packages a prebuilt directory or an entry file named `index.mjs` or `index.js`. */
   zip?: Blob | Uint8Array | ArrayBuffer | undefined;
-  /** The function's runtime. Without it, a new function runs on `nodejs24` and an existing one keeps its runtime; a function's runtime never changes, so naming a different one is refused. `python314` runs a Python ASGI app from a bundle the Neon CLI builds. It is available only to accounts it is enabled for; others get HTTP 403. */
+  /** The function's runtime. Without it, a new function runs on `nodejs24` and an existing one keeps its runtime; a function's runtime never changes, so naming a different one is refused. `python314` runs a Python ASGI app from a bundle the Neon CLI builds. It is available only to accounts it is enabled for; others get HTTP 403 with code `function_runtime_unavailable`. */
   runtime?: CreateProjectBranchFunctionDeploymentRequestRuntime | (string & {}) | undefined;
   /** Optional JSON object (a string-to-string map) patching the deployment's SECRET variables, e.g. {"KEY":"VALUE"}: a non-empty value upserts, an empty string deletes, and names absent from the patch are inherited from the latest successful deployment. Carried as a JSON-encoded string because multipart form data does not support typed object parts. Secret values are write-only: they are encrypted at rest, and responses carry only their names (the `secrets` array and the `environment` union), never the values. Setting a value here for a name that is currently config moves it to the secret set. A name given in both `environment` and `config` is rejected (400). */
   environment?: Redacted.Redacted<string> | undefined;
   /** Optional JSON object (a string-to-string map) patching the deployment's CONFIG variables, with the same patch semantics as `environment`. Config values are encrypted at rest but ARE returned by the API (the `config` map), so use it only for values that may be read back. Setting a value for a name that is currently a secret is rejected (409, `secret_reclassified`): a secret never becomes readable. Delete the secret first, then set the config variable in a later deployment. While config variables are not yet available for the project, a deployment that supplies `config` is rejected (400, `function_config_variables_unavailable`). */
   config?: string | undefined;
+  /** Maximum number of WebSocket connections one instance of the function holds at the same time. A WebSocket stays on the instance that accepted it until it closes, so this bounds how many sessions share one instance's CPU, memory and failures. HTTP requests do not count toward it; Neon sets HTTP concurrency per instance. If you omit it, Neon keeps the value you last set on a successful deployment, or applies its default. Supplying it is rejected with 400 where it is not available for your project, and so are values above the limit currently allowed for your project. */
+  concurrency?: number | undefined;
 }
 /** Build lifecycle status of the deployment. */
 export type NeonFunctionDeploymentStatus = "pending" | "building" | "completed" | "failed";
@@ -364,6 +366,8 @@ export interface NeonFunctionDeployment {
   /** Build lifecycle status of the deployment. */
   status: NeonFunctionDeploymentStatus;
   memory_mib: number;
+  /** The ceiling set for this deployment, the most WebSocket connections one instance holds at once. Absent means Neon's default applies. */
+  concurrency?: number | undefined;
   runtime: string;
   created_at: string;
   /** The NAMES of ALL the deployment's environment variables, secrets and config alike, sorted. Omitted when there are none. `secrets` and `config` split the same names by class. */
@@ -1093,10 +1097,10 @@ export interface ListProjectBranchLogFieldsRequest {
   /** The Neon branch ID */
   branch_id: string;
 }
-/** Log field names observed on this branch, each usable as `field_name` on the log field-values endpoint. Computed per branch rather than fixed by this specification, so clients should not assume a particular set. */
+/** The low-cardinality stream-label names currently returned for value discovery include `service_name`, `severity_text`, `scope_name`, and `entity_type`. Read this array to discover names available for value lookup; it does not enumerate every stored log attribute. */
 export type ProjectBranchLogFieldsResponseFieldsList = Array<string>;
 export interface ProjectBranchLogFieldsResponse {
-  /** Log field names observed on this branch, each usable as `field_name` on the log field-values endpoint. Computed per branch rather than fixed by this specification, so clients should not assume a particular set. */
+  /** The low-cardinality stream-label names currently returned for value discovery include `service_name`, `severity_text`, `scope_name`, and `entity_type`. Read this array to discover names available for value lookup; it does not enumerate every stored log attribute. */
   fields: ProjectBranchLogFieldsResponseFieldsList;
 }
 /** The Neon service that emitted the log record. */
@@ -1111,7 +1115,7 @@ export interface ListProjectBranchLogFieldValuesRequest {
   project_id: string;
   /** The Neon branch ID */
   branch_id: string;
-  /** The log field whose distinct values should be returned. Must be one of the names returned by the log fields endpoint for this branch. */
+  /** The log field whose distinct values should be returned. Must be one of the names returned by the log fields endpoint. */
   field_name: string;
   /** Length of the lookup window, ending at `end_time` or at the current time when `end_time` is omitted. Mutually exclusive with `start_time`. Defaults to six hours. */
   since?: string | undefined;
@@ -1881,9 +1885,10 @@ export interface UpdateProjectBranchFunctionRequest {
 }
 /** Use oidc for token authentication or password for a new password. */
 export type UpdateProjectBranchRoleRequestRoleType = "password" | "oidc";
+/** Properties of the role to update. Omitted attributes and membership_roles remain unchanged. Attributes can only be set without neon_superuser membership; send membership_roles: [] to remove that membership in the same request. */
 export interface UpdateProjectBranchRoleRequestRole {
   /** Use oidc for token authentication or password for a new password. */
-  type: UpdateProjectBranchRoleRequestRoleType | (string & {});
+  type?: UpdateProjectBranchRoleRequestRoleType | (string & {}) | undefined;
 }
 export interface UpdateProjectBranchRoleRequest {
   /** The Neon project ID */
@@ -1892,6 +1897,7 @@ export interface UpdateProjectBranchRoleRequest {
   branch_id: string;
   /** The role name */
   role_name: string;
+  /** Properties of the role to update. Omitted attributes and membership_roles remain unchanged. Attributes can only be set without neon_superuser membership; send membership_roles: [] to remove that membership in the same request. */
   role: UpdateProjectBranchRoleRequestRole;
 }
 export interface Role {
@@ -1955,7 +1961,7 @@ export interface UpdateProjectBranchTriggerRequest {
   trigger_id: string;
   body: TriggerUpdateRequest;
 }
-/** Machine-readable reason shared by the query and field-values endpoints. `invalid_cursor`, `invalid_logql`, `conflicting_filters`, and `response_too_large` apply only to the query endpoint. - `time_range_too_large`: the requested window spans more than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different query. - `unknown_field`: the requested `field_name` is not one of the fields the log fields endpoint reports for this branch. - `invalid_logql`: the effective log query is malformed, uses an unsupported construct, or exceeds 16,384 bytes after structured filters are compiled, values are quoted, and source exclusions are applied. The size limit applies to both raw `logql` and structured requests, including `body_contains`. - `conflicting_filters`: `logql` was supplied alongside one or more structured filters. Use one or the other. - `response_too_large`: the first read used to construct the requested page exceeds a read budget. This applies to every page request, including a request with `cursor`. See the query response limits below. */
+/** Machine-readable reason shared by the query and field-values endpoints. `invalid_cursor`, `invalid_logql`, `conflicting_filters`, and `response_too_large` apply only to the query endpoint. - `time_range_too_large`: the requested window spans more than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different query. - `unknown_field`: the requested `field_name` is not one of the names the log fields endpoint returns. - `invalid_logql`: the effective log query is malformed, uses an unsupported construct, or exceeds 16,384 bytes after structured filters are compiled, values are quoted, and source exclusions are applied. The size limit applies to both raw `logql` and structured requests, including `body_contains`. - `conflicting_filters`: `logql` was supplied alongside one or more structured filters. Use one or the other. - `response_too_large`: the first read used to construct the requested page exceeds a read budget. This applies to every page request, including a request with `cursor`. See the query response limits below. */
 export type ProjectBranchLogsInvalidQueryReason =
   | "time_range_too_large"
   | "invalid_time_range"
@@ -1968,7 +1974,7 @@ export type ProjectBranchLogsInvalidQueryReason =
 export interface ProjectBranchLogsInvalidQuery {
   code: string;
   message: string;
-  /** Machine-readable reason shared by the query and field-values endpoints. `invalid_cursor`, `invalid_logql`, `conflicting_filters`, and `response_too_large` apply only to the query endpoint. - `time_range_too_large`: the requested window spans more than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different query. - `unknown_field`: the requested `field_name` is not one of the fields the log fields endpoint reports for this branch. - `invalid_logql`: the effective log query is malformed, uses an unsupported construct, or exceeds 16,384 bytes after structured filters are compiled, values are quoted, and source exclusions are applied. The size limit applies to both raw `logql` and structured requests, including `body_contains`. - `conflicting_filters`: `logql` was supplied alongside one or more structured filters. Use one or the other. - `response_too_large`: the first read used to construct the requested page exceeds a read budget. This applies to every page request, including a request with `cursor`. See the query response limits below. */
+  /** Machine-readable reason shared by the query and field-values endpoints. `invalid_cursor`, `invalid_logql`, `conflicting_filters`, and `response_too_large` apply only to the query endpoint. - `time_range_too_large`: the requested window spans more than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different query. - `unknown_field`: the requested `field_name` is not one of the names the log fields endpoint returns. - `invalid_logql`: the effective log query is malformed, uses an unsupported construct, or exceeds 16,384 bytes after structured filters are compiled, values are quoted, and source exclusions are applied. The size limit applies to both raw `logql` and structured requests, including `body_contains`. - `conflicting_filters`: `logql` was supplied alongside one or more structured filters. Use one or the other. - `response_too_large`: the first read used to construct the requested page exceeds a read budget. This applies to every page request, including a request with `cursor`. See the query response limits below. */
   reason: ProjectBranchLogsInvalidQueryReason;
 }
 export interface GeneralError {
@@ -2152,7 +2158,7 @@ export const createProjectBranchBucket: API.OperationMethod<
 }));
 
 export type CreateProjectBranchFunctionDeploymentError = NeonOpError;
-/** Deploy code to a function Creates a deployment for the function. Supply any subset of zip, environment, config, and runtime; omitted fields inherit the function's latest successful deployment. A deployment whose build failed is never inherited from, so resend its changes with the next deployment. At least one field must be supplied. The first deployment of a function must include zip. The newest deployment becomes active. Environment variables are classified per name as either a **secret** (write-only; set through `environment`) or **config** (readable; set through `config`). A name is in exactly one class. A secret can never be reclassified as config (`409`); a config variable can be made a secret by setting it through `environment`. **Note**: This endpoint is currently in Beta. */
+/** Deploy code to a function Creates a deployment for the function. Supply any subset of zip, environment, config, runtime, and concurrency; omitted fields inherit the function's latest successful deployment. A deployment whose build failed is never inherited from, so resend its changes with the next deployment. At least one field must be supplied. The first deployment of a function must include zip. The newest deployment becomes active. A deployment that changes only concurrency reuses the latest successful deployment's bundle. Environment variables are classified per name as either a **secret** (write-only; set through `environment`) or **config** (readable; set through `config`). A name is in exactly one class. A secret can never be reclassified as config (`409`); a config variable can be made a secret by setting it through `environment`. **Note**: This endpoint is currently in Beta. */
 export const createProjectBranchFunctionDeployment: API.OperationMethod<
   CreateProjectBranchFunctionDeploymentRequest,
   NeonFunctionDeploymentResponse,
@@ -2856,7 +2862,7 @@ export const listProjectBranchFunctions: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListProjectBranchLogFieldsError = NotFound | NeonOpError;
-/** List branch log fields Lists the low-cardinality log fields observed on this branch whose distinct values can be discovered with the log field-values endpoint. The set is computed per branch and grows as new fields are observed, so treat it as data rather than a fixed list: discover a field here, then pass it as `field_name` to the field-values endpoint. **Note**: This endpoint is currently in Private Beta. */
+/** List branch log fields The `fields` array currently contains `service_name`, `severity_text`, `scope_name`, and `entity_type`, matching the names returned by the Console telemetry Loki route `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/labels`. Read `fields` in this response to discover names available for value lookup; it does not list every stored log attribute. For Loki's `status`/`data` response shape, use the telemetry route `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/label/{name}/values`. The API v2 field-values route returns `values` and `is_truncated`; Loki returns `data` and may include `warnings` when results are capped. Neither route has cursor pagination. API v2 returns `unknown_field` for an unadvertised name; Loki returns an empty `data` list for an unsupported label name. **Note**: This endpoint is currently in Private Beta. */
 export const listProjectBranchLogFields: API.OperationMethod<
   ListProjectBranchLogFieldsRequest,
   ProjectBranchLogFieldsResponse,
@@ -2874,7 +2880,7 @@ export const listProjectBranchLogFields: API.OperationMethod<
 }));
 
 export type ListProjectBranchLogFieldValuesError = BadRequest | NotFound | NeonOpError;
-/** List branch log field values Lists the distinct values observed for a low-cardinality log field in the requested time range. Call the log fields endpoint first to learn which `field_name` values this branch supports; a field that branch has never emitted is rejected with `unknown_field`. Give the window either as `since` or as an explicit `start_time`; supplying both is rejected. If neither is given, the previous six hours are used. The maximum supported time range is seven days. **Note**: This endpoint is currently in Private Beta. */
+/** List branch log field values Lists the distinct values observed for a low-cardinality stream label in the requested time range. Read the `fields` array from the log fields endpoint to discover names available for lookup. An unadvertised name is rejected with `unknown_field`; an advertised label with no values in the requested window returns an empty list. Give the window either as `since` or as an explicit `start_time`; supplying both is rejected. If neither is given, the previous six hours are used. The maximum supported time range is seven days. **Note**: This endpoint is currently in Private Beta. */
 export const listProjectBranchLogFieldValues: API.OperationMethod<
   ListProjectBranchLogFieldValuesRequest,
   ProjectBranchLogFieldValuesResponse,
@@ -2928,7 +2934,7 @@ export const presignProjectBranchBucketObject: API.OperationMethod<
 }));
 
 export type QueryProjectBranchLogsError = BadRequest | NotFound | NeonOpError;
-/** Query branch logs Returns logs emitted by services running on the specified branch, ordered by timestamp according to `sort_order`. All supplied filters are combined with `AND`: a record is returned only when it matches every filter. `minimum_severity` and `severity_text` are independent filters, so setting both requires a record to clear the severity floor *and* match the exact severity text. Supply `logql` instead of the structured filters to run a raw LogQL expression. Combining it with any structured filter is rejected rather than silently ignored; `limit`, `sort_order`, and the time window still apply, because those bound the query rather than form part of the expression. `source=neon_auth` returns a 404 `telemetry_not_enabled` response when Neon Auth logs are not enabled for this project. `source=ai_gateway` returns a 404 `telemetry_not_enabled` response when AI Gateway logs are not enabled for this project. Give the window either as `since` -- a duration ending at `end_time`, or at the current time when `end_time` is omitted -- or as an explicit `start_time`. Supplying both is rejected. A response can exceed the requested `limit` to keep a timestamp group whole, up to a maximum of 2,000 records. When `next_cursor` is present, pass it back as `cursor` to fetch the next page, repeating the time range and every filter unchanged. A truncated response can have no `next_cursor` when a timestamp group exceeds 2,000 records or a read budget. That cursor sequence then cannot resume the remaining group or later records. A smaller page or time window cannot split records at the same timestamp. If no time range is supplied, the query covers the previous hour. The maximum supported time range is seven days. `end_time` is exclusive. **Note**: This endpoint is currently in Private Beta. */
+/** Query branch logs Returns logs emitted by services running on the specified branch, ordered by timestamp according to `sort_order`. All supplied filters are combined with `AND`: a record is returned only when it matches every filter. `minimum_severity` and `severity_text` are independent filters, so setting both requires a record to clear the severity floor *and* match the exact severity text. Supply `logql` instead of the structured filters to run a raw LogQL expression. Combining it with any structured filter is rejected rather than silently ignored; `limit`, `sort_order`, and the time window still apply, because those bound the query rather than form part of the expression. `source=neon_auth` returns a 404 `telemetry_not_enabled` response when Neon Auth logs are not enabled for this project. `source=ai_gateway` returns a 404 `telemetry_not_enabled` response when AI Gateway logs are not enabled for this project. Give the window either as `since` -- a duration ending at `end_time`, or at the current time when `end_time` is omitted -- or as an explicit `start_time`. Supplying both is rejected. A response can exceed the requested `limit` to keep a timestamp group whole, up to a maximum of 2,000 records. When `next_cursor` is present, pass it back as `cursor` to fetch the next page, repeating the time range and every filter unchanged. A truncated response can have no `next_cursor` when a timestamp group exceeds 2,000 records or a read budget. That cursor sequence then cannot resume the remaining group or later records. A smaller page or time window cannot split records at the same timestamp. If no time range is supplied, the query covers the previous hour. The maximum supported time range is seven days. `end_time` is exclusive. Use this operation when you want API v2's JSON `logs` records: it accepts structured filters or a `logql` expression and provides `next_cursor` when page continuation is safe. For example, a structured request body can be `{"since":"15m","service_name":"postgres","limit":100}`. If your client expects Loki's `streams` envelope, use the Console telemetry route `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/query_range` with a supported LogQL `query`, for example `{service_name="postgres"} |= "ERROR"`, and a time window such as `since=15m`. A row-capped result can include a `warnings` entry. This route has no cursor field; the two surfaces have different request and response contracts. **Note**: This endpoint is currently in Private Beta. */
 export const queryProjectBranchLogs: API.OperationMethod<
   QueryProjectBranchLogsRequest,
   ProjectBranchLogsQueryResponse,
@@ -3377,6 +3383,7 @@ function __c6(j: number): any {
             ),
           ),
           config: S.optional(S.String),
+          concurrency: S.optional(S.Number),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3408,6 +3415,7 @@ function __c8(j: number): any {
           id: S.Number,
           status: S.String,
           memory_mib: S.Number,
+          concurrency: S.optional(S.Number),
           runtime: S.String,
           created_at: S.String,
           environment: S.optional(S.NullOr(__S(48, __c3, 0))),
@@ -5375,7 +5383,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateProjectBranchRoleRequestRole" });
     case 1:

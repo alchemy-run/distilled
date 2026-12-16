@@ -102,11 +102,11 @@ export type ArchiveAiGatewayBudgetRequestScopeType = "team" | "project" | "user"
 export interface ArchiveAiGatewayBudgetRequest {
   /** The budget scope to archive. */
   scopeType: ArchiveAiGatewayBudgetRequestScopeType | (string & {});
-  /** Required when scopeType is \"project\". */
+  /** Required when scopeType is "project". */
   projectId?: string | undefined;
-  /** Required when scopeType is \"user\". */
+  /** Required when scopeType is "user". */
   userId?: string | undefined;
-  /** Required when scopeType is \"app\". The id of a Vercel App (`cl_...`). */
+  /** Required when scopeType is "app". The id of a Vercel App (`cl_...`). */
   appId?: string | undefined;
   /** Why the budget is being changed, up to 500 characters. Recorded in the activity log and audit log drains, and sent in the ai-gateway.budget.updated webhook. */
   justification?: string | undefined;
@@ -1458,11 +1458,11 @@ export interface UpsertAiGatewayBudgetRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
   scopeType: UpsertAiGatewayBudgetRequestScopeType | (string & {});
-  /** Required when scopeType is \"project\". */
+  /** Required when scopeType is "project". */
   projectId?: string | undefined;
-  /** Required when scopeType is \"user\". */
+  /** Required when scopeType is "user". */
   userId?: string | undefined;
-  /** Required when scopeType is \"app\". The id of a Vercel App (`cl_...`). */
+  /** Required when scopeType is "app". The id of a Vercel App (`cl_...`). */
   appId?: string | undefined;
   /** Budget limit in dollars. Provide this or `increaseBy`, not both. */
   limitAmount?: number | undefined;

@@ -117,20 +117,20 @@ export class NotFound
 
 /** A data exchange is a container that lets you share data. Along with the descriptive information about the data exchange, it contains listings that reference shared datasets. */
 export interface DataExchange {
-  /** Output only. The resource name of the data exchange. e.g. `projects/myproject/locations/us/dataExchanges/123`. */
-  name?: string | undefined;
-  /** Required. Human-readable display name of the data exchange. The display name must contain only Unicode letters, numbers (0-9), underscores (_), dashes (-), spaces ( ), ampersands (&) and must not start or end with spaces. Default value is an empty string. Max length: 63 bytes. */
-  displayName?: string | undefined;
-  /** Output only. Number of listings contained in the data exchange. */
-  listingCount?: number | undefined;
-  /** Optional. Base64 encoded image representing the data exchange. Max Size: 3.0MiB Expected image dimensions are 512x512 pixels, however the API only performs validation on size of the encoded data. Note: For byte fields, the content of the fields are base64-encoded (which increases the size of the data by 33-36%) when using JSON on the wire. */
-  icon?: string | undefined;
-  /** Optional. Documentation describing the data exchange. */
-  documentation?: string | undefined;
   /** Optional. Description of the data exchange. The description must not contain Unicode non-characters as well as C0 and C1 control codes except tabs (HT), new lines (LF), carriage returns (CR), and page breaks (FF). Default value is an empty string. Max length: 2000 bytes. */
   description?: string | undefined;
   /** Optional. Email or URL of the primary point of contact of the data exchange. Max Length: 1000 bytes. */
   primaryContact?: string | undefined;
+  /** Required. Human-readable display name of the data exchange. The display name must contain only Unicode letters, numbers (0-9), underscores (_), dashes (-), spaces ( ), ampersands (&) and must not start or end with spaces. Default value is an empty string. Max length: 63 bytes. */
+  displayName?: string | undefined;
+  /** Output only. The resource name of the data exchange. e.g. `projects/myproject/locations/us/dataExchanges/123`. */
+  name?: string | undefined;
+  /** Optional. Documentation describing the data exchange. */
+  documentation?: string | undefined;
+  /** Output only. Number of listings contained in the data exchange. */
+  listingCount?: number | undefined;
+  /** Optional. Base64 encoded image representing the data exchange. Max Size: 3.0MiB Expected image dimensions are 512x512 pixels, however the API only performs validation on size of the encoded data. Note: For byte fields, the content of the fields are base64-encoded (which increases the size of the data by 33-36%) when using JSON on the wire. */
+  icon?: string | undefined;
 }
 export interface CreateProjectsLocationsDataExchangesRequest extends DataExchange {
   /** Selector specifying which fields to include in a partial response. */
@@ -140,24 +140,12 @@ export interface CreateProjectsLocationsDataExchangesRequest extends DataExchang
   /** Required. The parent resource path of the data exchange. e.g. `projects/myproject/locations/us`. */
   parent: string;
 }
-/** A reference to a shared dataset. It is an existing BigQuery dataset with a collection of objects such as tables and views that you want to share with subscribers. When subscriber's subscribe to a listing, Analytics Hub creates a linked dataset in the subscriber's project. A Linked dataset is an opaque, read-only BigQuery dataset that serves as a _symbolic link_ to a shared dataset. */
-export interface BigQueryDatasetSource {
-  /** Resource name of the dataset source for this listing. e.g. `projects/myproject/datasets/123` */
-  dataset?: string | undefined;
-}
-/** Contains details of the listing publisher. */
-export interface Publisher {
-  /** Optional. Name of the listing publisher. */
-  name?: string | undefined;
-  /** Optional. Email or URL of the listing publisher. Max Length: 1000 bytes. */
-  primaryContact?: string | undefined;
-}
 /** Contains details of the data provider. */
 export interface DataProvider {
-  /** Optional. Email or URL of the data provider. Max Length: 1000 bytes. */
-  primaryContact?: string | undefined;
   /** Optional. Name of the data provider. */
   name?: string | undefined;
+  /** Optional. Email or URL of the data provider. Max Length: 1000 bytes. */
+  primaryContact?: string | undefined;
 }
 /** Restricted export config, used to configure restricted export on linked dataset. */
 export interface RestrictedExportConfig {
@@ -168,7 +156,6 @@ export interface RestrictedExportConfig {
   /** Optional. If true, restrict export of query result derived from restricted linked dataset table. */
   restrictQueryResult?: boolean | undefined;
 }
-export type ListingStateEnum = "STATE_UNSPECIFIED" | "ACTIVE";
 export type ListingCategoriesItemEnum =
   | "CATEGORY_UNSPECIFIED"
   | "CATEGORY_OTHERS"
@@ -192,44 +179,57 @@ export type ListingCategoriesItemEnum =
   | "CATEGORY_TRAVEL_AND_TOURISM"
   | "CATEGORY_GOOGLE_EARTH_ENGINE";
 export type ListingCategoriesItemEnumList = Array<ListingCategoriesItemEnum | (string & {})>;
+export type ListingStateEnum = "STATE_UNSPECIFIED" | "ACTIVE";
+/** A reference to a shared dataset. It is an existing BigQuery dataset with a collection of objects such as tables and views that you want to share with subscribers. When subscriber's subscribe to a listing, Analytics Hub creates a linked dataset in the subscriber's project. A Linked dataset is an opaque, read-only BigQuery dataset that serves as a _symbolic link_ to a shared dataset. */
+export interface BigQueryDatasetSource {
+  /** Resource name of the dataset source for this listing. e.g. `projects/myproject/datasets/123` */
+  dataset?: string | undefined;
+}
+/** Contains details of the listing publisher. */
+export interface Publisher {
+  /** Optional. Email or URL of the listing publisher. Max Length: 1000 bytes. */
+  primaryContact?: string | undefined;
+  /** Optional. Name of the listing publisher. */
+  name?: string | undefined;
+}
 /** A listing is what gets published into a data exchange that a subscriber can subscribe to. It contains a reference to the data source along with descriptive information that will help subscribers find and subscribe the data. */
 export interface Listing {
-  /** Optional. Documentation describing the listing. */
-  documentation?: string | undefined;
-  /** Required. Shared dataset i.e. BigQuery dataset source. */
-  bigqueryDataset?: BigQueryDatasetSource | undefined;
-  /** Optional. Details of the publisher who owns the listing and who can share the source data. */
-  publisher?: Publisher | undefined;
   /** Optional. Email or URL of the request access of the listing. Subscribers can use this reference to request access. Max Length: 1000 bytes. */
   requestAccess?: string | undefined;
   /** Optional. Short description of the listing. The description must not contain Unicode non-characters and C0 and C1 control codes except tabs (HT), new lines (LF), carriage returns (CR), and page breaks (FF). Default value is an empty string. Max length: 2000 bytes. */
   description?: string | undefined;
-  /** Output only. The resource name of the listing. e.g. `projects/myproject/locations/us/dataExchanges/123/listings/456` */
-  name?: string | undefined;
-  /** Required. Human-readable display name of the listing. The display name must contain only Unicode letters, numbers (0-9), underscores (_), dashes (-), spaces ( ), ampersands (&) and can't start or end with spaces. Default value is an empty string. Max length: 63 bytes. */
-  displayName?: string | undefined;
+  /** Optional. If true, the listing is only available to get the resource metadata. Listing is non subscribable. */
+  allowOnlyMetadataSharing?: boolean | undefined;
   /** Optional. Base64 encoded image representing the listing. Max Size: 3.0MiB Expected image dimensions are 512x512 pixels, however the API only performs validation on size of the encoded data. Note: For byte fields, the contents of the field are base64-encoded (which increases the size of the data by 33-36%) when using JSON on the wire. */
   icon?: string | undefined;
   /** Optional. Details of the data provider who owns the source data. */
   dataProvider?: DataProvider | undefined;
-  /** Optional. If true, the listing is only available to get the resource metadata. Listing is non subscribable. */
-  allowOnlyMetadataSharing?: boolean | undefined;
-  /** Optional. Email or URL of the primary point of contact of the listing. Max Length: 1000 bytes. */
-  primaryContact?: string | undefined;
   /** Optional. If set, restricted export configuration will be propagated and enforced on the linked dataset. This is a required field for data clean room exchanges. */
   restrictedExportConfig?: RestrictedExportConfig | undefined;
-  /** Output only. Current state of the listing. */
-  state?: ListingStateEnum | (string & {}) | undefined;
   /** Optional. Categories of the listing. Up to five categories are allowed. */
   categories?: ListingCategoriesItemEnumList | undefined;
+  /** Required. Human-readable display name of the listing. The display name must contain only Unicode letters, numbers (0-9), underscores (_), dashes (-), spaces ( ), ampersands (&) and can't start or end with spaces. Default value is an empty string. Max length: 63 bytes. */
+  displayName?: string | undefined;
+  /** Output only. The resource name of the listing. e.g. `projects/myproject/locations/us/dataExchanges/123/listings/456` */
+  name?: string | undefined;
+  /** Optional. Documentation describing the listing. */
+  documentation?: string | undefined;
+  /** Output only. Current state of the listing. */
+  state?: ListingStateEnum | (string & {}) | undefined;
+  /** Required. Shared dataset i.e. BigQuery dataset source. */
+  bigqueryDataset?: BigQueryDatasetSource | undefined;
+  /** Optional. Email or URL of the primary point of contact of the listing. Max Length: 1000 bytes. */
+  primaryContact?: string | undefined;
+  /** Optional. Details of the publisher who owns the listing and who can share the source data. */
+  publisher?: Publisher | undefined;
 }
 export interface CreateProjectsLocationsDataExchangesListingsRequest extends Listing {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent resource path of the listing. e.g. `projects/myproject/locations/us/dataExchanges/123`. */
-  parent: string;
   /** Required. The ID of the listing to create. Must contain only Unicode letters, numbers (0-9), underscores (_). Should not use characters that require URL-escaping, or characters outside of ASCII, spaces. Max length: 100 bytes. */
   listingId?: string | undefined;
+  /** Required. The parent resource path of the listing. e.g. `projects/myproject/locations/us/dataExchanges/123`. */
+  parent: string;
 }
 export interface DeleteProjectsLocationsDataExchangesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -263,14 +263,14 @@ export interface GetIamPolicyProjectsLocationsDataExchangesRequest extends GetIa
 }
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
   /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
   description?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
 }
 export type StringList = Array<string>;
 /** Associates `members`, or principals, with a `role`. */
@@ -306,14 +306,14 @@ export interface AuditConfig {
 export type AuditConfigList = Array<AuditConfig>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: BindingList | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
-  /** Specifies cloud audit logging configuration for this policy. */
-  auditConfigs?: AuditConfigList | undefined;
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: BindingList | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
+  /** Specifies cloud audit logging configuration for this policy. */
+  auditConfigs?: AuditConfigList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsDataExchangesListingsRequest extends GetIamPolicyRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -336,37 +336,37 @@ export interface GetProjectsLocationsDataExchangesListingsRequest {
 export interface ListOrganizationsLocationsDataExchangesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Page token, returned by a previous call, to request the next page of results. */
-  pageToken?: string | undefined;
   /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
   pageSize?: number | undefined;
   /** Required. The organization resource path of the projects containing DataExchanges. e.g. `organizations/myorg/locations/us`. */
   organization: string;
+  /** Page token, returned by a previous call, to request the next page of results. */
+  pageToken?: string | undefined;
 }
 export type DataExchangeList = Array<DataExchange>;
 /** Message for response to listing data exchanges in an organization and location. */
 export interface ListOrgDataExchangesResponse {
-  /** A token to request the next page of results. */
-  nextPageToken?: string | undefined;
   /** The list of data exchanges. */
   dataExchanges?: DataExchangeList | undefined;
+  /** A token to request the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDataExchangesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
   pageSize?: number | undefined;
-  /** Required. The parent resource path of the data exchanges. e.g. `projects/myproject/locations/us`. */
-  parent: string;
   /** Page token, returned by a previous call, to request the next page of results. */
   pageToken?: string | undefined;
+  /** Required. The parent resource path of the data exchanges. e.g. `projects/myproject/locations/us`. */
+  parent: string;
 }
 /** Message for response to the list of data exchanges. */
 export interface ListDataExchangesResponse {
-  /** The list of data exchanges. */
-  dataExchanges?: DataExchangeList | undefined;
   /** A token to request the next page of results. */
   nextPageToken?: string | undefined;
+  /** The list of data exchanges. */
+  dataExchanges?: DataExchangeList | undefined;
 }
 export interface ListProjectsLocationsDataExchangesListingsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -436,10 +436,10 @@ export interface GoogleCloudBigqueryDataexchangeV1beta1DestinationDataset {
   datasetReference?: GoogleCloudBigqueryDataexchangeV1beta1DestinationDatasetReference | undefined;
   /** Optional. The labels associated with this dataset. You can use these to organize and group your datasets. You can set this property when inserting or updating a dataset. See https://cloud.google.com/resource-manager/docs/creating-managing-labels for more information. */
   labels?: StringMap | undefined;
-  /** Optional. A user-friendly description of the dataset. */
-  description?: string | undefined;
   /** Optional. A descriptive name for the dataset. */
   friendlyName?: string | undefined;
+  /** Optional. A user-friendly description of the dataset. */
+  description?: string | undefined;
 }
 /** Message for subscribing to a listing. */
 export interface SubscribeListingRequest {
@@ -932,9 +932,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           organization: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -946,8 +946,8 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           dataExchanges: S.optional(__S(24, __c3, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOrgDataExchangesResponse" });
   }
@@ -965,8 +965,8 @@ function __c4(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -978,8 +978,8 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dataExchanges: S.optional(__S(24, __c3, 0)),
           nextPageToken: S.optional(S.String),
+          dataExchanges: S.optional(__S(24, __c3, 0)),
         }),
       ).annotate({ identifier: "ListDataExchangesResponse" });
   }
@@ -1124,8 +1124,8 @@ function __c11(j: number): any {
           location: S.optional(S.String),
           datasetReference: S.optional(__S(88, __c11, 0)),
           labels: S.optional(__S(89, __c11, 1)),
-          description: S.optional(S.String),
           friendlyName: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudBigqueryDataexchangeV1beta1DestinationDataset" });
     case 3:
@@ -1228,13 +1228,13 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          listingCount: S.optional(S.Number),
-          icon: S.optional(S.String),
-          documentation: S.optional(S.String),
           description: S.optional(S.String),
           primaryContact: S.optional(S.String),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          documentation: S.optional(S.String),
+          listingCount: S.optional(S.Number),
+          icon: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataExchange" });
   }
@@ -1247,8 +1247,8 @@ function __c17(j: number): any {
           __S(149, __c18, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             listingId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1265,24 +1265,11 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dataset: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BigQueryDatasetSource" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           name: S.optional(S.String),
           primaryContact: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Publisher" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          primaryContact: S.optional(S.String),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataProvider" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           restrictDirectTableAccess: S.optional(S.Boolean),
@@ -1290,25 +1277,38 @@ function __c18(j: number): any {
           restrictQueryResult: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RestrictedExportConfig" });
-    case 4:
+    case 2:
       return S.Array(S.String);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          dataset: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BigQueryDatasetSource" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          primaryContact: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Publisher" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          documentation: S.optional(S.String),
-          bigqueryDataset: S.optional(__S(144, __c18, 0)),
-          publisher: S.optional(__S(145, __c18, 1)),
           requestAccess: S.optional(S.String),
           description: S.optional(S.String),
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          icon: S.optional(S.String),
-          dataProvider: S.optional(__S(146, __c18, 2)),
           allowOnlyMetadataSharing: S.optional(S.Boolean),
-          primaryContact: S.optional(S.String),
-          restrictedExportConfig: S.optional(__S(147, __c18, 3)),
+          icon: S.optional(S.String),
+          dataProvider: S.optional(__S(144, __c18, 0)),
+          restrictedExportConfig: S.optional(__S(145, __c18, 1)),
+          categories: S.optional(__S(146, __c18, 2)),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          documentation: S.optional(S.String),
           state: S.optional(S.String),
-          categories: S.optional(__S(148, __c18, 4)),
+          bigqueryDataset: S.optional(__S(147, __c18, 3)),
+          primaryContact: S.optional(S.String),
+          publisher: S.optional(__S(148, __c18, 4)),
         }),
       ).annotate({ identifier: "Listing" });
   }
@@ -1394,10 +1394,10 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(S.String),
-          title: S.optional(S.String),
           expression: S.optional(S.String),
           description: S.optional(S.String),
+          location: S.optional(S.String),
+          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 1:
@@ -1431,10 +1431,10 @@ function __c24(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(__S(194, __c24, 2)),
           version: S.optional(S.Number),
-          auditConfigs: S.optional(__S(198, __c24, 6)),
+          bindings: S.optional(__S(194, __c24, 2)),
           etag: S.optional(S.String),
+          auditConfigs: S.optional(__S(198, __c24, 6)),
         }),
       ).annotate({ identifier: "Policy" });
   }

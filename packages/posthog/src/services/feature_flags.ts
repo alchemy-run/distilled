@@ -979,6 +979,7 @@ export interface CohortOutput {
   id: number;
   name?: string | null | undefined;
   description?: string | undefined;
+  /** Deprecated: use `filters`. Legacy cohort criteria. */
   groups?: unknown | undefined;
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;

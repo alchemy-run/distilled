@@ -96,6 +96,8 @@ export interface DeleteSkillRequest {
 export interface DeletedSkill {
   /** Unique identifier for the skill. The format and length of IDs may change over time. */
   id: string;
+  /** ID of the deleted Skill. */
+  skill_id: string;
   /** Deleted object type. For Skills, this is always `"skill_deleted"`. */
   type: string;
 }
@@ -112,6 +114,8 @@ export interface DeleteSkillVersionRequest {
 export interface DeletedSkillVersion {
   /** Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references. */
   id: string;
+  /** ID of the deleted Skill Version. */
+  skill_version_id: string;
   /** Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`. */
   type: string;
 }
@@ -218,7 +222,7 @@ export const deleteSkill: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(20, __c5, 0) as any as S.Schema<DeleteSkillRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<DeletedSkill>,
+  output: __S(21, __c5, 1) as any as S.Schema<DeletedSkill>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -235,8 +239,8 @@ export const deleteSkillVersion: API.OperationMethod<
   DeleteSkillVersionError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<DeleteSkillVersionRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<DeletedSkillVersion>,
+  input: __S(24, __c6, 0) as any as S.Schema<DeleteSkillVersionRequest>,
+  output: __S(25, __c6, 1) as any as S.Schema<DeletedSkillVersion>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -253,7 +257,7 @@ export const getSkill: API.OperationMethod<
   GetSkillError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetSkillRequest>,
+  input: __S(28, __c7, 0) as any as S.Schema<GetSkillRequest>,
   output: __S(9, __c2, 1) as any as S.Schema<Skill>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -271,7 +275,7 @@ export const getSkillVersion: API.OperationMethod<
   GetSkillVersionError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetSkillVersionRequest>,
+  input: __S(32, __c8, 0) as any as S.Schema<GetSkillVersionRequest>,
   output: __S(16, __c4, 0) as any as S.Schema<SkillVersion>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -291,8 +295,8 @@ export const listSkills: API.PaginatedOperationMethod<
   Skill
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c10, 0) as any as S.Schema<ListSkillsRequest>,
-    output: __S(42, __c10, 2) as any as S.Schema<ListSkillsResponse>,
+    input: __S(36, __c9, 0) as any as S.Schema<ListSkillsRequest>,
+    output: __S(38, __c9, 2) as any as S.Schema<ListSkillsResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -320,8 +324,8 @@ export const listSkillVersions: API.PaginatedOperationMethod<
   SkillVersion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(44, __c11, 0) as any as S.Schema<ListSkillVersionsRequest>,
-    output: __S(46, __c11, 2) as any as S.Schema<ListSkillVersionsResponse>,
+    input: __S(40, __c10, 0) as any as S.Schema<ListSkillVersionsRequest>,
+    output: __S(42, __c10, 2) as any as S.Schema<ListSkillVersionsResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -432,20 +436,17 @@ function __c5(j: number): any {
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/skills/{skill_id}", code: 200 })),
       ).annotate({ identifier: "DeleteSkillRequest" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          skill_id: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "DeletedSkill" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -458,9 +459,17 @@ function __c7(j: number): any {
           T.Http({ method: "DELETE", uri: "/v1/skills/{skill_id}/versions/{version}", code: 200 }),
         ),
       ).annotate({ identifier: "DeleteSkillVersionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          skill_version_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DeletedSkillVersion" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -472,7 +481,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetSkillRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -487,7 +496,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetSkillVersionRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -504,13 +513,13 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(41, __c10, 1),
+          data: __S(37, __c9, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListSkillsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -527,7 +536,7 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(45, __c11, 1),
+          data: __S(41, __c10, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListSkillVersionsResponse" });

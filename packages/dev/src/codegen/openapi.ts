@@ -488,6 +488,20 @@ export interface OpenApiConvertOptions {
    */
   readonly errorDiscriminator?: string;
   /**
+   * How an {@link errorDiscriminator} value becomes its class name.
+   *
+   * - `"value"` (default): the value is the class name, so it must already
+   *   be a free shape name (`AppNotFound`); the convert fails otherwise.
+   * - `"pascal"`: the class is the PascalCase of the value (`route-taken` →
+   *   `RouteTaken`) and the matcher still reads the value as sent. A value
+   *   whose PascalCase is one of {@link statusToErrorClass}'s classes
+   *   (`forbidden` → `Forbidden`) gets no class of its own: that branch
+   *   is handled like one with no discriminator, so it keeps the class of
+   *   the status it is returned with (a `conflict` value in a 400 is
+   *   `BadRequest`).
+   */
+  readonly errorClassNames?: "value" | "pascal";
+  /**
    * How to turn an OpenAPI `operationId` into the Smithy/SDK operation name.
    * This is a convert policy, not a spec patch — the OpenAPI document is
    * left alone.
@@ -1205,7 +1219,10 @@ const convertSchema = (
     const entry: Converted = { target: id, nullable: false };
     ctx.refs.set(cacheKey, entry);
     ctx.shapes[id] = { type: "structure", members: {} }; // placeholder
-    const r = inRef(ctx, () => convertSchema(ctx, resolved, pascal(refName), depth + 1, dir, id));
+    // The depth limit counts inline nesting inside one component. The cache
+    // entry above already breaks cycles, and the result is cached for every
+    // later use, so a component first reached deep must not become a Document.
+    const r = inRef(ctx, () => convertSchema(ctx, resolved, pascal(refName), 0, dir, id));
     entry.target = r.target;
     entry.nullable = r.nullable;
     return inline(r.target, r.nullable || siteNullable);
@@ -2023,8 +2040,18 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
 
   // Error class names and the service name are reserved up front so schema
   // components can never steal them. A discriminated error's class name is
-  // its wire value, so it is reserved first and must come out unchanged.
+  // its wire value (or its PascalCase, with `errorClassNames: "pascal"`),
+  // so it is reserved first and must come out as that name.
   const discriminator = options.errorDiscriminator;
+  const pascalNames = options.errorClassNames === "pascal";
+  // The status classes (`statusToErrorClass`): in `pascal` mode a value that
+  // names one of them has no class of its own, so its branch counts as untyped.
+  const statusClasses = new Set(Object.values(statusToErrorClass));
+  const taggedOf = (response: unknown) => {
+    const found = taggedErrorsOf(ctx, response, discriminator!);
+    const tags = found.tags.filter((t) => !(pascalNames && statusClasses.has(pascal(t.tag))));
+    return { tags, untyped: found.untyped || tags.length !== found.tags.length };
+  };
   const tagIds = new Map<string, string>(); // discriminator value → shape id
   if (discriminator !== undefined) {
     for (const pathItem of Object.values<any>(doc.paths ?? {})) {
@@ -2035,10 +2062,10 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         if (skipDeprecated && op.deprecated === true) continue;
         for (const [status, response] of Object.entries(op.responses ?? {})) {
           if (!/^[45]\d\d$/.test(status) || defaultErrorStatuses.has(status)) continue;
-          for (const { tag } of taggedErrorsOf(ctx, response, discriminator).tags) {
+          for (const { tag } of taggedOf(response).tags) {
             if (tagIds.has(tag)) continue;
             const name = uniqueName(ctx, tag);
-            if (name !== tag) {
+            if (name !== (pascalNames ? pascal(tag) : tag)) {
               throw new Error(
                 `Error ${discriminator} "${tag}" is not a free shape name (it would be "${name}")`,
               );
@@ -2233,6 +2260,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
 
       // ---- Request body (json > form-urlencoded > multipart) ----
       let contentType: "form-urlencoded" | "multipart" | undefined;
+      let binaryBodyType: string | undefined;
       let bodySchema: any;
       let bodyRequired = false;
       if (version === "2.0") {
@@ -2253,6 +2281,13 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         } else if (content["multipart/form-data"]) {
           bodySchema = content["multipart/form-data"].schema;
           contentType = "multipart";
+        } else if (ctx.binaryTypes) {
+          for (const [type, media] of Object.entries<any>(content)) {
+            if (deref(ctx, media?.schema)?.format !== "binary") continue;
+            bodySchema = media.schema;
+            binaryBodyType = type.includes("*") ? "application/octet-stream" : type;
+            break;
+          }
         }
       }
       if (bodySchema !== undefined) {
@@ -2279,10 +2314,15 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
           // surface.
           const conv = convertSchema(ctx, bodySchema, `${opName}RequestBody`, 0, "in");
           if (conv.target !== PRELUDE.Document) {
+            const bodyDoc =
+              binaryBodyType === undefined
+                ? undefined
+                : trimDescription(deref(ctx, bodySchema)?.description);
             addMember("body", {
               target: conv.target,
               traits: {
                 "smithy.api#httpPayload": {},
+                ...(bodyDoc ? { "smithy.api#documentation": bodyDoc } : {}),
                 ...(bodyRequired ? { "smithy.api#required": {} } : {}),
                 ...(conv.nullable ? { [NULLABLE_TRAIT]: {} } : {}),
               },
@@ -2427,7 +2467,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         if (body !== undefined) errorBodies.push({ status: Number(status), target: body });
         if (defaultErrorStatuses.has(status)) continue;
         if (discriminator !== undefined) {
-          const tagged = taggedErrorsOf(ctx, op.responses[status], discriminator);
+          const tagged = taggedOf(op.responses[status]);
           for (const { tag, description } of tagged.tags) {
             const id = tagIds.get(tag)!;
             const used = usedTags.get(tag) ?? { statuses: [], description };
@@ -2455,6 +2495,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         code: 200,
       };
       if (contentType === "multipart") httpTrait.contentType = "multipart";
+      if (binaryBodyType !== undefined) httpTrait.bodyMediaType = binaryBodyType;
       const server = serverName(op.servers ?? (pathItem as any).servers);
       if (server !== undefined) httpTrait.server = server;
       const traits: Record<string, any> = { "smithy.api#http": httpTrait };

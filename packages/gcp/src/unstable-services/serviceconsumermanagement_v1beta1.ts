@@ -125,14 +125,14 @@ export type CreateServicesConsumerQuotaMetricsLimitsProducerOverridesForceOnlyEn
 export type StringMap = { [key: string]: string | undefined };
 /** A quota override */
 export interface V1Beta1QuotaOverride {
-  /** If this map is nonempty, then this override applies only to specific values for dimensions defined in the limit unit. For example, an override on a limit with the unit 1/{project}/{region} could contain an entry with the key "region" and the value "us-east-1"; the override is only applied to quota consumed in that region. This map has the following restrictions: * Keys that are not defined in the limit's unit are not valid keys. Any string appearing in {brackets} in the unit (besides {project} or {user}) is a defined key. * "project" is not a valid key; the project is already specified in the parent resource name. * "user" is not a valid key; the API does not support quota overrides that apply only to a specific user. * If "region" appears as a key, its value must be a valid Cloud region. * If "zone" appears as a key, its value must be a valid Cloud zone. * If any valid key other than "region" or "zone" appears in the map, then all valid keys other than "region" or "zone" must also appear in the map. */
-  dimensions?: StringMap | undefined;
-  /** The name of the metric to which this override applies. An example name would be: `compute.googleapis.com/cpus` */
-  metric?: string | undefined;
-  /** The overriding quota limit value. Can be any nonnegative integer, or -1 (unlimited quota). */
-  overrideValue?: string | undefined;
   /** The resource name of the producer override. An example name would be: `services/compute.googleapis.com/projects/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/producerOverrides/4a3f2c1d` */
   name?: string | undefined;
+  /** The name of the metric to which this override applies. An example name would be: `compute.googleapis.com/cpus` */
+  metric?: string | undefined;
+  /** If this map is nonempty, then this override applies only to specific values for dimensions defined in the limit unit. For example, an override on a limit with the unit 1/{project}/{region} could contain an entry with the key "region" and the value "us-east-1"; the override is only applied to quota consumed in that region. This map has the following restrictions: * Keys that are not defined in the limit's unit are not valid keys. Any string appearing in {brackets} in the unit (besides {project} or {user}) is a defined key. * "project" is not a valid key; the project is already specified in the parent resource name. * "user" is not a valid key; the API does not support quota overrides that apply only to a specific user. * If "region" appears as a key, its value must be a valid Cloud region. * If "zone" appears as a key, its value must be a valid Cloud zone. * If any valid key other than "region" or "zone" appears in the map, then all valid keys other than "region" or "zone" must also appear in the map. */
+  dimensions?: StringMap | undefined;
+  /** The overriding quota limit value. Can be any nonnegative integer, or -1 (unlimited quota). */
+  overrideValue?: string | undefined;
   /** The resource name of the ancestor that requested the override. For example: "organizations/12345" or "folders/67890". Used by admin overrides only. */
   adminOverrideAncestor?: string | undefined;
   /** The limit unit of the limit to which this override applies. An example unit would be: `1/{project}/{region}` Note that `{project}` and `{region}` are not placeholders in this example; the literal characters `{` and `}` occur in the string. */
@@ -143,10 +143,10 @@ export interface CreateServicesConsumerQuotaMetricsLimitsProducerOverridesReques
   fields?: string | undefined;
   /** The resource name of the parent quota limit, returned by a ListConsumerQuotaMetrics or GetConsumerQuotaMetric call. An example name would be: `services/compute.googleapis.com/projects/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion` */
   parent: string;
-  /** If force option is set to true, force_justification is suggested to be set to log the reason in audit logs. */
-  forceJustification?: string | undefined;
   /** Whether to force the creation of the quota override. Setting the force parameter to 'true' ignores all quota safety checks that would fail the request. QuotaSafetyCheck lists all such validations. */
   force?: boolean | undefined;
+  /** If force option is set to true, force_justification is suggested to be set to log the reason in audit logs. */
+  forceJustification?: string | undefined;
   /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. */
   forceOnly?:
     | CreateServicesConsumerQuotaMetricsLimitsProducerOverridesForceOnlyEnumList
@@ -158,10 +158,10 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface Status {
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
@@ -169,39 +169,39 @@ export interface Operation {
   response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
 }
 /** Quota policy created by service producer. */
 export interface V1Beta1ProducerQuotaPolicy {
+  /** The limit unit of the limit to which this policy applies. An example unit would be: `1/{project}/{region}` Note that `{project}` and `{region}` are not placeholders in this example; the literal characters `{` and `}` occur in the string. */
+  unit?: string | undefined;
+  /** If this map is nonempty, then this policy applies only to specific values for dimensions defined in the limit unit. For example, a policy on a limit with the unit 1/{project}/{region} could contain an entry with the key "region" and the value "us-east-1"; the policy is only applied to quota consumed in that region. This map has the following restrictions: * Keys that are not defined in the limit's unit are not valid keys. Any string appearing in {brackets} in the unit (besides {project} or {user}) is a defined key. * "project" is not a valid key; the project is already specified in the parent resource name. * "user" is not a valid key; the API does not support quota polcies that apply only to a specific user. * If "region" appears as a key, its value must be a valid Cloud region. * If "zone" appears as a key, its value must be a valid Cloud zone. * If any valid key other than "region" or "zone" appears in the map, then all valid keys other than "region" or "zone" must also appear in the map. */
+  dimensions?: StringMap | undefined;
+  /** The resource name of the producer policy. An example name would be: `services/compute.googleapis.com/organizations/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/producerQuotaPolicies/4a3f2c1d` */
+  name?: string | undefined;
+  /** The cloud resource container at which the quota policy is created. The format is {container_type}/{container_number} */
+  container?: string | undefined;
   /** The quota policy value. Can be any nonnegative integer, or -1 (unlimited quota). */
   policyValue?: string | undefined;
   /** The name of the metric to which this policy applies. An example name would be: `compute.googleapis.com/cpus` */
   metric?: string | undefined;
-  /** The resource name of the producer policy. An example name would be: `services/compute.googleapis.com/organizations/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/producerQuotaPolicies/4a3f2c1d` */
-  name?: string | undefined;
-  /** If this map is nonempty, then this policy applies only to specific values for dimensions defined in the limit unit. For example, a policy on a limit with the unit 1/{project}/{region} could contain an entry with the key "region" and the value "us-east-1"; the policy is only applied to quota consumed in that region. This map has the following restrictions: * Keys that are not defined in the limit's unit are not valid keys. Any string appearing in {brackets} in the unit (besides {project} or {user}) is a defined key. * "project" is not a valid key; the project is already specified in the parent resource name. * "user" is not a valid key; the API does not support quota polcies that apply only to a specific user. * If "region" appears as a key, its value must be a valid Cloud region. * If "zone" appears as a key, its value must be a valid Cloud zone. * If any valid key other than "region" or "zone" appears in the map, then all valid keys other than "region" or "zone" must also appear in the map. */
-  dimensions?: StringMap | undefined;
-  /** The limit unit of the limit to which this policy applies. An example unit would be: `1/{project}/{region}` Note that `{project}` and `{region}` are not placeholders in this example; the literal characters `{` and `}` occur in the string. */
-  unit?: string | undefined;
-  /** The cloud resource container at which the quota policy is created. The format is {container_type}/{container_number} */
-  container?: string | undefined;
 }
 export interface CreateServicesConsumerQuotaMetricsLimitsProducerQuotaPoliciesRequest extends V1Beta1ProducerQuotaPolicy {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource name of the parent quota limit. An example name would be: `services/compute.googleapis.com/organizations/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion` */
-  parent: string;
   /** If force option is set to true, force_justification is suggested to be set to log the reason in audit logs. */
   forceJustification?: string | undefined;
-  /** If set to true, validate the request, but do not actually update. */
-  validateOnly?: boolean | undefined;
   /** Whether to force the creation of the quota policy. If the policy creation would decrease the default limit of any consumer tier by more than 10 percent, the call is rejected, as a safety measure to avoid accidentally decreasing quota too quickly. Setting the force parameter to true ignores this restriction. */
   force?: boolean | undefined;
+  /** Required. The resource name of the parent quota limit. An example name would be: `services/compute.googleapis.com/organizations/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion` */
+  parent: string;
+  /** If set to true, validate the request, but do not actually update. */
+  validateOnly?: boolean | undefined;
 }
 export type DeleteServicesConsumerQuotaMetricsLimitsProducerOverridesForceOnlyEnum =
   | "QUOTA_SAFETY_CHECK_UNSPECIFIED"
@@ -213,12 +213,12 @@ export type DeleteServicesConsumerQuotaMetricsLimitsProducerOverridesForceOnlyEn
 export interface DeleteServicesConsumerQuotaMetricsLimitsProducerOverridesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Whether to force the deletion of the quota override. Setting the force parameter to 'true' ignores all quota safety checks that would fail the request. QuotaSafetyCheck lists all such validations. */
+  force?: boolean | undefined;
   /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. */
   forceOnly?:
     | DeleteServicesConsumerQuotaMetricsLimitsProducerOverridesForceOnlyEnumList
     | undefined;
-  /** Whether to force the deletion of the quota override. Setting the force parameter to 'true' ignores all quota safety checks that would fail the request. QuotaSafetyCheck lists all such validations. */
-  force?: boolean | undefined;
   /** If force option is set to true, force_justification is suggested to be set to log the reason in audit logs. */
   forceJustification?: string | undefined;
   /** The resource name of the override to delete. An example name would be: `services/compute.googleapis.com/projects/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/producerOverrides/4a3f2c1d` */
@@ -227,14 +227,14 @@ export interface DeleteServicesConsumerQuotaMetricsLimitsProducerOverridesReques
 export interface DeleteServicesConsumerQuotaMetricsLimitsProducerQuotaPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** If set to true, validate the request, but do not actually update. */
+  validateOnly?: boolean | undefined;
+  /** Required. The resource name of the policy to delete. An example name would be: `services/compute.googleapis.com/organizations/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/producerQuotaPolicies/4a3f2c1d` */
+  name: string;
   /** Whether to force the deletion of the quota policy. If the policy deletion would decrease the default limit of any consumer tier by more than 10 percent, the call is rejected, as a safety measure to avoid accidentally decreasing quota too quickly. Setting the force parameter to true ignores this restriction. */
   force?: boolean | undefined;
   /** If force option is set to true, force_justification is suggested to be set to log the reason in audit logs. */
   forceJustification?: string | undefined;
-  /** Required. The resource name of the policy to delete. An example name would be: `services/compute.googleapis.com/organizations/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/producerQuotaPolicies/4a3f2c1d` */
-  name: string;
-  /** If set to true, validate the request, but do not actually update. */
-  validateOnly?: boolean | undefined;
 }
 export interface GetOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -246,10 +246,10 @@ export type GetServicesConsumerQuotaMetricsViewEnum = "QUOTA_VIEW_UNSPECIFIED" |
 export interface GetServicesConsumerQuotaMetricsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The resource name of the quota metric, returned by a ListConsumerQuotaMetrics call. An example name would be: `services/compute.googleapis.com/projects/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus` */
-  name: string;
   /** Specifies the level of detail for quota information in the response. */
   view?: GetServicesConsumerQuotaMetricsViewEnum | (string & {}) | undefined;
+  /** The resource name of the quota metric, returned by a ListConsumerQuotaMetrics call. An example name would be: `services/compute.googleapis.com/projects/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus` */
+  name: string;
 }
 /** [Output only] Rollout information of a quota. */
 export interface V1Beta1RolloutInfo {
@@ -260,53 +260,53 @@ export interface V1Beta1RolloutInfo {
 export interface V1Beta1QuotaBucket {
   /** Producer override on this quota bucket. */
   producerOverride?: V1Beta1QuotaOverride | undefined;
-  /** Admin override on this quota bucket. */
-  adminOverride?: V1Beta1QuotaOverride | undefined;
-  /** The default limit of this quota bucket, as specified by the service configuration. */
-  defaultLimit?: string | undefined;
-  /** The dimensions of this quota bucket. If this map is empty, this is the global bucket, which is the default quota value applied to all requests that do not have a more specific override. If this map is nonempty, the default limit, effective limit, and quota overrides apply only to requests that have the dimensions given in the map. For example, if the map has key "region" and value "us-east-1", then the specified effective limit is only effective in that region, and the specified overrides apply only in that region. */
-  dimensions?: StringMap | undefined;
   /** Producer policy inherited from the closet ancestor of the current consumer. */
   producerQuotaPolicy?: V1Beta1ProducerQuotaPolicy | undefined;
+  /** Rollout information of this quota bucket. This field is present only if the effective limit will change due to the ongoing rollout of the service config. */
+  rolloutInfo?: V1Beta1RolloutInfo | undefined;
+  /** The dimensions of this quota bucket. If this map is empty, this is the global bucket, which is the default quota value applied to all requests that do not have a more specific override. If this map is nonempty, the default limit, effective limit, and quota overrides apply only to requests that have the dimensions given in the map. For example, if the map has key "region" and value "us-east-1", then the specified effective limit is only effective in that region, and the specified overrides apply only in that region. */
+  dimensions?: StringMap | undefined;
+  /** The default limit of this quota bucket, as specified by the service configuration. */
+  defaultLimit?: string | undefined;
   /** The effective limit of this quota bucket. Equal to default_limit if there are no overrides. */
   effectiveLimit?: string | undefined;
   /** Consumer override on this quota bucket. */
   consumerOverride?: V1Beta1QuotaOverride | undefined;
-  /** Rollout information of this quota bucket. This field is present only if the effective limit will change due to the ongoing rollout of the service config. */
-  rolloutInfo?: V1Beta1RolloutInfo | undefined;
+  /** Admin override on this quota bucket. */
+  adminOverride?: V1Beta1QuotaOverride | undefined;
 }
 export type V1Beta1QuotaBucketList = Array<V1Beta1QuotaBucket>;
 export type StringList = Array<string>;
 /** Consumer quota settings for a quota limit. */
 export interface V1Beta1ConsumerQuotaLimit {
-  /** The limit unit. An example unit would be: `1/{project}/{region}` Note that `{project}` and `{region}` are not placeholders in this example; the literal characters `{` and `}` occur in the string. */
-  unit?: string | undefined;
   /** Summary of the enforced quota buckets, organized by quota dimension, ordered from least specific to most specific (for example, the global default bucket, with no quota dimensions, will always appear first). */
   quotaBuckets?: V1Beta1QuotaBucketList | undefined;
   /** The resource name of the quota limit. An example name would be: `services/compute.googleapis.com/projects/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion` The resource name is intended to be opaque and should not be parsed for its component strings, since its representation could change in the future. */
   name?: string | undefined;
-  /** The name of the parent metric of this limit. An example name would be: `compute.googleapis.com/cpus` */
-  metric?: string | undefined;
   /** Whether this limit is precise or imprecise. */
   isPrecise?: boolean | undefined;
+  /** The limit unit. An example unit would be: `1/{project}/{region}` Note that `{project}` and `{region}` are not placeholders in this example; the literal characters `{` and `}` occur in the string. */
+  unit?: string | undefined;
   /** List of all supported locations. This field is present only if the limit has a {region} or {zone} dimension. */
   supportedLocations?: StringList | undefined;
+  /** The name of the parent metric of this limit. An example name would be: `compute.googleapis.com/cpus` */
+  metric?: string | undefined;
 }
 export type V1Beta1ConsumerQuotaLimitList = Array<V1Beta1ConsumerQuotaLimit>;
 /** Consumer quota settings for a quota metric. */
 export interface V1Beta1ConsumerQuotaMetric {
+  /** The units in which the metric value is reported. */
+  unit?: string | undefined;
   /** The display name of the metric. An example name would be: "CPUs" */
   displayName?: string | undefined;
   /** The quota limits targeting the descendant containers of the consumer in request. If the consumer in request is of type `organizations` or `folders`, the field will list per-project limits in the metric; if the consumer in request is of type `project`, the field will be empty. The `quota_buckets` field of each descendant consumer quota limit will not be populated. */
   descendantConsumerQuotaLimits?: V1Beta1ConsumerQuotaLimitList | undefined;
-  /** The units in which the metric value is reported. */
-  unit?: string | undefined;
   /** The name of the metric. An example name would be: `compute.googleapis.com/cpus` */
   metric?: string | undefined;
-  /** The consumer quota for each quota limit defined on the metric. */
-  consumerQuotaLimits?: V1Beta1ConsumerQuotaLimitList | undefined;
   /** The resource name of the quota settings on this metric for this consumer. An example name would be: `services/serviceconsumermanagement.googleapis.com/projects/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus` The resource name is intended to be opaque and should not be parsed for its component strings, since its representation could change in the future. */
   name?: string | undefined;
+  /** The consumer quota for each quota limit defined on the metric. */
+  consumerQuotaLimits?: V1Beta1ConsumerQuotaLimitList | undefined;
 }
 export type GetServicesConsumerQuotaMetricsLimitsViewEnum =
   | "QUOTA_VIEW_UNSPECIFIED"
@@ -315,10 +315,16 @@ export type GetServicesConsumerQuotaMetricsLimitsViewEnum =
 export interface GetServicesConsumerQuotaMetricsLimitsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Specifies the level of detail for quota information in the response. */
-  view?: GetServicesConsumerQuotaMetricsLimitsViewEnum | (string & {}) | undefined;
   /** The resource name of the quota limit, returned by a ListConsumerQuotaMetrics or GetConsumerQuotaMetric call. An example name would be: `services/compute.googleapis.com/projects/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion` */
   name: string;
+  /** Specifies the level of detail for quota information in the response. */
+  view?: GetServicesConsumerQuotaMetricsLimitsViewEnum | (string & {}) | undefined;
+}
+export type V1Beta1QuotaOverrideList = Array<V1Beta1QuotaOverride>;
+/** Import data embedded in the request message */
+export interface V1Beta1OverrideInlineSource {
+  /** The overrides to create. Each override must have a value for 'metric' and 'unit', to specify which metric and which limit the override should be applied to. The 'name' field of the override does not need to be set; it is ignored. */
+  overrides?: V1Beta1QuotaOverrideList | undefined;
 }
 export type V1Beta1ImportProducerOverridesRequestForceOnlyItemEnum =
   | "QUOTA_SAFETY_CHECK_UNSPECIFIED"
@@ -327,22 +333,16 @@ export type V1Beta1ImportProducerOverridesRequestForceOnlyItemEnum =
 export type V1Beta1ImportProducerOverridesRequestForceOnlyItemEnumList = Array<
   V1Beta1ImportProducerOverridesRequestForceOnlyItemEnum | (string & {})
 >;
-export type V1Beta1QuotaOverrideList = Array<V1Beta1QuotaOverride>;
-/** Import data embedded in the request message */
-export interface V1Beta1OverrideInlineSource {
-  /** The overrides to create. Each override must have a value for 'metric' and 'unit', to specify which metric and which limit the override should be applied to. The 'name' field of the override does not need to be set; it is ignored. */
-  overrides?: V1Beta1QuotaOverrideList | undefined;
-}
 /** Request message for ImportProducerOverrides */
 export interface V1Beta1ImportProducerOverridesRequest {
-  /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. */
-  forceOnly?: V1Beta1ImportProducerOverridesRequestForceOnlyItemEnumList | undefined;
-  /** If force option is set to true, force_justification is suggested to be set to log the reason in audit logs. */
-  forceJustification?: string | undefined;
   /** The import data is specified in the request message itself */
   inlineSource?: V1Beta1OverrideInlineSource | undefined;
   /** Whether to force the creation of the quota overrides. Setting the force parameter to 'true' ignores all quota safety checks that would fail the request. QuotaSafetyCheck lists all such validations. */
   force?: boolean | undefined;
+  /** If force option is set to true, force_justification is suggested to be set to log the reason in audit logs. */
+  forceJustification?: string | undefined;
+  /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. */
+  forceOnly?: V1Beta1ImportProducerOverridesRequestForceOnlyItemEnumList | undefined;
 }
 export interface ImportProducerOverridesServicesConsumerQuotaMetricsRequest extends V1Beta1ImportProducerOverridesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -358,14 +358,14 @@ export interface V1Beta1PolicyInlineSource {
 }
 /** Request message for ImportProducerQuotaPolicies */
 export interface V1Beta1ImportProducerQuotaPoliciesRequest {
-  /** The import data is specified in the request message itself */
-  inlineSource?: V1Beta1PolicyInlineSource | undefined;
-  /** If force or force_skip_quota_usage_check option is set to true, force_justification is suggested to be set to log the reason in audit logs. */
-  forceJustification?: string | undefined;
-  /** If set to true, validate the request, but do not actually update. */
-  validateOnly?: boolean | undefined;
   /** If set to true, skip the quota usage check. This field is only used when the effective limit can be decreased. If the force field is not set, this field will be ignored. */
   forceSkipQuotaUsageCheck?: boolean | undefined;
+  /** The import data is specified in the request message itself */
+  inlineSource?: V1Beta1PolicyInlineSource | undefined;
+  /** If set to true, validate the request, but do not actually update. */
+  validateOnly?: boolean | undefined;
+  /** If force or force_skip_quota_usage_check option is set to true, force_justification is suggested to be set to log the reason in audit logs. */
+  forceJustification?: string | undefined;
   /** Whether quota policy can result in a decrease of effective limit. Don't allow any decreases if force is not specified. If force is specified, then don't allow any decreases below 120% of the 7d quota usage, or for cases where usage cannot be examined (custom dimensions/ per user/per resource), only allow a 10% decrease. */
   force?: boolean | undefined;
 }
@@ -381,12 +381,12 @@ export interface ListServicesConsumerQuotaMetricsRequest {
   fields?: string | undefined;
   /** Parent of the quotas resource. An example parent would be: `services/serviceconsumermanagement.googleapis.com/projects/123` */
   parent: string;
+  /** Requested size of the next page of data. */
+  pageSize?: number | undefined;
   /** Token identifying which result to start with; returned by a previous list call. */
   pageToken?: string | undefined;
   /** Specifies the level of detail for quota information in the response. */
   view?: ListServicesConsumerQuotaMetricsViewEnum | (string & {}) | undefined;
-  /** Requested size of the next page of data. */
-  pageSize?: number | undefined;
 }
 export type V1Beta1ConsumerQuotaMetricList = Array<V1Beta1ConsumerQuotaMetric>;
 /** Response message for ListConsumerQuotaMetrics. */
@@ -401,10 +401,10 @@ export interface ListServicesConsumerQuotaMetricsLimitsProducerOverridesRequest 
   fields?: string | undefined;
   /** Token identifying which result to start with; returned by a previous list call. */
   pageToken?: string | undefined;
-  /** Requested size of the next page of data. */
-  pageSize?: number | undefined;
   /** The resource name of the parent quota limit, returned by a ListConsumerQuotaMetrics or GetConsumerQuotaMetric call. An example name would be: `services/compute.googleapis.com/projects/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion` */
   parent: string;
+  /** Requested size of the next page of data. */
+  pageSize?: number | undefined;
 }
 /** Response message for ListProducerOverrides. */
 export interface V1Beta1ListProducerOverridesResponse {
@@ -443,16 +443,16 @@ export interface PatchServicesConsumerQuotaMetricsLimitsProducerOverridesRequest
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The resource name of the override to update. An example name would be: `services/compute.googleapis.com/projects/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/producerOverrides/4a3f2c1d` */
-  name: string;
   /** Update only the specified fields. If unset, all modifiable fields will be updated. */
   updateMask?: string | undefined;
-  /** If force option is set to true, force_justification is suggested to be set to log the reason in audit logs. */
-  forceJustification?: string | undefined;
-  /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. */
-  forceOnly?: PatchServicesConsumerQuotaMetricsLimitsProducerOverridesForceOnlyEnumList | undefined;
   /** Whether to force the update of the quota override. Setting the force parameter to 'true' ignores all quota safety checks that would fail the request. QuotaSafetyCheck lists all such validations. */
   force?: boolean | undefined;
+  /** The list of quota safety checks to ignore before the override mutation. Unlike 'force' field that ignores all the quota safety checks, the 'force_only' field ignores only the specified checks; other checks are still enforced. The 'force' and 'force_only' fields cannot both be set. */
+  forceOnly?: PatchServicesConsumerQuotaMetricsLimitsProducerOverridesForceOnlyEnumList | undefined;
+  /** If force option is set to true, force_justification is suggested to be set to log the reason in audit logs. */
+  forceJustification?: string | undefined;
+  /** The resource name of the override to update. An example name would be: `services/compute.googleapis.com/projects/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/producerOverrides/4a3f2c1d` */
+  name: string;
 }
 export interface PatchServicesConsumerQuotaMetricsLimitsProducerQuotaPoliciesRequest extends Omit<
   V1Beta1ProducerQuotaPolicy,
@@ -460,16 +460,16 @@ export interface PatchServicesConsumerQuotaMetricsLimitsProducerQuotaPoliciesReq
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Update only the specified fields. If unset, all modifiable fields will be updated. */
-  updateMask?: string | undefined;
+  /** The resource name of the producer policy. An example name would be: `services/compute.googleapis.com/organizations/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/producerQuotaPolicies/4a3f2c1d` */
+  name: string;
   /** Whether to force the update of the quota policy. If the policy update would decrease the default limit of any consumer tier by more than 10 percent, the call is rejected, as a safety measure to avoid accidentally decreasing quota too quickly. Setting the force parameter to true ignores this restriction. */
   force?: boolean | undefined;
   /** If force option is set to true, force_justification is suggested to be set to log the reason in audit logs. */
   forceJustification?: string | undefined;
-  /** The resource name of the producer policy. An example name would be: `services/compute.googleapis.com/organizations/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/producerQuotaPolicies/4a3f2c1d` */
-  name: string;
   /** If set to true, validate the request, but do not actually update. */
   validateOnly?: boolean | undefined;
+  /** Update only the specified fields. If unset, all modifiable fields will be updated. */
+  updateMask?: string | undefined;
 }
 export type CreateServicesConsumerQuotaMetricsLimitsProducerOverridesError =
   | NotFound
@@ -822,8 +822,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -845,10 +845,10 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          forceOnly: S.optional(__S(104, __c13, 0)),
-          forceJustification: S.optional(S.String),
           inlineSource: S.optional(__S(8, __c1, 0)),
           force: S.optional(S.Boolean),
+          forceJustification: S.optional(S.String),
+          forceOnly: S.optional(__S(104, __c13, 0)),
         }),
       ).annotate({ identifier: "V1Beta1ImportProducerOverridesRequest" });
     case 2:
@@ -886,10 +886,10 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          inlineSource: S.optional(__S(24, __c3, 0)),
-          forceJustification: S.optional(S.String),
-          validateOnly: S.optional(S.Boolean),
           forceSkipQuotaUsageCheck: S.optional(S.Boolean),
+          inlineSource: S.optional(__S(24, __c3, 0)),
+          validateOnly: S.optional(S.Boolean),
+          forceJustification: S.optional(S.String),
           force: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "V1Beta1ImportProducerQuotaPoliciesRequest" });
@@ -924,9 +924,9 @@ function __c5(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -953,8 +953,8 @@ function __c6(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1008,11 +1008,11 @@ function __c8(j: number): any {
           __S(112, __c14, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            forceJustification: S.optional(S.String.pipe(T.Query())),
-            forceOnly: S.optional(__S(104, __c13, 0).pipe(T.Query())),
             force: S.optional(S.Boolean.pipe(T.Query())),
+            forceOnly: S.optional(__S(104, __c13, 0).pipe(T.Query())),
+            forceJustification: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1032,11 +1032,11 @@ function __c9(j: number): any {
           __S(128, __c16, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             force: S.optional(S.Boolean.pipe(T.Query())),
             forceJustification: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1059,8 +1059,8 @@ function __c10(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            forceJustification: S.optional(S.String.pipe(T.Query())),
             force: S.optional(S.Boolean.pipe(T.Query())),
+            forceJustification: S.optional(S.String.pipe(T.Query())),
             forceOnly: S.optional(__S(104, __c13, 0).pipe(T.Query())),
           }),
         ).pipe(
@@ -1085,8 +1085,8 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           details: S.optional(__S(89, __c11, 1)),
-          code: S.optional(S.Number),
           message: S.optional(S.String),
+          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
@@ -1094,9 +1094,9 @@ function __c11(j: number): any {
         S.Struct({
           response: S.optional(__S(88, __c11, 0)),
           error: S.optional(__S(90, __c11, 2)),
+          done: S.optional(S.Boolean),
           metadata: S.optional(__S(88, __c11, 0)),
           name: S.optional(S.String),
-          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -1118,10 +1118,10 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dimensions: S.optional(__S(96, __c12, 0)),
-          metric: S.optional(S.String),
-          overrideValue: S.optional(S.String),
           name: S.optional(S.String),
+          metric: S.optional(S.String),
+          dimensions: S.optional(__S(96, __c12, 0)),
+          overrideValue: S.optional(S.String),
           adminOverrideAncestor: S.optional(S.String),
           unit: S.optional(S.String),
         }),
@@ -1136,10 +1136,10 @@ function __c15(j: number): any {
           __S(128, __c16, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             forceJustification: S.optional(S.String.pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             force: S.optional(S.Boolean.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1158,12 +1158,12 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          unit: S.optional(S.String),
+          dimensions: S.optional(__S(96, __c12, 0)),
+          name: S.optional(S.String),
+          container: S.optional(S.String),
           policyValue: S.optional(S.String),
           metric: S.optional(S.String),
-          name: S.optional(S.String),
-          dimensions: S.optional(__S(96, __c12, 0)),
-          unit: S.optional(S.String),
-          container: S.optional(S.String),
         }),
       ).annotate({ identifier: "V1Beta1ProducerQuotaPolicy" });
   }
@@ -1174,8 +1174,8 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          forceOnly: S.optional(__S(104, __c13, 0).pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          forceOnly: S.optional(__S(104, __c13, 0).pipe(T.Query())),
           forceJustification: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -1196,10 +1196,10 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
           forceJustification: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1235,8 +1235,8 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1259,13 +1259,13 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           producerOverride: S.optional(__S(112, __c14, 0)),
-          adminOverride: S.optional(__S(112, __c14, 0)),
-          defaultLimit: S.optional(S.String),
-          dimensions: S.optional(__S(96, __c12, 0)),
           producerQuotaPolicy: S.optional(__S(128, __c16, 0)),
+          rolloutInfo: S.optional(__S(168, __c21, 0)),
+          dimensions: S.optional(__S(96, __c12, 0)),
+          defaultLimit: S.optional(S.String),
           effectiveLimit: S.optional(S.String),
           consumerOverride: S.optional(__S(112, __c14, 0)),
-          rolloutInfo: S.optional(__S(168, __c21, 0)),
+          adminOverride: S.optional(__S(112, __c14, 0)),
         }),
       ).annotate({ identifier: "V1Beta1QuotaBucket" });
     case 2:
@@ -1275,12 +1275,12 @@ function __c21(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          unit: S.optional(S.String),
           quotaBuckets: S.optional(__S(170, __c21, 2)),
           name: S.optional(S.String),
-          metric: S.optional(S.String),
           isPrecise: S.optional(S.Boolean),
+          unit: S.optional(S.String),
           supportedLocations: S.optional(__S(171, __c21, 3)),
+          metric: S.optional(S.String),
         }),
       ).annotate({ identifier: "V1Beta1ConsumerQuotaLimit" });
   }
@@ -1292,12 +1292,12 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          unit: S.optional(S.String),
           displayName: S.optional(S.String),
           descendantConsumerQuotaLimits: S.optional(__S(176, __c22, 0)),
-          unit: S.optional(S.String),
           metric: S.optional(S.String),
-          consumerQuotaLimits: S.optional(__S(176, __c22, 0)),
           name: S.optional(S.String),
+          consumerQuotaLimits: S.optional(__S(176, __c22, 0)),
         }),
       ).annotate({ identifier: "V1Beta1ConsumerQuotaMetric" });
   }

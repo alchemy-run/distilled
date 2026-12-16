@@ -1737,11 +1737,14 @@ export interface GetSqlServerCatalogRequest {
   /** A catalog connecting to SQL Server */
   catalogId: string;
 }
+export type ListBigQueryCatalogsRequestTagList = Array<string>;
 export interface ListBigQueryCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListBigQueryCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedBigQueryCatalogResultList = Array<BigQueryCatalog>;
@@ -1751,11 +1754,14 @@ export interface PaginatedBigQueryCatalog {
   /** A page of results. */
   result: PaginatedBigQueryCatalogResultList;
 }
+export type ListCassandraCatalogsRequestTagList = Array<string>;
 export interface ListCassandraCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListCassandraCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedCassandraCatalogResultList = Array<CassandraCatalog>;
@@ -1765,11 +1771,14 @@ export interface PaginatedCassandraCatalog {
   /** A page of results. */
   result: PaginatedCassandraCatalogResultList;
 }
+export type ListCatalogsRequestTagList = Array<string>;
 export interface ListCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListCatalogsRequestTagList | undefined;
 }
 /** Tags assigned directly to this catalog (read only) */
 export type CatalogTagsList = Array<TagName>;
@@ -1792,11 +1801,14 @@ export interface PaginatedCatalog {
   /** A page of results. */
   result: PaginatedCatalogResultList;
 }
+export type ListGcsCatalogsRequestTagList = Array<string>;
 export interface ListGcsCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListGcsCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedGcsCatalogResultList = Array<GcsCatalog>;
@@ -1806,11 +1818,14 @@ export interface PaginatedGcsCatalog {
   /** A page of results. */
   result: PaginatedGcsCatalogResultList;
 }
+export type ListMongoDBCatalogsRequestTagList = Array<string>;
 export interface ListMongoDBCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListMongoDBCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedMongoDBCatalogResultList = Array<MongoDBCatalog>;
@@ -1820,11 +1835,14 @@ export interface PaginatedMongoDBCatalog {
   /** A page of results. */
   result: PaginatedMongoDBCatalogResultList;
 }
+export type ListMySQLCatalogsRequestTagList = Array<string>;
 export interface ListMySQLCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListMySQLCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedMySQLCatalogResultList = Array<MySQLCatalog>;
@@ -1834,11 +1852,14 @@ export interface PaginatedMySQLCatalog {
   /** A page of results. */
   result: PaginatedMySQLCatalogResultList;
 }
+export type ListOpenSearchCatalogsRequestTagList = Array<string>;
 export interface ListOpenSearchCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListOpenSearchCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedOpenSearchCatalogResultList = Array<OpenSearchCatalog>;
@@ -1848,11 +1869,14 @@ export interface PaginatedOpenSearchCatalog {
   /** A page of results. */
   result: PaginatedOpenSearchCatalogResultList;
 }
+export type ListPostgresqlCatalogsRequestTagList = Array<string>;
 export interface ListPostgresqlCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListPostgresqlCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedPostgresqlCatalogResultList = Array<PostgresqlCatalog>;
@@ -1862,11 +1886,14 @@ export interface PaginatedPostgresqlCatalog {
   /** A page of results. */
   result: PaginatedPostgresqlCatalogResultList;
 }
+export type ListRedshiftCatalogsRequestTagList = Array<string>;
 export interface ListRedshiftCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListRedshiftCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedRedshiftCatalogResultList = Array<RedshiftCatalog>;
@@ -1876,11 +1903,14 @@ export interface PaginatedRedshiftCatalog {
   /** A page of results. */
   result: PaginatedRedshiftCatalogResultList;
 }
+export type ListS3CatalogsRequestTagList = Array<string>;
 export interface ListS3CatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListS3CatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedS3CatalogResultList = Array<S3Catalog>;
@@ -1890,11 +1920,14 @@ export interface PaginatedS3Catalog {
   /** A page of results. */
   result: PaginatedS3CatalogResultList;
 }
+export type ListSnowflakeCatalogsRequestTagList = Array<string>;
 export interface ListSnowflakeCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListSnowflakeCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedSnowflakeCatalogResultList = Array<SnowflakeCatalog>;
@@ -1904,11 +1937,14 @@ export interface PaginatedSnowflakeCatalog {
   /** A page of results. */
   result: PaginatedSnowflakeCatalogResultList;
 }
+export type ListSqlServerCatalogsRequestTagList = Array<string>;
 export interface ListSqlServerCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListSqlServerCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedSqlServerCatalogResultList = Array<SqlServerCatalog>;
@@ -5007,6 +5043,7 @@ function __c35(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/bigquery/catalog", code: 200 }),
         ),
@@ -5029,6 +5066,7 @@ function __c36(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/cassandra/catalog", code: 200 }),
         ),
@@ -5051,6 +5089,7 @@ function __c37(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/public/api/v1/catalog", code: 200 })),
       ).annotate({ identifier: "ListCatalogsRequest" });
     case 1:
@@ -5130,6 +5169,7 @@ function __c41(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/gcs/catalog", code: 200 }),
         ),
@@ -5152,12 +5192,13 @@ function __c42(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/mongodb/catalog", code: 200 }),
         ),
       ).annotate({ identifier: "ListMongoDBCatalogsRequest" });
     case 1:
-      return S.Array(__S(635, __c79, 3));
+      return S.Array(__S(643, __c80, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5174,6 +5215,7 @@ function __c43(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/mysql/catalog", code: 200 }),
         ),
@@ -5196,6 +5238,7 @@ function __c44(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5222,6 +5265,7 @@ function __c45(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5248,6 +5292,7 @@ function __c46(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/redshift/catalog", code: 200 }),
         ),
@@ -5270,6 +5315,7 @@ function __c47(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/public/api/v1/catalogType/s3/catalog", code: 200 })),
       ).annotate({ identifier: "ListS3CatalogsRequest" });
     case 1:
@@ -5290,6 +5336,7 @@ function __c48(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/snowflake/catalog", code: 200 }),
         ),
@@ -5312,6 +5359,7 @@ function __c49(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/sqlserver/catalog", code: 200 }),
         ),
@@ -5568,7 +5616,7 @@ function __c56(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: S.optional(__S(640, __c80, 0)),
+          regions: S.optional(__S(632, __c79, 0)),
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -5586,7 +5634,7 @@ function __c56(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: S.optional(__S(640, __c80, 0)),
+          regions: S.optional(__S(632, __c79, 0)),
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -5605,7 +5653,7 @@ function __c56(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: S.optional(__S(640, __c80, 0)),
+          regions: S.optional(__S(632, __c79, 0)),
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -6125,9 +6173,9 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           validationSuccessful: S.Boolean,
-          errorMessages: __S(640, __c80, 0),
-          warningMessages: __S(640, __c80, 0),
-          infoMessages: __S(640, __c80, 0),
+          errorMessages: __S(632, __c79, 0),
+          warningMessages: __S(632, __c79, 0),
+          infoMessages: __S(632, __c79, 0),
         }),
       ).annotate({ identifier: "Validate" });
   }
@@ -6287,7 +6335,7 @@ function __c78(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: __S(640, __c80, 0),
+          regions: __S(632, __c79, 0),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -6305,7 +6353,7 @@ function __c78(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: __S(640, __c80, 0),
+          regions: __S(632, __c79, 0),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -6324,7 +6372,7 @@ function __c78(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: __S(640, __c80, 0),
+          regions: __S(632, __c79, 0),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -6348,6 +6396,12 @@ function __c78(j: number): any {
 function __c79(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           syncToken: S.String,
@@ -6358,7 +6412,7 @@ function __c79(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: __S(640, __c80, 0),
+          regions: __S(632, __c79, 0),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -6379,7 +6433,7 @@ function __c79(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: __S(640, __c80, 0),
+          regions: __S(632, __c79, 0),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -6401,7 +6455,7 @@ function __c79(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: __S(640, __c80, 0),
+          regions: __S(632, __c79, 0),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -6412,19 +6466,13 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "MongoDBCatalogPrivateLinkMongoDBConnection" });
     case 3:
-      return S.Union([__S(632, __c79, 0), __S(633, __c79, 1), __S(634, __c79, 2)]);
-  }
-}
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
+      return S.Union([__S(640, __c80, 0), __S(641, __c80, 1), __S(642, __c80, 2)]);
   }
 }
 function __c81(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(635, __c79, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(643, __c80, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateMongoDBCatalogResponse",
       });
   }

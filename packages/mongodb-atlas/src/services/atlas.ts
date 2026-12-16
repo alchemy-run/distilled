@@ -268,6 +268,8 @@ export type HostEventTypeViewForNdsGroupAlertable =
   | "HOST_SEARCH_NODE_INDEX_FAILED"
   | "HOST_SEARCH_PROCESS_THROTTLING"
   | "HOST_EXTERNAL_LOG_SINK_EXPORT_DOWN"
+  | "HOST_EXTERNAL_LOG_SINK_DROPPING_RECORDS"
+  | "HOST_EXTERNAL_LOG_SINK_STOPPED_DROPPING_RECORDS"
   | "HOST_NOT_ENOUGH_DISK_SPACE"
   | "SSH_KEY_NDS_HOST_ACCESS_REQUESTED"
   | "SSH_KEY_NDS_HOST_ACCESS_REFRESHED"
@@ -914,6 +916,8 @@ export type DefaultAlertViewForNdsGroupEventTypeNameCase21 =
   | "HOST_SEARCH_NODE_INDEX_FAILED"
   | "HOST_SEARCH_PROCESS_THROTTLING"
   | "HOST_EXTERNAL_LOG_SINK_EXPORT_DOWN"
+  | "HOST_EXTERNAL_LOG_SINK_DROPPING_RECORDS"
+  | "HOST_EXTERNAL_LOG_SINK_STOPPED_DROPPING_RECORDS"
   | "HOST_NOT_ENOUGH_DISK_SPACE"
   | "SSH_KEY_NDS_HOST_ACCESS_REQUESTED"
   | "SSH_KEY_NDS_HOST_ACCESS_REFRESHED"
@@ -2076,6 +2080,8 @@ export type DefaultAlertConfigViewForNdsGroupInputEventTypeNameCase17 =
   | "HOST_SEARCH_NODE_INDEX_FAILED"
   | "HOST_SEARCH_PROCESS_THROTTLING"
   | "HOST_EXTERNAL_LOG_SINK_EXPORT_DOWN"
+  | "HOST_EXTERNAL_LOG_SINK_DROPPING_RECORDS"
+  | "HOST_EXTERNAL_LOG_SINK_STOPPED_DROPPING_RECORDS"
   | "HOST_NOT_ENOUGH_DISK_SPACE"
   | "SSH_KEY_NDS_HOST_ACCESS_REQUESTED"
   | "SSH_KEY_NDS_HOST_ACCESS_REFRESHED"
@@ -6656,6 +6662,8 @@ export type DefaultAlertConfigViewForNdsGroupEventTypeNameCase17 =
   | "HOST_SEARCH_NODE_INDEX_FAILED"
   | "HOST_SEARCH_PROCESS_THROTTLING"
   | "HOST_EXTERNAL_LOG_SINK_EXPORT_DOWN"
+  | "HOST_EXTERNAL_LOG_SINK_DROPPING_RECORDS"
+  | "HOST_EXTERNAL_LOG_SINK_STOPPED_DROPPING_RECORDS"
   | "HOST_NOT_ENOUGH_DISK_SPACE"
   | "SSH_KEY_NDS_HOST_ACCESS_REQUESTED"
   | "SSH_KEY_NDS_HOST_ACCESS_REFRESHED"
@@ -20993,6 +21001,8 @@ export type EventTypeForNdsGroupCase24 =
   | "HOST_SEARCH_PROCESS_THROTTLING"
   | "HOST_EXTERNAL_LOG_SINK_EXPORT_DOWN"
   | "HOST_EXTERNAL_LOG_SINK_EXPORT_RESUMED"
+  | "HOST_EXTERNAL_LOG_SINK_DROPPING_RECORDS"
+  | "HOST_EXTERNAL_LOG_SINK_STOPPED_DROPPING_RECORDS"
   | "HOST_ENOUGH_DISK_SPACE"
   | "HOST_NOT_ENOUGH_DISK_SPACE"
   | "SSH_KEY_NDS_HOST_ACCESS_REQUESTED"
@@ -24667,6 +24677,8 @@ export type HostEventTypeViewForNdsGroup =
   | "HOST_SEARCH_PROCESS_THROTTLING"
   | "HOST_EXTERNAL_LOG_SINK_EXPORT_DOWN"
   | "HOST_EXTERNAL_LOG_SINK_EXPORT_RESUMED"
+  | "HOST_EXTERNAL_LOG_SINK_DROPPING_RECORDS"
+  | "HOST_EXTERNAL_LOG_SINK_STOPPED_DROPPING_RECORDS"
   | "HOST_ENOUGH_DISK_SPACE"
   | "HOST_NOT_ENOUGH_DISK_SPACE"
   | "SSH_KEY_NDS_HOST_ACCESS_REQUESTED"
@@ -38486,7 +38498,7 @@ export type CreateGroupClusterShardKeyAnalysisError =
   | NotFound
   | Conflict
   | MongodbAtlasOpError;
-/** Create One Shard Key Analysis for One Cluster Analyzes how well one candidate shard key would distribute one collection across the shards of the specified cluster. This endpoint accepts the request and returns immediately: the `Location` header carries the URI of the operation that tracks the analysis. Poll that operation until its `status` is terminal, then follow its `resultHref` to read the analysis. MongoDB Cloud validates and authorizes the request before accepting it, so a rejected submission returns a `4xx` status and never an operation in a failed state. A namespace that is well formed but absent cannot be detected before the analysis runs and surfaces as a failed operation. */
+/** Create One Shard Key Analysis for One Cluster Analyzes how well one candidate shard key would distribute one collection across the shards of the specified cluster. This endpoint accepts the request and returns immediately: the `Location` header carries the URI of the operation that tracks the analysis. Poll that operation until its `status` is terminal, then follow its `resultHref` to read the analysis. MongoDB Cloud validates and authorizes the request before accepting it, so a rejected submission returns a `4xx` status and never an operation in a failed state. A namespace that is well formed but absent cannot be detected before the analysis runs and surfaces as a failed operation. The analysis evaluates each sampled read and write on its own and does not account for multi-document transactions: a shard key that routes every operation to a single shard can still spread one transaction's operations across shards. */
 export const createGroupClusterShardKeyAnalysis: API.OperationMethod<
   CreateGroupClusterShardKeyAnalysisRequest,
   CreateGroupClusterShardKeyAnalysisResponse,

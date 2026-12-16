@@ -802,6 +802,8 @@ export interface DistributionData {
   BinEdges?: string[] | undefined;
   Count?: number[] | undefined;
   DataType?: string | undefined;
+  NullCount?: number | undefined;
+  TailCount?: number | undefined;
 }
 export type EvaluatedDistributionsMap = { [key: string]: DistributionData | undefined };
 export interface DataQualityAnalyzerResult {
@@ -26840,6 +26842,8 @@ function __c360(j: number): any {
           BinEdges: S.optional(__S(10688, __c334, 0)),
           Count: S.optional(__S(11488, __c359, 0)),
           DataType: S.optional(S.String),
+          NullCount: S.optional(S.Number),
+          TailCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DistributionData" });
   }

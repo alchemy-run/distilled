@@ -324,6 +324,8 @@ export interface CreateDrainResponseBodyCase0DeliveryCase0 {
   endpoint: string;
   headers: CreateDrainResponseBodyCase0DeliveryCase0HeadersMap;
   secret?: CreateDrainResponseBodyCase0DeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: CreateDrainResponseBodyCase0DeliveryCase0Type;
 }
 export type CreateDrainResponseBodyCase0DeliveryCase1AuthCase0Mode = "jwt_bearer";
@@ -371,6 +373,8 @@ export interface CreateDrainResponseBodyCase0DeliveryCase1 {
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: CreateDrainResponseBodyCase0DeliveryCase1HeadersMap;
   secret?: CreateDrainResponseBodyCase0DeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: CreateDrainResponseBodyCase0DeliveryCase1Type;
 }
 export type CreateDrainResponseBodyCase0DeliveryCase2Type = "clickhouse";
@@ -606,6 +610,8 @@ export interface CreateDrainResponseBodyCase1DeliveryCase0 {
   endpoint: string;
   headers: CreateDrainResponseBodyCase1DeliveryCase0HeadersMap;
   secret?: CreateDrainResponseBodyCase1DeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: CreateDrainResponseBodyCase1DeliveryCase0Type;
 }
 export type CreateDrainResponseBodyCase1DeliveryCase1AuthCase0Mode = "jwt_bearer";
@@ -653,6 +659,8 @@ export interface CreateDrainResponseBodyCase1DeliveryCase1 {
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: CreateDrainResponseBodyCase1DeliveryCase1HeadersMap;
   secret?: CreateDrainResponseBodyCase1DeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: CreateDrainResponseBodyCase1DeliveryCase1Type;
 }
 export type CreateDrainResponseBodyCase1DeliveryCase2Type = "clickhouse";
@@ -916,6 +924,8 @@ export interface GetDrainResponseDeliveryCase0 {
   endpoint: string;
   headers: GetDrainResponseDeliveryCase0HeadersMap;
   secret?: GetDrainResponseDeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: GetDrainResponseDeliveryCase0Type;
 }
 export type GetDrainResponseDeliveryCase1AuthCase0Mode = "jwt_bearer";
@@ -958,6 +968,8 @@ export interface GetDrainResponseDeliveryCase1 {
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: GetDrainResponseDeliveryCase1HeadersMap;
   secret?: GetDrainResponseDeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: GetDrainResponseDeliveryCase1Type;
 }
 export type GetDrainResponseDeliveryCase2Type = "clickhouse";
@@ -1189,6 +1201,8 @@ export interface GetDrainsResponseDrainsCase0ItemDeliveryCase0 {
   endpoint: string;
   headers: GetDrainsResponseDrainsCase0ItemDeliveryCase0HeadersMap;
   secret?: GetDrainsResponseDrainsCase0ItemDeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: GetDrainsResponseDrainsCase0ItemDeliveryCase0Type;
 }
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase0Mode = "jwt_bearer";
@@ -1236,6 +1250,8 @@ export interface GetDrainsResponseDrainsCase0ItemDeliveryCase1 {
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: GetDrainsResponseDrainsCase0ItemDeliveryCase1HeadersMap;
   secret?: GetDrainsResponseDrainsCase0ItemDeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: GetDrainsResponseDrainsCase0ItemDeliveryCase1Type;
 }
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase2Type = "clickhouse";
@@ -1467,6 +1483,8 @@ export interface GetDrainsResponseDrainsCase1ItemDeliveryCase0 {
   endpoint: string;
   headers: GetDrainsResponseDrainsCase1ItemDeliveryCase0HeadersMap;
   secret?: GetDrainsResponseDrainsCase1ItemDeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: GetDrainsResponseDrainsCase1ItemDeliveryCase0Type;
 }
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase0Mode = "jwt_bearer";
@@ -1514,6 +1532,8 @@ export interface GetDrainsResponseDrainsCase1ItemDeliveryCase1 {
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: GetDrainsResponseDrainsCase1ItemDeliveryCase1HeadersMap;
   secret?: GetDrainsResponseDrainsCase1ItemDeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: GetDrainsResponseDrainsCase1ItemDeliveryCase1Type;
 }
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase2Type = "clickhouse";
@@ -2012,6 +2032,8 @@ export interface UpdateDrainResponseBodyCase0DeliveryCase0 {
   endpoint: string;
   headers: UpdateDrainResponseBodyCase0DeliveryCase0HeadersMap;
   secret?: UpdateDrainResponseBodyCase0DeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: UpdateDrainResponseBodyCase0DeliveryCase0Type;
 }
 export type UpdateDrainResponseBodyCase0DeliveryCase1AuthCase0Mode = "jwt_bearer";
@@ -2059,6 +2081,8 @@ export interface UpdateDrainResponseBodyCase0DeliveryCase1 {
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: UpdateDrainResponseBodyCase0DeliveryCase1HeadersMap;
   secret?: UpdateDrainResponseBodyCase0DeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: UpdateDrainResponseBodyCase0DeliveryCase1Type;
 }
 export type UpdateDrainResponseBodyCase0DeliveryCase2Type = "clickhouse";
@@ -2285,6 +2309,8 @@ export interface UpdateDrainResponseBodyCase1DeliveryCase0 {
   endpoint: string;
   headers: UpdateDrainResponseBodyCase1DeliveryCase0HeadersMap;
   secret?: UpdateDrainResponseBodyCase1DeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: UpdateDrainResponseBodyCase1DeliveryCase0Type;
 }
 export type UpdateDrainResponseBodyCase1DeliveryCase1AuthCase0Mode = "jwt_bearer";
@@ -2332,6 +2358,8 @@ export interface UpdateDrainResponseBodyCase1DeliveryCase1 {
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: UpdateDrainResponseBodyCase1DeliveryCase1HeadersMap;
   secret?: UpdateDrainResponseBodyCase1DeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: UpdateDrainResponseBodyCase1DeliveryCase1Type;
 }
 export type UpdateDrainResponseBodyCase1DeliveryCase2Type = "clickhouse";

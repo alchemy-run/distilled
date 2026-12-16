@@ -33,8 +33,9 @@ export class BadRequest
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => __S(64, __c2, 0)),
+          /*@__PURE__*/ S.suspend(() => S.Unknown),
+          /*@__PURE__*/ S.suspend(() => __S(65, __c2, 1)),
           /*@__PURE__*/ S.suspend(() => __S(32, __c1, 0)),
           S.String,
         ]),
@@ -47,6 +48,7 @@ export class BadRequest
   declare readonly code: number;
   declare readonly message: string;
   declare readonly body?:
+    | OAuth2ErrorResponse
     | BadRequestResponse
     | ErrorResponse
     | IntegrationsScimErrorResponse
@@ -89,11 +91,11 @@ export class Forbidden
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(4800, __c150, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(4800, __c150, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(4800, __c150, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(4800, __c150, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(4800, __c150, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(4832, __c151, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(4832, __c151, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(4832, __c151, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(4832, __c151, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(4832, __c151, 0)),
           /*@__PURE__*/ S.suspend(() => __S(32, __c1, 0)),
           S.String,
         ]),
@@ -124,8 +126,8 @@ export class NotFound
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(96, __c3, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(4800, __c150, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(4800, __c150, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(4832, __c151, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(4832, __c151, 0)),
           /*@__PURE__*/ S.suspend(() => __S(32, __c1, 0)),
           S.String,
         ]),
@@ -154,10 +156,10 @@ export class UnprocessableEntity
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(10408, __c325, 8)),
+          /*@__PURE__*/ S.suspend(() => __S(10472, __c327, 8)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(10412, __c325, 12)),
-          /*@__PURE__*/ S.suspend(() => __S(10413, __c325, 13)),
+          /*@__PURE__*/ S.suspend(() => __S(10476, __c327, 12)),
+          /*@__PURE__*/ S.suspend(() => __S(10477, __c327, 13)),
           S.String,
         ]),
       ),
@@ -872,7 +874,7 @@ export interface CreateContractorsEmploymentContractorPlusSubscriptionRequest {
 export interface CreateContractorsEmploymentCorTerminationRequestRequest {
   /** Employment ID */
   employment_id: string;
-  /** The day the termination starts: the contractor gets a stop work order that day. Today's date (in UTC) starts it now. A later date schedules it: the request has status `scheduled` and nothing changes for the contractor until that day. At most 365 days from today. A later date is only accepted for companies with scheduled terminations turned on. */
+  /** The day the termination starts: the contractor gets a stop work order that day. The date schedules the termination: the request has status `scheduled` and nothing changes for the contractor until that day. It must be after today (in UTC) and at most 365 days from today: today or an earlier date is refused. To start a termination now, send no date. A date is only accepted for companies with scheduled terminations turned on. */
   termination_date?: string | undefined;
 }
 /** Current status of the termination request. `scheduled` means it starts on `termination_date`. It stays `scheduled` past that date while invoices waiting for the client's review hold the start back. */
@@ -1788,6 +1790,14 @@ export interface CreateEmploymentRequest {
   /** If not provided, it will default to `employee`. */
   type?: CreateEmploymentRequestType | (string & {}) | undefined;
 }
+/** Employment basic information. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint passing the country code and `basic_information` as path parameters. When present, `login_email` indicates which address the employee logs in with: `"personal"` or `"work"`. */
+export interface EmploymentBasicResponseBasicInformation {
+  /** The employee's nationality, as a country name. Null when not set. */
+  nationality?: string | null | undefined;
+  /** The employee's second nationality, as a country name. Null when not set. */
+  second_nationality?: string | null | undefined;
+  [key: string]: unknown;
+}
 /** The stage of employment lifecycle. When it's `onboarded` means the employee is ready to commence or has already commenced. */
 export type EmploymentLifecycleStage =
   | "employment_creation"
@@ -1814,7 +1824,7 @@ export type EmploymentBasicResponseType = "employee" | "contractor";
 /** A lightweight employment representation returned after creation. Contains basic identification, country, and status fields but not the full onboarding details or country-specific form data. */
 export interface EmploymentBasicResponse {
   /** Employment basic information. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint passing the country code and `basic_information` as path parameters. When present, `login_email` indicates which address the employee logs in with: `"personal"` or `"work"`. */
-  basic_information?: unknown | undefined;
+  basic_information?: EmploymentBasicResponseBasicInformation | undefined;
   /** The unique identifier (UUID) of the company. */
   company_id?: string | undefined;
   /** The ISO 3166-1 3-letter country code for this employment. */
@@ -3826,15 +3836,15 @@ export type WebhookTriggerBillingParamsDocumentType =
   | "supplemental_service_credit_note"
   | "prefunding_credit_note"
   | "reconciliation_credit_note"
-  | "eor_reserve_invoice"
-  | "credit_note"
   | "payroll_service_invoice"
+  | "peo_service_invoice"
+  | "credit_note"
+  | "eor_reserve_invoice"
   | "peo_payroll_invoice"
   | "contractor_management_invoice"
-  | "cor_service_invoice"
   | "eor_reserve_credit_note"
   | "remote_plan_invoice"
-  | "peo_service_invoice";
+  | "cor_service_invoice";
 export type WebhookTriggerBillingParamsEventType = "billing_document.issued";
 export interface WebhookTriggerBillingParams {
   document_type: WebhookTriggerBillingParamsDocumentType | (string & {});
@@ -4705,21 +4715,21 @@ export interface GetBillingDocumentPdfRequest {
 }
 export interface GetBillingDocumentPdfResponse {}
 export type GetBillingDocumentsRequestType =
+  | "supplemental_service_invoice"
   | "eor_reserve_invoice"
   | "credit_note"
-  | "payroll_service_invoice"
   | "peo_payroll_invoice"
-  | "contractor_management_invoice"
-  | "prefunding_credit_note"
-  | "supplemental_service_invoice"
-  | "supplemental_service_credit_note"
-  | "reconciliation_invoice"
   | "prefunding_invoice"
-  | "reconciliation_credit_note"
-  | "cor_service_invoice"
   | "eor_reserve_credit_note"
+  | "reconciliation_credit_note"
+  | "peo_service_invoice"
+  | "cor_service_invoice"
+  | "reconciliation_invoice"
+  | "prefunding_credit_note"
+  | "payroll_service_invoice"
+  | "supplemental_service_credit_note"
   | "remote_plan_invoice"
-  | "peo_service_invoice";
+  | "contractor_management_invoice";
 export interface GetBillingDocumentsRequest {
   /** The month for the billing documents (in ISO-8601 format) */
   period?: string | undefined;
@@ -4731,21 +4741,21 @@ export interface GetBillingDocumentsRequest {
   page_size?: number | undefined;
 }
 export type BillingDocumentsResponseDataBillingDocumentsItemBillingDocumentType =
+  | "supplemental_service_invoice"
   | "eor_reserve_invoice"
   | "credit_note"
-  | "payroll_service_invoice"
   | "peo_payroll_invoice"
-  | "contractor_management_invoice"
-  | "prefunding_credit_note"
-  | "supplemental_service_invoice"
-  | "supplemental_service_credit_note"
-  | "reconciliation_invoice"
   | "prefunding_invoice"
-  | "reconciliation_credit_note"
-  | "cor_service_invoice"
   | "eor_reserve_credit_note"
+  | "reconciliation_credit_note"
+  | "peo_service_invoice"
+  | "cor_service_invoice"
+  | "reconciliation_invoice"
+  | "prefunding_credit_note"
+  | "payroll_service_invoice"
+  | "supplemental_service_credit_note"
   | "remote_plan_invoice"
-  | "peo_service_invoice";
+  | "contractor_management_invoice";
 export interface BillingDocumentsResponseDataBillingDocumentsItem {
   /** The entity issuing the billing document. Null if not applicable. */
   bill_from?: string | null | undefined;
@@ -4776,64 +4786,70 @@ export interface GetBulkEmploymentJobRequest {
   /** Bulk employment job id */
   job_id: string;
 }
-/** The column names that have been automatically mapped by Tiger (rawr!) and maybe also by AI. */
-export type BulkEmploymentImportJobColumnMappingAutoMappedColumnsList = Array<string>;
-export interface BulkEmploymentImportJobColumnMappingSourceColumnsItem {
-  /** Multi-file import jobs only: the position of the file the column is in. `index` is then the column's index in that file. */
-  file_position?: number | undefined;
-  /** The index of the data column in the file */
-  index: number;
-  /** The name of the data column */
-  name: string;
-  /** A sample data value from the data column */
-  sample_data?: string | null | undefined;
+/** Row-data fields this uploader matches on when a re-uploaded CSV is merged into the draft. Empty when the uploader cannot merge. */
+export type BulkEmploymentImportJobReuploadMergeFieldsList = Array<string>;
+/** `only_unmapped_columns`: the line had values only in columns that are not matched to a field, so it gave no row and those values were dropped. */
+export type BulkEmploymentImportJobSkippedLinesItemReason = "only_unmapped_columns";
+export interface BulkEmploymentImportJobSkippedLinesItem {
+  /** How many lines were skipped for this reason. */
+  count: number;
+  /** `only_unmapped_columns`: the line had values only in columns that are not matched to a field, so it gave no row and those values were dropped. */
+  reason: BulkEmploymentImportJobSkippedLinesItemReason;
 }
-/** The data columns to map to. In a multi-file import job, the columns of all its files. */
-export type BulkEmploymentImportJobColumnMappingSourceColumnsList =
-  Array<BulkEmploymentImportJobColumnMappingSourceColumnsItem>;
-/** The names of file columns last mapped to fields this import doesn't have. Unless mapped again, they are not imported. */
-export type BulkEmploymentImportJobColumnMappingUnavailableColumnsList = Array<string>;
-export type BulkEmploymentImportJobColumnMappingUnmappedColumnsItem =
-  BulkEmploymentImportJobColumnMappingSourceColumnsItem;
-/** The file columns not mapped to any field */
-export type BulkEmploymentImportJobColumnMappingUnmappedColumnsList =
-  Array<BulkEmploymentImportJobColumnMappingSourceColumnsItem>;
-/** The column mapping for the import job. For times when imported data columns do not match the schema fields and need to be manually mapped to the correct schema fields. */
-export interface BulkEmploymentImportJobColumnMapping {
-  /** The column names that have been automatically mapped by Tiger (rawr!) and maybe also by AI. */
-  auto_mapped_columns?: BulkEmploymentImportJobColumnMappingAutoMappedColumnsList | undefined;
-  /** The map of schema fields paths to data columns. In a multi-file import job each data column also has `file_position`, and a header that is in several files is mapped once: that column stands for the header in every file. A header that one file has more than once is not shared with the other files: each of its columns is mapped by itself and stands for no column of another file. */
-  mapping: unknown;
-  /** The data columns to map to. In a multi-file import job, the columns of all its files. */
-  source_columns: BulkEmploymentImportJobColumnMappingSourceColumnsList;
-  /** The names of file columns last mapped to fields this import doesn't have. Unless mapped again, they are not imported. */
-  unavailable_columns?: BulkEmploymentImportJobColumnMappingUnavailableColumnsList | undefined;
-  /** The number of columns that have not been mapped */
-  unmapped_column_count: number;
-  /** The file columns not mapped to any field */
-  unmapped_columns?: BulkEmploymentImportJobColumnMappingUnmappedColumnsList | undefined;
-  /** The number of required schema field paths that have not been mapped */
-  unmapped_required_field_count: number;
+/** Lines of the job's files that gave no row, by reason. For a multi-file job, the sum of its files' `skipped_lines`. Empty when no line was skipped, and for jobs confirmed before this was counted. Unlike `last_reupload_summary.skipped`, which counts rows a merge or append left out, these lines never became rows. Only on a single job's response, not in lists. */
+export type BulkEmploymentImportJobSkippedLinesList =
+  Array<BulkEmploymentImportJobSkippedLinesItem>;
+/** The stage of the import job. * `creation` - The import job is in the creation stage, which means the rows are being created. * `column_mapping` - The import job is in the column mapping stage, which means the CSV headers are being mapped to JSON schema fields. * `validation` - The import job is in the validation stage, which means the rows are being validated. * `submission` - The import job is in the submission stage, which means the rows are being submitted. */
+export type BulkEmploymentImportJobStage =
+  | "creation"
+  | "column_mapping"
+  | "validation"
+  | "submission";
+export type BulkEmploymentImportJobLastReuploadSummaryMode =
+  | "merge_or_add"
+  | "merge_only"
+  | "append";
+/** What the last merge or append did to the draft. Null after a replace, or while a newly uploaded file still waits for its columns to be matched. The counts stay until the next upload or replace: editing, deleting or fixing rows does not clear them, and a cancelled merge or append file (`cancel-reupload`) brings them back. */
+export interface BulkEmploymentImportJobLastReuploadSummary {
+  /** Rows added below the existing ones. */
+  added: number;
+  /** Rows that matched an existing row and were updated. */
+  merged: number;
+  mode: BulkEmploymentImportJobLastReuploadSummaryMode;
+  /** Rows left out: no matching row in "Update existing rows only", or already imported. */
+  skipped: number;
 }
-export type BulkEmploymentImportJobErrorsList = Array<string>;
-export type ImportJobFileStatus = "uploaded" | "mapped" | "failed";
-export interface ImportJobFile {
-  /** The key the client gave the file */
-  client_key: string | null;
-  /** The number of columns in the file */
-  column_count: number;
-  /** Identifies the columns of the job's current file: its headers, in order. It changes when a file with other columns is uploaded. */
-  column_data_hash: string | null;
-  inserted_at: string;
-  original_filename: string;
-  /** The order of the file in the job, starting at 0 */
-  position: number;
-  /** The number of rows made from the file */
-  row_count: number | null;
-  status: ImportJobFileStatus;
+/** For a job that keeps money fields exact (`metadata.money_decimal_fields`), each currency's number of decimals by ISO 4217 code, such as `{"TND": 3, "EUR": 2, "JPY": 0}`. An opted-in field holds its amount in that currency's smallest unit: `12345` in TND is 12.345. Null for a job that keeps every amount in cents. */
+export type BulkEmploymentImportJobMoneyCurrencyDigitsMap = { [key: string]: number | undefined };
+export type BulkEmploymentImportJobJsonSchemaParamsCompanyAdminAccess = "delete" | "keep";
+/** The saved admin-access choice for a GP or EOR bulk offboarding, when enabled. */
+export interface BulkEmploymentImportJobJsonSchemaParams {
+  company_admin_access?: BulkEmploymentImportJobJsonSchemaParamsCompanyAdminAccess | undefined;
 }
-/** The files added to the job, in order. Empty for a job that has no files yet. Only on a single job's response, not in lists. */
-export type BulkEmploymentImportJobFilesList = Array<ImportJobFile>;
+/** * `draft` - **Deprecated**, the import job data has been uploaded and the job created, but not yet started * `uploaded` - **Deprecated**, replaced by the `draft` status * `in_progress` - Data is actively being imported * `finished` - The import job has finished processing * `failed` - The import job has failed completely, nothing has been imported */
+export type BulkEmploymentImportJobStatus =
+  | "draft"
+  | "uploaded"
+  | "in_progress"
+  | "finished"
+  | "failed";
+export interface BulkEmploymentImportJobLegalEntity {
+  name?: string | undefined;
+  slug?: string | undefined;
+}
+/** The dotted field paths that identify a row across files. Empty when appended. */
+export type ImportJobCombineKeyFieldsList = Array<string>;
+/** `merge`: rows with the same key became one row. `append`: the rows of each file were added in file order. */
+export type ImportJobCombineMode = "append" | "merge";
+/** How the rows of a multi-file job's files were combined. Null for a single-file job and while a multi-file job still waits for files. Only on a single job's response, not in lists. */
+export interface ImportJobCombine {
+  /** The number of cells a later file overwrote in a row an earlier file had filled, leaving out rows deleted in review. Always 0 when appended. */
+  conflict_count: number;
+  /** The dotted field paths that identify a row across files. Empty when appended. */
+  key_fields: ImportJobCombineKeyFieldsList;
+  /** `merge`: rows with the same key became one row. `append`: the rows of each file were added in file order. */
+  mode: ImportJobCombineMode;
+}
 export type PersonalDetailsNationalityList = Array<string>;
 /** Names of fields redacted because the caller lacks the required attribute permission */
 export type PersonalDetailsRedactedFieldsList = Array<string>;
@@ -4972,30 +4988,6 @@ export interface BulkEmploymentImportJobInsertedByCase1 {
 export type BulkEmploymentImportJobInsertedBy =
   | MinimalUser
   | BulkEmploymentImportJobInsertedByCase1;
-export type BulkEmploymentImportJobLastReuploadSummaryMode =
-  | "merge_or_add"
-  | "merge_only"
-  | "append";
-/** What the last merge or append did to the draft. Null after a replace, or while a newly uploaded file still waits for its columns to be matched. The counts stay until the next upload or replace: editing, deleting or fixing rows does not clear them, and a cancelled merge or append file (`cancel-reupload`) brings them back. */
-export interface BulkEmploymentImportJobLastReuploadSummary {
-  /** Rows added below the existing ones. */
-  added: number;
-  /** Rows that matched an existing row and were updated. */
-  merged: number;
-  mode: BulkEmploymentImportJobLastReuploadSummaryMode;
-  /** Rows left out: no matching row in "Update existing rows only", or already imported. */
-  skipped: number;
-}
-export interface BulkEmploymentImportJobLegalEntity {
-  name?: string | undefined;
-  slug?: string | undefined;
-}
-/** For a job that keeps money fields exact (`metadata.money_decimal_fields`), each currency's number of decimals by ISO 4217 code, such as `{"TND": 3, "EUR": 2, "JPY": 0}`. An opted-in field holds its amount in that currency's smallest unit: `12345` in TND is 12.345. Null for a job that keeps every amount in cents. */
-export type BulkEmploymentImportJobMoneyCurrencyDigitsMap = { [key: string]: number | undefined };
-/** The mode of a merge or append re-upload that waits for its columns to be matched, with `stage` at `column_mapping`. While it is set, the rows are still the ones from before that file. Null otherwise: it is cleared once the mapping is confirmed, and `last_reupload_summary` then carries the counts. A `cancel-reupload` clears it too and brings back the previous `last_reupload_summary`. */
-export type BulkEmploymentImportJobPendingReuploadMode = "merge_or_add" | "merge_only" | "append";
-/** Row-data fields this uploader matches on when a re-uploaded CSV is merged into the draft. Empty when the uploader cannot merge. */
-export type BulkEmploymentImportJobReuploadMergeFieldsList = Array<string>;
 export type BulkEmploymentImportJobReuploadModesItem =
   | "replace"
   | "merge_or_add"
@@ -5004,79 +4996,143 @@ export type BulkEmploymentImportJobReuploadModesItem =
 /** How a re-uploaded CSV may be applied to this uploader's existing rows. The uploader lists them with `reupload_modes` in its config, and an empty list means none is offered. While the `bulk_uploader_reupload_modes` flag is off only `replace` is listed. */
 export type BulkEmploymentImportJobReuploadModesList =
   Array<BulkEmploymentImportJobReuploadModesItem>;
+export type BulkEmploymentImportJobErrorsList = Array<string>;
+/** `only_unmapped_columns`: the line had values only in columns that are not matched to a field, so it gave no row and those values were dropped. */
+export type ImportJobFileSkippedLinesItemReason = "only_unmapped_columns";
+export interface ImportJobFileSkippedLinesItem {
+  /** How many lines were skipped for this reason. */
+  count: number;
+  /** `only_unmapped_columns`: the line had values only in columns that are not matched to a field, so it gave no row and those values were dropped. */
+  reason: ImportJobFileSkippedLinesItemReason;
+}
+/** Lines of the file that gave no row, by reason. Empty when no line was skipped, or the file has no rows yet. */
+export type ImportJobFileSkippedLinesList = Array<ImportJobFileSkippedLinesItem>;
+export type ImportJobFileStatus = "uploaded" | "mapped" | "failed";
+export interface ImportJobFile {
+  /** The key the client gave the file */
+  client_key: string | null;
+  /** The number of columns in the file */
+  column_count: number;
+  /** Identifies the columns of the job's current file: its headers, in order. It changes when a file with other columns is uploaded. */
+  column_data_hash: string | null;
+  inserted_at: string;
+  original_filename: string;
+  /** The order of the file in the job, starting at 0 */
+  position: number;
+  /** The number of rows made from the file */
+  row_count: number | null;
+  /** Lines of the file that gave no row, by reason. Empty when no line was skipped, or the file has no rows yet. */
+  skipped_lines: ImportJobFileSkippedLinesList;
+  status: ImportJobFileStatus;
+}
+/** The files added to the job, in order. Empty for a job that has no files yet. Only on a single job's response, not in lists. */
+export type BulkEmploymentImportJobFilesList = Array<ImportJobFile>;
 /** Lists the identifiers of the file rows that don't match any existing row, exactly as the file wrote them. `last_reupload_summary.skipped` also counts rows that match an imported row, so it can be larger. Only the response to a `merge_only` re-upload, or to its Map fields confirm, fills this list. Every other single-job response sends an empty list, and job lists leave the field out. Tiger doesn't store the identifiers, because they can hold emails from the user's file and only describe that one upload. */
 export type BulkEmploymentImportJobReuploadUnmatchedIdentifiersList = Array<string>;
-/** The stage of the import job. * `creation` - The import job is in the creation stage, which means the rows are being created. * `column_mapping` - The import job is in the column mapping stage, which means the CSV headers are being mapped to JSON schema fields. * `validation` - The import job is in the validation stage, which means the rows are being validated. * `submission` - The import job is in the submission stage, which means the rows are being submitted. */
-export type BulkEmploymentImportJobStage =
-  | "creation"
-  | "column_mapping"
-  | "validation"
-  | "submission";
-/** * `draft` - **Deprecated**, the import job data has been uploaded and the job created, but not yet started * `uploaded` - **Deprecated**, replaced by the `draft` status * `in_progress` - Data is actively being imported * `finished` - The import job has finished processing * `failed` - The import job has failed completely, nothing has been imported */
-export type BulkEmploymentImportJobStatus =
-  | "draft"
-  | "uploaded"
-  | "in_progress"
-  | "finished"
-  | "failed";
-export interface BulkEmploymentImportJob {
-  /** The Remote Agent chat linked to the job, or null. Returned only to the creator. */
-  agent_conversation_id?: string | null | undefined;
-  /** True while a merge, append or replace file uploaded from review waits for its columns to be matched, outside an upload session. A replace waits there only while the `bulk_uploader_reupload_modes` feature flag is on. `cancel-reupload` then takes the job back to review with its rows, status, column mapping and `last_reupload_summary` as they were (it is refused while the job is `in_progress`). */
-  can_cancel_reupload?: boolean | undefined;
-  /** Identifies the columns of the job's current file: its headers, in order. It changes when a file with other columns is uploaded. */
-  column_data_hash?: string | null | undefined;
-  /** The column mapping for the import job. For times when imported data columns do not match the schema fields and need to be manually mapped to the correct schema fields. */
-  column_mapping?: BulkEmploymentImportJobColumnMapping | null | undefined;
-  /** The name to be displayed for the user interface */
-  display_name?: string | undefined;
-  errors?: BulkEmploymentImportJobErrorsList | undefined;
-  /** The number of rows that failed to be processed */
-  failed_count: number;
-  /** The files added to the job, in order. Empty for a job that has no files yet. Only on a single job's response, not in lists. */
-  files?: BulkEmploymentImportJobFilesList | undefined;
-  /** Whether all files of the job are added. False while a multi-file job still waits for files. Only on a single job's response, not in lists. */
-  files_complete?: boolean | undefined;
-  finished_at: string | null;
-  id: string;
-  /** The number of rows that have been imported in previous submission stages */
-  imported_count?: number | undefined;
-  inserted_at: string;
-  /** Someone registered in Remote using a unique email address. */
-  inserted_by: BulkEmploymentImportJobInsertedBy;
-  /** What the last merge or append did to the draft. Null after a replace, or while a newly uploaded file still waits for its columns to be matched. The counts stay until the next upload or replace: editing, deleting or fixing rows does not clear them, and a cancelled merge or append file (`cancel-reupload`) brings them back. */
-  last_reupload_summary?: BulkEmploymentImportJobLastReuploadSummary | null | undefined;
-  legal_entity?: BulkEmploymentImportJobLegalEntity | null | undefined;
-  /** The most files this job takes. One for a job that takes a single file. Only on a single job's response, not in lists. */
-  max_files?: number | undefined;
-  /** The metadata for the import job */
-  metadata: unknown;
-  /** For a job that keeps money fields exact (`metadata.money_decimal_fields`), each currency's number of decimals by ISO 4217 code, such as `{"TND": 3, "EUR": 2, "JPY": 0}`. An opted-in field holds its amount in that currency's smallest unit: `12345` in TND is 12.345. Null for a job that keeps every amount in cents. */
-  money_currency_digits?: BulkEmploymentImportJobMoneyCurrencyDigitsMap | null | undefined;
-  /** Whether the job takes several files. Only on a single job's response, not in lists. */
-  multi_file?: boolean | undefined;
+/** The mode of a merge or append re-upload that waits for its columns to be matched, with `stage` at `column_mapping`. While it is set, the rows are still the ones from before that file. Null otherwise: it is cleared once the mapping is confirmed, and `last_reupload_summary` then carries the counts. A `cancel-reupload` clears it too and brings back the previous `last_reupload_summary`. */
+export type BulkEmploymentImportJobPendingReuploadMode = "merge_or_add" | "merge_only" | "append";
+/** The column names that have been automatically mapped by Tiger (rawr!) and maybe also by AI. */
+export type BulkEmploymentImportJobColumnMappingAutoMappedColumnsList = Array<string>;
+export interface BulkEmploymentImportJobColumnMappingSourceColumnsItem {
+  /** Multi-file import jobs only: the position of the file the column is in. `index` is then the column's index in that file. */
+  file_position?: number | undefined;
+  /** The index of the data column in the file */
+  index: number;
+  /** The name of the data column */
   name: string;
-  /** The mode of a merge or append re-upload that waits for its columns to be matched, with `stage` at `column_mapping`. While it is set, the rows are still the ones from before that file. Null otherwise: it is cleared once the mapping is confirmed, and `last_reupload_summary` then carries the counts. A `cancel-reupload` clears it too and brings back the previous `last_reupload_summary`. */
-  pending_reupload_mode?: BulkEmploymentImportJobPendingReuploadMode | null | undefined;
+  /** A sample data value from the data column */
+  sample_data?: string | null | undefined;
+}
+/** The data columns to map to. In a multi-file import job, the columns of all its files. */
+export type BulkEmploymentImportJobColumnMappingSourceColumnsList =
+  Array<BulkEmploymentImportJobColumnMappingSourceColumnsItem>;
+/** The names of file columns last mapped to fields this import doesn't have. Unless mapped again, they are not imported. */
+export type BulkEmploymentImportJobColumnMappingUnavailableColumnsList = Array<string>;
+export type BulkEmploymentImportJobColumnMappingUnmappedColumnsItem =
+  BulkEmploymentImportJobColumnMappingSourceColumnsItem;
+/** The file columns not mapped to any field */
+export type BulkEmploymentImportJobColumnMappingUnmappedColumnsList =
+  Array<BulkEmploymentImportJobColumnMappingSourceColumnsItem>;
+/** The column mapping for the import job. For times when imported data columns do not match the schema fields and need to be manually mapped to the correct schema fields. */
+export interface BulkEmploymentImportJobColumnMapping {
+  /** The column names that have been automatically mapped by Tiger (rawr!) and maybe also by AI. */
+  auto_mapped_columns?: BulkEmploymentImportJobColumnMappingAutoMappedColumnsList | undefined;
+  /** The map of schema fields paths to data columns. In a multi-file import job each data column also has `file_position`, and a header that is in several files is mapped once: that column stands for the header in every file. A header that one file has more than once is not shared with the other files: each of its columns is mapped by itself and stands for no column of another file. */
+  mapping: unknown;
+  /** The data columns to map to. In a multi-file import job, the columns of all its files. */
+  source_columns: BulkEmploymentImportJobColumnMappingSourceColumnsList;
+  /** The names of file columns last mapped to fields this import doesn't have. Unless mapped again, they are not imported. */
+  unavailable_columns?: BulkEmploymentImportJobColumnMappingUnavailableColumnsList | undefined;
+  /** The number of columns that have not been mapped */
+  unmapped_column_count: number;
+  /** The file columns not mapped to any field */
+  unmapped_columns?: BulkEmploymentImportJobColumnMappingUnmappedColumnsList | undefined;
+  /** The number of required schema field paths that have not been mapped */
+  unmapped_required_field_count: number;
+}
+export interface BulkEmploymentImportJob {
   /** The number of processed rows, regardless of success or failure */
   processed_count: number;
+  /** Whether all files of the job are added. False while a multi-file job still waits for files. Only on a single job's response, not in lists. */
+  files_complete?: boolean | undefined;
+  inserted_at: string;
   /** Row-data fields this uploader matches on when a re-uploaded CSV is merged into the draft. Empty when the uploader cannot merge. */
   reupload_merge_fields?: BulkEmploymentImportJobReuploadMergeFieldsList | undefined;
+  /** The number of rows that have been imported in previous submission stages */
+  imported_count?: number | undefined;
+  /** Lines of the job's files that gave no row, by reason. For a multi-file job, the sum of its files' `skipped_lines`. Empty when no line was skipped, and for jobs confirmed before this was counted. Unlike `last_reupload_summary.skipped`, which counts rows a merge or append left out, these lines never became rows. Only on a single job's response, not in lists. */
+  skipped_lines?: BulkEmploymentImportJobSkippedLinesList | null | undefined;
+  /** The stage of the import job. * `creation` - The import job is in the creation stage, which means the rows are being created. * `column_mapping` - The import job is in the column mapping stage, which means the CSV headers are being mapped to JSON schema fields. * `validation` - The import job is in the validation stage, which means the rows are being validated. * `submission` - The import job is in the submission stage, which means the rows are being submitted. */
+  stage: BulkEmploymentImportJobStage;
+  /** What the last merge or append did to the draft. Null after a replace, or while a newly uploaded file still waits for its columns to be matched. The counts stay until the next upload or replace: editing, deleting or fixing rows does not clear them, and a cancelled merge or append file (`cancel-reupload`) brings them back. */
+  last_reupload_summary?: BulkEmploymentImportJobLastReuploadSummary | null | undefined;
+  /** For a job that keeps money fields exact (`metadata.money_decimal_fields`), each currency's number of decimals by ISO 4217 code, such as `{"TND": 3, "EUR": 2, "JPY": 0}`. An opted-in field holds its amount in that currency's smallest unit: `12345` in TND is 12.345. Null for a job that keeps every amount in cents. */
+  money_currency_digits?: BulkEmploymentImportJobMoneyCurrencyDigitsMap | null | undefined;
+  /** Identifies the columns of the job's current file: its headers, in order. It changes when a file with other columns is uploaded. */
+  column_data_hash?: string | null | undefined;
+  /** The saved admin-access choice for a GP or EOR bulk offboarding, when enabled. */
+  json_schema_params?: BulkEmploymentImportJobJsonSchemaParams | undefined;
+  /** * `draft` - **Deprecated**, the import job data has been uploaded and the job created, but not yet started * `uploaded` - **Deprecated**, replaced by the `draft` status * `in_progress` - Data is actively being imported * `finished` - The import job has finished processing * `failed` - The import job has failed completely, nothing has been imported */
+  status: BulkEmploymentImportJobStatus;
+  updated_at: string;
+  name: string;
+  id: string;
+  /** True while a merge, append or replace file uploaded from review waits for its columns to be matched, outside an upload session. A replace waits there only while the `bulk_uploader_reupload_modes` feature flag is on. `cancel-reupload` then takes the job back to review with its rows, status, column mapping and `last_reupload_summary` as they were (it is refused while the job is `in_progress`). */
+  can_cancel_reupload?: boolean | undefined;
+  /** The Remote Agent chat linked to the job, or null. Returned only to the creator. */
+  agent_conversation_id?: string | null | undefined;
+  legal_entity?: BulkEmploymentImportJobLegalEntity | null | undefined;
+  combine?: ImportJobCombine | null | undefined;
+  /** Someone registered in Remote using a unique email address. */
+  inserted_by: BulkEmploymentImportJobInsertedBy;
   /** How a re-uploaded CSV may be applied to this uploader's existing rows. The uploader lists them with `reupload_modes` in its config, and an empty list means none is offered. While the `bulk_uploader_reupload_modes` flag is off only `replace` is listed. */
   reupload_modes?: BulkEmploymentImportJobReuploadModesList | undefined;
+  errors?: BulkEmploymentImportJobErrorsList | undefined;
+  /** The files added to the job, in order. Empty for a job that has no files yet. Only on a single job's response, not in lists. */
+  files?: BulkEmploymentImportJobFilesList | undefined;
+  /** Metadata only Remote sets for the import job, for example whether it is a self-serve job */
+  server_metadata?: unknown | undefined;
+  /** Whether the job takes several files. Only on a single job's response, not in lists. */
+  multi_file?: boolean | undefined;
   /** Lists the identifiers of the file rows that don't match any existing row, exactly as the file wrote them. `last_reupload_summary.skipped` also counts rows that match an imported row, so it can be larger. Only the response to a `merge_only` re-upload, or to its Map fields confirm, fills this list. Every other single-job response sends an empty list, and job lists leave the field out. Tiger doesn't store the identifiers, because they can hold emails from the user's file and only describe that one upload. */
   reupload_unmatched_identifiers?:
     | BulkEmploymentImportJobReuploadUnmatchedIdentifiersList
     | undefined;
-  /** Metadata only Remote sets for the import job, for example whether it is a self-serve job */
-  server_metadata?: unknown | undefined;
-  /** The stage of the import job. * `creation` - The import job is in the creation stage, which means the rows are being created. * `column_mapping` - The import job is in the column mapping stage, which means the CSV headers are being mapped to JSON schema fields. * `validation` - The import job is in the validation stage, which means the rows are being validated. * `submission` - The import job is in the submission stage, which means the rows are being submitted. */
-  stage: BulkEmploymentImportJobStage;
-  /** * `draft` - **Deprecated**, the import job data has been uploaded and the job created, but not yet started * `uploaded` - **Deprecated**, replaced by the `draft` status * `in_progress` - Data is actively being imported * `finished` - The import job has finished processing * `failed` - The import job has failed completely, nothing has been imported */
-  status: BulkEmploymentImportJobStatus;
+  /** The most files this job takes. One for a job that takes a single file. Only on a single job's response, not in lists. */
+  max_files?: number | undefined;
+  /** The number of rows that failed to be processed */
+  failed_count: number;
+  finished_at: string | null;
   /** The total number of rows to import */
   total_count: number;
-  updated_at: string;
+  /** The metadata for the import job */
+  metadata: unknown;
+  /** The mode of a merge or append re-upload that waits for its columns to be matched, with `stage` at `column_mapping`. While it is set, the rows are still the ones from before that file. Null otherwise: it is cleared once the mapping is confirmed, and `last_reupload_summary` then carries the counts. A `cancel-reupload` clears it too and brings back the previous `last_reupload_summary`. */
+  pending_reupload_mode?: BulkEmploymentImportJobPendingReuploadMode | null | undefined;
+  /** The name to be displayed for the user interface */
+  display_name?: string | undefined;
+  /** The column mapping for the import job. For times when imported data columns do not match the schema fields and need to be manually mapped to the correct schema fields. */
+  column_mapping?: BulkEmploymentImportJobColumnMapping | null | undefined;
 }
 export interface BulkEmploymentImportJobResponse {
   data: BulkEmploymentImportJob;
@@ -5199,6 +5255,21 @@ export type ImportJobRowMetadataClientNameCheckNotesValue =
 export type ImportJobRowMetadataClientNameCheckNotesMap = {
   [key: string]: ImportJobRowMetadataClientNameCheckNotesValue | undefined;
 };
+export type ImportJobRowMetadataContractWorkingTimePrefillValueValueSource =
+  | "company"
+  | "collective_agreement"
+  | "statutory";
+export interface ImportJobRowMetadataContractWorkingTimePrefillValueValue {
+  source: ImportJobRowMetadataContractWorkingTimePrefillValueValueSource;
+  value: number;
+}
+export type ImportJobRowMetadataContractWorkingTimePrefillValueMap = {
+  [key: string]: ImportJobRowMetadataContractWorkingTimePrefillValueValue | undefined;
+};
+/** The working-time fields the row's empty cells were filled with, by section and field, each with the value filled and where it came from. A field the customer has since changed is no longer here. */
+export type ImportJobRowMetadataContractWorkingTimePrefillMap = {
+  [key: string]: ImportJobRowMetadataContractWorkingTimePrefillValueMap | undefined;
+};
 /** Bulk Global Payroll invitations only: what the row's employee was sent. `already_onboarded` means they were already on the platform, so nothing was due. */
 export type ImportJobRowMetadataInviteOutcome =
   | "invited"
@@ -5238,10 +5309,12 @@ export interface ImportJobRowMetadataPaidReserveExceeded {
   /** Indicative cost-minus-paid difference, not a guaranteed invoice balance. Null when this response does not project an estimate authorized by contractor-rate:read for the row's contractor. */
   estimate: ImportJobRowMetadataPaidReserveExceededEstimate | null;
 }
-/** Row metadata. For login-email-selection-enabled imports (e.g. EOR bulk invite), each reviewed row carries a `login_email_signals` object with the per-row login-email review signals. For bulk Global Payroll invitations, a sent row carries `invite_outcome`. For job-title-eligibility-checked imports, a row that still passed validation may carry a `job_title_eligibility_notes` object with non-blocking advisory notes, nested by field path exactly like `errors`. For EOR bulk invites, a row whose role description is checked for the customer's name only when the employees are added may carry `client_name_check_notes`, nested the same way. */
+/** Row metadata. For login-email-selection-enabled imports (e.g. EOR bulk invite), each reviewed row carries a `login_email_signals` object with the per-row login-email review signals. For bulk Global Payroll invitations, a sent row carries `invite_outcome`. For job-title-eligibility-checked imports, a row that still passed validation may carry a `job_title_eligibility_notes` object with non-blocking advisory notes, nested by field path exactly like `errors`. For EOR bulk invites, a row whose role description is checked for the customer's name only when the employees are added may carry `client_name_check_notes`, nested the same way. A bulk employee row whose empty working-time fields were prefilled carries `contract_working_time_prefill`. */
 export interface ImportJobRowMetadata {
   /** EOR bulk invites only: non-blocking notes on a role description that wasn't checked yet, nested by field path exactly like `errors` */
   client_name_check_notes?: ImportJobRowMetadataClientNameCheckNotesMap | undefined;
+  /** The working-time fields the row's empty cells were filled with, by section and field, each with the value filled and where it came from. A field the customer has since changed is no longer here. */
+  contract_working_time_prefill?: ImportJobRowMetadataContractWorkingTimePrefillMap | undefined;
   /** Bulk Global Payroll invitations only: what the row's employee was sent. `already_onboarded` means they were already on the platform, so nothing was due. */
   invite_outcome?: ImportJobRowMetadataInviteOutcome | undefined;
   /** Non-blocking advisory notes for a row that still passed validation, nested by field path exactly like `errors` */
@@ -5305,7 +5378,7 @@ export interface ImportJobRow {
   data: ImportDataRow;
   /** Fields with their error messages */
   errors: ImportJobRowErrorsMap;
-  /** Row metadata. For login-email-selection-enabled imports (e.g. EOR bulk invite), each reviewed row carries a `login_email_signals` object with the per-row login-email review signals. For bulk Global Payroll invitations, a sent row carries `invite_outcome`. For job-title-eligibility-checked imports, a row that still passed validation may carry a `job_title_eligibility_notes` object with non-blocking advisory notes, nested by field path exactly like `errors`. For EOR bulk invites, a row whose role description is checked for the customer's name only when the employees are added may carry `client_name_check_notes`, nested the same way. */
+  /** Row metadata. For login-email-selection-enabled imports (e.g. EOR bulk invite), each reviewed row carries a `login_email_signals` object with the per-row login-email review signals. For bulk Global Payroll invitations, a sent row carries `invite_outcome`. For job-title-eligibility-checked imports, a row that still passed validation may carry a `job_title_eligibility_notes` object with non-blocking advisory notes, nested by field path exactly like `errors`. For EOR bulk invites, a row whose role description is checked for the customer's name only when the employees are added may carry `client_name_check_notes`, nested the same way. A bulk employee row whose empty working-time fields were prefilled carries `contract_working_time_prefill`. */
   metadata?: ImportJobRowMetadata | undefined;
   row_error_details?: ImportJobRowRowErrorDetails | undefined;
   row_errors?: unknown | undefined;
@@ -6641,6 +6714,9 @@ export interface GetEmployeeAddressRequest {
 }
 /** The employee's bank accounts that are currently on file. A deleted bank account is not listed. */
 export type EmploymentDetailsOnlyResponseDataEmploymentBankAccountDetailsList = Array<unknown>;
+/** Basic information. Its properties may vary depending on the country. When present, `login_email` indicates which address the employee logs in with: `"personal"` or `"work"`. */
+export type EmploymentDetailsOnlyResponseDataEmploymentBasicInformation =
+  EmploymentBasicResponseBasicInformation;
 /** Origin of the employment contract. Returned by the basic information endpoint. */
 export type EmploymentDetailsOnlyResponseDataEmploymentContractOrigin =
   | "remote_contract"
@@ -6687,7 +6763,7 @@ export interface EmploymentDetailsOnlyResponseDataEmployment {
     | EmploymentDetailsOnlyResponseDataEmploymentBankAccountDetailsList
     | undefined;
   /** Basic information. Its properties may vary depending on the country. When present, `login_email` indicates which address the employee logs in with: `"personal"` or `"work"`. */
-  basic_information?: unknown | undefined;
+  basic_information?: EmploymentBasicResponseBasicInformation | undefined;
   /** The billing address on the employee's bank account. Its properties may vary depending on the country. */
   billing_address_details?: unknown | undefined;
   /** Contract details information. Its properties may vary depending on the country. */
@@ -7435,6 +7511,9 @@ export interface EmploymentShowResponseDataEmploymentContractorRate {
   /** Rate type indicating billing frequency */
   type?: EmploymentShowResponseDataEmploymentContractorRateType | undefined;
 }
+/** Employment basic information. Its properties may vary depending on the country. When present, `login_email` indicates which address the employee logs in with: `"personal"` or `"work"`. */
+export type EmploymentShowResponseDataEmploymentBasicInformation =
+  EmploymentBasicResponseBasicInformation;
 /** For the employment models `peo` and `global_payroll`, only [List employments](#operation/get_index_employment) and [Show employment](#operation/get_show_employment) operations are available. */
 export type EmploymentShowResponseDataEmploymentEmploymentModel = "global_payroll" | "peo" | "eor";
 export type NullableCountryContractorProductsAvailableItem = "standard" | "plus" | "cor";
@@ -7544,7 +7623,7 @@ export interface EmploymentShowResponseDataEmployment {
   /** Whether the contractor has at least one active withdrawal method (the deposit method their invoices are paid out to). Only present for contractor employments. Use it to warn before creating an invoice schedule for a contractor who hasn't added one yet. */
   has_active_withdrawal_method?: boolean | undefined;
   /** Employment basic information. Its properties may vary depending on the country. When present, `login_email` indicates which address the employee logs in with: `"personal"` or `"work"`. */
-  basic_information?: unknown | undefined;
+  basic_information?: EmploymentBasicResponseBasicInformation | undefined;
   /** The employee's job title. May be null if not yet set. */
   job_title: string | null;
   /** The unique identifier (UUID) of the employment. */
@@ -7591,7 +7670,7 @@ export interface EmploymentShowResponseDataEmployment {
   manager_employment_id: string | null;
   /** The timestamp when this employment record was created. */
   created_at: string;
-  /** `true` when the employee is linked to an integration, such as an HRIS sync, and every Remote notification to them is turned off. Remote then doesn't invite them, and sends them only the emails it must, such as documents to sign. `false` otherwise. */
+  /** `true` when the employee is in no-login mode, which is set when they are linked to an integration, such as an HRIS sync. Remote then doesn't invite them, and sends them only the emails it must, such as documents to sign. `false` otherwise. */
   emails_blocked_by_integration?: boolean | undefined;
   /** Most updated termination date for the offboarding. This date is subject to change through the offboarding process even after it is finalized. */
   termination_date?: string | null | undefined;
@@ -8121,7 +8200,7 @@ export interface GetEmploymentFilesRequest {
   employment_id: string;
   /** Filter by file type (optional). Common values: `contract`, `document`, `tax_document`, `id`. */
   type?: string | undefined;
-  /** Filter by file sub_type (optional). For example `personal_id`, `w_9_form` or `employer_managed_document`. */
+  /** Filter by file sub_type (optional). For example `personal_id`, `w_9_form`, `w_8_ben_form` or `employer_managed_document`. */
   sub_type?: string | undefined;
   /** Starts fetching records after the given page */
   page?: number | undefined;
@@ -8472,6 +8551,8 @@ export interface EmploymentContractorRate {
   /** Rate type indicating billing frequency */
   type?: EmploymentContractorRateType | undefined;
 }
+/** Employment basic information. Its properties may vary depending on the country. When present, `login_email` indicates which address the employee logs in with: `"personal"` or `"work"`. */
+export type EmploymentBasicInformation = EmploymentBasicResponseBasicInformation;
 /** For the employment models `peo` and `global_payroll`, only [List employments](#operation/get_index_employment) and [Show employment](#operation/get_show_employment) operations are available. */
 export type EmploymentEmploymentModel = "global_payroll" | "peo" | "eor";
 /** The employee's bank accounts that are currently on file. A deleted bank account is not listed. */
@@ -8526,7 +8607,7 @@ export interface Employment {
   /** Whether the contractor has at least one active withdrawal method (the deposit method their invoices are paid out to). Only present for contractor employments. Use it to warn before creating an invoice schedule for a contractor who hasn't added one yet. */
   has_active_withdrawal_method?: boolean | undefined;
   /** Employment basic information. Its properties may vary depending on the country. When present, `login_email` indicates which address the employee logs in with: `"personal"` or `"work"`. */
-  basic_information?: unknown | undefined;
+  basic_information?: EmploymentBasicResponseBasicInformation | undefined;
   /** The employee's job title. May be null if not yet set. */
   job_title: string | null;
   /** The unique identifier (UUID) of the employment. */
@@ -9053,16 +9134,24 @@ export interface GetOnboardingEmploymentPreOnboardingRequirementsRequest {
 }
 /** Current status of this requirement for the given employment. */
 export type PreOnboardingRequirementStatus = "blocked" | "awaiting" | "finished" | "revised";
-/** Progress inside the requirement's own source, such as the right-to-work check; null for document and acknowledgement requirements. */
+/** Progress inside the requirement's own source, such as the right-to-work check or the customer's decision on the visa cost; null for document and acknowledgement requirements. */
 export type PreOnboardingRequirementSubStatus =
   | "not_started"
   | "waiting_on_hire"
   | "in_review"
   | "eligible"
-  | "not_eligible";
+  | "not_eligible"
+  | "not_needed"
+  | "awaiting_customer_approval"
+  | "approved"
+  | "cost_declined";
 /** The requirement type. */
-export type PreOnboardingRequirementType = "document" | "acknowledgement" | "right_to_work";
-/** A pre-onboarding requirement (document, acknowledgement or right to work) that must be fulfilled before an employee can be onboarded. */
+export type PreOnboardingRequirementType =
+  | "document"
+  | "acknowledgement"
+  | "right_to_work"
+  | "visa_cost_approval";
+/** A pre-onboarding requirement (document, acknowledgement, right to work or visa cost approval) that must be fulfilled before an employee can be onboarded. */
 export interface PreOnboardingRequirement {
   /** The requirement that must be fulfilled before this one becomes available (if any). */
   depends_on_requirement: PreOnboardingRequirement | null;
@@ -9077,7 +9166,7 @@ export interface PreOnboardingRequirement {
   slug: string;
   /** Current status of this requirement for the given employment. */
   status: PreOnboardingRequirementStatus | null;
-  /** Progress inside the requirement's own source, such as the right-to-work check; null for document and acknowledgement requirements. */
+  /** Progress inside the requirement's own source, such as the right-to-work check or the customer's decision on the visa cost; null for document and acknowledgement requirements. */
   sub_status: PreOnboardingRequirementSubStatus | null;
   /** Whether the requirement supports redlining (document requirements only). */
   supports_redlining: boolean | null;
@@ -11788,6 +11877,12 @@ export interface UpdateWebhookCallbackRequest {
   subscribed_events?: UpdateWebhookCallbackRequestSubscribedEventsList | undefined;
   url?: string | undefined;
 }
+export interface OAuth2ErrorResponse {
+  /** Error code defined by OAuth2 standards */
+  error: string;
+  /** Human readable description with additional information */
+  error_description?: string | undefined;
+}
 export interface BadRequestResponseCase0 {
   /** A human-readable error message describing what was wrong with the request. */
   message: string;
@@ -11992,15 +12087,15 @@ export type CreateAuthOauth2TokenError =
   | NotFound
   | UnprocessableEntity
   | RemoteOpError;
-/** Token Endpoint to exchange tokens in the Authorization Code, Assertion Flow, Client Credentials and Refresh Token flows. For backward compatibility, this endpoint returns `400` with `invalid_grant` in some cases where RFC 6749 would use `invalid_client` (invalid client credentials) or `unauthorized_client` (the integration is not allowed to use the grant type). Use `error_description` to tell these cases apart. ## Authentication This endpoint requires the following token type: - **Basic authentication** (`BasicAuth`) -- using the `CLIENT_ID` as login and the `CLIENT_SECRET` as password. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). */
+/** Token Endpoint to exchange tokens in the Authorization Code, Assertion Flow, Client Credentials and Refresh Token flows. If any login on the authorizing user's account is blocked, `authorization_code` exchange returns `400` with `invalid_grant`, and `refresh_token` grants return `400` with `invalid_refresh_token`. For backward compatibility, this endpoint returns `400` with `invalid_grant` in some cases where RFC 6749 would use `invalid_client` (invalid client credentials) or `unauthorized_client` (the integration is not allowed to use the grant type). Use `error_description` to tell these cases apart. ## Authentication This endpoint requires the following token type: - **Basic authentication** (`BasicAuth`) -- using the `CLIENT_ID` as login and the `CLIENT_SECRET` as password. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). */
 export const createAuthOauth2Token: API.OperationMethod<
   CreateAuthOauth2TokenRequest,
   CreateAuthOauth2TokenResponse,
   CreateAuthOauth2TokenError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10912, __c341, 0) as any as S.Schema<CreateAuthOauth2TokenRequest>,
-  output: __S(10913, __c341, 1) as any as S.Schema<CreateAuthOauth2TokenResponse>,
+  input: __S(10976, __c343, 0) as any as S.Schema<CreateAuthOauth2TokenRequest>,
+  output: __S(10977, __c343, 1) as any as S.Schema<CreateAuthOauth2TokenResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12021,8 +12116,8 @@ export const createBulkEmploymentJob: API.OperationMethod<
   CreateBulkEmploymentJobError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11522, __c360, 2) as any as S.Schema<CreateBulkEmploymentJobRequest>,
-  output: __S(11552, __c361, 0) as any as S.Schema<CreateBulkEmploymentJobResponse>,
+  input: __S(11586, __c362, 2) as any as S.Schema<CreateBulkEmploymentJobRequest>,
+  output: __S(11616, __c363, 0) as any as S.Schema<CreateBulkEmploymentJobResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12044,8 +12139,8 @@ export const createCompany: API.OperationMethod<
   CreateCompanyError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12096, __c378, 0) as any as S.Schema<CreateCompanyRequest>,
-  output: __S(12097, __c378, 1) as any as S.Schema<CompanyCreationResponse>,
+  input: __S(12160, __c380, 0) as any as S.Schema<CreateCompanyRequest>,
+  output: __S(12161, __c380, 1) as any as S.Schema<CompanyCreationResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12059,15 +12154,15 @@ export type CreateCompanyCreateTokenError =
   | NotFound
   | UnprocessableEntity
   | RemoteOpError;
-/** Create a new token for a company Creates new tokens for a given company, on behalf of the company owner. Only available to integrations that Remote has allowed to act on behalf of users. Other integrations get a 403. ## Authentication This endpoint requires the following token type: - **Client credentials access token** (`OAuth2ClientCredentials`) -- obtained through the Client Credentials flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). */
+/** Create a new token for a company Creates new tokens for a given company, on behalf of the company owner. Requests are rejected with `401 Unauthorized` if the company owner's user profile is inactive or any login on their account is blocked. Only available to integrations that Remote has allowed to act on behalf of users. Other integrations get a 403. ## Authentication This endpoint requires the following token type: - **Client credentials access token** (`OAuth2ClientCredentials`) -- obtained through the Client Credentials flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). */
 export const createCompanyCreateToken: API.OperationMethod<
   CreateCompanyCreateTokenRequest,
   CompanyTokenResponse,
   CreateCompanyCreateTokenError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12480, __c390, 0) as any as S.Schema<CreateCompanyCreateTokenRequest>,
-  output: __S(12481, __c390, 1) as any as S.Schema<CompanyTokenResponse>,
+  input: __S(12544, __c392, 0) as any as S.Schema<CreateCompanyCreateTokenRequest>,
+  output: __S(12545, __c392, 1) as any as S.Schema<CompanyTokenResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12084,8 +12179,8 @@ export const createCompanyDepartment: API.OperationMethod<
   CreateCompanyDepartmentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12896, __c403, 0) as any as S.Schema<CreateCompanyDepartmentRequest>,
-  output: __S(12897, __c403, 1) as any as S.Schema<CompanyDepartmentCreatedResponse>,
+  input: __S(12960, __c405, 0) as any as S.Schema<CreateCompanyDepartmentRequest>,
+  output: __S(12961, __c405, 1) as any as S.Schema<CompanyDepartmentCreatedResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12120,8 +12215,8 @@ export const createCompanyPricingPlan: API.OperationMethod<
   CreateCompanyPricingPlanError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<CreateCompanyPricingPlanRequest>,
-  output: __S(738, __c23, 2) as any as S.Schema<CreatePricingPlanResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<CreateCompanyPricingPlanRequest>,
+  output: __S(770, __c24, 2) as any as S.Schema<CreatePricingPlanResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12142,8 +12237,8 @@ export const createContractAmendment: API.OperationMethod<
   CreateContractAmendmentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<CreateContractAmendmentRequest>,
-  output: __S(1316, __c41, 4) as any as S.Schema<ContractAmendmentResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<CreateContractAmendmentRequest>,
+  output: __S(1348, __c42, 4) as any as S.Schema<ContractAmendmentResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12164,8 +12259,8 @@ export const createContractAmendmentsAutomatable: API.OperationMethod<
   CreateContractAmendmentsAutomatableError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<CreateContractAmendmentsAutomatableRequest>,
-  output: __S(1730, __c54, 2) as any as S.Schema<ContractAmendmentAutomatableResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<CreateContractAmendmentsAutomatableRequest>,
+  output: __S(1762, __c55, 2) as any as S.Schema<ContractAmendmentAutomatableResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12186,8 +12281,8 @@ export const createContractorInvoiceSchedule: API.OperationMethod<
   CreateContractorInvoiceScheduleError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2210, __c69, 2) as any as S.Schema<CreateContractorInvoiceScheduleRequest>,
-  output: __S(10408, __c325, 8) as any as S.Schema<BulkContractorInvoiceScheduleCreateResponse>,
+  input: __S(2242, __c70, 2) as any as S.Schema<CreateContractorInvoiceScheduleRequest>,
+  output: __S(10472, __c327, 8) as any as S.Schema<BulkContractorInvoiceScheduleCreateResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12208,8 +12303,8 @@ export const createContractorsEligibilityQuestionnaire: API.OperationMethod<
   CreateContractorsEligibilityQuestionnaireError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2625, __c82, 1) as any as S.Schema<CreateContractorsEligibilityQuestionnaireRequest>,
-  output: __S(2626, __c82, 2) as any as S.Schema<EligibilityQuestionnaireResponse>,
+  input: __S(2657, __c83, 1) as any as S.Schema<CreateContractorsEligibilityQuestionnaireRequest>,
+  output: __S(2658, __c83, 2) as any as S.Schema<EligibilityQuestionnaireResponse>,
   errors: [Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12231,8 +12326,8 @@ export const createContractorsEmploymentActivate: API.OperationMethod<
   CreateContractorsEmploymentActivateError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<CreateContractorsEmploymentActivateRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<CreateContractorsEmploymentActivateRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12253,11 +12348,11 @@ export const createContractorsEmploymentContractDocument: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3616,
-    __c113,
+    3648,
+    __c114,
     0,
   ) as any as S.Schema<CreateContractorsEmploymentContractDocumentRequest>,
-  output: __S(3650, __c114, 2) as any as S.Schema<CreateContractDocumentResponse>,
+  output: __S(3682, __c115, 2) as any as S.Schema<CreateContractDocumentResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12279,11 +12374,11 @@ export const createContractorsEmploymentContractDocumentSign: API.OperationMetho
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4032,
-    __c126,
+    4064,
+    __c127,
     0,
   ) as any as S.Schema<CreateContractorsEmploymentContractDocumentSignRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12306,11 +12401,11 @@ export const createContractorsEmploymentContractorCorSubscription: API.Operation
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4416,
-    __c138,
+    4448,
+    __c139,
     0,
   ) as any as S.Schema<CreateContractorsEmploymentContractorCorSubscriptionRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12331,11 +12426,11 @@ export const createContractorsEmploymentContractorPlusSubscription: API.Operatio
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4832,
-    __c151,
+    4864,
+    __c152,
     0,
   ) as any as S.Schema<CreateContractorsEmploymentContractorPlusSubscriptionRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12351,7 +12446,7 @@ export type CreateContractorsEmploymentCorTerminationRequestError =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Create a contractor of record (COR) termination request Initiates a termination request for a Contractor of Record employment. When a termination request is sent, a stop work order is issued and the contractor remains active until a final invoice is paid or waived. With a `termination_date` after today, the request is scheduled instead (status `scheduled`): the stop work order is issued on that date. Currently, only Contractor of Record employments can be terminated. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Create a contractor of record (COR) termination request Initiates a termination request for a Contractor of Record employment. When a termination request is sent, a stop work order is issued and the contractor remains active until a final invoice is paid or waived. With a `termination_date` after today, the request is scheduled instead (status `scheduled`): the stop work order is issued on that date. Currently, only Contractor of Record employments can be terminated. The user the token acts for must have one role that can end Contractor of Record engagements and covers the contractor, otherwise the request gets a 403. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const createContractorsEmploymentCorTerminationRequest: API.OperationMethod<
   CreateContractorsEmploymentCorTerminationRequestRequest,
   CorTerminationRequestCreatedResponse,
@@ -12359,11 +12454,11 @@ export const createContractorsEmploymentCorTerminationRequest: API.OperationMeth
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5248,
-    __c164,
+    5280,
+    __c165,
     0,
   ) as any as S.Schema<CreateContractorsEmploymentCorTerminationRequestRequest>,
-  output: __S(5250, __c164, 2) as any as S.Schema<CorTerminationRequestCreatedResponse>,
+  output: __S(5282, __c165, 2) as any as S.Schema<CorTerminationRequestCreatedResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12385,8 +12480,8 @@ export const createContractorsEmploymentDeactivate: API.OperationMethod<
   CreateContractorsEmploymentDeactivateError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<CreateContractorsEmploymentDeactivateRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(5696, __c178, 0) as any as S.Schema<CreateContractorsEmploymentDeactivateRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12408,8 +12503,8 @@ export const createContractorsEmploymentTimesheet: API.OperationMethod<
   CreateContractorsEmploymentTimesheetError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6018, __c188, 2) as any as S.Schema<CreateContractorsEmploymentTimesheetRequest>,
-  output: __S(6023, __c188, 7) as any as S.Schema<ContractorTimesheetResponse>,
+  input: __S(6050, __c189, 2) as any as S.Schema<CreateContractorsEmploymentTimesheetRequest>,
+  output: __S(6055, __c189, 7) as any as S.Schema<ContractorTimesheetResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12426,8 +12521,8 @@ export const createCostCalculatorEstimation: API.OperationMethod<
   CreateCostCalculatorEstimationError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6560, __c205, 0) as any as S.Schema<CreateCostCalculatorEstimationRequest>,
-  output: __S(6570, __c205, 10) as any as S.Schema<CostCalculatorEstimateResponse>,
+  input: __S(6592, __c206, 0) as any as S.Schema<CreateCostCalculatorEstimationRequest>,
+  output: __S(6602, __c206, 10) as any as S.Schema<CostCalculatorEstimateResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12444,8 +12539,8 @@ export const createCostCalculatorEstimationCsv: API.OperationMethod<
   CreateCostCalculatorEstimationCsvError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c223, 0) as any as S.Schema<CreateCostCalculatorEstimationCsvRequest>,
-  output: __S(7169, __c224, 1) as any as S.Schema<CostCalculatorEstimateCSVResponse>,
+  input: __S(7168, __c224, 0) as any as S.Schema<CreateCostCalculatorEstimationCsvRequest>,
+  output: __S(7201, __c225, 1) as any as S.Schema<CostCalculatorEstimateCSVResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12462,8 +12557,8 @@ export const createCostCalculatorEstimationPdf: API.OperationMethod<
   CreateCostCalculatorEstimationPdfError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<CreateCostCalculatorEstimationPdfRequest>,
-  output: __S(7169, __c224, 1) as any as S.Schema<CostCalculatorEstimatePDFResponse>,
+  input: __S(7648, __c239, 0) as any as S.Schema<CreateCostCalculatorEstimationPdfRequest>,
+  output: __S(7201, __c225, 1) as any as S.Schema<CostCalculatorEstimatePDFResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12484,8 +12579,8 @@ export const createCurrencyConverter: API.OperationMethod<
   CreateCurrencyConverterError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8000, __c250, 0) as any as S.Schema<CreateCurrencyConverterRequest>,
-  output: __S(8034, __c251, 2) as any as S.Schema<ConvertCurrencyResponse>,
+  input: __S(8032, __c251, 0) as any as S.Schema<CreateCurrencyConverterRequest>,
+  output: __S(8066, __c252, 2) as any as S.Schema<ConvertCurrencyResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12502,8 +12597,8 @@ export const createCurrencyConverterEffective: API.OperationMethod<
   CreateCurrencyConverterEffectiveError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8384, __c262, 0) as any as S.Schema<CreateCurrencyConverterEffectiveRequest>,
-  output: __S(8034, __c251, 2) as any as S.Schema<ConvertCurrencyResponse>,
+  input: __S(8416, __c263, 0) as any as S.Schema<CreateCurrencyConverterEffectiveRequest>,
+  output: __S(8066, __c252, 2) as any as S.Schema<ConvertCurrencyResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12520,8 +12615,8 @@ export const createCurrencyConverterRaw: API.OperationMethod<
   CreateCurrencyConverterRawError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8768, __c274, 0) as any as S.Schema<CreateCurrencyConverterRawRequest>,
-  output: __S(8034, __c251, 2) as any as S.Schema<ConvertCurrencyResponse>,
+  input: __S(8800, __c275, 0) as any as S.Schema<CreateCurrencyConverterRawRequest>,
+  output: __S(8066, __c252, 2) as any as S.Schema<ConvertCurrencyResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12538,8 +12633,8 @@ export const createCustomField: API.OperationMethod<
   CreateCustomFieldError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9120, __c285, 0) as any as S.Schema<CreateCustomFieldRequest>,
-  output: __S(9122, __c285, 2) as any as S.Schema<CreateEmploymentCustomFieldResponse>,
+  input: __S(9152, __c286, 0) as any as S.Schema<CreateCustomFieldRequest>,
+  output: __S(9154, __c286, 2) as any as S.Schema<CreateEmploymentCustomFieldResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12560,8 +12655,8 @@ export const createDirectOffboarding: API.OperationMethod<
   CreateDirectOffboardingError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9504, __c297, 0) as any as S.Schema<CreateDirectOffboardingRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DirectOffboardingResponse>,
+  input: __S(9536, __c298, 0) as any as S.Schema<CreateDirectOffboardingRequest>,
+  output: __S(9601, __c300, 1) as any as S.Schema<DirectOffboardingResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12578,8 +12673,8 @@ export const createDocument: API.OperationMethod<
   CreateDocumentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9792, __c306, 0) as any as S.Schema<CreateDocumentRequest>,
-  output: __S(9825, __c307, 1) as any as S.Schema<UploadFileResponse>,
+  input: __S(9824, __c307, 0) as any as S.Schema<CreateDocumentRequest>,
+  output: __S(9857, __c308, 1) as any as S.Schema<UploadFileResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12601,8 +12696,8 @@ export const createEmployeeDocument: API.OperationMethod<
   CreateEmployeeDocumentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9888, __c309, 0) as any as S.Schema<CreateEmployeeDocumentRequest>,
-  output: __S(9825, __c307, 1) as any as S.Schema<UploadFileResponse>,
+  input: __S(9920, __c310, 0) as any as S.Schema<CreateEmployeeDocumentRequest>,
+  output: __S(9857, __c308, 1) as any as S.Schema<UploadFileResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12623,8 +12718,8 @@ export const createEmployeeExpens: API.OperationMethod<
   CreateEmployeeExpensError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9920, __c310, 0) as any as S.Schema<CreateEmployeeExpensRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(9952, __c311, 0) as any as S.Schema<CreateEmployeeExpensRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12645,8 +12740,8 @@ export const createEmployeeTimeoff: API.OperationMethod<
   CreateEmployeeTimeoffError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10016, __c313, 0) as any as S.Schema<CreateEmployeeTimeoffRequest>,
-  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(10048, __c314, 0) as any as S.Schema<CreateEmployeeTimeoffRequest>,
+  output: __S(10113, __c316, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12667,8 +12762,8 @@ export const createEmployeeTimeoffCancel: API.OperationMethod<
   CreateEmployeeTimeoffCancelError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10144, __c317, 0) as any as S.Schema<CreateEmployeeTimeoffCancelRequest>,
-  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(10176, __c318, 0) as any as S.Schema<CreateEmployeeTimeoffCancelRequest>,
+  output: __S(10113, __c316, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12690,8 +12785,8 @@ export const createEmployment: API.OperationMethod<
   CreateEmploymentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10176, __c318, 0) as any as S.Schema<CreateEmploymentRequest>,
-  output: __S(10210, __c319, 2) as any as S.Schema<EmploymentCreationResponse>,
+  input: __S(10208, __c319, 0) as any as S.Schema<CreateEmploymentRequest>,
+  output: __S(10242, __c320, 2) as any as S.Schema<EmploymentCreationResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12711,8 +12806,8 @@ export const createEmploymentContractEligibility: API.OperationMethod<
   CreateEmploymentContractEligibilityError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10240, __c320, 0) as any as S.Schema<CreateEmploymentContractEligibilityRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(10304, __c322, 0) as any as S.Schema<CreateEmploymentContractEligibilityRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12733,8 +12828,8 @@ export const createEmploymentContractOrigin: API.OperationMethod<
   CreateEmploymentContractOriginError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10272, __c321, 0) as any as S.Schema<CreateEmploymentContractOriginRequest>,
-  output: __S(10273, __c321, 1) as any as S.Schema<ContractOriginResponse>,
+  input: __S(10336, __c323, 0) as any as S.Schema<CreateEmploymentContractOriginRequest>,
+  output: __S(10337, __c323, 1) as any as S.Schema<ContractOriginResponse>,
   errors: [BadRequest, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12755,8 +12850,8 @@ export const createEmploymentContractorInvoicesPreview: API.OperationMethod<
   CreateEmploymentContractorInvoicesPreviewError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10432, __c326, 0) as any as S.Schema<CreateEmploymentContractorInvoicesPreviewRequest>,
-  output: __S(10434, __c326, 2) as any as S.Schema<ContractorInvoicePreviewResponse>,
+  input: __S(10496, __c328, 0) as any as S.Schema<CreateEmploymentContractorInvoicesPreviewRequest>,
+  output: __S(10498, __c328, 2) as any as S.Schema<ContractorInvoicePreviewResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12779,8 +12874,8 @@ export const createEmploymentEngagementAgreementDetail: API.OperationMethod<
   CreateEmploymentEngagementAgreementDetailError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10464, __c327, 0) as any as S.Schema<CreateEmploymentEngagementAgreementDetailRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(10528, __c329, 0) as any as S.Schema<CreateEmploymentEngagementAgreementDetailRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12804,11 +12899,11 @@ export const createEmploymentEngagementAgreementDetail2: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10496,
-    __c328,
+    10560,
+    __c330,
     0,
   ) as any as S.Schema<CreateEmploymentEngagementAgreementDetailRequest2>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12830,8 +12925,8 @@ export const createEmploymentInvite: API.OperationMethod<
   CreateEmploymentInviteError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10528, __c329, 0) as any as S.Schema<CreateEmploymentInviteRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(10592, __c331, 0) as any as S.Schema<CreateEmploymentInviteRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12853,8 +12948,8 @@ export const createEmploymentJobTitleEligibilityCheck: API.OperationMethod<
   CreateEmploymentJobTitleEligibilityCheckError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10560, __c330, 0) as any as S.Schema<CreateEmploymentJobTitleEligibilityCheckRequest>,
-  output: __S(10594, __c331, 2) as any as S.Schema<JobTitleEligibilityCheckResponse>,
+  input: __S(10624, __c332, 0) as any as S.Schema<CreateEmploymentJobTitleEligibilityCheckRequest>,
+  output: __S(10658, __c333, 2) as any as S.Schema<JobTitleEligibilityCheckResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12876,8 +12971,8 @@ export const createEmploymentPerDiemExpenseDailyLimit: API.OperationMethod<
   CreateEmploymentPerDiemExpenseDailyLimitError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10626, __c332, 2) as any as S.Schema<CreateEmploymentPerDiemExpenseDailyLimitRequest>,
-  output: __S(10630, __c332, 6) as any as S.Schema<PerDiemExpenseDailyLimitsResponse>,
+  input: __S(10690, __c334, 2) as any as S.Schema<CreateEmploymentPerDiemExpenseDailyLimitRequest>,
+  output: __S(10694, __c334, 6) as any as S.Schema<PerDiemExpenseDailyLimitsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12894,8 +12989,8 @@ export const createExpens: API.OperationMethod<
   CreateExpensError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10691, __c334, 3) as any as S.Schema<CreateExpensRequest>,
-  output: __S(10721, __c335, 1) as any as S.Schema<ExpenseResponse>,
+  input: __S(10755, __c336, 3) as any as S.Schema<CreateExpensRequest>,
+  output: __S(10785, __c337, 1) as any as S.Schema<ExpenseResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12912,8 +13007,8 @@ export const createIdentityVerificationDecline: API.OperationMethod<
   CreateIdentityVerificationDeclineError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10752, __c336, 0) as any as S.Schema<CreateIdentityVerificationDeclineRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(10816, __c338, 0) as any as S.Schema<CreateIdentityVerificationDeclineRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12930,8 +13025,8 @@ export const createIdentityVerificationVerify: API.OperationMethod<
   CreateIdentityVerificationVerifyError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10784, __c337, 0) as any as S.Schema<CreateIdentityVerificationVerifyRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(10848, __c339, 0) as any as S.Schema<CreateIdentityVerificationVerifyRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12948,8 +13043,8 @@ export const createIncentive: API.OperationMethod<
   CreateIncentiveError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10816, __c338, 0) as any as S.Schema<CreateIncentiveRequest>,
-  output: __S(10849, __c339, 1) as any as S.Schema<IncentiveResponse>,
+  input: __S(10880, __c340, 0) as any as S.Schema<CreateIncentiveRequest>,
+  output: __S(10913, __c341, 1) as any as S.Schema<IncentiveResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12970,8 +13065,8 @@ export const createIncentivesRecurring: API.OperationMethod<
   CreateIncentivesRecurringError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10944, __c342, 0) as any as S.Schema<CreateIncentivesRecurringRequest>,
-  output: __S(10946, __c342, 2) as any as S.Schema<RecurringIncentiveResponse>,
+  input: __S(11008, __c344, 0) as any as S.Schema<CreateIncentivesRecurringRequest>,
+  output: __S(11010, __c344, 2) as any as S.Schema<RecurringIncentiveResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12992,8 +13087,8 @@ export const createJobTitleScreening: API.OperationMethod<
   CreateJobTitleScreeningError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11010, __c344, 2) as any as S.Schema<CreateJobTitleScreeningRequest>,
-  output: __S(11552, __c361, 0) as any as S.Schema<CreateJobTitleScreeningResponse>,
+  input: __S(11074, __c346, 2) as any as S.Schema<CreateJobTitleScreeningRequest>,
+  output: __S(11616, __c363, 0) as any as S.Schema<CreateJobTitleScreeningResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13010,8 +13105,8 @@ export const createMagicLink: API.OperationMethod<
   CreateMagicLinkError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11040, __c345, 0) as any as S.Schema<CreateMagicLinkRequest>,
-  output: __S(11042, __c345, 2) as any as S.Schema<MagicLinkResponse>,
+  input: __S(11104, __c347, 0) as any as S.Schema<CreateMagicLinkRequest>,
+  output: __S(11106, __c347, 2) as any as S.Schema<MagicLinkResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13033,8 +13128,8 @@ export const createOffboarding: API.OperationMethod<
   CreateOffboardingError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11074, __c346, 2) as any as S.Schema<CreateOffboardingRequest>,
-  output: __S(11105, __c347, 1) as any as S.Schema<OffboardingResponse>,
+  input: __S(11138, __c348, 2) as any as S.Schema<CreateOffboardingRequest>,
+  output: __S(11169, __c349, 1) as any as S.Schema<OffboardingResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13057,11 +13152,11 @@ export const createOnboardingEmploymentPreOnboardingDocumentSign: API.OperationM
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11168,
-    __c349,
+    11232,
+    __c351,
     0,
   ) as any as S.Schema<CreateOnboardingEmploymentPreOnboardingDocumentSignRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13083,11 +13178,11 @@ export const createOnboardingEmploymentPreOnboardingRequirementAcknowledge: API.
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11200,
-    __c350,
+    11264,
+    __c352,
     0,
   ) as any as S.Schema<CreateOnboardingEmploymentPreOnboardingRequirementAcknowledgeRequest>,
-  output: __S(11202, __c350, 2) as any as S.Schema<CreatePreOnboardingAcknowledgementResponse>,
+  output: __S(11266, __c352, 2) as any as S.Schema<CreatePreOnboardingAcknowledgementResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13109,11 +13204,11 @@ export const createOnboardingEmploymentPreOnboardingRequirementDocument: API.Ope
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11264,
-    __c352,
+    11328,
+    __c354,
     0,
   ) as any as S.Schema<CreateOnboardingEmploymentPreOnboardingRequirementDocumentRequest>,
-  output: __S(11266, __c352, 2) as any as S.Schema<CreatePreOnboardingDocumentResponse>,
+  output: __S(11330, __c354, 2) as any as S.Schema<CreatePreOnboardingDocumentResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13135,8 +13230,8 @@ export const createPayItemsBulk: API.OperationMethod<
   CreatePayItemsBulkError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11298, __c353, 2) as any as S.Schema<CreatePayItemsBulkRequest>,
-  output: __S(11304, __c353, 8) as any as S.Schema<BulkCreatePayItemsResponse>,
+  input: __S(11362, __c355, 2) as any as S.Schema<CreatePayItemsBulkRequest>,
+  output: __S(11368, __c355, 8) as any as S.Schema<BulkCreatePayItemsResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13153,8 +13248,8 @@ export const createPayrollRunGlReport: API.OperationMethod<
   CreatePayrollRunGlReportError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11392, __c356, 0) as any as S.Schema<CreatePayrollRunGlReportRequest>,
-  output: __S(11426, __c357, 2) as any as S.Schema<GLReportResponse>,
+  input: __S(11456, __c358, 0) as any as S.Schema<CreatePayrollRunGlReportRequest>,
+  output: __S(11490, __c359, 2) as any as S.Schema<GLReportResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13171,8 +13266,8 @@ export const createProbationCompletionLetter: API.OperationMethod<
   CreateProbationCompletionLetterError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11456, __c358, 0) as any as S.Schema<CreateProbationCompletionLetterRequest>,
-  output: __S(11490, __c359, 2) as any as S.Schema<ProbationCompletionLetterResponse>,
+  input: __S(11520, __c360, 0) as any as S.Schema<CreateProbationCompletionLetterRequest>,
+  output: __S(11554, __c361, 2) as any as S.Schema<ProbationCompletionLetterResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13193,8 +13288,8 @@ export const createProbationExtension: API.OperationMethod<
   CreateProbationExtensionError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11584, __c362, 0) as any as S.Schema<CreateProbationExtensionRequest>,
-  output: __S(11618, __c363, 2) as any as S.Schema<ProbationExtensionResponse>,
+  input: __S(11648, __c364, 0) as any as S.Schema<CreateProbationExtensionRequest>,
+  output: __S(11682, __c365, 2) as any as S.Schema<ProbationExtensionResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13211,8 +13306,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11648, __c364, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(11713, __c366, 1) as any as S.Schema<ProjectResponse>,
+  input: __S(11712, __c366, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(11777, __c368, 1) as any as S.Schema<ProjectResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13229,8 +13324,8 @@ export const createRiskReserve: API.OperationMethod<
   CreateRiskReserveError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11744, __c367, 0) as any as S.Schema<CreateRiskReserveRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(11808, __c369, 0) as any as S.Schema<CreateRiskReserveRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13250,10 +13345,10 @@ export const createSandboxBenefitRenewalRequest: API.OperationMethod<
   CreateSandboxBenefitRenewalRequestError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11776, __c368, 0) as any as S.Schema<CreateSandboxBenefitRenewalRequestRequest>,
+  input: __S(11840, __c370, 0) as any as S.Schema<CreateSandboxBenefitRenewalRequestRequest>,
   output: __S(
-    11809,
-    __c369,
+    11873,
+    __c371,
     1,
   ) as any as S.Schema<BenefitRenewalRequestsCreateBenefitRenewalRequestResponse>,
   errors: [BadRequest, UnprocessableEntity],
@@ -13277,11 +13372,11 @@ export const createSandboxCompanyBypassEligibilityCheck: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11872,
-    __c371,
+    11936,
+    __c373,
     0,
   ) as any as S.Schema<CreateSandboxCompanyBypassEligibilityCheckRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13302,8 +13397,8 @@ export const createSandboxCompanyLegalEntity: API.OperationMethod<
   CreateSandboxCompanyLegalEntityError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11904, __c372, 0) as any as S.Schema<CreateSandboxCompanyLegalEntityRequest>,
-  output: __S(11906, __c372, 2) as any as S.Schema<CreateSandboxCompanyLegalEntityResponse>,
+  input: __S(11968, __c374, 0) as any as S.Schema<CreateSandboxCompanyLegalEntityRequest>,
+  output: __S(11970, __c374, 2) as any as S.Schema<CreateSandboxCompanyLegalEntityResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13325,11 +13420,11 @@ export const createSandboxCompanyLegalEntityActivateGlobalPayroll: API.Operation
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11936,
-    __c373,
+    12000,
+    __c375,
     0,
   ) as any as S.Schema<CreateSandboxCompanyLegalEntityActivateGlobalPayrollRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13351,11 +13446,11 @@ export const createSandboxCompanyLegalEntitySetCreditRiskStatus: API.OperationMe
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11968,
-    __c374,
+    12032,
+    __c376,
     0,
   ) as any as S.Schema<CreateSandboxCompanyLegalEntitySetCreditRiskStatusRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13378,11 +13473,11 @@ export const createSandboxContractorInvoicesInitiatePayment: API.OperationMethod
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12000,
-    __c375,
+    12064,
+    __c377,
     0,
   ) as any as S.Schema<CreateSandboxContractorInvoicesInitiatePaymentRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13403,8 +13498,8 @@ export const createSandboxContractorsEmploymentRate: API.OperationMethod<
   CreateSandboxContractorsEmploymentRateError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12033, __c376, 1) as any as S.Schema<CreateSandboxContractorsEmploymentRateRequest>,
-  output: __S(12034, __c376, 2) as any as S.Schema<SandboxContractorRateResponse>,
+  input: __S(12097, __c378, 1) as any as S.Schema<CreateSandboxContractorsEmploymentRateRequest>,
+  output: __S(12098, __c378, 2) as any as S.Schema<SandboxContractorRateResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13425,8 +13520,8 @@ export const createSandboxEmployment: API.OperationMethod<
   CreateSandboxEmploymentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12128, __c379, 0) as any as S.Schema<CreateSandboxEmploymentRequest>,
-  output: __S(10210, __c319, 2) as any as S.Schema<EmploymentCreationResponse>,
+  input: __S(12192, __c381, 0) as any as S.Schema<CreateSandboxEmploymentRequest>,
+  output: __S(10242, __c320, 2) as any as S.Schema<EmploymentCreationResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13448,11 +13543,11 @@ export const createSandboxEmploymentJobTitleEligibilityCheck: API.OperationMetho
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12160,
-    __c380,
+    12224,
+    __c382,
     0,
   ) as any as S.Schema<CreateSandboxEmploymentJobTitleEligibilityCheckRequest>,
-  output: __S(10594, __c331, 2) as any as S.Schema<JobTitleEligibilityCheckResponse>,
+  output: __S(10658, __c333, 2) as any as S.Schema<JobTitleEligibilityCheckResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13474,11 +13569,11 @@ export const createSandboxEmploymentJobTitleReviewApprove: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12192,
-    __c381,
+    12256,
+    __c383,
     0,
   ) as any as S.Schema<CreateSandboxEmploymentJobTitleReviewApproveRequest>,
-  output: __S(12226, __c382, 2) as any as S.Schema<JobTitleReviewDecisionResponse>,
+  output: __S(12290, __c384, 2) as any as S.Schema<JobTitleReviewDecisionResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13500,11 +13595,11 @@ export const createSandboxEmploymentJobTitleReviewReject: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12256,
-    __c383,
+    12320,
+    __c385,
     0,
   ) as any as S.Schema<CreateSandboxEmploymentJobTitleReviewRejectRequest>,
-  output: __S(12226, __c382, 2) as any as S.Schema<JobTitleReviewDecisionResponse>,
+  output: __S(12290, __c384, 2) as any as S.Schema<JobTitleReviewDecisionResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13524,8 +13619,8 @@ export const createSandboxWebhookCallbacksTrigger: API.OperationMethod<
   CreateSandboxWebhookCallbacksTriggerError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12288, __c384, 0) as any as S.Schema<CreateSandboxWebhookCallbacksTriggerRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(12352, __c386, 0) as any as S.Schema<CreateSandboxWebhookCallbacksTriggerRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13542,8 +13637,8 @@ export const createSdkTelemetryError: API.OperationMethod<
   CreateSdkTelemetryErrorError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12322, __c385, 2) as any as S.Schema<CreateSdkTelemetryErrorRequest>,
-  output: __S(11552, __c361, 0) as any as S.Schema<CreateSdkTelemetryErrorResponse>,
+  input: __S(12386, __c387, 2) as any as S.Schema<CreateSdkTelemetryErrorRequest>,
+  output: __S(11616, __c363, 0) as any as S.Schema<CreateSdkTelemetryErrorResponse>,
   errors: [BadRequest],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13565,8 +13660,8 @@ export const createSsoConfiguration: API.OperationMethod<
   CreateSsoConfigurationError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12352, __c386, 0) as any as S.Schema<CreateSsoConfigurationRequest>,
-  output: __S(12354, __c386, 2) as any as S.Schema<CreateSSOConfigurationResponse>,
+  input: __S(12416, __c388, 0) as any as S.Schema<CreateSsoConfigurationRequest>,
+  output: __S(12418, __c388, 2) as any as S.Schema<CreateSSOConfigurationResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13583,8 +13678,8 @@ export const createTimeoff: API.OperationMethod<
   CreateTimeoffError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12384, __c387, 0) as any as S.Schema<CreateTimeoffRequest>,
-  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(12448, __c389, 0) as any as S.Schema<CreateTimeoffRequest>,
+  output: __S(10113, __c316, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13601,8 +13696,8 @@ export const createTimeoffApprove: API.OperationMethod<
   CreateTimeoffApproveError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12416, __c388, 0) as any as S.Schema<CreateTimeoffApproveRequest>,
-  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(12480, __c390, 0) as any as S.Schema<CreateTimeoffApproveRequest>,
+  output: __S(10113, __c316, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13619,8 +13714,8 @@ export const createTimeoffCancel: API.OperationMethod<
   CreateTimeoffCancelError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12448, __c389, 0) as any as S.Schema<CreateTimeoffCancelRequest>,
-  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(12512, __c391, 0) as any as S.Schema<CreateTimeoffCancelRequest>,
+  output: __S(10113, __c316, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13637,8 +13732,8 @@ export const createTimeoffCancelRequestApprove: API.OperationMethod<
   CreateTimeoffCancelRequestApproveError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12512, __c391, 0) as any as S.Schema<CreateTimeoffCancelRequestApproveRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(12576, __c393, 0) as any as S.Schema<CreateTimeoffCancelRequestApproveRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13659,8 +13754,8 @@ export const createTimeoffCancelRequestDecline: API.OperationMethod<
   CreateTimeoffCancelRequestDeclineError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12544, __c392, 0) as any as S.Schema<CreateTimeoffCancelRequestDeclineRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(12608, __c394, 0) as any as S.Schema<CreateTimeoffCancelRequestDeclineRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13677,8 +13772,8 @@ export const createTimeoffDecline: API.OperationMethod<
   CreateTimeoffDeclineError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12576, __c393, 0) as any as S.Schema<CreateTimeoffDeclineRequest>,
-  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(12640, __c395, 0) as any as S.Schema<CreateTimeoffDeclineRequest>,
+  output: __S(10113, __c316, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13699,8 +13794,8 @@ export const createTimesheetApprove: API.OperationMethod<
   CreateTimesheetApproveError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12608, __c394, 0) as any as S.Schema<CreateTimesheetApproveRequest>,
-  output: __S(12611, __c394, 3) as any as S.Schema<MinimalTimesheetResponse>,
+  input: __S(12672, __c396, 0) as any as S.Schema<CreateTimesheetApproveRequest>,
+  output: __S(12675, __c396, 3) as any as S.Schema<MinimalTimesheetResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13717,8 +13812,8 @@ export const createTimesheetSendBack: API.OperationMethod<
   CreateTimesheetSendBackError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12640, __c395, 0) as any as S.Schema<CreateTimesheetSendBackRequest>,
-  output: __S(12643, __c395, 3) as any as S.Schema<SentBackTimesheetResponse>,
+  input: __S(12704, __c397, 0) as any as S.Schema<CreateTimesheetSendBackRequest>,
+  output: __S(12707, __c397, 3) as any as S.Schema<SentBackTimesheetResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13735,8 +13830,8 @@ export const createWebhookCallback: API.OperationMethod<
   CreateWebhookCallbackError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12672, __c396, 0) as any as S.Schema<CreateWebhookCallbackRequest>,
-  output: __S(12737, __c398, 1) as any as S.Schema<WebhookCallbackResponse>,
+  input: __S(12736, __c398, 0) as any as S.Schema<CreateWebhookCallbackRequest>,
+  output: __S(12801, __c400, 1) as any as S.Schema<WebhookCallbackResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13753,8 +13848,8 @@ export const createWebhookEventsReplay: API.OperationMethod<
   CreateWebhookEventsReplayError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12768, __c399, 0) as any as S.Schema<CreateWebhookEventsReplayRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(12832, __c401, 0) as any as S.Schema<CreateWebhookEventsReplayRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13771,8 +13866,8 @@ export const deleteCompanyManager: API.OperationMethod<
   DeleteCompanyManagerError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12800, __c400, 0) as any as S.Schema<DeleteCompanyManagerRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(12864, __c402, 0) as any as S.Schema<DeleteCompanyManagerRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13794,13 +13889,13 @@ export const deleteContractorsEmploymentContractorCorSubscription: API.Operation
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12832,
-    __c401,
+    12896,
+    __c403,
     0,
   ) as any as S.Schema<DeleteContractorsEmploymentContractorCorSubscriptionRequest>,
   output: __S(
-    11552,
-    __c361,
+    11616,
+    __c363,
     0,
   ) as any as S.Schema<DeleteContractorsEmploymentContractorCorSubscriptionResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
@@ -13823,8 +13918,8 @@ export const deleteDirectOffboarding: API.OperationMethod<
   DeleteDirectOffboardingError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12864, __c402, 0) as any as S.Schema<DeleteDirectOffboardingRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DirectOffboardingResponse>,
+  input: __S(12928, __c404, 0) as any as S.Schema<DeleteDirectOffboardingRequest>,
+  output: __S(9601, __c300, 1) as any as S.Schema<DirectOffboardingResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13846,8 +13941,8 @@ export const deleteIncentive: API.OperationMethod<
   DeleteIncentiveError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12960, __c405, 0) as any as S.Schema<DeleteIncentiveRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(13024, __c407, 0) as any as S.Schema<DeleteIncentiveRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13868,8 +13963,8 @@ export const deleteIncentivesRecurring: API.OperationMethod<
   DeleteIncentivesRecurringError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12992, __c406, 0) as any as S.Schema<DeleteIncentivesRecurringRequest>,
-  output: __S(12994, __c406, 2) as any as S.Schema<DeleteRecurringIncentiveResponse>,
+  input: __S(13056, __c408, 0) as any as S.Schema<DeleteIncentivesRecurringRequest>,
+  output: __S(13058, __c408, 2) as any as S.Schema<DeleteRecurringIncentiveResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13891,11 +13986,11 @@ export const deleteOnboardingEmploymentPreOnboardingRequirementAcknowledge: API.
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    13056,
-    __c408,
+    13120,
+    __c410,
     0,
   ) as any as S.Schema<DeleteOnboardingEmploymentPreOnboardingRequirementAcknowledgeRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13917,8 +14012,8 @@ export const deletePayItem: API.OperationMethod<
   DeletePayItemError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13088, __c409, 0) as any as S.Schema<DeletePayItemRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(13152, __c411, 0) as any as S.Schema<DeletePayItemRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13939,8 +14034,8 @@ export const deleteSandboxEmployment: API.OperationMethod<
   DeleteSandboxEmploymentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13120, __c410, 0) as any as S.Schema<DeleteSandboxEmploymentRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(13184, __c412, 0) as any as S.Schema<DeleteSandboxEmploymentRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13957,8 +14052,8 @@ export const deleteWebhookCallback: API.OperationMethod<
   DeleteWebhookCallbackError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13152, __c411, 0) as any as S.Schema<DeleteWebhookCallbackRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(13216, __c413, 0) as any as S.Schema<DeleteWebhookCallbackRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13975,8 +14070,8 @@ export const getBenefitOffers: API.OperationMethod<
   GetBenefitOffersError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13184, __c412, 0) as any as S.Schema<GetBenefitOffersRequest>,
-  output: __S(13194, __c412, 10) as any as S.Schema<BenefitOfferByEmploymentResponse>,
+  input: __S(13248, __c414, 0) as any as S.Schema<GetBenefitOffersRequest>,
+  output: __S(13258, __c414, 10) as any as S.Schema<BenefitOfferByEmploymentResponse>,
   errors: [NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13993,8 +14088,8 @@ export const getBenefitOffersCountrySummaries: API.OperationMethod<
   GetBenefitOffersCountrySummariesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13312, __c416, 0) as any as S.Schema<GetBenefitOffersCountrySummariesRequest>,
-  output: __S(13321, __c416, 9) as any as S.Schema<CountrySummariesResponse>,
+  input: __S(13376, __c418, 0) as any as S.Schema<GetBenefitOffersCountrySummariesRequest>,
+  output: __S(13385, __c418, 9) as any as S.Schema<CountrySummariesResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14011,10 +14106,10 @@ export const getBenefitRenewalRequest: API.OperationMethod<
   GetBenefitRenewalRequestError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13344, __c417, 0) as any as S.Schema<GetBenefitRenewalRequestRequest>,
+  input: __S(13408, __c419, 0) as any as S.Schema<GetBenefitRenewalRequestRequest>,
   output: __S(
-    11809,
-    __c369,
+    11873,
+    __c371,
     1,
   ) as any as S.Schema<BenefitRenewalRequestsBenefitRenewalRequestResponse>,
   errors: [NotFound, UnprocessableEntity],
@@ -14037,10 +14132,10 @@ export const getBenefitRenewalRequests: API.OperationMethod<
   GetBenefitRenewalRequestsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13376, __c418, 0) as any as S.Schema<GetBenefitRenewalRequestsRequest>,
+  input: __S(13440, __c420, 0) as any as S.Schema<GetBenefitRenewalRequestsRequest>,
   output: __S(
-    13379,
-    __c418,
+    13443,
+    __c420,
     3,
   ) as any as S.Schema<BenefitRenewalRequestsListBenefitRenewalRequestResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
@@ -14074,7 +14169,7 @@ export const getBenefitRenewalRequestSchema: API.OperationMethod<
 }));
 
 export type GetBillingDocumentError = BadRequest | NotFound | UnprocessableEntity | RemoteOpError;
-/** Show Billing Document. Requires a token issued via the authorization_code grant (company_manager role) -- not usable with a client_credentials (integration) token. Shows a billing document details. Please contact api-support@remote.com to request access to this endpoint. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
+/** Show Billing Document. Requires a token issued via the authorization_code grant (company_manager role) -- not usable with a client_credentials (integration) token. Shows a billing document details. A company manager whose role is limited to assigned billing legal entities only sees documents billed to those entities; any other document returns 404. Please contact api-support@remote.com to request access to this endpoint. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
 export const getBillingDocument: API.OperationMethod<
   GetBillingDocumentRequest,
   BillingDocumentResponse,
@@ -14096,7 +14191,7 @@ export type GetBillingDocumentBreakdownError =
   | NotFound
   | UnprocessableEntity
   | RemoteOpError;
-/** Get Billing Document Breakdown. Requires a token issued via the authorization_code grant (company_manager role) -- not usable with a client_credentials (integration) token. Get billing document breakdown ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
+/** Get Billing Document Breakdown. Requires a token issued via the authorization_code grant (company_manager role) -- not usable with a client_credentials (integration) token. Get billing document breakdown. A company manager whose role is limited to assigned billing legal entities only sees documents billed to those entities; any other document returns 404. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
 export const getBillingDocumentBreakdown: API.OperationMethod<
   GetBillingDocumentBreakdownRequest,
   BillingDocumentBreakdownResponse,
@@ -14114,7 +14209,7 @@ export const getBillingDocumentBreakdown: API.OperationMethod<
 }));
 
 export type GetBillingDocumentPdfError = NotFound | UnprocessableEntity | RemoteOpError;
-/** Download a billing document PDF Downloads a billing document PDF ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
+/** Download a billing document PDF Downloads a billing document PDF. A company manager whose role is limited to assigned billing legal entities only sees documents billed to those entities; any other document returns 404. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
 export const getBillingDocumentPdf: API.OperationMethod<
   GetBillingDocumentPdfRequest,
   GetBillingDocumentPdfResponse,
@@ -14122,7 +14217,7 @@ export const getBillingDocumentPdf: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<GetBillingDocumentPdfRequest>,
-  output: __S(11552, __c361, 0) as any as S.Schema<GetBillingDocumentPdfResponse>,
+  output: __S(11616, __c363, 0) as any as S.Schema<GetBillingDocumentPdfResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14158,7 +14253,7 @@ export const getBulkEmploymentJob: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<GetBulkEmploymentJobRequest>,
-  output: __S(458, __c14, 10) as any as S.Schema<BulkEmploymentImportJobResponse>,
+  output: __S(462, __c14, 14) as any as S.Schema<BulkEmploymentImportJobResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14176,7 +14271,7 @@ export const getBulkEmploymentJobRows: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<GetBulkEmploymentJobRowsRequest>,
-  output: __S(510, __c15, 30) as any as S.Schema<ImportJobRowsResponse>,
+  output: __S(513, __c16, 1) as any as S.Schema<ImportJobRowsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14193,8 +14288,8 @@ export const getCompanies: API.OperationMethod<
   GetCompaniesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<GetCompaniesRequest>,
-  output: __S(578, __c18, 2) as any as S.Schema<CompaniesResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<GetCompaniesRequest>,
+  output: __S(610, __c19, 2) as any as S.Schema<CompaniesResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14211,7 +14306,7 @@ export const getCompaniesSchema: API.OperationMethod<
   GetCompaniesSchemaError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetCompaniesSchemaRequest>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetCompaniesSchemaRequest>,
   output: __S(288, __c9, 0) as any as S.Schema<CompanyFormResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -14229,8 +14324,8 @@ export const getCompany: API.OperationMethod<
   GetCompanyError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetCompanyRequest>,
-  output: __S(705, __c22, 1) as any as S.Schema<CompanyResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetCompanyRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<CompanyResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14247,8 +14342,8 @@ export const getCompanyActions: API.OperationMethod<
   GetCompanyActionsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetCompanyActionsRequest>,
-  output: __S(900, __c28, 4) as any as S.Schema<CompanyActionsResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<GetCompanyActionsRequest>,
+  output: __S(932, __c29, 4) as any as S.Schema<CompanyActionsResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14265,8 +14360,8 @@ export const getCompanyComplianceProfile: API.OperationMethod<
   GetCompanyComplianceProfileError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<GetCompanyComplianceProfileRequest>,
-  output: __S(931, __c29, 3) as any as S.Schema<CompanyComplianceProfileResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetCompanyComplianceProfileRequest>,
+  output: __S(963, __c30, 3) as any as S.Schema<CompanyComplianceProfileResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14287,8 +14382,8 @@ export const getCompanyCostCenterAllocations: API.OperationMethod<
   GetCompanyCostCenterAllocationsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<GetCompanyCostCenterAllocationsRequest>,
-  output: __S(964, __c30, 4) as any as S.Schema<ListCompanyCostCenterAllocationsResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetCompanyCostCenterAllocationsRequest>,
+  output: __S(996, __c31, 4) as any as S.Schema<ListCompanyCostCenterAllocationsResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14305,8 +14400,8 @@ export const getCompanyCurrencies: API.OperationMethod<
   GetCompanyCurrenciesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<GetCompanyCurrenciesRequest>,
-  output: __S(1028, __c32, 4) as any as S.Schema<CompanyCurrenciesResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<GetCompanyCurrenciesRequest>,
+  output: __S(1060, __c33, 4) as any as S.Schema<CompanyCurrenciesResponse>,
   errors: [NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14323,8 +14418,8 @@ export const getCompanyDepartments: API.OperationMethod<
   GetCompanyDepartmentsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<GetCompanyDepartmentsRequest>,
-  output: __S(1059, __c33, 3) as any as S.Schema<ListCompanyDepartmentsPaginatedResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<GetCompanyDepartmentsRequest>,
+  output: __S(1091, __c34, 3) as any as S.Schema<ListCompanyDepartmentsPaginatedResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14345,11 +14440,11 @@ export const getCompanyEmploymentOnboardingReservesStatus: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1088,
-    __c34,
+    1120,
+    __c35,
     0,
   ) as any as S.Schema<GetCompanyEmploymentOnboardingReservesStatusRequest>,
-  output: __S(1090, __c34, 2) as any as S.Schema<OnboardingReservesStatusResponse>,
+  output: __S(1122, __c35, 2) as any as S.Schema<OnboardingReservesStatusResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14366,8 +14461,8 @@ export const getCompanyLegalEntities: API.OperationMethod<
   GetCompanyLegalEntitiesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<GetCompanyLegalEntitiesRequest>,
-  output: __S(1124, __c35, 4) as any as S.Schema<ListCompanyLegalEntitiesResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<GetCompanyLegalEntitiesRequest>,
+  output: __S(1156, __c36, 4) as any as S.Schema<ListCompanyLegalEntitiesResponse>,
   errors: [NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14384,10 +14479,10 @@ export const getCompanyLegalEntityAdministrativeDetails: API.OperationMethod<
   GetCompanyLegalEntityAdministrativeDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<GetCompanyLegalEntityAdministrativeDetailsRequest>,
+  input: __S(1184, __c37, 0) as any as S.Schema<GetCompanyLegalEntityAdministrativeDetailsRequest>,
   output: __S(
-    1195,
-    __c37,
+    1227,
+    __c38,
     11,
   ) as any as S.Schema<GetCompanyLegalEntityAdministrativeDetailsResponse>,
   errors: [NotFound],
@@ -14406,8 +14501,8 @@ export const getCompanyLegalEntityContractorEligibility: API.OperationMethod<
   GetCompanyLegalEntityContractorEligibilityError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<GetCompanyLegalEntityContractorEligibilityRequest>,
-  output: __S(1220, __c38, 4) as any as S.Schema<ContractorEligibilityResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<GetCompanyLegalEntityContractorEligibilityRequest>,
+  output: __S(1252, __c39, 4) as any as S.Schema<ContractorEligibilityResponse>,
   errors: [NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14424,8 +14519,8 @@ export const getCompanyLegalEntityPayCodes: API.OperationMethod<
   GetCompanyLegalEntityPayCodesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<GetCompanyLegalEntityPayCodesRequest>,
-  output: __S(1253, __c39, 5) as any as S.Schema<ListPayCodesResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GetCompanyLegalEntityPayCodesRequest>,
+  output: __S(1285, __c40, 5) as any as S.Schema<ListPayCodesResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14442,8 +14537,8 @@ export const getCompanyManager: API.OperationMethod<
   GetCompanyManagerError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<GetCompanyManagerRequest>,
-  output: __S(1376, __c43, 0) as any as S.Schema<CompanyManagerResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<GetCompanyManagerRequest>,
+  output: __S(1408, __c44, 0) as any as S.Schema<CompanyManagerResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14460,8 +14555,8 @@ export const getCompanyManagers: API.OperationMethod<
   GetCompanyManagersError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<GetCompanyManagersRequest>,
-  output: __S(1411, __c44, 3) as any as S.Schema<CompanyManagersResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<GetCompanyManagersRequest>,
+  output: __S(1443, __c45, 3) as any as S.Schema<CompanyManagersResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14478,8 +14573,8 @@ export const getCompanyPricingPlans: API.OperationMethod<
   GetCompanyPricingPlansError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<GetCompanyPricingPlansRequest>,
-  output: __S(1443, __c45, 3) as any as S.Schema<ListCompanyPricingPlansResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<GetCompanyPricingPlansRequest>,
+  output: __S(1475, __c46, 3) as any as S.Schema<ListCompanyPricingPlansResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14496,8 +14591,8 @@ export const getCompanyProductPrices: API.OperationMethod<
   GetCompanyProductPricesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<GetCompanyProductPricesRequest>,
-  output: __S(1476, __c46, 4) as any as S.Schema<ListProductPricesResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<GetCompanyProductPricesRequest>,
+  output: __S(1508, __c47, 4) as any as S.Schema<ListProductPricesResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14514,8 +14609,8 @@ export const getCompanyWebhookCallbacks: API.OperationMethod<
   GetCompanyWebhookCallbacksError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<GetCompanyWebhookCallbacksRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<ListWebhookCallbacksResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<GetCompanyWebhookCallbacksRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<ListWebhookCallbacksResponse>,
   errors: [NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14532,8 +14627,8 @@ export const getContractAmendment: API.OperationMethod<
   GetContractAmendmentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<GetContractAmendmentRequest>,
-  output: __S(1316, __c41, 4) as any as S.Schema<ContractAmendmentResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<GetContractAmendmentRequest>,
+  output: __S(1348, __c42, 4) as any as S.Schema<ContractAmendmentResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14550,8 +14645,8 @@ export const getContractAmendments: API.OperationMethod<
   GetContractAmendmentsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<GetContractAmendmentsRequest>,
-  output: __S(1572, __c49, 4) as any as S.Schema<ListContractAmendmentResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<GetContractAmendmentsRequest>,
+  output: __S(1604, __c50, 4) as any as S.Schema<ListContractAmendmentResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14568,7 +14663,7 @@ export const getContractAmendmentsSchema: API.OperationMethod<
   GetContractAmendmentsSchemaError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetContractAmendmentsSchemaRequest>,
+  input: __S(1632, __c51, 0) as any as S.Schema<GetContractAmendmentsSchemaRequest>,
   output: __S(288, __c9, 0) as any as S.Schema<ContractAmendmentFormResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -14586,8 +14681,8 @@ export const getContractorInvoice: API.OperationMethod<
   GetContractorInvoiceError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<GetContractorInvoiceRequest>,
-  output: __S(1634, __c51, 2) as any as S.Schema<ContractorInvoiceResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<GetContractorInvoiceRequest>,
+  output: __S(1666, __c52, 2) as any as S.Schema<ContractorInvoiceResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14604,8 +14699,8 @@ export const getContractorInvoices: API.OperationMethod<
   GetContractorInvoicesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<GetContractorInvoicesRequest>,
-  output: __S(1699, __c53, 3) as any as S.Schema<ListContractorInvoicesResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<GetContractorInvoicesRequest>,
+  output: __S(1731, __c54, 3) as any as S.Schema<ListContractorInvoicesResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14627,8 +14722,8 @@ export const getContractorInvoiceSchedule: API.OperationMethod<
   GetContractorInvoiceScheduleError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<GetContractorInvoiceScheduleRequest>,
-  output: __S(1825, __c57, 1) as any as S.Schema<ContractorInvoiceScheduleResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetContractorInvoiceScheduleRequest>,
+  output: __S(1857, __c58, 1) as any as S.Schema<ContractorInvoiceScheduleResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14645,8 +14740,8 @@ export const getContractorInvoiceSchedules: API.OperationMethod<
   GetContractorInvoiceSchedulesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<GetContractorInvoiceSchedulesRequest>,
-  output: __S(1859, __c58, 3) as any as S.Schema<ListContractorInvoiceSchedulesResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<GetContractorInvoiceSchedulesRequest>,
+  output: __S(1891, __c59, 3) as any as S.Schema<ListContractorInvoiceSchedulesResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14663,8 +14758,8 @@ export const getContractorInvoiceSequence: API.OperationMethod<
   GetContractorInvoiceSequenceError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<GetContractorInvoiceSequenceRequest>,
-  output: __S(1893, __c59, 5) as any as S.Schema<ContractorInvoiceSequenceResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<GetContractorInvoiceSequenceRequest>,
+  output: __S(1925, __c60, 5) as any as S.Schema<ContractorInvoiceSequenceResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14681,8 +14776,8 @@ export const getContractorsCorTerminationRequests: API.OperationMethod<
   GetContractorsCorTerminationRequestsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<GetContractorsCorTerminationRequestsRequest>,
-  output: __S(1923, __c60, 3) as any as S.Schema<IndexCorTerminationRequestsResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<GetContractorsCorTerminationRequestsRequest>,
+  output: __S(1955, __c61, 3) as any as S.Schema<IndexCorTerminationRequestsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14702,8 +14797,8 @@ export const getContractorsEmploymentContractDocument: API.OperationMethod<
   GetContractorsEmploymentContractDocumentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<GetContractorsEmploymentContractDocumentRequest>,
-  output: __S(1986, __c62, 2) as any as S.Schema<ContractDocumentResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<GetContractorsEmploymentContractDocumentRequest>,
+  output: __S(2018, __c63, 2) as any as S.Schema<ContractDocumentResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14724,11 +14819,11 @@ export const getContractorsEmploymentContractorCurrencies: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2048,
-    __c64,
+    2080,
+    __c65,
     0,
   ) as any as S.Schema<GetContractorsEmploymentContractorCurrenciesRequest>,
-  output: __S(2051, __c64, 3) as any as S.Schema<ContractorCurrencyResponse>,
+  output: __S(2083, __c65, 3) as any as S.Schema<ContractorCurrencyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14749,11 +14844,11 @@ export const getContractorsEmploymentContractorSubscriptions: API.OperationMetho
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2080,
-    __c65,
+    2112,
+    __c66,
     0,
   ) as any as S.Schema<GetContractorsEmploymentContractorSubscriptionsRequest>,
-  output: __S(2086, __c65, 6) as any as S.Schema<ContractorSubscriptionSummariesResponse>,
+  output: __S(2118, __c66, 6) as any as S.Schema<ContractorSubscriptionSummariesResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14774,11 +14869,11 @@ export const getContractorsEmploymentCorTerminationRequest: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2112,
-    __c66,
+    2144,
+    __c67,
     0,
   ) as any as S.Schema<GetContractorsEmploymentCorTerminationRequestRequest>,
-  output: __S(2113, __c66, 1) as any as S.Schema<CorTerminationRequestResponse>,
+  output: __S(2145, __c67, 1) as any as S.Schema<CorTerminationRequestResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14799,8 +14894,8 @@ export const getContractorsEmploymentRates: API.OperationMethod<
   GetContractorsEmploymentRatesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<GetContractorsEmploymentRatesRequest>,
-  output: __S(2147, __c67, 3) as any as S.Schema<ListContractorRatesResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<GetContractorsEmploymentRatesRequest>,
+  output: __S(2179, __c68, 3) as any as S.Schema<ListContractorRatesResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14821,11 +14916,11 @@ export const getContractorsSchemasEligibilityQuestionnaire: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2176,
-    __c68,
+    2208,
+    __c69,
     0,
   ) as any as S.Schema<GetContractorsSchemasEligibilityQuestionnaireRequest>,
-  output: __S(2178, __c68, 2) as any as S.Schema<EligibilityQuestionnaireJSONSchemaResponse>,
+  output: __S(2210, __c69, 2) as any as S.Schema<EligibilityQuestionnaireJSONSchemaResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14842,8 +14937,8 @@ export const getCostCalculatorCountries: API.OperationMethod<
   GetCostCalculatorCountriesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<GetCostCalculatorCountriesRequest>,
-  output: __S(2244, __c70, 4) as any as S.Schema<CostCalculatorListCountryResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<GetCostCalculatorCountriesRequest>,
+  output: __S(2276, __c71, 4) as any as S.Schema<CostCalculatorListCountryResponse>,
   errors: [],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14860,8 +14955,8 @@ export const getCostCalculatorRegionFields: API.OperationMethod<
   GetCostCalculatorRegionFieldsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<GetCostCalculatorRegionFieldsRequest>,
-  output: __S(2306, __c72, 2) as any as S.Schema<JSONSchemaResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<GetCostCalculatorRegionFieldsRequest>,
+  output: __S(2338, __c73, 2) as any as S.Schema<JSONSchemaResponse>,
   errors: [],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14878,8 +14973,8 @@ export const getCountries: API.OperationMethod<
   GetCountriesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<GetCountriesRequest>,
-  output: __S(2338, __c73, 2) as any as S.Schema<CountriesResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<GetCountriesRequest>,
+  output: __S(2370, __c74, 2) as any as S.Schema<CountriesResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14901,7 +14996,7 @@ export const getCountry: API.OperationMethod<
   GetCountryError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<GetCountryRequest>,
+  input: __S(2400, __c75, 0) as any as S.Schema<GetCountryRequest>,
   output: __S(288, __c9, 0) as any as S.Schema<CountryFormResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -14923,8 +15018,8 @@ export const getCountryContractorContractDetails: API.OperationMethod<
   GetCountryContractorContractDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<GetCountryContractorContractDetailsRequest>,
-  output: __S(2402, __c75, 2) as any as S.Schema<ContractorContractDetailsResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<GetCountryContractorContractDetailsRequest>,
+  output: __S(2434, __c76, 2) as any as S.Schema<ContractorContractDetailsResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14941,8 +15036,8 @@ export const getCountryHoliday: API.OperationMethod<
   GetCountryHolidayError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<GetCountryHolidayRequest>,
-  output: __S(2435, __c76, 3) as any as S.Schema<HolidaysResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<GetCountryHolidayRequest>,
+  output: __S(2467, __c77, 3) as any as S.Schema<HolidaysResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14963,7 +15058,7 @@ export const getCountryLegalEntityForm: API.OperationMethod<
   GetCountryLegalEntityFormError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<GetCountryLegalEntityFormRequest>,
+  input: __S(2496, __c78, 0) as any as S.Schema<GetCountryLegalEntityFormRequest>,
   output: __S(288, __c9, 0) as any as S.Schema<CountryFormResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -14981,8 +15076,8 @@ export const getCustomFields: API.OperationMethod<
   GetCustomFieldsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<GetCustomFieldsRequest>,
-  output: __S(2499, __c78, 3) as any as S.Schema<ListEmploymentCustomFieldsResponse>,
+  input: __S(2528, __c79, 0) as any as S.Schema<GetCustomFieldsRequest>,
+  output: __S(2531, __c79, 3) as any as S.Schema<ListEmploymentCustomFieldsResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14999,8 +15094,8 @@ export const getCustomFieldValue: API.OperationMethod<
   GetCustomFieldValueError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<GetCustomFieldValueRequest>,
-  output: __S(2562, __c80, 2) as any as S.Schema<EmploymentCustomFieldValueResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<GetCustomFieldValueRequest>,
+  output: __S(2594, __c81, 2) as any as S.Schema<EmploymentCustomFieldValueResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15017,8 +15112,8 @@ export const getDirectOffboarding: API.OperationMethod<
   GetDirectOffboardingError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<GetDirectOffboardingRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DirectOffboardingResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<GetDirectOffboardingRequest>,
+  output: __S(9601, __c300, 1) as any as S.Schema<DirectOffboardingResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15035,8 +15130,8 @@ export const getDirectOffboardings: API.OperationMethod<
   GetDirectOffboardingsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<GetDirectOffboardingsRequest>,
-  output: __S(2691, __c84, 3) as any as S.Schema<ListDirectOffboardingResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<GetDirectOffboardingsRequest>,
+  output: __S(2723, __c85, 3) as any as S.Schema<ListDirectOffboardingResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15053,8 +15148,8 @@ export const getEmployeeAddress: API.OperationMethod<
   GetEmployeeAddressError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<GetEmployeeAddressRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<GetEmployeeAddressRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15071,8 +15166,8 @@ export const getEmployeeBankAccount: API.OperationMethod<
   GetEmployeeBankAccountError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<GetEmployeeBankAccountRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<GetEmployeeBankAccountRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15089,8 +15184,8 @@ export const getEmployeeCurrent: API.OperationMethod<
   GetEmployeeCurrentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<GetEmployeeCurrentRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<GetEmployeeCurrentRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15107,8 +15202,8 @@ export const getEmployeeDocument: API.OperationMethod<
   GetEmployeeDocumentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<GetEmployeeDocumentRequest>,
-  output: __S(2883, __c90, 3) as any as S.Schema<DownloadDocumentResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<GetEmployeeDocumentRequest>,
+  output: __S(2915, __c91, 3) as any as S.Schema<DownloadDocumentResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15125,8 +15220,8 @@ export const getEmployeeDocuments: API.OperationMethod<
   GetEmployeeDocumentsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<GetEmployeeDocumentsRequest>,
-  output: __S(2914, __c91, 2) as any as S.Schema<ListDocumentsResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<GetEmployeeDocumentsRequest>,
+  output: __S(2946, __c92, 2) as any as S.Schema<ListDocumentsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15143,8 +15238,8 @@ export const getEmployeeEmergencyContact: API.OperationMethod<
   GetEmployeeEmergencyContactError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<GetEmployeeEmergencyContactRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<GetEmployeeEmergencyContactRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15161,8 +15256,8 @@ export const getEmployeeExpenseCategories: API.OperationMethod<
   GetEmployeeExpenseCategoriesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<GetEmployeeExpenseCategoriesRequest>,
-  output: __S(3043, __c95, 3) as any as S.Schema<ListExpenseCategoriesResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<GetEmployeeExpenseCategoriesRequest>,
+  output: __S(3075, __c96, 3) as any as S.Schema<ListExpenseCategoriesResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15179,8 +15274,8 @@ export const getEmployeeExpenses: API.OperationMethod<
   GetEmployeeExpensesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<GetEmployeeExpensesRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<GetEmployeeExpensesRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15201,8 +15296,8 @@ export const getEmployeeFederalTaxes: API.OperationMethod<
   GetEmployeeFederalTaxesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<GetEmployeeFederalTaxesRequest>,
-  output: __S(3106, __c97, 2) as any as S.Schema<EmployeeFederalTaxesResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<GetEmployeeFederalTaxesRequest>,
+  output: __S(3138, __c98, 2) as any as S.Schema<EmployeeFederalTaxesResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15219,8 +15314,8 @@ export const getEmployeeIncentives: API.OperationMethod<
   GetEmployeeIncentivesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<GetEmployeeIncentivesRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<GetEmployeeIncentivesRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15237,8 +15332,8 @@ export const getEmployeeLeavePolicies: API.OperationMethod<
   GetEmployeeLeavePoliciesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<GetEmployeeLeavePoliciesRequest>,
-  output: __S(3266, __c102, 2) as any as S.Schema<ListLeavePoliciesDetailsResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<GetEmployeeLeavePoliciesRequest>,
+  output: __S(3298, __c103, 2) as any as S.Schema<ListLeavePoliciesDetailsResponse>,
   errors: [NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15255,8 +15350,8 @@ export const getEmployeeLeavePoliciesSummary: API.OperationMethod<
   GetEmployeeLeavePoliciesSummaryError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<GetEmployeeLeavePoliciesSummaryRequest>,
-  output: __S(3337, __c104, 9) as any as S.Schema<ListLeavePoliciesSummaryResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<GetEmployeeLeavePoliciesSummaryRequest>,
+  output: __S(3369, __c105, 9) as any as S.Schema<ListLeavePoliciesSummaryResponse>,
   errors: [NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15273,8 +15368,8 @@ export const getEmployeePayslipFiles: API.OperationMethod<
   GetEmployeePayslipFilesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<GetEmployeePayslipFilesRequest>,
-  output: __S(3366, __c105, 6) as any as S.Schema<ListPayslipFilesResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<GetEmployeePayslipFilesRequest>,
+  output: __S(3398, __c106, 6) as any as S.Schema<ListPayslipFilesResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15291,8 +15386,8 @@ export const getEmployeePayslips: API.OperationMethod<
   GetEmployeePayslipsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<GetEmployeePayslipsRequest>,
-  output: __S(3399, __c106, 7) as any as S.Schema<ListEmployeePayslipsResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<GetEmployeePayslipsRequest>,
+  output: __S(3431, __c107, 7) as any as S.Schema<ListEmployeePayslipsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15309,8 +15404,8 @@ export const getEmployeePersonalDetails: API.OperationMethod<
   GetEmployeePersonalDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<GetEmployeePersonalDetailsRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(3456, __c108, 0) as any as S.Schema<GetEmployeePersonalDetailsRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15327,8 +15422,8 @@ export const getEmployeePersonalInformation: API.OperationMethod<
   GetEmployeePersonalInformationError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<GetEmployeePersonalInformationRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(3488, __c109, 0) as any as S.Schema<GetEmployeePersonalInformationRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15345,8 +15440,8 @@ export const getEmployeeStateTax: API.OperationMethod<
   GetEmployeeStateTaxError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<GetEmployeeStateTaxRequest>,
-  output: __S(3490, __c109, 2) as any as S.Schema<EmployeeStateTaxesResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<GetEmployeeStateTaxRequest>,
+  output: __S(3522, __c110, 2) as any as S.Schema<EmployeeStateTaxesResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15363,8 +15458,8 @@ export const getEmployeeTimeoff: API.OperationMethod<
   GetEmployeeTimeoffError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<GetEmployeeTimeoffRequest>,
-  output: __S(3554, __c111, 2) as any as S.Schema<ListTimeoffResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<GetEmployeeTimeoffRequest>,
+  output: __S(3586, __c112, 2) as any as S.Schema<ListTimeoffResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15381,8 +15476,8 @@ export const getEmployeeTimesheets: API.OperationMethod<
   GetEmployeeTimesheetsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<GetEmployeeTimesheetsRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<GetEmployeeTimesheetsRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15404,8 +15499,8 @@ export const getEmployment: API.OperationMethod<
   GetEmploymentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<GetEmploymentRequest>,
-  output: __S(3683, __c115, 3) as any as S.Schema<EmploymentShowResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<GetEmploymentRequest>,
+  output: __S(3715, __c116, 3) as any as S.Schema<EmploymentShowResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15422,8 +15517,8 @@ export const getEmploymentBackgroundCheck: API.OperationMethod<
   GetEmploymentBackgroundCheckError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<GetEmploymentBackgroundCheckRequest>,
-  output: __S(3749, __c117, 5) as any as S.Schema<BackgroundChecksBackgroundCheckResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<GetEmploymentBackgroundCheckRequest>,
+  output: __S(3781, __c118, 5) as any as S.Schema<BackgroundChecksBackgroundCheckResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15445,8 +15540,8 @@ export const getEmploymentBasicInformation: API.OperationMethod<
   GetEmploymentBasicInformationError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<GetEmploymentBasicInformationRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<GetEmploymentBasicInformationRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15467,8 +15562,8 @@ export const getEmploymentBenefitOffers: API.OperationMethod<
   GetEmploymentBenefitOffersError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<GetEmploymentBenefitOffersRequest>,
-  output: __S(3814, __c119, 6) as any as S.Schema<EmploymentsBenefitOffersListBenefitOffers>,
+  input: __S(3840, __c120, 0) as any as S.Schema<GetEmploymentBenefitOffersRequest>,
+  output: __S(3846, __c120, 6) as any as S.Schema<EmploymentsBenefitOffersListBenefitOffers>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15489,8 +15584,8 @@ export const getEmploymentBenefitOffersSchema: API.OperationMethod<
   GetEmploymentBenefitOffersSchemaError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<GetEmploymentBenefitOffersSchemaRequest>,
-  output: __S(2306, __c72, 2) as any as S.Schema<UnifiedEmploymentsBenefitOffersJSONSchemaResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<GetEmploymentBenefitOffersSchemaRequest>,
+  output: __S(2338, __c73, 2) as any as S.Schema<UnifiedEmploymentsBenefitOffersJSONSchemaResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15510,8 +15605,8 @@ export const getEmploymentCompanyStructureNodes: API.OperationMethod<
   GetEmploymentCompanyStructureNodesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<GetEmploymentCompanyStructureNodesRequest>,
-  output: __S(3878, __c121, 6) as any as S.Schema<CompanyStructureNodesResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<GetEmploymentCompanyStructureNodesRequest>,
+  output: __S(3910, __c122, 6) as any as S.Schema<CompanyStructureNodesResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15532,8 +15627,8 @@ export const getEmploymentContractDocuments: API.OperationMethod<
   GetEmploymentContractDocumentsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<GetEmploymentContractDocumentsRequest>,
-  output: __S(3910, __c122, 6) as any as S.Schema<IndexContractDocumentsResponse>,
+  input: __S(3936, __c123, 0) as any as S.Schema<GetEmploymentContractDocumentsRequest>,
+  output: __S(3942, __c123, 6) as any as S.Schema<IndexContractDocumentsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15554,8 +15649,8 @@ export const getEmploymentContracts: API.OperationMethod<
   GetEmploymentContractsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<GetEmploymentContractsRequest>,
-  output: __S(3941, __c123, 5) as any as S.Schema<ListEmploymentContractResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<GetEmploymentContractsRequest>,
+  output: __S(3973, __c124, 5) as any as S.Schema<ListEmploymentContractResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15577,11 +15672,11 @@ export const getEmploymentContractsEmploymentPendingChanges: API.OperationMethod
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3968,
-    __c124,
+    4000,
+    __c125,
     0,
   ) as any as S.Schema<GetEmploymentContractsEmploymentPendingChangesRequest>,
-  output: __S(3972, __c124, 4) as any as S.Schema<EmploymentContractPendingChangesResponse>,
+  output: __S(4004, __c125, 4) as any as S.Schema<EmploymentContractPendingChangesResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15603,8 +15698,8 @@ export const getEmploymentCostCenterAllocations: API.OperationMethod<
   GetEmploymentCostCenterAllocationsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<GetEmploymentCostCenterAllocationsRequest>,
-  output: __S(4002, __c125, 2) as any as S.Schema<ListCostCenterAllocationsResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<GetEmploymentCostCenterAllocationsRequest>,
+  output: __S(4034, __c126, 2) as any as S.Schema<ListCostCenterAllocationsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15621,8 +15716,8 @@ export const getEmploymentCustomFields: API.OperationMethod<
   GetEmploymentCustomFieldsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<GetEmploymentCustomFieldsRequest>,
-  output: __S(4068, __c127, 4) as any as S.Schema<ListEmploymentCustomFieldValuePaginatedResponse>,
+  input: __S(4096, __c128, 0) as any as S.Schema<GetEmploymentCustomFieldsRequest>,
+  output: __S(4100, __c128, 4) as any as S.Schema<ListEmploymentCustomFieldValuePaginatedResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15642,10 +15737,10 @@ export const getEmploymentEmploymentAgreementDownload: API.OperationMethod<
   GetEmploymentEmploymentAgreementDownloadError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<GetEmploymentEmploymentAgreementDownloadRequest>,
+  input: __S(4128, __c129, 0) as any as S.Schema<GetEmploymentEmploymentAgreementDownloadRequest>,
   output: __S(
-    11552,
-    __c361,
+    11616,
+    __c363,
     0,
   ) as any as S.Schema<GetEmploymentEmploymentAgreementDownloadResponse>,
   errors: [NotFound, UnprocessableEntity],
@@ -15667,8 +15762,8 @@ export const getEmploymentEmploymentAgreementPreview: API.OperationMethod<
   GetEmploymentEmploymentAgreementPreviewError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<GetEmploymentEmploymentAgreementPreviewRequest>,
-  output: __S(4130, __c129, 2) as any as S.Schema<EmploymentAgreementPreviewResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<GetEmploymentEmploymentAgreementPreviewRequest>,
+  output: __S(4162, __c130, 2) as any as S.Schema<EmploymentAgreementPreviewResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15690,8 +15785,8 @@ export const getEmploymentEngagementAgreementDetails: API.OperationMethod<
   GetEmploymentEngagementAgreementDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<GetEmploymentEngagementAgreementDetailsRequest>,
-  output: __S(4193, __c131, 1) as any as S.Schema<EmploymentEngagementAgreementDetailsResponse>,
+  input: __S(4192, __c131, 0) as any as S.Schema<GetEmploymentEngagementAgreementDetailsRequest>,
+  output: __S(4225, __c132, 1) as any as S.Schema<EmploymentEngagementAgreementDetailsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15713,8 +15808,8 @@ export const getEmploymentEngagementAgreementDetails2: API.OperationMethod<
   GetEmploymentEngagementAgreementDetails2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<GetEmploymentEngagementAgreementDetailsRequest2>,
-  output: __S(4193, __c131, 1) as any as S.Schema<EmploymentEngagementAgreementDetailsResponse>,
+  input: __S(4256, __c133, 0) as any as S.Schema<GetEmploymentEngagementAgreementDetailsRequest2>,
+  output: __S(4225, __c132, 1) as any as S.Schema<EmploymentEngagementAgreementDetailsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15724,15 +15819,15 @@ export const getEmploymentEngagementAgreementDetails2: API.OperationMethod<
 }));
 
 export type GetEmploymentFilesError = NotFound | UnprocessableEntity | RemoteOpError;
-/** List employment files Lists files associated with a specific employment. Supports filtering by file type and sub_type. These are the most common types. Other types and sub types exist, and each file in the response shows its `type` and `sub_type`. - `contract`: signed contracts. For contractors, this includes contractor services agreements (CSAs), statements of work (SOWs), and custom contractor agreements created from a template. A contractor's contract only appears once everyone has signed it. - `document`: other documents. Files with `sub_type: employer_managed_document` are documents the company created in Remote from one of its templates and had signed. - `tax_document`: tax forms, such as W-9s (`sub_type: w_9_form`). - `id`: identity documents, such as `sub_type: personal_id`. For contractors, some documents exist both as a file and as a contract document, with different IDs. The API doesn't link them. To avoid storing the same document twice, read [Working with Files](https://developer.remote.com/docs/working-with-files). ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
+/** List employment files Lists files associated with a specific employment. Supports filtering by file type and sub_type. These are the most common types. Other types and sub types exist, and each file in the response shows its `type` and `sub_type`. - `contract`: signed contracts. For contractors, this includes contractor services agreements (CSAs), statements of work (SOWs), and custom contractor agreements created from a template. A contractor's contract only appears once everyone has signed it. - `document`: other documents. Files with `sub_type: employer_managed_document` are documents the company created in Remote from one of its templates and had signed. - `tax_document`: tax forms. Contractors submit W-9s (`sub_type: w_9_form`), W-8BENs (`w_8_ben_form`), and W-8BEN-Es (`w_8_ben_e_form`). 1099-NEC forms that Remote issues use `1099_nec`. When a contractor renews a W-8, they upload it as a new file and the old file stays, so use the file with the newest `inserted_at` for each W-8 `sub_type`. - `id`: identity documents, such as `sub_type: personal_id`. For contractors, some documents exist both as a file and as a contract document, with different IDs. The API doesn't link them. To avoid storing the same document twice, read [Working with Files](https://developer.remote.com/docs/working-with-files). ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
 export const getEmploymentFiles: API.OperationMethod<
   GetEmploymentFilesRequest,
   ListFilesResponse,
   GetEmploymentFilesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<GetEmploymentFilesRequest>,
-  output: __S(4260, __c133, 4) as any as S.Schema<ListFilesResponse>,
+  input: __S(4288, __c134, 0) as any as S.Schema<GetEmploymentFilesRequest>,
+  output: __S(4292, __c134, 4) as any as S.Schema<ListFilesResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15749,8 +15844,8 @@ export const getEmploymentJob: API.OperationMethod<
   GetEmploymentJobError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<GetEmploymentJobRequest>,
-  output: __S(4294, __c134, 6) as any as S.Schema<EmploymentJobResponse>,
+  input: __S(4320, __c135, 0) as any as S.Schema<GetEmploymentJobRequest>,
+  output: __S(4326, __c135, 6) as any as S.Schema<EmploymentJobResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15767,8 +15862,8 @@ export const getEmploymentOnboardingSteps: API.OperationMethod<
   GetEmploymentOnboardingStepsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<GetEmploymentOnboardingStepsRequest>,
-  output: __S(4326, __c135, 6) as any as S.Schema<EmploymentOnboardingStepsResponse>,
+  input: __S(4352, __c136, 0) as any as S.Schema<GetEmploymentOnboardingStepsRequest>,
+  output: __S(4358, __c136, 6) as any as S.Schema<EmploymentOnboardingStepsResponse>,
   errors: [NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15790,8 +15885,8 @@ export const getEmploymentPerDiemExpenseCities: API.OperationMethod<
   GetEmploymentPerDiemExpenseCitiesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<GetEmploymentPerDiemExpenseCitiesRequest>,
-  output: __S(4354, __c136, 2) as any as S.Schema<PerDiemExpenseCitiesResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<GetEmploymentPerDiemExpenseCitiesRequest>,
+  output: __S(4386, __c137, 2) as any as S.Schema<PerDiemExpenseCitiesResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15813,8 +15908,8 @@ export const getEmploymentPerDiemExpenseClaimTypes: API.OperationMethod<
   GetEmploymentPerDiemExpenseClaimTypesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<GetEmploymentPerDiemExpenseClaimTypesRequest>,
-  output: __S(4388, __c137, 4) as any as S.Schema<PerDiemExpenseClaimTypesResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<GetEmploymentPerDiemExpenseClaimTypesRequest>,
+  output: __S(4420, __c138, 4) as any as S.Schema<PerDiemExpenseClaimTypesResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15836,8 +15931,8 @@ export const getEmployments: API.OperationMethod<
   GetEmploymentsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<GetEmploymentsRequest>,
-  output: __S(4452, __c139, 4) as any as S.Schema<ListEmploymentsResponse>,
+  input: __S(4480, __c140, 0) as any as S.Schema<GetEmploymentsRequest>,
+  output: __S(4484, __c140, 4) as any as S.Schema<ListEmploymentsResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15854,8 +15949,8 @@ export const getEmploymentsBulk: API.OperationMethod<
   GetEmploymentsBulkError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<GetEmploymentsBulkRequest>,
-  output: __S(4482, __c140, 2) as any as S.Schema<EmploymentsBulkResponse>,
+  input: __S(4512, __c141, 0) as any as S.Schema<GetEmploymentsBulkRequest>,
+  output: __S(4514, __c141, 2) as any as S.Schema<EmploymentsBulkResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15872,8 +15967,8 @@ export const getExpens: API.OperationMethod<
   GetExpensError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<GetExpensRequest>,
-  output: __S(10721, __c335, 1) as any as S.Schema<ExpenseResponse>,
+  input: __S(4576, __c143, 0) as any as S.Schema<GetExpensRequest>,
+  output: __S(10785, __c337, 1) as any as S.Schema<ExpenseResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15890,8 +15985,8 @@ export const getExpenseCategories: API.OperationMethod<
   GetExpenseCategoriesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<GetExpenseCategoriesRequest>,
-  output: __S(3043, __c95, 3) as any as S.Schema<ListExpenseCategoriesResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<GetExpenseCategoriesRequest>,
+  output: __S(3075, __c96, 3) as any as S.Schema<ListExpenseCategoriesResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15908,8 +16003,8 @@ export const getExpenses: API.OperationMethod<
   GetExpensesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<GetExpensesRequest>,
-  output: __S(4611, __c144, 3) as any as S.Schema<ListExpenseResponse>,
+  input: __S(4640, __c145, 0) as any as S.Schema<GetExpensesRequest>,
+  output: __S(4643, __c145, 3) as any as S.Schema<ListExpenseResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15931,8 +16026,8 @@ export const getExpensReceipt: API.OperationMethod<
   GetExpensReceiptError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<GetExpensReceiptRequest>,
-  output: __S(11552, __c361, 0) as any as S.Schema<GetExpensReceiptResponse>,
+  input: __S(4672, __c146, 0) as any as S.Schema<GetExpensReceiptRequest>,
+  output: __S(11616, __c363, 0) as any as S.Schema<GetExpensReceiptResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15949,8 +16044,8 @@ export const getFile: API.OperationMethod<
   GetFileError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<GetFileRequest>,
-  output: __S(4675, __c146, 3) as any as S.Schema<DownloadFileResponse>,
+  input: __S(4704, __c147, 0) as any as S.Schema<GetFileRequest>,
+  output: __S(4707, __c147, 3) as any as S.Schema<DownloadFileResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15967,8 +16062,8 @@ export const getHelpCenterArticle: API.OperationMethod<
   GetHelpCenterArticleError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<GetHelpCenterArticleRequest>,
-  output: __S(4707, __c147, 3) as any as S.Schema<HelpCenterArticleResponse>,
+  input: __S(4736, __c148, 0) as any as S.Schema<GetHelpCenterArticleRequest>,
+  output: __S(4739, __c148, 3) as any as S.Schema<HelpCenterArticleResponse>,
   errors: [NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15985,8 +16080,8 @@ export const getIdentityCurrent: API.OperationMethod<
   GetIdentityCurrentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<GetIdentityCurrentRequest>,
-  output: __S(4737, __c148, 1) as any as S.Schema<GetIdentityCurrentResponse>,
+  input: __S(4768, __c149, 0) as any as S.Schema<GetIdentityCurrentRequest>,
+  output: __S(4769, __c149, 1) as any as S.Schema<GetIdentityCurrentResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16003,8 +16098,8 @@ export const getIdentityVerification: API.OperationMethod<
   GetIdentityVerificationError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<GetIdentityVerificationRequest>,
-  output: __S(4771, __c149, 3) as any as S.Schema<IdentityVerificationResponse>,
+  input: __S(4800, __c150, 0) as any as S.Schema<GetIdentityVerificationRequest>,
+  output: __S(4803, __c150, 3) as any as S.Schema<IdentityVerificationResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16021,8 +16116,8 @@ export const getIncentive: API.OperationMethod<
   GetIncentiveError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<GetIncentiveRequest>,
-  output: __S(10849, __c339, 1) as any as S.Schema<IncentiveResponse>,
+  input: __S(4896, __c153, 0) as any as S.Schema<GetIncentiveRequest>,
+  output: __S(10913, __c341, 1) as any as S.Schema<IncentiveResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16039,8 +16134,8 @@ export const getIncentives: API.OperationMethod<
   GetIncentivesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<GetIncentivesRequest>,
-  output: __S(4898, __c153, 2) as any as S.Schema<ListIncentivesResponse>,
+  input: __S(4928, __c154, 0) as any as S.Schema<GetIncentivesRequest>,
+  output: __S(4930, __c154, 2) as any as S.Schema<ListIncentivesResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16061,8 +16156,8 @@ export const getIncentivesRecurring: API.OperationMethod<
   GetIncentivesRecurringError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<GetIncentivesRecurringRequest>,
-  output: __S(4931, __c154, 3) as any as S.Schema<ListRecurringIncentivesResponse>,
+  input: __S(4960, __c155, 0) as any as S.Schema<GetIncentivesRecurringRequest>,
+  output: __S(4963, __c155, 3) as any as S.Schema<ListRecurringIncentivesResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16079,8 +16174,8 @@ export const getJobTitleScreening: API.OperationMethod<
   GetJobTitleScreeningError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<GetJobTitleScreeningRequest>,
-  output: __S(4965, __c155, 5) as any as S.Schema<JobTitleScreeningResponse>,
+  input: __S(4992, __c156, 0) as any as S.Schema<GetJobTitleScreeningRequest>,
+  output: __S(4997, __c156, 5) as any as S.Schema<JobTitleScreeningResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16097,8 +16192,8 @@ export const getLeavePoliciesDetail: API.OperationMethod<
   GetLeavePoliciesDetailError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<GetLeavePoliciesDetailRequest>,
-  output: __S(3266, __c102, 2) as any as S.Schema<ListLeavePoliciesDetailsResponse>,
+  input: __S(5024, __c157, 0) as any as S.Schema<GetLeavePoliciesDetailRequest>,
+  output: __S(3298, __c103, 2) as any as S.Schema<ListLeavePoliciesDetailsResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16115,8 +16210,8 @@ export const getLeavePoliciesSummary: API.OperationMethod<
   GetLeavePoliciesSummaryError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<GetLeavePoliciesSummaryRequest>,
-  output: __S(3337, __c104, 9) as any as S.Schema<ListLeavePoliciesSummaryResponse>,
+  input: __S(5056, __c158, 0) as any as S.Schema<GetLeavePoliciesSummaryRequest>,
+  output: __S(3369, __c105, 9) as any as S.Schema<ListLeavePoliciesSummaryResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16133,8 +16228,8 @@ export const getOffboarding: API.OperationMethod<
   GetOffboardingError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<GetOffboardingRequest>,
-  output: __S(11105, __c347, 1) as any as S.Schema<OffboardingResponse>,
+  input: __S(5088, __c159, 0) as any as S.Schema<GetOffboardingRequest>,
+  output: __S(11169, __c349, 1) as any as S.Schema<OffboardingResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16151,8 +16246,8 @@ export const getOffboardingById: API.OperationMethod<
   GetOffboardingByIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<GetOffboardingByIdRequest>,
-  output: __S(5090, __c159, 2) as any as S.Schema<V2OffboardingResponse>,
+  input: __S(5120, __c160, 0) as any as S.Schema<GetOffboardingByIdRequest>,
+  output: __S(5122, __c160, 2) as any as S.Schema<V2OffboardingResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16169,8 +16264,8 @@ export const getOffboardings: API.OperationMethod<
   GetOffboardingsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<GetOffboardingsRequest>,
-  output: __S(5186, __c162, 2) as any as S.Schema<ListOffboardingResponse>,
+  input: __S(5184, __c162, 0) as any as S.Schema<GetOffboardingsRequest>,
+  output: __S(5218, __c163, 2) as any as S.Schema<ListOffboardingResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16187,8 +16282,8 @@ export const getOffboardings2: API.OperationMethod<
   GetOffboardings2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<GetOffboardingsRequest2>,
-  output: __S(5219, __c163, 3) as any as S.Schema<V2ListOffboardingResponse>,
+  input: __S(5248, __c164, 0) as any as S.Schema<GetOffboardingsRequest2>,
+  output: __S(5251, __c164, 3) as any as S.Schema<V2ListOffboardingResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16209,8 +16304,8 @@ export const getOffboardingsEmployment: API.OperationMethod<
   GetOffboardingsEmploymentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<GetOffboardingsEmploymentRequest>,
-  output: __S(5186, __c162, 2) as any as S.Schema<ListOffboardingResponse>,
+  input: __S(5312, __c166, 0) as any as S.Schema<GetOffboardingsEmploymentRequest>,
+  output: __S(5218, __c163, 2) as any as S.Schema<ListOffboardingResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16231,11 +16326,11 @@ export const getOnboardingEmploymentPreOnboardingDocument: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5312,
-    __c166,
+    5344,
+    __c167,
     0,
   ) as any as S.Schema<GetOnboardingEmploymentPreOnboardingDocumentRequest>,
-  output: __S(5314, __c166, 2) as any as S.Schema<ShowPreOnboardingDocumentResponse>,
+  output: __S(5346, __c167, 2) as any as S.Schema<ShowPreOnboardingDocumentResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16256,11 +16351,11 @@ export const getOnboardingEmploymentPreOnboardingRequirements: API.OperationMeth
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5344,
-    __c167,
+    5376,
+    __c168,
     0,
   ) as any as S.Schema<GetOnboardingEmploymentPreOnboardingRequirementsRequest>,
-  output: __S(5347, __c167, 3) as any as S.Schema<IndexPreOnboardingRequirementsResponse>,
+  output: __S(5379, __c168, 3) as any as S.Schema<IndexPreOnboardingRequirementsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16282,8 +16377,8 @@ export const getPayItems: API.OperationMethod<
   GetPayItemsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<GetPayItemsRequest>,
-  output: __S(5379, __c168, 3) as any as S.Schema<ListPayItemsResponse>,
+  input: __S(5408, __c169, 0) as any as S.Schema<GetPayItemsRequest>,
+  output: __S(5411, __c169, 3) as any as S.Schema<ListPayItemsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16300,8 +16395,8 @@ export const getPayrollCalendar: API.OperationMethod<
   GetPayrollCalendarError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<GetPayrollCalendarRequest>,
-  output: __S(5412, __c169, 4) as any as S.Schema<PayrollCalendarsResponse>,
+  input: __S(5440, __c170, 0) as any as S.Schema<GetPayrollCalendarRequest>,
+  output: __S(5444, __c170, 4) as any as S.Schema<PayrollCalendarsResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16318,8 +16413,8 @@ export const getPayrollCalendars: API.OperationMethod<
   GetPayrollCalendarsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<GetPayrollCalendarsRequest>,
-  output: __S(5476, __c171, 4) as any as S.Schema<PayrollCalendarsEORResponse>,
+  input: __S(5504, __c172, 0) as any as S.Schema<GetPayrollCalendarsRequest>,
+  output: __S(5508, __c172, 4) as any as S.Schema<PayrollCalendarsEORResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16336,8 +16431,8 @@ export const getPayrollRun: API.OperationMethod<
   GetPayrollRunError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<GetPayrollRunRequest>,
-  output: __S(5506, __c172, 2) as any as S.Schema<PayrollRunResponse>,
+  input: __S(5536, __c173, 0) as any as S.Schema<GetPayrollRunRequest>,
+  output: __S(5538, __c173, 2) as any as S.Schema<PayrollRunResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16354,8 +16449,8 @@ export const getPayrollRunEmployeeDetails: API.OperationMethod<
   GetPayrollRunEmployeeDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<GetPayrollRunEmployeeDetailsRequest>,
-  output: __S(5570, __c174, 2) as any as S.Schema<EmployeeDetailsResponse>,
+  input: __S(5600, __c175, 0) as any as S.Schema<GetPayrollRunEmployeeDetailsRequest>,
+  output: __S(5602, __c175, 2) as any as S.Schema<EmployeeDetailsResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16372,8 +16467,8 @@ export const getPayrollRunGlReport: API.OperationMethod<
   GetPayrollRunGlReportError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<GetPayrollRunGlReportRequest>,
-  output: __S(11426, __c357, 2) as any as S.Schema<GLReportResponse>,
+  input: __S(5632, __c176, 0) as any as S.Schema<GetPayrollRunGlReportRequest>,
+  output: __S(11490, __c359, 2) as any as S.Schema<GLReportResponse>,
   errors: [NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16390,8 +16485,8 @@ export const getPayrollRunGlReportDownload: API.OperationMethod<
   GetPayrollRunGlReportDownloadError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<GetPayrollRunGlReportDownloadRequest>,
-  output: __S(11552, __c361, 0) as any as S.Schema<GetPayrollRunGlReportDownloadResponse>,
+  input: __S(5664, __c177, 0) as any as S.Schema<GetPayrollRunGlReportDownloadRequest>,
+  output: __S(11616, __c363, 0) as any as S.Schema<GetPayrollRunGlReportDownloadResponse>,
   errors: [NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16408,8 +16503,8 @@ export const getPayrollRuns: API.OperationMethod<
   GetPayrollRunsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<GetPayrollRunsRequest>,
-  output: __S(5699, __c178, 3) as any as S.Schema<ListPayrollRunResponse>,
+  input: __S(5728, __c179, 0) as any as S.Schema<GetPayrollRunsRequest>,
+  output: __S(5731, __c179, 3) as any as S.Schema<ListPayrollRunResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16431,8 +16526,8 @@ export const getPayslipDownload: API.OperationMethod<
   GetPayslipDownloadError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<GetPayslipDownloadRequest>,
-  output: __S(11552, __c361, 0) as any as S.Schema<GetPayslipDownloadResponse>,
+  input: __S(5760, __c180, 0) as any as S.Schema<GetPayslipDownloadRequest>,
+  output: __S(11616, __c363, 0) as any as S.Schema<GetPayslipDownloadResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16449,8 +16544,8 @@ export const getPayslipPdf: API.OperationMethod<
   GetPayslipPdfError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<GetPayslipPdfRequest>,
-  output: __S(11552, __c361, 0) as any as S.Schema<GetPayslipPdfResponse>,
+  input: __S(5792, __c181, 0) as any as S.Schema<GetPayslipPdfRequest>,
+  output: __S(11616, __c363, 0) as any as S.Schema<GetPayslipPdfResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16467,8 +16562,8 @@ export const getPayslips: API.OperationMethod<
   GetPayslipsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<GetPayslipsRequest>,
-  output: __S(5796, __c181, 4) as any as S.Schema<ListPayslipsResponse>,
+  input: __S(5824, __c182, 0) as any as S.Schema<GetPayslipsRequest>,
+  output: __S(5828, __c182, 4) as any as S.Schema<ListPayslipsResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16485,8 +16580,8 @@ export const getPricingPlanPartnerTemplates: API.OperationMethod<
   GetPricingPlanPartnerTemplatesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<GetPricingPlanPartnerTemplatesRequest>,
-  output: __S(5828, __c182, 4) as any as S.Schema<ListPricingPlanPartnerTemplatesResponse>,
+  input: __S(5856, __c183, 0) as any as S.Schema<GetPricingPlanPartnerTemplatesRequest>,
+  output: __S(5860, __c183, 4) as any as S.Schema<ListPricingPlanPartnerTemplatesResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16503,8 +16598,8 @@ export const getProbationCompletionLetter: API.OperationMethod<
   GetProbationCompletionLetterError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<GetProbationCompletionLetterRequest>,
-  output: __S(11490, __c359, 2) as any as S.Schema<ProbationCompletionLetterResponse>,
+  input: __S(5888, __c184, 0) as any as S.Schema<GetProbationCompletionLetterRequest>,
+  output: __S(11554, __c361, 2) as any as S.Schema<ProbationCompletionLetterResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16521,8 +16616,8 @@ export const getProbationExtension: API.OperationMethod<
   GetProbationExtensionError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<GetProbationExtensionRequest>,
-  output: __S(11618, __c363, 2) as any as S.Schema<ProbationExtensionResponse>,
+  input: __S(5920, __c185, 0) as any as S.Schema<GetProbationExtensionRequest>,
+  output: __S(11682, __c365, 2) as any as S.Schema<ProbationExtensionResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16539,8 +16634,8 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(11713, __c366, 1) as any as S.Schema<ProjectResponse>,
+  input: __S(5952, __c186, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(11777, __c368, 1) as any as S.Schema<ProjectResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16557,8 +16652,8 @@ export const getProjectEligibleLeads: API.OperationMethod<
   GetProjectEligibleLeadsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5953, __c186, 1) as any as S.Schema<GetProjectEligibleLeadsRequest>,
-  output: __S(5954, __c186, 2) as any as S.Schema<ListEligibleLeadsResponse>,
+  input: __S(5985, __c187, 1) as any as S.Schema<GetProjectEligibleLeadsRequest>,
+  output: __S(5986, __c187, 2) as any as S.Schema<ListEligibleLeadsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16575,8 +16670,8 @@ export const getProjects: API.OperationMethod<
   GetProjectsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<GetProjectsRequest>,
-  output: __S(5987, __c187, 3) as any as S.Schema<ListProjectsResponse>,
+  input: __S(6016, __c188, 0) as any as S.Schema<GetProjectsRequest>,
+  output: __S(6019, __c188, 3) as any as S.Schema<ListProjectsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16593,8 +16688,8 @@ export const getResignation: API.OperationMethod<
   GetResignationError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<GetResignationRequest>,
-  output: __S(6082, __c190, 2) as any as S.Schema<ResignationResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<GetResignationRequest>,
+  output: __S(6114, __c191, 2) as any as S.Schema<ResignationResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16616,8 +16711,8 @@ export const getResignationResignationLetter: API.OperationMethod<
   GetResignationResignationLetterError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<GetResignationResignationLetterRequest>,
-  output: __S(11552, __c361, 0) as any as S.Schema<GetResignationResignationLetterResponse>,
+  input: __S(6144, __c192, 0) as any as S.Schema<GetResignationResignationLetterRequest>,
+  output: __S(11616, __c363, 0) as any as S.Schema<GetResignationResignationLetterResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16639,8 +16734,8 @@ export const getSandboxCompanyFeatureFlags: API.OperationMethod<
   GetSandboxCompanyFeatureFlagsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<GetSandboxCompanyFeatureFlagsRequest>,
-  output: __S(6148, __c192, 4) as any as S.Schema<FeatureFlagsResponse>,
+  input: __S(6176, __c193, 0) as any as S.Schema<GetSandboxCompanyFeatureFlagsRequest>,
+  output: __S(6180, __c193, 4) as any as S.Schema<FeatureFlagsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16657,8 +16752,8 @@ export const getScimGroup: API.OperationMethod<
   GetScimGroupError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<GetScimGroupRequest>,
-  output: __S(6242, __c195, 2) as any as S.Schema<IntegrationsScimGroup>,
+  input: __S(6208, __c194, 0) as any as S.Schema<GetScimGroupRequest>,
+  output: __S(6274, __c196, 2) as any as S.Schema<IntegrationsScimGroup>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16675,8 +16770,8 @@ export const getScimGroups: API.OperationMethod<
   GetScimGroupsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<GetScimGroupsRequest>,
-  output: __S(6305, __c197, 1) as any as S.Schema<IntegrationsScimGroupListResponse>,
+  input: __S(6304, __c197, 0) as any as S.Schema<GetScimGroupsRequest>,
+  output: __S(6337, __c198, 1) as any as S.Schema<IntegrationsScimGroupListResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16693,8 +16788,8 @@ export const getScimUser: API.OperationMethod<
   GetScimUserError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6336, __c198, 0) as any as S.Schema<GetScimUserRequest>,
-  output: __S(6373, __c199, 5) as any as S.Schema<IntegrationsScimUser>,
+  input: __S(6368, __c199, 0) as any as S.Schema<GetScimUserRequest>,
+  output: __S(6405, __c200, 5) as any as S.Schema<IntegrationsScimUser>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16711,8 +16806,8 @@ export const getScimUsers: API.OperationMethod<
   GetScimUsersError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6400, __c200, 0) as any as S.Schema<GetScimUsersRequest>,
-  output: __S(6433, __c201, 1) as any as S.Schema<IntegrationsScimUserListResponse>,
+  input: __S(6432, __c201, 0) as any as S.Schema<GetScimUsersRequest>,
+  output: __S(6465, __c202, 1) as any as S.Schema<IntegrationsScimUserListResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16729,8 +16824,8 @@ export const getSsoConfiguration: API.OperationMethod<
   GetSsoConfigurationError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6464, __c202, 0) as any as S.Schema<GetSsoConfigurationRequest>,
-  output: __S(6466, __c202, 2) as any as S.Schema<SSOConfigurationResponse>,
+  input: __S(6496, __c203, 0) as any as S.Schema<GetSsoConfigurationRequest>,
+  output: __S(6498, __c203, 2) as any as S.Schema<SSOConfigurationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16747,8 +16842,8 @@ export const getSsoConfigurationDetails: API.OperationMethod<
   GetSsoConfigurationDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<GetSsoConfigurationDetailsRequest>,
-  output: __S(6498, __c203, 2) as any as S.Schema<SSOConfigurationDetailsResponse>,
+  input: __S(6528, __c204, 0) as any as S.Schema<GetSsoConfigurationDetailsRequest>,
+  output: __S(6530, __c204, 2) as any as S.Schema<SSOConfigurationDetailsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16765,7 +16860,7 @@ export const getTestSchema: API.OperationMethod<
   GetTestSchemaError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<GetTestSchemaRequest>,
+  input: __S(6560, __c205, 0) as any as S.Schema<GetTestSchemaRequest>,
   output: __S(288, __c9, 0) as any as S.Schema<CompanyFormResponse>,
   errors: [],
   serviceErrors: RemoteServiceErrors,
@@ -16783,8 +16878,8 @@ export const getTimeoff: API.OperationMethod<
   GetTimeoffError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6688, __c209, 0) as any as S.Schema<GetTimeoffRequest>,
-  output: __S(3554, __c111, 2) as any as S.Schema<ListTimeoffResponse>,
+  input: __S(6720, __c210, 0) as any as S.Schema<GetTimeoffRequest>,
+  output: __S(3586, __c112, 2) as any as S.Schema<ListTimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16801,8 +16896,8 @@ export const getTimeoffById: API.OperationMethod<
   GetTimeoffByIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<GetTimeoffByIdRequest>,
-  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(6752, __c211, 0) as any as S.Schema<GetTimeoffByIdRequest>,
+  output: __S(10113, __c316, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16819,8 +16914,8 @@ export const getTimeoffTypes: API.OperationMethod<
   GetTimeoffTypesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c211, 0) as any as S.Schema<GetTimeoffTypesRequest>,
-  output: __S(6756, __c211, 4) as any as S.Schema<ListTimeoffTypesResponse>,
+  input: __S(6784, __c212, 0) as any as S.Schema<GetTimeoffTypesRequest>,
+  output: __S(6788, __c212, 4) as any as S.Schema<ListTimeoffTypesResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16837,8 +16932,8 @@ export const getTimesheet: API.OperationMethod<
   GetTimesheetError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c212, 0) as any as S.Schema<GetTimesheetRequest>,
-  output: __S(6786, __c212, 2) as any as S.Schema<TimesheetResponse>,
+  input: __S(6816, __c213, 0) as any as S.Schema<GetTimesheetRequest>,
+  output: __S(6818, __c213, 2) as any as S.Schema<TimesheetResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16855,8 +16950,8 @@ export const getTimesheets: API.OperationMethod<
   GetTimesheetsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6848, __c214, 0) as any as S.Schema<GetTimesheetsRequest>,
-  output: __S(6851, __c214, 3) as any as S.Schema<ListTimesheetsResponse>,
+  input: __S(6880, __c215, 0) as any as S.Schema<GetTimesheetsRequest>,
+  output: __S(6883, __c215, 3) as any as S.Schema<ListTimesheetsResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16873,8 +16968,8 @@ export const getTravelLetterRequest: API.OperationMethod<
   GetTravelLetterRequestError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6880, __c215, 0) as any as S.Schema<GetTravelLetterRequestRequest>,
-  output: __S(6977, __c218, 1) as any as S.Schema<TravelLetterResponse>,
+  input: __S(6912, __c216, 0) as any as S.Schema<GetTravelLetterRequestRequest>,
+  output: __S(7009, __c219, 1) as any as S.Schema<TravelLetterResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16891,8 +16986,8 @@ export const getTravelLetterRequests: API.OperationMethod<
   GetTravelLetterRequestsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7008, __c219, 0) as any as S.Schema<GetTravelLetterRequestsRequest>,
-  output: __S(7011, __c219, 3) as any as S.Schema<ListTravelLettersResponse>,
+  input: __S(7040, __c220, 0) as any as S.Schema<GetTravelLetterRequestsRequest>,
+  output: __S(7043, __c220, 3) as any as S.Schema<ListTravelLettersResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16914,8 +17009,8 @@ export const getV1ContractorInvoicesIdPayInDetails: API.OperationMethod<
   GetV1ContractorInvoicesIdPayInDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<GetV1ContractorInvoicesIdPayInDetailsRequest>,
-  output: __S(7046, __c220, 6) as any as S.Schema<ContractorInvoicePayInDetailsResponse>,
+  input: __S(7072, __c221, 0) as any as S.Schema<GetV1ContractorInvoicesIdPayInDetailsRequest>,
+  output: __S(7078, __c221, 6) as any as S.Schema<ContractorInvoicePayInDetailsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16936,8 +17031,8 @@ export const getV1ScimV2GroupsByEmploymentType: API.OperationMethod<
   GetV1ScimV2GroupsByEmploymentTypeError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<GetV1ScimV2GroupsByEmploymentTypeRequest>,
-  output: __S(6305, __c197, 1) as any as S.Schema<IntegrationsScimGroupListResponse>,
+  input: __S(7104, __c222, 0) as any as S.Schema<GetV1ScimV2GroupsByEmploymentTypeRequest>,
+  output: __S(6337, __c198, 1) as any as S.Schema<IntegrationsScimGroupListResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16958,8 +17053,8 @@ export const getV1ScimV2GroupsIdByEmploymentType: API.OperationMethod<
   GetV1ScimV2GroupsIdByEmploymentTypeError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<GetV1ScimV2GroupsIdByEmploymentTypeRequest>,
-  output: __S(6242, __c195, 2) as any as S.Schema<IntegrationsScimGroup>,
+  input: __S(7136, __c223, 0) as any as S.Schema<GetV1ScimV2GroupsIdByEmploymentTypeRequest>,
+  output: __S(6274, __c196, 2) as any as S.Schema<IntegrationsScimGroup>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16980,8 +17075,8 @@ export const getV1ScimV2UsersByEmploymentType: API.OperationMethod<
   GetV1ScimV2UsersByEmploymentTypeError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<GetV1ScimV2UsersByEmploymentTypeRequest>,
-  output: __S(6433, __c201, 1) as any as S.Schema<IntegrationsScimUserListResponse>,
+  input: __S(7232, __c226, 0) as any as S.Schema<GetV1ScimV2UsersByEmploymentTypeRequest>,
+  output: __S(6465, __c202, 1) as any as S.Schema<IntegrationsScimUserListResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17002,8 +17097,8 @@ export const getV1ScimV2UsersIdByEmploymentType: API.OperationMethod<
   GetV1ScimV2UsersIdByEmploymentTypeError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7232, __c226, 0) as any as S.Schema<GetV1ScimV2UsersIdByEmploymentTypeRequest>,
-  output: __S(6373, __c199, 5) as any as S.Schema<IntegrationsScimUser>,
+  input: __S(7264, __c227, 0) as any as S.Schema<GetV1ScimV2UsersIdByEmploymentTypeRequest>,
+  output: __S(6405, __c200, 5) as any as S.Schema<IntegrationsScimUser>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17020,8 +17115,8 @@ export const getWebhookEvents: API.OperationMethod<
   GetWebhookEventsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<GetWebhookEventsRequest>,
-  output: __S(7268, __c227, 4) as any as S.Schema<ListWebhookEventsResponse>,
+  input: __S(7296, __c228, 0) as any as S.Schema<GetWebhookEventsRequest>,
+  output: __S(7300, __c228, 4) as any as S.Schema<ListWebhookEventsResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17038,8 +17133,8 @@ export const getWorkAuthorizationRequest: API.OperationMethod<
   GetWorkAuthorizationRequestError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7296, __c228, 0) as any as S.Schema<GetWorkAuthorizationRequestRequest>,
-  output: __S(7361, __c230, 1) as any as S.Schema<WorkAuthorizationRequestResponse>,
+  input: __S(7328, __c229, 0) as any as S.Schema<GetWorkAuthorizationRequestRequest>,
+  output: __S(7393, __c231, 1) as any as S.Schema<WorkAuthorizationRequestResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17056,8 +17151,8 @@ export const getWorkAuthorizationRequests: API.OperationMethod<
   GetWorkAuthorizationRequestsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<GetWorkAuthorizationRequestsRequest>,
-  output: __S(7395, __c231, 3) as any as S.Schema<ListWorkAuthorizationRequestsResponse>,
+  input: __S(7424, __c232, 0) as any as S.Schema<GetWorkAuthorizationRequestsRequest>,
+  output: __S(7427, __c232, 3) as any as S.Schema<ListWorkAuthorizationRequestsResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17078,8 +17173,8 @@ export const patchV1CompaniesCompanyId: API.OperationMethod<
   PatchV1CompaniesCompanyIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7424, __c232, 0) as any as S.Schema<PatchV1CompaniesCompanyIdRequest>,
-  output: __S(705, __c22, 1) as any as S.Schema<CompanyResponse>,
+  input: __S(7456, __c233, 0) as any as S.Schema<PatchV1CompaniesCompanyIdRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<CompanyResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17100,8 +17195,8 @@ export const patchV1CompaniesCompanyId2: API.OperationMethod<
   PatchV1CompaniesCompanyId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7456, __c233, 0) as any as S.Schema<PatchV1CompaniesCompanyId2Request>,
-  output: __S(705, __c22, 1) as any as S.Schema<CompanyResponse>,
+  input: __S(7488, __c234, 0) as any as S.Schema<PatchV1CompaniesCompanyId2Request>,
+  output: __S(737, __c23, 1) as any as S.Schema<CompanyResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17122,8 +17217,8 @@ export const patchV1CompanyManagersUserId: API.OperationMethod<
   PatchV1CompanyManagersUserIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7488, __c234, 0) as any as S.Schema<PatchV1CompanyManagersUserIdRequest>,
-  output: __S(1376, __c43, 0) as any as S.Schema<CompanyManagerResponse>,
+  input: __S(7520, __c235, 0) as any as S.Schema<PatchV1CompanyManagersUserIdRequest>,
+  output: __S(1408, __c44, 0) as any as S.Schema<CompanyManagerResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17144,8 +17239,8 @@ export const patchV1CompanyManagersUserId2: API.OperationMethod<
   PatchV1CompanyManagersUserId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7552, __c236, 0) as any as S.Schema<PatchV1CompanyManagersUserId2Request>,
-  output: __S(1376, __c43, 0) as any as S.Schema<CompanyManagerResponse>,
+  input: __S(7584, __c237, 0) as any as S.Schema<PatchV1CompanyManagersUserId2Request>,
+  output: __S(1408, __c44, 0) as any as S.Schema<CompanyManagerResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17166,8 +17261,8 @@ export const patchV1ContractorInvoiceSchedulesId: API.OperationMethod<
   PatchV1ContractorInvoiceSchedulesIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7584, __c237, 0) as any as S.Schema<PatchV1ContractorInvoiceSchedulesIdRequest>,
-  output: __S(1825, __c57, 1) as any as S.Schema<ContractorInvoiceScheduleResponse>,
+  input: __S(7616, __c238, 0) as any as S.Schema<PatchV1ContractorInvoiceSchedulesIdRequest>,
+  output: __S(1857, __c58, 1) as any as S.Schema<ContractorInvoiceScheduleResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17188,8 +17283,8 @@ export const patchV1ContractorInvoiceSchedulesId2: API.OperationMethod<
   PatchV1ContractorInvoiceSchedulesId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7648, __c239, 0) as any as S.Schema<PatchV1ContractorInvoiceSchedulesId2Request>,
-  output: __S(1825, __c57, 1) as any as S.Schema<ContractorInvoiceScheduleResponse>,
+  input: __S(7680, __c240, 0) as any as S.Schema<PatchV1ContractorInvoiceSchedulesId2Request>,
+  output: __S(1857, __c58, 1) as any as S.Schema<ContractorInvoiceScheduleResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17211,11 +17306,11 @@ export const patchV1CustomFieldsCustomFieldIdValuesEmploymentId: API.OperationMe
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7680,
-    __c240,
+    7712,
+    __c241,
     0,
   ) as any as S.Schema<PatchV1CustomFieldsCustomFieldIdValuesEmploymentIdRequest>,
-  output: __S(2562, __c80, 2) as any as S.Schema<EmploymentCustomFieldValueResponse>,
+  output: __S(2594, __c81, 2) as any as S.Schema<EmploymentCustomFieldValueResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17237,11 +17332,11 @@ export const patchV1CustomFieldsCustomFieldIdValuesEmploymentId2: API.OperationM
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7712,
-    __c241,
+    7744,
+    __c242,
     0,
   ) as any as S.Schema<PatchV1CustomFieldsCustomFieldIdValuesEmploymentId2Request>,
-  output: __S(2562, __c80, 2) as any as S.Schema<EmploymentCustomFieldValueResponse>,
+  output: __S(2594, __c81, 2) as any as S.Schema<EmploymentCustomFieldValueResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17262,8 +17357,8 @@ export const patchV1DirectOffboardingsId: API.OperationMethod<
   PatchV1DirectOffboardingsIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7744, __c242, 0) as any as S.Schema<PatchV1DirectOffboardingsIdRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DirectOffboardingResponse>,
+  input: __S(7776, __c243, 0) as any as S.Schema<PatchV1DirectOffboardingsIdRequest>,
+  output: __S(9601, __c300, 1) as any as S.Schema<DirectOffboardingResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17284,8 +17379,8 @@ export const patchV1DirectOffboardingsId2: API.OperationMethod<
   PatchV1DirectOffboardingsId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7776, __c243, 0) as any as S.Schema<PatchV1DirectOffboardingsId2Request>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DirectOffboardingResponse>,
+  input: __S(7808, __c244, 0) as any as S.Schema<PatchV1DirectOffboardingsId2Request>,
+  output: __S(9601, __c300, 1) as any as S.Schema<DirectOffboardingResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17306,8 +17401,8 @@ export const patchV1EmployeeTimeoffId: API.OperationMethod<
   PatchV1EmployeeTimeoffIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7808, __c244, 0) as any as S.Schema<PatchV1EmployeeTimeoffIdRequest>,
-  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(7840, __c245, 0) as any as S.Schema<PatchV1EmployeeTimeoffIdRequest>,
+  output: __S(10113, __c316, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17328,8 +17423,8 @@ export const patchV1EmployeeTimeoffId2: API.OperationMethod<
   PatchV1EmployeeTimeoffId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7840, __c245, 0) as any as S.Schema<PatchV1EmployeeTimeoffId2Request>,
-  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(7872, __c246, 0) as any as S.Schema<PatchV1EmployeeTimeoffId2Request>,
+  output: __S(10113, __c316, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17351,8 +17446,8 @@ export const patchV1EmploymentsEmploymentId: API.OperationMethod<
   PatchV1EmploymentsEmploymentIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7872, __c246, 0) as any as S.Schema<PatchV1EmploymentsEmploymentIdRequest>,
-  output: __S(7905, __c247, 1) as any as S.Schema<EmploymentResponse>,
+  input: __S(7904, __c247, 0) as any as S.Schema<PatchV1EmploymentsEmploymentIdRequest>,
+  output: __S(7937, __c248, 1) as any as S.Schema<EmploymentResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17374,8 +17469,8 @@ export const patchV1EmploymentsEmploymentId2: API.OperationMethod<
   PatchV1EmploymentsEmploymentId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7936, __c248, 0) as any as S.Schema<PatchV1EmploymentsEmploymentId2Request>,
-  output: __S(7905, __c247, 1) as any as S.Schema<EmploymentResponse>,
+  input: __S(7968, __c249, 0) as any as S.Schema<PatchV1EmploymentsEmploymentId2Request>,
+  output: __S(7937, __c248, 1) as any as S.Schema<EmploymentResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17397,8 +17492,8 @@ export const patchV1ExpensesId: API.OperationMethod<
   PatchV1ExpensesIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7968, __c249, 0) as any as S.Schema<PatchV1ExpensesIdRequest>,
-  output: __S(10721, __c335, 1) as any as S.Schema<ExpenseResponse>,
+  input: __S(8000, __c250, 0) as any as S.Schema<PatchV1ExpensesIdRequest>,
+  output: __S(10785, __c337, 1) as any as S.Schema<ExpenseResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17420,8 +17515,8 @@ export const patchV1ExpensesId2: API.OperationMethod<
   PatchV1ExpensesId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8064, __c252, 0) as any as S.Schema<PatchV1ExpensesId2Request>,
-  output: __S(10721, __c335, 1) as any as S.Schema<ExpenseResponse>,
+  input: __S(8096, __c253, 0) as any as S.Schema<PatchV1ExpensesId2Request>,
+  output: __S(10785, __c337, 1) as any as S.Schema<ExpenseResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17443,8 +17538,8 @@ export const patchV1IncentivesId: API.OperationMethod<
   PatchV1IncentivesIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8096, __c253, 0) as any as S.Schema<PatchV1IncentivesIdRequest>,
-  output: __S(10849, __c339, 1) as any as S.Schema<IncentiveResponse>,
+  input: __S(8128, __c254, 0) as any as S.Schema<PatchV1IncentivesIdRequest>,
+  output: __S(10913, __c341, 1) as any as S.Schema<IncentiveResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17466,8 +17561,8 @@ export const patchV1IncentivesId2: API.OperationMethod<
   PatchV1IncentivesId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8128, __c254, 0) as any as S.Schema<PatchV1IncentivesId2Request>,
-  output: __S(10849, __c339, 1) as any as S.Schema<IncentiveResponse>,
+  input: __S(8160, __c255, 0) as any as S.Schema<PatchV1IncentivesId2Request>,
+  output: __S(10913, __c341, 1) as any as S.Schema<IncentiveResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17489,8 +17584,8 @@ export const patchV1SandboxEmploymentsEmploymentId: API.OperationMethod<
   PatchV1SandboxEmploymentsEmploymentIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8160, __c255, 0) as any as S.Schema<PatchV1SandboxEmploymentsEmploymentIdRequest>,
-  output: __S(7905, __c247, 1) as any as S.Schema<EmploymentResponse>,
+  input: __S(8192, __c256, 0) as any as S.Schema<PatchV1SandboxEmploymentsEmploymentIdRequest>,
+  output: __S(7937, __c248, 1) as any as S.Schema<EmploymentResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17512,8 +17607,8 @@ export const patchV1SandboxEmploymentsEmploymentId2: API.OperationMethod<
   PatchV1SandboxEmploymentsEmploymentId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8192, __c256, 0) as any as S.Schema<PatchV1SandboxEmploymentsEmploymentId2Request>,
-  output: __S(7905, __c247, 1) as any as S.Schema<EmploymentResponse>,
+  input: __S(8224, __c257, 0) as any as S.Schema<PatchV1SandboxEmploymentsEmploymentId2Request>,
+  output: __S(7937, __c248, 1) as any as S.Schema<EmploymentResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17530,8 +17625,8 @@ export const patchV1TimeoffId: API.OperationMethod<
   PatchV1TimeoffIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8224, __c257, 0) as any as S.Schema<PatchV1TimeoffIdRequest>,
-  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(8256, __c258, 0) as any as S.Schema<PatchV1TimeoffIdRequest>,
+  output: __S(10113, __c316, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17548,8 +17643,8 @@ export const patchV1TimeoffId2: API.OperationMethod<
   PatchV1TimeoffId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8256, __c258, 0) as any as S.Schema<PatchV1TimeoffId2Request>,
-  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(8288, __c259, 0) as any as S.Schema<PatchV1TimeoffId2Request>,
+  output: __S(10113, __c316, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17566,8 +17661,8 @@ export const patchV1TravelLetterRequestsId: API.OperationMethod<
   PatchV1TravelLetterRequestsIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8288, __c259, 0) as any as S.Schema<PatchV1TravelLetterRequestsIdRequest>,
-  output: __S(6977, __c218, 1) as any as S.Schema<TravelLetterResponse>,
+  input: __S(8320, __c260, 0) as any as S.Schema<PatchV1TravelLetterRequestsIdRequest>,
+  output: __S(7009, __c219, 1) as any as S.Schema<TravelLetterResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17584,8 +17679,8 @@ export const patchV1TravelLetterRequestsId2: API.OperationMethod<
   PatchV1TravelLetterRequestsId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8320, __c260, 0) as any as S.Schema<PatchV1TravelLetterRequestsId2Request>,
-  output: __S(6977, __c218, 1) as any as S.Schema<TravelLetterResponse>,
+  input: __S(8352, __c261, 0) as any as S.Schema<PatchV1TravelLetterRequestsId2Request>,
+  output: __S(7009, __c219, 1) as any as S.Schema<TravelLetterResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17605,8 +17700,8 @@ export const patchV1WorkAuthorizationRequestsId: API.OperationMethod<
   PatchV1WorkAuthorizationRequestsIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8352, __c261, 0) as any as S.Schema<PatchV1WorkAuthorizationRequestsIdRequest>,
-  output: __S(7361, __c230, 1) as any as S.Schema<WorkAuthorizationRequestResponse>,
+  input: __S(8384, __c262, 0) as any as S.Schema<PatchV1WorkAuthorizationRequestsIdRequest>,
+  output: __S(7393, __c231, 1) as any as S.Schema<WorkAuthorizationRequestResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17626,8 +17721,8 @@ export const patchV1WorkAuthorizationRequestsId2: API.OperationMethod<
   PatchV1WorkAuthorizationRequestsId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8416, __c263, 0) as any as S.Schema<PatchV1WorkAuthorizationRequestsId2Request>,
-  output: __S(7361, __c230, 1) as any as S.Schema<WorkAuthorizationRequestResponse>,
+  input: __S(8448, __c264, 0) as any as S.Schema<PatchV1WorkAuthorizationRequestsId2Request>,
+  output: __S(7393, __c231, 1) as any as S.Schema<WorkAuthorizationRequestResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17649,8 +17744,8 @@ export const patchV2EmploymentsEmploymentId: API.OperationMethod<
   PatchV2EmploymentsEmploymentIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8448, __c264, 0) as any as S.Schema<PatchV2EmploymentsEmploymentIdRequest>,
-  output: __S(7905, __c247, 1) as any as S.Schema<EmploymentResponse>,
+  input: __S(8480, __c265, 0) as any as S.Schema<PatchV2EmploymentsEmploymentIdRequest>,
+  output: __S(7937, __c248, 1) as any as S.Schema<EmploymentResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17672,8 +17767,8 @@ export const patchV2EmploymentsEmploymentId2: API.OperationMethod<
   PatchV2EmploymentsEmploymentId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8480, __c265, 0) as any as S.Schema<PatchV2EmploymentsEmploymentId2Request>,
-  output: __S(7905, __c247, 1) as any as S.Schema<EmploymentResponse>,
+  input: __S(8512, __c266, 0) as any as S.Schema<PatchV2EmploymentsEmploymentId2Request>,
+  output: __S(7937, __c248, 1) as any as S.Schema<EmploymentResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17694,11 +17789,11 @@ export const postV1EmploymentsEmploymentIdRiskReserveProofOfPayments: API.Operat
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8512,
-    __c266,
+    8544,
+    __c267,
     0,
   ) as any as S.Schema<PostV1EmploymentsEmploymentIdRiskReserveProofOfPaymentsRequest>,
-  output: __S(8544, __c267, 0) as any as S.Schema<RiskReserveProofOfPaymentResponse>,
+  output: __S(8576, __c268, 0) as any as S.Schema<RiskReserveProofOfPaymentResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17720,11 +17815,11 @@ export const postV1SandboxEmploymentsEmploymentIdRiskReserveProofOfPaymentsAppro
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8576,
-    __c268,
+    8608,
+    __c269,
     0,
   ) as any as S.Schema<PostV1SandboxEmploymentsEmploymentIdRiskReserveProofOfPaymentsApproveRequest>,
-  output: __S(8544, __c267, 0) as any as S.Schema<RiskReserveProofOfPaymentResponse>,
+  output: __S(8576, __c268, 0) as any as S.Schema<RiskReserveProofOfPaymentResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17745,10 +17840,10 @@ export const putCompanyLegalEntityAdministrativeDetails: API.OperationMethod<
   PutCompanyLegalEntityAdministrativeDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8608, __c269, 0) as any as S.Schema<PutCompanyLegalEntityAdministrativeDetailsRequest>,
+  input: __S(8640, __c270, 0) as any as S.Schema<PutCompanyLegalEntityAdministrativeDetailsRequest>,
   output: __S(
-    1195,
-    __c37,
+    1227,
+    __c38,
     11,
   ) as any as S.Schema<PutCompanyLegalEntityAdministrativeDetailsResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
@@ -17772,8 +17867,8 @@ export const putEmployeeAddress: API.OperationMethod<
   PutEmployeeAddressError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<PutEmployeeAddressRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(8672, __c271, 0) as any as S.Schema<PutEmployeeAddressRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17795,8 +17890,8 @@ export const putEmployeeBankAccount: API.OperationMethod<
   PutEmployeeBankAccountError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8672, __c271, 0) as any as S.Schema<PutEmployeeBankAccountRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(8704, __c272, 0) as any as S.Schema<PutEmployeeBankAccountRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17818,8 +17913,8 @@ export const putEmployeeEmergencyContact: API.OperationMethod<
   PutEmployeeEmergencyContactError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<PutEmployeeEmergencyContactRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(8736, __c273, 0) as any as S.Schema<PutEmployeeEmergencyContactRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17841,8 +17936,8 @@ export const putEmployeeFederalTaxes: API.OperationMethod<
   PutEmployeeFederalTaxesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8736, __c273, 0) as any as S.Schema<PutEmployeeFederalTaxesRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(8768, __c274, 0) as any as S.Schema<PutEmployeeFederalTaxesRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17864,8 +17959,8 @@ export const putEmployeePersonalDetails: API.OperationMethod<
   PutEmployeePersonalDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8800, __c275, 0) as any as S.Schema<PutEmployeePersonalDetailsRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(8832, __c276, 0) as any as S.Schema<PutEmployeePersonalDetailsRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17887,8 +17982,8 @@ export const putEmployeeStateTax: API.OperationMethod<
   PutEmployeeStateTaxError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8832, __c276, 0) as any as S.Schema<PutEmployeeStateTaxRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(8864, __c277, 0) as any as S.Schema<PutEmployeeStateTaxRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17911,8 +18006,8 @@ export const putEmploymentAddressDetails: API.OperationMethod<
   PutEmploymentAddressDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8864, __c277, 0) as any as S.Schema<PutEmploymentAddressDetailsRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(8896, __c278, 0) as any as S.Schema<PutEmploymentAddressDetailsRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17935,8 +18030,8 @@ export const putEmploymentAdministrativeDetails: API.OperationMethod<
   PutEmploymentAdministrativeDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8896, __c278, 0) as any as S.Schema<PutEmploymentAdministrativeDetailsRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(8928, __c279, 0) as any as S.Schema<PutEmploymentAdministrativeDetailsRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17959,8 +18054,8 @@ export const putEmploymentBankAccountDetails: API.OperationMethod<
   PutEmploymentBankAccountDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8928, __c279, 0) as any as S.Schema<PutEmploymentBankAccountDetailsRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(8960, __c280, 0) as any as S.Schema<PutEmploymentBankAccountDetailsRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17982,8 +18077,8 @@ export const putEmploymentBasicInformation: API.OperationMethod<
   PutEmploymentBasicInformationError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8960, __c280, 0) as any as S.Schema<PutEmploymentBasicInformationRequest>,
-  output: __S(7905, __c247, 1) as any as S.Schema<EmploymentResponse>,
+  input: __S(8992, __c281, 0) as any as S.Schema<PutEmploymentBasicInformationRequest>,
+  output: __S(7937, __c248, 1) as any as S.Schema<EmploymentResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18005,8 +18100,8 @@ export const putEmploymentBasicInformation2: API.OperationMethod<
   PutEmploymentBasicInformation2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8992, __c281, 0) as any as S.Schema<PutEmploymentBasicInformationRequest2>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(9024, __c282, 0) as any as S.Schema<PutEmploymentBasicInformationRequest2>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18027,8 +18122,8 @@ export const putEmploymentBenefitOffers: API.OperationMethod<
   PutEmploymentBenefitOffersError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9024, __c282, 0) as any as S.Schema<PutEmploymentBenefitOffersRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(9056, __c283, 0) as any as S.Schema<PutEmploymentBenefitOffersRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18051,8 +18146,8 @@ export const putEmploymentBillingAddressDetails: API.OperationMethod<
   PutEmploymentBillingAddressDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9056, __c283, 0) as any as S.Schema<PutEmploymentBillingAddressDetailsRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(9088, __c284, 0) as any as S.Schema<PutEmploymentBillingAddressDetailsRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18075,8 +18170,8 @@ export const putEmploymentContractDetails: API.OperationMethod<
   PutEmploymentContractDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9088, __c284, 0) as any as S.Schema<PutEmploymentContractDetailsRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(9120, __c285, 0) as any as S.Schema<PutEmploymentContractDetailsRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18099,8 +18194,8 @@ export const putEmploymentEmergencyContact: API.OperationMethod<
   PutEmploymentEmergencyContactError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9184, __c287, 0) as any as S.Schema<PutEmploymentEmergencyContactRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(9216, __c288, 0) as any as S.Schema<PutEmploymentEmergencyContactRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18123,8 +18218,8 @@ export const putEmploymentFederalTaxes: API.OperationMethod<
   PutEmploymentFederalTaxesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9216, __c288, 0) as any as S.Schema<PutEmploymentFederalTaxesRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(9248, __c289, 0) as any as S.Schema<PutEmploymentFederalTaxesRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18147,8 +18242,8 @@ export const putEmploymentFederalTaxes2: API.OperationMethod<
   PutEmploymentFederalTaxes2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9248, __c289, 0) as any as S.Schema<PutEmploymentFederalTaxesRequest2>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(9280, __c290, 0) as any as S.Schema<PutEmploymentFederalTaxesRequest2>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18170,8 +18265,8 @@ export const putEmploymentPersonalDetails: API.OperationMethod<
   PutEmploymentPersonalDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9280, __c290, 0) as any as S.Schema<PutEmploymentPersonalDetailsRequest>,
-  output: __S(7905, __c247, 1) as any as S.Schema<EmploymentResponse>,
+  input: __S(9312, __c291, 0) as any as S.Schema<PutEmploymentPersonalDetailsRequest>,
+  output: __S(7937, __c248, 1) as any as S.Schema<EmploymentResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18194,8 +18289,8 @@ export const putEmploymentPersonalDetails2: API.OperationMethod<
   PutEmploymentPersonalDetails2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9312, __c291, 0) as any as S.Schema<PutEmploymentPersonalDetailsRequest2>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(9344, __c292, 0) as any as S.Schema<PutEmploymentPersonalDetailsRequest2>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18218,8 +18313,8 @@ export const putEmploymentPricingPlanDetails: API.OperationMethod<
   PutEmploymentPricingPlanDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9344, __c292, 0) as any as S.Schema<PutEmploymentPricingPlanDetailsRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
+  input: __S(9376, __c293, 0) as any as S.Schema<PutEmploymentPricingPlanDetailsRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18240,8 +18335,8 @@ export const putResignationValidate: API.OperationMethod<
   PutResignationValidateError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9376, __c293, 0) as any as S.Schema<PutResignationValidateRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(9408, __c294, 0) as any as S.Schema<PutResignationValidateRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18262,8 +18357,8 @@ export const putSandboxCompanyDefaultLegalEntity: API.OperationMethod<
   PutSandboxCompanyDefaultLegalEntityError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9408, __c294, 0) as any as S.Schema<PutSandboxCompanyDefaultLegalEntityRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(9440, __c295, 0) as any as S.Schema<PutSandboxCompanyDefaultLegalEntityRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18284,8 +18379,8 @@ export const putSandboxContractAmendmentApprove: API.OperationMethod<
   PutSandboxContractAmendmentApproveError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9440, __c295, 0) as any as S.Schema<PutSandboxContractAmendmentApproveRequest>,
-  output: __S(1316, __c41, 4) as any as S.Schema<ContractAmendmentResponse>,
+  input: __S(9472, __c296, 0) as any as S.Schema<PutSandboxContractAmendmentApproveRequest>,
+  output: __S(1348, __c42, 4) as any as S.Schema<ContractAmendmentResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18306,8 +18401,8 @@ export const putSandboxContractAmendmentCancel: API.OperationMethod<
   PutSandboxContractAmendmentCancelError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9472, __c296, 0) as any as S.Schema<PutSandboxContractAmendmentCancelRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(9504, __c297, 0) as any as S.Schema<PutSandboxContractAmendmentCancelRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18324,8 +18419,8 @@ export const updateBenefitRenewalRequest: API.OperationMethod<
   UpdateBenefitRenewalRequestError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9600, __c300, 0) as any as S.Schema<UpdateBenefitRenewalRequestRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(9632, __c301, 0) as any as S.Schema<UpdateBenefitRenewalRequestRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18342,8 +18437,8 @@ export const updateCancelOnboarding: API.OperationMethod<
   UpdateCancelOnboardingError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9632, __c301, 0) as any as S.Schema<UpdateCancelOnboardingRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(9664, __c302, 0) as any as S.Schema<UpdateCancelOnboardingRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18365,11 +18460,11 @@ export const updateContractorsEmploymentContractDocument: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9664,
-    __c302,
+    9696,
+    __c303,
     0,
   ) as any as S.Schema<UpdateContractorsEmploymentContractDocumentRequest>,
-  output: __S(3650, __c114, 2) as any as S.Schema<CreateContractDocumentResponse>,
+  output: __S(3682, __c115, 2) as any as S.Schema<CreateContractDocumentResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18392,8 +18487,8 @@ export const updatePayItem: API.OperationMethod<
   UpdatePayItemError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9696, __c303, 0) as any as S.Schema<UpdatePayItemRequest>,
-  output: __S(9698, __c303, 2) as any as S.Schema<PayItemResponse>,
+  input: __S(9728, __c304, 0) as any as S.Schema<UpdatePayItemRequest>,
+  output: __S(9730, __c304, 2) as any as S.Schema<PayItemResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18410,8 +18505,8 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9728, __c304, 0) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(11713, __c366, 1) as any as S.Schema<ProjectResponse>,
+  input: __S(9760, __c305, 0) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(11777, __c368, 1) as any as S.Schema<ProjectResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18428,8 +18523,8 @@ export const updateWebhookCallback: API.OperationMethod<
   UpdateWebhookCallbackError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9760, __c305, 0) as any as S.Schema<UpdateWebhookCallbackRequest>,
-  output: __S(12737, __c398, 1) as any as S.Schema<WebhookCallbackResponse>,
+  input: __S(9792, __c306, 0) as any as S.Schema<UpdateWebhookCallbackRequest>,
+  output: __S(12801, __c400, 1) as any as S.Schema<WebhookCallbackResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18461,6 +18556,13 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.String,
+          error_description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OAuth2ErrorResponse" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           details: S.optional(S.String),
@@ -18733,27 +18835,45 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          file_position: S.optional(S.Number),
-          index: S.Number,
-          name: S.String,
-          sample_data: S.optional(S.NullOr(S.String)),
+          count: S.Number,
+          reason: S.String,
         }),
-      ).annotate({ identifier: "BulkEmploymentImportJobColumnMappingSourceColumnsItem" });
+      ).annotate({ identifier: "BulkEmploymentImportJobSkippedLinesItem" });
     case 2:
       return S.Array(__S(449, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          auto_mapped_columns: S.optional(__S(0, __c0, 0)),
-          mapping: S.Unknown,
-          source_columns: __S(450, __c14, 2),
-          unavailable_columns: S.optional(__S(0, __c0, 0)),
-          unmapped_column_count: S.Number,
-          unmapped_columns: S.optional(__S(450, __c14, 2)),
-          unmapped_required_field_count: S.Number,
+          added: S.Number,
+          merged: S.Number,
+          mode: S.String,
+          skipped: S.Number,
         }),
-      ).annotate({ identifier: "BulkEmploymentImportJobColumnMapping" });
+      ).annotate({ identifier: "BulkEmploymentImportJobLastReuploadSummary" });
     case 4:
+      return S.Record(S.String, S.Number);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          company_admin_access: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BulkEmploymentImportJobJsonSchemaParams" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          slug: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BulkEmploymentImportJobLegalEntity" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          conflict_count: S.Number,
+          key_fields: __S(0, __c0, 0),
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "ImportJobCombine" });
+    case 8:
       return S.suspend(() =>
         S.Struct({
           client_key: S.NullOr(S.String),
@@ -18763,69 +18883,78 @@ function __c14(j: number): any {
           original_filename: S.String,
           position: S.Number,
           row_count: S.NullOr(S.Number),
+          skipped_lines: __S(450, __c14, 2),
           status: S.String,
         }),
       ).annotate({ identifier: "ImportJobFile" });
-    case 5:
-      return S.Array(__S(452, __c14, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          added: S.Number,
-          merged: S.Number,
-          mode: S.String,
-          skipped: S.Number,
-        }),
-      ).annotate({ identifier: "BulkEmploymentImportJobLastReuploadSummary" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          slug: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BulkEmploymentImportJobLegalEntity" });
-    case 8:
-      return S.Record(S.String, S.Number);
     case 9:
-      return S.suspend(() =>
-        S.Struct({
-          agent_conversation_id: S.optional(S.NullOr(S.String)),
-          can_cancel_reupload: S.optional(S.Boolean),
-          column_data_hash: S.optional(S.NullOr(S.String)),
-          column_mapping: S.optional(S.NullOr(__S(451, __c14, 3))),
-          display_name: S.optional(S.String),
-          errors: S.optional(__S(0, __c0, 0)),
-          failed_count: S.Number,
-          files: S.optional(__S(453, __c14, 5)),
-          files_complete: S.optional(S.Boolean),
-          finished_at: S.NullOr(S.String),
-          id: S.String,
-          imported_count: S.optional(S.Number),
-          inserted_at: S.String,
-          inserted_by: S.Unknown,
-          last_reupload_summary: S.optional(S.NullOr(__S(454, __c14, 6))),
-          legal_entity: S.optional(S.NullOr(__S(455, __c14, 7))),
-          max_files: S.optional(S.Number),
-          metadata: S.Unknown,
-          money_currency_digits: S.optional(S.NullOr(__S(456, __c14, 8))),
-          multi_file: S.optional(S.Boolean),
-          name: S.String,
-          pending_reupload_mode: S.optional(S.NullOr(S.String)),
-          processed_count: S.Number,
-          reupload_merge_fields: S.optional(__S(0, __c0, 0)),
-          reupload_modes: S.optional(__S(11136, __c348, 0)),
-          reupload_unmatched_identifiers: S.optional(__S(0, __c0, 0)),
-          server_metadata: S.optional(S.Unknown),
-          stage: S.String,
-          status: S.String,
-          total_count: S.Number,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "BulkEmploymentImportJob" });
+      return S.Array(__S(456, __c14, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          data: __S(457, __c14, 9),
+          file_position: S.optional(S.Number),
+          index: S.Number,
+          name: S.String,
+          sample_data: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BulkEmploymentImportJobColumnMappingSourceColumnsItem" });
+    case 11:
+      return S.Array(__S(458, __c14, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          auto_mapped_columns: S.optional(__S(0, __c0, 0)),
+          mapping: S.Unknown,
+          source_columns: __S(459, __c14, 11),
+          unavailable_columns: S.optional(__S(0, __c0, 0)),
+          unmapped_column_count: S.Number,
+          unmapped_columns: S.optional(__S(459, __c14, 11)),
+          unmapped_required_field_count: S.Number,
+        }),
+      ).annotate({ identifier: "BulkEmploymentImportJobColumnMapping" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          processed_count: S.Number,
+          files_complete: S.optional(S.Boolean),
+          inserted_at: S.String,
+          reupload_merge_fields: S.optional(__S(0, __c0, 0)),
+          imported_count: S.optional(S.Number),
+          skipped_lines: S.optional(S.NullOr(__S(450, __c14, 2))),
+          stage: S.String,
+          last_reupload_summary: S.optional(S.NullOr(__S(451, __c14, 3))),
+          money_currency_digits: S.optional(S.NullOr(__S(452, __c14, 4))),
+          column_data_hash: S.optional(S.NullOr(S.String)),
+          json_schema_params: S.optional(__S(453, __c14, 5)),
+          status: S.String,
+          updated_at: S.String,
+          name: S.String,
+          id: S.String,
+          can_cancel_reupload: S.optional(S.Boolean),
+          agent_conversation_id: S.optional(S.NullOr(S.String)),
+          legal_entity: S.optional(S.NullOr(__S(454, __c14, 6))),
+          combine: S.optional(S.NullOr(__S(455, __c14, 7))),
+          inserted_by: S.Unknown,
+          reupload_modes: S.optional(__S(11200, __c350, 0)),
+          errors: S.optional(__S(0, __c0, 0)),
+          files: S.optional(__S(457, __c14, 9)),
+          server_metadata: S.optional(S.Unknown),
+          multi_file: S.optional(S.Boolean),
+          reupload_unmatched_identifiers: S.optional(__S(0, __c0, 0)),
+          max_files: S.optional(S.Number),
+          failed_count: S.Number,
+          finished_at: S.NullOr(S.String),
+          total_count: S.Number,
+          metadata: S.Unknown,
+          pending_reupload_mode: S.optional(S.NullOr(S.String)),
+          display_name: S.optional(S.String),
+          column_mapping: S.optional(S.NullOr(__S(460, __c14, 12))),
+        }),
+      ).annotate({ identifier: "BulkEmploymentImportJob" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(461, __c14, 13),
         }),
       ).annotate({ identifier: "BulkEmploymentImportJobResponse" });
   }
@@ -18881,7 +19010,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            employing_countries: S.optional(__S(545, __c17, 1)),
+            employing_countries: S.optional(__S(577, __c18, 1)),
             employing_legal_entities: S.optional(__S(482, __c15, 2)),
             employing_legal_entity_counts: S.optional(__S(483, __c15, 3)),
             locked_field_overwrite: S.optional(S.NullOr(__S(484, __c15, 4))),
@@ -18917,65 +19046,77 @@ function __c15(j: number): any {
     case 11:
       return S.Record(S.String, S.Unknown);
     case 12:
-      return S.Record(S.String, S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          source: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "ImportJobRowMetadataContractWorkingTimePrefillValueValue" });
     case 13:
+      return S.Record(S.String, __S(492, __c15, 12));
+    case 14:
+      return S.Record(S.String, __S(493, __c15, 13));
+    case 15:
+      return S.Record(S.String, S.Unknown);
+    case 16:
       return S.suspend(() =>
         S.Struct({
           registered: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ImportJobRowMetadataLoginEmailSignalsPersonal" });
-    case 14:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          personal: S.optional(__S(493, __c15, 13)),
+          personal: S.optional(__S(496, __c15, 16)),
           sso_enforced: S.optional(S.Boolean),
-          work: S.optional(__S(493, __c15, 13)),
+          work: S.optional(__S(496, __c15, 16)),
         }),
       ).annotate({ identifier: "ImportJobRowMetadataLoginEmailSignals" });
-    case 15:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           amount: S.Number,
           currency_code: S.String,
         }),
       ).annotate({ identifier: "ImportJobRowMetadataPaidReserveExceededEstimate" });
-    case 16:
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          estimate: S.NullOr(__S(495, __c15, 15)),
+          estimate: S.NullOr(__S(498, __c15, 18)),
         }),
       ).annotate({ identifier: "ImportJobRowMetadataPaidReserveExceeded" });
-    case 17:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           client_name_check_notes: S.optional(__S(491, __c15, 11)),
+          contract_working_time_prefill: S.optional(__S(494, __c15, 14)),
           invite_outcome: S.optional(S.String),
-          job_title_eligibility_notes: S.optional(__S(492, __c15, 12)),
-          login_email_signals: S.optional(__S(494, __c15, 14)),
-          paid_reserve_exceeded: S.optional(__S(496, __c15, 16)),
+          job_title_eligibility_notes: S.optional(__S(495, __c15, 15)),
+          login_email_signals: S.optional(__S(497, __c15, 17)),
+          paid_reserve_exceeded: S.optional(__S(499, __c15, 19)),
         }),
       ).annotate({ identifier: "ImportJobRowMetadata" });
-    case 18:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           user_type: S.String,
         }),
       ).annotate({ identifier: "ImportJobRowRowErrorDetailsAmbiguousItemCreatedByRolesItem" });
-    case 19:
-      return S.Array(__S(498, __c15, 18));
-    case 20:
+    case 22:
+      return S.Array(__S(501, __c15, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          roles: S.optional(__S(499, __c15, 19)),
+          roles: S.optional(__S(502, __c15, 22)),
           slug: S.String,
         }),
       ).annotate({ identifier: "ImportJobRowRowErrorDetailsAmbiguousItemCreatedBy" });
-    case 21:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           amount: S.NullOr(S.Number),
-          created_by: S.NullOr(__S(500, __c15, 20)),
+          created_by: S.NullOr(__S(503, __c15, 23)),
           effective_date: S.NullOr(S.String),
           employee_identifier: S.NullOr(S.String),
           end_date: S.NullOr(S.String),
@@ -18985,15 +19126,15 @@ function __c15(j: number): any {
           slug: S.String,
         }),
       ).annotate({ identifier: "ImportJobRowRowErrorDetailsAmbiguousItem" });
-    case 22:
-      return S.Array(__S(501, __c15, 21));
-    case 23:
+    case 25:
+      return S.Array(__S(504, __c15, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
-          ambiguous: S.optional(__S(502, __c15, 22)),
+          ambiguous: S.optional(__S(505, __c15, 25)),
         }),
       ).annotate({ identifier: "ImportJobRowRowErrorDetails" });
-    case 24:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           error: S.optional(S.NullOr(S.String)),
@@ -19001,38 +19142,42 @@ function __c15(j: number): any {
           messages: __S(0, __c0, 0),
         }),
       ).annotate({ identifier: "ImportJobRowError" });
-    case 25:
-      return S.Array(__S(504, __c15, 24));
-    case 26:
+    case 28:
+      return S.Array(__S(507, __c15, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          data: __S(512, __c16, 0),
+          data: __S(544, __c17, 0),
           errors: __S(490, __c15, 10),
-          metadata: S.optional(__S(497, __c15, 17)),
-          row_error_details: S.optional(__S(503, __c15, 23)),
+          metadata: S.optional(__S(500, __c15, 20)),
+          row_error_details: S.optional(__S(506, __c15, 26)),
           row_errors: S.optional(S.Unknown),
-          row_level_errors: S.optional(__S(505, __c15, 25)),
+          row_level_errors: S.optional(__S(508, __c15, 28)),
           row_number: S.Number,
           schema_variant_id: S.optional(S.NullOr(S.String)),
           status: S.optional(S.String),
-          submission_errors: S.optional(__S(505, __c15, 25)),
+          submission_errors: S.optional(__S(508, __c15, 28)),
         }),
       ).annotate({ identifier: "ImportJobRow" });
-    case 27:
-      return S.Array(__S(506, __c15, 26));
-    case 28:
+    case 30:
+      return S.Array(__S(509, __c15, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
-          failures: __S(507, __c15, 27),
-          imported: __S(507, __c15, 27),
-          pending: __S(507, __c15, 27),
-          retryable: __S(507, __c15, 27),
-          skipped: __S(507, __c15, 27),
-          successes: __S(507, __c15, 27),
-          unprocessable: __S(507, __c15, 27),
+          failures: __S(510, __c15, 30),
+          imported: __S(510, __c15, 30),
+          pending: __S(510, __c15, 30),
+          retryable: __S(510, __c15, 30),
+          skipped: __S(510, __c15, 30),
+          successes: __S(510, __c15, 30),
+          unprocessable: __S(510, __c15, 30),
         }),
       ).annotate({ identifier: "ImportJobRowsResponseDataRows" });
-    case 29:
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           aggregates: S.optional(__S(486, __c15, 6)),
@@ -19040,27 +19185,27 @@ function __c15(j: number): any {
           counts_by_status: __S(489, __c15, 9),
           current_page: S.Number,
           match_count: S.optional(S.Number),
-          ordered_rows: S.optional(__S(10336, __c323, 0)),
-          rows: __S(508, __c15, 28),
+          ordered_rows: S.optional(__S(10400, __c325, 0)),
+          rows: __S(511, __c15, 31),
           total_count: S.Number,
           total_pages: S.Number,
         }),
       ).annotate({ identifier: "ImportJobRowsResponseData" });
-    case 30:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(509, __c15, 29),
+          data: __S(512, __c16, 0),
         }),
       ).annotate({ identifier: "ImportJobRowsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19070,10 +19215,10 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "ImportJobRowsResponseDataAggregatesEmployingCountriesItem" });
     case 1:
-      return S.Array(__S(544, __c17, 0));
+      return S.Array(__S(576, __c18, 0));
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19082,16 +19227,16 @@ function __c18(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/companies", code: 200 })),
       ).annotate({ identifier: "GetCompaniesRequest" });
     case 1:
-      return S.Array(__S(608, __c19, 0));
+      return S.Array(__S(640, __c20, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          companies: S.optional(__S(577, __c18, 1)),
+          companies: S.optional(__S(609, __c19, 1)),
         }),
       ).annotate({ identifier: "CompaniesResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19118,7 +19263,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "Company" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19130,7 +19275,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetCompaniesSchemaRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19140,23 +19285,23 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetCompanyRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          company: S.optional(__S(608, __c19, 0)),
+          company: S.optional(__S(640, __c20, 0)),
         }),
       ).annotate({ identifier: "CompanyResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(704, __c22, 0),
+          data: __S(736, __c23, 0),
         }),
       ).annotate({ identifier: "CompanyResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19170,31 +19315,15 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pricing_plan: __S(768, __c24, 0),
+          pricing_plan: __S(800, __c25, 0),
         }),
       ).annotate({ identifier: "CreatePricingPlanResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(737, __c23, 1),
+          data: __S(769, __c24, 1),
         }),
       ).annotate({ identifier: "CreatePricingPlanResponse" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          base_price: __S(800, __c25, 0),
-          end_date: S.NullOr(S.String),
-          id: S.String,
-          price: __S(800, __c25, 0),
-          product: __S(832, __c26, 0),
-          start_date: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PricingPlan" });
   }
 }
 function __c25(j: number): any {
@@ -19202,13 +19331,29 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          base_price: __S(832, __c26, 0),
+          end_date: S.NullOr(S.String),
+          id: S.String,
+          price: __S(832, __c26, 0),
+          product: __S(864, __c27, 0),
+          start_date: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PricingPlan" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           amount: S.Number,
-          currency: __S(864, __c27, 0),
+          currency: __S(896, __c28, 0),
         }),
       ).annotate({ identifier: "Price" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19224,7 +19369,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "Product" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19236,7 +19381,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "CurrencyDefinition" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19253,22 +19398,22 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "CompanyAction" });
     case 2:
-      return S.Array(__S(897, __c28, 1));
+      return S.Array(__S(929, __c29, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(898, __c28, 2)),
+          actions: S.optional(__S(930, __c29, 2)),
         }),
       ).annotate({ identifier: "CompanyActionsResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(899, __c28, 3),
+          data: __S(931, __c29, 3),
         }),
       ).annotate({ identifier: "CompanyActionsResponse" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19292,18 +19437,18 @@ function __c29(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          compliance_profile: __S(929, __c29, 1),
+          compliance_profile: __S(961, __c30, 1),
         }),
       ).annotate({ identifier: "CompanyComplianceProfileResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(930, __c29, 2)),
+          data: S.optional(__S(962, __c30, 2)),
         }),
       ).annotate({ identifier: "CompanyComplianceProfileResponse" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19324,18 +19469,18 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bill_to_legal_entity_id: S.optional(S.NullOr(S.String)),
-          cost_center_allocations: __S(994, __c31, 2),
+          cost_center_allocations: __S(1026, __c32, 2),
           employment_id: S.String,
           engaged_by_legal_entity_id: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "EmploymentWithCostCenterAllocations" });
     case 2:
-      return S.Array(__S(961, __c30, 1));
+      return S.Array(__S(993, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          employments: S.optional(__S(962, __c30, 2)),
+          employments: S.optional(__S(994, __c31, 2)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -19343,12 +19488,12 @@ function __c30(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(963, __c30, 3)),
+          data: S.optional(__S(995, __c31, 3)),
         }),
       ).annotate({ identifier: "ListCompanyCostCenterAllocationsResponse" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19361,7 +19506,7 @@ function __c31(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cost_center: __S(992, __c31, 0),
+          cost_center: __S(1024, __c32, 0),
           effective_from: S.NullOr(S.String),
           effective_to: S.NullOr(S.String),
           id: S.String,
@@ -19370,10 +19515,10 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "CostCenterAllocation" });
     case 2:
-      return S.Array(__S(993, __c31, 1));
+      return S.Array(__S(1025, __c32, 1));
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19387,22 +19532,22 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "CompanyCurrency" });
     case 2:
-      return S.Array(__S(1025, __c32, 1));
+      return S.Array(__S(1057, __c33, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          company_currencies: __S(1026, __c32, 2),
+          company_currencies: __S(1058, __c33, 2),
         }),
       ).annotate({ identifier: "CompanyCurrenciesResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1027, __c32, 3)),
+          data: S.optional(__S(1059, __c33, 3)),
         }),
       ).annotate({ identifier: "CompanyCurrenciesResponse" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19414,25 +19559,25 @@ function __c33(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/company-departments", code: 200 })),
       ).annotate({ identifier: "GetCompanyDepartmentsRequest" });
     case 1:
-      return S.Array(__S(12928, __c404, 0));
+      return S.Array(__S(12992, __c406, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          company_departments: __S(1057, __c33, 1),
+          company_departments: __S(1089, __c34, 1),
         }),
       ).annotate({ identifier: "ListCompanyDepartmentsPaginatedResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           current_page: S.Number,
-          data: __S(1058, __c33, 2),
+          data: __S(1090, __c34, 2),
           total_count: S.Number,
           total_pages: S.Number,
         }),
       ).annotate({ identifier: "ListCompanyDepartmentsPaginatedResponse" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19457,12 +19602,12 @@ function __c34(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1089, __c34, 1),
+          data: __S(1121, __c35, 1),
         }),
       ).annotate({ identifier: "OnboardingReservesStatusResponse" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19485,12 +19630,12 @@ function __c35(j: number): any {
         }),
       ).annotate({ identifier: "CompanyLegalEntity" });
     case 2:
-      return S.Array(__S(1121, __c35, 1));
+      return S.Array(__S(1153, __c36, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          legal_entities: S.optional(__S(1122, __c35, 2)),
+          legal_entities: S.optional(__S(1154, __c36, 2)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -19498,12 +19643,12 @@ function __c35(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1123, __c35, 3)),
+          data: S.optional(__S(1155, __c36, 3)),
         }),
       ).annotate({ identifier: "ListCompanyLegalEntitiesResponse" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19520,7 +19665,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetCompanyLegalEntityAdministrativeDetailsRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19530,7 +19675,7 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "AdministrativeOnboardingPrefillAiFieldsItem" });
     case 1:
-      return S.Array(__S(1184, __c37, 0));
+      return S.Array(__S(1216, __c38, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19540,7 +19685,7 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "AdministrativeOnboardingPrefillFailedChecksItem" });
     case 3:
-      return S.Array(__S(1186, __c37, 2));
+      return S.Array(__S(1218, __c38, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -19553,14 +19698,14 @@ function __c37(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          failed_check: S.NullOr(__S(1188, __c37, 4)),
+          failed_check: S.NullOr(__S(1220, __c38, 4)),
           file_name: S.NullOr(S.String),
           file_slug: S.NullOr(S.String),
           source: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "OnboardingPrefillFieldMetadataValue" });
     case 6:
-      return S.Record(S.String, __S(1189, __c37, 5));
+      return S.Record(S.String, __S(1221, __c38, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -19569,16 +19714,16 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "AdministrativeOnboardingPrefillFieldSourcesItem" });
     case 8:
-      return S.Array(__S(1191, __c37, 7));
+      return S.Array(__S(1223, __c38, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           administrative_draft_saved_at: S.NullOr(S.String),
-          ai_fields: __S(1185, __c37, 1),
+          ai_fields: __S(1217, __c38, 1),
           ai_values_consent_statement: S.String,
-          failed_checks: __S(1187, __c37, 3),
-          field_metadata: S.optional(__S(1190, __c37, 6)),
-          field_sources: __S(1192, __c37, 8),
+          failed_checks: __S(1219, __c38, 3),
+          field_metadata: S.optional(__S(1222, __c38, 6)),
+          field_sources: __S(1224, __c38, 8),
           filled_for_you_count: S.optional(S.Number),
           needs_customer_count: S.optional(S.Number),
         }),
@@ -19586,18 +19731,18 @@ function __c37(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          onboarding_prefill: S.optional(__S(1193, __c37, 9)),
+          onboarding_prefill: S.optional(__S(1225, __c38, 9)),
         }),
       ).annotate({ identifier: "GetCompanyLegalEntityAdministrativeDetailsResponseData" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1194, __c37, 10),
+          data: __S(1226, __c38, 10),
         }),
       ).annotate({ identifier: "GetCompanyLegalEntityAdministrativeDetailsResponse" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19626,7 +19771,7 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cor: S.Boolean,
-          ineligibility_reasons: __S(1217, __c38, 1),
+          ineligibility_reasons: __S(1249, __c39, 1),
           plus: S.Boolean,
           standard: S.Boolean,
         }),
@@ -19634,19 +19779,19 @@ function __c38(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          contractor_eligibility: __S(1218, __c38, 2),
+          contractor_eligibility: __S(1250, __c39, 2),
           cor_supported_country_codes: __S(0, __c0, 0),
         }),
       ).annotate({ identifier: "ContractorEligibilityResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1219, __c38, 3),
+          data: __S(1251, __c39, 3),
         }),
       ).annotate({ identifier: "ContractorEligibilityResponse" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19677,7 +19822,7 @@ function __c39(j: number): any {
         S.Struct({
           category: S.String,
           code: S.String,
-          custom_configuration: S.optional(__S(1249, __c39, 1)),
+          custom_configuration: S.optional(__S(1281, __c40, 1)),
           description: S.optional(S.NullOr(S.String)),
           external_import_code: S.optional(S.NullOr(S.String)),
           name: S.String,
@@ -19686,12 +19831,12 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "PayCode" });
     case 3:
-      return S.Array(__S(1250, __c39, 2));
+      return S.Array(__S(1282, __c40, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          pay_codes: S.optional(__S(1251, __c39, 3)),
+          pay_codes: S.optional(__S(1283, __c40, 3)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -19699,12 +19844,12 @@ function __c39(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1252, __c39, 4)),
+          data: S.optional(__S(1284, __c40, 4)),
         }),
       ).annotate({ identifier: "ListPayCodesResponse" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19717,7 +19862,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "CreateContractAmendmentRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19734,7 +19879,7 @@ function __c41(j: number): any {
           effective_date: S.optional(S.String),
           reason_for_change: S.optional(S.NullOr(S.String)),
           reason_for_change_description: S.optional(S.NullOr(S.String)),
-          salary_decrease_details: S.optional(S.NullOr(__S(1312, __c41, 0))),
+          salary_decrease_details: S.optional(S.NullOr(__S(1344, __c42, 0))),
         }),
       ).annotate({ identifier: "RequestDetails" });
     case 2:
@@ -19744,7 +19889,7 @@ function __c41(j: number): any {
           changes: S.Unknown,
           employment_id: S.String,
           id: S.String,
-          request_details: __S(1313, __c41, 1),
+          request_details: __S(1345, __c42, 1),
           requested_by: S.String,
           status: S.String,
           submitted_at: S.String,
@@ -19754,18 +19899,18 @@ function __c41(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          contract_amendment: __S(1314, __c41, 2),
+          contract_amendment: __S(1346, __c42, 2),
         }),
       ).annotate({ identifier: "ContractAmendmentResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1315, __c41, 3)),
+          data: S.optional(__S(1347, __c42, 3)),
         }),
       ).annotate({ identifier: "ContractAmendmentResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19775,7 +19920,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetCompanyManagerRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19785,7 +19930,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "CompanyManagerResponse" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19800,7 +19945,7 @@ function __c44(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          company_managers: S.optional(__S(1409, __c44, 1)),
+          company_managers: S.optional(__S(1441, __c45, 1)),
           current_page: S.optional(S.Number),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
@@ -19809,12 +19954,12 @@ function __c44(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1410, __c44, 2)),
+          data: S.optional(__S(1442, __c45, 2)),
         }),
       ).annotate({ identifier: "CompanyManagersResponse" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19825,22 +19970,22 @@ function __c45(j: number): any {
         ),
       ).annotate({ identifier: "GetCompanyPricingPlansRequest" });
     case 1:
-      return S.Array(__S(768, __c24, 0));
+      return S.Array(__S(800, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pricing_plans: __S(1441, __c45, 1),
+          pricing_plans: __S(1473, __c46, 1),
         }),
       ).annotate({ identifier: "ListCompanyPricingPlansResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1442, __c45, 2),
+          data: __S(1474, __c46, 2),
         }),
       ).annotate({ identifier: "ListCompanyPricingPlansResponse" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19853,28 +19998,28 @@ function __c46(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          base_price: __S(800, __c25, 0),
+          base_price: __S(832, __c26, 0),
           id: S.String,
           name: S.String,
         }),
       ).annotate({ identifier: "ProductPrice" });
     case 2:
-      return S.Array(__S(1473, __c46, 1));
+      return S.Array(__S(1505, __c47, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          product_prices: __S(1474, __c46, 2),
+          product_prices: __S(1506, __c47, 2),
         }),
       ).annotate({ identifier: "ListProductPricesResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1475, __c46, 3),
+          data: __S(1507, __c47, 3),
         }),
       ).annotate({ identifier: "ListProductPricesResponse" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19885,16 +20030,16 @@ function __c47(j: number): any {
         ),
       ).annotate({ identifier: "GetCompanyWebhookCallbacksRequest" });
     case 1:
-      return S.Array(__S(12704, __c397, 0));
+      return S.Array(__S(12768, __c399, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1505, __c47, 1),
+          data: __S(1537, __c48, 1),
         }),
       ).annotate({ identifier: "ListWebhookCallbacksResponse" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19904,7 +20049,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetContractAmendmentRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19929,11 +20074,11 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "MinimalContractAmendment" });
     case 2:
-      return S.Array(__S(1569, __c49, 1));
+      return S.Array(__S(1601, __c50, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          contract_amendments: S.optional(__S(1570, __c49, 2)),
+          contract_amendments: S.optional(__S(1602, __c50, 2)),
           current_page: S.optional(S.Number),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
@@ -19942,12 +20087,12 @@ function __c49(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1571, __c49, 3)),
+          data: S.optional(__S(1603, __c50, 3)),
         }),
       ).annotate({ identifier: "ListContractAmendmentResponse" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19960,7 +20105,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetContractAmendmentsSchemaRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19971,18 +20116,18 @@ function __c51(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          contractor_invoice: __S(1667, __c52, 3),
+          contractor_invoice: __S(1699, __c53, 3),
         }),
       ).annotate({ identifier: "ContractorInvoiceResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1633, __c51, 1),
+          data: __S(1665, __c52, 1),
         }),
       ).annotate({ identifier: "ContractorInvoiceResponse" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19993,7 +20138,7 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "ContractorInvoiceItem" });
     case 1:
-      return S.Array(__S(1664, __c52, 0));
+      return S.Array(__S(1696, __c53, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20019,11 +20164,11 @@ function __c52(j: number): any {
           employment_id: S.optional(S.String),
           fx_rate: S.optional(S.NullOr(S.Number)),
           id: S.String,
-          items: __S(1665, __c52, 1),
+          items: __S(1697, __c53, 1),
           number: S.optional(S.NullOr(S.String)),
           paid_out_at: S.optional(S.NullOr(S.String)),
           pay_out_method: S.optional(S.NullOr(S.String)),
-          payment: S.optional(S.NullOr(__S(1666, __c52, 2))),
+          payment: S.optional(S.NullOr(__S(1698, __c53, 2))),
           processing_fee: S.optional(S.NullOr(S.Number)),
           processing_fee_currency: S.optional(S.NullOr(S.String)),
           processing_fee_payer: S.optional(S.NullOr(S.String)),
@@ -20036,7 +20181,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "ContractorInvoice" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20059,11 +20204,11 @@ function __c53(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/contractor-invoices", code: 200 })),
       ).annotate({ identifier: "GetContractorInvoicesRequest" });
     case 1:
-      return S.Array(__S(1667, __c52, 3));
+      return S.Array(__S(1699, __c53, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          contractor_invoices: S.optional(__S(1697, __c53, 1)),
+          contractor_invoices: S.optional(__S(1729, __c54, 1)),
           current_page: S.optional(S.Number),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
@@ -20072,12 +20217,12 @@ function __c53(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1698, __c53, 2)),
+          data: S.optional(__S(1730, __c54, 2)),
         }),
       ).annotate({ identifier: "ListContractorInvoicesResponse" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20098,12 +20243,12 @@ function __c54(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1729, __c54, 1)),
+          data: S.optional(__S(1761, __c55, 1)),
         }),
       ).annotate({ identifier: "ContractAmendmentAutomatableResponse" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20113,16 +20258,16 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetContractorInvoiceScheduleRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           currency: S.String,
-          custom_days: S.optional(S.NullOr(__S(10336, __c323, 0))),
+          custom_days: S.optional(S.NullOr(__S(10400, __c325, 0))),
           employment_id: S.String,
           id: S.String,
-          items: __S(10369, __c324, 1),
+          items: __S(10433, __c326, 1),
           next_invoice_at: S.optional(S.NullOr(S.String)),
           note: S.optional(S.NullOr(S.String)),
           nr_occurrences: S.optional(S.NullOr(S.Number)),
@@ -20135,23 +20280,23 @@ function __c56(j: number): any {
       ).annotate({ identifier: "ContractorInvoiceSchedule" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          contractor_invoice_schedule: __S(1792, __c56, 0),
+          contractor_invoice_schedule: __S(1824, __c57, 0),
         }),
       ).annotate({ identifier: "ContractorInvoiceScheduleResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1824, __c57, 0),
+          data: __S(1856, __c58, 0),
         }),
       ).annotate({ identifier: "ContractorInvoiceScheduleResponse" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20171,11 +20316,11 @@ function __c58(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/contractor-invoice-schedules", code: 200 })),
       ).annotate({ identifier: "GetContractorInvoiceSchedulesRequest" });
     case 1:
-      return S.Array(__S(1792, __c56, 0));
+      return S.Array(__S(1824, __c57, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          contractor_invoice_schedules: S.optional(__S(1857, __c58, 1)),
+          contractor_invoice_schedules: S.optional(__S(1889, __c59, 1)),
           current_page: S.optional(S.Number),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
@@ -20184,12 +20329,12 @@ function __c58(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1858, __c58, 2)),
+          data: S.optional(__S(1890, __c59, 2)),
         }),
       ).annotate({ identifier: "ListContractorInvoiceSchedulesResponse" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20211,30 +20356,30 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "ContractorInvoiceSequenceField" });
     case 2:
-      return S.Array(__S(1889, __c59, 1));
+      return S.Array(__S(1921, __c60, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
-          fields: __S(1890, __c59, 2),
+          fields: __S(1922, __c60, 2),
           id: S.String,
         }),
       ).annotate({ identifier: "ContractorInvoiceSequence" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          contractor_invoice_sequence: __S(1891, __c59, 3),
+          contractor_invoice_sequence: __S(1923, __c60, 3),
         }),
       ).annotate({ identifier: "ContractorInvoiceSequenceResponseData" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1892, __c59, 4),
+          data: __S(1924, __c60, 4),
         }),
       ).annotate({ identifier: "ContractorInvoiceSequenceResponse" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20248,12 +20393,12 @@ function __c60(j: number): any {
         ),
       ).annotate({ identifier: "GetContractorsCorTerminationRequestsRequest" });
     case 1:
-      return S.Array(__S(1952, __c61, 0));
+      return S.Array(__S(1984, __c62, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          termination_requests: S.optional(__S(1921, __c60, 1)),
+          termination_requests: S.optional(__S(1953, __c61, 1)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -20261,12 +20406,12 @@ function __c60(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1922, __c60, 2)),
+          data: S.optional(__S(1954, __c61, 2)),
         }),
       ).annotate({ identifier: "IndexCorTerminationRequestsResponse" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20283,7 +20428,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "CorTerminationRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20301,18 +20446,18 @@ function __c62(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          contract_document: __S(2018, __c63, 2),
+          contract_document: __S(2050, __c64, 2),
         }),
       ).annotate({ identifier: "ContractDocumentResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1985, __c62, 1),
+          data: __S(2017, __c63, 1),
         }),
       ).annotate({ identifier: "ContractDocumentResponse" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20329,19 +20474,19 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "Signatory" });
     case 1:
-      return S.Array(__S(2016, __c63, 0));
+      return S.Array(__S(2048, __c64, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           content: S.String,
           name: S.String,
-          signatories: __S(2017, __c63, 1),
+          signatories: __S(2049, __c64, 1),
           status: S.String,
         }),
       ).annotate({ identifier: "ContractDocumentResponseDataContractDocument" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20364,16 +20509,16 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "ContractorCurrencyItem" });
     case 2:
-      return S.Array(__S(2049, __c64, 1));
+      return S.Array(__S(2081, __c65, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2050, __c64, 2),
+          data: __S(2082, __c65, 2),
         }),
       ).annotate({ identifier: "ContractorCurrencyResponse" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20410,13 +20555,13 @@ function __c65(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          company_product: __S(2081, __c65, 1),
-          company_product_discount: __S(2082, __c65, 2),
-          currency: __S(6656, __c208, 0),
-          eligibility_questionnaire: S.optional(__S(2656, __c83, 0)),
+          company_product: __S(2113, __c66, 1),
+          company_product_discount: __S(2114, __c66, 2),
+          currency: __S(6688, __c209, 0),
+          eligibility_questionnaire: S.optional(__S(2688, __c84, 0)),
           is_termination_fees_enabled: S.optional(S.Boolean),
-          price: __S(2083, __c65, 3),
-          product: __S(832, __c26, 0),
+          price: __S(2115, __c66, 3),
+          product: __S(864, __c27, 0),
           total_amount: S.NullOr(S.Number),
           total_discount: S.optional(S.Number),
           total_in_advance: S.optional(S.Number),
@@ -20424,16 +20569,16 @@ function __c65(j: number): any {
         }),
       ).annotate({ identifier: "ContractorSubscriptionsSummary" });
     case 5:
-      return S.Array(__S(2084, __c65, 4));
+      return S.Array(__S(2116, __c66, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2085, __c65, 5),
+          data: __S(2117, __c66, 5),
         }),
       ).annotate({ identifier: "ContractorSubscriptionSummariesResponse" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20451,12 +20596,12 @@ function __c66(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1952, __c61, 0),
+          data: __S(1984, __c62, 0),
         }),
       ).annotate({ identifier: "CorTerminationRequestResponse" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20471,22 +20616,22 @@ function __c67(j: number): any {
         ),
       ).annotate({ identifier: "GetContractorsEmploymentRatesRequest" });
     case 1:
-      return S.Array(__S(12066, __c377, 2));
+      return S.Array(__S(12130, __c379, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rates: __S(2145, __c67, 1),
+          rates: __S(2177, __c68, 1),
         }),
       ).annotate({ identifier: "ListContractorRatesResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2146, __c67, 2),
+          data: __S(2178, __c68, 2),
         }),
       ).annotate({ identifier: "ListContractorRatesResponse" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20512,20 +20657,20 @@ function __c68(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(2177, __c68, 1)),
+          data: S.optional(__S(2209, __c69, 1)),
         }),
       ).annotate({ identifier: "EligibilityQuestionnaireJSONSchemaResponse" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           currency: S.NullOr(S.String),
-          custom_days: S.optional(S.NullOr(__S(10336, __c323, 0))),
+          custom_days: S.optional(S.NullOr(__S(10400, __c325, 0))),
           employment_id: S.String,
-          items: __S(10369, __c324, 1),
+          items: __S(10433, __c326, 1),
           note: S.optional(S.String),
           nr_occurrences: S.optional(S.Number),
           number: S.optional(S.String),
@@ -20534,16 +20679,16 @@ function __c69(j: number): any {
         }),
       ).annotate({ identifier: "ContractorInvoiceScheduleCreateParams" });
     case 1:
-      return S.Array(__S(2208, __c69, 0));
+      return S.Array(__S(2240, __c70, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          contractor_invoice_schedules: __S(2209, __c69, 1),
+          contractor_invoice_schedules: __S(2241, __c70, 1),
         }).pipe(T.Http({ method: "POST", uri: "/v1/contractor-invoice-schedules", code: 200 })),
       ).annotate({ identifier: "CreateContractorInvoiceScheduleRequest" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20552,14 +20697,14 @@ function __c70(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/cost-calculator/countries", code: 200 })),
       ).annotate({ identifier: "GetCostCalculatorCountriesRequest" });
     case 1:
-      return S.Array(__S(6593, __c206, 1));
+      return S.Array(__S(6625, __c207, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           availability: S.String,
-          child_regions: __S(2241, __c70, 1),
+          child_regions: __S(2273, __c71, 1),
           code: S.String,
-          currency: __S(6656, __c208, 0),
+          currency: __S(6688, __c209, 0),
           has_additional_fields: S.optional(S.Boolean),
           name: S.String,
           original_country_slug: S.String,
@@ -20567,16 +20712,16 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "CostCalculatorCountryLevelRegion" });
     case 3:
-      return S.Array(__S(2242, __c70, 2));
+      return S.Array(__S(2274, __c71, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2243, __c70, 3),
+          data: __S(2275, __c71, 3),
         }),
       ).annotate({ identifier: "CostCalculatorListCountryResponse" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20589,12 +20734,12 @@ function __c71(j: number): any {
       ).annotate({ identifier: "GetCostCalculatorRegionFieldsRequest" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          properties: __S(512, __c16, 0),
+          properties: __S(544, __c17, 0),
           required: S.optional(__S(0, __c0, 0)),
           x_jsf_order: S.optional(__S(0, __c0, 0).pipe(T.Body("x-jsf-order"))),
         }),
@@ -20602,35 +20747,35 @@ function __c72(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          schema: S.optional(__S(2304, __c72, 0)),
+          schema: S.optional(__S(2336, __c73, 0)),
           version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "JSONSchemaResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(2305, __c72, 1)),
+          data: S.optional(__S(2337, __c73, 1)),
         }),
       ).annotate({ identifier: "JSONSchemaResponse" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/countries", code: 200 })),
       ).annotate({ identifier: "GetCountriesRequest" });
     case 1:
-      return S.Array(__S(13250, __c414, 2));
+      return S.Array(__S(13314, __c416, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(2337, __c73, 1)),
+          data: S.optional(__S(2369, __c74, 1)),
         }),
       ).annotate({ identifier: "CountriesResponse" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20649,7 +20794,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "GetCountryRequest" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20668,19 +20813,19 @@ function __c75(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          schema: __S(512, __c16, 0),
+          schema: __S(544, __c17, 0),
           version: S.Number,
         }),
       ).annotate({ identifier: "ContractorContractDetailsResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(2401, __c75, 1)),
+          data: S.optional(__S(2433, __c76, 1)),
         }),
       ).annotate({ identifier: "ContractorContractDetailsResponse" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20702,16 +20847,16 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "Holiday" });
     case 2:
-      return S.Array(__S(2433, __c76, 1));
+      return S.Array(__S(2465, __c77, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(2434, __c76, 2)),
+          data: S.optional(__S(2466, __c77, 2)),
         }),
       ).annotate({ identifier: "HolidaysResponse" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20731,7 +20876,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "GetCountryLegalEntityFormRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20742,12 +20887,12 @@ function __c78(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/custom-fields", code: 200 })),
       ).annotate({ identifier: "GetCustomFieldsRequest" });
     case 1:
-      return S.Array(__S(9152, __c286, 0));
+      return S.Array(__S(9184, __c287, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          custom_fields: S.optional(__S(2497, __c78, 1)),
+          custom_fields: S.optional(__S(2529, __c79, 1)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -20755,12 +20900,12 @@ function __c78(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(2498, __c78, 2)),
+          data: S.optional(__S(2530, __c79, 2)),
         }),
       ).annotate({ identifier: "ListEmploymentCustomFieldsResponse" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20777,7 +20922,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "GetCustomFieldValueRequest" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20789,18 +20934,18 @@ function __c80(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          custom_field_value: __S(2560, __c80, 0),
+          custom_field_value: __S(2592, __c81, 0),
         }),
       ).annotate({ identifier: "EmploymentCustomFieldValueResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2561, __c80, 1),
+          data: __S(2593, __c81, 1),
         }),
       ).annotate({ identifier: "EmploymentCustomFieldValueResponse" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20810,7 +20955,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "GetDirectOffboardingRequest" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
@@ -20819,7 +20964,7 @@ function __c82(j: number): any {
         S.Struct({
           json_schema_version: S.optional(S.Unknown.pipe(T.Query())),
           employment_slug: S.String,
-          responses: __S(2624, __c82, 0),
+          responses: __S(2656, __c83, 0),
           type: S.String,
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/contractors/eligibility-questionnaire", code: 200 }),
@@ -20828,12 +20973,12 @@ function __c82(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2656, __c83, 0),
+          data: __S(2688, __c84, 0),
         }),
       ).annotate({ identifier: "EligibilityQuestionnaireResponse" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20848,7 +20993,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "EligibilityQuestionnaire" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20860,12 +21005,12 @@ function __c84(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/direct-offboardings", code: 200 })),
       ).annotate({ identifier: "GetDirectOffboardingsRequest" });
     case 1:
-      return S.Array(__S(9536, __c298, 0));
+      return S.Array(__S(9568, __c299, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          direct_offboardings: S.optional(__S(2689, __c84, 1)),
+          direct_offboardings: S.optional(__S(2721, __c85, 1)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -20873,12 +21018,12 @@ function __c84(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(2690, __c84, 2)),
+          data: S.optional(__S(2722, __c85, 2)),
         }),
       ).annotate({ identifier: "ListDirectOffboardingResponse" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20888,21 +21033,21 @@ function __c85(j: number): any {
       ).annotate({ identifier: "GetEmployeeAddressRequest" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           address_details: S.optional(S.NullOr(S.Unknown)),
           administrative_details: S.optional(S.Unknown),
-          bank_account_details: S.optional(__S(2752, __c86, 0)),
-          basic_information: S.optional(S.Unknown),
+          bank_account_details: S.optional(__S(2784, __c87, 0)),
+          basic_information: S.optional(__S(10272, __c321, 0)),
           billing_address_details: S.optional(S.Unknown),
           contract_details: S.optional(S.Unknown),
           contract_origin: S.optional(S.NullOr(S.String)),
@@ -20919,18 +21064,18 @@ function __c87(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          employment: S.optional(__S(2784, __c87, 0)),
+          employment: S.optional(__S(2816, __c88, 0)),
         }),
       ).annotate({ identifier: "EmploymentDetailsOnlyResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2785, __c87, 1),
+          data: __S(2817, __c88, 1),
         }),
       ).annotate({ identifier: "EmploymentDetailsOnlyResponse" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20940,7 +21085,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "GetEmployeeBankAccountRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20948,7 +21093,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "GetEmployeeCurrentRequest" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20970,18 +21115,18 @@ function __c90(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          document: S.optional(__S(2881, __c90, 1)),
+          document: S.optional(__S(2913, __c91, 1)),
         }),
       ).annotate({ identifier: "DownloadDocumentResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2882, __c90, 2),
+          data: __S(2914, __c91, 2),
         }),
       ).annotate({ identifier: "DownloadDocumentResponse" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20999,7 +21144,7 @@ function __c91(j: number): any {
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          documents: S.optional(__S(2944, __c92, 0)),
+          documents: S.optional(__S(2976, __c93, 0)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -21007,18 +21152,18 @@ function __c91(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(2913, __c91, 1)),
+          data: S.optional(__S(2945, __c92, 1)),
         }),
       ).annotate({ identifier: "ListDocumentsResponse" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9856, __c308, 0));
+      return S.Array(__S(9888, __c309, 0));
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21028,7 +21173,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "GetEmployeeEmergencyContactRequest" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21039,7 +21184,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "GetEmployeeExpenseCategoriesRequest" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21056,7 +21201,7 @@ function __c95(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           instructions: S.optional(S.NullOr(S.String)),
           is_selectable: S.optional(S.Boolean),
-          parent: S.optional(S.NullOr(__S(3040, __c95, 0))),
+          parent: S.optional(S.NullOr(__S(3072, __c96, 0))),
           prompt: S.optional(S.NullOr(S.String)),
           scope: S.optional(S.String),
           slug: S.optional(S.String),
@@ -21065,16 +21210,16 @@ function __c95(j: number): any {
         }),
       ).annotate({ identifier: "ExpenseCategoryNode" });
     case 2:
-      return S.Array(__S(3041, __c95, 1));
+      return S.Array(__S(3073, __c96, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(3042, __c95, 2)),
+          data: S.optional(__S(3074, __c96, 2)),
         }),
       ).annotate({ identifier: "ListExpenseCategoriesResponse" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21082,7 +21227,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "GetEmployeeExpensesRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21097,12 +21242,12 @@ function __c97(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3105, __c97, 1),
+          data: __S(3137, __c98, 1),
         }),
       ).annotate({ identifier: "EmployeeFederalTaxesResponse" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21118,7 +21263,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "CreateContractorsEmploymentActivateRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21129,12 +21274,12 @@ function __c99(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3168, __c99, 0),
+          data: __S(3200, __c100, 0),
         }),
       ).annotate({ identifier: "SuccessResponse" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21142,7 +21287,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "GetEmployeeIncentivesRequest" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21150,7 +21295,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "GetEmployeeLeavePoliciesRequest" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21162,16 +21307,16 @@ function __c102(j: number): any {
         }),
       ).annotate({ identifier: "LeavePolicyDetails" });
     case 1:
-      return S.Array(__S(3264, __c102, 0));
+      return S.Array(__S(3296, __c103, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3265, __c102, 1),
+          data: __S(3297, __c103, 1),
         }),
       ).annotate({ identifier: "ListLeavePoliciesDetailsResponse" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21181,7 +21326,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "GetEmployeeLeavePoliciesSummaryRequest" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21265,28 +21410,28 @@ function __c104(j: number): any {
           annual_balance: S.Unknown,
           annual_entitlement: S.Unknown,
           balance: S.Unknown,
-          booked: __S(3328, __c104, 0),
+          booked: __S(3360, __c105, 0),
           current_entitlement: S.Unknown,
-          leave_policy: __S(3329, __c104, 1),
-          pending_approval: __S(3330, __c104, 2),
-          taken: __S(3331, __c104, 3),
-          upcoming_approved: __S(3332, __c104, 4),
-          upcoming_requested: __S(3333, __c104, 5),
-          used: __S(3334, __c104, 6),
+          leave_policy: __S(3361, __c105, 1),
+          pending_approval: __S(3362, __c105, 2),
+          taken: __S(3363, __c105, 3),
+          upcoming_approved: __S(3364, __c105, 4),
+          upcoming_requested: __S(3365, __c105, 5),
+          used: __S(3366, __c105, 6),
           working_hours_per_day: S.Number,
         }),
       ).annotate({ identifier: "LeavePolicySummary" });
     case 8:
-      return S.Array(__S(3335, __c104, 7));
+      return S.Array(__S(3367, __c105, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3336, __c104, 8),
+          data: __S(3368, __c105, 8),
         }),
       ).annotate({ identifier: "ListLeavePoliciesSummaryResponse" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21318,21 +21463,21 @@ function __c105(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          currency: S.optional(S.NullOr(__S(3361, __c105, 1))),
+          currency: S.optional(S.NullOr(__S(3393, __c106, 1))),
           id: S.String,
           name: S.String,
-          net_salary: S.optional(S.NullOr(__S(3362, __c105, 2))),
+          net_salary: S.optional(S.NullOr(__S(3394, __c106, 2))),
           period_end: S.optional(S.NullOr(S.String)),
           period_start: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PayslipFile" });
     case 4:
-      return S.Array(__S(3363, __c105, 3));
+      return S.Array(__S(3395, __c106, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          payslip_files: S.optional(__S(3364, __c105, 4)),
+          payslip_files: S.optional(__S(3396, __c106, 4)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -21340,12 +21485,12 @@ function __c105(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(3365, __c105, 5)),
+          data: S.optional(__S(3397, __c106, 5)),
         }),
       ).annotate({ identifier: "ListPayslipFilesResponse" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21383,20 +21528,20 @@ function __c106(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          file: __S(3393, __c106, 1),
+          file: __S(3425, __c107, 1),
           has_employee_payroll_overviews: S.Boolean,
           payroll_output: S.optional(S.NullOr(S.Unknown)),
-          payroll_run: S.optional(S.NullOr(__S(3394, __c106, 2))),
-          payslip: __S(3395, __c106, 3),
+          payroll_run: S.optional(S.NullOr(__S(3426, __c107, 2))),
+          payslip: __S(3427, __c107, 3),
         }),
       ).annotate({ identifier: "PayslipItem" });
     case 5:
-      return S.Array(__S(3396, __c106, 4));
+      return S.Array(__S(3428, __c107, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          payslips: S.optional(__S(3397, __c106, 5)),
+          payslips: S.optional(__S(3429, __c107, 5)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -21404,12 +21549,12 @@ function __c106(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(3398, __c106, 6)),
+          data: S.optional(__S(3430, __c107, 6)),
         }),
       ).annotate({ identifier: "ListEmployeePayslipsResponse" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21419,7 +21564,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "GetEmployeePersonalDetailsRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21429,7 +21574,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "GetEmployeePersonalInformationRequest" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21448,12 +21593,12 @@ function __c109(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3489, __c109, 1),
+          data: __S(3521, __c110, 1),
         }),
       ).annotate({ identifier: "EmployeeStateTaxesResponse" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21464,15 +21609,15 @@ function __c110(j: number): any {
       ).annotate({ identifier: "GetEmployeeTimeoffRequest" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(10051, __c314, 3));
+      return S.Array(__S(10083, __c315, 3));
     case 1:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          timeoffs: S.optional(__S(3552, __c111, 0)),
+          timeoffs: S.optional(__S(3584, __c112, 0)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -21480,12 +21625,12 @@ function __c111(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(3553, __c111, 1)),
+          data: S.optional(__S(3585, __c112, 1)),
         }),
       ).annotate({ identifier: "ListTimeoffResponse" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21496,7 +21641,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "GetEmployeeTimesheetsRequest" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21514,7 +21659,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "CreateContractorsEmploymentContractDocumentRequest" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21526,18 +21671,18 @@ function __c114(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          contract_document: __S(3648, __c114, 0),
+          contract_document: __S(3680, __c115, 0),
         }),
       ).annotate({ identifier: "CreateContractDocumentResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3649, __c114, 1),
+          data: __S(3681, __c115, 1),
         }),
       ).annotate({ identifier: "CreateContractDocumentResponse" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21557,16 +21702,16 @@ function __c115(j: number): any {
           manager_email: S.NullOr(S.String),
           provisional_start_date: S.optional(S.String),
           address_details: S.Unknown,
-          pricing_plan_details: __S(3712, __c116, 0),
+          pricing_plan_details: __S(3744, __c117, 0),
           full_name: S.String,
           partner_external_id: S.optional(S.NullOr(S.String)),
           type: S.String,
-          contractor_settings: S.optional(S.NullOr(__S(3713, __c116, 1))),
+          contractor_settings: S.optional(S.NullOr(__S(3745, __c117, 1))),
           employment_lifecycle_stage: S.String,
           eor_hiring_model: S.optional(S.NullOr(S.String)),
           administrative_details: S.Unknown,
           contractor_type: S.optional(S.NullOr(S.String)),
-          contractor_rate: S.optional(S.NullOr(__S(3716, __c116, 4))),
+          contractor_rate: S.optional(S.NullOr(__S(3748, __c117, 4))),
           company_id: S.String,
           expiration_date: S.optional(S.NullOr(S.String)),
           work_address_details: S.Unknown,
@@ -21575,7 +21720,7 @@ function __c115(j: number): any {
           status: S.String,
           updated_at: S.String,
           has_active_withdrawal_method: S.optional(S.Boolean),
-          basic_information: S.optional(S.Unknown),
+          basic_information: S.optional(__S(10272, __c321, 0)),
           job_title: S.NullOr(S.String),
           id: S.String,
           probation_period_end_date: S.optional(S.String),
@@ -21586,16 +21731,16 @@ function __c115(j: number): any {
           external_id: S.optional(S.NullOr(S.String)),
           employment_model: S.NullOr(S.String),
           personal_email: S.String,
-          country: S.NullOr(__S(13250, __c414, 2)),
+          country: S.NullOr(__S(13314, __c416, 2)),
           user_status: S.optional(S.String),
           seniority_date: S.optional(S.String),
-          bank_account_details: __S(2752, __c86, 0),
-          files: __S(2944, __c92, 0),
+          bank_account_details: __S(2784, __c87, 0),
+          files: __S(2976, __c93, 0),
           is_offboarding_service_charge_waived: S.optional(S.NullOr(S.Boolean)),
           active_contract_id: S.optional(S.String),
           engaged_by_legal_entity_id: S.optional(S.NullOr(S.String)),
           billing_address_details: S.Unknown,
-          onboarding_tasks: __S(3718, __c116, 6),
+          onboarding_tasks: __S(3750, __c117, 6),
           contract_details: S.Unknown,
           emergency_contact_details: S.Unknown,
           eligible_for_onboarding_cancellation: S.Boolean,
@@ -21608,18 +21753,18 @@ function __c115(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          employment: S.optional(__S(3681, __c115, 1)),
+          employment: S.optional(__S(3713, __c116, 1)),
         }),
       ).annotate({ identifier: "EmploymentShowResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3682, __c115, 2),
+          data: __S(3714, __c116, 2),
         }),
       ).annotate({ identifier: "EmploymentShowResponse" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21646,13 +21791,13 @@ function __c116(j: number): any {
       return S.suspend(() =>
         S.Struct({
           amount: S.optional(S.Number),
-          currency: S.optional(__S(3714, __c116, 2)),
+          currency: S.optional(__S(3746, __c117, 2)),
         }),
       ).annotate({ identifier: "EmploymentShowResponseDataEmploymentContractorRateAmount" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          amount: S.optional(__S(3715, __c116, 3)),
+          amount: S.optional(__S(3747, __c117, 3)),
           pay_frequency: S.optional(S.NullOr(S.String)),
           slug: S.optional(S.String),
           type: S.optional(S.String),
@@ -21668,20 +21813,20 @@ function __c116(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          address_details: __S(3717, __c116, 5),
-          administrative_details: __S(3717, __c116, 5),
-          bank_account_details: __S(3717, __c116, 5),
-          billing_address_details: __S(3717, __c116, 5),
-          contract_details: __S(3717, __c116, 5),
-          emergency_contact_details: __S(3717, __c116, 5),
-          employment_document_details: __S(3717, __c116, 5),
-          personal_details: __S(3717, __c116, 5),
-          pricing_plan_details: __S(3717, __c116, 5),
+          address_details: __S(3749, __c117, 5),
+          administrative_details: __S(3749, __c117, 5),
+          bank_account_details: __S(3749, __c117, 5),
+          billing_address_details: __S(3749, __c117, 5),
+          contract_details: __S(3749, __c117, 5),
+          emergency_contact_details: __S(3749, __c117, 5),
+          employment_document_details: __S(3749, __c117, 5),
+          personal_details: __S(3749, __c117, 5),
+          pricing_plan_details: __S(3749, __c117, 5),
         }),
       ).annotate({ identifier: "OnboardingTasks" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21706,11 +21851,11 @@ function __c117(j: number): any {
         }),
       ).annotate({ identifier: "BackgroundChecksBackgroundCheckRequestItem" });
     case 2:
-      return S.Array(__S(3745, __c117, 1));
+      return S.Array(__S(3777, __c118, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          background_check_request_items: __S(3746, __c117, 2),
+          background_check_request_items: __S(3778, __c118, 2),
           created_at: S.String,
           employment_id: S.String,
           id: S.String,
@@ -21720,18 +21865,18 @@ function __c117(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          background_check: __S(3747, __c117, 3),
+          background_check: __S(3779, __c118, 3),
         }),
       ).annotate({ identifier: "BackgroundChecksBackgroundCheckResponseData" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3748, __c117, 4),
+          data: __S(3780, __c118, 4),
         }),
       ).annotate({ identifier: "BackgroundChecksBackgroundCheckResponse" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21749,7 +21894,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "GetEmploymentBasicInformationRequest" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21775,7 +21920,7 @@ function __c119(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          filter: S.NullOr(__S(3809, __c119, 1)),
+          filter: S.NullOr(__S(3841, __c120, 1)),
           name: S.NullOr(S.String),
           slug: S.String,
         }),
@@ -21791,22 +21936,22 @@ function __c119(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          benefit_group: __S(3810, __c119, 2),
-          benefit_tier: S.NullOr(__S(3811, __c119, 3)),
+          benefit_group: __S(3842, __c120, 2),
+          benefit_tier: S.NullOr(__S(3843, __c120, 3)),
         }),
       ).annotate({ identifier: "UnifiedEmploymentBenefitOffer" });
     case 5:
-      return S.Array(__S(3812, __c119, 4));
+      return S.Array(__S(3844, __c120, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           benefits_valid: S.Boolean,
-          data: __S(3813, __c119, 5),
+          data: __S(3845, __c120, 5),
         }),
       ).annotate({ identifier: "EmploymentsBenefitOffersListBenefitOffers" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21823,7 +21968,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "GetEmploymentBenefitOffersSchemaRequest" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21847,7 +21992,7 @@ function __c121(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(512, __c16, 0)),
+          attributes: S.optional(__S(544, __c17, 0)),
           id: S.optional(S.String),
           name: S.optional(S.String),
         }),
@@ -21855,36 +22000,36 @@ function __c121(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(512, __c16, 0)),
-          company_structure: S.optional(__S(3873, __c121, 1)),
+          attributes: S.optional(__S(544, __c17, 0)),
+          company_structure: S.optional(__S(3905, __c122, 1)),
           id: S.String,
-          parent: S.optional(S.NullOr(__S(3874, __c121, 2))),
+          parent: S.optional(S.NullOr(__S(3906, __c122, 2))),
         }),
       ).annotate({ identifier: "CompanyStructureNode" });
     case 4:
-      return S.Array(__S(3875, __c121, 3));
+      return S.Array(__S(3907, __c122, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          company_structure_nodes: __S(3876, __c121, 4),
+          company_structure_nodes: __S(3908, __c122, 4),
         }),
       ).annotate({ identifier: "CompanyStructureNodesResponseData" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3877, __c121, 5),
+          data: __S(3909, __c122, 5),
         }),
       ).annotate({ identifier: "CompanyStructureNodesResponse" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           employment_id: S.String.pipe(T.Label()),
-          statuses: S.optional(__S(11136, __c348, 0).pipe(T.Query())),
-          except_statuses: S.optional(__S(11136, __c348, 0).pipe(T.Query())),
+          statuses: S.optional(__S(11200, __c350, 0).pipe(T.Query())),
+          except_statuses: S.optional(__S(11200, __c350, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -21909,25 +22054,25 @@ function __c122(j: number): any {
         }),
       ).annotate({ identifier: "ListSignatory" });
     case 2:
-      return S.Array(__S(3905, __c122, 1));
+      return S.Array(__S(3937, __c123, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           inserted_at: S.String,
           name: S.NullOr(S.String),
-          signatories: __S(3906, __c122, 2),
+          signatories: __S(3938, __c123, 2),
           status: S.String,
           type: S.String,
           updated_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ContractDocumentItem" });
     case 4:
-      return S.Array(__S(3907, __c122, 3));
+      return S.Array(__S(3939, __c123, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          contract_documents: __S(3908, __c122, 4),
+          contract_documents: __S(3940, __c123, 4),
           current_page: S.Number,
           total_count: S.Number,
           total_pages: S.Number,
@@ -21936,12 +22081,12 @@ function __c122(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3909, __c122, 5),
+          data: __S(3941, __c123, 5),
         }),
       ).annotate({ identifier: "IndexContractDocumentsResponse" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21963,32 +22108,32 @@ function __c123(j: number): any {
         S.Struct({
           activated_at: S.String,
           amendment_contract_id: S.NullOr(S.String),
-          compensation: __S(3937, __c123, 1),
+          compensation: __S(3969, __c124, 1),
           contract_details: S.Unknown,
           contract_id: S.String,
-          country: __S(13250, __c414, 2),
+          country: __S(13314, __c416, 2),
           effective_at: S.String,
           job_title: S.String,
           status: S.String,
         }),
       ).annotate({ identifier: "EmploymentContract" });
     case 3:
-      return S.Array(__S(3938, __c123, 2));
+      return S.Array(__S(3970, __c124, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          employment_contracts: __S(3939, __c123, 3),
+          employment_contracts: __S(3971, __c124, 3),
         }),
       ).annotate({ identifier: "ListEmploymentContractResponseData" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3940, __c123, 4),
+          data: __S(3972, __c124, 4),
         }),
       ).annotate({ identifier: "ListEmploymentContractResponse" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22012,22 +22157,22 @@ function __c124(j: number): any {
         }),
       ).annotate({ identifier: "ContractPendingChanges" });
     case 2:
-      return S.Array(__S(3969, __c124, 1));
+      return S.Array(__S(4001, __c125, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          pending_changes: __S(3970, __c124, 2),
+          pending_changes: __S(4002, __c125, 2),
         }),
       ).annotate({ identifier: "EmploymentContractPendingChangesResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3971, __c124, 3),
+          data: __S(4003, __c125, 3),
         }),
       ).annotate({ identifier: "EmploymentContractPendingChangesResponse" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22045,18 +22190,18 @@ function __c125(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cost_center_allocations: __S(994, __c31, 2),
+          cost_center_allocations: __S(1026, __c32, 2),
         }),
       ).annotate({ identifier: "ListCostCenterAllocationsResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4001, __c125, 1),
+          data: __S(4033, __c126, 1),
         }),
       ).annotate({ identifier: "ListCostCenterAllocationsResponse" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22074,7 +22219,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "CreateContractorsEmploymentContractDocumentSignRequest" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22100,12 +22245,12 @@ function __c127(j: number): any {
         }),
       ).annotate({ identifier: "ListEmploymentCustomFieldValueResponse" });
     case 2:
-      return S.Array(__S(4065, __c127, 1));
+      return S.Array(__S(4097, __c128, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          custom_field_values: S.optional(__S(4066, __c127, 2)),
+          custom_field_values: S.optional(__S(4098, __c128, 2)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -22113,12 +22258,12 @@ function __c127(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(4067, __c127, 3)),
+          data: S.optional(__S(4099, __c128, 3)),
         }),
       ).annotate({ identifier: "ListEmploymentCustomFieldValuePaginatedResponse" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22134,7 +22279,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "GetEmploymentEmploymentAgreementDownloadRequest" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22151,18 +22296,18 @@ function __c129(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          employment_agreement: __S(9952, __c311, 0),
+          employment_agreement: __S(9984, __c312, 0),
         }),
       ).annotate({ identifier: "EmploymentAgreementPreviewResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4129, __c129, 1),
+          data: __S(4161, __c130, 1),
         }),
       ).annotate({ identifier: "EmploymentAgreementPreviewResponse" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22178,7 +22323,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "GetEmploymentEngagementAgreementDetailsRequest" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22190,12 +22335,12 @@ function __c131(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4192, __c131, 0),
+          data: __S(4224, __c132, 0),
         }),
       ).annotate({ identifier: "EmploymentEngagementAgreementDetailsResponse" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22211,7 +22356,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "GetEmploymentEngagementAgreementDetailsRequest2" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22234,12 +22379,12 @@ function __c133(j: number): any {
         }),
       ).annotate({ identifier: "EmploymentFile" });
     case 2:
-      return S.Array(__S(4257, __c133, 1));
+      return S.Array(__S(4289, __c134, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          files: S.optional(__S(4258, __c133, 2)),
+          files: S.optional(__S(4290, __c134, 2)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -22247,12 +22392,12 @@ function __c133(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(4259, __c133, 3)),
+          data: S.optional(__S(4291, __c134, 3)),
         }),
       ).annotate({ identifier: "ListFilesResponse" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22278,36 +22423,36 @@ function __c134(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          definition: S.optional(__S(4290, __c134, 2)),
+          definition: S.optional(__S(4322, __c135, 2)),
           value: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "JobCustomFieldValuesItem" });
     case 4:
-      return S.Array(__S(4291, __c134, 3));
+      return S.Array(__S(4323, __c135, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          career_track: S.optional(S.NullOr(__S(4289, __c134, 1))),
+          career_track: S.optional(S.NullOr(__S(4321, __c135, 1))),
           code: S.optional(S.NullOr(S.String)),
-          custom_field_values: S.optional(__S(4292, __c134, 4)),
+          custom_field_values: S.optional(__S(4324, __c135, 4)),
           description: S.optional(S.NullOr(S.String)),
           id: S.String,
           identifier: S.String,
-          job_family: S.optional(S.NullOr(__S(4289, __c134, 1))),
-          job_level: S.optional(S.NullOr(__S(4289, __c134, 1))),
-          job_sub_family: S.optional(S.NullOr(__S(4289, __c134, 1))),
+          job_family: S.optional(S.NullOr(__S(4321, __c135, 1))),
+          job_level: S.optional(S.NullOr(__S(4321, __c135, 1))),
+          job_sub_family: S.optional(S.NullOr(__S(4321, __c135, 1))),
           label: S.String,
         }),
       ).annotate({ identifier: "Job" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4293, __c134, 5),
+          data: __S(4325, __c135, 5),
         }),
       ).annotate({ identifier: "EmploymentJobResponse" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22335,7 +22480,7 @@ function __c135(j: number): any {
         }),
       ).annotate({ identifier: "SubStep" });
     case 2:
-      return S.Array(__S(4321, __c135, 1));
+      return S.Array(__S(4353, __c136, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -22345,27 +22490,27 @@ function __c135(j: number): any {
           label: S.String,
           started_at: S.optional(S.NullOr(S.String)),
           status: S.String,
-          sub_steps: __S(4322, __c135, 2),
+          sub_steps: __S(4354, __c136, 2),
           type: S.String,
         }),
       ).annotate({ identifier: "Step" });
     case 4:
-      return S.Array(__S(4323, __c135, 3));
+      return S.Array(__S(4355, __c136, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          steps: __S(4324, __c135, 4),
+          steps: __S(4356, __c136, 4),
         }),
       ).annotate({ identifier: "EmploymentOnboardingStepsResponseData" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4325, __c135, 5),
+          data: __S(4357, __c136, 5),
         }),
       ).annotate({ identifier: "EmploymentOnboardingStepsResponse" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22384,7 +22529,7 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           all_destinations_rate: S.Boolean,
-          cities: __S(545, __c17, 1),
+          cities: __S(577, __c18, 1),
           country_wide_rate: S.Boolean,
           destination_country: S.String,
         }),
@@ -22392,12 +22537,12 @@ function __c136(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4353, __c136, 1),
+          data: __S(4385, __c137, 1),
         }),
       ).annotate({ identifier: "PerDiemExpenseCitiesResponse" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22423,22 +22568,22 @@ function __c137(j: number): any {
         }),
       ).annotate({ identifier: "PerDiemExpenseClaimTypesResponseDataClaimTypesItem" });
     case 2:
-      return S.Array(__S(4385, __c137, 1));
+      return S.Array(__S(4417, __c138, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          claim_types: __S(4386, __c137, 2),
+          claim_types: __S(4418, __c138, 2),
         }),
       ).annotate({ identifier: "PerDiemExpenseClaimTypesResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4387, __c137, 3),
+          data: __S(4419, __c138, 3),
         }),
       ).annotate({ identifier: "PerDiemExpenseClaimTypesResponse" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22454,7 +22599,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "CreateContractorsEmploymentContractorCorSubscriptionRequest" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22474,7 +22619,7 @@ function __c139(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          country: S.NullOr(__S(13250, __c414, 2)),
+          country: S.NullOr(__S(13314, __c416, 2)),
           department: S.optional(S.NullOr(S.String)),
           department_id: S.optional(S.NullOr(S.String)),
           employment_lifecycle_stage: S.String,
@@ -22494,12 +22639,12 @@ function __c139(j: number): any {
         }),
       ).annotate({ identifier: "MinimalEmployment" });
     case 2:
-      return S.Array(__S(4449, __c139, 1));
+      return S.Array(__S(4481, __c140, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          employments: S.optional(__S(4450, __c139, 2)),
+          employments: S.optional(__S(4482, __c140, 2)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -22507,12 +22652,12 @@ function __c139(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(4451, __c139, 3)),
+          data: S.optional(__S(4483, __c140, 3)),
         }),
       ).annotate({ identifier: "ListEmploymentsResponse" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22524,17 +22669,17 @@ function __c140(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/employments/bulk", code: 200 })),
       ).annotate({ identifier: "GetEmploymentsBulkRequest" });
     case 1:
-      return S.Array(__S(4512, __c141, 0));
+      return S.Array(__S(4544, __c142, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4481, __c140, 1),
+          data: __S(4513, __c141, 1),
           next_cursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "EmploymentsBulkResponse" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22546,16 +22691,16 @@ function __c141(j: number): any {
           manager_email: S.NullOr(S.String),
           provisional_start_date: S.optional(S.String),
           address_details: S.Unknown,
-          pricing_plan_details: __S(3712, __c116, 0),
+          pricing_plan_details: __S(3744, __c117, 0),
           full_name: S.String,
           partner_external_id: S.optional(S.NullOr(S.String)),
           type: S.String,
-          contractor_settings: S.optional(S.NullOr(__S(3713, __c116, 1))),
+          contractor_settings: S.optional(S.NullOr(__S(3745, __c117, 1))),
           employment_lifecycle_stage: S.String,
           eor_hiring_model: S.optional(S.NullOr(S.String)),
           administrative_details: S.Unknown,
           contractor_type: S.optional(S.NullOr(S.String)),
-          contractor_rate: S.optional(S.NullOr(__S(3716, __c116, 4))),
+          contractor_rate: S.optional(S.NullOr(__S(3748, __c117, 4))),
           company_id: S.String,
           expiration_date: S.optional(S.NullOr(S.String)),
           work_address_details: S.Unknown,
@@ -22564,7 +22709,7 @@ function __c141(j: number): any {
           status: S.String,
           updated_at: S.String,
           has_active_withdrawal_method: S.optional(S.Boolean),
-          basic_information: S.optional(S.Unknown),
+          basic_information: S.optional(__S(10272, __c321, 0)),
           job_title: S.NullOr(S.String),
           id: S.String,
           probation_period_end_date: S.optional(S.String),
@@ -22575,16 +22720,16 @@ function __c141(j: number): any {
           external_id: S.optional(S.NullOr(S.String)),
           employment_model: S.NullOr(S.String),
           personal_email: S.String,
-          country: S.NullOr(__S(13250, __c414, 2)),
+          country: S.NullOr(__S(13314, __c416, 2)),
           user_status: S.optional(S.String),
           seniority_date: S.optional(S.String),
-          bank_account_details: __S(2752, __c86, 0),
-          files: __S(2944, __c92, 0),
+          bank_account_details: __S(2784, __c87, 0),
+          files: __S(2976, __c93, 0),
           is_offboarding_service_charge_waived: S.optional(S.NullOr(S.Boolean)),
           active_contract_id: S.optional(S.String),
           engaged_by_legal_entity_id: S.optional(S.NullOr(S.String)),
           billing_address_details: S.Unknown,
-          onboarding_tasks: __S(3718, __c116, 6),
+          onboarding_tasks: __S(3750, __c117, 6),
           contract_details: S.Unknown,
           emergency_contact_details: S.Unknown,
           eligible_for_onboarding_cancellation: S.Boolean,
@@ -22594,7 +22739,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "Employment" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22604,7 +22749,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "GetExpensRequest" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22617,12 +22762,12 @@ function __c143(j: number): any {
       ).annotate({ identifier: "GetExpenseCategoriesRequest" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(11136, __c348, 0).pipe(T.Query())),
+          status: S.optional(__S(11200, __c350, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/expenses", code: 200 })),
@@ -22633,7 +22778,7 @@ function __c144(j: number): any {
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          expenses: S.optional(__S(4609, __c144, 1)),
+          expenses: S.optional(__S(4641, __c145, 1)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -22641,12 +22786,12 @@ function __c144(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(4610, __c144, 2)),
+          data: S.optional(__S(4642, __c145, 2)),
         }),
       ).annotate({ identifier: "ListExpenseResponse" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22663,7 +22808,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "GetExpensReceiptRequest" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22685,18 +22830,18 @@ function __c146(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          file: __S(4673, __c146, 1),
+          file: __S(4705, __c147, 1),
         }),
       ).annotate({ identifier: "DownloadFileResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4674, __c146, 2),
+          data: __S(4706, __c147, 2),
         }),
       ).annotate({ identifier: "DownloadFileResponse" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22716,18 +22861,18 @@ function __c147(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          help_center_article: __S(4705, __c147, 1),
+          help_center_article: __S(4737, __c148, 1),
         }),
       ).annotate({ identifier: "HelpCenterArticleResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4706, __c147, 2),
+          data: __S(4738, __c148, 2),
         }),
       ).annotate({ identifier: "HelpCenterArticleResponse" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22739,7 +22884,7 @@ function __c148(j: number): any {
       });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22753,26 +22898,26 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           contract_id: S.String,
-          employment_document: S.NullOr(__S(9856, __c308, 0)),
-          employment_image: S.NullOr(__S(9856, __c308, 0)),
+          employment_document: S.NullOr(__S(9888, __c309, 0)),
+          employment_image: S.NullOr(__S(9888, __c309, 0)),
           status: S.String,
         }),
       ).annotate({ identifier: "IdentityVerification" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          identity_verification_data: S.optional(__S(4769, __c149, 1)),
+          identity_verification_data: S.optional(__S(4801, __c150, 1)),
         }),
       ).annotate({ identifier: "IdentityVerificationResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4770, __c149, 2),
+          data: __S(4802, __c150, 2),
         }),
       ).annotate({ identifier: "IdentityVerificationResponse" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22782,7 +22927,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "BadRequestResponseCase0" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22799,7 +22944,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "CreateContractorsEmploymentContractorPlusSubscriptionRequest" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22809,7 +22954,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "GetIncentiveRequest" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22826,7 +22971,7 @@ function __c153(j: number): any {
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          incentives: S.optional(__S(13024, __c407, 0)),
+          incentives: S.optional(__S(13088, __c409, 0)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -22834,12 +22979,12 @@ function __c153(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(4897, __c153, 1)),
+          data: S.optional(__S(4929, __c154, 1)),
         }),
       ).annotate({ identifier: "ListIncentivesResponse" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22852,12 +22997,12 @@ function __c154(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/incentives/recurring", code: 200 })),
       ).annotate({ identifier: "GetIncentivesRecurringRequest" });
     case 1:
-      return S.Array(__S(10976, __c343, 0));
+      return S.Array(__S(11040, __c345, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          recurring_incentives: S.optional(__S(4929, __c154, 1)),
+          recurring_incentives: S.optional(__S(4961, __c155, 1)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -22865,12 +23010,12 @@ function __c154(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(4930, __c154, 2)),
+          data: S.optional(__S(4962, __c155, 2)),
         }),
       ).annotate({ identifier: "ListRecurringIncentivesResponse" });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22889,13 +23034,13 @@ function __c155(j: number): any {
         }),
       ).annotate({ identifier: "JobTitleScreeningItem" });
     case 2:
-      return S.Array(__S(4961, __c155, 1));
+      return S.Array(__S(4993, __c156, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           created_at: S.String,
           id: S.String,
-          items: __S(4962, __c155, 2),
+          items: __S(4994, __c156, 2),
           status: S.String,
           updated_at: S.String,
         }),
@@ -22903,18 +23048,18 @@ function __c155(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          job_title_screening: S.optional(__S(4963, __c155, 3)),
+          job_title_screening: S.optional(__S(4995, __c156, 3)),
         }),
       ).annotate({ identifier: "JobTitleScreeningResponseData" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(4964, __c155, 4)),
+          data: S.optional(__S(4996, __c156, 4)),
         }),
       ).annotate({ identifier: "JobTitleScreeningResponse" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22926,7 +23071,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "GetLeavePoliciesDetailRequest" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22938,7 +23083,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "GetLeavePoliciesSummaryRequest" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22948,7 +23093,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "GetOffboardingRequest" });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22959,18 +23104,18 @@ function __c159(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          offboarding: S.optional(__S(5120, __c160, 0)),
+          offboarding: S.optional(__S(5152, __c161, 0)),
         }),
       ).annotate({ identifier: "V2OffboardingResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5089, __c159, 1)),
+          data: S.optional(__S(5121, __c160, 1)),
         }),
       ).annotate({ identifier: "V2OffboardingResponse" });
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22988,7 +23133,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "V2Offboarding" });
   }
 }
-function __c161(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23002,7 +23147,7 @@ function __c161(j: number): any {
       ).annotate({ identifier: "GetOffboardingsRequest" });
   }
 }
-function __c162(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -23010,7 +23155,7 @@ function __c162(j: number): any {
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          offboardings: S.optional(__S(5184, __c162, 0)),
+          offboardings: S.optional(__S(5216, __c163, 0)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -23018,12 +23163,12 @@ function __c162(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5185, __c162, 1)),
+          data: S.optional(__S(5217, __c163, 1)),
         }),
       ).annotate({ identifier: "ListOffboardingResponse" });
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23036,12 +23181,12 @@ function __c163(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/offboardings", code: 200 })),
       ).annotate({ identifier: "GetOffboardingsRequest2" });
     case 1:
-      return S.Array(__S(5120, __c160, 0));
+      return S.Array(__S(5152, __c161, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          offboardings: S.optional(__S(5217, __c163, 1)),
+          offboardings: S.optional(__S(5249, __c164, 1)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -23049,12 +23194,12 @@ function __c163(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5218, __c163, 2)),
+          data: S.optional(__S(5250, __c164, 2)),
         }),
       ).annotate({ identifier: "V2ListOffboardingResponse" });
   }
 }
-function __c164(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23081,12 +23226,12 @@ function __c164(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(5249, __c164, 1),
+          data: __S(5281, __c165, 1),
         }),
       ).annotate({ identifier: "CorTerminationRequestCreatedResponse" });
   }
 }
-function __c165(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23100,7 +23245,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "GetOffboardingsEmploymentRequest" });
   }
 }
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23118,18 +23263,18 @@ function __c166(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pre_onboarding_document: __S(2018, __c63, 2),
+          pre_onboarding_document: __S(2050, __c64, 2),
         }),
       ).annotate({ identifier: "ShowPreOnboardingDocumentResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(5313, __c166, 1),
+          data: __S(5345, __c167, 1),
         }),
       ).annotate({ identifier: "ShowPreOnboardingDocumentResponse" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23146,7 +23291,7 @@ function __c167(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          depends_on_requirement: S.NullOr(__S(5345, __c167, 1)),
+          depends_on_requirement: S.NullOr(__S(5377, __c168, 1)),
           description: S.String,
           freeze_employment_data: S.NullOr(S.Boolean),
           name: S.String,
@@ -23159,16 +23304,16 @@ function __c167(j: number): any {
         }),
       ).annotate({ identifier: "PreOnboardingRequirement" });
     case 2:
-      return S.Array(__S(5345, __c167, 1));
+      return S.Array(__S(5377, __c168, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(5346, __c167, 2),
+          data: __S(5378, __c168, 2),
         }),
       ).annotate({ identifier: "IndexPreOnboardingRequirementsResponse" });
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23183,12 +23328,12 @@ function __c168(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/pay-items", code: 200 })),
       ).annotate({ identifier: "GetPayItemsRequest" });
     case 1:
-      return S.Array(__S(11330, __c354, 2));
+      return S.Array(__S(11394, __c356, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           current_page: S.Number,
-          pay_items: __S(5377, __c168, 1),
+          pay_items: __S(5409, __c169, 1),
           total_count: S.Number,
           total_pages: S.Number,
         }),
@@ -23196,12 +23341,12 @@ function __c168(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(5378, __c168, 2),
+          data: __S(5410, __c169, 2),
         }),
       ).annotate({ identifier: "ListPayItemsResponse" });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23214,19 +23359,19 @@ function __c169(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          country: __S(13250, __c414, 2),
+          country: __S(13314, __c416, 2),
           cycle_frequency: S.String,
-          cycles: __S(5441, __c170, 1),
+          cycles: __S(5473, __c171, 1),
           owned_by_remote: S.Boolean,
         }),
       ).annotate({ identifier: "PayrollCalendar" });
     case 2:
-      return S.Array(__S(5409, __c169, 1));
+      return S.Array(__S(5441, __c170, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          payroll_calendars: S.optional(__S(5410, __c169, 2)),
+          payroll_calendars: S.optional(__S(5442, __c170, 2)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -23234,12 +23379,12 @@ function __c169(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5411, __c169, 3)),
+          data: S.optional(__S(5443, __c170, 3)),
         }),
       ).annotate({ identifier: "PayrollCalendarsResponse" });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23252,10 +23397,10 @@ function __c170(j: number): any {
         }),
       ).annotate({ identifier: "Cycle" });
     case 1:
-      return S.Array(__S(5440, __c170, 0));
+      return S.Array(__S(5472, __c171, 0));
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23269,19 +23414,19 @@ function __c171(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          country: __S(13250, __c414, 2),
+          country: __S(13314, __c416, 2),
           cycle_frequency: S.String,
-          cycles: __S(5441, __c170, 1),
+          cycles: __S(5473, __c171, 1),
           id: S.String,
         }),
       ).annotate({ identifier: "PayrollCalendarEOR" });
     case 2:
-      return S.Array(__S(5473, __c171, 1));
+      return S.Array(__S(5505, __c172, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          payroll_calendars: S.optional(__S(5474, __c171, 2)),
+          payroll_calendars: S.optional(__S(5506, __c172, 2)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -23289,12 +23434,12 @@ function __c171(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5475, __c171, 3)),
+          data: S.optional(__S(5507, __c172, 3)),
         }),
       ).annotate({ identifier: "PayrollCalendarsEORResponse" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23307,10 +23452,10 @@ function __c172(j: number): any {
         S.Struct({
           approval_date: S.NullOr(S.String),
           benefits_total: S.Number,
-          country: __S(13250, __c414, 2),
+          country: __S(13314, __c416, 2),
           currency_code: S.String,
           cutoff_date: S.optional(S.NullOr(S.String)),
-          employee_details: __S(5538, __c173, 2),
+          employee_details: __S(5570, __c174, 2),
           employer_contributions_total: S.Number,
           expected_payout_date: S.String,
           expenses_total: S.Number,
@@ -23328,12 +23473,12 @@ function __c172(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          payroll_run: S.optional(__S(5505, __c172, 1)),
+          payroll_run: S.optional(__S(5537, __c173, 1)),
         }),
       ).annotate({ identifier: "PayrollRunResponse" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23345,26 +23490,26 @@ function __c173(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          base_salary: __S(5536, __c173, 0),
-          benefits: __S(5536, __c173, 0),
-          deductions: __S(5536, __c173, 0),
-          employer_costs: __S(5536, __c173, 0),
+          base_salary: __S(5568, __c174, 0),
+          benefits: __S(5568, __c174, 0),
+          deductions: __S(5568, __c174, 0),
+          employer_costs: __S(5568, __c174, 0),
           employment_id: S.optional(S.String),
-          expenses: __S(5536, __c173, 0),
+          expenses: __S(5568, __c174, 0),
           full_name: S.NullOr(S.String),
-          gross_pay: __S(5536, __c173, 0),
-          incentives: __S(5536, __c173, 0),
-          net_pay: __S(5536, __c173, 0),
-          other: __S(5536, __c173, 0),
+          gross_pay: __S(5568, __c174, 0),
+          incentives: __S(5568, __c174, 0),
+          net_pay: __S(5568, __c174, 0),
+          other: __S(5568, __c174, 0),
           payslip_id: S.NullOr(S.String),
-          total_cost: __S(5536, __c173, 0),
+          total_cost: __S(5568, __c174, 0),
         }),
       ).annotate({ identifier: "EmployeeDetails" });
     case 2:
-      return S.Array(__S(5537, __c173, 1));
+      return S.Array(__S(5569, __c174, 1));
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23383,18 +23528,18 @@ function __c174(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          employee_details: __S(5538, __c173, 2),
+          employee_details: __S(5570, __c174, 2),
         }),
       ).annotate({ identifier: "EmployeeDetailsResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(5569, __c174, 1),
+          data: __S(5601, __c175, 1),
         }),
       ).annotate({ identifier: "EmployeeDetailsResponse" });
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23411,7 +23556,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "GetPayrollRunGlReportRequest" });
   }
 }
-function __c176(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23428,7 +23573,7 @@ function __c176(j: number): any {
       ).annotate({ identifier: "GetPayrollRunGlReportDownloadRequest" });
   }
 }
-function __c177(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23444,7 +23589,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "CreateContractorsEmploymentDeactivateRequest" });
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23458,7 +23603,7 @@ function __c178(j: number): any {
       return S.suspend(() =>
         S.Struct({
           approval_date: S.NullOr(S.String),
-          country: __S(13250, __c414, 2),
+          country: __S(13314, __c416, 2),
           currency_code: S.String,
           cutoff_date: S.optional(S.NullOr(S.String)),
           expected_payout_date: S.String,
@@ -23471,16 +23616,16 @@ function __c178(j: number): any {
         }),
       ).annotate({ identifier: "MinimalPayrollRun" });
     case 2:
-      return S.Array(__S(5697, __c178, 1));
+      return S.Array(__S(5729, __c179, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          payroll_runs: S.optional(__S(5698, __c178, 2)),
+          payroll_runs: S.optional(__S(5730, __c179, 2)),
         }),
       ).annotate({ identifier: "ListPayrollRunResponse" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23490,7 +23635,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "GetPayslipDownloadRequest" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23500,7 +23645,7 @@ function __c180(j: number): any {
       ).annotate({ identifier: "GetPayslipPdfRequest" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23526,12 +23671,12 @@ function __c181(j: number): any {
         }),
       ).annotate({ identifier: "Payslip" });
     case 2:
-      return S.Array(__S(5793, __c181, 1));
+      return S.Array(__S(5825, __c182, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          payslips: S.optional(__S(5794, __c181, 2)),
+          payslips: S.optional(__S(5826, __c182, 2)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -23539,12 +23684,12 @@ function __c181(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5795, __c181, 3)),
+          data: S.optional(__S(5827, __c182, 3)),
         }),
       ).annotate({ identifier: "ListPayslipsResponse" });
   }
 }
-function __c182(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23555,31 +23700,31 @@ function __c182(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          base_price: __S(800, __c25, 0),
+          base_price: __S(832, __c26, 0),
           id: S.String,
           period: S.optional(S.Number),
-          price: __S(800, __c25, 0),
-          product: __S(832, __c26, 0),
+          price: __S(832, __c26, 0),
+          product: __S(864, __c27, 0),
           unlimited: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PricingPlanPartnerTemplate" });
     case 2:
-      return S.Array(__S(5825, __c182, 1));
+      return S.Array(__S(5857, __c183, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          pricing_plan_partner_templates: __S(5826, __c182, 2),
+          pricing_plan_partner_templates: __S(5858, __c183, 2),
         }),
       ).annotate({ identifier: "ListPricingPlanPartnerTemplatesResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(5827, __c182, 3),
+          data: __S(5859, __c183, 3),
         }),
       ).annotate({ identifier: "ListPricingPlanPartnerTemplatesResponse" });
   }
 }
-function __c183(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23589,7 +23734,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "GetProbationCompletionLetterRequest" });
   }
 }
-function __c184(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23599,7 +23744,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "GetProbationExtensionRequest" });
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23609,10 +23754,10 @@ function __c185(j: number): any {
       ).annotate({ identifier: "GetProjectRequest" });
   }
 }
-function __c186(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(13280, __c415, 0));
+      return S.Array(__S(13344, __c417, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/project-eligible-leads", code: 200 })),
@@ -23620,12 +23765,12 @@ function __c186(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(5952, __c186, 0),
+          data: __S(5984, __c187, 0),
         }),
       ).annotate({ identifier: "ListEligibleLeadsResponse" });
   }
 }
-function __c187(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23636,12 +23781,12 @@ function __c187(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/projects", code: 200 })),
       ).annotate({ identifier: "GetProjectsRequest" });
     case 1:
-      return S.Array(__S(11680, __c365, 0));
+      return S.Array(__S(11744, __c367, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          projects: S.optional(__S(5985, __c187, 1)),
+          projects: S.optional(__S(6017, __c188, 1)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -23649,12 +23794,12 @@ function __c187(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5986, __c187, 2)),
+          data: S.optional(__S(6018, __c188, 2)),
         }),
       ).annotate({ identifier: "ListProjectsResponse" });
   }
 }
-function __c188(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23667,14 +23812,14 @@ function __c188(j: number): any {
         }),
       ).annotate({ identifier: "ContractorTimeTrackingParams" });
     case 1:
-      return S.Array(__S(6016, __c188, 0));
+      return S.Array(__S(6048, __c189, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           employment_id: S.String.pipe(T.Label()),
           end_date: S.String,
           start_date: S.String,
-          time_trackings: __S(6017, __c188, 1),
+          time_trackings: __S(6049, __c189, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -23690,45 +23835,45 @@ function __c188(j: number): any {
           clock_out: S.String,
           notes: S.NullOr(S.String),
           timezone: S.String,
-          total_hours: __S(6048, __c189, 0),
+          total_hours: __S(6080, __c190, 0),
           type: S.String,
         }),
       ).annotate({ identifier: "ContractorTimeTracking" });
     case 4:
-      return S.Array(__S(6019, __c188, 3));
+      return S.Array(__S(6051, __c189, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          break_hours: __S(6048, __c189, 0),
+          break_hours: __S(6080, __c190, 0),
           country_code: S.String,
           employment_id: S.String,
           end_date: S.String,
           id: S.String,
           notes: S.NullOr(S.String),
-          on_call_hours: __S(6048, __c189, 0),
-          regular_hours: __S(6048, __c189, 0),
+          on_call_hours: __S(6080, __c190, 0),
+          regular_hours: __S(6080, __c190, 0),
           start_date: S.String,
           status: S.String,
           submitted_at: S.NullOr(S.String),
-          time_trackings: __S(6020, __c188, 4),
-          total_hours: __S(6048, __c189, 0),
+          time_trackings: __S(6052, __c189, 4),
+          total_hours: __S(6080, __c190, 0),
         }),
       ).annotate({ identifier: "ContractorTimesheet" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          timesheet: __S(6021, __c188, 5),
+          timesheet: __S(6053, __c189, 5),
         }),
       ).annotate({ identifier: "ContractorTimesheetResponseData" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6022, __c188, 6)),
+          data: S.optional(__S(6054, __c189, 6)),
         }),
       ).annotate({ identifier: "ContractorTimesheetResponse" });
   }
 }
-function __c189(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23739,7 +23884,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "HoursAndMinutes" });
   }
 }
-function __c190(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23758,12 +23903,12 @@ function __c190(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6081, __c190, 1)),
+          data: S.optional(__S(6113, __c191, 1)),
         }),
       ).annotate({ identifier: "ResignationResponse" });
   }
 }
-function __c191(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23779,7 +23924,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "GetResignationResignationLetterRequest" });
   }
 }
-function __c192(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23803,22 +23948,22 @@ function __c192(j: number): any {
         }),
       ).annotate({ identifier: "FeatureFlag" });
     case 2:
-      return S.Array(__S(6145, __c192, 1));
+      return S.Array(__S(6177, __c193, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          feature_flags: __S(6146, __c192, 2),
+          feature_flags: __S(6178, __c193, 2),
         }),
       ).annotate({ identifier: "FeatureFlagsResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(6147, __c192, 3),
+          data: __S(6179, __c193, 3),
         }),
       ).annotate({ identifier: "FeatureFlagsResponse" });
   }
 }
-function __c193(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23829,7 +23974,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "GetScimGroupRequest" });
   }
 }
-function __c194(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23841,7 +23986,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "IntegrationsScimGroupMeta" });
   }
 }
-function __c195(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23852,20 +23997,20 @@ function __c195(j: number): any {
         }),
       ).annotate({ identifier: "IntegrationsScimGroupMembersItem" });
     case 1:
-      return S.Array(__S(6240, __c195, 0));
+      return S.Array(__S(6272, __c196, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           displayName: S.String,
           id: S.String,
-          members: __S(6241, __c195, 1),
-          meta: S.optional(__S(6208, __c194, 0)),
+          members: __S(6273, __c196, 1),
+          meta: S.optional(__S(6240, __c195, 0)),
           schemas: __S(0, __c0, 0),
         }),
       ).annotate({ identifier: "IntegrationsScimGroup" });
   }
 }
-function __c196(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23878,14 +24023,14 @@ function __c196(j: number): any {
       ).annotate({ identifier: "GetScimGroupsRequest" });
   }
 }
-function __c197(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6242, __c195, 2));
+      return S.Array(__S(6274, __c196, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Resources: __S(6304, __c197, 0),
+          Resources: __S(6336, __c198, 0),
           itemsPerPage: S.Number,
           schemas: __S(0, __c0, 0),
           startIndex: S.Number,
@@ -23894,7 +24039,7 @@ function __c197(j: number): any {
       ).annotate({ identifier: "IntegrationsScimGroupListResponse" });
   }
 }
-function __c198(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23905,7 +24050,7 @@ function __c198(j: number): any {
       ).annotate({ identifier: "GetScimUserRequest" });
   }
 }
-function __c199(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23916,7 +24061,7 @@ function __c199(j: number): any {
         }),
       ).annotate({ identifier: "IntegrationsScimUserEmailsItem" });
     case 1:
-      return S.Array(__S(6368, __c199, 0));
+      return S.Array(__S(6400, __c200, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23941,7 +24086,7 @@ function __c199(j: number): any {
         S.Struct({
           department: S.optional(S.String),
           employeeNumber: S.optional(S.NullOr(S.String)),
-          manager: S.optional(__S(6371, __c199, 3)),
+          manager: S.optional(__S(6403, __c200, 3)),
         }),
       ).annotate({
         identifier: "IntegrationsScimUserUrnIetfParamsScimSchemasExtensionEnterprise20User",
@@ -23951,14 +24096,14 @@ function __c199(j: number): any {
         S.Struct({
           active: S.Boolean,
           displayName: S.optional(S.String),
-          emails: __S(6369, __c199, 1),
+          emails: __S(6401, __c200, 1),
           id: S.String,
-          meta: S.optional(__S(6208, __c194, 0)),
-          name: __S(6370, __c199, 2),
+          meta: S.optional(__S(6240, __c195, 0)),
+          name: __S(6402, __c200, 2),
           nickName: S.optional(S.String),
           schemas: __S(0, __c0, 0),
           urn_ietf_params_scim_schemas_extension_enterprise_2_0_User: S.optional(
-            __S(6372, __c199, 4).pipe(
+            __S(6404, __c200, 4).pipe(
               T.Body("urn:ietf:params:scim:schemas:extension:enterprise:2.0:User"),
             ),
           ),
@@ -23967,7 +24112,7 @@ function __c199(j: number): any {
       ).annotate({ identifier: "IntegrationsScimUser" });
   }
 }
-function __c200(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23980,14 +24125,14 @@ function __c200(j: number): any {
       ).annotate({ identifier: "GetScimUsersRequest" });
   }
 }
-function __c201(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6373, __c199, 5));
+      return S.Array(__S(6405, __c200, 5));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Resources: __S(6432, __c201, 0),
+          Resources: __S(6464, __c202, 0),
           itemsPerPage: S.Number,
           schemas: __S(0, __c0, 0),
           startIndex: S.Number,
@@ -23996,7 +24141,7 @@ function __c201(j: number): any {
       ).annotate({ identifier: "IntegrationsScimUserListResponse" });
   }
 }
-function __c202(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24014,12 +24159,12 @@ function __c202(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6465, __c202, 1)),
+          data: S.optional(__S(6497, __c203, 1)),
         }),
       ).annotate({ identifier: "SSOConfigurationResponse" });
   }
 }
-function __c203(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24037,12 +24182,12 @@ function __c203(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6497, __c203, 1)),
+          data: S.optional(__S(6529, __c204, 1)),
         }),
       ).annotate({ identifier: "SSOConfigurationDetailsResponse" });
   }
 }
-function __c204(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24052,15 +24197,15 @@ function __c204(j: number): any {
       ).annotate({ identifier: "GetTestSchemaRequest" });
   }
 }
-function __c205(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           company_name: S.optional(S.String),
           employer_currency_slug: S.String,
-          employments: __S(6628, __c207, 4),
-          global_discount: S.optional(__S(6626, __c207, 2)),
+          employments: __S(6660, __c208, 4),
+          global_discount: S.optional(__S(6658, __c208, 2)),
           include_benefits: S.optional(S.Boolean),
           include_cost_breakdowns: S.optional(S.Boolean),
           include_management_fee: S.optional(S.Boolean),
@@ -24088,7 +24233,7 @@ function __c205(j: number): any {
         }),
       ).annotate({ identifier: "CostCalculatorCost" });
     case 3:
-      return S.Array(__S(6562, __c205, 2));
+      return S.Array(__S(6594, __c206, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -24101,25 +24246,25 @@ function __c205(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          annual_benefits_breakdown: S.optional(__S(6563, __c205, 3)),
+          annual_benefits_breakdown: S.optional(__S(6595, __c206, 3)),
           annual_benefits_total: S.optional(S.Number),
-          annual_contributions_breakdown: S.optional(__S(6563, __c205, 3)),
+          annual_contributions_breakdown: S.optional(__S(6595, __c206, 3)),
           annual_contributions_total: S.Number,
           annual_gross_salary: S.Number,
           annual_indirect_tax: S.optional(S.Number),
           annual_management_fee: S.optional(S.Number),
           annual_total: S.Number,
-          currency: __S(6656, __c208, 0),
-          discount: S.optional(__S(6564, __c205, 4)),
-          extra_statutory_payments_breakdown: S.optional(__S(6563, __c205, 3)),
+          currency: __S(6688, __c209, 0),
+          discount: S.optional(__S(6596, __c206, 4)),
+          extra_statutory_payments_breakdown: S.optional(__S(6595, __c206, 3)),
           extra_statutory_payments_total: S.Number,
-          fringe_benefits_tax_breakdown: S.optional(__S(6563, __c205, 3)),
+          fringe_benefits_tax_breakdown: S.optional(__S(6595, __c206, 3)),
           fringe_benefits_tax_total: S.optional(S.Number),
-          monthly_benefits_breakdown: S.optional(__S(6563, __c205, 3)),
+          monthly_benefits_breakdown: S.optional(__S(6595, __c206, 3)),
           monthly_benefits_total: S.optional(S.Number),
-          monthly_contributions_breakdown: S.optional(__S(6563, __c205, 3)),
+          monthly_contributions_breakdown: S.optional(__S(6595, __c206, 3)),
           monthly_contributions_total: S.Number,
-          monthly_fringe_benefits_tax_breakdown: S.optional(__S(6563, __c205, 3)),
+          monthly_fringe_benefits_tax_breakdown: S.optional(__S(6595, __c206, 3)),
           monthly_fringe_benefits_tax_total: S.optional(S.Number),
           monthly_gross_salary: S.Number,
           monthly_indirect_tax: S.optional(S.Number),
@@ -24139,42 +24284,42 @@ function __c205(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          country: __S(6561, __c205, 1),
+          country: __S(6593, __c206, 1),
           country_benefits_details_url: S.NullOr(S.String),
           country_guide_url: S.NullOr(S.String),
-          employer_currency_costs: __S(6565, __c205, 5),
+          employer_currency_costs: __S(6597, __c206, 5),
           has_extra_statutory_payment: S.Boolean,
           has_fringe_benefits_tax: S.optional(S.Boolean),
-          indirect_tax_summary: S.optional(S.NullOr(__S(6566, __c205, 6))),
+          indirect_tax_summary: S.optional(S.NullOr(__S(6598, __c206, 6))),
           minimum_onboarding_time: S.NullOr(S.Number),
-          region: __S(6593, __c206, 1),
-          regional_currency_costs: __S(6565, __c205, 5),
+          region: __S(6625, __c207, 1),
+          regional_currency_costs: __S(6597, __c206, 5),
         }),
       ).annotate({ identifier: "CostCalculatorEmployment" });
     case 8:
-      return S.Array(__S(6567, __c205, 7));
+      return S.Array(__S(6599, __c206, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          employments: S.optional(__S(6568, __c205, 8)),
+          employments: S.optional(__S(6600, __c206, 8)),
         }),
       ).annotate({ identifier: "CostCalculatorEstimateResponseData" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          data: __S(6569, __c205, 9),
+          data: __S(6601, __c206, 9),
         }),
       ).annotate({ identifier: "CostCalculatorEstimateResponse" });
   }
 }
-function __c206(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(6593, __c206, 1)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(6625, __c207, 1)));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          child_regions: S.optional(__S(6592, __c206, 0)),
+          child_regions: S.optional(__S(6624, __c207, 0)),
           code: S.optional(S.NullOr(S.String)),
           name: S.String,
           slug: S.String,
@@ -24183,7 +24328,7 @@ function __c206(j: number): any {
       ).annotate({ identifier: "MinimalRegion" });
   }
 }
-function __c207(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24193,7 +24338,7 @@ function __c207(j: number): any {
         }),
       ).annotate({ identifier: "CostCalculatorBenefitParam" });
     case 1:
-      return S.Array(__S(6624, __c207, 0));
+      return S.Array(__S(6656, __c208, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -24212,8 +24357,8 @@ function __c207(j: number): any {
           annual_gross_salary_in_employer_currency: S.optional(S.Number),
           annual_total_cost: S.optional(S.Number),
           annual_total_cost_in_employer_currency: S.optional(S.Number),
-          benefits: S.optional(__S(6625, __c207, 1)),
-          discount: S.optional(__S(6626, __c207, 2)),
+          benefits: S.optional(__S(6657, __c208, 1)),
+          discount: S.optional(__S(6658, __c208, 2)),
           employment_term: S.optional(S.String),
           region_slug: S.String,
           regional_to_employer_exchange_rate: S.optional(S.String),
@@ -24221,10 +24366,10 @@ function __c207(j: number): any {
         }),
       ).annotate({ identifier: "CostCalculatorEmploymentParam" });
     case 4:
-      return S.Array(__S(6627, __c207, 3));
+      return S.Array(__S(6659, __c208, 3));
   }
 }
-function __c208(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24237,7 +24382,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "Currency" });
   }
 }
-function __c209(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24255,7 +24400,7 @@ function __c209(j: number): any {
       ).annotate({ identifier: "GetTimeoffRequest" });
   }
 }
-function __c210(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24265,7 +24410,7 @@ function __c210(j: number): any {
       ).annotate({ identifier: "GetTimeoffByIdRequest" });
   }
 }
-function __c211(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24281,22 +24426,22 @@ function __c211(j: number): any {
         }),
       ).annotate({ identifier: "TimeoffTypeResponse" });
     case 2:
-      return S.Array(__S(6753, __c211, 1));
+      return S.Array(__S(6785, __c212, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          timeoff_types: __S(6754, __c211, 2),
+          timeoff_types: __S(6786, __c212, 2),
         }),
       ).annotate({ identifier: "ListTimeoffTypesResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6755, __c211, 3)),
+          data: S.optional(__S(6787, __c212, 3)),
         }),
       ).annotate({ identifier: "ListTimeoffTypesResponse" });
   }
 }
-function __c212(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24307,32 +24452,32 @@ function __c212(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          timesheet: __S(6822, __c213, 6),
+          timesheet: __S(6854, __c214, 6),
         }),
       ).annotate({ identifier: "TimesheetResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6785, __c212, 1)),
+          data: S.optional(__S(6817, __c213, 1)),
         }),
       ).annotate({ identifier: "TimesheetResponse" });
   }
 }
-function __c213(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          holiday: __S(6048, __c189, 0),
-          regular: __S(6048, __c189, 0),
-          weekend: __S(6048, __c189, 0),
+          holiday: __S(6080, __c190, 0),
+          regular: __S(6080, __c190, 0),
+          weekend: __S(6080, __c190, 0),
         }),
       ).annotate({ identifier: "TypeOfDayBreakdown" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          day: __S(6816, __c213, 0),
-          night: __S(6816, __c213, 0),
+          day: __S(6848, __c214, 0),
+          night: __S(6848, __c214, 0),
         }),
       ).annotate({ identifier: "TimeBreakdown" });
     case 2:
@@ -24343,63 +24488,63 @@ function __c213(j: number): any {
           has_holiday_hours: S.Boolean,
           has_night_hours: S.Boolean,
           has_weekend_hours: S.Boolean,
-          holiday_hours: __S(6048, __c189, 0),
-          night_hours: __S(6048, __c189, 0),
+          holiday_hours: __S(6080, __c190, 0),
+          night_hours: __S(6080, __c190, 0),
           notes: S.NullOr(S.String),
           on_call_restriction: S.optional(S.NullOr(S.String)),
-          time_breakdown: __S(6817, __c213, 1),
+          time_breakdown: __S(6849, __c214, 1),
           timezone: S.String,
-          total_hours: __S(6048, __c189, 0),
+          total_hours: __S(6080, __c190, 0),
           type: S.String,
-          weekend_hours: __S(6048, __c189, 0),
+          weekend_hours: __S(6080, __c190, 0),
         }),
       ).annotate({ identifier: "TimeTracking" });
     case 3:
-      return S.Array(__S(6818, __c213, 2));
+      return S.Array(__S(6850, __c214, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           date: S.String,
           notes: S.NullOr(S.String),
           reason: S.NullOr(S.String),
-          total_hours: __S(6048, __c189, 0),
+          total_hours: __S(6080, __c190, 0),
           type: S.String,
         }),
       ).annotate({ identifier: "TopUpTimeTracking" });
     case 5:
-      return S.Array(__S(6820, __c213, 4));
+      return S.Array(__S(6852, __c214, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           approval_blocked_reason: S.NullOr(S.String),
           approval_required: S.Boolean,
-          break_hours: __S(6048, __c189, 0),
+          break_hours: __S(6080, __c190, 0),
           can_approve: S.Boolean,
           country_code: S.String,
           employment_id: S.String,
           end_date: S.String,
-          holiday_hours: __S(6048, __c189, 0),
+          holiday_hours: __S(6080, __c190, 0),
           id: S.String,
-          night_hours: __S(6048, __c189, 0),
+          night_hours: __S(6080, __c190, 0),
           notes: S.NullOr(S.String),
-          on_call_hours: __S(6048, __c189, 0),
-          overtime_hours: __S(6048, __c189, 0),
-          regular_hours: __S(6048, __c189, 0),
+          on_call_hours: __S(6080, __c190, 0),
+          overtime_hours: __S(6080, __c190, 0),
+          regular_hours: __S(6080, __c190, 0),
           start_date: S.String,
           status: S.String,
           submitted_at: S.NullOr(S.String),
-          time_trackings: __S(6819, __c213, 3),
-          timeoff_hours: S.optional(__S(6048, __c189, 0)),
-          top_up_hours: __S(6048, __c189, 0),
-          top_up_time_trackings: __S(6821, __c213, 5),
-          total_hours: __S(6048, __c189, 0),
-          unpaid_break_hours: __S(6048, __c189, 0),
-          weekend_hours: __S(6048, __c189, 0),
+          time_trackings: __S(6851, __c214, 3),
+          timeoff_hours: S.optional(__S(6080, __c190, 0)),
+          top_up_hours: __S(6080, __c190, 0),
+          top_up_time_trackings: __S(6853, __c214, 5),
+          total_hours: __S(6080, __c190, 0),
+          unpaid_break_hours: __S(6080, __c190, 0),
+          weekend_hours: __S(6080, __c190, 0),
         }),
       ).annotate({ identifier: "Timesheet" });
   }
 }
-function __c214(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24412,12 +24557,12 @@ function __c214(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/timesheets", code: 200 })),
       ).annotate({ identifier: "GetTimesheetsRequest" });
     case 1:
-      return S.Array(__S(6822, __c213, 6));
+      return S.Array(__S(6854, __c214, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          timesheets: S.optional(__S(6849, __c214, 1)),
+          timesheets: S.optional(__S(6881, __c215, 1)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -24425,12 +24570,12 @@ function __c214(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6850, __c214, 2)),
+          data: S.optional(__S(6882, __c215, 2)),
         }),
       ).annotate({ identifier: "ListTimesheetsResponse" });
   }
 }
-function __c215(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24440,7 +24585,7 @@ function __c215(j: number): any {
       ).annotate({ identifier: "GetTravelLetterRequestRequest" });
   }
 }
-function __c216(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24452,15 +24597,15 @@ function __c216(j: number): any {
       ).annotate({ identifier: "TravelLetterUser" });
   }
 }
-function __c217(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           additional_information: S.String,
-          destination_country: __S(13250, __c414, 2),
+          destination_country: __S(13314, __c416, 2),
           embassy_address: S.String,
-          employer_approver: S.NullOr(__S(6912, __c216, 0)),
+          employer_approver: S.NullOr(__S(6944, __c217, 0)),
           employer_special_instructions: S.NullOr(S.String),
           id: S.String,
           reason: S.String,
@@ -24476,28 +24621,28 @@ function __c217(j: number): any {
           travel_document_number: S.String,
           travel_reason: S.String,
           travel_reason_details: S.String,
-          user: S.NullOr(__S(6912, __c216, 0)),
+          user: S.NullOr(__S(6944, __c217, 0)),
         }),
       ).annotate({ identifier: "TravelLetterRequest" });
   }
 }
-function __c218(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          travel_letter_request: __S(6944, __c217, 0),
+          travel_letter_request: __S(6976, __c218, 0),
         }),
       ).annotate({ identifier: "TravelLetterResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(6976, __c218, 0),
+          data: __S(7008, __c219, 0),
         }),
       ).annotate({ identifier: "TravelLetterResponse" });
   }
 }
-function __c219(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24512,25 +24657,25 @@ function __c219(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/travel-letter-requests", code: 200 })),
       ).annotate({ identifier: "GetTravelLetterRequestsRequest" });
     case 1:
-      return S.Array(__S(6944, __c217, 0));
+      return S.Array(__S(6976, __c218, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
-          travel_letter_requests: S.optional(__S(7009, __c219, 1)),
+          travel_letter_requests: S.optional(__S(7041, __c220, 1)),
         }),
       ).annotate({ identifier: "ListTravelLettersResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(7010, __c219, 2)),
+          data: S.optional(__S(7042, __c220, 2)),
         }),
       ).annotate({ identifier: "ListTravelLettersResponse" });
   }
 }
-function __c220(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24557,7 +24702,7 @@ function __c220(j: number): any {
           account_holder: S.NullOr(S.String),
           account_number: S.NullOr(S.String),
           ach_routing_number: S.NullOr(S.String),
-          address: S.NullOr(__S(7041, __c220, 1)),
+          address: S.NullOr(__S(7073, __c221, 1)),
           bank_code: S.NullOr(S.String),
           bank_name: S.NullOr(S.String),
           branch_code: S.NullOr(S.String),
@@ -24577,12 +24722,12 @@ function __c220(j: number): any {
         }),
       ).annotate({ identifier: "PayInBankAccount" });
     case 3:
-      return S.Array(__S(7042, __c220, 2));
+      return S.Array(__S(7074, __c221, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           amount_due: S.Number,
-          bank_accounts: S.NullOr(__S(7043, __c220, 3)),
+          bank_accounts: S.NullOr(__S(7075, __c221, 3)),
           currency: S.String,
           due_date: S.NullOr(S.String),
           pay_in_method: S.String,
@@ -24593,18 +24738,18 @@ function __c220(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          pay_in_details: __S(7044, __c220, 4),
+          pay_in_details: __S(7076, __c221, 4),
         }),
       ).annotate({ identifier: "ContractorInvoicePayInDetailsResponseData" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(7045, __c220, 5),
+          data: __S(7077, __c221, 5),
         }),
       ).annotate({ identifier: "ContractorInvoicePayInDetailsResponse" });
   }
 }
-function __c221(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24623,7 +24768,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "GetV1ScimV2GroupsByEmploymentTypeRequest" });
   }
 }
-function __c222(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24640,15 +24785,15 @@ function __c222(j: number): any {
       ).annotate({ identifier: "GetV1ScimV2GroupsIdByEmploymentTypeRequest" });
   }
 }
-function __c223(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           company_name: S.optional(S.String),
           employer_currency_slug: S.String,
-          employments: __S(6628, __c207, 4),
-          global_discount: S.optional(__S(6626, __c207, 2)),
+          employments: __S(6660, __c208, 4),
+          global_discount: S.optional(__S(6658, __c208, 2)),
           include_benefits: S.optional(S.Boolean),
           include_cost_breakdowns: S.optional(S.Boolean),
           include_management_fee: S.optional(S.Boolean),
@@ -24657,7 +24802,7 @@ function __c223(j: number): any {
       ).annotate({ identifier: "CreateCostCalculatorEstimationCsvRequest" });
   }
 }
-function __c224(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24668,12 +24813,12 @@ function __c224(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(7168, __c224, 0),
+          data: __S(7200, __c225, 0),
         }),
       ).annotate({ identifier: "CostCalculatorEstimateCSVResponse" });
   }
 }
-function __c225(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24692,7 +24837,7 @@ function __c225(j: number): any {
       ).annotate({ identifier: "GetV1ScimV2UsersByEmploymentTypeRequest" });
   }
 }
-function __c226(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24709,7 +24854,7 @@ function __c226(j: number): any {
       ).annotate({ identifier: "GetV1ScimV2UsersIdByEmploymentTypeRequest" });
   }
 }
-function __c227(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24737,25 +24882,25 @@ function __c227(j: number): any {
         }),
       ).annotate({ identifier: "WebhookEvent" });
     case 2:
-      return S.Array(__S(7265, __c227, 1));
+      return S.Array(__S(7297, __c228, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
-          webhook_events: S.optional(__S(7266, __c227, 2)),
+          webhook_events: S.optional(__S(7298, __c228, 2)),
         }),
       ).annotate({ identifier: "ListWebhookEventsResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(7267, __c227, 3)),
+          data: S.optional(__S(7299, __c228, 3)),
         }),
       ).annotate({ identifier: "ListWebhookEventsResponse" });
   }
 }
-function __c228(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24765,14 +24910,14 @@ function __c228(j: number): any {
       ).annotate({ identifier: "GetWorkAuthorizationRequestRequest" });
   }
 }
-function __c229(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           additional_information: S.String,
-          destination_country: __S(13250, __c414, 2),
-          employer_approver: S.NullOr(__S(6912, __c216, 0)),
+          destination_country: __S(13314, __c416, 2),
+          employer_approver: S.NullOr(__S(6944, __c217, 0)),
           employer_special_instructions: S.NullOr(S.String),
           id: S.String,
           reason: S.String,
@@ -24781,30 +24926,30 @@ function __c229(j: number): any {
           travel_date_end: S.String,
           travel_date_start: S.String,
           travel_document_number: S.String,
-          user: S.NullOr(__S(6912, __c216, 0)),
+          user: S.NullOr(__S(6944, __c217, 0)),
           will_negotiate_or_sign_contracts: S.NullOr(S.Boolean),
           work_location: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "WorkAuthorizationRequest" });
   }
 }
-function __c230(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          work_authorization_request: __S(7328, __c229, 0),
+          work_authorization_request: __S(7360, __c230, 0),
         }),
       ).annotate({ identifier: "WorkAuthorizationRequestResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(7360, __c230, 0),
+          data: __S(7392, __c231, 0),
         }),
       ).annotate({ identifier: "WorkAuthorizationRequestResponse" });
   }
 }
-function __c231(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24819,25 +24964,25 @@ function __c231(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/work-authorization-requests", code: 200 })),
       ).annotate({ identifier: "GetWorkAuthorizationRequestsRequest" });
     case 1:
-      return S.Array(__S(7328, __c229, 0));
+      return S.Array(__S(7360, __c230, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
-          work_authorization_requests: S.optional(__S(7393, __c231, 1)),
+          work_authorization_requests: S.optional(__S(7425, __c232, 1)),
         }),
       ).annotate({ identifier: "ListWorkAuthorizationRequestsResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(7394, __c231, 2)),
+          data: S.optional(__S(7426, __c232, 2)),
         }),
       ).annotate({ identifier: "ListWorkAuthorizationRequestsResponse" });
   }
 }
-function __c232(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24857,7 +25002,7 @@ function __c232(j: number): any {
       ).annotate({ identifier: "PatchV1CompaniesCompanyIdRequest" });
   }
 }
-function __c233(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24877,18 +25022,18 @@ function __c233(j: number): any {
       ).annotate({ identifier: "PatchV1CompaniesCompanyId2Request" });
   }
 }
-function __c234(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           user_id: S.String.pipe(T.Label()),
-          billing_contact_for: __S(7521, __c235, 1),
+          billing_contact_for: __S(7553, __c236, 1),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/company-managers/{user_id}", code: 200 })),
       ).annotate({ identifier: "PatchV1CompanyManagersUserIdRequest" });
   }
 }
-function __c235(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24898,18 +25043,7 @@ function __c235(j: number): any {
         }),
       ).annotate({ identifier: "CompanyManagerBillingContact" });
     case 1:
-      return S.Array(__S(7520, __c235, 0));
-  }
-}
-function __c236(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_id: S.String.pipe(T.Label()),
-          billing_contact_for: __S(7521, __c235, 1),
-        }).pipe(T.Http({ method: "PATCH", uri: "/v1/company-managers/{user_id}", code: 200 })),
-      ).annotate({ identifier: "PatchV1CompanyManagersUserId2Request" });
+      return S.Array(__S(7552, __c236, 0));
   }
 }
 function __c237(j: number): any {
@@ -24917,10 +25051,21 @@ function __c237(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          user_id: S.String.pipe(T.Label()),
+          billing_contact_for: __S(7553, __c236, 1),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/company-managers/{user_id}", code: 200 })),
+      ).annotate({ identifier: "PatchV1CompanyManagersUserId2Request" });
+  }
+}
+function __c238(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String.pipe(T.Label()),
           currency: S.optional(S.NullOr(S.String)),
-          custom_days: S.optional(S.NullOr(__S(10336, __c323, 0))),
-          items: S.optional(__S(10369, __c324, 1)),
+          custom_days: S.optional(S.NullOr(__S(10400, __c325, 0))),
+          items: S.optional(__S(10433, __c326, 1)),
           note: S.optional(S.NullOr(S.String)),
           nr_occurrences: S.optional(S.NullOr(S.Number)),
           number: S.optional(S.NullOr(S.String)),
@@ -24931,15 +25076,15 @@ function __c237(j: number): any {
       ).annotate({ identifier: "PatchV1ContractorInvoiceSchedulesIdRequest" });
   }
 }
-function __c238(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           company_name: S.optional(S.String),
           employer_currency_slug: S.String,
-          employments: __S(6628, __c207, 4),
-          global_discount: S.optional(__S(6626, __c207, 2)),
+          employments: __S(6660, __c208, 4),
+          global_discount: S.optional(__S(6658, __c208, 2)),
           include_benefits: S.optional(S.Boolean),
           include_cost_breakdowns: S.optional(S.Boolean),
           include_management_fee: S.optional(S.Boolean),
@@ -24948,15 +25093,15 @@ function __c238(j: number): any {
       ).annotate({ identifier: "CreateCostCalculatorEstimationPdfRequest" });
   }
 }
-function __c239(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           currency: S.optional(S.NullOr(S.String)),
-          custom_days: S.optional(S.NullOr(__S(10336, __c323, 0))),
-          items: S.optional(__S(10369, __c324, 1)),
+          custom_days: S.optional(S.NullOr(__S(10400, __c325, 0))),
+          items: S.optional(__S(10433, __c326, 1)),
           note: S.optional(S.NullOr(S.String)),
           nr_occurrences: S.optional(S.NullOr(S.Number)),
           number: S.optional(S.NullOr(S.String)),
@@ -24969,7 +25114,7 @@ function __c239(j: number): any {
       ).annotate({ identifier: "PatchV1ContractorInvoiceSchedulesId2Request" });
   }
 }
-function __c240(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24987,7 +25132,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "PatchV1CustomFieldsCustomFieldIdValuesEmploymentIdRequest" });
   }
 }
-function __c241(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25005,7 +25150,7 @@ function __c241(j: number): any {
       ).annotate({ identifier: "PatchV1CustomFieldsCustomFieldIdValuesEmploymentId2Request" });
   }
 }
-function __c242(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25025,7 +25170,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "PatchV1DirectOffboardingsIdRequest" });
   }
 }
-function __c243(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25045,43 +25190,43 @@ function __c243(j: number): any {
       ).annotate({ identifier: "PatchV1DirectOffboardingsId2Request" });
   }
 }
-function __c244(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          document: S.optional(__S(9952, __c311, 0)),
-          edit_reason: S.String,
-          end_date: S.optional(S.String),
-          leave_policy_variant_id: S.optional(S.String),
-          notes: S.optional(S.String),
-          start_date: S.optional(S.String),
-          timeoff_days: S.optional(__S(10113, __c316, 1)),
-          timezone: S.optional(S.String),
-        }).pipe(T.Http({ method: "PUT", uri: "/v1/employee/timeoff/{id}", code: 200 })),
-      ).annotate({ identifier: "PatchV1EmployeeTimeoffIdRequest" });
-  }
-}
 function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          document: S.optional(__S(9952, __c311, 0)),
+          document: S.optional(__S(9984, __c312, 0)),
           edit_reason: S.String,
           end_date: S.optional(S.String),
           leave_policy_variant_id: S.optional(S.String),
           notes: S.optional(S.String),
           start_date: S.optional(S.String),
-          timeoff_days: S.optional(__S(10113, __c316, 1)),
+          timeoff_days: S.optional(__S(10145, __c317, 1)),
+          timezone: S.optional(S.String),
+        }).pipe(T.Http({ method: "PUT", uri: "/v1/employee/timeoff/{id}", code: 200 })),
+      ).annotate({ identifier: "PatchV1EmployeeTimeoffIdRequest" });
+  }
+}
+function __c246(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          document: S.optional(__S(9984, __c312, 0)),
+          edit_reason: S.String,
+          end_date: S.optional(S.String),
+          leave_policy_variant_id: S.optional(S.String),
+          notes: S.optional(S.String),
+          start_date: S.optional(S.String),
+          timeoff_days: S.optional(__S(10145, __c317, 1)),
           timezone: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/employee/timeoff/{id}", code: 200 })),
       ).annotate({ identifier: "PatchV1EmployeeTimeoffId2Request" });
   }
 }
-function __c246(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25106,7 +25251,7 @@ function __c246(j: number): any {
           billing_address_details: S.optional(S.Unknown),
           company_id: S.optional(S.String),
           contract_details: S.optional(S.Unknown),
-          country: S.optional(__S(13250, __c414, 2)),
+          country: S.optional(__S(13314, __c416, 2)),
           country_code: S.optional(S.String),
           department_id: S.optional(S.NullOr(S.String)),
           emergency_contact_details: S.optional(S.Unknown),
@@ -25121,23 +25266,23 @@ function __c246(j: number): any {
       ).annotate({ identifier: "PatchV1EmploymentsEmploymentIdRequest" });
   }
 }
-function __c247(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          employment: S.optional(__S(4512, __c141, 0)),
+          employment: S.optional(__S(4544, __c142, 0)),
         }),
       ).annotate({ identifier: "EmploymentResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(7904, __c247, 0),
+          data: __S(7936, __c248, 0),
         }),
       ).annotate({ identifier: "EmploymentResponse" });
   }
 }
-function __c248(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25162,7 +25307,7 @@ function __c248(j: number): any {
           billing_address_details: S.optional(S.Unknown),
           company_id: S.optional(S.String),
           contract_details: S.optional(S.Unknown),
-          country: S.optional(__S(13250, __c414, 2)),
+          country: S.optional(__S(13314, __c416, 2)),
           country_code: S.optional(S.String),
           department_id: S.optional(S.NullOr(S.String)),
           emergency_contact_details: S.optional(S.Unknown),
@@ -25177,7 +25322,7 @@ function __c248(j: number): any {
       ).annotate({ identifier: "PatchV1EmploymentsEmploymentId2Request" });
   }
 }
-function __c249(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25188,7 +25333,7 @@ function __c249(j: number): any {
       ).annotate({ identifier: "PatchV1ExpensesIdRequest" });
   }
 }
-function __c250(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25200,33 +25345,33 @@ function __c250(j: number): any {
       ).annotate({ identifier: "CreateCurrencyConverterRequest" });
   }
 }
-function __c251(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           exchange_rate: S.Number,
           source_amount: S.Number,
-          source_currency: __S(864, __c27, 0),
+          source_currency: __S(896, __c28, 0),
           target_amount: S.Number,
-          target_currency: __S(864, __c27, 0),
+          target_currency: __S(896, __c28, 0),
         }),
       ).annotate({ identifier: "ConvertCurrency" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          conversion_data: __S(8032, __c251, 0),
+          conversion_data: __S(8064, __c252, 0),
         }),
       ).annotate({ identifier: "ConvertCurrencyResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(8033, __c251, 1),
+          data: __S(8065, __c252, 1),
         }),
       ).annotate({ identifier: "ConvertCurrencyResponse" });
   }
 }
-function __c252(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25237,7 +25382,7 @@ function __c252(j: number): any {
       ).annotate({ identifier: "PatchV1ExpensesId2Request" });
   }
 }
-function __c253(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25254,7 +25399,7 @@ function __c253(j: number): any {
       ).annotate({ identifier: "PatchV1IncentivesIdRequest" });
   }
 }
-function __c254(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25271,7 +25416,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "PatchV1IncentivesId2Request" });
   }
 }
-function __c255(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25286,7 +25431,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "PatchV1SandboxEmploymentsEmploymentIdRequest" });
   }
 }
-function __c256(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25301,27 +25446,6 @@ function __c256(j: number): any {
       ).annotate({ identifier: "PatchV1SandboxEmploymentsEmploymentId2Request" });
   }
 }
-function __c257(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          approved_at: S.optional(S.String),
-          approver_id: S.optional(S.NullOr(S.String)),
-          cancel_reason: S.String,
-          document: S.optional(__S(9952, __c311, 0)),
-          edit_reason: S.String,
-          end_date: S.optional(S.String),
-          notes: S.optional(S.String),
-          start_date: S.optional(S.String),
-          status: S.optional(S.String),
-          timeoff_days: S.optional(__S(10113, __c316, 1)),
-          timezone: S.optional(S.String),
-        }).pipe(T.Http({ method: "PUT", uri: "/v1/timeoff/{id}", code: 200 })),
-      ).annotate({ identifier: "PatchV1TimeoffIdRequest" });
-  }
-}
 function __c258(j: number): any {
   switch (j) {
     case 0:
@@ -25331,19 +25455,40 @@ function __c258(j: number): any {
           approved_at: S.optional(S.String),
           approver_id: S.optional(S.NullOr(S.String)),
           cancel_reason: S.String,
-          document: S.optional(__S(9952, __c311, 0)),
+          document: S.optional(__S(9984, __c312, 0)),
           edit_reason: S.String,
           end_date: S.optional(S.String),
           notes: S.optional(S.String),
           start_date: S.optional(S.String),
           status: S.optional(S.String),
-          timeoff_days: S.optional(__S(10113, __c316, 1)),
+          timeoff_days: S.optional(__S(10145, __c317, 1)),
+          timezone: S.optional(S.String),
+        }).pipe(T.Http({ method: "PUT", uri: "/v1/timeoff/{id}", code: 200 })),
+      ).annotate({ identifier: "PatchV1TimeoffIdRequest" });
+  }
+}
+function __c259(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          approved_at: S.optional(S.String),
+          approver_id: S.optional(S.NullOr(S.String)),
+          cancel_reason: S.String,
+          document: S.optional(__S(9984, __c312, 0)),
+          edit_reason: S.String,
+          end_date: S.optional(S.String),
+          notes: S.optional(S.String),
+          start_date: S.optional(S.String),
+          status: S.optional(S.String),
+          timeoff_days: S.optional(__S(10145, __c317, 1)),
           timezone: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/timeoff/{id}", code: 200 })),
       ).annotate({ identifier: "PatchV1TimeoffId2Request" });
   }
 }
-function __c259(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25354,7 +25499,7 @@ function __c259(j: number): any {
       ).annotate({ identifier: "PatchV1TravelLetterRequestsIdRequest" });
   }
 }
-function __c260(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25365,7 +25510,7 @@ function __c260(j: number): any {
       ).annotate({ identifier: "PatchV1TravelLetterRequestsId2Request" });
   }
 }
-function __c261(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25376,7 +25521,7 @@ function __c261(j: number): any {
       ).annotate({ identifier: "PatchV1WorkAuthorizationRequestsIdRequest" });
   }
 }
-function __c262(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25388,7 +25533,7 @@ function __c262(j: number): any {
       ).annotate({ identifier: "CreateCurrencyConverterEffectiveRequest" });
   }
 }
-function __c263(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25401,7 +25546,7 @@ function __c263(j: number): any {
       ).annotate({ identifier: "PatchV1WorkAuthorizationRequestsId2Request" });
   }
 }
-function __c264(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25417,7 +25562,7 @@ function __c264(j: number): any {
       ).annotate({ identifier: "PatchV2EmploymentsEmploymentIdRequest" });
   }
 }
-function __c265(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25433,7 +25578,7 @@ function __c265(j: number): any {
       ).annotate({ identifier: "PatchV2EmploymentsEmploymentId2Request" });
   }
 }
-function __c266(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25451,17 +25596,17 @@ function __c266(j: number): any {
       ).annotate({ identifier: "PostV1EmploymentsEmploymentIdRiskReserveProofOfPaymentsRequest" });
   }
 }
-function __c267(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(10304, __c322, 0)),
+          data: S.optional(__S(10368, __c324, 0)),
         }),
       ).annotate({ identifier: "RiskReserveProofOfPaymentResponse" });
   }
 }
-function __c268(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25479,7 +25624,7 @@ function __c268(j: number): any {
       });
   }
 }
-function __c269(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25498,7 +25643,7 @@ function __c269(j: number): any {
       ).annotate({ identifier: "PutCompanyLegalEntityAdministrativeDetailsRequest" });
   }
 }
-function __c270(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25509,7 +25654,7 @@ function __c270(j: number): any {
       ).annotate({ identifier: "PutEmployeeAddressRequest" });
   }
 }
-function __c271(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25520,7 +25665,7 @@ function __c271(j: number): any {
       ).annotate({ identifier: "PutEmployeeBankAccountRequest" });
   }
 }
-function __c272(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25531,7 +25676,7 @@ function __c272(j: number): any {
       ).annotate({ identifier: "PutEmployeeEmergencyContactRequest" });
   }
 }
-function __c273(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25541,7 +25686,7 @@ function __c273(j: number): any {
       ).annotate({ identifier: "PutEmployeeFederalTaxesRequest" });
   }
 }
-function __c274(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25553,7 +25698,7 @@ function __c274(j: number): any {
       ).annotate({ identifier: "CreateCurrencyConverterRawRequest" });
   }
 }
-function __c275(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25564,7 +25709,7 @@ function __c275(j: number): any {
       ).annotate({ identifier: "PutEmployeePersonalDetailsRequest" });
   }
 }
-function __c276(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25577,7 +25722,7 @@ function __c276(j: number): any {
       ).annotate({ identifier: "PutEmployeeStateTaxRequest" });
   }
 }
-function __c277(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25595,7 +25740,7 @@ function __c277(j: number): any {
       ).annotate({ identifier: "PutEmploymentAddressDetailsRequest" });
   }
 }
-function __c278(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25613,7 +25758,7 @@ function __c278(j: number): any {
       ).annotate({ identifier: "PutEmploymentAdministrativeDetailsRequest" });
   }
 }
-function __c279(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25631,7 +25776,7 @@ function __c279(j: number): any {
       ).annotate({ identifier: "PutEmploymentBankAccountDetailsRequest" });
   }
 }
-function __c280(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25649,7 +25794,7 @@ function __c280(j: number): any {
       ).annotate({ identifier: "PutEmploymentBasicInformationRequest" });
   }
 }
-function __c281(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25668,7 +25813,7 @@ function __c281(j: number): any {
       ).annotate({ identifier: "PutEmploymentBasicInformationRequest2" });
   }
 }
-function __c282(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25685,7 +25830,7 @@ function __c282(j: number): any {
       ).annotate({ identifier: "PutEmploymentBenefitOffersRequest" });
   }
 }
-function __c283(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25703,7 +25848,7 @@ function __c283(j: number): any {
       ).annotate({ identifier: "PutEmploymentBillingAddressDetailsRequest" });
   }
 }
-function __c284(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25722,7 +25867,7 @@ function __c284(j: number): any {
       ).annotate({ identifier: "PutEmploymentContractDetailsRequest" });
   }
 }
-function __c285(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25733,18 +25878,18 @@ function __c285(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          custom_field: __S(9152, __c286, 0),
+          custom_field: __S(9184, __c287, 0),
         }),
       ).annotate({ identifier: "CreateEmploymentCustomFieldResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(9121, __c285, 1),
+          data: __S(9153, __c286, 1),
         }),
       ).annotate({ identifier: "CreateEmploymentCustomFieldResponse" });
   }
 }
-function __c286(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25760,7 +25905,7 @@ function __c286(j: number): any {
       ).annotate({ identifier: "EmploymentCustomField" });
   }
 }
-function __c287(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25778,7 +25923,7 @@ function __c287(j: number): any {
       ).annotate({ identifier: "PutEmploymentEmergencyContactRequest" });
   }
 }
-function __c288(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25795,7 +25940,7 @@ function __c288(j: number): any {
       ).annotate({ identifier: "PutEmploymentFederalTaxesRequest" });
   }
 }
-function __c289(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25812,7 +25957,7 @@ function __c289(j: number): any {
       ).annotate({ identifier: "PutEmploymentFederalTaxesRequest2" });
   }
 }
-function __c290(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25830,7 +25975,7 @@ function __c290(j: number): any {
       ).annotate({ identifier: "PutEmploymentPersonalDetailsRequest" });
   }
 }
-function __c291(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25848,7 +25993,7 @@ function __c291(j: number): any {
       ).annotate({ identifier: "PutEmploymentPersonalDetailsRequest2" });
   }
 }
-function __c292(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25866,7 +26011,7 @@ function __c292(j: number): any {
       ).annotate({ identifier: "PutEmploymentPricingPlanDetailsRequest" });
   }
 }
-function __c293(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25883,7 +26028,7 @@ function __c293(j: number): any {
       ).annotate({ identifier: "PutResignationValidateRequest" });
   }
 }
-function __c294(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25900,7 +26045,7 @@ function __c294(j: number): any {
       ).annotate({ identifier: "PutSandboxCompanyDefaultLegalEntityRequest" });
   }
 }
-function __c295(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25916,7 +26061,7 @@ function __c295(j: number): any {
       ).annotate({ identifier: "PutSandboxContractAmendmentApproveRequest" });
   }
 }
-function __c296(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25932,7 +26077,7 @@ function __c296(j: number): any {
       ).annotate({ identifier: "PutSandboxContractAmendmentCancelRequest" });
   }
 }
-function __c297(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25952,7 +26097,7 @@ function __c297(j: number): any {
       ).annotate({ identifier: "CreateDirectOffboardingRequest" });
   }
 }
-function __c298(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25969,23 +26114,23 @@ function __c298(j: number): any {
       ).annotate({ identifier: "DirectOffboarding" });
   }
 }
-function __c299(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          direct_offboarding: __S(9536, __c298, 0),
+          direct_offboarding: __S(9568, __c299, 0),
         }),
       ).annotate({ identifier: "DirectOffboardingResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(9568, __c299, 0),
+          data: __S(9600, __c300, 0),
         }),
       ).annotate({ identifier: "DirectOffboardingResponse" });
   }
 }
-function __c300(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26002,7 +26147,7 @@ function __c300(j: number): any {
       ).annotate({ identifier: "UpdateBenefitRenewalRequestRequest" });
   }
 }
-function __c301(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26015,7 +26160,7 @@ function __c301(j: number): any {
       ).annotate({ identifier: "UpdateCancelOnboardingRequest" });
   }
 }
-function __c302(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26034,35 +26179,35 @@ function __c302(j: number): any {
       ).annotate({ identifier: "UpdateContractorsEmploymentContractDocumentRequest" });
   }
 }
-function __c303(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           amount: S.optional(S.Number),
-          custom_configuration: S.optional(S.NullOr(__S(11328, __c354, 0))),
+          custom_configuration: S.optional(S.NullOr(__S(11392, __c356, 0))),
           effective_date: S.optional(S.String),
           end_date: S.optional(S.NullOr(S.String)),
           partner_external_id: S.optional(S.NullOr(S.String)),
-          provider_data: S.optional(__S(11360, __c355, 0)),
+          provider_data: S.optional(__S(11424, __c357, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/pay-items/{id}", code: 200 })),
       ).annotate({ identifier: "UpdatePayItemRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pay_item: __S(11330, __c354, 2),
+          pay_item: __S(11394, __c356, 2),
         }),
       ).annotate({ identifier: "PayItemResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(9697, __c303, 1),
+          data: __S(9729, __c304, 1),
         }),
       ).annotate({ identifier: "PayItemResponse" });
   }
 }
-function __c304(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26079,20 +26224,20 @@ function __c304(j: number): any {
       ).annotate({ identifier: "UpdateProjectRequest" });
   }
 }
-function __c305(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           subscribe_to_all_events: S.optional(S.Boolean),
-          subscribed_events: S.optional(__S(11136, __c348, 0)),
+          subscribed_events: S.optional(__S(11200, __c350, 0)),
           url: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/webhook-callbacks/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateWebhookCallbackRequest" });
   }
 }
-function __c306(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26107,23 +26252,23 @@ function __c306(j: number): any {
       ).annotate({ identifier: "CreateDocumentRequest" });
   }
 }
-function __c307(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          file: __S(9856, __c308, 0),
+          file: __S(9888, __c309, 0),
         }),
       ).annotate({ identifier: "UploadFileResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(9824, __c307, 0)),
+          data: S.optional(__S(9856, __c308, 0)),
         }),
       ).annotate({ identifier: "UploadFileResponse" });
   }
 }
-function __c308(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26137,7 +26282,7 @@ function __c308(j: number): any {
       ).annotate({ identifier: "File" });
   }
 }
-function __c309(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26156,7 +26301,7 @@ function __c309(j: number): any {
       ).annotate({ identifier: "CreateEmployeeDocumentRequest" });
   }
 }
-function __c310(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26166,8 +26311,8 @@ function __c310(j: number): any {
           currency: S.String,
           expense_category_slug: S.optional(S.NullOr(S.String)),
           expense_date: S.String,
-          receipt: S.optional(__S(9952, __c311, 0)),
-          receipts: S.optional(__S(9984, __c312, 0)),
+          receipt: S.optional(__S(9984, __c312, 0)),
+          receipts: S.optional(__S(10016, __c313, 0)),
           tax_amount: S.optional(S.Number),
           timezone: S.optional(S.String),
           title: S.String,
@@ -26175,7 +26320,7 @@ function __c310(j: number): any {
       ).annotate({ identifier: "CreateEmployeeExpensRequest" });
   }
 }
-function __c311(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26186,29 +26331,29 @@ function __c311(j: number): any {
       ).annotate({ identifier: "Base64File" });
   }
 }
-function __c312(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9952, __c311, 0));
+      return S.Array(__S(9984, __c312, 0));
   }
 }
-function __c313(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          document: S.optional(__S(9952, __c311, 0)),
+          document: S.optional(__S(9984, __c312, 0)),
           end_date: S.String,
           leave_policy_variant_id: S.String,
           notes: S.optional(S.String),
           start_date: S.String,
-          timeoff_days: __S(10113, __c316, 1),
+          timeoff_days: __S(10145, __c317, 1),
           timezone: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v1/employee/timeoff", code: 200 })),
       ).annotate({ identifier: "CreateEmployeeTimeoffRequest" });
   }
 }
-function __c314(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26227,7 +26372,7 @@ function __c314(j: number): any {
         }),
       ).annotate({ identifier: "TimeoffDay" });
     case 2:
-      return S.Array(__S(10049, __c314, 1));
+      return S.Array(__S(10081, __c315, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -26238,18 +26383,18 @@ function __c314(j: number): any {
           cancelled_at: S.optional(S.NullOr(S.String)),
           created_by_id: S.optional(S.NullOr(S.String)),
           decline_reason: S.optional(S.NullOr(S.String)),
-          document: S.optional(__S(9856, __c308, 0)),
+          document: S.optional(__S(9888, __c309, 0)),
           edit_reason: S.optional(S.NullOr(S.String)),
           employment_id: S.String,
           end_date: S.String,
           id: S.String,
           inserted_at: S.optional(S.String),
-          leave_policy: __S(10048, __c314, 0),
+          leave_policy: __S(10080, __c315, 0),
           leave_policy_variant_id: S.optional(S.NullOr(S.String)),
           notes: S.optional(S.NullOr(S.String)),
           start_date: S.String,
           status: S.String,
-          timeoff_days: __S(10050, __c314, 2),
+          timeoff_days: __S(10082, __c315, 2),
           timeoff_type: S.String,
           timezone: S.String,
           total_minutes: S.Number,
@@ -26258,23 +26403,23 @@ function __c314(j: number): any {
       ).annotate({ identifier: "Timeoff" });
   }
 }
-function __c315(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timeoff: __S(10051, __c314, 3),
+          timeoff: __S(10083, __c315, 3),
         }),
       ).annotate({ identifier: "TimeoffResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10080, __c315, 0),
+          data: __S(10112, __c316, 0),
         }),
       ).annotate({ identifier: "TimeoffResponse" });
   }
 }
-function __c316(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26284,10 +26429,10 @@ function __c316(j: number): any {
         }),
       ).annotate({ identifier: "TimeoffDaysParams" });
     case 1:
-      return S.Array(__S(10112, __c316, 0));
+      return S.Array(__S(10144, __c317, 0));
   }
 }
-function __c317(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26298,7 +26443,7 @@ function __c317(j: number): any {
       ).annotate({ identifier: "CreateEmployeeTimeoffCancelRequest" });
   }
 }
-function __c318(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26318,12 +26463,12 @@ function __c318(j: number): any {
       ).annotate({ identifier: "CreateEmploymentRequest" });
   }
 }
-function __c319(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          basic_information: S.optional(S.Unknown),
+          basic_information: S.optional(__S(10272, __c321, 0)),
           company_id: S.optional(S.String),
           country_code: S.optional(S.String),
           created_at: S.optional(S.String),
@@ -26343,18 +26488,32 @@ function __c319(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          employment: S.optional(__S(10208, __c319, 0)),
+          employment: S.optional(__S(10240, __c320, 0)),
         }),
       ).annotate({ identifier: "EmploymentCreationResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(10209, __c319, 1)),
+          data: S.optional(__S(10241, __c320, 1)),
         }),
       ).annotate({ identifier: "EmploymentCreationResponse" });
   }
 }
-function __c320(j: number): any {
+function __c321(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            nationality: S.optional(S.NullOr(S.String)),
+            second_nationality: S.optional(S.NullOr(S.String)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "EmploymentBasicResponseBasicInformation" });
+  }
+}
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26372,7 +26531,7 @@ function __c320(j: number): any {
       ).annotate({ identifier: "CreateEmploymentContractEligibilityRequest" });
   }
 }
-function __c321(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26391,12 +26550,12 @@ function __c321(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10304, __c322, 0),
+          data: __S(10368, __c324, 0),
         }),
       ).annotate({ identifier: "ContractOriginResponse" });
   }
 }
-function __c322(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26407,13 +26566,13 @@ function __c322(j: number): any {
       ).annotate({ identifier: "ContractOriginResponseData" });
   }
 }
-function __c323(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c324(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26423,10 +26582,10 @@ function __c324(j: number): any {
         }),
       ).annotate({ identifier: "ContractorInvoiceScheduleItem" });
     case 1:
-      return S.Array(__S(10368, __c324, 0));
+      return S.Array(__S(10432, __c326, 0));
   }
 }
-function __c325(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26436,14 +26595,14 @@ function __c325(j: number): any {
         }),
       ).annotate({ identifier: "ContractorInvoiceScheduleCreateResponseFailureErrorsItemsItem" });
     case 1:
-      return S.Array(__S(10400, __c325, 0));
+      return S.Array(__S(10464, __c327, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           currency: S.optional(__S(0, __c0, 0)),
           custom_days: S.optional(__S(0, __c0, 0)),
           employment_id: S.optional(__S(0, __c0, 0)),
-          items: S.optional(__S(10401, __c325, 1)),
+          items: S.optional(__S(10465, __c327, 1)),
           note: S.optional(__S(0, __c0, 0)),
           nr_occurrences: S.optional(__S(0, __c0, 0)),
           number: S.optional(__S(0, __c0, 0)),
@@ -26455,10 +26614,10 @@ function __c325(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currency: S.NullOr(S.String),
-          custom_days: S.optional(S.NullOr(__S(10336, __c323, 0))),
+          custom_days: S.optional(S.NullOr(__S(10400, __c325, 0))),
           employment_id: S.String,
-          errors: __S(10402, __c325, 2),
-          items: __S(10369, __c324, 1),
+          errors: __S(10466, __c327, 2),
+          items: __S(10433, __c326, 1),
           note: S.optional(S.String),
           nr_occurrences: S.optional(S.Number),
           number: S.optional(S.String),
@@ -26467,15 +26626,15 @@ function __c325(j: number): any {
         }),
       ).annotate({ identifier: "ContractorInvoiceScheduleCreateResponseFailure" });
     case 4:
-      return S.Array(__S(10403, __c325, 3));
+      return S.Array(__S(10467, __c327, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           currency: S.NullOr(S.String),
-          custom_days: S.optional(S.NullOr(__S(10336, __c323, 0))),
+          custom_days: S.optional(S.NullOr(__S(10400, __c325, 0))),
           employment_id: S.String,
           id: S.String,
-          items: __S(10369, __c324, 1),
+          items: __S(10433, __c326, 1),
           note: S.optional(S.String),
           nr_occurrences: S.optional(S.Number),
           number: S.optional(S.String),
@@ -26484,18 +26643,18 @@ function __c325(j: number): any {
         }),
       ).annotate({ identifier: "ContractorInvoiceScheduleCreateResponseSuccess" });
     case 6:
-      return S.Array(__S(10405, __c325, 5));
+      return S.Array(__S(10469, __c327, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          failures: __S(10404, __c325, 4),
-          successes: __S(10406, __c325, 6),
+          failures: __S(10468, __c327, 4),
+          successes: __S(10470, __c327, 6),
         }),
       ).annotate({ identifier: "BulkContractorInvoiceScheduleCreateResponseData" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10407, __c325, 7),
+          data: __S(10471, __c327, 7),
         }),
       ).annotate({ identifier: "BulkContractorInvoiceScheduleCreateResponse" });
     case 9:
@@ -26509,12 +26668,12 @@ function __c325(j: number): any {
         }),
       ).annotate({ identifier: "TimeoffErrorResponseFieldErrorsItem" });
     case 11:
-      return S.Array(__S(10410, __c325, 10));
+      return S.Array(__S(10474, __c327, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(S.NullOr(__S(10409, __c325, 9))),
-          field_errors: __S(10411, __c325, 11),
+          errors: S.optional(S.NullOr(__S(10473, __c327, 9))),
+          field_errors: __S(10475, __c327, 11),
           message: S.String,
         }),
       ).annotate({ identifier: "TimeoffErrorResponse" });
@@ -26522,20 +26681,20 @@ function __c325(j: number): any {
       return S.suspend(() =>
         S.Struct({
           errors: S.optional(S.Unknown),
-          field_errors: __S(10411, __c325, 11),
+          field_errors: __S(10475, __c327, 11),
           message: S.String,
         }),
       ).annotate({ identifier: "ApproveTimesheetErrorResponse" });
   }
 }
-function __c326(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           employment_id: S.String.pipe(T.Label()),
           currency: S.NullOr(S.String),
-          items: __S(10369, __c324, 1),
+          items: __S(10433, __c326, 1),
           note: S.optional(S.NullOr(S.String)),
           number: S.optional(S.NullOr(S.String)),
           start_date: S.String,
@@ -26550,18 +26709,18 @@ function __c326(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          contractor_invoice_preview: __S(9952, __c311, 0),
+          contractor_invoice_preview: __S(9984, __c312, 0),
         }),
       ).annotate({ identifier: "ContractorInvoicePreviewResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10433, __c326, 1),
+          data: __S(10497, __c328, 1),
         }),
       ).annotate({ identifier: "ContractorInvoicePreviewResponse" });
   }
 }
-function __c327(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26578,7 +26737,7 @@ function __c327(j: number): any {
       ).annotate({ identifier: "CreateEmploymentEngagementAgreementDetailRequest" });
   }
 }
-function __c328(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26595,7 +26754,7 @@ function __c328(j: number): any {
       ).annotate({ identifier: "CreateEmploymentEngagementAgreementDetailRequest2" });
   }
 }
-function __c329(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26607,7 +26766,7 @@ function __c329(j: number): any {
       ).annotate({ identifier: "CreateEmploymentInviteRequest" });
   }
 }
-function __c330(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26627,7 +26786,7 @@ function __c330(j: number): any {
       ).annotate({ identifier: "CreateEmploymentJobTitleEligibilityCheckRequest" });
   }
 }
-function __c331(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26639,18 +26798,18 @@ function __c331(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          job_title_eligibility_check: __S(10592, __c331, 0),
+          job_title_eligibility_check: __S(10656, __c333, 0),
         }),
       ).annotate({ identifier: "JobTitleEligibilityCheckResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10593, __c331, 1),
+          data: __S(10657, __c333, 1),
         }),
       ).annotate({ identifier: "JobTitleEligibilityCheckResponse" });
   }
 }
-function __c332(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26660,14 +26819,14 @@ function __c332(j: number): any {
         }),
       ).annotate({ identifier: "CreateEmploymentPerDiemExpenseDailyLimitRequestDailyClaimsItem" });
     case 1:
-      return S.Array(__S(10624, __c332, 0));
+      return S.Array(__S(10688, __c334, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           employment_id: S.String.pipe(T.Label()),
           city: S.optional(S.NullOr(S.String)),
           currency: S.String,
-          daily_claims: __S(10625, __c332, 1),
+          daily_claims: __S(10689, __c334, 1),
           date_range: __S(0, __c0, 0),
           destination_country: S.String,
           end_time: S.String,
@@ -26684,26 +26843,26 @@ function __c332(j: number): any {
       return S.suspend(() =>
         S.Struct({
           date: S.String,
-          limit: S.NullOr(__S(10656, __c333, 0)),
+          limit: S.NullOr(__S(10720, __c335, 0)),
         }),
       ).annotate({ identifier: "PerDiemExpenseDailyLimitsResponseDataDailyLimitsItem" });
     case 4:
-      return S.Array(__S(10627, __c332, 3));
+      return S.Array(__S(10691, __c334, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          daily_limits: __S(10628, __c332, 4),
+          daily_limits: __S(10692, __c334, 4),
         }),
       ).annotate({ identifier: "PerDiemExpenseDailyLimitsResponseData" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10629, __c332, 5),
+          data: __S(10693, __c334, 5),
         }),
       ).annotate({ identifier: "PerDiemExpenseDailyLimitsResponse" });
   }
 }
-function __c333(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26714,7 +26873,7 @@ function __c333(j: number): any {
       ).annotate({ identifier: "PerDiemExpenseDailyLimitsResponseDataDailyLimitsItemLimit" });
   }
 }
-function __c334(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26725,13 +26884,13 @@ function __c334(j: number): any {
         }),
       ).annotate({ identifier: "CreateExpensRequestPerDiemDailyAmountsItem" });
     case 1:
-      return S.Array(__S(10688, __c334, 0));
+      return S.Array(__S(10752, __c336, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accommodation_name_and_address: S.optional(S.NullOr(S.String)),
           city: S.optional(S.NullOr(S.String)),
-          daily_amounts: __S(10689, __c334, 1),
+          daily_amounts: __S(10753, __c336, 1),
           date_range: __S(0, __c0, 0),
           destination_country: S.String,
           end_time: S.String,
@@ -26747,9 +26906,9 @@ function __c334(j: number): any {
           employment_id: S.String,
           expense_category_slug: S.optional(S.NullOr(S.String)),
           expense_date: S.String,
-          per_diem: S.optional(S.NullOr(__S(10690, __c334, 2))),
-          receipt: S.optional(__S(9952, __c311, 0)),
-          receipts: S.optional(__S(9984, __c312, 0)),
+          per_diem: S.optional(S.NullOr(__S(10754, __c336, 2))),
+          receipt: S.optional(__S(9984, __c312, 0)),
+          receipts: S.optional(__S(10016, __c313, 0)),
           reviewed_at: S.optional(S.String),
           reviewer_id: S.optional(S.String),
           tax_amount: S.optional(S.Number),
@@ -26760,7 +26919,7 @@ function __c334(j: number): any {
       ).annotate({ identifier: "CreateExpensRequest" });
   }
 }
-function __c335(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26771,12 +26930,12 @@ function __c335(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10720, __c335, 0),
+          data: __S(10784, __c337, 0),
         }),
       ).annotate({ identifier: "ExpenseResponse" });
   }
 }
-function __c336(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26792,7 +26951,7 @@ function __c336(j: number): any {
       ).annotate({ identifier: "CreateIdentityVerificationDeclineRequest" });
   }
 }
-function __c337(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26808,7 +26967,7 @@ function __c337(j: number): any {
       ).annotate({ identifier: "CreateIdentityVerificationVerifyRequest" });
   }
 }
-function __c338(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26825,23 +26984,23 @@ function __c338(j: number): any {
       ).annotate({ identifier: "CreateIncentiveRequest" });
   }
 }
-function __c339(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          incentive: __S(10880, __c340, 0),
+          incentive: __S(10944, __c342, 0),
         }),
       ).annotate({ identifier: "IncentiveResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(10848, __c339, 0)),
+          data: S.optional(__S(10912, __c341, 0)),
         }),
       ).annotate({ identifier: "IncentiveResponse" });
   }
 }
-function __c340(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26864,7 +27023,7 @@ function __c340(j: number): any {
       ).annotate({ identifier: "Incentive" });
   }
 }
-function __c341(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26878,7 +27037,7 @@ function __c341(j: number): any {
       });
   }
 }
-function __c342(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26895,18 +27054,18 @@ function __c342(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          recurring_incentive: __S(10976, __c343, 0),
+          recurring_incentive: __S(11040, __c345, 0),
         }),
       ).annotate({ identifier: "RecurringIncentiveResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(10945, __c342, 1)),
+          data: S.optional(__S(11009, __c344, 1)),
         }),
       ).annotate({ identifier: "RecurringIncentiveResponse" });
   }
 }
-function __c343(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26924,7 +27083,7 @@ function __c343(j: number): any {
       ).annotate({ identifier: "RecurringIncentive" });
   }
 }
-function __c344(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26936,16 +27095,16 @@ function __c344(j: number): any {
         }),
       ).annotate({ identifier: "CreateJobTitleScreeningRequestItemsItem" });
     case 1:
-      return S.Array(__S(11008, __c344, 0));
+      return S.Array(__S(11072, __c346, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(11009, __c344, 1),
+          items: __S(11073, __c346, 1),
         }).pipe(T.Http({ method: "POST", uri: "/v1/job-title-screenings", code: 200 })),
       ).annotate({ identifier: "CreateJobTitleScreeningRequest" });
   }
 }
-function __c345(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26962,12 +27121,12 @@ function __c345(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11041, __c345, 1),
+          data: __S(11105, __c347, 1),
         }),
       ).annotate({ identifier: "MagicLinkResponse" });
   }
 }
-function __c346(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26985,14 +27144,14 @@ function __c346(j: number): any {
           agrees_to_pto_amount_notes: S.optional(S.NullOr(S.String)),
           confidential: S.Boolean,
           customer_informed_employee: S.optional(S.NullOr(S.Boolean)),
-          employee_awareness: S.optional(__S(11072, __c346, 0)),
+          employee_awareness: S.optional(__S(11136, __c348, 0)),
           personal_email: S.optional(S.String),
           proposed_termination_date: S.String,
           reason_description: S.String,
-          risk_assessment_reasons: __S(11136, __c348, 0),
+          risk_assessment_reasons: __S(11200, __c350, 0),
           termination_reason: S.String,
-          termination_reason_files: S.optional(__S(9984, __c312, 0)),
-          timesheet_file: S.optional(__S(9952, __c311, 0)),
+          termination_reason_files: S.optional(__S(10016, __c313, 0)),
+          timesheet_file: S.optional(__S(9984, __c312, 0)),
           will_challenge_termination: S.Boolean,
           will_challenge_termination_description: S.optional(S.String),
         }),
@@ -27001,13 +27160,13 @@ function __c346(j: number): any {
       return S.suspend(() =>
         S.Struct({
           employment_id: S.String,
-          termination_details: __S(11073, __c346, 1),
+          termination_details: __S(11137, __c348, 1),
           type: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v1/offboardings", code: 200 })),
       ).annotate({ identifier: "CreateOffboardingRequest" });
   }
 }
-function __c347(j: number): any {
+function __c349(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27018,18 +27177,18 @@ function __c347(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11104, __c347, 0)),
+          data: S.optional(__S(11168, __c349, 0)),
         }),
       ).annotate({ identifier: "OffboardingResponse" });
   }
 }
-function __c348(j: number): any {
+function __c350(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c349(j: number): any {
+function __c351(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27047,7 +27206,7 @@ function __c349(j: number): any {
       ).annotate({ identifier: "CreateOnboardingEmploymentPreOnboardingDocumentSignRequest" });
   }
 }
-function __c350(j: number): any {
+function __c352(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27067,18 +27226,18 @@ function __c350(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pre_onboarding_acknowledgement: __S(11232, __c351, 0),
+          pre_onboarding_acknowledgement: __S(11296, __c353, 0),
         }),
       ).annotate({ identifier: "CreatePreOnboardingAcknowledgementResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11201, __c350, 1),
+          data: __S(11265, __c352, 1),
         }),
       ).annotate({ identifier: "CreatePreOnboardingAcknowledgementResponse" });
   }
 }
-function __c351(j: number): any {
+function __c353(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27090,7 +27249,7 @@ function __c351(j: number): any {
       });
   }
 }
-function __c352(j: number): any {
+function __c354(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27111,18 +27270,18 @@ function __c352(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pre_onboarding_document: __S(11232, __c351, 0),
+          pre_onboarding_document: __S(11296, __c353, 0),
         }),
       ).annotate({ identifier: "CreatePreOnboardingDocumentResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11265, __c352, 1),
+          data: __S(11329, __c354, 1),
         }),
       ).annotate({ identifier: "CreatePreOnboardingDocumentResponse" });
   }
 }
-function __c353(j: number): any {
+function __c355(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27130,21 +27289,21 @@ function __c353(j: number): any {
           amount: S.Number,
           code: S.optional(S.String),
           currency: S.optional(S.NullOr(S.String)),
-          custom_configuration: S.optional(S.NullOr(__S(11328, __c354, 0))),
+          custom_configuration: S.optional(S.NullOr(__S(11392, __c356, 0))),
           effective_date: S.String,
           employment_id: S.String,
           end_date: S.optional(S.NullOr(S.String)),
           external_import_code: S.optional(S.String),
           partner_external_id: S.optional(S.NullOr(S.String)),
-          provider_data: S.optional(__S(11360, __c355, 0)),
+          provider_data: S.optional(__S(11424, __c357, 0)),
         }),
       ).annotate({ identifier: "PayItemParams" });
     case 1:
-      return S.Array(__S(11296, __c353, 0));
+      return S.Array(__S(11360, __c355, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pay_items: __S(11297, __c353, 1),
+          pay_items: __S(11361, __c355, 1),
         }).pipe(T.Http({ method: "POST", uri: "/v1/pay-items/bulk", code: 200 })),
       ).annotate({ identifier: "CreatePayItemsBulkRequest" });
     case 3:
@@ -27155,32 +27314,32 @@ function __c353(j: number): any {
         }),
       ).annotate({ identifier: "PayItemBulkCreateFailures" });
     case 4:
-      return S.Array(__S(11299, __c353, 3));
+      return S.Array(__S(11363, __c355, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          pay_item: __S(11330, __c354, 2),
+          pay_item: __S(11394, __c356, 2),
           row_number: S.Number,
         }),
       ).annotate({ identifier: "PayItemBulkCreateSuccesses" });
     case 6:
-      return S.Array(__S(11301, __c353, 5));
+      return S.Array(__S(11365, __c355, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          failures: __S(11300, __c353, 4),
-          successes: __S(11302, __c353, 6),
+          failures: __S(11364, __c355, 4),
+          successes: __S(11366, __c355, 6),
         }),
       ).annotate({ identifier: "BulkCreatePayItemsResponseData" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11303, __c353, 7),
+          data: __S(11367, __c355, 7),
         }),
       ).annotate({ identifier: "BulkCreatePayItemsResponse" });
   }
 }
-function __c354(j: number): any {
+function __c356(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27205,19 +27364,19 @@ function __c354(j: number): any {
         S.Struct({
           amount: S.Number,
           code: S.String,
-          custom_configuration: S.optional(S.NullOr(__S(11328, __c354, 0))),
+          custom_configuration: S.optional(S.NullOr(__S(11392, __c356, 0))),
           effective_date: S.String,
           employment_id: S.String,
           end_date: S.NullOr(S.String),
           id: S.String,
           partner_external_id: S.optional(S.NullOr(S.String)),
-          provider_data: __S(11329, __c354, 1),
+          provider_data: __S(11393, __c356, 1),
           replaced_ids: __S(0, __c0, 0),
         }),
       ).annotate({ identifier: "PayItem" });
   }
 }
-function __c355(j: number): any {
+function __c357(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27236,7 +27395,7 @@ function __c355(j: number): any {
       ).annotate({ identifier: "PayItemProviderDataParams" });
   }
 }
-function __c356(j: number): any {
+function __c358(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27253,7 +27412,7 @@ function __c356(j: number): any {
       ).annotate({ identifier: "CreatePayrollRunGlReportRequest" });
   }
 }
-function __c357(j: number): any {
+function __c359(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27267,18 +27426,18 @@ function __c357(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gl_report: S.optional(__S(11424, __c357, 0)),
+          gl_report: S.optional(__S(11488, __c359, 0)),
         }),
       ).annotate({ identifier: "GLReportResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11425, __c357, 1)),
+          data: S.optional(__S(11489, __c359, 1)),
         }),
       ).annotate({ identifier: "GLReportResponse" });
   }
 }
-function __c358(j: number): any {
+function __c360(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27288,14 +27447,14 @@ function __c358(j: number): any {
       ).annotate({ identifier: "CreateProbationCompletionLetterRequest" });
   }
 }
-function __c359(j: number): any {
+function __c361(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           employment_id: S.String,
           id: S.String,
-          letter: S.NullOr(__S(9856, __c308, 0)),
+          letter: S.NullOr(__S(9888, __c309, 0)),
           status: S.String,
           submitted_at: S.String,
           zendesk_ticket_url: S.NullOr(S.String),
@@ -27304,18 +27463,18 @@ function __c359(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          probation_completion_letter: __S(11488, __c359, 0),
+          probation_completion_letter: __S(11552, __c361, 0),
         }),
       ).annotate({ identifier: "ProbationCompletionLetterResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11489, __c359, 1),
+          data: __S(11553, __c361, 1),
         }),
       ).annotate({ identifier: "ProbationCompletionLetterResponse" });
   }
 }
-function __c360(j: number): any {
+function __c362(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27328,18 +27487,18 @@ function __c360(j: number): any {
         ),
       ).annotate({ identifier: "BulkEmploymentEmployeePayload" });
     case 1:
-      return S.Array(__S(11520, __c360, 0));
+      return S.Array(__S(11584, __c362, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           country_code: S.String,
-          employees: __S(11521, __c360, 1),
+          employees: __S(11585, __c362, 1),
           send_invitation: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v1/bulk-employment-jobs", code: 200 })),
       ).annotate({ identifier: "CreateBulkEmploymentJobRequest" });
   }
 }
-function __c361(j: number): any {
+function __c363(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -27347,7 +27506,7 @@ function __c361(j: number): any {
       });
   }
 }
-function __c362(j: number): any {
+function __c364(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27357,13 +27516,13 @@ function __c362(j: number): any {
           duration_of_extension_in_days: S.Number,
           employment_id: S.String,
           reason_for_extension: S.String,
-          supporting_document: S.optional(__S(9952, __c311, 0)),
+          supporting_document: S.optional(__S(9984, __c312, 0)),
           was_employee_informed: S.Boolean,
         }).pipe(T.Http({ method: "POST", uri: "/v1/probation-extensions", code: 200 })),
       ).annotate({ identifier: "CreateProbationExtensionRequest" });
   }
 }
-function __c363(j: number): any {
+function __c365(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27379,18 +27538,18 @@ function __c363(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          probation_extension: __S(11616, __c363, 0),
+          probation_extension: __S(11680, __c365, 0),
         }),
       ).annotate({ identifier: "ProbationExtensionResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11617, __c363, 1)),
+          data: S.optional(__S(11681, __c365, 1)),
         }),
       ).annotate({ identifier: "ProbationExtensionResponse" });
   }
 }
-function __c364(j: number): any {
+function __c366(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27404,12 +27563,12 @@ function __c364(j: number): any {
       ).annotate({ identifier: "CreateProjectRequest" });
   }
 }
-function __c365(j: number): any {
+function __c367(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          budget: S.NullOr(__S(10656, __c333, 0)),
+          budget: S.NullOr(__S(10720, __c335, 0)),
           code: S.String,
           description: S.optional(S.NullOr(S.String)),
           end_date: S.optional(S.NullOr(S.String)),
@@ -27423,23 +27582,23 @@ function __c365(j: number): any {
       ).annotate({ identifier: "Project" });
   }
 }
-function __c366(j: number): any {
+function __c368(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          project: S.optional(__S(11680, __c365, 0)),
+          project: S.optional(__S(11744, __c367, 0)),
         }),
       ).annotate({ identifier: "ProjectResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11712, __c366, 0),
+          data: __S(11776, __c368, 0),
         }),
       ).annotate({ identifier: "ProjectResponse" });
   }
 }
-function __c367(j: number): any {
+function __c369(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27449,7 +27608,7 @@ function __c367(j: number): any {
       ).annotate({ identifier: "CreateRiskReserveRequest" });
   }
 }
-function __c368(j: number): any {
+function __c370(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27459,23 +27618,23 @@ function __c368(j: number): any {
       ).annotate({ identifier: "CreateSandboxBenefitRenewalRequestRequest" });
   }
 }
-function __c369(j: number): any {
+function __c371(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          benefit_renewal_request: __S(11843, __c370, 3),
+          benefit_renewal_request: __S(11907, __c372, 3),
         }),
       ).annotate({ identifier: "BenefitRenewalRequestsCreateBenefitRenewalRequestResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11808, __c369, 0),
+          data: __S(11872, __c371, 0),
         }),
       ).annotate({ identifier: "BenefitRenewalRequestsCreateBenefitRenewalRequestResponse" });
   }
 }
-function __c370(j: number): any {
+function __c372(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27497,18 +27656,18 @@ function __c370(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          benefit_tier: S.NullOr(__S(11841, __c370, 1)),
+          benefit_tier: S.NullOr(__S(11905, __c372, 1)),
           updated_at: S.String,
         }),
       ).annotate({ identifier: "BenefitRenewalRequestsMinimalBenefitRenewalResponse" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          benefit_group: __S(11840, __c370, 0),
-          benefit_renewal_response: S.NullOr(__S(11842, __c370, 2)),
+          benefit_group: __S(11904, __c372, 0),
+          benefit_renewal_response: S.NullOr(__S(11906, __c372, 2)),
           coverage_end_date: S.String,
           coverage_start_date: S.String,
-          current_benefit_tier: S.optional(S.NullOr(__S(11841, __c370, 1))),
+          current_benefit_tier: S.optional(S.NullOr(__S(11905, __c372, 1))),
           id: S.String,
           number_of_affected_employees: S.Number,
           renewal_selection_end_date: S.String,
@@ -27518,7 +27677,7 @@ function __c370(j: number): any {
       ).annotate({ identifier: "BenefitRenewalRequestsBenefitRenewalRequest" });
   }
 }
-function __c371(j: number): any {
+function __c373(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27534,7 +27693,7 @@ function __c371(j: number): any {
       ).annotate({ identifier: "CreateSandboxCompanyBypassEligibilityCheckRequest" });
   }
 }
-function __c372(j: number): any {
+function __c374(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27560,12 +27719,12 @@ function __c372(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11905, __c372, 1)),
+          data: S.optional(__S(11969, __c374, 1)),
         }),
       ).annotate({ identifier: "CreateSandboxCompanyLegalEntityResponse" });
   }
 }
-function __c373(j: number): any {
+function __c375(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27582,7 +27741,7 @@ function __c373(j: number): any {
       ).annotate({ identifier: "CreateSandboxCompanyLegalEntityActivateGlobalPayrollRequest" });
   }
 }
-function __c374(j: number): any {
+function __c376(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27600,7 +27759,7 @@ function __c374(j: number): any {
       ).annotate({ identifier: "CreateSandboxCompanyLegalEntitySetCreditRiskStatusRequest" });
   }
 }
-function __c375(j: number): any {
+function __c377(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27616,7 +27775,7 @@ function __c375(j: number): any {
       ).annotate({ identifier: "CreateSandboxContractorInvoicesInitiatePaymentRequest" });
   }
 }
-function __c376(j: number): any {
+function __c378(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27632,7 +27791,7 @@ function __c376(j: number): any {
           employment_id: S.String.pipe(T.Label()),
           amount: S.String,
           pay_frequency: S.optional(S.NullOr(S.String)),
-          statement_of_work: S.optional(__S(12032, __c376, 0)),
+          statement_of_work: S.optional(__S(12096, __c378, 0)),
           type: S.String,
         }).pipe(
           T.Http({
@@ -27645,18 +27804,18 @@ function __c376(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12066, __c377, 2),
+          data: __S(12130, __c379, 2),
         }),
       ).annotate({ identifier: "SandboxContractorRateResponse" });
   }
 }
-function __c377(j: number): any {
+function __c379(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           amount: S.String,
-          currency: __S(864, __c27, 0),
+          currency: __S(896, __c28, 0),
         }),
       ).annotate({ identifier: "MoneyResponse" });
     case 1:
@@ -27670,20 +27829,20 @@ function __c377(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          amount: __S(12064, __c377, 0),
+          amount: __S(12128, __c379, 0),
           contract_expiration_date: S.NullOr(S.String),
           contract_start_date: S.NullOr(S.String),
           id: S.String,
           pay_frequency: S.NullOr(S.String),
           service_end_date: S.NullOr(S.String),
           service_start_date: S.NullOr(S.String),
-          statement_of_work: S.NullOr(__S(12065, __c377, 1)),
+          statement_of_work: S.NullOr(__S(12129, __c379, 1)),
           type: S.String,
         }),
       ).annotate({ identifier: "ContractorRate" });
   }
 }
-function __c378(j: number): any {
+function __c380(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27716,7 +27875,7 @@ function __c378(j: number): any {
       ).annotate({ identifier: "CompanyCreationResponse" });
   }
 }
-function __c379(j: number): any {
+function __c381(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27735,7 +27894,7 @@ function __c379(j: number): any {
       ).annotate({ identifier: "CreateSandboxEmploymentRequest" });
   }
 }
-function __c380(j: number): any {
+function __c382(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27756,7 +27915,7 @@ function __c380(j: number): any {
       ).annotate({ identifier: "CreateSandboxEmploymentJobTitleEligibilityCheckRequest" });
   }
 }
-function __c381(j: number): any {
+function __c383(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27773,7 +27932,7 @@ function __c381(j: number): any {
       ).annotate({ identifier: "CreateSandboxEmploymentJobTitleReviewApproveRequest" });
   }
 }
-function __c382(j: number): any {
+function __c384(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27784,18 +27943,18 @@ function __c382(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          job_title_review: __S(12224, __c382, 0),
+          job_title_review: __S(12288, __c384, 0),
         }),
       ).annotate({ identifier: "JobTitleReviewDecisionResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12225, __c382, 1),
+          data: __S(12289, __c384, 1),
         }),
       ).annotate({ identifier: "JobTitleReviewDecisionResponse" });
   }
 }
-function __c383(j: number): any {
+function __c385(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27812,7 +27971,7 @@ function __c383(j: number): any {
       ).annotate({ identifier: "CreateSandboxEmploymentJobTitleReviewRejectRequest" });
   }
 }
-function __c384(j: number): any {
+function __c386(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27824,7 +27983,7 @@ function __c384(j: number): any {
       ).annotate({ identifier: "CreateSandboxWebhookCallbacksTriggerRequest" });
   }
 }
-function __c385(j: number): any {
+function __c387(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27851,13 +28010,13 @@ function __c385(j: number): any {
       return S.suspend(() =>
         S.Struct({
           context: S.optional(S.NullOr(S.Unknown)),
-          error: __S(12320, __c385, 0),
-          metadata: __S(12321, __c385, 1),
+          error: __S(12384, __c387, 0),
+          metadata: __S(12385, __c387, 1),
         }).pipe(T.Http({ method: "POST", uri: "/v1/sdk/telemetry-errors", code: 200 })),
       ).annotate({ identifier: "CreateSdkTelemetryErrorRequest" });
   }
 }
-function __c386(j: number): any {
+function __c388(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27880,23 +28039,23 @@ function __c386(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12353, __c386, 1),
+          data: __S(12417, __c388, 1),
         }),
       ).annotate({ identifier: "CreateSSOConfigurationResponse" });
   }
 }
-function __c387(j: number): any {
+function __c389(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          document: S.optional(__S(9952, __c311, 0)),
+          document: S.optional(__S(9984, __c312, 0)),
           employment_id: S.String,
           end_date: S.String,
           leave_policy_variant_id: S.optional(S.String),
           notes: S.optional(S.String),
           start_date: S.String,
-          timeoff_days: __S(10113, __c316, 1),
+          timeoff_days: __S(10145, __c317, 1),
           timeoff_type: S.optional(S.String),
           timezone: S.String,
           approved_at: S.String,
@@ -27906,7 +28065,7 @@ function __c387(j: number): any {
       ).annotate({ identifier: "CreateTimeoffRequest" });
   }
 }
-function __c388(j: number): any {
+function __c390(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27917,7 +28076,7 @@ function __c388(j: number): any {
       ).annotate({ identifier: "CreateTimeoffApproveRequest" });
   }
 }
-function __c389(j: number): any {
+function __c391(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27928,7 +28087,7 @@ function __c389(j: number): any {
       ).annotate({ identifier: "CreateTimeoffCancelRequest" });
   }
 }
-function __c390(j: number): any {
+function __c392(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27949,7 +28108,7 @@ function __c390(j: number): any {
       ).annotate({ identifier: "CompanyTokenResponse" });
   }
 }
-function __c391(j: number): any {
+function __c393(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27965,7 +28124,7 @@ function __c391(j: number): any {
       ).annotate({ identifier: "CreateTimeoffCancelRequestApproveRequest" });
   }
 }
-function __c392(j: number): any {
+function __c394(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27982,7 +28141,7 @@ function __c392(j: number): any {
       ).annotate({ identifier: "CreateTimeoffCancelRequestDeclineRequest" });
   }
 }
-function __c393(j: number): any {
+function __c395(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27993,7 +28152,7 @@ function __c393(j: number): any {
       ).annotate({ identifier: "CreateTimeoffDeclineRequest" });
   }
 }
-function __c394(j: number): any {
+function __c396(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28020,18 +28179,18 @@ function __c394(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          timesheet: __S(12609, __c394, 1),
+          timesheet: __S(12673, __c396, 1),
         }),
       ).annotate({ identifier: "MinimalTimesheetResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(12610, __c394, 2)),
+          data: S.optional(__S(12674, __c396, 2)),
         }),
       ).annotate({ identifier: "MinimalTimesheetResponse" });
   }
 }
-function __c395(j: number): any {
+function __c397(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28054,41 +28213,15 @@ function __c395(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          timesheet: __S(12641, __c395, 1),
+          timesheet: __S(12705, __c397, 1),
         }),
       ).annotate({ identifier: "SentBackTimesheetResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(12642, __c395, 2)),
+          data: S.optional(__S(12706, __c397, 2)),
         }),
       ).annotate({ identifier: "SentBackTimesheetResponse" });
-  }
-}
-function __c396(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscribe_to_all_events: S.optional(S.Boolean),
-          subscribed_events: S.optional(__S(11136, __c348, 0)),
-          url: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v1/webhook-callbacks", code: 200 })),
-      ).annotate({ identifier: "CreateWebhookCallbackRequest" });
-  }
-}
-function __c397(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          signing_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          subscribe_to_all_events: S.optional(S.Boolean),
-          subscribed_events: S.optional(__S(11136, __c348, 0)),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "WebhookCallback" });
   }
 }
 function __c398(j: number): any {
@@ -28096,18 +28229,44 @@ function __c398(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          webhook_callback: __S(12704, __c397, 0),
+          subscribe_to_all_events: S.optional(S.Boolean),
+          subscribed_events: S.optional(__S(11200, __c350, 0)),
+          url: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v1/webhook-callbacks", code: 200 })),
+      ).annotate({ identifier: "CreateWebhookCallbackRequest" });
+  }
+}
+function __c399(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          signing_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          subscribe_to_all_events: S.optional(S.Boolean),
+          subscribed_events: S.optional(__S(11200, __c350, 0)),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "WebhookCallback" });
+  }
+}
+function __c400(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          webhook_callback: __S(12768, __c399, 0),
         }),
       ).annotate({ identifier: "WebhookCallbackResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12736, __c398, 0),
+          data: __S(12800, __c400, 0),
         }),
       ).annotate({ identifier: "WebhookCallbackResponse" });
   }
 }
-function __c399(j: number): any {
+function __c401(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28117,7 +28276,7 @@ function __c399(j: number): any {
       ).annotate({ identifier: "CreateWebhookEventsReplayRequest" });
   }
 }
-function __c400(j: number): any {
+function __c402(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28127,7 +28286,7 @@ function __c400(j: number): any {
       ).annotate({ identifier: "DeleteCompanyManagerRequest" });
   }
 }
-function __c401(j: number): any {
+function __c403(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28143,7 +28302,7 @@ function __c401(j: number): any {
       ).annotate({ identifier: "DeleteContractorsEmploymentContractorCorSubscriptionRequest" });
   }
 }
-function __c402(j: number): any {
+function __c404(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28153,7 +28312,7 @@ function __c402(j: number): any {
       ).annotate({ identifier: "DeleteDirectOffboardingRequest" });
   }
 }
-function __c403(j: number): any {
+function __c405(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28165,12 +28324,12 @@ function __c403(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          company_department: S.optional(__S(12928, __c404, 0)),
+          company_department: S.optional(__S(12992, __c406, 0)),
         }),
       ).annotate({ identifier: "CompanyDepartmentCreatedResponse" });
   }
 }
-function __c404(j: number): any {
+function __c406(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28182,7 +28341,7 @@ function __c404(j: number): any {
       ).annotate({ identifier: "CompanyDepartment" });
   }
 }
-function __c405(j: number): any {
+function __c407(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28192,7 +28351,7 @@ function __c405(j: number): any {
       ).annotate({ identifier: "DeleteIncentiveRequest" });
   }
 }
-function __c406(j: number): any {
+function __c408(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28203,25 +28362,25 @@ function __c406(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          already_scheduled_incentives: __S(13024, __c407, 0),
+          already_scheduled_incentives: __S(13088, __c409, 0),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteRecurringIncentiveResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12993, __c406, 1),
+          data: __S(13057, __c408, 1),
         }),
       ).annotate({ identifier: "DeleteRecurringIncentiveResponse" });
   }
 }
-function __c407(j: number): any {
+function __c409(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(10880, __c340, 0));
+      return S.Array(__S(10944, __c342, 0));
   }
 }
-function __c408(j: number): any {
+function __c410(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28240,7 +28399,7 @@ function __c408(j: number): any {
       });
   }
 }
-function __c409(j: number): any {
+function __c411(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28250,7 +28409,7 @@ function __c409(j: number): any {
       ).annotate({ identifier: "DeletePayItemRequest" });
   }
 }
-function __c410(j: number): any {
+function __c412(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28262,7 +28421,7 @@ function __c410(j: number): any {
       ).annotate({ identifier: "DeleteSandboxEmploymentRequest" });
   }
 }
-function __c411(j: number): any {
+function __c413(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28272,7 +28431,7 @@ function __c411(j: number): any {
       ).annotate({ identifier: "DeleteWebhookCallbackRequest" });
   }
 }
-function __c412(j: number): any {
+function __c414(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28288,34 +28447,34 @@ function __c412(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          costs: S.NullOr(__S(13185, __c412, 1)),
+          costs: S.NullOr(__S(13249, __c414, 1)),
           coverage_end_date: S.String,
           coverage_start_date: S.String,
           id: S.String,
           name: S.String,
-          projected_costs: S.NullOr(__S(13185, __c412, 1)),
-          provider: S.NullOr(__S(13280, __c415, 0)),
+          projected_costs: S.NullOr(__S(13249, __c414, 1)),
+          provider: S.NullOr(__S(13344, __c417, 0)),
           status: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "Benefit" });
     case 3:
-      return S.Array(__S(13186, __c412, 2));
+      return S.Array(__S(13250, __c414, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          benefit_group: __S(13216, __c413, 0),
-          benefit_tier: S.NullOr(__S(13218, __c413, 2)),
-          benefits: __S(13187, __c412, 3),
-          costs: S.NullOr(__S(13185, __c412, 1)),
+          benefit_group: __S(13280, __c415, 0),
+          benefit_tier: S.NullOr(__S(13282, __c415, 2)),
+          benefits: __S(13251, __c414, 3),
+          costs: S.NullOr(__S(13249, __c414, 1)),
         }),
       ).annotate({ identifier: "BenefitOffer" });
     case 5:
-      return S.Array(__S(13188, __c412, 4));
+      return S.Array(__S(13252, __c414, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          country: __S(13250, __c414, 2),
+          country: __S(13314, __c416, 2),
           given_name: S.NullOr(S.String),
           id: S.String,
           name: S.String,
@@ -28325,30 +28484,30 @@ function __c412(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          benefit_offers: __S(13189, __c412, 5),
-          costs: S.NullOr(__S(13185, __c412, 1)),
-          employment: __S(13190, __c412, 6),
+          benefit_offers: __S(13253, __c414, 5),
+          costs: S.NullOr(__S(13249, __c414, 1)),
+          employment: __S(13254, __c414, 6),
         }),
       ).annotate({ identifier: "BenefitOffersByEmployment" });
     case 8:
-      return S.Array(__S(13191, __c412, 7));
+      return S.Array(__S(13255, __c414, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          benefit_offers_by_employment: __S(13192, __c412, 8),
+          benefit_offers_by_employment: __S(13256, __c414, 8),
           company_id: S.String,
-          currency: __S(6656, __c208, 0),
+          currency: __S(6688, __c209, 0),
         }),
       ).annotate({ identifier: "BenefitOfferByEmploymentResponseData" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          data: __S(13193, __c412, 9),
+          data: __S(13257, __c414, 9),
         }),
       ).annotate({ identifier: "BenefitOfferByEmploymentResponse" });
   }
 }
-function __c413(j: number): any {
+function __c415(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28360,19 +28519,19 @@ function __c413(j: number): any {
         }),
       ).annotate({ identifier: "BenefitGroup" });
     case 1:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(13280, __c415, 0)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(13344, __c417, 0)));
     case 2:
       return S.suspend(() =>
         S.Struct({
           description: S.String,
           id: S.String,
           name: S.String,
-          providers: __S(13217, __c413, 1),
+          providers: __S(13281, __c415, 1),
         }),
       ).annotate({ identifier: "BenefitTier" });
   }
 }
-function __c414(j: number): any {
+function __c416(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28383,14 +28542,14 @@ function __c414(j: number): any {
         }),
       ).annotate({ identifier: "CountrySubdivision" });
     case 1:
-      return S.Array(__S(13248, __c414, 0));
+      return S.Array(__S(13312, __c416, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           alpha_2_code: S.String,
           code: S.String,
-          contractor_products_available: S.optional(__S(11136, __c348, 0)),
-          country_subdivisions: S.optional(S.NullOr(__S(13249, __c414, 1))),
+          contractor_products_available: S.optional(__S(11200, __c350, 0)),
+          country_subdivisions: S.optional(S.NullOr(__S(13313, __c416, 1))),
           employment_agreement_preview_available: S.optional(S.Boolean),
           eor_onboarding: S.optional(S.Boolean),
           global_payroll_supported: S.optional(S.Boolean),
@@ -28403,7 +28562,7 @@ function __c414(j: number): any {
       ).annotate({ identifier: "Country" });
   }
 }
-function __c415(j: number): any {
+function __c417(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28414,7 +28573,7 @@ function __c415(j: number): any {
       ).annotate({ identifier: "BenefitProvider" });
   }
 }
-function __c416(j: number): any {
+function __c418(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28432,48 +28591,48 @@ function __c416(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          benefit_tier: __S(13218, __c413, 2),
-          employee_stats: __S(13313, __c416, 1),
+          benefit_tier: __S(13282, __c415, 2),
+          employee_stats: __S(13377, __c418, 1),
         }),
       ).annotate({ identifier: "OfferedBenefitTier" });
     case 3:
-      return S.Array(__S(13314, __c416, 2));
+      return S.Array(__S(13378, __c418, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          benefit_group: __S(13216, __c413, 0),
-          employee_stats: __S(13313, __c416, 1),
-          offered_benefit_tiers: __S(13315, __c416, 3),
+          benefit_group: __S(13280, __c415, 0),
+          employee_stats: __S(13377, __c418, 1),
+          offered_benefit_tiers: __S(13379, __c418, 3),
         }),
       ).annotate({ identifier: "OfferedBenefitGroup" });
     case 5:
-      return S.Array(__S(13316, __c416, 4));
+      return S.Array(__S(13380, __c418, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          country: __S(13250, __c414, 2),
-          employee_stats: __S(13313, __c416, 1),
-          offered_benefit_groups: __S(13317, __c416, 5),
+          country: __S(13314, __c416, 2),
+          employee_stats: __S(13377, __c418, 1),
+          offered_benefit_groups: __S(13381, __c418, 5),
         }),
       ).annotate({ identifier: "CountrySummary" });
     case 7:
-      return S.Array(__S(13318, __c416, 6));
+      return S.Array(__S(13382, __c418, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           company_id: S.String,
-          country_summaries: __S(13319, __c416, 7),
+          country_summaries: __S(13383, __c418, 7),
         }),
       ).annotate({ identifier: "CountrySummariesResponseData" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          data: __S(13320, __c416, 8),
+          data: __S(13384, __c418, 8),
         }),
       ).annotate({ identifier: "CountrySummariesResponse" });
   }
 }
-function __c417(j: number): any {
+function __c419(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28489,7 +28648,7 @@ function __c417(j: number): any {
       ).annotate({ identifier: "GetBenefitRenewalRequestRequest" });
   }
 }
-function __c418(j: number): any {
+function __c420(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28499,11 +28658,11 @@ function __c418(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/benefit-renewal-requests", code: 200 })),
       ).annotate({ identifier: "GetBenefitRenewalRequestsRequest" });
     case 1:
-      return S.Array(__S(11843, __c370, 3));
+      return S.Array(__S(11907, __c372, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          benefit_renewal_requests: S.optional(__S(13377, __c418, 1)),
+          benefit_renewal_requests: S.optional(__S(13441, __c420, 1)),
           current_page: S.optional(S.Number),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
@@ -28512,7 +28671,7 @@ function __c418(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(13378, __c418, 2)),
+          data: S.optional(__S(13442, __c420, 2)),
         }),
       ).annotate({ identifier: "BenefitRenewalRequestsListBenefitRenewalRequestResponse" });
   }
