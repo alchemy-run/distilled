@@ -352,6 +352,7 @@ export type ListEventDefinitionsRequestIncludeItem = "query_usage";
 export type ListEventDefinitionsRequestIncludeList = Array<
   ListEventDefinitionsRequestIncludeItem | (string & {})
 >;
+export type ListEventDefinitionsRequestLastSeen = "recent" | "stale";
 export type ListEventDefinitionsRequestNamesList = Array<string>;
 export type ListEventDefinitionsRequestOrderingItem =
   | "-created_at"
@@ -384,15 +385,15 @@ export interface ListEventDefinitionsRequest {
   fuzzy_search?: boolean | undefined;
   /** Extra data to compute for each definition. `query_usage` adds how often queries used the definition in the last 30 days. Pass values as repeated or comma-separated parameters. */
   include?: ListEventDefinitionsRequestIncludeList | undefined;
+  /** `recent` keeps only events last ingested in the last 30 days, and `stale` only events last ingested before that. Both leave out events never seen. Default: no filter. */
+  last_seen?: ListEventDefinitionsRequestLastSeen | (string & {}) | undefined;
   /** Number of results to return per page. */
   limit?: number | undefined;
   /** Return exact matches for these event names. Pass names as repeated or comma-separated values. */
   names?: ListEventDefinitionsRequestNamesList | undefined;
   /** The initial index from which to return the results. */
   offset?: number | undefined;
-  /** When true, keep only events last ingested more than 30 days ago. Events never seen are left out. The inverse of `exclude_stale`. */
-  only_stale?: boolean | undefined;
-  /** Sort keys, prefixed with `-` for descending. Default `-last_seen_at::date` then `name`. Projects with more than 100000 event definitions default to `name`, unless the request sets `search`, `exclude_stale`, `verified`, `names`, `tags` or `event_type=event_posthog`. `-query_usage` and `query_usage` sort by query usage in the last 30 days, most or least queried first, and replace every other key. */
+  /** Sort keys, prefixed with `-` for descending. Default `-last_seen_at::date` then `name`. Projects with more than 100000 event definitions default to `name`, unless the request sets `search`, `exclude_stale`, `last_seen=recent`, `verified`, `names`, `tags` or `event_type=event_posthog`. `-query_usage` and `query_usage` sort by query usage in the last 30 days, most or least queried first, and replace every other key. */
   ordering?: ListEventDefinitionsRequestOrderingList | undefined;
   /** Case-insensitive match on the event name. Every whitespace-separated term has to match. */
   search?: string | undefined;
@@ -643,7 +644,7 @@ export const getEventDefinitionsTypescript: API.OperationMethod<
 }));
 
 export type ListEventDefinitionsError = BadRequest | Forbidden | NotFound | PosthogOpError;
-/** List the event definitions of a project. On projects with more than 50000 event definitions, `count` stops at 10000 and `count_is_capped` is true, unless the request sets `search`, `exclude_stale`, `verified`, `names`, `tags` or `event_type=event_posthog`. Projects with more than 100000 event definitions also default to ordering by name under the same condition. */
+/** List the event definitions of a project. On projects with more than 50000 event definitions, `count` stops at 10000 and `count_is_capped` is true, unless the request sets `search`, `exclude_stale`, `last_seen=recent`, `verified`, `names`, `tags` or `event_type=event_posthog`. Projects with more than 100000 event definitions also default to ordering by name under the same condition. */
 export const listEventDefinitions: API.OperationMethod<
   ListEventDefinitionsRequest,
   PaginatedEnterpriseEventDefinitionList,
@@ -796,10 +797,10 @@ function __c5(j: number): any {
           excluded_properties: S.optional(S.String.pipe(T.Query())),
           fuzzy_search: S.optional(S.Boolean.pipe(T.Query())),
           include: S.optional(__S(152, __c19, 0).pipe(T.Query())),
+          last_seen: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           names: S.optional(__S(72, __c9, 0).pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
-          only_stale: S.optional(S.Boolean.pipe(T.Query())),
           ordering: S.optional(__S(152, __c19, 0).pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           tags: S.optional(S.String.pipe(T.Query())),

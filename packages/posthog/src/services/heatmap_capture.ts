@@ -53,7 +53,7 @@ export interface HeatmapCaptureSettings {
   capture_mode: TeamHeatmapConfigCaptureModeEnum;
   /** Full http(s) URLs that may send heatmap data. Use * to match any characters. */
   url_allowlist: HeatmapCaptureSettingsUrlAllowlistList;
-  /** Whether this installation enforces the URL allow-list for heatmap capture. */
+  /** Whether heatmap capture for this project is limited to the URL allow-list. */
   enforcement_enabled: boolean;
   /** Whether this organization's plan may capture heatmaps on every page. */
   can_capture_all_urls: boolean;
