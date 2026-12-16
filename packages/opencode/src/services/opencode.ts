@@ -65,9 +65,9 @@ export class Conflict
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(16, __c1, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(32, __c2, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(32, __c1, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(33, __c1, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(64, __c2, 0)),
           S.String,
         ]),
       ),
@@ -92,7 +92,7 @@ export class Forbidden
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(576, __c36, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1152, __c36, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
@@ -112,16 +112,14 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(1056, __c66, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(2112, __c66, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)),
-          /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => S.Unknown),
+          /*@__PURE__*/ S.suspend(() => __S(33, __c1, 1)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(1057, __c66, 1)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
+          /*@__PURE__*/ S.suspend(() => __S(2113, __c66, 1)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
@@ -130,7 +128,9 @@ export class NotFound
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(16, __c1, 0)),
+          /*@__PURE__*/ S.suspend(() => S.Unknown),
+          /*@__PURE__*/ S.suspend(() => S.Unknown),
+          /*@__PURE__*/ S.suspend(() => __S(32, __c1, 0)),
           S.String,
         ]),
       ),
@@ -1200,6 +1200,14 @@ export interface ModelCompatibility {
   supportsSystemUpdates?: boolean | undefined;
   mediaInput?: ModelMediaInput | undefined;
 }
+export type ModelRealtimeTransportsItem = "webrtc" | "websocket";
+export type ModelRealtimeTransportsList = Array<ModelRealtimeTransportsItem>;
+export type ModelRealtimeAuth = "ephemeral" | "none" | "direct";
+export interface ModelRealtime {
+  protocol: string;
+  transports?: ModelRealtimeTransportsList | undefined;
+  auth?: ModelRealtimeAuth | undefined;
+}
 export interface ConfigModelSettings {
   compaction?: ProviderCompaction | undefined;
   cache?: ProviderCache | undefined;
@@ -1278,6 +1286,7 @@ export interface ConfigModelEncoded {
   releaseDate?: string | undefined;
   compatibility?: ModelCompatibility | undefined;
   package?: string | undefined;
+  realtime?: ModelRealtime | undefined;
   settings?: ConfigModelSettings | undefined;
   headers?: ConfigModelEncodedHeadersMap | undefined;
   body?: unknown | undefined;
@@ -1340,6 +1349,7 @@ export type ConfigInfoEncodedExperimentalVideoGenerateCase1Model =
   | ConfigInfoEncodedModelCase1;
 export interface ConfigInfoEncodedExperimentalVideoGenerateCase1 {
   model?: ConfigInfoEncodedExperimentalVideoGenerateCase1Model | undefined;
+  duration?: number | undefined;
 }
 export type ConfigInfoEncodedExperimentalVideoGenerate =
   | boolean
@@ -1390,6 +1400,7 @@ export interface ConfigInfoEncodedExperimental {
   model_promotions?: boolean | undefined;
   model_speeds?: boolean | undefined;
   full_codemode?: boolean | undefined;
+  codemode_wait?: boolean | undefined;
   codemode_repl?: boolean | undefined;
   codemode_shell_timeout?: boolean | undefined;
   codemode_agents?: boolean | undefined;
@@ -1401,6 +1412,8 @@ export interface ConfigInfoEncodedExperimental {
   session_tools?: boolean | undefined;
   sqlite_fts?: boolean | undefined;
   portkey?: boolean | undefined;
+  bifrost?: boolean | undefined;
+  identity_status?: boolean | undefined;
   browser_stream_tunnel?: boolean | undefined;
   rich_media?: boolean | undefined;
   mcp_apps?: boolean | undefined;
@@ -1535,12 +1548,16 @@ export interface ConnectionEnvInfo {
 }
 export type ConnectionInfo = ConnectionCredentialInfo | ConnectionEnvInfo;
 export type IntegrationInfoConnectionsList = Array<ConnectionInfo>;
+export interface IntegrationInfoExperimental {
+  status?: ConnectionStatus | undefined;
+}
 export interface IntegrationInfo {
   id: string;
   name: string;
   metadata?: unknown | undefined;
   methods: IntegrationInfoMethodsList;
   connections: IntegrationInfoConnectionsList;
+  experimental?: IntegrationInfoExperimental | undefined;
 }
 export interface GetIntegrationResponse {
   location: LocationPublicRef;
@@ -2408,6 +2425,7 @@ export interface ModelInfo {
   name: string;
   compatibility?: ModelCompatibility | undefined;
   package?: string | undefined;
+  realtime?: ModelRealtime | undefined;
   settings?: ConfigModelSettings | undefined;
   headers?: ModelInfoHeadersMap | undefined;
   body?: unknown | undefined;
@@ -2785,7 +2803,8 @@ export interface PluginGuiRequest {
   id: string;
 }
 export interface PluginGuiBundle {
-  code: string;
+  directory: string;
+  manifest: string;
   revision: string;
   options: unknown;
 }
@@ -3624,8 +3643,8 @@ export const activateCredential: API.OperationMethod<
   ActivateCredentialError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<ActivateCredentialRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<ActivateCredentialResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<ActivateCredentialRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<ActivateCredentialResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3642,8 +3661,8 @@ export const cancelIntegrationCommand: API.OperationMethod<
   CancelIntegrationCommandError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<CancelIntegrationCommandRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<CancelIntegrationCommandResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<CancelIntegrationCommandRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<CancelIntegrationCommandResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3660,8 +3679,8 @@ export const cancelIntegrationOauth: API.OperationMethod<
   CancelIntegrationOauthError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c112, 0) as any as S.Schema<CancelIntegrationOauthRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<CancelIntegrationOauthResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<CancelIntegrationOauthRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<CancelIntegrationOauthResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3678,8 +3697,8 @@ export const cancelSessionForm: API.OperationMethod<
   CancelSessionFormError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c125, 0) as any as S.Schema<CancelSessionFormRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<CancelSessionFormResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<CancelSessionFormRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<CancelSessionFormResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3696,8 +3715,8 @@ export const cancelSessionInbox: API.OperationMethod<
   CancelSessionInboxError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c136, 0) as any as S.Schema<CancelSessionInboxRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<CancelSessionInboxResponse>,
+  input: __S(4352, __c136, 0) as any as S.Schema<CancelSessionInboxRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<CancelSessionInboxResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3714,8 +3733,8 @@ export const checkPlugin: API.OperationMethod<
   CheckPluginError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<CheckPluginRequest>,
-  output: __S(2371, __c148, 3) as any as S.Schema<CheckPluginResponse>,
+  input: __S(4704, __c147, 0) as any as S.Schema<CheckPluginRequest>,
+  output: __S(4739, __c148, 3) as any as S.Schema<CheckPluginResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3732,8 +3751,8 @@ export const clearSessionRevert: API.OperationMethod<
   ClearSessionRevertError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<ClearSessionRevertRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<ClearSessionRevertResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<ClearSessionRevertRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<ClearSessionRevertResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3750,8 +3769,8 @@ export const commitSessionRevert: API.OperationMethod<
   CommitSessionRevertError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<CommitSessionRevertRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<CommitSessionRevertResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<CommitSessionRevertRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<CommitSessionRevertResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3768,8 +3787,8 @@ export const compactSession: API.OperationMethod<
   CompactSessionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<CompactSessionRequest>,
-  output: __S(402, __c25, 2) as any as S.Schema<CompactSessionResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<CompactSessionRequest>,
+  output: __S(802, __c25, 2) as any as S.Schema<CompactSessionResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3786,8 +3805,8 @@ export const completeIntegrationOauth: API.OperationMethod<
   CompleteIntegrationOauthError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<CompleteIntegrationOauthRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<CompleteIntegrationOauthResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<CompleteIntegrationOauthRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<CompleteIntegrationOauthResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3804,8 +3823,8 @@ export const configShells: API.OperationMethod<
   ConfigShellsError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<ConfigShellsRequest>,
-  output: __S(451, __c28, 3) as any as S.Schema<ConfigShellsResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<ConfigShellsRequest>,
+  output: __S(899, __c28, 3) as any as S.Schema<ConfigShellsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3822,8 +3841,8 @@ export const connectIntegrationCommand: API.OperationMethod<
   ConnectIntegrationCommandError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<ConnectIntegrationCommandRequest>,
-  output: __S(467, __c29, 3) as any as S.Schema<ConnectIntegrationCommandResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<ConnectIntegrationCommandRequest>,
+  output: __S(931, __c29, 3) as any as S.Schema<ConnectIntegrationCommandResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3840,8 +3859,8 @@ export const connectIntegrationOauth: API.OperationMethod<
   ConnectIntegrationOauthError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<ConnectIntegrationOauthRequest>,
-  output: __S(483, __c30, 3) as any as S.Schema<ConnectIntegrationOauthResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<ConnectIntegrationOauthRequest>,
+  output: __S(963, __c30, 3) as any as S.Schema<ConnectIntegrationOauthResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3858,8 +3877,8 @@ export const connectPty: API.OperationMethod<
   ConnectPtyError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<ConnectPtyRequest>,
-  output: __S(513, __c32, 1) as any as S.Schema<ConnectPtyResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<ConnectPtyRequest>,
+  output: __S(1025, __c32, 1) as any as S.Schema<ConnectPtyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3876,8 +3895,8 @@ export const connectServer: API.OperationMethod<
   ConnectServerError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<ConnectServerRequest>,
-  output: __S(529, __c33, 1) as any as S.Schema<PairingSession>,
+  input: __S(1056, __c33, 0) as any as S.Schema<ConnectServerRequest>,
+  output: __S(1057, __c33, 1) as any as S.Schema<PairingSession>,
   errors: [BadRequest, Forbidden],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3894,8 +3913,8 @@ export const createCredential: API.OperationMethod<
   CreateCredentialError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<CreateCredentialRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<CreateCredentialResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<CreateCredentialRequest>,
+  output: __S(1089, __c34, 1) as any as S.Schema<CreateCredentialResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3912,8 +3931,8 @@ export const createPty: API.OperationMethod<
   CreatePtyError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<CreatePtyRequest>,
-  output: __S(640, __c40, 0) as any as S.Schema<CreatePtyResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<CreatePtyRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<CreatePtyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3930,8 +3949,8 @@ export const createSession: API.OperationMethod<
   CreateSessionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<CreateSessionRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<CreateSessionResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<CreateSessionRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<CreateSessionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3948,8 +3967,8 @@ export const createSessionForm: API.OperationMethod<
   CreateSessionFormError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<CreateSessionFormRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<CreateSessionFormResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<CreateSessionFormRequest>,
+  output: __S(1633, __c51, 1) as any as S.Schema<CreateSessionFormResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3966,8 +3985,8 @@ export const createSessionPermission: API.OperationMethod<
   CreateSessionPermissionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<CreateSessionPermissionRequest>,
-  output: __S(866, __c54, 2) as any as S.Schema<CreateSessionPermissionResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<CreateSessionPermissionRequest>,
+  output: __S(1730, __c54, 2) as any as S.Schema<CreateSessionPermissionResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -3984,8 +4003,8 @@ export const createShell: API.OperationMethod<
   CreateShellError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<CreateShellRequest>,
-  output: __S(912, __c57, 0) as any as S.Schema<CreateShellResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<CreateShellRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<CreateShellResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4002,8 +4021,8 @@ export const createWorktree: API.OperationMethod<
   CreateWorktreeError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<CreateWorktreeRequest>,
-  output: __S(1040, __c65, 0) as any as S.Schema<WorktreeInfo>,
+  input: __S(1888, __c59, 0) as any as S.Schema<CreateWorktreeRequest>,
+  output: __S(2080, __c65, 0) as any as S.Schema<WorktreeInfo>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4020,8 +4039,8 @@ export const debugHeapDump: API.OperationMethod<
   DebugHeapDumpError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<DebugHeapDumpRequest>,
-  output: __S(962, __c60, 2) as any as S.Schema<DebugHeapDumpResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<DebugHeapDumpRequest>,
+  output: __S(1922, __c60, 2) as any as S.Schema<DebugHeapDumpResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4038,8 +4057,8 @@ export const debugLocationEvict: API.OperationMethod<
   DebugLocationEvictError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<DebugLocationEvictRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<DebugLocationEvictResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<DebugLocationEvictRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<DebugLocationEvictResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4056,8 +4075,8 @@ export const forkSession: API.OperationMethod<
   ForkSessionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<ForkSessionRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<ForkSessionResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<ForkSessionRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<ForkSessionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4074,8 +4093,8 @@ export const fsFind: API.OperationMethod<
   FsFindError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<FsFindRequest>,
-  output: __S(1026, __c64, 2) as any as S.Schema<FsFindResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<FsFindRequest>,
+  output: __S(2050, __c64, 2) as any as S.Schema<FsFindResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4092,8 +4111,8 @@ export const generateSession: API.OperationMethod<
   GenerateSessionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<GenerateSessionRequest>,
-  output: __S(1074, __c67, 2) as any as S.Schema<SessionGenerateResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<GenerateSessionRequest>,
+  output: __S(2146, __c67, 2) as any as S.Schema<SessionGenerateResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4110,8 +4129,8 @@ export const getAgent: API.OperationMethod<
   GetAgentError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<GetAgentRequest>,
-  output: __S(1089, __c68, 1) as any as S.Schema<GetAgentResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<GetAgentRequest>,
+  output: __S(2177, __c68, 1) as any as S.Schema<GetAgentResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4128,8 +4147,8 @@ export const getConfig: API.OperationMethod<
   GetConfigError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<GetConfigRequest>,
-  output: __S(1154, __c72, 2) as any as S.Schema<GetConfigResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<GetConfigRequest>,
+  output: __S(2306, __c72, 2) as any as S.Schema<GetConfigResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4146,8 +4165,8 @@ export const getIntegration: API.OperationMethod<
   GetIntegrationError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<GetIntegrationRequest>,
-  output: __S(1169, __c73, 1) as any as S.Schema<GetIntegrationResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<GetIntegrationRequest>,
+  output: __S(2337, __c73, 1) as any as S.Schema<GetIntegrationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4164,8 +4183,8 @@ export const getLocation: API.OperationMethod<
   GetLocationError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<GetLocationRequest>,
-  output: __S(1202, __c75, 2) as any as S.Schema<LocationPublicInfo>,
+  input: __S(2400, __c75, 0) as any as S.Schema<GetLocationRequest>,
+  output: __S(2402, __c75, 2) as any as S.Schema<LocationPublicInfo>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4182,8 +4201,8 @@ export const getProvider: API.OperationMethod<
   GetProviderError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<GetProviderRequest>,
-  output: __S(1217, __c76, 1) as any as S.Schema<GetProviderResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<GetProviderRequest>,
+  output: __S(2433, __c76, 1) as any as S.Schema<GetProviderResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4200,8 +4219,8 @@ export const getPty: API.OperationMethod<
   GetPtyError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<GetPtyRequest>,
-  output: __S(640, __c40, 0) as any as S.Schema<GetPtyResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<GetPtyRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<GetPtyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4218,8 +4237,8 @@ export const getSession: API.OperationMethod<
   GetSessionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<GetSessionRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<GetSessionResponse>,
+  input: __S(2528, __c79, 0) as any as S.Schema<GetSessionRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<GetSessionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4236,8 +4255,8 @@ export const getSessionForm: API.OperationMethod<
   GetSessionFormError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<GetSessionFormRequest>,
-  output: __S(1282, __c80, 2) as any as S.Schema<GetSessionFormResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<GetSessionFormRequest>,
+  output: __S(2562, __c80, 2) as any as S.Schema<GetSessionFormResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4254,8 +4273,8 @@ export const getSessionMessage: API.OperationMethod<
   GetSessionMessageError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<GetSessionMessageRequest>,
-  output: __S(1297, __c81, 1) as any as S.Schema<GetSessionMessageResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<GetSessionMessageRequest>,
+  output: __S(2593, __c81, 1) as any as S.Schema<GetSessionMessageResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4272,8 +4291,8 @@ export const getSessionPermission: API.OperationMethod<
   GetSessionPermissionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<GetSessionPermissionRequest>,
-  output: __S(1345, __c84, 1) as any as S.Schema<GetSessionPermissionResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<GetSessionPermissionRequest>,
+  output: __S(2689, __c84, 1) as any as S.Schema<GetSessionPermissionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4290,8 +4309,8 @@ export const getShell: API.OperationMethod<
   GetShellError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<GetShellRequest>,
-  output: __S(912, __c57, 0) as any as S.Schema<GetShellResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<GetShellRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<GetShellResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4308,8 +4327,8 @@ export const getVcs: API.OperationMethod<
   GetVcsError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<GetVcsRequest>,
-  output: __S(1395, __c87, 3) as any as S.Schema<GetVcsResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<GetVcsRequest>,
+  output: __S(2787, __c87, 3) as any as S.Schema<GetVcsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4326,8 +4345,8 @@ export const integrationCommandStatus: API.OperationMethod<
   IntegrationCommandStatusError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<IntegrationCommandStatusRequest>,
-  output: __S(1409, __c88, 1) as any as S.Schema<IntegrationCommandStatusResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<IntegrationCommandStatusRequest>,
+  output: __S(2817, __c88, 1) as any as S.Schema<IntegrationCommandStatusResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4344,8 +4363,8 @@ export const integrationConnectExternal: API.OperationMethod<
   IntegrationConnectExternalError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<IntegrationConnectExternalRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<IntegrationConnectExternalResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<IntegrationConnectExternalRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<IntegrationConnectExternalResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4362,8 +4381,8 @@ export const integrationConnectKey: API.OperationMethod<
   IntegrationConnectKeyError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<IntegrationConnectKeyRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<IntegrationConnectKeyResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<IntegrationConnectKeyRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<IntegrationConnectKeyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4380,8 +4399,8 @@ export const integrationOauthStatus: API.OperationMethod<
   IntegrationOauthStatusError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<IntegrationOauthStatusRequest>,
-  output: __S(1457, __c91, 1) as any as S.Schema<IntegrationOauthStatusResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<IntegrationOauthStatusRequest>,
+  output: __S(2913, __c91, 1) as any as S.Schema<IntegrationOauthStatusResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4398,8 +4417,8 @@ export const listAgent: API.OperationMethod<
   ListAgentError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<ListAgentRequest>,
-  output: __S(1474, __c92, 2) as any as S.Schema<ListAgentResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<ListAgentRequest>,
+  output: __S(2946, __c92, 2) as any as S.Schema<ListAgentResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4416,8 +4435,8 @@ export const listCommand: API.OperationMethod<
   ListCommandError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<ListCommandRequest>,
-  output: __S(1491, __c93, 3) as any as S.Schema<ListCommandResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<ListCommandRequest>,
+  output: __S(2979, __c93, 3) as any as S.Schema<ListCommandResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4434,8 +4453,8 @@ export const listCredential: API.OperationMethod<
   ListCredentialError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<ListCredentialRequest>,
-  output: __S(1506, __c94, 2) as any as S.Schema<ListCredentialResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<ListCredentialRequest>,
+  output: __S(3010, __c94, 2) as any as S.Schema<ListCredentialResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4452,8 +4471,8 @@ export const listDebugLocation: API.OperationMethod<
   ListDebugLocationError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<ListDebugLocationRequest>,
-  output: __S(1554, __c97, 2) as any as S.Schema<ListDebugLocationResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<ListDebugLocationRequest>,
+  output: __S(3106, __c97, 2) as any as S.Schema<ListDebugLocationResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4470,8 +4489,8 @@ export const listForm: API.OperationMethod<
   ListFormError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<ListFormRequest>,
-  output: __S(1569, __c98, 1) as any as S.Schema<ListFormResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<ListFormRequest>,
+  output: __S(3137, __c98, 1) as any as S.Schema<ListFormResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4488,8 +4507,8 @@ export const listFs: API.OperationMethod<
   ListFsError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c100, 0) as any as S.Schema<ListFsRequest>,
-  output: __S(1026, __c64, 2) as any as S.Schema<ListFsResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<ListFsRequest>,
+  output: __S(2050, __c64, 2) as any as S.Schema<ListFsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4506,8 +4525,8 @@ export const listIntegration: API.OperationMethod<
   ListIntegrationError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<ListIntegrationRequest>,
-  output: __S(1618, __c101, 2) as any as S.Schema<ListIntegrationResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<ListIntegrationRequest>,
+  output: __S(3234, __c101, 2) as any as S.Schema<ListIntegrationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4524,8 +4543,8 @@ export const listMcp: API.OperationMethod<
   ListMcpError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<ListMcpRequest>,
-  output: __S(1635, __c102, 3) as any as S.Schema<ListMcpResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<ListMcpRequest>,
+  output: __S(3267, __c102, 3) as any as S.Schema<ListMcpResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4542,8 +4561,8 @@ export const listModel: API.OperationMethod<
   ListModelError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c103, 0) as any as S.Schema<ListModelRequest>,
-  output: __S(1650, __c103, 2) as any as S.Schema<ListModelResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<ListModelRequest>,
+  output: __S(3298, __c103, 2) as any as S.Schema<ListModelResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4560,8 +4579,8 @@ export const listPermissionRequest: API.OperationMethod<
   ListPermissionRequestError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<ListPermissionRequestRequest>,
-  output: __S(1681, __c105, 1) as any as S.Schema<ListPermissionRequestResponse>,
+  input: __S(3360, __c105, 0) as any as S.Schema<ListPermissionRequestRequest>,
+  output: __S(3361, __c105, 1) as any as S.Schema<ListPermissionRequestResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4578,8 +4597,8 @@ export const listPermissionSaved: API.OperationMethod<
   ListPermissionSavedError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<ListPermissionSavedRequest>,
-  output: __S(1714, __c107, 2) as any as S.Schema<ListPermissionSavedResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<ListPermissionSavedRequest>,
+  output: __S(3426, __c107, 2) as any as S.Schema<ListPermissionSavedResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4596,8 +4615,8 @@ export const listPlugin: API.OperationMethod<
   ListPluginError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<ListPluginRequest>,
-  output: __S(2371, __c148, 3) as any as S.Schema<ListPluginResponse>,
+  input: __S(3488, __c109, 0) as any as S.Schema<ListPluginRequest>,
+  output: __S(4739, __c148, 3) as any as S.Schema<ListPluginResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4614,8 +4633,8 @@ export const listProject: API.OperationMethod<
   ListProjectError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<ListProjectRequest>,
-  output: __S(1762, __c110, 2) as any as S.Schema<ListProjectResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<ListProjectRequest>,
+  output: __S(3522, __c110, 2) as any as S.Schema<ListProjectResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4632,8 +4651,8 @@ export const listProvider: API.OperationMethod<
   ListProviderError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<ListProviderRequest>,
-  output: __S(1810, __c113, 2) as any as S.Schema<ListProviderResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<ListProviderRequest>,
+  output: __S(3618, __c113, 2) as any as S.Schema<ListProviderResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4650,8 +4669,8 @@ export const listPty: API.OperationMethod<
   ListPtyError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c114, 0) as any as S.Schema<ListPtyRequest>,
-  output: __S(1826, __c114, 2) as any as S.Schema<ListPtyResponse>,
+  input: __S(3648, __c114, 0) as any as S.Schema<ListPtyRequest>,
+  output: __S(3650, __c114, 2) as any as S.Schema<ListPtyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4668,8 +4687,8 @@ export const listReference: API.OperationMethod<
   ListReferenceError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<ListReferenceRequest>,
-  output: __S(1843, __c115, 3) as any as S.Schema<ListReferenceResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<ListReferenceRequest>,
+  output: __S(3683, __c115, 3) as any as S.Schema<ListReferenceResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4686,8 +4705,8 @@ export const listSession: API.OperationMethod<
   ListSessionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<ListSessionRequest>,
-  output: __S(1858, __c116, 2) as any as S.Schema<SessionsResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<ListSessionRequest>,
+  output: __S(3714, __c116, 2) as any as S.Schema<SessionsResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4704,8 +4723,8 @@ export const listSessionForm: API.OperationMethod<
   ListSessionFormError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<ListSessionFormRequest>,
-  output: __S(1889, __c118, 1) as any as S.Schema<ListSessionFormResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<ListSessionFormRequest>,
+  output: __S(3777, __c118, 1) as any as S.Schema<ListSessionFormResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4722,8 +4741,8 @@ export const listSessionInbox: API.OperationMethod<
   ListSessionInboxError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<ListSessionInboxRequest>,
-  output: __S(1906, __c119, 2) as any as S.Schema<ListSessionInboxResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<ListSessionInboxRequest>,
+  output: __S(3810, __c119, 2) as any as S.Schema<ListSessionInboxResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4740,8 +4759,8 @@ export const listSessionMessage: API.OperationMethod<
   ListSessionMessageError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c120, 0) as any as S.Schema<ListSessionMessageRequest>,
-  output: __S(1921, __c120, 1) as any as S.Schema<SessionMessagesResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<ListSessionMessageRequest>,
+  output: __S(3841, __c120, 1) as any as S.Schema<SessionMessagesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4758,8 +4777,8 @@ export const listSessionPermission: API.OperationMethod<
   ListSessionPermissionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c122, 0) as any as S.Schema<ListSessionPermissionRequest>,
-  output: __S(1953, __c122, 1) as any as S.Schema<ListSessionPermissionResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<ListSessionPermissionRequest>,
+  output: __S(3905, __c122, 1) as any as S.Schema<ListSessionPermissionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4776,8 +4795,8 @@ export const listShell: API.OperationMethod<
   ListShellError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c123, 0) as any as S.Schema<ListShellRequest>,
-  output: __S(1970, __c123, 2) as any as S.Schema<ListShellResponse>,
+  input: __S(3936, __c123, 0) as any as S.Schema<ListShellRequest>,
+  output: __S(3938, __c123, 2) as any as S.Schema<ListShellResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4794,8 +4813,8 @@ export const listSkill: API.OperationMethod<
   ListSkillError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c124, 0) as any as S.Schema<ListSkillRequest>,
-  output: __S(1987, __c124, 3) as any as S.Schema<ListSkillResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<ListSkillRequest>,
+  output: __S(3971, __c124, 3) as any as S.Schema<ListSkillResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4812,8 +4831,8 @@ export const listVcsBranch: API.OperationMethod<
   ListVcsBranchError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c126, 0) as any as S.Schema<ListVcsBranchRequest>,
-  output: __S(2017, __c126, 1) as any as S.Schema<ListVcsBranchResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<ListVcsBranchRequest>,
+  output: __S(4033, __c126, 1) as any as S.Schema<ListVcsBranchResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4830,8 +4849,8 @@ export const listWorktree: API.OperationMethod<
   ListWorktreeError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c127, 0) as any as S.Schema<ListWorktreeRequest>,
-  output: __S(2035, __c127, 3) as any as S.Schema<ListWorktreeResponse>,
+  input: __S(4064, __c127, 0) as any as S.Schema<ListWorktreeRequest>,
+  output: __S(4067, __c127, 3) as any as S.Schema<ListWorktreeResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4848,8 +4867,8 @@ export const locationReload: API.OperationMethod<
   LocationReloadError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c128, 0) as any as S.Schema<LocationReloadRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<LocationReloadResponse>,
+  input: __S(4096, __c128, 0) as any as S.Schema<LocationReloadRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<LocationReloadResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4866,8 +4885,8 @@ export const mcpResourceCatalog2: API.OperationMethod<
   McpResourceCatalog2Error,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c129, 0) as any as S.Schema<McpResourceCatalogRequest>,
-  output: __S(2070, __c129, 6) as any as S.Schema<McpResourceCatalogResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<McpResourceCatalogRequest>,
+  output: __S(4134, __c129, 6) as any as S.Schema<McpResourceCatalogResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4884,8 +4903,8 @@ export const modelDefault: API.OperationMethod<
   ModelDefaultError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c130, 0) as any as S.Schema<ModelDefaultRequest>,
-  output: __S(2081, __c130, 1) as any as S.Schema<ModelDefaultResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<ModelDefaultRequest>,
+  output: __S(4161, __c130, 1) as any as S.Schema<ModelDefaultResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4902,8 +4921,8 @@ export const moveSession: API.OperationMethod<
   MoveSessionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2096, __c131, 0) as any as S.Schema<MoveSessionRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<MoveSessionResponse>,
+  input: __S(4192, __c131, 0) as any as S.Schema<MoveSessionRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<MoveSessionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4913,15 +4932,15 @@ export const moveSession: API.OperationMethod<
 }));
 
 export type PluginGuiError = BadRequest | NotFound | OpencodeOpError;
-/** Read plugin GUI bundle Read an active plugin's prebuilt CommonJS `./gui-experimental` bundle. Desktop app windows run its default export; the desktop app's main process runs its `main` export. Fails with not found when no active plugin has the id or the plugin exports no `./gui-experimental`. */
+/** Read plugin GUI manifest Read an active plugin's Psychoscript `./gui-experimental` manifest descriptor (`directory`, `manifest`, `revision`, and `options`). Fails with not found when no active plugin has the id or the plugin exports no supported `./gui-experimental` manifest. */
 export const pluginGui: API.OperationMethod<
   PluginGuiRequest,
   PluginGuiResponse,
   PluginGuiError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c132, 0) as any as S.Schema<PluginGuiRequest>,
-  output: __S(2114, __c132, 2) as any as S.Schema<PluginGuiResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<PluginGuiRequest>,
+  output: __S(4226, __c132, 2) as any as S.Schema<PluginGuiResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4938,8 +4957,8 @@ export const ptyConnectToken: API.OperationMethod<
   PtyConnectTokenError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<PtyConnectTokenRequest>,
-  output: __S(2130, __c133, 2) as any as S.Schema<PtyConnectTokenResponse>,
+  input: __S(4256, __c133, 0) as any as S.Schema<PtyConnectTokenRequest>,
+  output: __S(4258, __c133, 2) as any as S.Schema<PtyConnectTokenResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4956,8 +4975,8 @@ export const readFs: API.OperationMethod<
   ReadFsError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c134, 0) as any as S.Schema<ReadFsRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<ReadFsResponse>,
+  input: __S(4288, __c134, 0) as any as S.Schema<ReadFsRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<ReadFsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4974,8 +4993,8 @@ export const refreshWorktree: API.OperationMethod<
   RefreshWorktreeError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2160, __c135, 0) as any as S.Schema<RefreshWorktreeRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<RefreshWorktreeResponse>,
+  input: __S(4320, __c135, 0) as any as S.Schema<RefreshWorktreeRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<RefreshWorktreeResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -4992,8 +5011,8 @@ export const removeCredential: API.OperationMethod<
   RemoveCredentialError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2192, __c137, 0) as any as S.Schema<RemoveCredentialRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<RemoveCredentialResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<RemoveCredentialRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<RemoveCredentialResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5010,8 +5029,8 @@ export const removePermissionSaved: API.OperationMethod<
   RemovePermissionSavedError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c138, 0) as any as S.Schema<RemovePermissionSavedRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<RemovePermissionSavedResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<RemovePermissionSavedRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<RemovePermissionSavedResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5028,8 +5047,8 @@ export const removePty: API.OperationMethod<
   RemovePtyError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2224, __c139, 0) as any as S.Schema<RemovePtyRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<RemovePtyResponse>,
+  input: __S(4448, __c139, 0) as any as S.Schema<RemovePtyRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<RemovePtyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5046,8 +5065,8 @@ export const removeSession: API.OperationMethod<
   RemoveSessionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<RemoveSessionRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<RemoveSessionResponse>,
+  input: __S(4480, __c140, 0) as any as S.Schema<RemoveSessionRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<RemoveSessionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5064,8 +5083,8 @@ export const removeShell: API.OperationMethod<
   RemoveShellError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c141, 0) as any as S.Schema<RemoveShellRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<RemoveShellResponse>,
+  input: __S(4512, __c141, 0) as any as S.Schema<RemoveShellRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<RemoveShellResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5082,8 +5101,8 @@ export const removeWorktree: API.OperationMethod<
   RemoveWorktreeError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c142, 0) as any as S.Schema<RemoveWorktreeRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<RemoveWorktreeResponse>,
+  input: __S(4544, __c142, 0) as any as S.Schema<RemoveWorktreeRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<RemoveWorktreeResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5100,8 +5119,8 @@ export const replySessionForm: API.OperationMethod<
   ReplySessionFormError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2288, __c143, 0) as any as S.Schema<ReplySessionFormRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<ReplySessionFormResponse>,
+  input: __S(4576, __c143, 0) as any as S.Schema<ReplySessionFormRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<ReplySessionFormResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5118,8 +5137,8 @@ export const replySessionPermission: API.OperationMethod<
   ReplySessionPermissionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c144, 0) as any as S.Schema<ReplySessionPermissionRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<ReplySessionPermissionResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<ReplySessionPermissionRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<ReplySessionPermissionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5136,8 +5155,8 @@ export const rpcCall: API.OperationMethod<
   RpcCallError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c145, 0) as any as S.Schema<RpcCallRequest>,
-  output: __S(2321, __c145, 1) as any as S.Schema<RpcOutput>,
+  input: __S(4640, __c145, 0) as any as S.Schema<RpcCallRequest>,
+  output: __S(4641, __c145, 1) as any as S.Schema<RpcOutput>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5154,8 +5173,8 @@ export const serverInfo2: API.OperationMethod<
   ServerInfo2Error,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c146, 0) as any as S.Schema<ServerInfo2Request>,
-  output: __S(2339, __c146, 3) as any as S.Schema<ServerInfo>,
+  input: __S(4672, __c146, 0) as any as S.Schema<ServerInfo2Request>,
+  output: __S(4675, __c146, 3) as any as S.Schema<ServerInfo>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5172,8 +5191,8 @@ export const serverPair: API.OperationMethod<
   ServerPairError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c149, 0) as any as S.Schema<ServerPairRequest>,
-  output: __S(2385, __c149, 1) as any as S.Schema<PairingCode>,
+  input: __S(4768, __c149, 0) as any as S.Schema<ServerPairRequest>,
+  output: __S(4769, __c149, 1) as any as S.Schema<PairingCode>,
   errors: [BadRequest, Forbidden],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5190,8 +5209,8 @@ export const sessionActive: API.OperationMethod<
   SessionActiveError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c150, 0) as any as S.Schema<SessionActiveRequest>,
-  output: __S(2401, __c150, 1) as any as S.Schema<SessionActiveResponse>,
+  input: __S(4800, __c150, 0) as any as S.Schema<SessionActiveRequest>,
+  output: __S(4801, __c150, 1) as any as S.Schema<SessionActiveResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5208,8 +5227,8 @@ export const sessionBackground: API.OperationMethod<
   SessionBackgroundError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2416, __c151, 0) as any as S.Schema<SessionBackgroundRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<SessionBackgroundResponse>,
+  input: __S(4832, __c151, 0) as any as S.Schema<SessionBackgroundRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<SessionBackgroundResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5226,8 +5245,8 @@ export const sessionCommand: API.OperationMethod<
   SessionCommandError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c152, 0) as any as S.Schema<SessionCommandRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<SessionCommandResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<SessionCommandRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<SessionCommandResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5244,8 +5263,8 @@ export const sessionContext: API.OperationMethod<
   SessionContextError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c154, 0) as any as S.Schema<SessionContextRequest>,
-  output: __S(2465, __c154, 1) as any as S.Schema<SessionContextResponse>,
+  input: __S(4928, __c154, 0) as any as S.Schema<SessionContextRequest>,
+  output: __S(4929, __c154, 1) as any as S.Schema<SessionContextResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5262,8 +5281,8 @@ export const sessionDiff: API.OperationMethod<
   SessionDiffError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2480, __c155, 0) as any as S.Schema<SessionDiffRequest>,
-  output: __S(2481, __c155, 1) as any as S.Schema<SessionDiffResponse>,
+  input: __S(4960, __c155, 0) as any as S.Schema<SessionDiffRequest>,
+  output: __S(4961, __c155, 1) as any as S.Schema<SessionDiffResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5280,8 +5299,8 @@ export const sessionEnvironment: API.OperationMethod<
   SessionEnvironmentError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c156, 0) as any as S.Schema<SessionEnvironmentRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<SessionEnvironmentResponse>,
+  input: __S(4992, __c156, 0) as any as S.Schema<SessionEnvironmentRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<SessionEnvironmentResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5298,8 +5317,8 @@ export const sessionInterrupt: API.OperationMethod<
   SessionInterruptError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2512, __c157, 0) as any as S.Schema<SessionInterruptRequest>,
-  output: __S(2513, __c157, 1) as any as S.Schema<SessionInterruptResponse>,
+  input: __S(5024, __c157, 0) as any as S.Schema<SessionInterruptRequest>,
+  output: __S(5025, __c157, 1) as any as S.Schema<SessionInterruptResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5316,8 +5335,8 @@ export const sessionPrompt: API.OperationMethod<
   SessionPromptError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2534, __c158, 6) as any as S.Schema<SessionPromptRequest>,
-  output: __S(2535, __c158, 7) as any as S.Schema<SessionPromptResponse>,
+  input: __S(5062, __c158, 6) as any as S.Schema<SessionPromptRequest>,
+  output: __S(5063, __c158, 7) as any as S.Schema<SessionPromptResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5334,8 +5353,8 @@ export const sessionRevertStage: API.OperationMethod<
   SessionRevertStageError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2544, __c159, 0) as any as S.Schema<SessionRevertStageRequest>,
-  output: __S(2545, __c159, 1) as any as S.Schema<SessionRevertStageResponse>,
+  input: __S(5088, __c159, 0) as any as S.Schema<SessionRevertStageRequest>,
+  output: __S(5089, __c159, 1) as any as S.Schema<SessionRevertStageResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5352,8 +5371,8 @@ export const sessionShell: API.OperationMethod<
   SessionShellError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<SessionShellRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<SessionShellResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<SessionShellRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<SessionShellResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5370,8 +5389,8 @@ export const sessionSwitchAgent: API.OperationMethod<
   SessionSwitchAgentError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<SessionSwitchAgentRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<SessionSwitchAgentResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<SessionSwitchAgentRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<SessionSwitchAgentResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5388,8 +5407,8 @@ export const sessionSwitchModel: API.OperationMethod<
   SessionSwitchModelError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<SessionSwitchModelRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<SessionSwitchModelResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<SessionSwitchModelRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<SessionSwitchModelResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5406,8 +5425,8 @@ export const sessionSynthetic: API.OperationMethod<
   SessionSyntheticError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(114, __c7, 2) as any as S.Schema<SessionSyntheticRequest>,
-  output: __S(115, __c7, 3) as any as S.Schema<SessionSyntheticResponse>,
+  input: __S(226, __c7, 2) as any as S.Schema<SessionSyntheticRequest>,
+  output: __S(227, __c7, 3) as any as S.Schema<SessionSyntheticResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5424,8 +5443,8 @@ export const sessionView: API.OperationMethod<
   SessionViewError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<SessionViewRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<SessionViewResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<SessionViewRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<SessionViewResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5442,8 +5461,8 @@ export const shellOutput: API.OperationMethod<
   ShellOutputError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(145, __c9, 1) as any as S.Schema<ShellOutputRequest>,
-  output: __S(146, __c9, 2) as any as S.Schema<ShellOutputResponse>,
+  input: __S(289, __c9, 1) as any as S.Schema<ShellOutputRequest>,
+  output: __S(290, __c9, 2) as any as S.Schema<ShellOutputResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5460,8 +5479,8 @@ export const subscribeEvent: API.OperationMethod<
   SubscribeEventError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<SubscribeEventRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<SubscribeEventResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<SubscribeEventRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<SubscribeEventResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5478,8 +5497,8 @@ export const updateCredential: API.OperationMethod<
   UpdateCredentialError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<UpdateCredentialRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<UpdateCredentialResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<UpdateCredentialRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<UpdateCredentialResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5496,8 +5515,8 @@ export const updatePermissionSaved: API.OperationMethod<
   UpdatePermissionSavedError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<UpdatePermissionSavedRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<UpdatePermissionSavedResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<UpdatePermissionSavedRequest>,
+  output: __S(385, __c12, 1) as any as S.Schema<UpdatePermissionSavedResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5514,8 +5533,8 @@ export const updatePlugin: API.OperationMethod<
   UpdatePluginError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<UpdatePluginRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<UpdatePluginResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<UpdatePluginRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<UpdatePluginResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5532,8 +5551,8 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(1779, __c111, 3) as any as S.Schema<Project>,
+  input: __S(480, __c15, 0) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(3555, __c111, 3) as any as S.Schema<Project>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5550,8 +5569,8 @@ export const updatePty: API.OperationMethod<
   UpdatePtyError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(257, __c16, 1) as any as S.Schema<UpdatePtyRequest>,
-  output: __S(640, __c40, 0) as any as S.Schema<UpdatePtyResponse>,
+  input: __S(513, __c16, 1) as any as S.Schema<UpdatePtyRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<UpdatePtyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5568,8 +5587,8 @@ export const updateSession: API.OperationMethod<
   UpdateSessionError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<UpdateSessionRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<UpdateSessionResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<UpdateSessionRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<UpdateSessionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5586,8 +5605,8 @@ export const updateSessionInbox: API.OperationMethod<
   UpdateSessionInboxError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<UpdateSessionInboxRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<UpdateSessionInboxResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<UpdateSessionInboxRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<UpdateSessionInboxResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5604,8 +5623,8 @@ export const vcsBase2: API.OperationMethod<
   VcsBase2Error,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<VcsBaseRequest>,
-  output: __S(306, __c19, 2) as any as S.Schema<VcsBaseResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<VcsBaseRequest>,
+  output: __S(610, __c19, 2) as any as S.Schema<VcsBaseResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5622,8 +5641,8 @@ export const vcsDiff: API.OperationMethod<
   VcsDiffError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<VcsDiffRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<VcsDiffResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<VcsDiffRequest>,
+  output: __S(641, __c20, 1) as any as S.Schema<VcsDiffResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5640,8 +5659,8 @@ export const vcsInit: API.OperationMethod<
   VcsInitError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<VcsInitRequest>,
-  output: __S(1328, __c83, 0) as any as S.Schema<VcsInitResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<VcsInitRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<VcsInitResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5658,8 +5677,8 @@ export const vcsStatus: API.OperationMethod<
   VcsStatusError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<VcsStatusRequest>,
-  output: __S(355, __c22, 3) as any as S.Schema<VcsStatusResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<VcsStatusRequest>,
+  output: __S(707, __c22, 3) as any as S.Schema<VcsStatusResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5676,8 +5695,8 @@ export const websearchProviders: API.OperationMethod<
   WebsearchProvidersError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<WebsearchProvidersRequest>,
-  output: __S(371, __c23, 3) as any as S.Schema<WebsearchProvidersResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<WebsearchProvidersRequest>,
+  output: __S(739, __c23, 3) as any as S.Schema<WebsearchProvidersResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5694,8 +5713,8 @@ export const websearchQuery: API.OperationMethod<
   WebsearchQueryError,
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<WebsearchQueryRequest>,
-  output: __S(389, __c24, 5) as any as S.Schema<WebsearchQueryResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<WebsearchQueryRequest>,
+  output: __S(773, __c24, 5) as any as S.Schema<WebsearchQueryResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -5789,7 +5808,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sessionID: S.String.pipe(T.Label()),
-          model: __S(720, __c45, 0),
+          model: __S(1440, __c45, 0),
         }).pipe(T.Http({ method: "POST", uri: "/api/session/{sessionID}/model", code: 200 })),
       ).annotate({ identifier: "SessionSwitchModelRequest" });
   }
@@ -5809,9 +5828,9 @@ function __c7(j: number): any {
         S.Struct({
           id: S.String,
           sessionID: S.String,
-          time: __S(416, __c26, 0),
+          time: __S(832, __c26, 0),
           type: S.String,
-          payload: __S(112, __c7, 0),
+          payload: __S(224, __c7, 0),
           delivery: S.String,
         }),
       ).annotate({ identifier: "SessionInboxSynthetic" });
@@ -5830,7 +5849,7 @@ function __c7(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(113, __c7, 1),
+          data: __S(225, __c7, 1),
         }),
       ).annotate({ identifier: "SessionSyntheticResponse" });
   }
@@ -5861,7 +5880,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/shell/{id}/output", code: 200 })),
@@ -5869,8 +5888,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(144, __c9, 0),
+          location: __S(2080, __c65, 0),
+          data: __S(288, __c9, 0),
         }),
       ).annotate({ identifier: "ShellOutputResponse" });
   }
@@ -5909,7 +5928,7 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1729, __c108, 1),
+          data: __S(3457, __c108, 1),
         }),
       ).annotate({ identifier: "UpdatePermissionSavedResponse" });
   }
@@ -5919,8 +5938,8 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
-          targets: __S(608, __c38, 0),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
+          targets: __S(1216, __c38, 0),
         }).pipe(T.Http({ method: "POST", uri: "/api/plugin/update", code: 200 })),
       ).annotate({ identifier: "UpdatePluginRequest" });
   }
@@ -5945,8 +5964,8 @@ function __c15(j: number): any {
           projectID: S.String.pipe(T.Label()),
           canonical: S.optional(S.String),
           name: S.optional(S.String),
-          icon: S.optional(__S(1776, __c111, 0)),
-          commands: S.optional(__S(1777, __c111, 1)),
+          icon: S.optional(__S(3552, __c111, 0)),
+          commands: S.optional(__S(3553, __c111, 1)),
         }).pipe(T.Http({ method: "PATCH", uri: "/api/project/{projectID}", code: 200 })),
       ).annotate({ identifier: "UpdateProjectRequest" });
   }
@@ -5964,9 +5983,9 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ptyID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           title: S.optional(S.String),
-          size: S.optional(__S(256, __c16, 0)),
+          size: S.optional(__S(512, __c16, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/pty/{ptyID}", code: 200 })),
       ).annotate({ identifier: "UpdatePtyRequest" });
   }
@@ -5979,7 +5998,7 @@ function __c17(j: number): any {
           sessionID: S.String.pipe(T.Label()),
           title: S.optional(S.NullOr(S.String)),
           metadata: S.optional(S.NullOr(S.Unknown)),
-          permissions: S.optional(S.NullOr(__S(737, __c46, 1))),
+          permissions: S.optional(S.NullOr(__S(1473, __c46, 1))),
           archived: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "PATCH", uri: "/api/session/{sessionID}", code: 200 })),
       ).annotate({ identifier: "UpdateSessionRequest" });
@@ -6004,7 +6023,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/vcs/base", code: 200 })),
       ).annotate({ identifier: "VcsBaseRequest" });
     case 1:
@@ -6018,8 +6037,8 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: S.NullOr(__S(305, __c19, 1)),
+          location: __S(2080, __c65, 0),
+          data: S.NullOr(__S(609, __c19, 1)),
         }),
       ).annotate({ identifier: "VcsBaseResponse" });
   }
@@ -6029,7 +6048,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           mode: S.String.pipe(T.Query()),
           base: S.optional(S.String.pipe(T.Query())),
           context: S.optional(S.String.pipe(T.Query())),
@@ -6039,8 +6058,8 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(785, __c49, 1),
+          location: __S(2080, __c65, 0),
+          data: __S(1569, __c49, 1),
         }),
       ).annotate({ identifier: "VcsDiffResponse" });
   }
@@ -6050,7 +6069,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           provider: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/api/vcs/init", code: 200 })),
       ).annotate({ identifier: "VcsInitRequest" });
@@ -6061,7 +6080,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/vcs/status", code: 200 })),
       ).annotate({ identifier: "VcsStatusRequest" });
     case 1:
@@ -6074,12 +6093,12 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "VcsFileStatus" });
     case 2:
-      return S.Array(__S(353, __c22, 1));
+      return S.Array(__S(705, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(354, __c22, 2),
+          location: __S(2080, __c65, 0),
+          data: __S(706, __c22, 2),
         }),
       ).annotate({ identifier: "VcsStatusResponse" });
   }
@@ -6089,7 +6108,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/websearch/provider", code: 200 })),
       ).annotate({ identifier: "WebsearchProvidersRequest" });
     case 1:
@@ -6100,12 +6119,12 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "WebSearchProvider" });
     case 2:
-      return S.Array(__S(369, __c23, 1));
+      return S.Array(__S(737, __c23, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(370, __c23, 2),
+          location: __S(2080, __c65, 0),
+          data: __S(738, __c23, 2),
         }),
       ).annotate({ identifier: "WebsearchProvidersResponse" });
   }
@@ -6115,7 +6134,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           query: S.String,
           providerID: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/api/websearch", code: 200 })),
@@ -6132,23 +6151,23 @@ function __c24(j: number): any {
           url: S.String,
           title: S.optional(S.String),
           content: S.optional(S.String),
-          time: __S(385, __c24, 1),
+          time: __S(769, __c24, 1),
         }),
       ).annotate({ identifier: "WebSearchResult" });
     case 3:
-      return S.Array(__S(386, __c24, 2));
+      return S.Array(__S(770, __c24, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           providerID: S.String,
-          results: __S(387, __c24, 3),
+          results: __S(771, __c24, 3),
         }),
       ).annotate({ identifier: "WebSearchResponseEncoded" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(388, __c24, 4),
+          location: __S(2080, __c65, 0),
+          data: __S(772, __c24, 4),
         }),
       ).annotate({ identifier: "WebsearchQueryResponse" });
   }
@@ -6168,7 +6187,7 @@ function __c25(j: number): any {
         S.Struct({
           id: S.String,
           sessionID: S.String,
-          time: __S(416, __c26, 0),
+          time: __S(832, __c26, 0),
           type: S.String,
           payload: S.Unknown,
           delivery: S.String,
@@ -6177,7 +6196,7 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(401, __c25, 1),
+          data: __S(801, __c25, 1),
         }),
       ).annotate({ identifier: "CompactSessionResponse" });
   }
@@ -6199,7 +6218,7 @@ function __c27(j: number): any {
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
           attemptID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           code: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -6226,9 +6245,9 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "ConfigShellOption" });
     case 2:
-      return S.Array(__S(449, __c28, 1));
+      return S.Array(__S(897, __c28, 1));
     case 3:
-      return S.suspend(() => __S(450, __c28, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(898, __c28, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ConfigShellsResponse",
       });
   }
@@ -6239,7 +6258,7 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           methodID: S.String,
           label: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -6261,14 +6280,14 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           attemptID: S.String,
-          time: __S(465, __c29, 1),
+          time: __S(929, __c29, 1),
         }),
       ).annotate({ identifier: "IntegrationCommandAttempt" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(466, __c29, 2),
+          location: __S(2080, __c65, 0),
+          data: __S(930, __c29, 2),
         }),
       ).annotate({ identifier: "ConnectIntegrationCommandResponse" });
   }
@@ -6279,9 +6298,9 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           methodID: S.String,
-          answer: S.optional(S.NullOr(__S(496, __c31, 0))),
+          answer: S.optional(S.NullOr(__S(992, __c31, 0))),
           label: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -6307,14 +6326,14 @@ function __c30(j: number): any {
           mode: S.String,
           paste: S.optional(S.Boolean),
           notice: S.optional(S.String),
-          time: __S(481, __c30, 1),
+          time: __S(961, __c30, 1),
         }),
       ).annotate({ identifier: "IntegrationAttemptEncoded" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(482, __c30, 2),
+          location: __S(2080, __c65, 0),
+          data: __S(962, __c30, 2),
         }),
       ).annotate({ identifier: "ConnectIntegrationOauthResponse" });
   }
@@ -6373,7 +6392,7 @@ function __c34(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(560, __c35, 0),
+          data: __S(1120, __c35, 0),
         }),
       ).annotate({ identifier: "CreateCredentialResponse" });
   }
@@ -6408,12 +6427,12 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           command: S.optional(S.String),
-          args: S.optional(__S(608, __c38, 0)),
+          args: S.optional(__S(1216, __c38, 0)),
           cwd: S.optional(S.String),
           title: S.optional(S.String),
-          env: S.optional(__S(624, __c39, 0)),
+          env: S.optional(__S(1248, __c39, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/pty", code: 200 })),
       ).annotate({ identifier: "CreatePtyRequest" });
   }
@@ -6435,8 +6454,8 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(656, __c41, 0),
+          location: __S(2080, __c65, 0),
+          data: __S(1312, __c41, 0),
         }),
       ).annotate({ identifier: "CreatePtyResponse" });
   }
@@ -6449,7 +6468,7 @@ function __c41(j: number): any {
           id: S.String,
           title: S.String,
           command: S.String,
-          args: __S(608, __c38, 0),
+          args: __S(1216, __c38, 0),
           cwd: S.String,
           status: S.String,
           pid: S.Number,
@@ -6467,10 +6486,10 @@ function __c42(j: number): any {
           parentID: S.optional(S.NullOr(S.String)),
           title: S.optional(S.NullOr(S.String)),
           agent: S.optional(S.NullOr(S.String)),
-          model: S.optional(S.NullOr(__S(720, __c45, 0))),
-          location: S.optional(S.NullOr(__S(1040, __c65, 0))),
+          model: S.optional(S.NullOr(__S(1440, __c45, 0))),
+          location: S.optional(S.NullOr(__S(2080, __c65, 0))),
           metadata: S.optional(S.NullOr(S.Unknown)),
-          permissions: S.optional(S.NullOr(__S(737, __c46, 1))),
+          permissions: S.optional(S.NullOr(__S(1473, __c46, 1))),
         }).pipe(T.Http({ method: "POST", uri: "/api/session", code: 200 })),
       ).annotate({ identifier: "CreateSessionRequest" });
   }
@@ -6494,7 +6513,7 @@ function __c44(j: number): any {
           input: S.Number,
           output: S.Number,
           reasoning: S.Number,
-          cache: __S(688, __c43, 0),
+          cache: __S(1376, __c43, 0),
         }),
       ).annotate({ identifier: "TokenUsageInfo" });
   }
@@ -6522,7 +6541,7 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "PermissionRule" });
     case 1:
-      return S.Array(__S(736, __c46, 0));
+      return S.Array(__S(1472, __c46, 0));
   }
 }
 function __c47(j: number): any {
@@ -6530,7 +6549,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(770, __c48, 2),
+          data: __S(1538, __c48, 2),
         }),
       ).annotate({ identifier: "CreateSessionResponse" });
   }
@@ -6560,20 +6579,20 @@ function __c48(j: number): any {
         S.Struct({
           id: S.String,
           parentID: S.optional(S.String),
-          fork: S.optional(__S(768, __c48, 0)),
+          fork: S.optional(__S(1536, __c48, 0)),
           projectID: S.String,
           agent: S.optional(S.String),
-          model: S.optional(__S(720, __c45, 0)),
+          model: S.optional(__S(1440, __c45, 0)),
           cost: S.Number,
-          tokens: __S(704, __c44, 0),
+          tokens: __S(1408, __c44, 0),
           outcome: S.optional(S.String),
-          time: __S(769, __c48, 1),
+          time: __S(1537, __c48, 1),
           title: S.optional(S.String),
           subpath: S.optional(S.String),
           metadata: S.optional(S.Unknown),
-          permissions: S.optional(__S(737, __c46, 1)),
-          revert: S.optional(__S(800, __c50, 0)),
-          location: __S(1040, __c65, 0),
+          permissions: S.optional(__S(1473, __c46, 1)),
+          revert: S.optional(__S(1600, __c50, 0)),
+          location: __S(2080, __c65, 0),
         }),
       ).annotate({ identifier: "SessionInfo" });
   }
@@ -6592,7 +6611,7 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "FileDiffInfo" });
     case 1:
-      return S.Array(__S(784, __c49, 0));
+      return S.Array(__S(1568, __c49, 0));
   }
 }
 function __c50(j: number): any {
@@ -6603,7 +6622,7 @@ function __c50(j: number): any {
           messageID: S.String,
           partID: S.optional(S.String),
           snapshot: S.optional(S.String),
-          files: S.optional(__S(785, __c49, 1)),
+          files: S.optional(__S(1569, __c49, 1)),
         }),
       ).annotate({ identifier: "SessionRevert" });
   }
@@ -6617,13 +6636,13 @@ function __c51(j: number): any {
           id: S.optional(S.NullOr(S.String)),
           title: S.String,
           metadata: S.optional(S.Unknown),
-          fields: __S(832, __c52, 0),
+          fields: __S(1664, __c52, 0),
         }).pipe(T.Http({ method: "POST", uri: "/api/session/{sessionID}/form", code: 200 })),
       ).annotate({ identifier: "CreateSessionFormRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(848, __c53, 0),
+          data: __S(1696, __c53, 0),
         }),
       ).annotate({ identifier: "CreateSessionFormResponse" });
   }
@@ -6643,7 +6662,7 @@ function __c53(j: number): any {
           sessionID: S.String,
           title: S.String,
           metadata: S.optional(S.Unknown),
-          fields: __S(832, __c52, 0),
+          fields: __S(1664, __c52, 0),
         }),
       ).annotate({ identifier: "FormInfo" });
   }
@@ -6656,10 +6675,10 @@ function __c54(j: number): any {
           sessionID: S.String.pipe(T.Label()),
           id: S.optional(S.NullOr(S.String)),
           action: S.String,
-          resources: __S(608, __c38, 0),
-          save: S.optional(__S(608, __c38, 0)),
+          resources: __S(1216, __c38, 0),
+          save: S.optional(__S(1216, __c38, 0)),
           metadata: S.optional(S.Unknown),
-          source: S.optional(__S(880, __c55, 0)),
+          source: S.optional(__S(1760, __c55, 0)),
           agent: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/api/session/{sessionID}/permission", code: 200 })),
       ).annotate({ identifier: "CreateSessionPermissionRequest" });
@@ -6673,7 +6692,7 @@ function __c54(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(865, __c54, 1),
+          data: __S(1729, __c54, 1),
         }),
       ).annotate({ identifier: "CreateSessionPermissionResponse" });
   }
@@ -6695,7 +6714,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           command: S.String,
           cwd: S.optional(S.String),
           timeout: S.optional(S.Number),
@@ -6709,8 +6728,8 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(929, __c58, 1),
+          location: __S(2080, __c65, 0),
+          data: __S(1857, __c58, 1),
         }),
       ).annotate({ identifier: "CreateShellResponse" });
   }
@@ -6737,7 +6756,7 @@ function __c58(j: number): any {
           exit: S.optional(S.Number),
           signal: S.optional(S.String),
           metadata: S.Unknown,
-          time: __S(928, __c58, 0),
+          time: __S(1856, __c58, 0),
         }),
       ).annotate({ identifier: "ShellInfo" });
   }
@@ -6779,7 +6798,7 @@ function __c60(j: number): any {
         S.Struct({
           path: S.String,
           pid: S.Number,
-          memory: __S(961, __c60, 1),
+          memory: __S(1921, __c60, 1),
         }),
       ).annotate({ identifier: "DebugHeapDumpResponse" });
   }
@@ -6789,7 +6808,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/api/debug/location", code: 200 })),
       ).annotate({ identifier: "DebugLocationEvictRequest" });
   }
@@ -6810,7 +6829,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           query: S.String.pipe(T.Query()),
           type: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.String.pipe(T.Query())),
@@ -6828,12 +6847,12 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "FileSystemEntry" });
     case 1:
-      return S.Array(__S(1024, __c64, 0));
+      return S.Array(__S(2048, __c64, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(1025, __c64, 1),
+          location: __S(2080, __c65, 0),
+          data: __S(2049, __c64, 1),
         }),
       ).annotate({ identifier: "FsFindResponse" });
   }
@@ -6854,7 +6873,7 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _tag: S.String,
-          location: __S(1040, __c65, 0),
+          location: __S(2080, __c65, 0),
           message: S.String,
         }),
       ).annotate({ identifier: "LocationNotFoundErrorEncoded" });
@@ -6881,14 +6900,14 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           text: S.String,
-          tokens: __S(704, __c44, 0),
+          tokens: __S(1408, __c44, 0),
           cost: S.Number,
         }),
       ).annotate({ identifier: "SessionGenerateResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1073, __c67, 1),
+          data: __S(2145, __c67, 1),
         }),
       ).annotate({ identifier: "SessionGenerateResponse" });
   }
@@ -6899,14 +6918,14 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           agentID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/agent/{agentID}", code: 200 })),
       ).annotate({ identifier: "GetAgentRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(1137, __c71, 1),
+          location: __S(2080, __c65, 0),
+          data: __S(2273, __c71, 1),
         }),
       ).annotate({ identifier: "GetAgentResponse" });
   }
@@ -6940,10 +6959,10 @@ function __c70(j: number): any {
             headerTimeout: S.optional(S.Unknown),
             chunkTimeout: S.optional(S.Unknown),
             compaction: S.optional(S.Unknown),
-            cache: S.optional(__S(1104, __c69, 0)),
+            cache: S.optional(__S(2208, __c69, 0)),
             transport: S.optional(S.String),
             encoding: S.optional(S.String),
-            tls: S.optional(__S(1120, __c70, 0)),
+            tls: S.optional(__S(2240, __c70, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -6955,8 +6974,8 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          settings: __S(1121, __c70, 1),
-          headers: __S(624, __c39, 0),
+          settings: __S(2241, __c70, 1),
+          headers: __S(1248, __c39, 0),
           body: S.Unknown,
         }),
       ).annotate({ identifier: "ProviderRequest" });
@@ -6965,8 +6984,8 @@ function __c71(j: number): any {
         S.Struct({
           id: S.String,
           name: S.String,
-          model: S.optional(__S(720, __c45, 0)),
-          request: __S(1136, __c71, 0),
+          model: S.optional(__S(1440, __c45, 0)),
+          request: __S(2272, __c71, 0),
           system: S.optional(S.String),
           instructions: S.optional(S.Unknown),
           description: S.optional(S.String),
@@ -6974,7 +6993,7 @@ function __c71(j: number): any {
           hidden: S.Boolean,
           color: S.optional(S.String),
           steps: S.optional(S.Number),
-          permissions: __S(737, __c46, 1),
+          permissions: __S(1473, __c46, 1),
         }),
       ).annotate({ identifier: "AgentInfo" });
   }
@@ -6984,13 +7003,13 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/config", code: 200 })),
       ).annotate({ identifier: "GetConfigRequest" });
     case 1:
       return S.Array(S.Unknown);
     case 2:
-      return S.suspend(() => __S(1153, __c72, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2305, __c72, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetConfigResponse",
       });
   }
@@ -7001,14 +7020,14 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/integration/{integrationID}", code: 200 })),
       ).annotate({ identifier: "GetIntegrationRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(1186, __c74, 2),
+          location: __S(2080, __c65, 0),
+          data: __S(2372, __c74, 4),
         }),
       ).annotate({ identifier: "GetIntegrationResponse" });
   }
@@ -7018,15 +7037,30 @@ function __c74(j: number): any {
     case 0:
       return S.Array(S.Unknown);
     case 1:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          message: S.String,
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectionStatus" });
     case 2:
+      return S.Array(S.Unknown);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(__S(2369, __c74, 1)),
+        }),
+      ).annotate({ identifier: "IntegrationInfoExperimental" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
           metadata: S.optional(S.Unknown),
-          methods: __S(1184, __c74, 0),
-          connections: __S(1185, __c74, 1),
+          methods: __S(2368, __c74, 0),
+          connections: __S(2370, __c74, 2),
+          experimental: S.optional(__S(2371, __c74, 3)),
         }),
       ).annotate({ identifier: "IntegrationInfo" });
   }
@@ -7036,7 +7070,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/location", code: 200 })),
       ).annotate({ identifier: "GetLocationRequest" });
     case 1:
@@ -7051,7 +7085,7 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           directory: S.String,
-          project: __S(1201, __c75, 1),
+          project: __S(2401, __c75, 1),
         }),
       ).annotate({ identifier: "LocationPublicInfo" });
   }
@@ -7062,14 +7096,14 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           providerID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/provider/{providerID}", code: 200 })),
       ).annotate({ identifier: "GetProviderRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(1234, __c77, 2),
+          location: __S(2080, __c65, 0),
+          data: __S(2466, __c77, 2),
         }),
       ).annotate({ identifier: "GetProviderResponse" });
   }
@@ -7106,11 +7140,11 @@ function __c77(j: number): any {
           name: S.String,
           activation: S.String,
           package: S.String,
-          compatibility: S.optional(__S(1232, __c77, 0)),
-          settings: S.optional(__S(1121, __c70, 1)),
-          headers: S.optional(__S(624, __c39, 0)),
+          compatibility: S.optional(__S(2464, __c77, 0)),
+          settings: S.optional(__S(2241, __c70, 1)),
+          headers: S.optional(__S(1248, __c39, 0)),
           body: S.optional(S.Unknown),
-          experimental: S.optional(__S(1233, __c77, 1)),
+          experimental: S.optional(__S(2465, __c77, 1)),
         }),
       ).annotate({ identifier: "ProviderInfo" });
   }
@@ -7121,7 +7155,7 @@ function __c78(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ptyID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/pty/{ptyID}", code: 200 })),
       ).annotate({ identifier: "GetPtyRequest" });
   }
@@ -7154,14 +7188,14 @@ function __c80(j: number): any {
           sessionID: S.String,
           title: S.String,
           metadata: S.optional(S.Unknown),
-          fields: __S(832, __c52, 0),
+          fields: __S(1664, __c52, 0),
           state: S.Unknown,
         }),
       ).annotate({ identifier: "FormDetail" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1281, __c80, 1),
+          data: __S(2561, __c80, 1),
         }),
       ).annotate({ identifier: "GetSessionFormResponse" });
   }
@@ -7221,7 +7255,7 @@ function __c84(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1360, __c85, 0),
+          data: __S(2720, __c85, 0),
         }),
       ).annotate({ identifier: "GetSessionPermissionResponse" });
   }
@@ -7234,10 +7268,10 @@ function __c85(j: number): any {
           id: S.String,
           sessionID: S.String,
           action: S.String,
-          resources: __S(608, __c38, 0),
-          save: S.optional(__S(608, __c38, 0)),
+          resources: __S(1216, __c38, 0),
+          save: S.optional(__S(1216, __c38, 0)),
           metadata: S.optional(S.Unknown),
-          source: S.optional(__S(880, __c55, 0)),
+          source: S.optional(__S(1760, __c55, 0)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "PermissionRequest" });
@@ -7249,7 +7283,7 @@ function __c86(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/shell/{id}", code: 200 })),
       ).annotate({ identifier: "GetShellRequest" });
   }
@@ -7259,7 +7293,7 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/vcs", code: 200 })),
       ).annotate({ identifier: "GetVcsRequest" });
     case 1:
@@ -7273,14 +7307,14 @@ function __c87(j: number): any {
       return S.suspend(() =>
         S.Struct({
           provider: S.optional(S.String),
-          branch: __S(1393, __c87, 1),
+          branch: __S(2785, __c87, 1),
         }),
       ).annotate({ identifier: "VcsInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(1394, __c87, 2),
+          location: __S(2080, __c65, 0),
+          data: __S(2786, __c87, 2),
         }),
       ).annotate({ identifier: "GetVcsResponse" });
   }
@@ -7292,7 +7326,7 @@ function __c88(j: number): any {
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
           attemptID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7304,7 +7338,7 @@ function __c88(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
+          location: __S(2080, __c65, 0),
           data: S.Unknown,
         }),
       ).annotate({ identifier: "IntegrationCommandStatusResponse" });
@@ -7316,9 +7350,9 @@ function __c89(j: number): any {
       return S.suspend(() =>
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           methodID: S.String,
-          answer: S.optional(S.NullOr(__S(496, __c31, 0))),
+          answer: S.optional(S.NullOr(__S(992, __c31, 0))),
           label: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -7336,9 +7370,9 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           key: S.String,
-          answer: S.optional(S.NullOr(__S(496, __c31, 0))),
+          answer: S.optional(S.NullOr(__S(992, __c31, 0))),
           label: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -7357,7 +7391,7 @@ function __c91(j: number): any {
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
           attemptID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7369,7 +7403,7 @@ function __c91(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
+          location: __S(2080, __c65, 0),
           data: S.Unknown,
         }),
       ).annotate({ identifier: "IntegrationOauthStatusResponse" });
@@ -7380,16 +7414,16 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/agent", code: 200 })),
       ).annotate({ identifier: "ListAgentRequest" });
     case 1:
-      return S.Array(__S(1137, __c71, 1));
+      return S.Array(__S(2273, __c71, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(1473, __c92, 1),
+          location: __S(2080, __c65, 0),
+          data: __S(2945, __c92, 1),
         }),
       ).annotate({ identifier: "ListAgentResponse" });
   }
@@ -7399,7 +7433,7 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/command", code: 200 })),
       ).annotate({ identifier: "ListCommandRequest" });
     case 1:
@@ -7410,12 +7444,12 @@ function __c93(j: number): any {
         }),
       ).annotate({ identifier: "CommandInfo" });
     case 2:
-      return S.Array(__S(1489, __c93, 1));
+      return S.Array(__S(2977, __c93, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(1490, __c93, 2),
+          location: __S(2080, __c65, 0),
+          data: __S(2978, __c93, 2),
         }),
       ).annotate({ identifier: "ListCommandResponse" });
   }
@@ -7427,11 +7461,11 @@ function __c94(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/credential", code: 200 })),
       ).annotate({ identifier: "ListCredentialRequest" });
     case 1:
-      return S.Array(__S(560, __c35, 0));
+      return S.Array(__S(1120, __c35, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1505, __c94, 1),
+          data: __S(3009, __c94, 1),
         }),
       ).annotate({ identifier: "ListCredentialResponse" });
   }
@@ -7443,7 +7477,7 @@ function __c95(j: number): any {
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
           attemptID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7471,9 +7505,9 @@ function __c97(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/debug/location", code: 200 })),
       ).annotate({ identifier: "ListDebugLocationRequest" });
     case 1:
-      return S.Array(__S(1040, __c65, 0));
+      return S.Array(__S(2080, __c65, 0));
     case 2:
-      return S.suspend(() => __S(1553, __c97, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3105, __c97, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDebugLocationResponse",
       });
   }
@@ -7483,14 +7517,14 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/form", code: 200 })),
       ).annotate({ identifier: "ListFormRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(1584, __c99, 0),
+          location: __S(2080, __c65, 0),
+          data: __S(3168, __c99, 0),
         }),
       ).annotate({ identifier: "ListFormResponse" });
   }
@@ -7498,7 +7532,7 @@ function __c98(j: number): any {
 function __c99(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(848, __c53, 0));
+      return S.Array(__S(1696, __c53, 0));
   }
 }
 function __c100(j: number): any {
@@ -7506,7 +7540,7 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           path: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/fs/list", code: 200 })),
       ).annotate({ identifier: "ListFsRequest" });
@@ -7517,16 +7551,16 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/integration", code: 200 })),
       ).annotate({ identifier: "ListIntegrationRequest" });
     case 1:
-      return S.Array(__S(1186, __c74, 2));
+      return S.Array(__S(2372, __c74, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(1617, __c101, 1),
+          location: __S(2080, __c65, 0),
+          data: __S(3233, __c101, 1),
         }),
       ).annotate({ identifier: "ListIntegrationResponse" });
   }
@@ -7536,7 +7570,7 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/mcp", code: 200 })),
       ).annotate({ identifier: "ListMcpRequest" });
     case 1:
@@ -7549,12 +7583,12 @@ function __c102(j: number): any {
         }),
       ).annotate({ identifier: "McpServer" });
     case 2:
-      return S.Array(__S(1633, __c102, 1));
+      return S.Array(__S(3265, __c102, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(1634, __c102, 2),
+          location: __S(2080, __c65, 0),
+          data: __S(3266, __c102, 2),
         }),
       ).annotate({ identifier: "ListMcpResponse" });
   }
@@ -7564,17 +7598,17 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           types: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/model", code: 200 })),
       ).annotate({ identifier: "ListModelRequest" });
     case 1:
-      return S.Array(__S(1679, __c104, 15));
+      return S.Array(__S(3344, __c104, 16));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(1649, __c103, 1),
+          location: __S(2080, __c65, 0),
+          data: __S(3297, __c103, 1),
         }),
       ).annotate({ identifier: "ListModelResponse" });
   }
@@ -7600,19 +7634,27 @@ function __c104(j: number): any {
         }),
       ).annotate({ identifier: "ModelCompatibility" });
     case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          protocol: S.String,
+          transports: S.optional(__S(3329, __c104, 1)),
+          auth: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModelRealtime" });
+    case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             compaction: S.optional(S.Unknown),
-            cache: S.optional(__S(1104, __c69, 0)),
+            cache: S.optional(__S(2208, __c69, 0)),
             encoding: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ConfigModelSettings" });
-    case 2:
-      return S.Array(S.String);
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -7622,35 +7664,35 @@ function __c104(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ConfigModelVariantSettings" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          settings: S.optional(__S(1667, __c104, 3)),
-          headers: S.optional(__S(624, __c39, 0)),
+          settings: S.optional(__S(3332, __c104, 4)),
+          headers: S.optional(__S(1248, __c39, 0)),
           body: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "ConfigModelEncodedVariantsItem" });
-    case 5:
-      return S.Array(__S(1668, __c104, 4));
     case 6:
+      return S.Array(__S(3333, __c104, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           size: S.Number,
         }),
       ).annotate({ identifier: "ConfigModelCostEncodedTier" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           tools: S.Boolean,
-          freeform: S.optional(__S(1666, __c104, 2)),
-          input: __S(608, __c38, 0),
-          output: __S(608, __c38, 0),
+          freeform: S.optional(__S(3329, __c104, 1)),
+          input: __S(1216, __c38, 0),
+          output: __S(1216, __c38, 0),
           temperature: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ModelCapabilities" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           base: S.String,
@@ -7658,38 +7700,38 @@ function __c104(j: number): any {
           faster: S.Boolean,
         }),
       ).annotate({ identifier: "ModelSpeed" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           factor: S.Number,
           until: S.String,
         }),
       ).annotate({ identifier: "ModelPromotion" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          speed: S.optional(__S(1672, __c104, 8)),
-          promotion: S.optional(__S(1673, __c104, 9)),
+          speed: S.optional(__S(3337, __c104, 9)),
+          promotion: S.optional(__S(3338, __c104, 10)),
         }),
       ).annotate({ identifier: "ModelInfoExperimental" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           released: S.Number,
         }),
       ).annotate({ identifier: "ModelInfoTime" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          tier: S.optional(__S(1670, __c104, 6)),
+          tier: S.optional(__S(3335, __c104, 7)),
           input: S.Number,
           output: S.Number,
-          cache: __S(688, __c43, 0),
+          cache: __S(1376, __c43, 0),
         }),
       ).annotate({ identifier: "ModelCost" });
-    case 13:
-      return S.Array(__S(1676, __c104, 12));
     case 14:
+      return S.Array(__S(3341, __c104, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           context: S.Number,
@@ -7697,7 +7739,7 @@ function __c104(j: number): any {
           output: S.Number,
         }),
       ).annotate({ identifier: "ModelInfoLimit" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -7707,19 +7749,20 @@ function __c104(j: number): any {
           type: S.optional(S.Unknown),
           family: S.optional(S.String),
           name: S.String,
-          compatibility: S.optional(__S(1664, __c104, 0)),
+          compatibility: S.optional(__S(3328, __c104, 0)),
           package: S.optional(S.String),
-          settings: S.optional(__S(1665, __c104, 1)),
-          headers: S.optional(__S(624, __c39, 0)),
+          realtime: S.optional(__S(3330, __c104, 2)),
+          settings: S.optional(__S(3331, __c104, 3)),
+          headers: S.optional(__S(1248, __c39, 0)),
           body: S.optional(S.Unknown),
-          capabilities: __S(1671, __c104, 7),
-          variants: __S(1669, __c104, 5),
-          experimental: S.optional(__S(1674, __c104, 10)),
-          time: __S(1675, __c104, 11),
-          cost: __S(1677, __c104, 13),
+          capabilities: __S(3336, __c104, 8),
+          variants: __S(3334, __c104, 6),
+          experimental: S.optional(__S(3339, __c104, 11)),
+          time: __S(3340, __c104, 12),
+          cost: __S(3342, __c104, 14),
           status: S.String,
           enabled: S.Boolean,
-          limit: __S(1678, __c104, 14),
+          limit: __S(3343, __c104, 15),
         }),
       ).annotate({ identifier: "ModelInfo" });
   }
@@ -7729,14 +7772,14 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/permission/request", code: 200 })),
       ).annotate({ identifier: "ListPermissionRequestRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(1696, __c106, 0),
+          location: __S(2080, __c65, 0),
+          data: __S(3392, __c106, 0),
         }),
       ).annotate({ identifier: "ListPermissionRequestResponse" });
   }
@@ -7744,7 +7787,7 @@ function __c105(j: number): any {
 function __c106(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1360, __c85, 0));
+      return S.Array(__S(2720, __c85, 0));
   }
 }
 function __c107(j: number): any {
@@ -7756,11 +7799,11 @@ function __c107(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/permission/saved", code: 200 })),
       ).annotate({ identifier: "ListPermissionSavedRequest" });
     case 1:
-      return S.Array(__S(1729, __c108, 1));
+      return S.Array(__S(3457, __c108, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1713, __c107, 1),
+          data: __S(3425, __c107, 1),
         }),
       ).annotate({ identifier: "ListPermissionSavedResponse" });
   }
@@ -7781,7 +7824,7 @@ function __c108(j: number): any {
           projectID: S.String,
           action: S.String,
           resource: S.String,
-          time: __S(1728, __c108, 0),
+          time: __S(3456, __c108, 0),
         }),
       ).annotate({ identifier: "PermissionSavedInfo" });
   }
@@ -7791,7 +7834,7 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/plugin", code: 200 })),
       ).annotate({ identifier: "ListPluginRequest" });
   }
@@ -7805,9 +7848,9 @@ function __c110(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/project", code: 200 })),
       ).annotate({ identifier: "ListProjectRequest" });
     case 1:
-      return S.Array(__S(1779, __c111, 3));
+      return S.Array(__S(3555, __c111, 3));
     case 2:
-      return S.suspend(() => __S(1761, __c110, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3521, __c110, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListProjectResponse",
       });
   }
@@ -7844,10 +7887,10 @@ function __c111(j: number): any {
           canonical: S.String,
           vcs: S.optional(S.String),
           name: S.optional(S.String),
-          icon: S.optional(__S(1776, __c111, 0)),
-          commands: S.optional(__S(1777, __c111, 1)),
-          time: __S(1778, __c111, 2),
-          sandboxes: __S(608, __c38, 0),
+          icon: S.optional(__S(3552, __c111, 0)),
+          commands: S.optional(__S(3553, __c111, 1)),
+          time: __S(3554, __c111, 2),
+          sandboxes: __S(1216, __c38, 0),
         }),
       ).annotate({ identifier: "Project" });
   }
@@ -7859,7 +7902,7 @@ function __c112(j: number): any {
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
           attemptID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7875,16 +7918,16 @@ function __c113(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/provider", code: 200 })),
       ).annotate({ identifier: "ListProviderRequest" });
     case 1:
-      return S.Array(__S(1234, __c77, 2));
+      return S.Array(__S(2466, __c77, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(1809, __c113, 1),
+          location: __S(2080, __c65, 0),
+          data: __S(3617, __c113, 1),
         }),
       ).annotate({ identifier: "ListProviderResponse" });
   }
@@ -7894,16 +7937,16 @@ function __c114(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/pty", code: 200 })),
       ).annotate({ identifier: "ListPtyRequest" });
     case 1:
-      return S.Array(__S(656, __c41, 0));
+      return S.Array(__S(1312, __c41, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(1825, __c114, 1),
+          location: __S(2080, __c65, 0),
+          data: __S(3649, __c114, 1),
         }),
       ).annotate({ identifier: "ListPtyResponse" });
   }
@@ -7913,7 +7956,7 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/reference", code: 200 })),
       ).annotate({ identifier: "ListReferenceRequest" });
     case 1:
@@ -7927,12 +7970,12 @@ function __c115(j: number): any {
         }),
       ).annotate({ identifier: "ReferenceInfo" });
     case 2:
-      return S.Array(__S(1841, __c115, 1));
+      return S.Array(__S(3681, __c115, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(1842, __c115, 2),
+          location: __S(2080, __c65, 0),
+          data: __S(3682, __c115, 2),
         }),
       ).annotate({ identifier: "ListReferenceResponse" });
   }
@@ -7954,12 +7997,12 @@ function __c116(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/session", code: 200 })),
       ).annotate({ identifier: "ListSessionRequest" });
     case 1:
-      return S.Array(__S(770, __c48, 2));
+      return S.Array(__S(1538, __c48, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1857, __c116, 1),
-          cursor: __S(1872, __c117, 0),
+          data: __S(3713, __c116, 1),
+          cursor: __S(3744, __c117, 0),
         }),
       ).annotate({ identifier: "SessionsResponse" });
   }
@@ -7986,7 +8029,7 @@ function __c118(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1584, __c99, 0),
+          data: __S(3168, __c99, 0),
         }),
       ).annotate({ identifier: "ListSessionFormResponse" });
   }
@@ -8004,7 +8047,7 @@ function __c119(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1905, __c119, 1),
+          data: __S(3809, __c119, 1),
         }),
       ).annotate({ identifier: "ListSessionInboxResponse" });
   }
@@ -8024,8 +8067,8 @@ function __c120(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1936, __c121, 0),
-          cursor: __S(1872, __c117, 0),
+          data: __S(3872, __c121, 0),
+          cursor: __S(3744, __c117, 0),
         }),
       ).annotate({ identifier: "SessionMessagesResponse" });
   }
@@ -8047,7 +8090,7 @@ function __c122(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1696, __c106, 0),
+          data: __S(3392, __c106, 0),
         }),
       ).annotate({ identifier: "ListSessionPermissionResponse" });
   }
@@ -8057,16 +8100,16 @@ function __c123(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/shell", code: 200 })),
       ).annotate({ identifier: "ListShellRequest" });
     case 1:
-      return S.Array(__S(929, __c58, 1));
+      return S.Array(__S(1857, __c58, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(1969, __c123, 1),
+          location: __S(2080, __c65, 0),
+          data: __S(3937, __c123, 1),
         }),
       ).annotate({ identifier: "ListShellResponse" });
   }
@@ -8076,7 +8119,7 @@ function __c124(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/skill", code: 200 })),
       ).annotate({ identifier: "ListSkillRequest" });
     case 1:
@@ -8091,12 +8134,12 @@ function __c124(j: number): any {
         }),
       ).annotate({ identifier: "SkillInfo" });
     case 2:
-      return S.Array(__S(1985, __c124, 1));
+      return S.Array(__S(3969, __c124, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(1986, __c124, 2),
+          location: __S(2080, __c65, 0),
+          data: __S(3970, __c124, 2),
         }),
       ).annotate({ identifier: "ListSkillResponse" });
   }
@@ -8120,7 +8163,7 @@ function __c126(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/vcs/branch", code: 200 })),
@@ -8128,8 +8171,8 @@ function __c126(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(608, __c38, 0),
+          location: __S(2080, __c65, 0),
+          data: __S(1216, __c38, 0),
         }),
       ).annotate({ identifier: "ListVcsBranchResponse" });
   }
@@ -8150,9 +8193,9 @@ function __c127(j: number): any {
         }),
       ).annotate({ identifier: "WorktreeDirectory" });
     case 2:
-      return S.Array(__S(2033, __c127, 1));
+      return S.Array(__S(4065, __c127, 1));
     case 3:
-      return S.suspend(() => __S(2034, __c127, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4066, __c127, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListWorktreeResponse",
       });
   }
@@ -8170,7 +8213,7 @@ function __c129(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/mcp/resource", code: 200 })),
       ).annotate({ identifier: "McpResourceCatalogRequest" });
     case 1:
@@ -8184,7 +8227,7 @@ function __c129(j: number): any {
         }),
       ).annotate({ identifier: "McpResource" });
     case 2:
-      return S.Array(__S(2065, __c129, 1));
+      return S.Array(__S(4129, __c129, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8196,19 +8239,19 @@ function __c129(j: number): any {
         }),
       ).annotate({ identifier: "McpResourceTemplate" });
     case 4:
-      return S.Array(__S(2067, __c129, 3));
+      return S.Array(__S(4131, __c129, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          resources: __S(2066, __c129, 2),
-          templates: __S(2068, __c129, 4),
+          resources: __S(4130, __c129, 2),
+          templates: __S(4132, __c129, 4),
         }),
       ).annotate({ identifier: "McpResourceCatalog" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(2069, __c129, 5),
+          location: __S(2080, __c65, 0),
+          data: __S(4133, __c129, 5),
         }),
       ).annotate({ identifier: "McpResourceCatalogResponse" });
   }
@@ -8218,14 +8261,14 @@ function __c130(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/model/default", code: 200 })),
       ).annotate({ identifier: "ModelDefaultRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: S.NullOr(__S(1679, __c104, 15)),
+          location: __S(2080, __c65, 0),
+          data: S.NullOr(__S(3344, __c104, 16)),
         }),
       ).annotate({ identifier: "ModelDefaultResponse" });
   }
@@ -8247,14 +8290,15 @@ function __c132(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           id: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/api/plugin/gui", code: 200 })),
       ).annotate({ identifier: "PluginGuiRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.String,
+          directory: S.String,
+          manifest: S.String,
           revision: S.String,
           options: S.Unknown,
         }),
@@ -8262,8 +8306,8 @@ function __c132(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(2113, __c132, 1),
+          location: __S(2080, __c65, 0),
+          data: __S(4225, __c132, 1),
         }),
       ).annotate({ identifier: "PluginGuiResponse" });
   }
@@ -8274,7 +8318,7 @@ function __c133(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ptyID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/api/pty/{ptyID}/connect-token", code: 200 })),
       ).annotate({ identifier: "PtyConnectTokenRequest" });
     case 1:
@@ -8287,8 +8331,8 @@ function __c133(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(2129, __c133, 1),
+          location: __S(2080, __c65, 0),
+          data: __S(4257, __c133, 1),
         }),
       ).annotate({ identifier: "PtyConnectTokenResponse" });
   }
@@ -8298,7 +8342,7 @@ function __c134(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/fs/read/*", code: 200 })),
       ).annotate({ identifier: "ReadFsRequest" });
   }
@@ -8352,7 +8396,7 @@ function __c139(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ptyID: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/api/pty/{ptyID}", code: 200 })),
       ).annotate({ identifier: "RemovePtyRequest" });
   }
@@ -8373,7 +8417,7 @@ function __c141(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/api/shell/{id}", code: 200 })),
       ).annotate({ identifier: "RemoveShellRequest" });
   }
@@ -8397,7 +8441,7 @@ function __c143(j: number): any {
         S.Struct({
           sessionID: S.String.pipe(T.Label()),
           formID: S.String.pipe(T.Label()),
-          answer: __S(496, __c31, 0),
+          answer: __S(992, __c31, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8434,7 +8478,7 @@ function __c145(j: number): any {
         S.Struct({
           rpcID: S.String.pipe(T.Label()),
           method: S.String.pipe(T.Label()),
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           input: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/api/rpc/{rpcID}/{method}", code: 200 })),
       ).annotate({ identifier: "RpcCallRequest" });
@@ -8470,9 +8514,9 @@ function __c146(j: number): any {
           version: S.String,
           pid: S.Number,
           hostname: S.optional(S.NullOr(S.String)),
-          urls: __S(608, __c38, 0),
-          paths: __S(2337, __c146, 1),
-          capabilities: S.optional(S.NullOr(__S(2338, __c146, 2))),
+          urls: __S(1216, __c38, 0),
+          paths: __S(4673, __c146, 1),
+          capabilities: S.optional(S.NullOr(__S(4674, __c146, 2))),
         }),
       ).annotate({ identifier: "ServerInfo" });
   }
@@ -8482,7 +8526,7 @@ function __c147(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(1536, __c96, 0).pipe(T.Query())),
+          location: S.optional(__S(3072, __c96, 0).pipe(T.Query())),
           target: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/api/plugin/check", code: 200 })),
       ).annotate({ identifier: "CheckPluginRequest" });
@@ -8504,17 +8548,17 @@ function __c148(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           source: S.Unknown,
-          features: __S(2368, __c148, 0),
+          features: __S(4736, __c148, 0),
           state: S.Unknown,
         }),
       ).annotate({ identifier: "PluginInfo" });
     case 2:
-      return S.Array(__S(2369, __c148, 1));
+      return S.Array(__S(4737, __c148, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          location: __S(1040, __c65, 0),
-          data: __S(2370, __c148, 2),
+          location: __S(2080, __c65, 0),
+          data: __S(4738, __c148, 2),
         }),
       ).annotate({ identifier: "CheckPluginResponse" });
   }
@@ -8566,9 +8610,9 @@ function __c152(j: number): any {
           sessionID: S.String.pipe(T.Label()),
           name: S.String,
           text: S.String,
-          files: S.optional(__S(2452, __c153, 4)),
-          agents: S.optional(__S(2450, __c153, 2)),
-          skills: S.optional(__S(2454, __c153, 6)),
+          files: S.optional(__S(4900, __c153, 4)),
+          agents: S.optional(__S(4898, __c153, 2)),
+          skills: S.optional(__S(4902, __c153, 6)),
           delivery: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/api/session/{sessionID}/command", code: 200 })),
       ).annotate({ identifier: "SessionCommandRequest" });
@@ -8588,11 +8632,11 @@ function __c153(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          mention: S.optional(__S(2448, __c153, 0)),
+          mention: S.optional(__S(4896, __c153, 0)),
         }),
       ).annotate({ identifier: "PromptAgentAttachment" });
     case 2:
-      return S.Array(__S(2449, __c153, 1));
+      return S.Array(__S(4897, __c153, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8600,20 +8644,20 @@ function __c153(j: number): any {
           source: S.optional(S.Unknown),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          mention: S.optional(__S(2448, __c153, 0)),
+          mention: S.optional(__S(4896, __c153, 0)),
         }),
       ).annotate({ identifier: "PromptInputFileAttachment" });
     case 4:
-      return S.Array(__S(2451, __c153, 3));
+      return S.Array(__S(4899, __c153, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          mention: S.optional(__S(2448, __c153, 0)),
+          mention: S.optional(__S(4896, __c153, 0)),
         }),
       ).annotate({ identifier: "PromptInputSkillAttachment" });
     case 6:
-      return S.Array(__S(2453, __c153, 5));
+      return S.Array(__S(4901, __c153, 5));
   }
 }
 function __c154(j: number): any {
@@ -8627,7 +8671,7 @@ function __c154(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1936, __c121, 0),
+          data: __S(3872, __c121, 0),
         }),
       ).annotate({ identifier: "SessionContextResponse" });
   }
@@ -8646,7 +8690,7 @@ function __c155(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(785, __c49, 1),
+          data: __S(1569, __c49, 1),
         }),
       ).annotate({ identifier: "SessionDiffResponse" });
   }
@@ -8657,7 +8701,7 @@ function __c156(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sessionID: S.String.pipe(T.Label()),
-          variables: __S(624, __c39, 0),
+          variables: __S(1248, __c39, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/api/session/{sessionID}/environment", code: 200 })),
       ).annotate({ identifier: "SessionEnvironmentRequest" });
   }
@@ -8689,29 +8733,29 @@ function __c158(j: number): any {
           source: S.Unknown,
           name: S.optional(S.String),
           description: S.optional(S.String),
-          mention: S.optional(__S(2448, __c153, 0)),
+          mention: S.optional(__S(4896, __c153, 0)),
         }),
       ).annotate({ identifier: "PromptFileAttachment" });
     case 1:
-      return S.Array(__S(2528, __c158, 0));
+      return S.Array(__S(5056, __c158, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
           text: S.optional(S.String),
-          mention: S.optional(__S(2448, __c153, 0)),
+          mention: S.optional(__S(4896, __c153, 0)),
         }),
       ).annotate({ identifier: "PromptSkillAttachment" });
     case 3:
-      return S.Array(__S(2530, __c158, 2));
+      return S.Array(__S(5058, __c158, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           text: S.String,
-          files: S.optional(__S(2529, __c158, 1)),
-          agents: S.optional(__S(2450, __c153, 2)),
-          skills: S.optional(__S(2531, __c158, 3)),
+          files: S.optional(__S(5057, __c158, 1)),
+          agents: S.optional(__S(4898, __c153, 2)),
+          skills: S.optional(__S(5059, __c158, 3)),
           metadata: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "SessionInboxUserPayload" });
@@ -8720,9 +8764,9 @@ function __c158(j: number): any {
         S.Struct({
           id: S.String,
           sessionID: S.String,
-          time: __S(416, __c26, 0),
+          time: __S(832, __c26, 0),
           type: S.String,
-          payload: __S(2532, __c158, 4),
+          payload: __S(5060, __c158, 4),
           delivery: S.String,
         }),
       ).annotate({ identifier: "SessionInboxUser" });
@@ -8732,9 +8776,9 @@ function __c158(j: number): any {
           sessionID: S.String.pipe(T.Label()),
           id: S.optional(S.NullOr(S.String)),
           text: S.String,
-          files: S.optional(__S(2452, __c153, 4)),
-          agents: S.optional(__S(2450, __c153, 2)),
-          skills: S.optional(__S(2454, __c153, 6)),
+          files: S.optional(__S(4900, __c153, 4)),
+          agents: S.optional(__S(4898, __c153, 2)),
+          skills: S.optional(__S(4902, __c153, 6)),
           metadata: S.optional(S.Unknown),
           delivery: S.optional(S.NullOr(S.String)),
           resume: S.optional(S.NullOr(S.Boolean)),
@@ -8743,7 +8787,7 @@ function __c158(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2533, __c158, 5),
+          data: __S(5061, __c158, 5),
         }),
       ).annotate({ identifier: "SessionPromptResponse" });
   }
@@ -8763,7 +8807,7 @@ function __c159(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(800, __c50, 0),
+          data: __S(1600, __c50, 0),
         }),
       ).annotate({ identifier: "SessionRevertStageResponse" });
   }
