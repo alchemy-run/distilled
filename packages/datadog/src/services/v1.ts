@@ -5778,7 +5778,7 @@ export interface MonitorFormulaAndFunctionDataQualityQueryDefinition {
 }
 /** Monitor configuration options for data jobs queries. */
 export interface MonitorFormulaAndFunctionDataJobsMonitorOptions {
-  /** Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failed_runs` monitors with the `aastra` query dialect. It requires a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. */
+  /** Deprecated compatibility option retained for existing configurations. Has no effect without organization-level enablement; contact Datadog Support before new use. Preserve existing values until a coordinated migration is available. Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failed_runs` monitors with the `aastra` query dialect. It requires a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. */
   alert_on_every_failure?: boolean | undefined;
 }
 /** A formula and functions data jobs query. */
@@ -7839,6 +7839,7 @@ export type SyntheticsStepType =
   | "assertPageContains"
   | "assertPageLacks"
   | "assertRequests"
+  | "assertVideoPlaying"
   | "click"
   | "drag"
   | "drop"
