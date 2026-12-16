@@ -4640,6 +4640,7 @@ export interface HogQLFilters {
   interval?: IntervalType | (string & {}) | null | undefined;
   properties?: HogQLFiltersPropertiesList | null | undefined;
 }
+export type HogQLQueryResponseColumnDescriptionsList = Array<string | null>;
 export type HogQLQueryResponseColumnFormatsList = Array<string | null>;
 export type HogQLQueryResponseColumnsList = Array<unknown>;
 export type HogQLQueryResponseExplainList = Array<string>;
@@ -4735,6 +4736,8 @@ export type HogQLQueryResponseWarningsList = Array<HogQLQueryResponseWarningsIte
 export interface HogQLQueryResponse {
   /** Executed ClickHouse query */
   clickhouse?: string | null | undefined;
+  /** Descriptions of returned columns, aligned with columns. Set for columns read straight from a data warehouse table or view column that has a description; null for the other columns. Not set when no column has one. */
+  column_descriptions?: HogQLQueryResponseColumnDescriptionsList | null | undefined;
   /** Display formats for directly selected virtual properties, aligned with columns. */
   column_formats?: HogQLQueryResponseColumnFormatsList | null | undefined;
   /** Returned columns */
@@ -13643,6 +13646,7 @@ export interface Response2 {
   /** Warnings about data warehouse sources referenced by the query whose latest sync failed, is paused, hit a billing limit, or is otherwise stale. Results may not reflect current source data. Accumulated across every HogQL execution that contributes to this response -- so insights backed by warehouse tables (Trends, Funnels, etc.) receive the same warnings as raw HogQL queries. Also carries access control warnings when a system-table query filters out objects the user can't access, and a breakdown warning when the query ran without its requested breakdown. */
   warnings?: Response2WarningsList | null | undefined;
 }
+export type Response3ColumnDescriptionsList = Array<string | null>;
 export type Response3ColumnFormatsList = Array<string | null>;
 export type Response3ColumnsList = Array<unknown>;
 export type Response3ExplainList = Array<string>;
@@ -13656,6 +13660,8 @@ export type Response3WarningsList = Array<Response3WarningsItem>;
 export interface Response3 {
   /** Executed ClickHouse query */
   clickhouse?: string | null | undefined;
+  /** Descriptions of returned columns, aligned with columns. Set for columns read straight from a data warehouse table or view column that has a description; null for the other columns. Not set when no column has one. */
+  column_descriptions?: Response3ColumnDescriptionsList | null | undefined;
   /** Display formats for directly selected virtual properties, aligned with columns. */
   column_formats?: Response3ColumnFormatsList | null | undefined;
   /** Returned columns */
@@ -15541,6 +15547,7 @@ export interface QueryResponseAlternative7 {
   results?: unknown | undefined;
   stdout?: string | null | undefined;
 }
+export type QueryResponseAlternative8ColumnDescriptionsList = Array<string | null>;
 export type QueryResponseAlternative8ColumnFormatsList = Array<string | null>;
 export type QueryResponseAlternative8ColumnsList = Array<unknown>;
 export type QueryResponseAlternative8ExplainList = Array<string>;
@@ -15556,6 +15563,8 @@ export type QueryResponseAlternative8WarningsList = Array<QueryResponseAlternati
 export interface QueryResponseAlternative8 {
   /** Executed ClickHouse query */
   clickhouse?: string | null | undefined;
+  /** Descriptions of returned columns, aligned with columns. Set for columns read straight from a data warehouse table or view column that has a description; null for the other columns. Not set when no column has one. */
+  column_descriptions?: QueryResponseAlternative8ColumnDescriptionsList | null | undefined;
   /** Display formats for directly selected virtual properties, aligned with columns. */
   column_formats?: QueryResponseAlternative8ColumnFormatsList | null | undefined;
   /** Returned columns */
@@ -16935,6 +16944,7 @@ export interface QueryResponseAlternative42 {
   /** Warnings about data warehouse sources referenced by the query whose latest sync failed, is paused, hit a billing limit, or is otherwise stale. Results may not reflect current source data. Accumulated across every HogQL execution that contributes to this response -- so insights backed by warehouse tables (Trends, Funnels, etc.) receive the same warnings as raw HogQL queries. Also carries access control warnings when a system-table query filters out objects the user can't access, and a breakdown warning when the query ran without its requested breakdown. */
   warnings?: QueryResponseAlternative42WarningsList | null | undefined;
 }
+export type QueryResponseAlternative43ColumnDescriptionsList = Array<string | null>;
 export type QueryResponseAlternative43ColumnFormatsList = Array<string | null>;
 export type QueryResponseAlternative43ColumnsList = Array<unknown>;
 export type QueryResponseAlternative43ExplainList = Array<string>;
@@ -16951,6 +16961,8 @@ export type QueryResponseAlternative43WarningsList = Array<QueryResponseAlternat
 export interface QueryResponseAlternative43 {
   /** Executed ClickHouse query */
   clickhouse?: string | null | undefined;
+  /** Descriptions of returned columns, aligned with columns. Set for columns read straight from a data warehouse table or view column that has a description; null for the other columns. Not set when no column has one. */
+  column_descriptions?: QueryResponseAlternative43ColumnDescriptionsList | null | undefined;
   /** Display formats for directly selected virtual properties, aligned with columns. */
   column_formats?: QueryResponseAlternative43ColumnFormatsList | null | undefined;
   /** Returned columns */

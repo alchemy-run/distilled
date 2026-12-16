@@ -1237,6 +1237,15 @@ export type SignalScoutConfigWriteScopesList = Array<string>;
 export type SignalScoutConfigReportActionsList = Array<string>;
 /** * `day` - Day * `week` - Week * `month` - Month */
 export type CalendarUnitEnum = "day" | "week" | "month";
+/** Read-only spend in each rolling spend limit window. Private trial runs are left out, as they are from the limits. */
+export interface ScoutSpendByWindow {
+  /** Spend in the last 24 hours, in USD. */
+  day: number;
+  /** Spend in the last 7 days, in USD. */
+  week: number;
+  /** Spend in the last 30 days, in USD. */
+  month: number;
+}
 /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
 export type SignalScoutConfigAllowedMcpToolsList = Array<string>;
 export type ScoutPrecheckQuerySourceEnum = "config" | "skill_default" | "off";
@@ -1325,6 +1334,8 @@ export interface SignalScoutConfig {
   spend_limit_reached: boolean;
   /** The earliest time this scout's spend in its window drops below its limit if it spends nothing more, so runs can start again. An estimate, because a run in progress can still add cost. Null when the scout is under its limit, has none, or spend limits are not available on this project. */
   spend_limit_resumes_at: string | null;
+  /** What this scout spent in each spend limit window, in USD, whether or not it has a limit. Null when spend limits are not available on this project. */
+  spend_by_window_usd: ScoutSpendByWindow | null;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked: boolean;
   /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
@@ -3522,7 +3533,7 @@ export const createVisionScannersScout: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(548, __c17, 4) as any as S.Schema<CreateVisionScannersScoutRequest>,
-  output: __S(558, __c17, 14) as any as S.Schema<ScannerScoutCreateResponse>,
+  output: __S(559, __c17, 15) as any as S.Schema<ScannerScoutCreateResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5102,13 +5113,21 @@ function __c17(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
+          day: S.Number,
+          week: S.Number,
+          month: S.Number,
+        }),
+      ).annotate({ identifier: "ScoutSpendByWindow" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
           flag_key: S.String,
           variant: S.String,
         }),
       ).annotate({ identifier: "ScoutExperimentArm" });
-    case 12:
-      return S.Array(__S(555, __c17, 11));
     case 13:
+      return S.Array(__S(556, __c17, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -5147,6 +5166,7 @@ function __c17(j: number): any {
           spend_in_window_usd: S.NullOr(S.Number),
           spend_limit_reached: S.Boolean,
           spend_limit_resumes_at: S.NullOr(S.String),
+          spend_by_window_usd: S.NullOr(__S(555, __c17, 11)),
           lifecycle_locked: S.Boolean,
           allowed_mcp_tools: S.NullOr(__S(1376, __c43, 0)),
           tool_preset: S.NullOr(S.String),
@@ -5155,7 +5175,7 @@ function __c17(j: number): any {
           precheck_needs_author: S.Boolean,
           effective_precheck_query: S.NullOr(S.String),
           precheck_query_source: S.String,
-          experiment_arms: __S(556, __c17, 12),
+          experiment_arms: __S(557, __c17, 13),
           last_precheck_at: S.NullOr(S.String),
           last_precheck_outcome: S.NullOr(S.String),
           last_precheck_row_count: S.NullOr(S.Number),
@@ -5171,11 +5191,11 @@ function __c17(j: number): any {
           updated_at: S.String,
         }),
       ).annotate({ identifier: "SignalScoutConfig" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           created: S.Boolean,
-          config: __S(557, __c17, 13),
+          config: __S(558, __c17, 14),
         }),
       ).annotate({ identifier: "ScannerScoutCreateResponse" });
   }
