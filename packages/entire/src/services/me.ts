@@ -327,7 +327,7 @@ export interface GetUserChatTurnRequest {
   /** The turn's ULID. */
   turn_id: string;
 }
-/** pending while the reply is generated; succeeded with a reply; failed with an error_code. */
+/** pending while the reply is awaited; succeeded with a reply; failed with an error_code. */
 export type UserChatTurnWireStatus = "pending" | "succeeded" | "failed";
 export interface UserChatTurnWire {
   /** A URL to the JSON Schema for this object. */
@@ -338,15 +338,15 @@ export interface UserChatTurnWire {
   completed_at?: string | undefined;
   /** When the account sent the prompt. */
   created_at: string;
-  /** Why no reply was produced: model_error, usage_cap, empty_reply or interrupted. Present when status is failed. */
+  /** Why no reply was produced: model_error, empty_reply, sandbox_expired, sandbox_start_failed, session_stopped or interrupted. Only interrupted turns may resume with the same Idempotency-Key. Dismiss an expired workspace before requesting a fresh one. */
   error_code?: string | undefined;
   /** The turn's ULID. */
   id: string;
   /** What the account sent. */
   prompt: string;
-  /** The model's reply as plain text. Present when status is succeeded. */
+  /** The agent's reply as plain text. Present when status is succeeded. */
   reply?: string | undefined;
-  /** pending while the reply is generated; succeeded with a reply; failed with an error_code. */
+  /** pending while the reply is awaited; succeeded with a reply; failed with an error_code. */
   status: UserChatTurnWireStatus;
 }
 export interface ListDispatchSetupRunsRequest {
@@ -582,6 +582,8 @@ export interface MeTrailPerson {
 export type MeProjectTrailAssigneeProfilesList = Array<MeTrailPerson>;
 export type MeProjectTrailAssigneesList = Array<string>;
 export interface MeProjectTrailCapabilities {
+  /** Whether the caller may open or close this Trail by setting status: can_edit and no linked Changes, including Changes the caller cannot see. */
+  can_change_status: boolean;
   can_edit: boolean;
   can_manage_scope: boolean;
 }
@@ -642,9 +644,10 @@ export interface MeProjectTrailChange {
   title: string;
   updated_at: string;
 }
-/** Readable, enabled, processing-local Changes: readiness for building Trails; stored merged or closed summaries for complete Trails. Empty otherwise or if meta.partial includes change_readiness_unavailable. */
+/** Readable, enabled, processing-local Changes: readiness for building Trails; stored summaries for complete and closed Trails. Empty otherwise or if meta.partial includes change_readiness_unavailable. */
 export type MeProjectTrailChangesList = Array<MeProjectTrailChange>;
 export type MeProjectTrailMetadataMap = { [key: string]: unknown | undefined };
+/** Derived lifecycle, as on project Trail responses: from visible Changes, otherwise closed for a dismissed plan and planning for an open one. */
 export type MeProjectTrailPhase = "planning" | "building" | "complete" | "closed";
 export type MeProjectTrailPriority = "urgent" | "high" | "medium" | "low" | "none";
 export type MeTrailProjectProvider = "github" | "entire";
@@ -673,7 +676,7 @@ export interface MeProjectTrail {
   /** Legacy alias for intent */
   body: string;
   capabilities: MeProjectTrailCapabilities;
-  /** Readable, enabled, processing-local Changes: readiness for building Trails; stored merged or closed summaries for complete Trails. Empty otherwise or if meta.partial includes change_readiness_unavailable. */
+  /** Readable, enabled, processing-local Changes: readiness for building Trails; stored summaries for complete and closed Trails. Empty otherwise or if meta.partial includes change_readiness_unavailable. */
   changes: MeProjectTrailChangesList | null;
   closed_at: string | null;
   created_at: string;
@@ -687,10 +690,12 @@ export interface MeProjectTrail {
   metadata: MeProjectTrailMetadataMap;
   metadata_updated_at: string;
   number: number;
+  /** Derived lifecycle, as on project Trail responses: from visible Changes, otherwise closed for a dismissed plan and planning for an open one. */
   phase: MeProjectTrailPhase;
   priority: MeProjectTrailPriority;
   project: MeTrailProject;
   repository_ids: MeProjectTrailRepositoryIdsList | null;
+  /** Stored plan status; only decides phase while the Trail has no Changes, where closed means the plan was dismissed. */
   status: string;
   title: string;
   type: MeProjectTrailType;
@@ -792,7 +797,7 @@ export interface UserChatListOutputBody {
   turns: UserChatListOutputBodyTurnsList | null;
 }
 export interface SendUserChatTurnRequest {
-  /** Required. Reuse it, with the same prompt, to retry a send: the retry returns the turn the first attempt started and starts no other. The same key with a different prompt returns 409. Scoped to the account; it does not expire. */
+  /** Required. Reuse it, with the same prompt, to retry a send: the retry returns the turn the first attempt started and starts no other. If that turn was interrupted and is still the session's newest, the retry answers it again. The same key with a different prompt returns 409. Scoped to the account; it does not expire. */
   idempotencyKey?: string | undefined;
   /** The message, at most 8000 characters. */
   prompt: string;
@@ -1086,7 +1091,7 @@ export const listMySessions: API.OperationMethod<
 }));
 
 export type ListUserChatTurnsError = EntireOpError;
-/** The account's chat turns The signed-in account's private chat, newest turn first. Each turn is a prompt and, once generated, the model's reply. A turn still pending well past its generation timeout reads as failed with error_code interrupted. Only accounts the chat is enabled for can see these routes; for anyone else they are not found. */
+/** The account's chat turns The signed-in account's private chat, newest turn first. Each turn is a prompt and, once answered, the agent's reply. A turn still pending well past the time an answer can take reads as failed with error_code interrupted; retrying its send with the same Idempotency-Key answers it again. Only accounts the chat is enabled for can see these routes; for anyone else they are not found. */
 export const listUserChatTurns: API.PaginatedOperationMethod<
   ListUserChatTurnsRequest,
   UserChatListOutputBody,
@@ -1114,7 +1119,7 @@ export const listUserChatTurns: API.PaginatedOperationMethod<
 ) as any;
 
 export type SendUserChatTurnError = EntireOpError;
-/** Send a chat message Sends a message to the signed-in account's private chat and returns 202 with the pending turn; the reply is generated and stored even if the client disconnects. Idempotency-Key is required: a retry with the same key and prompt returns the turn the first send started, with Idempotency-Replayed: true. One turn is pending at a time (409 while a reply is generated). The account pays for each reply: when billing says it cannot pay, a new message is refused with 403 and a billing_ code naming the reason (a retry of an earlier send still returns its turn), and when that cannot be checked, with 503. The reply comes from one model with no tools: no repository, file, network or account access. */
+/** Send a chat message Sends a message to the signed-in account's private chat and returns 202 with the pending turn; the reply is stored even if the client disconnects. The chat is a durable session like any other: an agent answers each message in one conversation it keeps, so it remembers the earlier ones. Idempotency-Key is required: a retry with the same key and prompt returns the turn the first send started, with Idempotency-Replayed: true; if that turn was interrupted and is still the newest, the retry also answers it again. One turn is pending at a time (409 while a reply is pending). The account pays for each reply: when billing says it cannot pay, a new message is refused with 403 and a billing_ code naming the reason (a retry of an earlier send still returns its turn), and when that cannot be checked, or the agent cannot answer now, with 503. The agent has no tools: no repository, file, network or account access. */
 export const sendUserChatTurn: API.OperationMethod<
   SendUserChatTurnRequest,
   UserChatTurnWire,
@@ -1368,6 +1373,7 @@ function __c5(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
+          can_change_status: S.Boolean,
           can_edit: S.Boolean,
           can_manage_scope: S.Boolean,
         }),
