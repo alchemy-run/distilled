@@ -781,9 +781,9 @@ export interface ManagedAppsSetupVirtualMachineV1Request {
   virtualMachineId: string;
   /** Data center to create the virtual machine in */
   data_center_id: number;
-  /** Catalog app to deploy once the virtual machine is running */
-  catalog_application_id: number;
-  /** .env of the app, one KEY=value per line. A setting the catalog generates, such as an access key or the time zone, gets a value when it is left out; a required setting without a value, or a hidden secret copied from Get application settings, is refused. For n8n, N8N_INSTANCE_OWNER_EMAIL and N8N_INSTANCE_OWNER_PASSWORD create the owner account: the password is stored only as a hash, and both settings are removed once the app runs */
+  /** Catalog app to deploy once the virtual machine is running. Leave it out for a virtual machine running Debian 13 with Docker and no app; a catalog app can be deployed onto it later */
+  catalog_application_id?: number | undefined;
+  /** .env of the app, one KEY=value per line. A setting the catalog generates, such as an access key or the time zone, gets a value when it is left out; a required setting without a value, or a hidden secret copied from Get application settings, is refused. For n8n, N8N_INSTANCE_OWNER_EMAIL and N8N_INSTANCE_OWNER_PASSWORD create the owner account: the password is stored only as a hash, and both settings are removed once the app runs. Only with catalog_application_id */
   environment?: string | null | undefined;
 }
 export interface ManagedAppsTakeVirtualMachineSnapshotV1Request {
@@ -1538,7 +1538,7 @@ export type ManagedAppsSetupVirtualMachineV1Error =
   | NotFound
   | UnprocessableEntity
   | HostingerOpError;
-/** Setup virtual machine Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app. The virtual machine is created first and the app is deployed once it is running; settings the catalog generates are filled in, and the time zone comes from the data center. Returns the create action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs as a second action after it, listed in the virtual machine's actions. */
+/** Setup virtual machine Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center. With a catalog app, the app is deployed once the virtual machine is running, settings the catalog generates are filled in, and the time zone comes from the data center. Leave `catalog_application_id` out to get a virtual machine running Debian 13 with Docker and no app, to use over SSH; `environment` is refused without it. A catalog app can be deployed onto it later. Returns the create action. Follow it with its ID until it reaches `success` or `error`; when an app is given, the app deploy runs as a second action after it, listed in the virtual machine's actions. */
 export const managedAppsSetupVirtualMachineV1: API.OperationMethod<
   ManagedAppsSetupVirtualMachineV1Request,
   ManagedAppsV1ActionActionResource,
@@ -2758,7 +2758,7 @@ function __c34(j: number): any {
         S.Struct({
           virtualMachineId: S.String.pipe(T.Label()),
           data_center_id: S.Number,
-          catalog_application_id: S.Number,
+          catalog_application_id: S.optional(S.Number),
           environment: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
