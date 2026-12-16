@@ -117,35 +117,6 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface TranslatedString {
-  /** The UTF-8 encoded translated string. */
-  value?: string | undefined;
-  /** Represents the BCP 47 language tag. Example values are "en-US", "en-GB", "de", or "de-AT". */
-  language?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#translatedString"`. */
-  kind?: string | undefined;
-}
-export type TranslatedStringList = Array<TranslatedString>;
-export interface LocalizedString {
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#localizedString"`. */
-  kind?: string | undefined;
-  /** Contains the string to be displayed if no appropriate translation is available. */
-  defaultValue?: TranslatedString | undefined;
-  /** Contains the translations for the string. */
-  translatedValues?: TranslatedStringList | undefined;
-}
-export interface DateTime {
-  /** An ISO 8601 extended format date/time. Offset may or may not be required (refer to the parent field's documentation). Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the date/time is intended for a physical location in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. `1985-04-12T19:20:50.52` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985 with no offset information. Providing an offset makes this an absolute instant in time around the world. The date/time will be adjusted based on the user's time zone. For example, a time of `2018-06-19T18:30:00-04:00` will be 18:30:00 for a user in New York and 15:30:00 for a user in Los Angeles. Omitting the offset makes this a local date/time, representing several instants in time around the world. The date/time will always be in the user's current time zone. For example, a time of `2018-06-19T18:30:00` will be 18:30:00 for a user in New York and also 18:30:00 for a user in Los Angeles. This is useful when the same local date/time should apply to many physical locations across several time zones. */
-  date?: string | undefined;
-}
-export interface TimeInterval {
-  /** Start time of the interval. Offset is not required. If an offset is provided and `end` time is set, `end` must also include an offset. */
-  start?: DateTime | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#timeInterval"`. */
-  kind?: string | undefined;
-  /** End time of the interval. Offset is not required. If an offset is provided and `start` time is set, `start` must also include an offset. */
-  end?: DateTime | undefined;
-}
 export type MessageMessageTypeEnum =
   | "MESSAGE_TYPE_UNSPECIFIED"
   | "TEXT"
@@ -153,24 +124,53 @@ export type MessageMessageTypeEnum =
   | "EXPIRATION_NOTIFICATION"
   | "expirationNotification"
   | "TEXT_AND_NOTIFY";
+export interface DateTime {
+  /** An ISO 8601 extended format date/time. Offset may or may not be required (refer to the parent field's documentation). Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the date/time is intended for a physical location in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. `1985-04-12T19:20:50.52` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985 with no offset information. Providing an offset makes this an absolute instant in time around the world. The date/time will be adjusted based on the user's time zone. For example, a time of `2018-06-19T18:30:00-04:00` will be 18:30:00 for a user in New York and 15:30:00 for a user in Los Angeles. Omitting the offset makes this a local date/time, representing several instants in time around the world. The date/time will always be in the user's current time zone. For example, a time of `2018-06-19T18:30:00` will be 18:30:00 for a user in New York and also 18:30:00 for a user in Los Angeles. This is useful when the same local date/time should apply to many physical locations across several time zones. */
+  date?: string | undefined;
+}
+export interface TimeInterval {
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#timeInterval"`. */
+  kind?: string | undefined;
+  /** Start time of the interval. Offset is not required. If an offset is provided and `end` time is set, `end` must also include an offset. */
+  start?: DateTime | undefined;
+  /** End time of the interval. Offset is not required. If an offset is provided and `start` time is set, `start` must also include an offset. */
+  end?: DateTime | undefined;
+}
+export interface TranslatedString {
+  /** The UTF-8 encoded translated string. */
+  value?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#translatedString"`. */
+  kind?: string | undefined;
+  /** Represents the BCP 47 language tag. Example values are "en-US", "en-GB", "de", or "de-AT". */
+  language?: string | undefined;
+}
+export type TranslatedStringList = Array<TranslatedString>;
+export interface LocalizedString {
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#localizedString"`. */
+  kind?: string | undefined;
+  /** Contains the translations for the string. */
+  translatedValues?: TranslatedStringList | undefined;
+  /** Contains the string to be displayed if no appropriate translation is available. */
+  defaultValue?: TranslatedString | undefined;
+}
 /** A message that will be displayed with a Valuable */
 export interface Message {
-  /** Translated strings for the message header. */
-  localizedHeader?: LocalizedString | undefined;
-  /** The ID associated with a message. This field is here to enable ease of management of messages. Notice ID values could possibly duplicate across multiple messages in the same class/instance, and care must be taken to select a reasonable ID for each message. */
-  id?: string | undefined;
-  /** The period of time that the message will be displayed to users. You can define both a `startTime` and `endTime` for each message. A message is displayed immediately after a Wallet Object is inserted unless a `startTime` is set. The message will appear in a list of messages indefinitely if `endTime` is not provided. */
-  displayInterval?: TimeInterval | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#walletObjectMessage"`. */
-  kind?: string | undefined;
   /** The message type. */
   messageType?: MessageMessageTypeEnum | (string & {}) | undefined;
-  /** Translated strings for the message body. */
-  localizedBody?: LocalizedString | undefined;
+  /** The period of time that the message will be displayed to users. You can define both a `startTime` and `endTime` for each message. A message is displayed immediately after a Wallet Object is inserted unless a `startTime` is set. The message will appear in a list of messages indefinitely if `endTime` is not provided. */
+  displayInterval?: TimeInterval | undefined;
   /** The message header. */
   header?: string | undefined;
+  /** Translated strings for the message body. */
+  localizedBody?: LocalizedString | undefined;
+  /** The ID associated with a message. This field is here to enable ease of management of messages. Notice ID values could possibly duplicate across multiple messages in the same class/instance, and care must be taken to select a reasonable ID for each message. */
+  id?: string | undefined;
   /** The message body. */
   body?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#walletObjectMessage"`. */
+  kind?: string | undefined;
+  /** Translated strings for the message header. */
+  localizedHeader?: LocalizedString | undefined;
 }
 /** Resource used when the AddMessage endpoints are called. */
 export interface AddMessageRequest {
@@ -182,199 +182,46 @@ export interface AddmessageEventticketclassRequest extends AddMessageRequest {
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
-export type EventDateTimeDoorsOpenLabelEnum =
-  | "DOORS_OPEN_LABEL_UNSPECIFIED"
-  | "DOORS_OPEN"
-  | "doorsOpen"
-  | "GATES_OPEN"
-  | "gatesOpen";
-export interface EventDateTime {
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#eventDateTime"`. */
-  kind?: string | undefined;
-  /** The label to use for the doors open value (`doorsOpen`) on the card detail view. Each available option maps to a set of localized strings, so that translations are shown to the user based on their locale. Both `doorsOpenLabel` and `customDoorsOpenLabel` may not be set. If neither is set, the label will default to "Doors Open", localized. If the doors open field is unset, this label will not be used. */
-  doorsOpenLabel?: EventDateTimeDoorsOpenLabelEnum | (string & {}) | undefined;
-  /** The date/time when the event ends. If the event spans multiple days, it should be the end date/time on the last day. This is an ISO 8601 extended format date/time, with or without an offset. Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the event were in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. `1985-04-12T19:20:50.52` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985 with no offset information. The portion of the date/time without the offset is considered the "local date/time". This should be the local date/time at the venue. For example, if the event occurs at the 20th hour of June 5th, 2018 at the venue, the local date/time portion should be `2018-06-05T20:00:00`. If the local date/time at the venue is 4 hours before UTC, an offset of `-04:00` may be appended. Without offset information, some rich features may not be available. */
-  end?: string | undefined;
-  /** The date/time when the event starts. If the event spans multiple days, it should be the start date/time on the first day. This is an ISO 8601 extended format date/time, with or without an offset. Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the event were in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. `1985-04-12T19:20:50.52` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985 with no offset information. The portion of the date/time without the offset is considered the "local date/time". This should be the local date/time at the venue. For example, if the event occurs at the 20th hour of June 5th, 2018 at the venue, the local date/time portion should be `2018-06-05T20:00:00`. If the local date/time at the venue is 4 hours before UTC, an offset of `-04:00` may be appended. Without offset information, some rich features may not be available. */
-  start?: string | undefined;
-  /** The date/time when the doors open at the venue. This is an ISO 8601 extended format date/time, with or without an offset. Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the event were in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. `1985-04-12T19:20:50.52` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985 with no offset information. The portion of the date/time without the offset is considered the "local date/time". This should be the local date/time at the venue. For example, if the event occurs at the 20th hour of June 5th, 2018 at the venue, the local date/time portion should be `2018-06-05T20:00:00`. If the local date/time at the venue is 4 hours before UTC, an offset of `-04:00` may be appended. Without offset information, some rich features may not be available. */
-  doorsOpen?: string | undefined;
-  /** A custom label to use for the doors open value (`doorsOpen`) on the card detail view. This should only be used if the default "Doors Open" label or one of the `doorsOpenLabel` options is not sufficient. Both `doorsOpenLabel` and `customDoorsOpenLabel` may not be set. If neither is set, the label will default to "Doors Open", localized. If the doors open field is unset, this label will not be used. */
-  customDoorsOpenLabel?: LocalizedString | undefined;
-}
-export type MessageList = Array<Message>;
-export interface ImageUri {
-  /** Translated strings for the description, which are unused and retained only for backward compatibility. */
-  localizedDescription?: LocalizedString | undefined;
-  /** Additional information about the image, which is unused and retained only for backward compatibility. */
-  description?: string | undefined;
-  /** The location of the image. URIs must have a scheme. */
-  uri?: string | undefined;
-}
-/** Wrapping type for Google hosted images. */
-export interface Image {
-  /** An ID for an already uploaded private image. Either this or source_uri should be set. Requests setting both or neither will be rejected. Please contact support to use private images. */
-  privateImageId?: string | undefined;
-  /** A URI for the image. Either this or private_image_id should be set. Requests setting both or neither will be rejected. */
-  sourceUri?: ImageUri | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#image"`. */
-  kind?: string | undefined;
-  /** Description of the image used for accessibility. */
-  contentDescription?: LocalizedString | undefined;
-}
-export interface Uri {
-  /** The URI's title appearing in the app as text. Recommended maximum is 20 characters to ensure full string is displayed on smaller screens. Note that in some contexts this text is not used, such as when `description` is part of an image. */
-  description?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#uri"`. */
-  kind?: string | undefined;
-  /** The location of a web page, image, or other resource. URIs in the `LinksModuleData` module can have different prefixes indicating the type of URI (a link to a web page, a link to a map, a telephone number, or an email address). URIs must have a scheme. */
-  uri?: string | undefined;
-  /** Translated strings for the description. Recommended maximum is 20 characters to ensure full string is displayed on smaller screens. */
-  localizedDescription?: LocalizedString | undefined;
-  /** The ID associated with a uri. This field is here to enable ease of management of uris. */
-  id?: string | undefined;
-}
-export interface AppLinkDataAppLinkInfoAppTarget {
-  /** Package name for AppTarget. For example: com.google.android.gm */
-  packageName?: string | undefined;
-  /** URI for AppTarget. The description on the URI must be set. Prefer setting package field instead, if this target is defined for your application. */
-  targetUri?: Uri | undefined;
-}
-export interface AppLinkDataAppLinkInfo {
-  /** Deprecated. Image isn't supported in the app link module. */
-  appLogoImage?: Image | undefined;
-  /** Target to follow when opening the app link on clients. It will be used by partners to open their app or webpage. */
-  appTarget?: AppLinkDataAppLinkInfoAppTarget | undefined;
-  /** Deprecated. Title isn't supported in the app link module. */
-  title?: LocalizedString | undefined;
-  /** Deprecated. Description isn't supported in the app link module. */
-  description?: LocalizedString | undefined;
-}
-export interface AppLinkData {
-  /** Optional information about the partner app link. */
-  androidAppLinkInfo?: AppLinkDataAppLinkInfo | undefined;
-  /** Deprecated. Links to open iOS apps are not supported. */
-  iosAppLinkInfo?: AppLinkDataAppLinkInfo | undefined;
-  /** Optional information about the partner web link. */
-  webAppLinkInfo?: AppLinkDataAppLinkInfo | undefined;
-  /** Optional display text for the app link button. Character limit is 30. */
-  displayText?: LocalizedString | undefined;
-}
-export interface CallbackOptions {
-  /** The HTTPS url configured by the merchant. The URL should be hosted on HTTPS and robots.txt should allow the URL path to be accessible by UserAgent:Googlebot. */
-  url?: string | undefined;
-  /** URL for the merchant endpoint that would be called to request updates. The URL should be hosted on HTTPS and robots.txt should allow the URL path to be accessible by UserAgent:Googlebot. Deprecated. */
-  updateRequestUrl?: string | undefined;
-}
-export interface Review {
-  comments?: string | undefined;
-}
-/** Data for Text module. All fields are optional. Header will be displayed if available, different types of bodies will be concatenated if they are defined. */
-export interface TextModuleData {
-  /** The body of the Text Module, which is defined as an uninterrupted string. Recommended maximum length is 500 characters to ensure full string is displayed on smaller screens. */
-  body?: string | undefined;
-  /** The header of the Text Module. Recommended maximum length is 35 characters to ensure full string is displayed on smaller screens. */
-  header?: string | undefined;
-  /** Translated strings for the body. Recommended maximum length is 500 characters to ensure full string is displayed on smaller screens. */
-  localizedBody?: LocalizedString | undefined;
-  /** The ID associated with a text module. This field is here to enable ease of management of text modules and referencing them in template overrides. The ID should only include alphanumeric characters, '_', or '-'. It can not include dots, as dots are used to separate fields within FieldReference.fieldPaths in template overrides. */
-  id?: string | undefined;
-  /** Translated strings for the header. Recommended maximum length is 35 characters to ensure full string is displayed on smaller screens. */
-  localizedHeader?: LocalizedString | undefined;
-}
-export type TextModuleDataList = Array<TextModuleData>;
-export type EventTicketClassSectionLabelEnum =
-  | "SECTION_LABEL_UNSPECIFIED"
-  | "SECTION"
-  | "section"
-  | "THEATER"
-  | "theater";
-export type StringList = Array<string>;
 /** Constraints that all must be met for the module to be shown. */
 export interface ModuleViewConstraints {
   /** The period of time that the module will be displayed to users. Can define both a `startTime` and `endTime`. The module is displayed immediately after insertion unless a `startTime` is set. The module is displayed indefinitely if `endTime` is not set. */
   displayInterval?: TimeInterval | undefined;
 }
+export interface ImageUri {
+  /** Additional information about the image, which is unused and retained only for backward compatibility. */
+  description?: string | undefined;
+  /** Translated strings for the description, which are unused and retained only for backward compatibility. */
+  localizedDescription?: LocalizedString | undefined;
+  /** The location of the image. URIs must have a scheme. */
+  uri?: string | undefined;
+}
+/** Wrapping type for Google hosted images. */
+export interface Image {
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#image"`. */
+  kind?: string | undefined;
+  /** An ID for an already uploaded private image. Either this or source_uri should be set. Requests setting both or neither will be rejected. Please contact support to use private images. */
+  privateImageId?: string | undefined;
+  /** Description of the image used for accessibility. */
+  contentDescription?: LocalizedString | undefined;
+  /** A URI for the image. Either this or private_image_id should be set. Requests setting both or neither will be rejected. */
+  sourceUri?: ImageUri | undefined;
+}
 /** Data for Value Added module. Required fields are header and uri. */
 export interface ValueAddedModuleData {
-  /** Image to be displayed on the module. Recommended image ratio is 1:1. Images will be resized to fit this ratio. */
-  image?: Image | undefined;
-  /** The index for sorting the modules. Modules with a lower sort index are shown before modules with a higher sort index. If unspecified, the sort index is assumed to be INT_MAX. For two modules with the same index, the sorting behavior is undefined. */
-  sortIndex?: number | undefined;
   /** Constraints that all must be met for the module to be shown. */
   viewConstraints?: ModuleViewConstraints | undefined;
-  /** URI that the module leads to on click. This can be a web link or a deep link as mentioned in https://developer.android.com/training/app-links/deep-linking. */
-  uri?: string | undefined;
+  /** The index for sorting the modules. Modules with a lower sort index are shown before modules with a higher sort index. If unspecified, the sort index is assumed to be INT_MAX. For two modules with the same index, the sorting behavior is undefined. */
+  sortIndex?: number | undefined;
+  /** Image to be displayed on the module. Recommended image ratio is 1:1. Images will be resized to fit this ratio. */
+  image?: Image | undefined;
   /** Header to be displayed on the module. Character limit is 60 and longer strings will be truncated. */
   header?: LocalizedString | undefined;
   /** Body to be displayed on the module. Character limit is 50 and longer strings will be truncated. */
   body?: LocalizedString | undefined;
+  /** URI that the module leads to on click. This can be a web link or a deep link as mentioned in https://developer.android.com/training/app-links/deep-linking. */
+  uri?: string | undefined;
 }
 export type ValueAddedModuleDataList = Array<ValueAddedModuleData>;
-/** Locations of interest for this class or object. Currently, this location is used for geofenced notifications. When a user is within a set radius of this lat/long, and dwells there, Google will trigger a notification. When a user exits this radius, the notification will be hidden. */
-export interface MerchantLocation {
-  /** The latitude specified as any value in the range of -90.0 through +90.0, both inclusive. Values outside these bounds will be rejected. */
-  latitude?: number | undefined;
-  /** The longitude specified in the range -180.0 through +180.0, both inclusive. Values outside these bounds will be rejected. */
-  longitude?: number | undefined;
-}
-export type MerchantLocationList = Array<MerchantLocation>;
-export type EventTicketClassNotifyPreferenceEnum =
-  | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
-  | "NOTIFY_ON_UPDATE";
-export type EventTicketClassGateLabelEnum =
-  | "GATE_LABEL_UNSPECIFIED"
-  | "GATE"
-  | "gate"
-  | "DOOR"
-  | "door"
-  | "ENTRANCE"
-  | "entrance";
-/** A pair of text strings to be displayed in the details view. Note we no longer display LabelValue/LabelValueRow as a table, instead a list of items. */
-export interface LabelValue {
-  /** The label for a specific row and column. Recommended maximum is 15 characters for a two-column layout and 30 characters for a one-column layout. */
-  label?: string | undefined;
-  /** The value for a specific row and column. Recommended maximum is 15 characters for a two-column layout and 30 characters for a one-column layout. */
-  value?: string | undefined;
-  /** Translated strings for the label. Recommended maximum is 15 characters for a two-column layout and 30 characters for a one-column layout. */
-  localizedLabel?: LocalizedString | undefined;
-  /** Translated strings for the value. Recommended maximum is 15 characters for a two-column layout and 30 characters for a one-column layout. */
-  localizedValue?: LocalizedString | undefined;
-}
-export type LabelValueList = Array<LabelValue>;
-export interface LabelValueRow {
-  /** A list of labels and values. These will be displayed in a singular column, one after the other, not in multiple columns, despite the field name. */
-  columns?: LabelValueList | undefined;
-}
-export type LabelValueRowList = Array<LabelValueRow>;
-export interface InfoModuleData {
-  showLastUpdateTime?: boolean | undefined;
-  /** A list of collections of labels and values. These will be displayed one after the other in a singular column. */
-  labelValueRows?: LabelValueRowList | undefined;
-}
-export interface ImageModuleData {
-  /** The ID associated with an image module. This field is here to enable ease of management of image modules. */
-  id?: string | undefined;
-  /** A 100% width image. */
-  mainImage?: Image | undefined;
-}
-export type ImageModuleDataList = Array<ImageModuleData>;
-export type EventTicketClassConfirmationCodeLabelEnum =
-  | "CONFIRMATION_CODE_LABEL_UNSPECIFIED"
-  | "CONFIRMATION_CODE"
-  | "confirmationCode"
-  | "CONFIRMATION_NUMBER"
-  | "confirmationNumber"
-  | "ORDER_NUMBER"
-  | "orderNumber"
-  | "RESERVATION_NUMBER"
-  | "reservationNumber";
-export type EventTicketClassSeatLabelEnum = "SEAT_LABEL_UNSPECIFIED" | "SEAT" | "seat";
-export type EventTicketClassRowLabelEnum = "ROW_LABEL_UNSPECIFIED" | "ROW" | "row";
-export type EventTicketClassViewUnlockRequirementEnum =
-  | "VIEW_UNLOCK_REQUIREMENT_UNSPECIFIED"
-  | "UNLOCK_NOT_REQUIRED"
-  | "UNLOCK_REQUIRED_TO_VIEW";
 export type EventTicketClassReviewStatusEnum =
   | "REVIEW_STATUS_UNSPECIFIED"
   | "UNDER_REVIEW"
@@ -385,12 +232,14 @@ export type EventTicketClassReviewStatusEnum =
   | "rejected"
   | "DRAFT"
   | "draft";
-export type TemplateItemPredefinedItemEnum =
-  | "PREDEFINED_ITEM_UNSPECIFIED"
-  | "FREQUENT_FLYER_PROGRAM_NAME_AND_NUMBER"
-  | "frequentFlyerProgramNameAndNumber"
-  | "FLIGHT_NUMBER_AND_OPERATING_FLIGHT_NUMBER"
-  | "flightNumberAndOperatingFlightNumber";
+export type FirstRowOptionTransitOptionEnum =
+  | "TRANSIT_OPTION_UNSPECIFIED"
+  | "ORIGIN_AND_DESTINATION_NAMES"
+  | "originAndDestinationNames"
+  | "ORIGIN_AND_DESTINATION_CODES"
+  | "originAndDestinationCodes"
+  | "ORIGIN_NAME"
+  | "originName";
 export type FieldReferenceDateFormatEnum =
   | "DATE_FORMAT_UNSPECIFIED"
   | "DATE_TIME"
@@ -418,13 +267,36 @@ export interface FieldSelector {
   /** If more than one reference is supplied, then the first one that references a non-empty field will be displayed. */
   fields?: FieldReferenceList | undefined;
 }
+export interface FirstRowOption {
+  transitOption?: FirstRowOptionTransitOptionEnum | (string & {}) | undefined;
+  /** A reference to the field to be displayed in the first row. */
+  fieldOption?: FieldSelector | undefined;
+}
+export interface ListTemplateOverride {
+  /** Specifies from a predefined set of options or from a reference to the field what will be displayed in the first row. To set this override, set the FirstRowOption.fieldOption to the FieldSelector of your choice. */
+  firstRowOption?: FirstRowOption | undefined;
+  /** An unused/deprecated field. Setting it will have no effect on what the user sees. */
+  thirdRowOption?: FieldSelector | undefined;
+  /** A reference to the field to be displayed in the second row. This option is only displayed if there are not multiple user objects in a group. If there is a group, the second row will always display a field shared by all objects. To set this override, please set secondRowOption to the FieldSelector of you choice. */
+  secondRowOption?: FieldSelector | undefined;
+}
+export type TemplateItemPredefinedItemEnum =
+  | "PREDEFINED_ITEM_UNSPECIFIED"
+  | "FREQUENT_FLYER_PROGRAM_NAME_AND_NUMBER"
+  | "frequentFlyerProgramNameAndNumber"
+  | "FLIGHT_NUMBER_AND_OPERATING_FLIGHT_NUMBER"
+  | "flightNumberAndOperatingFlightNumber";
 export interface TemplateItem {
-  /** A predefined item to display. Only one of `firstValue` or `predefinedItem` may be set. */
-  predefinedItem?: TemplateItemPredefinedItemEnum | (string & {}) | undefined;
   /** A reference to a field to display. If both `firstValue` and `secondValue` are populated, they will both appear as one item with a slash between them. For example, values A and B would be shown as "A / B". */
   firstValue?: FieldSelector | undefined;
   /** A reference to a field to display. This may only be populated if the `firstValue` field is populated. */
   secondValue?: FieldSelector | undefined;
+  /** A predefined item to display. Only one of `firstValue` or `predefinedItem` may be set. */
+  predefinedItem?: TemplateItemPredefinedItemEnum | (string & {}) | undefined;
+}
+export interface CardRowOneItem {
+  /** The item to be displayed in the row. This item will be automatically centered. */
+  item?: TemplateItem | undefined;
 }
 export interface CardRowTwoItems {
   /** The item to be displayed at the end of the row. This item will be aligned to the right. */
@@ -433,29 +305,37 @@ export interface CardRowTwoItems {
   startItem?: TemplateItem | undefined;
 }
 export interface CardRowThreeItems {
-  /** The item to be displayed at the start of the row. This item will be aligned to the left. */
-  startItem?: TemplateItem | undefined;
   /** The item to be displayed at the end of the row. This item will be aligned to the right. */
   endItem?: TemplateItem | undefined;
+  /** The item to be displayed at the start of the row. This item will be aligned to the left. */
+  startItem?: TemplateItem | undefined;
   /** The item to be displayed in the middle of the row. This item will be centered between the start and end items. */
   middleItem?: TemplateItem | undefined;
 }
-export interface CardRowOneItem {
-  /** The item to be displayed in the row. This item will be automatically centered. */
-  item?: TemplateItem | undefined;
-}
 export interface CardRowTemplateInfo {
+  /** Template for a row containing one item. Exactly one of "one_item", "two_items", "three_items" must be set. */
+  oneItem?: CardRowOneItem | undefined;
   /** Template for a row containing two items. Exactly one of "one_item", "two_items", "three_items" must be set. */
   twoItems?: CardRowTwoItems | undefined;
   /** Template for a row containing three items. Exactly one of "one_item", "two_items", "three_items" must be set. */
   threeItems?: CardRowThreeItems | undefined;
-  /** Template for a row containing one item. Exactly one of "one_item", "two_items", "three_items" must be set. */
-  oneItem?: CardRowOneItem | undefined;
 }
 export type CardRowTemplateInfoList = Array<CardRowTemplateInfo>;
 export interface CardTemplateOverride {
   /** Template information for rows in the card view. At most three rows are allowed to be specified. */
   cardRowTemplateInfos?: CardRowTemplateInfoList | undefined;
+}
+export interface BarcodeSectionDetail {
+  /** A reference to an existing text-based or image field to display. */
+  fieldSelector?: FieldSelector | undefined;
+}
+export interface CardBarcodeSectionDetails {
+  /** Optional second piece of information to display above the barcode. If `firstTopDetail` is defined, this will be displayed to the end side of this detail section. */
+  secondTopDetail?: BarcodeSectionDetail | undefined;
+  /** Optional information to display above the barcode. If `secondTopDetail` is defined, this will be displayed to the start side of this detail section. */
+  firstTopDetail?: BarcodeSectionDetail | undefined;
+  /** Optional information to display below the barcode. */
+  firstBottomDetail?: BarcodeSectionDetail | undefined;
 }
 export interface DetailsItemInfo {
   /** The item to be displayed in the details list. */
@@ -466,79 +346,88 @@ export interface DetailsTemplateOverride {
   /** Information for the "nth" item displayed in the details list. */
   detailsItemInfos?: DetailsItemInfoList | undefined;
 }
-export type FirstRowOptionTransitOptionEnum =
-  | "TRANSIT_OPTION_UNSPECIFIED"
-  | "ORIGIN_AND_DESTINATION_NAMES"
-  | "originAndDestinationNames"
-  | "ORIGIN_AND_DESTINATION_CODES"
-  | "originAndDestinationCodes"
-  | "ORIGIN_NAME"
-  | "originName";
-export interface FirstRowOption {
-  transitOption?: FirstRowOptionTransitOptionEnum | (string & {}) | undefined;
-  /** A reference to the field to be displayed in the first row. */
-  fieldOption?: FieldSelector | undefined;
-}
-export interface ListTemplateOverride {
-  /** An unused/deprecated field. Setting it will have no effect on what the user sees. */
-  thirdRowOption?: FieldSelector | undefined;
-  /** A reference to the field to be displayed in the second row. This option is only displayed if there are not multiple user objects in a group. If there is a group, the second row will always display a field shared by all objects. To set this override, please set secondRowOption to the FieldSelector of you choice. */
-  secondRowOption?: FieldSelector | undefined;
-  /** Specifies from a predefined set of options or from a reference to the field what will be displayed in the first row. To set this override, set the FirstRowOption.fieldOption to the FieldSelector of your choice. */
-  firstRowOption?: FirstRowOption | undefined;
-}
-export interface BarcodeSectionDetail {
-  /** A reference to an existing text-based or image field to display. */
-  fieldSelector?: FieldSelector | undefined;
-}
-export interface CardBarcodeSectionDetails {
-  /** Optional information to display below the barcode. */
-  firstBottomDetail?: BarcodeSectionDetail | undefined;
-  /** Optional information to display above the barcode. If `secondTopDetail` is defined, this will be displayed to the start side of this detail section. */
-  firstTopDetail?: BarcodeSectionDetail | undefined;
-  /** Optional second piece of information to display above the barcode. If `firstTopDetail` is defined, this will be displayed to the end side of this detail section. */
-  secondTopDetail?: BarcodeSectionDetail | undefined;
-}
 export interface ClassTemplateInfo {
-  /** Override for the card view. */
-  cardTemplateOverride?: CardTemplateOverride | undefined;
-  /** Override for the details view (beneath the card view). */
-  detailsTemplateOverride?: DetailsTemplateOverride | undefined;
   /** Override for the passes list view. */
   listTemplateOverride?: ListTemplateOverride | undefined;
+  /** Override for the card view. */
+  cardTemplateOverride?: CardTemplateOverride | undefined;
   /** Specifies extra information to be displayed above and below the barcode. */
   cardBarcodeSectionDetails?: CardBarcodeSectionDetails | undefined;
+  /** Override for the details view (beneath the card view). */
+  detailsTemplateOverride?: DetailsTemplateOverride | undefined;
 }
-export interface EventVenue {
-  /** The name of the venue, such as "AT&T Park". This is required. */
-  name?: LocalizedString | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#eventVenue"`. */
+export type EventDateTimeDoorsOpenLabelEnum =
+  | "DOORS_OPEN_LABEL_UNSPECIFIED"
+  | "DOORS_OPEN"
+  | "doorsOpen"
+  | "GATES_OPEN"
+  | "gatesOpen";
+export interface EventDateTime {
+  /** The date/time when the event starts. If the event spans multiple days, it should be the start date/time on the first day. This is an ISO 8601 extended format date/time, with or without an offset. Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the event were in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. `1985-04-12T19:20:50.52` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985 with no offset information. The portion of the date/time without the offset is considered the "local date/time". This should be the local date/time at the venue. For example, if the event occurs at the 20th hour of June 5th, 2018 at the venue, the local date/time portion should be `2018-06-05T20:00:00`. If the local date/time at the venue is 4 hours before UTC, an offset of `-04:00` may be appended. Without offset information, some rich features may not be available. */
+  start?: string | undefined;
+  /** The date/time when the doors open at the venue. This is an ISO 8601 extended format date/time, with or without an offset. Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the event were in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. `1985-04-12T19:20:50.52` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985 with no offset information. The portion of the date/time without the offset is considered the "local date/time". This should be the local date/time at the venue. For example, if the event occurs at the 20th hour of June 5th, 2018 at the venue, the local date/time portion should be `2018-06-05T20:00:00`. If the local date/time at the venue is 4 hours before UTC, an offset of `-04:00` may be appended. Without offset information, some rich features may not be available. */
+  doorsOpen?: string | undefined;
+  /** A custom label to use for the doors open value (`doorsOpen`) on the card detail view. This should only be used if the default "Doors Open" label or one of the `doorsOpenLabel` options is not sufficient. Both `doorsOpenLabel` and `customDoorsOpenLabel` may not be set. If neither is set, the label will default to "Doors Open", localized. If the doors open field is unset, this label will not be used. */
+  customDoorsOpenLabel?: LocalizedString | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#eventDateTime"`. */
   kind?: string | undefined;
-  /** The address of the venue, such as "24 Willie Mays Plaza\nSan Francisco, CA 94107". Address lines are separated by line feed (`\n`) characters. This is required. */
-  address?: LocalizedString | undefined;
+  /** The label to use for the doors open value (`doorsOpen`) on the card detail view. Each available option maps to a set of localized strings, so that translations are shown to the user based on their locale. Both `doorsOpenLabel` and `customDoorsOpenLabel` may not be set. If neither is set, the label will default to "Doors Open", localized. If the doors open field is unset, this label will not be used. */
+  doorsOpenLabel?: EventDateTimeDoorsOpenLabelEnum | (string & {}) | undefined;
+  /** The date/time when the event ends. If the event spans multiple days, it should be the end date/time on the last day. This is an ISO 8601 extended format date/time, with or without an offset. Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the event were in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. `1985-04-12T19:20:50.52` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985 with no offset information. The portion of the date/time without the offset is considered the "local date/time". This should be the local date/time at the venue. For example, if the event occurs at the 20th hour of June 5th, 2018 at the venue, the local date/time portion should be `2018-06-05T20:00:00`. If the local date/time at the venue is 4 hours before UTC, an offset of `-04:00` may be appended. Without offset information, some rich features may not be available. */
+  end?: string | undefined;
 }
-export interface LatLongPoint {
-  /** The latitude specified as any value in the range of -90.0 through +90.0, both inclusive. Values outside these bounds will be rejected. */
-  latitude?: number | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#latLongPoint"`. */
+export interface Uri {
+  /** The location of a web page, image, or other resource. URIs in the `LinksModuleData` module can have different prefixes indicating the type of URI (a link to a web page, a link to a map, a telephone number, or an email address). URIs must have a scheme. */
+  uri?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#uri"`. */
   kind?: string | undefined;
-  /** The longitude specified in the range -180.0 through +180.0, both inclusive. Values outside these bounds will be rejected. */
-  longitude?: number | undefined;
+  /** Translated strings for the description. Recommended maximum is 20 characters to ensure full string is displayed on smaller screens. */
+  localizedDescription?: LocalizedString | undefined;
+  /** The URI's title appearing in the app as text. Recommended maximum is 20 characters to ensure full string is displayed on smaller screens. Note that in some contexts this text is not used, such as when `description` is part of an image. */
+  description?: string | undefined;
+  /** The ID associated with a uri. This field is here to enable ease of management of uris. */
+  id?: string | undefined;
 }
-export type LatLongPointList = Array<LatLongPoint>;
-export type UriList = Array<Uri>;
-export interface LinksModuleData {
-  /** The list of URIs. */
-  uris?: UriList | undefined;
+export interface AppLinkDataAppLinkInfoAppTarget {
+  /** URI for AppTarget. The description on the URI must be set. Prefer setting package field instead, if this target is defined for your application. */
+  targetUri?: Uri | undefined;
+  /** Package name for AppTarget. For example: com.google.android.gm */
+  packageName?: string | undefined;
 }
-export type SecurityAnimationAnimationTypeEnum =
-  | "ANIMATION_UNSPECIFIED"
-  | "FOIL_SHIMMER"
-  | "foilShimmer";
-export interface SecurityAnimation {
-  /** Type of animation. */
-  animationType?: SecurityAnimationAnimationTypeEnum | (string & {}) | undefined;
+export interface AppLinkDataAppLinkInfo {
+  /** Deprecated. Description isn't supported in the app link module. */
+  description?: LocalizedString | undefined;
+  /** Deprecated. Image isn't supported in the app link module. */
+  appLogoImage?: Image | undefined;
+  /** Deprecated. Title isn't supported in the app link module. */
+  title?: LocalizedString | undefined;
+  /** Target to follow when opening the app link on clients. It will be used by partners to open their app or webpage. */
+  appTarget?: AppLinkDataAppLinkInfoAppTarget | undefined;
 }
+export interface AppLinkData {
+  /** Optional display text for the app link button. Character limit is 30. */
+  displayText?: LocalizedString | undefined;
+  /** Optional information about the partner app link. */
+  androidAppLinkInfo?: AppLinkDataAppLinkInfo | undefined;
+  /** Deprecated. Links to open iOS apps are not supported. */
+  iosAppLinkInfo?: AppLinkDataAppLinkInfo | undefined;
+  /** Optional information about the partner web link. */
+  webAppLinkInfo?: AppLinkDataAppLinkInfo | undefined;
+}
+/** Data for Text module. All fields are optional. Header will be displayed if available, different types of bodies will be concatenated if they are defined. */
+export interface TextModuleData {
+  /** Translated strings for the body. Recommended maximum length is 500 characters to ensure full string is displayed on smaller screens. */
+  localizedBody?: LocalizedString | undefined;
+  /** The ID associated with a text module. This field is here to enable ease of management of text modules and referencing them in template overrides. The ID should only include alphanumeric characters, '_', or '-'. It can not include dots, as dots are used to separate fields within FieldReference.fieldPaths in template overrides. */
+  id?: string | undefined;
+  /** The header of the Text Module. Recommended maximum length is 35 characters to ensure full string is displayed on smaller screens. */
+  header?: string | undefined;
+  /** The body of the Text Module, which is defined as an uninterrupted string. Recommended maximum length is 500 characters to ensure full string is displayed on smaller screens. */
+  body?: string | undefined;
+  /** Translated strings for the header. Recommended maximum length is 35 characters to ensure full string is displayed on smaller screens. */
+  localizedHeader?: LocalizedString | undefined;
+}
+export type TextModuleDataList = Array<TextModuleData>;
 export type EventTicketClassMultipleDevicesAndHoldersAllowedStatusEnum =
   | "STATUS_UNSPECIFIED"
   | "MULTIPLE_HOLDERS"
@@ -547,104 +436,215 @@ export type EventTicketClassMultipleDevicesAndHoldersAllowedStatusEnum =
   | "multipleHolders"
   | "oneUserAllDevices"
   | "oneUserOneDevice";
-export interface EventTicketClass {
-  /** Required. The name of the event, such as "LA Dodgers at SF Giants". */
-  eventName?: LocalizedString | undefined;
-  /** Required. The issuer name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. Ignored if `localizedIssuerName` is set, including when a patch request sets only this field. To change the issuer name of a class that has `localizedIssuerName`, update `localizedIssuerName` instead. */
-  issuerName?: string | undefined;
-  /** The fine print, terms, or conditions of the ticket. */
-  finePrint?: LocalizedString | undefined;
-  /** The date & time information of the event. */
-  dateTime?: EventDateTime | undefined;
-  /** A custom label to use for the confirmation code value (`eventTicketObject.reservationInfo.confirmationCode`) on the card detail view. This should only be used if the default "Confirmation Code" label or one of the `confirmationCodeLabel` options is not sufficient. Both `confirmationCodeLabel` and `customConfirmationCodeLabel` may not be set. If neither is set, the label will default to "Confirmation Code", localized. If the confirmation code field is unset, this label will not be used. */
-  customConfirmationCodeLabel?: LocalizedString | undefined;
-  /** A custom label to use for the seat value (`eventTicketObject.seatInfo.seat`) on the card detail view. This should only be used if the default "Seat" label or one of the `seatLabel` options is not sufficient. Both `seatLabel` and `customSeatLabel` may not be set. If neither is set, the label will default to "Seat", localized. If the seat field is unset, this label will not be used. */
-  customSeatLabel?: LocalizedString | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#eventTicketClass"`. */
+export type EventTicketClassViewUnlockRequirementEnum =
+  | "VIEW_UNLOCK_REQUIREMENT_UNSPECIFIED"
+  | "UNLOCK_NOT_REQUIRED"
+  | "UNLOCK_REQUIRED_TO_VIEW";
+export interface LatLongPoint {
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#latLongPoint"`. */
   kind?: string | undefined;
-  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
-  messages?: MessageList | undefined;
-  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding object that will be used instead. */
-  appLinkData?: AppLinkData | undefined;
-  /** Callback options to be used to call the issuer back for every save/delete of an object for this class by the end-user. All objects of this class are eligible for the callback. */
-  callbackOptions?: CallbackOptions | undefined;
-  /** The review comments set by the platform when a class is marked `approved` or `rejected`. */
-  review?: Review | undefined;
-  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
-  textModulesData?: TextModuleDataList | undefined;
-  /** The label to use for the section value (`eventTicketObject.seatInfo.section`) on the card detail view. Each available option maps to a set of localized strings, so that translations are shown to the user based on their locale. Both `sectionLabel` and `customSectionLabel` may not be set. If neither is set, the label will default to "Section", localized. If the section field is unset, this label will not be used. */
-  sectionLabel?: EventTicketClassSectionLabelEnum | (string & {}) | undefined;
-  /** The URI of your application's home page. Populating the URI in this field results in the exact same behavior as populating an URI in linksModuleData (when an object is rendered, a link to the homepage is shown in what would usually be thought of as the linksModuleData section of the object). */
-  homepageUri?: Uri | undefined;
-  /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  redemptionIssuers?: StringList | undefined;
+  /** The latitude specified as any value in the range of -90.0 through +90.0, both inclusive. Values outside these bounds will be rejected. */
+  latitude?: number | undefined;
+  /** The longitude specified in the range -180.0 through +180.0, both inclusive. Values outside these bounds will be rejected. */
+  longitude?: number | undefined;
+}
+export type LatLongPointList = Array<LatLongPoint>;
+export type StringList = Array<string>;
+export type EventTicketClassSeatLabelEnum = "SEAT_LABEL_UNSPECIFIED" | "SEAT" | "seat";
+export type SecurityAnimationAnimationTypeEnum =
+  | "ANIMATION_UNSPECIFIED"
+  | "FOIL_SHIMMER"
+  | "foilShimmer";
+export interface SecurityAnimation {
+  /** Type of animation. */
+  animationType?: SecurityAnimationAnimationTypeEnum | (string & {}) | undefined;
+}
+export type EventTicketClassRowLabelEnum = "ROW_LABEL_UNSPECIFIED" | "ROW" | "row";
+export type MessageList = Array<Message>;
+export interface ImageModuleData {
+  /** The ID associated with an image module. This field is here to enable ease of management of image modules. */
+  id?: string | undefined;
+  /** A 100% width image. */
+  mainImage?: Image | undefined;
+}
+export type ImageModuleDataList = Array<ImageModuleData>;
+export type EventTicketClassNotifyPreferenceEnum =
+  | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
+  | "NOTIFY_ON_UPDATE";
+export interface Review {
+  comments?: string | undefined;
+}
+export type EventTicketClassSectionLabelEnum =
+  | "SECTION_LABEL_UNSPECIFIED"
+  | "SECTION"
+  | "section"
+  | "THEATER"
+  | "theater";
+export type UriList = Array<Uri>;
+export interface LinksModuleData {
+  /** The list of URIs. */
+  uris?: UriList | undefined;
+}
+export interface EventVenue {
+  /** The address of the venue, such as "24 Willie Mays Plaza\nSan Francisco, CA 94107". Address lines are separated by line feed (`\n`) characters. This is required. */
+  address?: LocalizedString | undefined;
+  /** The name of the venue, such as "AT&T Park". This is required. */
+  name?: LocalizedString | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#eventVenue"`. */
+  kind?: string | undefined;
+}
+/** Locations of interest for this class or object. Currently, this location is used for geofenced notifications. When a user is within a set radius of this lat/long, and dwells there, Google will trigger a notification. When a user exits this radius, the notification will be hidden. */
+export interface MerchantLocation {
+  /** The latitude specified as any value in the range of -90.0 through +90.0, both inclusive. Values outside these bounds will be rejected. */
+  latitude?: number | undefined;
+  /** The longitude specified in the range -180.0 through +180.0, both inclusive. Values outside these bounds will be rejected. */
+  longitude?: number | undefined;
+}
+export type MerchantLocationList = Array<MerchantLocation>;
+export type EventTicketClassConfirmationCodeLabelEnum =
+  | "CONFIRMATION_CODE_LABEL_UNSPECIFIED"
+  | "CONFIRMATION_CODE"
+  | "confirmationCode"
+  | "CONFIRMATION_NUMBER"
+  | "confirmationNumber"
+  | "ORDER_NUMBER"
+  | "orderNumber"
+  | "RESERVATION_NUMBER"
+  | "reservationNumber";
+/** A pair of text strings to be displayed in the details view. Note we no longer display LabelValue/LabelValueRow as a table, instead a list of items. */
+export interface LabelValue {
+  /** The label for a specific row and column. Recommended maximum is 15 characters for a two-column layout and 30 characters for a one-column layout. */
+  label?: string | undefined;
+  /** Translated strings for the value. Recommended maximum is 15 characters for a two-column layout and 30 characters for a one-column layout. */
+  localizedValue?: LocalizedString | undefined;
+  /** The value for a specific row and column. Recommended maximum is 15 characters for a two-column layout and 30 characters for a one-column layout. */
+  value?: string | undefined;
+  /** Translated strings for the label. Recommended maximum is 15 characters for a two-column layout and 30 characters for a one-column layout. */
+  localizedLabel?: LocalizedString | undefined;
+}
+export type LabelValueList = Array<LabelValue>;
+export interface LabelValueRow {
+  /** A list of labels and values. These will be displayed in a singular column, one after the other, not in multiple columns, despite the field name. */
+  columns?: LabelValueList | undefined;
+}
+export type LabelValueRowList = Array<LabelValueRow>;
+export interface InfoModuleData {
+  /** A list of collections of labels and values. These will be displayed one after the other in a singular column. */
+  labelValueRows?: LabelValueRowList | undefined;
+  showLastUpdateTime?: boolean | undefined;
+}
+export interface CallbackOptions {
+  /** URL for the merchant endpoint that would be called to request updates. The URL should be hosted on HTTPS and robots.txt should allow the URL path to be accessible by UserAgent:Googlebot. Deprecated. */
+  updateRequestUrl?: string | undefined;
+  /** The HTTPS url configured by the merchant. The URL should be hosted on HTTPS and robots.txt should allow the URL path to be accessible by UserAgent:Googlebot. */
+  url?: string | undefined;
+}
+export type EventTicketClassGateLabelEnum =
+  | "GATE_LABEL_UNSPECIFIED"
+  | "GATE"
+  | "gate"
+  | "DOOR"
+  | "door"
+  | "ENTRANCE"
+  | "entrance";
+export interface EventTicketClass {
   /** Optional value added module data. Maximum of fifteen on the class. For a pass only fifteen will be displayed, prioritizing those from the object. */
   valueAddedModuleData?: ValueAddedModuleDataList | undefined;
-  /** Merchant locations. There is a maximum of ten on the class. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
-  merchantLocations?: MerchantLocationList | undefined;
-  /** Whether or not field updates to this class should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If not specified, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
-  notifyPreference?: EventTicketClassNotifyPreferenceEnum | (string & {}) | undefined;
-  /** Deprecated */
-  version?: string | undefined;
-  /** The label to use for the gate value (`eventTicketObject.seatInfo.gate`) on the card detail view. Each available option maps to a set of localized strings, so that translations are shown to the user based on their locale. Both `gateLabel` and `customGateLabel` may not be set. If neither is set, the label will default to "Gate", localized. If the gate field is unset, this label will not be used. */
-  gateLabel?: EventTicketClassGateLabelEnum | (string & {}) | undefined;
-  /** Deprecated. Use textModulesData instead. */
-  infoModuleData?: InfoModuleData | undefined;
-  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
-  imageModulesData?: ImageModuleDataList | undefined;
-  /** Country code used to display the card's country (when the user is not in that country), as well as to display localized content when content is not available in the user's locale. */
-  countryCode?: string | undefined;
-  /** The logo image of the ticket. This image is displayed in the card detail view of the app. */
-  logo?: Image | undefined;
-  /** The label to use for the confirmation code value (`eventTicketObject.reservationInfo.confirmationCode`) on the card detail view. Each available option maps to a set of localized strings, so that translations are shown to the user based on their locale. Both `confirmationCodeLabel` and `customConfirmationCodeLabel` may not be set. If neither is set, the label will default to "Confirmation Code", localized. If the confirmation code field is unset, this label will not be used. */
-  confirmationCodeLabel?: EventTicketClassConfirmationCodeLabelEnum | (string & {}) | undefined;
-  /** The label to use for the seat value (`eventTicketObject.seatInfo.seat`) on the card detail view. Each available option maps to a set of localized strings, so that translations are shown to the user based on their locale. Both `seatLabel` and `customSeatLabel` may not be set. If neither is set, the label will default to "Seat", localized. If the seat field is unset, this label will not be used. */
-  seatLabel?: EventTicketClassSeatLabelEnum | (string & {}) | undefined;
-  /** The label to use for the row value (`eventTicketObject.seatInfo.row`) on the card detail view. Each available option maps to a set of localized strings, so that translations are shown to the user based on their locale. Both `rowLabel` and `customRowLabel` may not be set. If neither is set, the label will default to "Row", localized. If the row field is unset, this label will not be used. */
-  rowLabel?: EventTicketClassRowLabelEnum | (string & {}) | undefined;
-  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
-  hexBackgroundColor?: string | undefined;
-  /** View Unlock Requirement options for the event ticket. */
-  viewUnlockRequirement?: EventTicketClassViewUnlockRequirementEnum | (string & {}) | undefined;
-  /** Deprecated. */
-  wordMark?: Image | undefined;
-  /** Translated strings for the issuer_name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. If set, this field takes precedence over `issuerName`. */
-  localizedIssuerName?: LocalizedString | undefined;
   /** Required. The status of the class. This field can be set to `draft` or `underReview` using the insert, patch, or update API calls. Once the review state is changed from `draft` it may not be changed back to `draft`. You should keep this field to `draft` when the class is under development. A `draft` class cannot be used to create any object. You should set this field to `underReview` when you believe the class is ready for use. The platform will automatically set this field to `approved` and it can be immediately used to create or migrate objects. When updating an already `approved` class you should keep setting this field to `underReview`. */
   reviewStatus?: EventTicketClassReviewStatusEnum | (string & {}) | undefined;
+  /** A custom label to use for the seat value (`eventTicketObject.seatInfo.seat`) on the card detail view. This should only be used if the default "Seat" label or one of the `seatLabel` options is not sufficient. Both `seatLabel` and `customSeatLabel` may not be set. If neither is set, the label will default to "Seat", localized. If the seat field is unset, this label will not be used. */
+  customSeatLabel?: LocalizedString | undefined;
   /** Template information about how the class should be displayed. If unset, Google will fallback to a default set of fields to display. */
   classTemplateInfo?: ClassTemplateInfo | undefined;
-  /** The wide logo of the ticket. When provided, this will be used in place of the logo in the top left of the card view. */
-  wideLogo?: Image | undefined;
-  /** Event venue details. */
-  venue?: EventVenue | undefined;
-  /** Required. The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
-  id?: string | undefined;
-  /** A custom label to use for the row value (`eventTicketObject.seatInfo.row`) on the card detail view. This should only be used if the default "Row" label or one of the `rowLabel` options is not sufficient. Both `rowLabel` and `customRowLabel` may not be set. If neither is set, the label will default to "Row", localized. If the row field is unset, this label will not be used. */
-  customRowLabel?: LocalizedString | undefined;
-  /** A custom label to use for the gate value (`eventTicketObject.seatInfo.gate`) on the card detail view. This should only be used if the default "Gate" label or one of the `gateLabel` options is not sufficient. Both `gateLabel` and `customGateLabel` may not be set. If neither is set, the label will default to "Gate", localized. If the gate field is unset, this label will not be used. */
-  customGateLabel?: LocalizedString | undefined;
-  /** Note: This field is currently not supported to trigger geo notifications. */
-  locations?: LatLongPointList | undefined;
-  /** Deprecated. Use `multipleDevicesAndHoldersAllowedStatus` instead. */
-  allowMultipleUsersPerObject?: boolean | undefined;
-  /** Links module data. If links module data is also defined on the object, both will be displayed. */
-  linksModuleData?: LinksModuleData | undefined;
-  /** Identifies whether this class supports Smart Tap. The `redemptionIssuers` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  enableSmartTap?: boolean | undefined;
-  /** Optional information about the security animation. If this is set a security animation will be rendered on pass details. */
-  securityAnimation?: SecurityAnimation | undefined;
-  /** Optional banner image displayed on the front of the card. If none is present, nothing will be displayed. The image will display at 100% width. */
-  heroImage?: Image | undefined;
-  /** A custom label to use for the section value (`eventTicketObject.seatInfo.section`) on the card detail view. This should only be used if the default "Section" label or one of the `sectionLabel` options is not sufficient. Both `sectionLabel` and `customSectionLabel` may not be set. If neither is set, the label will default to "Section", localized. If the section field is unset, this label will not be used. */
-  customSectionLabel?: LocalizedString | undefined;
+  /** The date & time information of the event. */
+  dateTime?: EventDateTime | undefined;
+  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding object that will be used instead. */
+  appLinkData?: AppLinkData | undefined;
+  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
+  textModulesData?: TextModuleDataList | undefined;
   /** Identifies whether multiple users and devices will save the same object referencing this class. */
   multipleDevicesAndHoldersAllowedStatus?:
     | EventTicketClassMultipleDevicesAndHoldersAllowedStatusEnum
     | (string & {})
     | undefined;
+  /** View Unlock Requirement options for the event ticket. */
+  viewUnlockRequirement?: EventTicketClassViewUnlockRequirementEnum | (string & {}) | undefined;
+  /** Note: This field is currently not supported to trigger geo notifications. */
+  locations?: LatLongPointList | undefined;
+  /** Translated strings for the issuer_name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. If set, this field takes precedence over `issuerName`. */
+  localizedIssuerName?: LocalizedString | undefined;
+  /** A custom label to use for the section value (`eventTicketObject.seatInfo.section`) on the card detail view. This should only be used if the default "Section" label or one of the `sectionLabel` options is not sufficient. Both `sectionLabel` and `customSectionLabel` may not be set. If neither is set, the label will default to "Section", localized. If the section field is unset, this label will not be used. */
+  customSectionLabel?: LocalizedString | undefined;
+  /** Deprecated */
+  version?: string | undefined;
+  /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
+  redemptionIssuers?: StringList | undefined;
+  /** The label to use for the seat value (`eventTicketObject.seatInfo.seat`) on the card detail view. Each available option maps to a set of localized strings, so that translations are shown to the user based on their locale. Both `seatLabel` and `customSeatLabel` may not be set. If neither is set, the label will default to "Seat", localized. If the seat field is unset, this label will not be used. */
+  seatLabel?: EventTicketClassSeatLabelEnum | (string & {}) | undefined;
+  /** Optional information about the security animation. If this is set a security animation will be rendered on pass details. */
+  securityAnimation?: SecurityAnimation | undefined;
+  /** Country code used to display the card's country (when the user is not in that country), as well as to display localized content when content is not available in the user's locale. */
+  countryCode?: string | undefined;
+  /** Deprecated. */
+  wordMark?: Image | undefined;
+  /** The fine print, terms, or conditions of the ticket. */
+  finePrint?: LocalizedString | undefined;
   /** The ID of the event. This ID should be unique for every event in an account. It is used to group tickets together if the user has saved multiple tickets for the same event. It can be at most 64 characters. If provided, the grouping will be stable. Be wary of unintentional collision to avoid grouping tickets that should not be grouped. If you use only one class per event, you can simply set this to the `classId` (with or without the issuer ID portion). If not provided, the platform will attempt to use other data to group tickets (potentially unstable). */
   eventId?: string | undefined;
+  /** The label to use for the row value (`eventTicketObject.seatInfo.row`) on the card detail view. Each available option maps to a set of localized strings, so that translations are shown to the user based on their locale. Both `rowLabel` and `customRowLabel` may not be set. If neither is set, the label will default to "Row", localized. If the row field is unset, this label will not be used. */
+  rowLabel?: EventTicketClassRowLabelEnum | (string & {}) | undefined;
+  /** Identifies whether this class supports Smart Tap. The `redemptionIssuers` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
+  enableSmartTap?: boolean | undefined;
+  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
+  messages?: MessageList | undefined;
+  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
+  imageModulesData?: ImageModuleDataList | undefined;
+  /** Deprecated. Use `multipleDevicesAndHoldersAllowedStatus` instead. */
+  allowMultipleUsersPerObject?: boolean | undefined;
+  /** Whether or not field updates to this class should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If not specified, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
+  notifyPreference?: EventTicketClassNotifyPreferenceEnum | (string & {}) | undefined;
+  /** The wide logo of the ticket. When provided, this will be used in place of the logo in the top left of the card view. */
+  wideLogo?: Image | undefined;
+  /** The URI of your application's home page. Populating the URI in this field results in the exact same behavior as populating an URI in linksModuleData (when an object is rendered, a link to the homepage is shown in what would usually be thought of as the linksModuleData section of the object). */
+  homepageUri?: Uri | undefined;
+  /** A custom label to use for the row value (`eventTicketObject.seatInfo.row`) on the card detail view. This should only be used if the default "Row" label or one of the `rowLabel` options is not sufficient. Both `rowLabel` and `customRowLabel` may not be set. If neither is set, the label will default to "Row", localized. If the row field is unset, this label will not be used. */
+  customRowLabel?: LocalizedString | undefined;
+  /** The review comments set by the platform when a class is marked `approved` or `rejected`. */
+  review?: Review | undefined;
+  /** The label to use for the section value (`eventTicketObject.seatInfo.section`) on the card detail view. Each available option maps to a set of localized strings, so that translations are shown to the user based on their locale. Both `sectionLabel` and `customSectionLabel` may not be set. If neither is set, the label will default to "Section", localized. If the section field is unset, this label will not be used. */
+  sectionLabel?: EventTicketClassSectionLabelEnum | (string & {}) | undefined;
+  /** Links module data. If links module data is also defined on the object, both will be displayed. */
+  linksModuleData?: LinksModuleData | undefined;
+  /** Event venue details. */
+  venue?: EventVenue | undefined;
+  /** Merchant locations. There is a maximum of ten on the class. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
+  merchantLocations?: MerchantLocationList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#eventTicketClass"`. */
+  kind?: string | undefined;
+  /** The label to use for the confirmation code value (`eventTicketObject.reservationInfo.confirmationCode`) on the card detail view. Each available option maps to a set of localized strings, so that translations are shown to the user based on their locale. Both `confirmationCodeLabel` and `customConfirmationCodeLabel` may not be set. If neither is set, the label will default to "Confirmation Code", localized. If the confirmation code field is unset, this label will not be used. */
+  confirmationCodeLabel?: EventTicketClassConfirmationCodeLabelEnum | (string & {}) | undefined;
+  /** Required. The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
+  id?: string | undefined;
+  /** A custom label to use for the confirmation code value (`eventTicketObject.reservationInfo.confirmationCode`) on the card detail view. This should only be used if the default "Confirmation Code" label or one of the `confirmationCodeLabel` options is not sufficient. Both `confirmationCodeLabel` and `customConfirmationCodeLabel` may not be set. If neither is set, the label will default to "Confirmation Code", localized. If the confirmation code field is unset, this label will not be used. */
+  customConfirmationCodeLabel?: LocalizedString | undefined;
+  /** Optional banner image displayed on the front of the card. If none is present, nothing will be displayed. The image will display at 100% width. */
+  heroImage?: Image | undefined;
+  /** A custom label to use for the gate value (`eventTicketObject.seatInfo.gate`) on the card detail view. This should only be used if the default "Gate" label or one of the `gateLabel` options is not sufficient. Both `gateLabel` and `customGateLabel` may not be set. If neither is set, the label will default to "Gate", localized. If the gate field is unset, this label will not be used. */
+  customGateLabel?: LocalizedString | undefined;
+  /** Deprecated. Use textModulesData instead. */
+  infoModuleData?: InfoModuleData | undefined;
+  /** The logo image of the ticket. This image is displayed in the card detail view of the app. */
+  logo?: Image | undefined;
+  /** Callback options to be used to call the issuer back for every save/delete of an object for this class by the end-user. All objects of this class are eligible for the callback. */
+  callbackOptions?: CallbackOptions | undefined;
+  /** Required. The issuer name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. Ignored if `localizedIssuerName` is set, including when a patch request sets only this field. To change the issuer name of a class that has `localizedIssuerName`, update `localizedIssuerName` instead. */
+  issuerName?: string | undefined;
+  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
+  hexBackgroundColor?: string | undefined;
+  /** Required. The name of the event, such as "LA Dodgers at SF Giants". */
+  eventName?: LocalizedString | undefined;
+  /** The label to use for the gate value (`eventTicketObject.seatInfo.gate`) on the card detail view. Each available option maps to a set of localized strings, so that translations are shown to the user based on their locale. Both `gateLabel` and `customGateLabel` may not be set. If neither is set, the label will default to "Gate", localized. If the gate field is unset, this label will not be used. */
+  gateLabel?: EventTicketClassGateLabelEnum | (string & {}) | undefined;
 }
 export interface EventTicketClassAddMessageResponse {
   /** The updated EventTicketClass resource. */
@@ -656,17 +656,47 @@ export interface AddmessageEventticketobjectRequest extends AddMessageRequest {
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
+/** Defines restrictions on the object that will be verified during save. Note: this is an advanced feature, please contact Google for implementation support. */
+export interface SaveRestrictions {
+  /** Restrict the save of the referencing object to the given email address only. This is the hex output of SHA256 sum of the email address, all lowercase and without any notations like "." or "+", except "@". For example, for example@example.com, this value will be 31c5543c1734d25c7206f5fd591525d0295bec6fe84ff82f946a34fe970a1e66 and for Example@example.com, this value will be bc34f262c93ad7122763684ccea6f07fb7f5d8a2d11e60ce15a6f43fe70ce632 If email address of the logged-in user who tries to save this pass does not match with the defined value here, users won't be allowed to save this pass. They will instead be prompted with an error to contact the issuer. This information should be gathered from the user with an explicit consent via Sign in with Google integration https://developers.google.com/identity/authentication. Please contact with support before using Save Restrictions. */
+  restrictToEmailSha256?: string | undefined;
+}
+export type EventTicketObjectStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "active"
+  | "COMPLETED"
+  | "completed"
+  | "EXPIRED"
+  | "expired"
+  | "INACTIVE"
+  | "inactive";
+export type EventTicketObjectNotifyPreferenceEnum =
+  | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
+  | "NOTIFY_ON_UPDATE";
+export type PassConstraintsScreenshotEligibilityEnum =
+  | "SCREENSHOT_ELIGIBILITY_UNSPECIFIED"
+  | "ELIGIBLE"
+  | "INELIGIBLE";
+export type PassConstraintsNfcConstraintItemEnum =
+  | "NFC_CONSTRAINT_UNSPECIFIED"
+  | "BLOCK_PAYMENT"
+  | "BLOCK_CLOSED_LOOP_TRANSIT";
+export type PassConstraintsNfcConstraintItemEnumList = Array<
+  PassConstraintsNfcConstraintItemEnum | (string & {})
+>;
+/** Container for any constraints that may be placed on passes. */
+export interface PassConstraints {
+  /** The screenshot eligibility for the pass. */
+  screenshotEligibility?: PassConstraintsScreenshotEligibilityEnum | (string & {}) | undefined;
+  /** The NFC constraints for the pass. */
+  nfcConstraint?: PassConstraintsNfcConstraintItemEnumList | undefined;
+}
 export interface GroupingInfo {
   /** Optional grouping ID for grouping the passes with the same ID visually together. Grouping with different types of passes is allowed. */
   groupingId?: string | undefined;
   /** Optional index for sorting the passes when they are grouped with other passes. Passes with lower sort index are shown before passes with higher sort index. If unspecified, the value is assumed to be INT_MAX. For two passes with the same sort index, the sorting behavior is undefined. */
   sortIndex?: number | undefined;
-}
-export interface EventReservationInfo {
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#eventReservationInfo"`. */
-  kind?: string | undefined;
-  /** The confirmation code of the event reservation. This may also take the form of an "order number", "confirmation number", "reservation number", or other equivalent. */
-  confirmationCode?: string | undefined;
 }
 export interface Money {
   /** The unit of money amount in micros. For example, $1 USD would be represented as 1000000 micros. */
@@ -675,23 +705,6 @@ export interface Money {
   currencyCode?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#money"`. */
   kind?: string | undefined;
-}
-/** Defines restrictions on the object that will be verified during save. Note: this is an advanced feature, please contact Google for implementation support. */
-export interface SaveRestrictions {
-  /** Restrict the save of the referencing object to the given email address only. This is the hex output of SHA256 sum of the email address, all lowercase and without any notations like "." or "+", except "@". For example, for example@example.com, this value will be 31c5543c1734d25c7206f5fd591525d0295bec6fe84ff82f946a34fe970a1e66 and for Example@example.com, this value will be bc34f262c93ad7122763684ccea6f07fb7f5d8a2d11e60ce15a6f43fe70ce632 If email address of the logged-in user who tries to save this pass does not match with the defined value here, users won't be allowed to save this pass. They will instead be prompted with an error to contact the issuer. This information should be gathered from the user with an explicit consent via Sign in with Google integration https://developers.google.com/identity/authentication. Please contact with support before using Save Restrictions. */
-  restrictToEmailSha256?: string | undefined;
-}
-export interface EventSeat {
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#eventSeat"`. */
-  kind?: string | undefined;
-  /** The gate the ticket holder should enter to get to their seat, such as "A" or "West". This field is localizable so you may translate words or use different alphabets for the characters in an identifier. */
-  gate?: LocalizedString | undefined;
-  /** The row of the seat, such as "1", E", "BB", or "A5". This field is localizable so you may translate words or use different alphabets for the characters in an identifier. */
-  row?: LocalizedString | undefined;
-  /** The seat number, such as "1", "2", "3", or any other seat identifier. This field is localizable so you may translate words or use different alphabets for the characters in an identifier. */
-  seat?: LocalizedString | undefined;
-  /** The section of the seat, such as "121". This field is localizable so you may translate words or use different alphabets for the characters in an identifier. */
-  section?: LocalizedString | undefined;
 }
 export type BarcodeTypeEnum =
   | "BARCODE_TYPE_UNSPECIFIED"
@@ -724,58 +737,37 @@ export type BarcodeTypeEnum =
   | "textOnly";
 export type BarcodeRenderEncodingEnum = "RENDER_ENCODING_UNSPECIFIED" | "UTF_8";
 export interface Barcode {
-  /** The type of barcode. */
-  type?: BarcodeTypeEnum | (string & {}) | undefined;
-  /** An optional text that will override the default text that shows under the barcode. This field is intended for a human readable equivalent of the barcode value, used when the barcode cannot be scanned. */
-  alternateText?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#barcode"`. */
-  kind?: string | undefined;
-  /** The render encoding for the barcode. When specified, barcode is rendered in the given encoding. Otherwise best known encoding is chosen by Google. */
-  renderEncoding?: BarcodeRenderEncodingEnum | (string & {}) | undefined;
-  /** The value encoded in the barcode. */
-  value?: string | undefined;
   /** Optional text that will be shown when the barcode is hidden behind a click action. This happens in cases where a pass has Smart Tap enabled. If not specified, a default is chosen by Google. */
   showCodeText?: LocalizedString | undefined;
+  /** An optional text that will override the default text that shows under the barcode. This field is intended for a human readable equivalent of the barcode value, used when the barcode cannot be scanned. */
+  alternateText?: string | undefined;
+  /** The type of barcode. */
+  type?: BarcodeTypeEnum | (string & {}) | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#barcode"`. */
+  kind?: string | undefined;
+  /** The value encoded in the barcode. */
+  value?: string | undefined;
+  /** The render encoding for the barcode. When specified, barcode is rendered in the given encoding. Otherwise best known encoding is chosen by Google. */
+  renderEncoding?: BarcodeRenderEncodingEnum | (string & {}) | undefined;
 }
-export type EventTicketObjectStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "active"
-  | "COMPLETED"
-  | "completed"
-  | "EXPIRED"
-  | "expired"
-  | "INACTIVE"
-  | "inactive";
-/** A payload containing many barcode values and start date/time. */
-export interface RotatingBarcodeValues {
-  /** Required. The values to encode in the barcode. At least one value is required. */
-  values?: StringList | undefined;
-  /** Required. The amount of time each barcode is valid for. */
-  periodMillis?: string | undefined;
-  /** Required. The date/time the first barcode is valid from. Barcodes will be rotated through using period_millis defined on the object's RotatingBarcodeValueInfo. This is an ISO 8601 extended format date/time, with an offset. Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the event were in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. */
-  startDateTime?: string | undefined;
+export interface EventSeat {
+  /** The gate the ticket holder should enter to get to their seat, such as "A" or "West". This field is localizable so you may translate words or use different alphabets for the characters in an identifier. */
+  gate?: LocalizedString | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#eventSeat"`. */
+  kind?: string | undefined;
+  /** The section of the seat, such as "121". This field is localizable so you may translate words or use different alphabets for the characters in an identifier. */
+  section?: LocalizedString | undefined;
+  /** The seat number, such as "1", "2", "3", or any other seat identifier. This field is localizable so you may translate words or use different alphabets for the characters in an identifier. */
+  seat?: LocalizedString | undefined;
+  /** The row of the seat, such as "1", E", "BB", or "A5". This field is localizable so you may translate words or use different alphabets for the characters in an identifier. */
+  row?: LocalizedString | undefined;
 }
-export type RotatingBarcodeTotpDetailsAlgorithmEnum = "TOTP_ALGORITHM_UNSPECIFIED" | "TOTP_SHA1";
-/** Configuration for the key and value length. See https://www.rfc-editor.org/rfc/rfc4226#section-5.3 */
-export interface RotatingBarcodeTotpDetailsTotpParameters {
-  /** The length of the TOTP value in decimal digits. */
-  valueLength?: number | undefined;
-  /** The secret key used for the TOTP value generation, encoded as a Base16 string. */
-  key?: string | undefined;
+export interface EventReservationInfo {
+  /** The confirmation code of the event reservation. This may also take the form of an "order number", "confirmation number", "reservation number", or other equivalent. */
+  confirmationCode?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#eventReservationInfo"`. */
+  kind?: string | undefined;
 }
-export type RotatingBarcodeTotpDetailsTotpParametersList =
-  Array<RotatingBarcodeTotpDetailsTotpParameters>;
-/** Configuration for the time-based OTP substitutions. See https://tools.ietf.org/html/rfc6238 */
-export interface RotatingBarcodeTotpDetails {
-  /** The TOTP algorithm used to generate the OTP. */
-  algorithm?: RotatingBarcodeTotpDetailsAlgorithmEnum | (string & {}) | undefined;
-  /** The time interval used for the TOTP value generation, in milliseconds. */
-  periodMillis?: string | undefined;
-  /** The TOTP parameters for each of the {totp_value_*} substitutions. The TotpParameters at index n is used for the {totp_value_n} substitution. */
-  parameters?: RotatingBarcodeTotpDetailsTotpParametersList | undefined;
-}
-export type RotatingBarcodeRenderEncodingEnum = "RENDER_ENCODING_UNSPECIFIED" | "UTF_8";
 export type RotatingBarcodeTypeEnum =
   | "BARCODE_TYPE_UNSPECIFIED"
   | "AZTEC"
@@ -805,116 +797,124 @@ export type RotatingBarcodeTypeEnum =
   | "upcA"
   | "TEXT_ONLY"
   | "textOnly";
+/** A payload containing many barcode values and start date/time. */
+export interface RotatingBarcodeValues {
+  /** Required. The date/time the first barcode is valid from. Barcodes will be rotated through using period_millis defined on the object's RotatingBarcodeValueInfo. This is an ISO 8601 extended format date/time, with an offset. Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the event were in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. */
+  startDateTime?: string | undefined;
+  /** Required. The values to encode in the barcode. At least one value is required. */
+  values?: StringList | undefined;
+  /** Required. The amount of time each barcode is valid for. */
+  periodMillis?: string | undefined;
+}
+export type RotatingBarcodeRenderEncodingEnum = "RENDER_ENCODING_UNSPECIFIED" | "UTF_8";
+export type RotatingBarcodeTotpDetailsAlgorithmEnum = "TOTP_ALGORITHM_UNSPECIFIED" | "TOTP_SHA1";
+/** Configuration for the key and value length. See https://www.rfc-editor.org/rfc/rfc4226#section-5.3 */
+export interface RotatingBarcodeTotpDetailsTotpParameters {
+  /** The length of the TOTP value in decimal digits. */
+  valueLength?: number | undefined;
+  /** The secret key used for the TOTP value generation, encoded as a Base16 string. */
+  key?: string | undefined;
+}
+export type RotatingBarcodeTotpDetailsTotpParametersList =
+  Array<RotatingBarcodeTotpDetailsTotpParameters>;
+/** Configuration for the time-based OTP substitutions. See https://tools.ietf.org/html/rfc6238 */
+export interface RotatingBarcodeTotpDetails {
+  /** The time interval used for the TOTP value generation, in milliseconds. */
+  periodMillis?: string | undefined;
+  /** The TOTP algorithm used to generate the OTP. */
+  algorithm?: RotatingBarcodeTotpDetailsAlgorithmEnum | (string & {}) | undefined;
+  /** The TOTP parameters for each of the {totp_value_*} substitutions. The TotpParameters at index n is used for the {totp_value_n} substitution. */
+  parameters?: RotatingBarcodeTotpDetailsTotpParametersList | undefined;
+}
 export interface RotatingBarcode {
-  /** An optional text that will override the default text that shows under the barcode. This field is intended for a human readable equivalent of the barcode value, used when the barcode cannot be scanned. */
-  alternateText?: string | undefined;
-  /** Input only. NOTE: This feature is only available for the transit vertical. Optional set of initial rotating barcode values. This allows a small subset of barcodes to be included with the object. Further rotating barcode values must be uploaded with the UploadRotatingBarcodeValues endpoint. */
-  initialRotatingBarcodeValues?: RotatingBarcodeValues | undefined;
-  /** Details used to evaluate the {totp_value_n} substitutions. */
-  totpDetails?: RotatingBarcodeTotpDetails | undefined;
-  /** The render encoding for the barcode. When specified, barcode is rendered in the given encoding. Otherwise best known encoding is chosen by Google. */
-  renderEncoding?: RotatingBarcodeRenderEncodingEnum | (string & {}) | undefined;
   /** The type of this barcode. */
   type?: RotatingBarcodeTypeEnum | (string & {}) | undefined;
-  /** String encoded barcode value. This string supports the following substitutions: * {totp_value_n}: Replaced with the TOTP value (see TotpDetails.parameters). * {totp_timestamp_millis}: Replaced with the timestamp (millis since epoch) at which the barcode was generated. * {totp_timestamp_seconds}: Replaced with the timestamp (seconds since epoch) at which the barcode was generated. */
-  valuePattern?: string | undefined;
+  /** Input only. NOTE: This feature is only available for the transit vertical. Optional set of initial rotating barcode values. This allows a small subset of barcodes to be included with the object. Further rotating barcode values must be uploaded with the UploadRotatingBarcodeValues endpoint. */
+  initialRotatingBarcodeValues?: RotatingBarcodeValues | undefined;
+  /** The render encoding for the barcode. When specified, barcode is rendered in the given encoding. Otherwise best known encoding is chosen by Google. */
+  renderEncoding?: RotatingBarcodeRenderEncodingEnum | (string & {}) | undefined;
   /** Optional text that will be shown when the barcode is hidden behind a click action. This happens in cases where a pass has Smart Tap enabled. If not specified, a default is chosen by Google. */
   showCodeText?: LocalizedString | undefined;
-}
-export type EventTicketObjectNotifyPreferenceEnum =
-  | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
-  | "NOTIFY_ON_UPDATE";
-export type PassConstraintsNfcConstraintItemEnum =
-  | "NFC_CONSTRAINT_UNSPECIFIED"
-  | "BLOCK_PAYMENT"
-  | "BLOCK_CLOSED_LOOP_TRANSIT";
-export type PassConstraintsNfcConstraintItemEnumList = Array<
-  PassConstraintsNfcConstraintItemEnum | (string & {})
->;
-export type PassConstraintsScreenshotEligibilityEnum =
-  | "SCREENSHOT_ELIGIBILITY_UNSPECIFIED"
-  | "ELIGIBLE"
-  | "INELIGIBLE";
-/** Container for any constraints that may be placed on passes. */
-export interface PassConstraints {
-  /** The NFC constraints for the pass. */
-  nfcConstraint?: PassConstraintsNfcConstraintItemEnumList | undefined;
-  /** The screenshot eligibility for the pass. */
-  screenshotEligibility?: PassConstraintsScreenshotEligibilityEnum | (string & {}) | undefined;
+  /** Details used to evaluate the {totp_value_n} substitutions. */
+  totpDetails?: RotatingBarcodeTotpDetails | undefined;
+  /** String encoded barcode value. This string supports the following substitutions: * {totp_value_n}: Replaced with the TOTP value (see TotpDetails.parameters). * {totp_timestamp_millis}: Replaced with the timestamp (millis since epoch) at which the barcode was generated. * {totp_timestamp_seconds}: Replaced with the timestamp (seconds since epoch) at which the barcode was generated. */
+  valuePattern?: string | undefined;
+  /** An optional text that will override the default text that shows under the barcode. This field is intended for a human readable equivalent of the barcode value, used when the barcode cannot be scanned. */
+  alternateText?: string | undefined;
 }
 export interface EventTicketObject {
-  /** Information that controls how passes are grouped together. */
-  groupingInfo?: GroupingInfo | undefined;
-  /** The value that will be transmitted to a Smart Tap certified terminal over NFC for this object. The class level fields `enableSmartTap` and `redemptionIssuers` must also be set up correctly in order for the pass to support Smart Tap. Only ASCII characters are supported. */
-  smartTapRedemptionValue?: string | undefined;
-  /** Reservation details for this ticket. This is expected to be shared amongst all tickets that were purchased in the same order. */
-  reservationInfo?: EventReservationInfo | undefined;
-  /** The type of the ticket, such as "Adult" or "Child", or "VIP" or "Standard". */
-  ticketType?: LocalizedString | undefined;
-  /** Whether this object is currently linked to a single device. This field is set by the platform when a user saves the object, linking it to their device. Intended for use by select partners. Contact support for additional information. */
-  hasLinkedDevice?: boolean | undefined;
-  /** The face value of the ticket, matching what would be printed on a physical version of the ticket. */
-  faceValue?: Money | undefined;
-  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
-  textModulesData?: TextModuleDataList | undefined;
-  /** The time period this object will be `active` and object can be used. An object's state will be changed to `expired` when this time period has passed. */
-  validTimeInterval?: TimeInterval | undefined;
-  /** Restrictions on the object that needs to be verified before the user tries to save the pass. Note that this restrictions will only be applied during save time. If the restrictions changed after a user saves the pass, the new restrictions will not be applied to an already saved pass. */
-  saveRestrictions?: SaveRestrictions | undefined;
-  /** Required. The class associated with this object. The class must be of the same type as this object, must already exist, and must be approved. Class IDs should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. */
-  classId?: string | undefined;
-  /** Seating details for this ticket. */
-  seatInfo?: EventSeat | undefined;
-  /** The number of the ticket. This can be a unique identifier across all tickets in an issuer's system, all tickets for the event (e.g. XYZ1234512345), or all tickets in the order (1, 2, 3, etc.). */
-  ticketNumber?: string | undefined;
-  /** Required. The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. The unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
-  id?: string | undefined;
-  /** The barcode type and value. */
-  barcode?: Barcode | undefined;
-  /** Optional banner image displayed on the front of the card. If none is present, hero image of the class, if present, will be displayed. If hero image of the class is also not present, nothing will be displayed. */
-  heroImage?: Image | undefined;
-  /** Name of the ticket holder, if the ticket is assigned to a person. E.g. "John Doe" or "Jane Doe". */
-  ticketHolderName?: string | undefined;
-  /** linked_object_ids are a list of other objects such as event ticket, loyalty, offer, generic, giftcard, transit and boarding pass that should be automatically attached to this event ticket object. If a user had saved this event ticket, then these linked_object_ids would be automatically pushed to the user's wallet (unless they turned off the setting to receive such linked passes). Make sure that objects present in linked_object_ids are already inserted - if not, calls would fail. Once linked, the linked objects cannot be unlinked. You cannot link objects belonging to another issuer. There is a limit to the number of objects that can be linked to a single object. After the limit is reached, new linked objects in the call will be ignored silently. Object IDs should follow the format issuer ID. identifier where the former is issued by Google and the latter is chosen by you. */
-  linkedObjectIds?: StringList | undefined;
-  /** Note: This field is currently not supported to trigger geo notifications. */
-  locations?: LatLongPointList | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#eventTicketObject"`. */
-  kind?: string | undefined;
-  /** Merchant locations. There is a maximum of ten on the object. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
-  merchantLocations?: MerchantLocationList | undefined;
-  /** Required. The state of the object. This field is used to determine how an object is displayed in the app. For example, an `inactive` object is moved to the "Expired passes" section. */
-  state?: EventTicketObjectStateEnum | (string & {}) | undefined;
-  /** A copy of the inherited fields of the parent class. These fields are retrieved during a GET. */
-  classReference?: EventTicketClass | undefined;
-  /** The rotating barcode type and value. */
-  rotatingBarcode?: RotatingBarcode | undefined;
-  /** Whether or not field updates to this object should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If set to DO_NOT_NOTIFY or NOTIFICATION_SETTINGS_UNSPECIFIED, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
-  notifyPreference?: EventTicketObjectNotifyPreferenceEnum | (string & {}) | undefined;
-  /** Indicates if the object has users. This field is set by the platform. */
-  hasUsers?: boolean | undefined;
-  /** Pass constraints for the object. Includes limiting NFC and screenshot behaviors. */
-  passConstraints?: PassConstraints | undefined;
+  /** Links module data. If links module data is also defined on the class, both will be displayed. */
+  linksModuleData?: LinksModuleData | undefined;
   /** Deprecated. Use textModulesData instead. */
   infoModuleData?: InfoModuleData | undefined;
-  /** Indicates if notifications should explicitly be suppressed. If this field is set to true, regardless of the `messages` field, expiration notifications to the user will be suppressed. By default, this field is set to false. Currently, this can only be set for offers. */
-  disableExpirationNotification?: boolean | undefined;
+  /** Deprecated */
+  version?: string | undefined;
+  /** A copy of the inherited fields of the parent class. These fields are retrieved during a GET. */
+  classReference?: EventTicketClass | undefined;
+  /** Restrictions on the object that needs to be verified before the user tries to save the pass. Note that this restrictions will only be applied during save time. If the restrictions changed after a user saves the pass, the new restrictions will not be applied to an already saved pass. */
+  saveRestrictions?: SaveRestrictions | undefined;
+  /** Whether this object is currently linked to a single device. This field is set by the platform when a user saves the object, linking it to their device. Intended for use by select partners. Contact support for additional information. */
+  hasLinkedDevice?: boolean | undefined;
+  /** Optional banner image displayed on the front of the card. If none is present, hero image of the class, if present, will be displayed. If hero image of the class is also not present, nothing will be displayed. */
+  heroImage?: Image | undefined;
+  /** Required. The state of the object. This field is used to determine how an object is displayed in the app. For example, an `inactive` object is moved to the "Expired passes" section. */
+  state?: EventTicketObjectStateEnum | (string & {}) | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#eventTicketObject"`. */
+  kind?: string | undefined;
+  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
+  messages?: MessageList | undefined;
+  /** Required. The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. The unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
+  id?: string | undefined;
+  /** Whether or not field updates to this object should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If set to DO_NOT_NOTIFY or NOTIFICATION_SETTINGS_UNSPECIFIED, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
+  notifyPreference?: EventTicketObjectNotifyPreferenceEnum | (string & {}) | undefined;
+  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
+  hexBackgroundColor?: string | undefined;
+  /** The number of the ticket. This can be a unique identifier across all tickets in an issuer's system, all tickets for the event (e.g. XYZ1234512345), or all tickets in the order (1, 2, 3, etc.). */
+  ticketNumber?: string | undefined;
+  /** Name of the ticket holder, if the ticket is assigned to a person. E.g. "John Doe" or "Jane Doe". */
+  ticketHolderName?: string | undefined;
   /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
   imageModulesData?: ImageModuleDataList | undefined;
   /** Optional value added module data. Maximum of fifteen on the object. For a pass only fifteen will be displayed. */
   valueAddedModuleData?: ValueAddedModuleDataList | undefined;
-  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
-  hexBackgroundColor?: string | undefined;
+  /** Pass constraints for the object. Includes limiting NFC and screenshot behaviors. */
+  passConstraints?: PassConstraints | undefined;
+  /** Information that controls how passes are grouped together. */
+  groupingInfo?: GroupingInfo | undefined;
+  /** Merchant locations. There is a maximum of ten on the object. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
+  merchantLocations?: MerchantLocationList | undefined;
+  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
+  textModulesData?: TextModuleDataList | undefined;
   /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding class only object AppLinkData will be displayed. */
   appLinkData?: AppLinkData | undefined;
-  /** Links module data. If links module data is also defined on the class, both will be displayed. */
-  linksModuleData?: LinksModuleData | undefined;
   /** A list of offer objects linked to this event ticket. The offer objects must already exist. Offer object IDs should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. */
   linkedOfferIds?: StringList | undefined;
-  /** Deprecated */
-  version?: string | undefined;
-  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
-  messages?: MessageList | undefined;
+  /** The face value of the ticket, matching what would be printed on a physical version of the ticket. */
+  faceValue?: Money | undefined;
+  /** The value that will be transmitted to a Smart Tap certified terminal over NFC for this object. The class level fields `enableSmartTap` and `redemptionIssuers` must also be set up correctly in order for the pass to support Smart Tap. Only ASCII characters are supported. */
+  smartTapRedemptionValue?: string | undefined;
+  /** linked_object_ids are a list of other objects such as event ticket, loyalty, offer, generic, giftcard, transit and boarding pass that should be automatically attached to this event ticket object. If a user had saved this event ticket, then these linked_object_ids would be automatically pushed to the user's wallet (unless they turned off the setting to receive such linked passes). Make sure that objects present in linked_object_ids are already inserted - if not, calls would fail. Once linked, the linked objects cannot be unlinked. You cannot link objects belonging to another issuer. There is a limit to the number of objects that can be linked to a single object. After the limit is reached, new linked objects in the call will be ignored silently. Object IDs should follow the format issuer ID. identifier where the former is issued by Google and the latter is chosen by you. */
+  linkedObjectIds?: StringList | undefined;
+  /** The barcode type and value. */
+  barcode?: Barcode | undefined;
+  /** Note: This field is currently not supported to trigger geo notifications. */
+  locations?: LatLongPointList | undefined;
+  /** Seating details for this ticket. */
+  seatInfo?: EventSeat | undefined;
+  /** Indicates if the object has users. This field is set by the platform. */
+  hasUsers?: boolean | undefined;
+  /** The type of the ticket, such as "Adult" or "Child", or "VIP" or "Standard". */
+  ticketType?: LocalizedString | undefined;
+  /** The time period this object will be `active` and object can be used. An object's state will be changed to `expired` when this time period has passed. */
+  validTimeInterval?: TimeInterval | undefined;
+  /** Reservation details for this ticket. This is expected to be shared amongst all tickets that were purchased in the same order. */
+  reservationInfo?: EventReservationInfo | undefined;
+  /** The rotating barcode type and value. */
+  rotatingBarcode?: RotatingBarcode | undefined;
+  /** Required. The class associated with this object. The class must be of the same type as this object, must already exist, and must be approved. Class IDs should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. */
+  classId?: string | undefined;
+  /** Indicates if notifications should explicitly be suppressed. If this field is set to true, regardless of the `messages` field, expiration notifications to the user will be suppressed. By default, this field is set to false. Currently, this can only be set for offers. */
+  disableExpirationNotification?: boolean | undefined;
 }
 export interface EventTicketObjectAddMessageResponse {
   /** The updated EventTicketObject resource. */
@@ -926,66 +926,16 @@ export interface AddmessageFlightclassRequest extends AddMessageRequest {
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
-export interface FlightCarrier {
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#flightCarrier"`. */
-  kind?: string | undefined;
-  /** Three character ICAO airline code of the marketing carrier (as opposed to operating carrier). Exactly one of this or `carrierIataCode` needs to be provided for `carrier` and `operatingCarrier`. eg: "EZY" for Easy Jet */
-  carrierIcaoCode?: string | undefined;
-  /** A logo for the airline described by carrierIataCode and localizedAirlineName. This logo will be rendered at the top of the detailed card view. */
-  airlineLogo?: Image | undefined;
-  /** A logo for the airline alliance, displayed below the QR code that the passenger scans to board. */
-  airlineAllianceLogo?: Image | undefined;
-  /** A localized name of the airline specified by carrierIataCode. If unset, `issuer_name` or `localized_issuer_name` from `FlightClass` will be used for display purposes. eg: "Swiss Air" for "LX" */
-  airlineName?: LocalizedString | undefined;
-  /** Two character IATA airline code of the marketing carrier (as opposed to operating carrier). Exactly one of this or `carrierIcaoCode` needs to be provided for `carrier` and `operatingCarrier`. eg: "LX" for Swiss Air */
-  carrierIataCode?: string | undefined;
-  /** The wide logo of the airline. When provided, this will be used in place of the airline logo in the top left of the card view. */
-  wideAirlineLogo?: Image | undefined;
-}
-export interface FlightHeader {
-  /** Information about airline carrier. This is a required property of `flightHeader`. */
-  carrier?: FlightCarrier | undefined;
-  /** The flight number without IATA carrier code. This field should contain only digits. This is a required property of `flightHeader`. eg: "123" */
-  flightNumber?: string | undefined;
-  /** The flight number used by the operating carrier without IATA carrier code. This field should contain only digits. eg: "234" */
-  operatingFlightNumber?: string | undefined;
-  /** Override value to use for flight number. The default value used for display purposes is carrier + flight_number. If a different value needs to be shown to passengers, use this field to override the default behavior. eg: "XX1234 / YY576" */
-  flightNumberDisplayOverride?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#flightHeader"`. */
-  kind?: string | undefined;
-  /** Information about operating airline carrier. */
-  operatingCarrier?: FlightCarrier | undefined;
-}
-export type FlightClassFlightStatusEnum =
-  | "FLIGHT_STATUS_UNSPECIFIED"
-  | "SCHEDULED"
-  | "scheduled"
-  | "ACTIVE"
-  | "active"
-  | "LANDED"
-  | "landed"
-  | "CANCELLED"
-  | "cancelled"
-  | "REDIRECTED"
-  | "redirected"
-  | "DIVERTED"
-  | "diverted";
-export type FlightClassViewUnlockRequirementEnum =
-  | "VIEW_UNLOCK_REQUIREMENT_UNSPECIFIED"
-  | "UNLOCK_NOT_REQUIRED"
-  | "UNLOCK_REQUIRED_TO_VIEW";
-export interface AirportInfo {
-  /** A name of the gate. Eg: "B59" or "59" */
-  gate?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#airportInfo"`. */
-  kind?: string | undefined;
-  /** Optional field that overrides the airport city name defined by IATA. By default, Google takes the `airportIataCode` provided and maps it to the official airport city name defined by IATA. Official IATA airport city names can be found at IATA airport city names website. For example, for the airport IATA code "LTN", IATA website tells us that the corresponding airport city is "London". If this field is not populated, Google would display "London". However, populating this field with a custom name (eg: "London Luton") would override it. */
-  airportNameOverride?: LocalizedString | undefined;
-  /** Terminal name. Eg: "INTL" or "I" */
-  terminal?: string | undefined;
-  /** Three character IATA airport code. This is a required field for `origin` and `destination`. Eg: "SFO" */
-  airportIataCode?: string | undefined;
-}
+export type FlightClassReviewStatusEnum =
+  | "REVIEW_STATUS_UNSPECIFIED"
+  | "UNDER_REVIEW"
+  | "underReview"
+  | "APPROVED"
+  | "approved"
+  | "REJECTED"
+  | "rejected"
+  | "DRAFT"
+  | "draft";
 export type BoardingAndSeatingPolicyBoardingPolicyEnum =
   | "BOARDING_POLICY_UNSPECIFIED"
   | "ZONE_BASED"
@@ -1012,19 +962,65 @@ export interface BoardingAndSeatingPolicy {
   /** Seating policy which dictates how we display the seat class. If unset, Google will default to `cabinBased`. */
   seatClassPolicy?: BoardingAndSeatingPolicySeatClassPolicyEnum | (string & {}) | undefined;
 }
-export type FlightClassReviewStatusEnum =
-  | "REVIEW_STATUS_UNSPECIFIED"
-  | "UNDER_REVIEW"
-  | "underReview"
-  | "APPROVED"
-  | "approved"
-  | "REJECTED"
-  | "rejected"
-  | "DRAFT"
-  | "draft";
+export interface AirportInfo {
+  /** Three character IATA airport code. This is a required field for `origin` and `destination`. Eg: "SFO" */
+  airportIataCode?: string | undefined;
+  /** Optional field that overrides the airport city name defined by IATA. By default, Google takes the `airportIataCode` provided and maps it to the official airport city name defined by IATA. Official IATA airport city names can be found at IATA airport city names website. For example, for the airport IATA code "LTN", IATA website tells us that the corresponding airport city is "London". If this field is not populated, Google would display "London". However, populating this field with a custom name (eg: "London Luton") would override it. */
+  airportNameOverride?: LocalizedString | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#airportInfo"`. */
+  kind?: string | undefined;
+  /** A name of the gate. Eg: "B59" or "59" */
+  gate?: string | undefined;
+  /** Terminal name. Eg: "INTL" or "I" */
+  terminal?: string | undefined;
+}
+export interface FlightCarrier {
+  /** A logo for the airline alliance, displayed below the QR code that the passenger scans to board. */
+  airlineAllianceLogo?: Image | undefined;
+  /** The wide logo of the airline. When provided, this will be used in place of the airline logo in the top left of the card view. */
+  wideAirlineLogo?: Image | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#flightCarrier"`. */
+  kind?: string | undefined;
+  /** A logo for the airline described by carrierIataCode and localizedAirlineName. This logo will be rendered at the top of the detailed card view. */
+  airlineLogo?: Image | undefined;
+  /** Two character IATA airline code of the marketing carrier (as opposed to operating carrier). Exactly one of this or `carrierIcaoCode` needs to be provided for `carrier` and `operatingCarrier`. eg: "LX" for Swiss Air */
+  carrierIataCode?: string | undefined;
+  /** Three character ICAO airline code of the marketing carrier (as opposed to operating carrier). Exactly one of this or `carrierIataCode` needs to be provided for `carrier` and `operatingCarrier`. eg: "EZY" for Easy Jet */
+  carrierIcaoCode?: string | undefined;
+  /** A localized name of the airline specified by carrierIataCode. If unset, `issuer_name` or `localized_issuer_name` from `FlightClass` will be used for display purposes. eg: "Swiss Air" for "LX" */
+  airlineName?: LocalizedString | undefined;
+}
+export interface FlightHeader {
+  /** Override value to use for flight number. The default value used for display purposes is carrier + flight_number. If a different value needs to be shown to passengers, use this field to override the default behavior. eg: "XX1234 / YY576" */
+  flightNumberDisplayOverride?: string | undefined;
+  /** Information about operating airline carrier. */
+  operatingCarrier?: FlightCarrier | undefined;
+  /** Information about airline carrier. This is a required property of `flightHeader`. */
+  carrier?: FlightCarrier | undefined;
+  /** The flight number used by the operating carrier without IATA carrier code. This field should contain only digits. eg: "234" */
+  operatingFlightNumber?: string | undefined;
+  /** The flight number without IATA carrier code. This field should contain only digits. This is a required property of `flightHeader`. eg: "123" */
+  flightNumber?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#flightHeader"`. */
+  kind?: string | undefined;
+}
 export type FlightClassNotifyPreferenceEnum =
   | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
   | "NOTIFY_ON_UPDATE";
+export type FlightClassFlightStatusEnum =
+  | "FLIGHT_STATUS_UNSPECIFIED"
+  | "SCHEDULED"
+  | "scheduled"
+  | "ACTIVE"
+  | "active"
+  | "LANDED"
+  | "landed"
+  | "CANCELLED"
+  | "cancelled"
+  | "REDIRECTED"
+  | "redirected"
+  | "DIVERTED"
+  | "diverted";
 export type FlightClassMultipleDevicesAndHoldersAllowedStatusEnum =
   | "STATUS_UNSPECIFIED"
   | "MULTIPLE_HOLDERS"
@@ -1033,92 +1029,96 @@ export type FlightClassMultipleDevicesAndHoldersAllowedStatusEnum =
   | "multipleHolders"
   | "oneUserAllDevices"
   | "oneUserOneDevice";
+export type FlightClassViewUnlockRequirementEnum =
+  | "VIEW_UNLOCK_REQUIREMENT_UNSPECIFIED"
+  | "UNLOCK_NOT_REQUIRED"
+  | "UNLOCK_REQUIRED_TO_VIEW";
 export interface FlightClass {
-  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
-  messages?: MessageList | undefined;
-  /** The scheduled time the aircraft plans to reach the destination gate (not the runway). Note: This field should not change too close to the flight time. For updates to departure times (delays, etc), please set `localEstimatedOrActualArrivalDateTime`. This is an ISO 8601 extended format date/time without an offset. Time may be specified up to millisecond precision. eg: `2027-03-05T06:30:00` This should be the local date/time at the airport (not a UTC time). Google will reject the request if UTC offset is provided. Time zones will be calculated by Google based on arrival airport. */
-  localScheduledArrivalDateTime?: string | undefined;
-  /** The URI of your application's home page. Populating the URI in this field results in the exact same behavior as populating an URI in linksModuleData (when an object is rendered, a link to the homepage is shown in what would usually be thought of as the linksModuleData section of the object). */
-  homepageUri?: Uri | undefined;
-  /** Callback options to be used to call the issuer back for every save/delete of an object for this class by the end-user. All objects of this class are eligible for the callback. */
-  callbackOptions?: CallbackOptions | undefined;
-  /** If this field is present, boarding passes served to a user's device will always be in this language. Represents the BCP 47 language tag. Example values are "en-US", "en-GB", "de", or "de-AT". */
-  languageOverride?: string | undefined;
-  /** Required. The issuer name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. Ignored if `localizedIssuerName` is set, including when a patch request sets only this field. To change the issuer name of a class that has `localizedIssuerName`, update `localizedIssuerName` instead. */
-  issuerName?: string | undefined;
-  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
-  textModulesData?: TextModuleDataList | undefined;
-  /** Required. Information about the flight carrier and number. */
-  flightHeader?: FlightHeader | undefined;
-  /** Identifies whether this class supports Smart Tap. The `redemptionIssuers` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  enableSmartTap?: boolean | undefined;
-  /** Status of this flight. If unset, Google will compute status based on data from other sources, such as FlightStats, etc. Note: Google-computed status will not be returned in API responses. */
-  flightStatus?: FlightClassFlightStatusEnum | (string & {}) | undefined;
-  /** View Unlock Requirement options for the boarding pass. */
-  viewUnlockRequirement?: FlightClassViewUnlockRequirementEnum | (string & {}) | undefined;
-  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding object that will be used instead. */
-  appLinkData?: AppLinkData | undefined;
-  /** The estimated time the aircraft plans to pull from the gate or the actual time the aircraft already pulled from the gate. Note: This is not the runway time. This field should be set if at least one of the below is true: - It differs from the scheduled time. Google will use it to calculate the delay. - The aircraft already pulled from the gate. Google will use it to inform the user when the flight actually departed. This is an ISO 8601 extended format date/time without an offset. Time may be specified up to millisecond precision. eg: `2027-03-05T06:30:00` This should be the local date/time at the airport (not a UTC time). Google will reject the request if UTC offset is provided. Time zones will be calculated by Google based on departure airport. */
-  localEstimatedOrActualDepartureDateTime?: string | undefined;
-  /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  redemptionIssuers?: StringList | undefined;
-  /** Optional value added module data. Maximum of fifteen on the class. For a pass only fifteen will be displayed, prioritizing those from the object. */
-  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
-  /** The review comments set by the platform when a class is marked `approved` or `rejected`. */
-  review?: Review | undefined;
-  /** Required. Origin airport. */
-  origin?: AirportInfo | undefined;
-  /** Deprecated. Use textModulesData instead. */
-  infoModuleData?: InfoModuleData | undefined;
-  /** Required. Destination airport. */
-  destination?: AirportInfo | undefined;
-  /** Template information about how the class should be displayed. If unset, Google will fallback to a default set of fields to display. */
-  classTemplateInfo?: ClassTemplateInfo | undefined;
-  /** Links module data. If links module data is also defined on the object, both will be displayed. */
-  linksModuleData?: LinksModuleData | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#flightClass"`. */
-  kind?: string | undefined;
-  /** The gate closing time as it would be printed on the boarding pass. Do not set this field if you do not want to print it in the boarding pass. This is an ISO 8601 extended format date/time without an offset. Time may be specified up to millisecond precision. eg: `2027-03-05T06:30:00` This should be the local date/time at the airport (not a UTC time). Google will reject the request if UTC offset is provided. Time zones will be calculated by Google based on departure airport. */
-  localGateClosingDateTime?: string | undefined;
-  /** Optional banner image displayed on the front of the card. If none is present, nothing will be displayed. The image will display at 100% width. */
-  heroImage?: Image | undefined;
-  /** Note: This field is currently not supported to trigger geo notifications. */
-  locations?: LatLongPointList | undefined;
-  /** Merchant locations. There is a maximum of ten on the class. Any additional MerchantLocations added beyond the 10 will be rejected by the validator. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
-  merchantLocations?: MerchantLocationList | undefined;
-  /** The boarding time as it would be printed on the boarding pass. This is an ISO 8601 extended format date/time without an offset. Time may be specified up to millisecond precision. eg: `2027-03-05T06:30:00` This should be the local date/time at the airport (not a UTC time). Google will reject the request if UTC offset is provided. Time zones will be calculated by Google based on departure airport. */
-  localBoardingDateTime?: string | undefined;
-  /** Required. The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
-  id?: string | undefined;
-  /** Required. The scheduled date and time when the aircraft is expected to depart the gate (not the runway) Note: This field should not change too close to the departure time. For updates to departure times (delays, etc), please set `localEstimatedOrActualDepartureDateTime`. This is an ISO 8601 extended format date/time without an offset. Time may be specified up to millisecond precision. eg: `2027-03-05T06:30:00` This should be the local date/time at the airport (not a UTC time). Google will reject the request if UTC offset is provided. Time zones will be calculated by Google based on departure airport. */
-  localScheduledDepartureDateTime?: string | undefined;
-  /** Deprecated */
-  version?: string | undefined;
-  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
-  hexBackgroundColor?: string | undefined;
-  /** Policies for boarding and seating. These will inform which labels will be shown to users. */
-  boardingAndSeatingPolicy?: BoardingAndSeatingPolicy | undefined;
   /** Required. The status of the class. This field can be set to `draft` or `underReview` using the insert, patch, or update API calls. Once the review state is changed from `draft` it may not be changed back to `draft`. You should keep this field to `draft` when the class is under development. A `draft` class cannot be used to create any object. You should set this field to `underReview` when you believe the class is ready for use. The platform will automatically set this field to `approved` and it can be immediately used to create or migrate objects. When updating an already `approved` class you should keep setting this field to `underReview`. */
   reviewStatus?: FlightClassReviewStatusEnum | (string & {}) | undefined;
-  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
-  imageModulesData?: ImageModuleDataList | undefined;
-  /** Country code used to display the card's country (when the user is not in that country), as well as to display localized content when content is not available in the user's locale. */
-  countryCode?: string | undefined;
+  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding object that will be used instead. */
+  appLinkData?: AppLinkData | undefined;
+  /** The gate closing time as it would be printed on the boarding pass. Do not set this field if you do not want to print it in the boarding pass. This is an ISO 8601 extended format date/time without an offset. Time may be specified up to millisecond precision. eg: `2027-03-05T06:30:00` This should be the local date/time at the airport (not a UTC time). Google will reject the request if UTC offset is provided. Time zones will be calculated by Google based on departure airport. */
+  localGateClosingDateTime?: string | undefined;
   /** Optional information about the security animation. If this is set a security animation will be rendered on pass details. */
   securityAnimation?: SecurityAnimation | undefined;
+  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
+  textModulesData?: TextModuleDataList | undefined;
+  /** Deprecated */
+  version?: string | undefined;
+  /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
+  redemptionIssuers?: StringList | undefined;
+  /** The scheduled time the aircraft plans to reach the destination gate (not the runway). Note: This field should not change too close to the flight time. For updates to departure times (delays, etc), please set `localEstimatedOrActualArrivalDateTime`. This is an ISO 8601 extended format date/time without an offset. Time may be specified up to millisecond precision. eg: `2027-03-05T06:30:00` This should be the local date/time at the airport (not a UTC time). Google will reject the request if UTC offset is provided. Time zones will be calculated by Google based on arrival airport. */
+  localScheduledArrivalDateTime?: string | undefined;
+  /** Deprecated. Use textModulesData instead. */
+  infoModuleData?: InfoModuleData | undefined;
   /** Translated strings for the issuer_name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. If set, this field takes precedence over `issuerName`. */
   localizedIssuerName?: LocalizedString | undefined;
+  /** Note: This field is currently not supported to trigger geo notifications. */
+  locations?: LatLongPointList | undefined;
+  /** The review comments set by the platform when a class is marked `approved` or `rejected`. */
+  review?: Review | undefined;
+  /** Policies for boarding and seating. These will inform which labels will be shown to users. */
+  boardingAndSeatingPolicy?: BoardingAndSeatingPolicy | undefined;
   /** The estimated time the aircraft plans to reach the destination gate (not the runway) or the actual time it reached the gate. This field should be set if at least one of the below is true: - It differs from the scheduled time. Google will use it to calculate the delay. - The aircraft already arrived at the gate. Google will use it to inform the user that the flight has arrived at the gate. This is an ISO 8601 extended format date/time without an offset. Time may be specified up to millisecond precision. eg: `2027-03-05T06:30:00` This should be the local date/time at the airport (not a UTC time). Google will reject the request if UTC offset is provided. Time zones will be calculated by Google based on arrival airport. */
   localEstimatedOrActualArrivalDateTime?: string | undefined;
+  /** Required. Destination airport. */
+  destination?: AirportInfo | undefined;
+  /** Required. Information about the flight carrier and number. */
+  flightHeader?: FlightHeader | undefined;
   /** Whether or not field updates to this class should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If not specified, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
   notifyPreference?: FlightClassNotifyPreferenceEnum | (string & {}) | undefined;
-  /** Deprecated. */
-  wordMark?: Image | undefined;
+  /** Template information about how the class should be displayed. If unset, Google will fallback to a default set of fields to display. */
+  classTemplateInfo?: ClassTemplateInfo | undefined;
+  /** Country code used to display the card's country (when the user is not in that country), as well as to display localized content when content is not available in the user's locale. */
+  countryCode?: string | undefined;
+  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
+  imageModulesData?: ImageModuleDataList | undefined;
+  /** Optional value added module data. Maximum of fifteen on the class. For a pass only fifteen will be displayed, prioritizing those from the object. */
+  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
+  /** Identifies whether this class supports Smart Tap. The `redemptionIssuers` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
+  enableSmartTap?: boolean | undefined;
+  /** Merchant locations. There is a maximum of ten on the class. Any additional MerchantLocations added beyond the 10 will be rejected by the validator. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
+  merchantLocations?: MerchantLocationList | undefined;
+  /** Status of this flight. If unset, Google will compute status based on data from other sources, such as FlightStats, etc. Note: Google-computed status will not be returned in API responses. */
+  flightStatus?: FlightClassFlightStatusEnum | (string & {}) | undefined;
+  /** Required. The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
+  id?: string | undefined;
   /** Identifies whether multiple users and devices will save the same object referencing this class. */
   multipleDevicesAndHoldersAllowedStatus?:
     | FlightClassMultipleDevicesAndHoldersAllowedStatusEnum
     | (string & {})
     | undefined;
+  /** Links module data. If links module data is also defined on the object, both will be displayed. */
+  linksModuleData?: LinksModuleData | undefined;
+  /** If this field is present, boarding passes served to a user's device will always be in this language. Represents the BCP 47 language tag. Example values are "en-US", "en-GB", "de", or "de-AT". */
+  languageOverride?: string | undefined;
+  /** Deprecated. */
+  wordMark?: Image | undefined;
+  /** The URI of your application's home page. Populating the URI in this field results in the exact same behavior as populating an URI in linksModuleData (when an object is rendered, a link to the homepage is shown in what would usually be thought of as the linksModuleData section of the object). */
+  homepageUri?: Uri | undefined;
+  /** The estimated time the aircraft plans to pull from the gate or the actual time the aircraft already pulled from the gate. Note: This is not the runway time. This field should be set if at least one of the below is true: - It differs from the scheduled time. Google will use it to calculate the delay. - The aircraft already pulled from the gate. Google will use it to inform the user when the flight actually departed. This is an ISO 8601 extended format date/time without an offset. Time may be specified up to millisecond precision. eg: `2027-03-05T06:30:00` This should be the local date/time at the airport (not a UTC time). Google will reject the request if UTC offset is provided. Time zones will be calculated by Google based on departure airport. */
+  localEstimatedOrActualDepartureDateTime?: string | undefined;
+  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
+  messages?: MessageList | undefined;
+  /** Callback options to be used to call the issuer back for every save/delete of an object for this class by the end-user. All objects of this class are eligible for the callback. */
+  callbackOptions?: CallbackOptions | undefined;
+  /** The boarding time as it would be printed on the boarding pass. This is an ISO 8601 extended format date/time without an offset. Time may be specified up to millisecond precision. eg: `2027-03-05T06:30:00` This should be the local date/time at the airport (not a UTC time). Google will reject the request if UTC offset is provided. Time zones will be calculated by Google based on departure airport. */
+  localBoardingDateTime?: string | undefined;
+  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
+  hexBackgroundColor?: string | undefined;
+  /** Optional banner image displayed on the front of the card. If none is present, nothing will be displayed. The image will display at 100% width. */
+  heroImage?: Image | undefined;
+  /** Required. The scheduled date and time when the aircraft is expected to depart the gate (not the runway) Note: This field should not change too close to the departure time. For updates to departure times (delays, etc), please set `localEstimatedOrActualDepartureDateTime`. This is an ISO 8601 extended format date/time without an offset. Time may be specified up to millisecond precision. eg: `2027-03-05T06:30:00` This should be the local date/time at the airport (not a UTC time). Google will reject the request if UTC offset is provided. Time zones will be calculated by Google based on departure airport. */
+  localScheduledDepartureDateTime?: string | undefined;
+  /** Required. Origin airport. */
+  origin?: AirportInfo | undefined;
+  /** Required. The issuer name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. Ignored if `localizedIssuerName` is set, including when a patch request sets only this field. To change the issuer name of a class that has `localizedIssuerName`, update `localizedIssuerName` instead. */
+  issuerName?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#flightClass"`. */
+  kind?: string | undefined;
+  /** View Unlock Requirement options for the boarding pass. */
+  viewUnlockRequirement?: FlightClassViewUnlockRequirementEnum | (string & {}) | undefined;
   /** Deprecated. Use `multipleDevicesAndHoldersAllowedStatus` instead. */
   allowMultipleUsersPerObject?: boolean | undefined;
 }
@@ -1133,22 +1133,48 @@ export interface AddmessageFlightobjectRequest extends AddMessageRequest {
   resourceId: string;
 }
 export interface FrequentFlyerInfo {
-  /** Frequent flyer number. Required for each nested object of kind `walletobjects#frequentFlyerInfo`. */
-  frequentFlyerNumber?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#frequentFlyerInfo"`. */
   kind?: string | undefined;
   /** Frequent flyer program name. eg: "Lufthansa Miles & More" */
   frequentFlyerProgramName?: LocalizedString | undefined;
+  /** Frequent flyer number. Required for each nested object of kind `walletobjects#frequentFlyerInfo`. */
+  frequentFlyerNumber?: string | undefined;
 }
 export interface ReservationInfo {
   /** Frequent flyer membership information. */
   frequentFlyerInfo?: FrequentFlyerInfo | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#reservationInfo"`. */
   kind?: string | undefined;
-  /** E-ticket number. */
-  eticketNumber?: string | undefined;
   /** Confirmation code needed to check into this flight. This is the number that the passenger would enter into a kiosk at the airport to look up the flight and print a boarding pass. */
   confirmationCode?: string | undefined;
+  /** E-ticket number. */
+  eticketNumber?: string | undefined;
+}
+export type BoardingAndSeatingInfoBoardingDoorEnum =
+  | "BOARDING_DOOR_UNSPECIFIED"
+  | "FRONT"
+  | "front"
+  | "BACK"
+  | "back";
+export interface BoardingAndSeatingInfo {
+  /** A small image shown above the boarding barcode. Airlines can use it to communicate any special boarding privileges. In the event the security program logo is also set, this image might be rendered alongside the logo for that security program. */
+  boardingPrivilegeImage?: Image | undefined;
+  /** The value of the seat class. eg: "Economy" or "Economy Plus" */
+  seatClass?: string | undefined;
+  /** The value of boarding group (or zone) this passenger shall board with. eg: "B" The label for this value will be determined by the `boardingPolicy` field in the `flightClass` referenced by this object. */
+  boardingGroup?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#boardingAndSeatingInfo"`. */
+  kind?: string | undefined;
+  /** The sequence number on the boarding pass. This usually matches the sequence in which the passengers checked in. Airline might use the number for manual boarding and bag tags. eg: "49" */
+  sequenceNumber?: string | undefined;
+  /** Set this field only if this flight boards through more than one door or bridge and you want to explicitly print the door location on the boarding pass. Most airlines route their passengers to the right door or bridge by refering to doors/bridges by the `seatClass`. In those cases `boardingDoor` should not be set. */
+  boardingDoor?: BoardingAndSeatingInfoBoardingDoorEnum | (string & {}) | undefined;
+  /** The value of boarding position. eg: "76" */
+  boardingPosition?: string | undefined;
+  /** The value of passenger seat. If there is no specific identifier, use `seatAssignment` instead. eg: "25A" */
+  seatNumber?: string | undefined;
+  /** The passenger's seat assignment. To be used when there is no specific identifier to use in `seatNumber`. eg: "assigned at gate" */
+  seatAssignment?: LocalizedString | undefined;
 }
 export type FlightObjectStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1163,99 +1189,73 @@ export type FlightObjectStateEnum =
 export type FlightObjectNotifyPreferenceEnum =
   | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
   | "NOTIFY_ON_UPDATE";
-export type BoardingAndSeatingInfoBoardingDoorEnum =
-  | "BOARDING_DOOR_UNSPECIFIED"
-  | "FRONT"
-  | "front"
-  | "BACK"
-  | "back";
-export interface BoardingAndSeatingInfo {
-  /** A small image shown above the boarding barcode. Airlines can use it to communicate any special boarding privileges. In the event the security program logo is also set, this image might be rendered alongside the logo for that security program. */
-  boardingPrivilegeImage?: Image | undefined;
-  /** The value of boarding group (or zone) this passenger shall board with. eg: "B" The label for this value will be determined by the `boardingPolicy` field in the `flightClass` referenced by this object. */
-  boardingGroup?: string | undefined;
-  /** The passenger's seat assignment. To be used when there is no specific identifier to use in `seatNumber`. eg: "assigned at gate" */
-  seatAssignment?: LocalizedString | undefined;
-  /** The value of boarding position. eg: "76" */
-  boardingPosition?: string | undefined;
-  /** The value of the seat class. eg: "Economy" or "Economy Plus" */
-  seatClass?: string | undefined;
-  /** The value of passenger seat. If there is no specific identifier, use `seatAssignment` instead. eg: "25A" */
-  seatNumber?: string | undefined;
-  /** Set this field only if this flight boards through more than one door or bridge and you want to explicitly print the door location on the boarding pass. Most airlines route their passengers to the right door or bridge by refering to doors/bridges by the `seatClass`. In those cases `boardingDoor` should not be set. */
-  boardingDoor?: BoardingAndSeatingInfoBoardingDoorEnum | (string & {}) | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#boardingAndSeatingInfo"`. */
-  kind?: string | undefined;
-  /** The sequence number on the boarding pass. This usually matches the sequence in which the passengers checked in. Airline might use the number for manual boarding and bag tags. eg: "49" */
-  sequenceNumber?: string | undefined;
-}
 export interface FlightObject {
-  /** Required. Information about flight reservation. */
-  reservationInfo?: ReservationInfo | undefined;
-  /** Restrictions on the object that needs to be verified before the user tries to save the pass. Note that this restrictions will only be applied during save time. If the restrictions changed after a user saves the pass, the new restrictions will not be applied to an already saved pass. */
-  saveRestrictions?: SaveRestrictions | undefined;
-  /** Note: This field is currently not supported to trigger geo notifications. */
-  locations?: LatLongPointList | undefined;
-  /** Optional banner image displayed on the front of the card. If none is present, hero image of the class, if present, will be displayed. If hero image of the class is also not present, nothing will be displayed. */
-  heroImage?: Image | undefined;
-  /** Required. The state of the object. This field is used to determine how an object is displayed in the app. For example, an `inactive` object is moved to the "Expired passes" section. */
-  state?: FlightObjectStateEnum | (string & {}) | undefined;
-  /** Deprecated. Use textModulesData instead. */
-  infoModuleData?: InfoModuleData | undefined;
-  /** Whether this object is currently linked to a single device. This field is set by the platform when a user saves the object, linking it to their device. Intended for use by select partners. Contact support for additional information. */
-  hasLinkedDevice?: boolean | undefined;
-  /** Information that controls how passes are grouped together. */
-  groupingInfo?: GroupingInfo | undefined;
   /** Required. The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. The unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   id?: string | undefined;
-  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
-  textModulesData?: TextModuleDataList | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#flightObject"`. */
-  kind?: string | undefined;
-  /** A copy of the inherited fields of the parent class. These fields are retrieved during a GET. */
-  classReference?: FlightClass | undefined;
-  /** Merchant locations. There is a maximum of ten on the object. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
-  merchantLocations?: MerchantLocationList | undefined;
-  /** Deprecated */
-  version?: string | undefined;
-  /** The time period this object will be `active` and object can be used. An object's state will be changed to `expired` when this time period has passed. */
-  validTimeInterval?: TimeInterval | undefined;
-  /** Indicates if the object has users. This field is set by the platform. */
-  hasUsers?: boolean | undefined;
-  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
-  imageModulesData?: ImageModuleDataList | undefined;
-  /** Whether or not field updates to this object should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If set to DO_NOT_NOTIFY or NOTIFICATION_SETTINGS_UNSPECIFIED, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
-  notifyPreference?: FlightObjectNotifyPreferenceEnum | (string & {}) | undefined;
-  /** linked_object_ids are a list of other objects such as event ticket, loyalty, offer, generic, giftcard, transit and boarding pass that should be automatically attached to this flight object. If a user had saved this boarding pass, then these linked_object_ids would be automatically pushed to the user's wallet (unless they turned off the setting to receive such linked passes). Make sure that objects present in linked_object_ids are already inserted - if not, calls would fail. Once linked, the linked objects cannot be unlinked. You cannot link objects belonging to another issuer. There is a limit to the number of objects that can be linked to a single object. After the limit is reached, new linked objects in the call will be ignored silently. Object IDs should follow the format issuer ID. identifier where the former is issued by Google and the latter is chosen by you. */
-  linkedObjectIds?: StringList | undefined;
-  /** An image for the security program that applies to the passenger. */
-  securityProgramLogo?: Image | undefined;
-  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding class only object AppLinkData will be displayed. */
-  appLinkData?: AppLinkData | undefined;
+  /** The rotating barcode type and value. */
+  rotatingBarcode?: RotatingBarcode | undefined;
+  /** Deprecated. Use textModulesData instead. */
+  infoModuleData?: InfoModuleData | undefined;
+  /** Note: This field is currently not supported to trigger geo notifications. */
+  locations?: LatLongPointList | undefined;
+  /** Required. Information about flight reservation. */
+  reservationInfo?: ReservationInfo | undefined;
   /** Passenger specific information about boarding and seating. */
   boardingAndSeatingInfo?: BoardingAndSeatingInfo | undefined;
-  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
-  messages?: MessageList | undefined;
+  /** A copy of the inherited fields of the parent class. These fields are retrieved during a GET. */
+  classReference?: FlightClass | undefined;
+  /** Deprecated */
+  version?: string | undefined;
   /** The value that will be transmitted to a Smart Tap certified terminal over NFC for this object. The class level fields `enableSmartTap` and `redemptionIssuers` must also be set up correctly in order for the pass to support Smart Tap. Only ASCII characters are supported. */
   smartTapRedemptionValue?: string | undefined;
+  /** linked_object_ids are a list of other objects such as event ticket, loyalty, offer, generic, giftcard, transit and boarding pass that should be automatically attached to this flight object. If a user had saved this boarding pass, then these linked_object_ids would be automatically pushed to the user's wallet (unless they turned off the setting to receive such linked passes). Make sure that objects present in linked_object_ids are already inserted - if not, calls would fail. Once linked, the linked objects cannot be unlinked. You cannot link objects belonging to another issuer. There is a limit to the number of objects that can be linked to a single object. After the limit is reached, new linked objects in the call will be ignored silently. Object IDs should follow the format issuer ID. identifier where the former is issued by Google and the latter is chosen by you. */
+  linkedObjectIds?: StringList | undefined;
+  /** Required. The state of the object. This field is used to determine how an object is displayed in the app. For example, an `inactive` object is moved to the "Expired passes" section. */
+  state?: FlightObjectStateEnum | (string & {}) | undefined;
+  /** Information that controls how passes are grouped together. */
+  groupingInfo?: GroupingInfo | undefined;
+  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding class only object AppLinkData will be displayed. */
+  appLinkData?: AppLinkData | undefined;
+  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
+  textModulesData?: TextModuleDataList | undefined;
+  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
+  messages?: MessageList | undefined;
+  /** The time period this object will be `active` and object can be used. An object's state will be changed to `expired` when this time period has passed. */
+  validTimeInterval?: TimeInterval | undefined;
+  /** The barcode type and value. */
+  barcode?: Barcode | undefined;
+  /** Required. Passenger name as it would appear on the boarding pass. eg: "Dave M Gahan" or "Gahan/Dave" or "GAHAN/DAVEM" */
+  passengerName?: string | undefined;
+  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
+  hexBackgroundColor?: string | undefined;
+  /** Restrictions on the object that needs to be verified before the user tries to save the pass. Note that this restrictions will only be applied during save time. If the restrictions changed after a user saves the pass, the new restrictions will not be applied to an already saved pass. */
+  saveRestrictions?: SaveRestrictions | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#flightObject"`. */
+  kind?: string | undefined;
+  /** Optional value added module data. Maximum of fifteen on the object. For a pass only fifteen will be displayed. */
+  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
   /** Pass constraints for the object. Includes limiting NFC and screenshot behaviors. */
   passConstraints?: PassConstraints | undefined;
   /** Indicates if notifications should explicitly be suppressed. If this field is set to true, regardless of the `messages` field, expiration notifications to the user will be suppressed. By default, this field is set to false. Currently, this can only be set for Flights. */
   disableExpirationNotification?: boolean | undefined;
-  /** The rotating barcode type and value. */
-  rotatingBarcode?: RotatingBarcode | undefined;
-  /** Optional value added module data. Maximum of fifteen on the object. For a pass only fifteen will be displayed. */
-  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
-  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
-  hexBackgroundColor?: string | undefined;
-  /** Links module data. If links module data is also defined on the class, both will be displayed. */
-  linksModuleData?: LinksModuleData | undefined;
-  /** Required. Passenger name as it would appear on the boarding pass. eg: "Dave M Gahan" or "Gahan/Dave" or "GAHAN/DAVEM" */
-  passengerName?: string | undefined;
+  /** Optional banner image displayed on the front of the card. If none is present, hero image of the class, if present, will be displayed. If hero image of the class is also not present, nothing will be displayed. */
+  heroImage?: Image | undefined;
+  /** An image for the security program that applies to the passenger. */
+  securityProgramLogo?: Image | undefined;
+  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
+  imageModulesData?: ImageModuleDataList | undefined;
   /** Required. The class associated with this object. The class must be of the same type as this object, must already exist, and must be approved. Class IDs should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. */
   classId?: string | undefined;
-  /** The barcode type and value. */
-  barcode?: Barcode | undefined;
+  /** Merchant locations. There is a maximum of ten on the object. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
+  merchantLocations?: MerchantLocationList | undefined;
+  /** Whether or not field updates to this object should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If set to DO_NOT_NOTIFY or NOTIFICATION_SETTINGS_UNSPECIFIED, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
+  notifyPreference?: FlightObjectNotifyPreferenceEnum | (string & {}) | undefined;
+  /** Whether this object is currently linked to a single device. This field is set by the platform when a user saves the object, linking it to their device. Intended for use by select partners. Contact support for additional information. */
+  hasLinkedDevice?: boolean | undefined;
+  /** Indicates if the object has users. This field is set by the platform. */
+  hasUsers?: boolean | undefined;
+  /** Links module data. If links module data is also defined on the class, both will be displayed. */
+  linksModuleData?: LinksModuleData | undefined;
 }
 export interface FlightObjectAddMessageResponse {
   /** The updated FlightObject resource. */
@@ -1281,39 +1281,39 @@ export type GenericClassMultipleDevicesAndHoldersAllowedStatusEnum =
   | "oneUserOneDevice";
 /** Generic Class */
 export interface GenericClass {
-  /** Required. The unique identifier for the class. This ID must be unique across all from an issuer. This value needs to follow the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is chosen by you. The unique identifier can only include alphanumeric characters, `.`, `_`, or `-`. */
-  id?: string | undefined;
-  /** Template information about how the class should be displayed. If unset, Google will fallback to a default set of fields to display. */
-  classTemplateInfo?: ClassTemplateInfo | undefined;
   /** View Unlock Requirement options for the generic pass. */
   viewUnlockRequirement?: GenericClassViewUnlockRequirementEnum | (string & {}) | undefined;
-  /** Optional value added module data. Maximum of fifteen on the class. For a pass only fifteen will be displayed, prioritizing those from the object. */
-  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
-  /** Merchant locations. There is a maximum of ten on the class. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
-  merchantLocations?: MerchantLocationList | undefined;
+  /** Template information about how the class should be displayed. If unset, Google will fallback to a default set of fields to display. */
+  classTemplateInfo?: ClassTemplateInfo | undefined;
   /** Identifies whether multiple users and devices will save the same object referencing this class. */
   multipleDevicesAndHoldersAllowedStatus?:
     | GenericClassMultipleDevicesAndHoldersAllowedStatusEnum
     | (string & {})
     | undefined;
-  /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  redemptionIssuers?: StringList | undefined;
-  /** Links module data. If `linksModuleData` is also defined on the object, both will be displayed. The maximum number of these fields displayed is 10 from class and 10 from object. */
-  linksModuleData?: LinksModuleData | undefined;
-  /** Callback options to be used to call the issuer back for every save/delete of an object for this class by the end-user. All objects of this class are eligible for the callback. */
-  callbackOptions?: CallbackOptions | undefined;
-  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding object that will be used instead. */
-  appLinkData?: AppLinkData | undefined;
-  /** Optional information about the security animation. If this is set a security animation will be rendered on pass details. */
-  securityAnimation?: SecurityAnimation | undefined;
-  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
-  messages?: MessageList | undefined;
   /** Text module data. If `textModulesData` is also defined on the object, both will be displayed. The maximum number of these fields displayed is 10 from class and 10 from object. */
   textModulesData?: TextModuleDataList | undefined;
-  /** Image module data. If `imageModulesData` is also defined on the object, both will be displayed. Only one of the image from class and one from object level will be rendered when both set. */
-  imageModulesData?: ImageModuleDataList | undefined;
+  /** Links module data. If `linksModuleData` is also defined on the object, both will be displayed. The maximum number of these fields displayed is 10 from class and 10 from object. */
+  linksModuleData?: LinksModuleData | undefined;
+  /** Required. The unique identifier for the class. This ID must be unique across all from an issuer. This value needs to follow the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is chosen by you. The unique identifier can only include alphanumeric characters, `.`, `_`, or `-`. */
+  id?: string | undefined;
   /** Available only to Smart Tap enabled partners. Contact support for additional guidance. */
   enableSmartTap?: boolean | undefined;
+  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
+  messages?: MessageList | undefined;
+  /** Optional value added module data. Maximum of fifteen on the class. For a pass only fifteen will be displayed, prioritizing those from the object. */
+  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
+  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding object that will be used instead. */
+  appLinkData?: AppLinkData | undefined;
+  /** Callback options to be used to call the issuer back for every save/delete of an object for this class by the end-user. All objects of this class are eligible for the callback. */
+  callbackOptions?: CallbackOptions | undefined;
+  /** Merchant locations. There is a maximum of ten on the class. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
+  merchantLocations?: MerchantLocationList | undefined;
+  /** Optional information about the security animation. If this is set a security animation will be rendered on pass details. */
+  securityAnimation?: SecurityAnimation | undefined;
+  /** Image module data. If `imageModulesData` is also defined on the object, both will be displayed. Only one of the image from class and one from object level will be rendered when both set. */
+  imageModulesData?: ImageModuleDataList | undefined;
+  /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
+  redemptionIssuers?: StringList | undefined;
 }
 /** Response to adding a new issuer message to the class. This contains the entire updated GenericClass. */
 export interface GenericClassAddMessageResponse {
@@ -1376,62 +1376,62 @@ export interface Notifications {
 }
 /** Generic Object */
 export interface GenericObject {
-  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
-  messages?: MessageList | undefined;
   /** The time period this object will be considered valid or usable. When the time period is passed, the object will be considered expired, which will affect the rendering on user's devices. */
   validTimeInterval?: TimeInterval | undefined;
-  /** Text module data. If `textModulesData` is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from class and 10 from object. */
-  textModulesData?: TextModuleDataList | undefined;
-  /** The state of the object. This field is used to determine how an object is displayed in the app. For example, an `inactive` object is moved to the "Expired passes" section. If this is not provided, the object would be considered `ACTIVE`. */
-  state?: GenericObjectStateEnum | (string & {}) | undefined;
+  /** The title label of the pass, such as location where this pass can be used. Appears right above the title in the title row in the pass detail view. */
+  subheader?: LocalizedString | undefined;
+  /** Required. The header of the pass. This is usually the Business name such as "XXX Gym", "AAA Insurance". This field is required and appears in the header row at the very top of the pass. */
+  cardTitle?: LocalizedString | undefined;
+  /** Required. The unique identifier for an object. This ID must be unique across all objects from an issuer. This value needs to follow the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is chosen by you. The unique identifier can only include alphanumeric characters, `.`, `_`, or `-`. */
+  id?: string | undefined;
   /** Indicates if the object has users. This field is set by the platform. */
   hasUsers?: boolean | undefined;
-  /** The barcode type and value. If pass does not have a barcode, we can allow the issuer to set Barcode.alternate_text and display just that. */
-  barcode?: Barcode | undefined;
-  /** The value that will be transmitted to a Smart Tap certified terminal over NFC for this object. The class level fields `enableSmartTap` and `redemptionIssuers` must also be set up correctly in order for the pass to support Smart Tap. Only ASCII characters are supported. */
-  smartTapRedemptionValue?: string | undefined;
+  /** Links module data. If `linksModuleData` is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from class and 10 from object. */
+  linksModuleData?: LinksModuleData | undefined;
+  /** The state of the object. This field is used to determine how an object is displayed in the app. For example, an `inactive` object is moved to the "Expired passes" section. If this is not provided, the object would be considered `ACTIVE`. */
+  state?: GenericObjectStateEnum | (string & {}) | undefined;
+  /** Required. The title of the pass, such as "50% off coupon" or "Library card" or "Voucher". This field is required and appears in the title row of the pass detail view. */
+  header?: LocalizedString | undefined;
+  /** Specify which `GenericType` the card belongs to. */
+  genericType?: GenericObjectGenericTypeEnum | (string & {}) | undefined;
+  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding class only object AppLinkData will be displayed. */
+  appLinkData?: AppLinkData | undefined;
+  /** The wide logo of the pass. When provided, this will be used in place of the logo in the top left of the card view. */
+  wideLogo?: Image | undefined;
+  /** Pass constraints for the object. Includes limiting NFC and screenshot behaviors. */
+  passConstraints?: PassConstraints | undefined;
+  /** The notification settings that are enabled for this object. */
+  notifications?: Notifications | undefined;
   /** Banner image displayed on the front of the card if present. The image will be displayed at 100% width. */
   heroImage?: Image | undefined;
   /** Optional value added module data. Maximum of fifteen on the object. For a pass only fifteen will be displayed. */
   valueAddedModuleData?: ValueAddedModuleDataList | undefined;
-  /** Required. The class associated with this object. The class must be of the same type as this object, must already exist, and must be approved. Class IDs should follow the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is chosen by you. */
-  classId?: string | undefined;
   /** Image module data. Only one of the image from class and one from object level will be rendered when both set. */
   imageModulesData?: ImageModuleDataList | undefined;
-  /** Specify which `GenericType` the card belongs to. */
-  genericType?: GenericObjectGenericTypeEnum | (string & {}) | undefined;
-  /** Required. The unique identifier for an object. This ID must be unique across all objects from an issuer. This value needs to follow the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is chosen by you. The unique identifier can only include alphanumeric characters, `.`, `_`, or `-`. */
-  id?: string | undefined;
-  /** The notification settings that are enabled for this object. */
-  notifications?: Notifications | undefined;
-  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding class only object AppLinkData will be displayed. */
-  appLinkData?: AppLinkData | undefined;
-  /** Links module data. If `linksModuleData` is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from class and 10 from object. */
-  linksModuleData?: LinksModuleData | undefined;
-  /** Pass constraints for the object. Includes limiting NFC and screenshot behaviors. */
-  passConstraints?: PassConstraints | undefined;
-  /** The rotating barcode settings/details. */
-  rotatingBarcode?: RotatingBarcode | undefined;
-  /** Information that controls how passes are grouped together. */
-  groupingInfo?: GroupingInfo | undefined;
-  /** The background color for the card. If not set, the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used and if logo is not set, a color would be chosen by Google. */
-  hexBackgroundColor?: string | undefined;
+  /** The barcode type and value. If pass does not have a barcode, we can allow the issuer to set Barcode.alternate_text and display just that. */
+  barcode?: Barcode | undefined;
   /** The logo image of the pass. This image is displayed in the card detail view in upper left, and also on the list/thumbnail view. If the logo is not present, the first letter of `cardTitle` would be shown as logo. */
   logo?: Image | undefined;
-  /** The title label of the pass, such as location where this pass can be used. Appears right above the title in the title row in the pass detail view. */
-  subheader?: LocalizedString | undefined;
-  /** Restrictions on the object that needs to be verified before the user tries to save the pass. Note that this restrictions will only be applied during save time. If the restrictions changed after a user saves the pass, the new restrictions will not be applied to an already saved pass. */
-  saveRestrictions?: SaveRestrictions | undefined;
-  /** Merchant locations. There is a maximum of ten on the object. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
-  merchantLocations?: MerchantLocationList | undefined;
-  /** Required. The header of the pass. This is usually the Business name such as "XXX Gym", "AAA Insurance". This field is required and appears in the header row at the very top of the pass. */
-  cardTitle?: LocalizedString | undefined;
-  /** Required. The title of the pass, such as "50% off coupon" or "Library card" or "Voucher". This field is required and appears in the title row of the pass detail view. */
-  header?: LocalizedString | undefined;
   /** linked_object_ids are a list of other objects such as event ticket, loyalty, offer, generic, giftcard, transit and boarding pass that should be automatically attached to this generic object. If a user had saved this generic card, then these linked_object_ids would be automatically pushed to the user's wallet (unless they turned off the setting to receive such linked passes). Make sure that objects present in linked_object_ids are already inserted - if not, calls would fail. Once linked, the linked objects cannot be unlinked. You cannot link objects belonging to another issuer. There is a limit to the number of objects that can be linked to a single object. After the limit is reached, new linked objects in the call will be ignored silently. Object IDs should follow the format issuer ID. identifier where the former is issued by Google and the latter is chosen by you. */
   linkedObjectIds?: StringList | undefined;
-  /** The wide logo of the pass. When provided, this will be used in place of the logo in the top left of the card view. */
-  wideLogo?: Image | undefined;
+  /** Information that controls how passes are grouped together. */
+  groupingInfo?: GroupingInfo | undefined;
+  /** Merchant locations. There is a maximum of ten on the object. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
+  merchantLocations?: MerchantLocationList | undefined;
+  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
+  messages?: MessageList | undefined;
+  /** Text module data. If `textModulesData` is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from class and 10 from object. */
+  textModulesData?: TextModuleDataList | undefined;
+  /** Required. The class associated with this object. The class must be of the same type as this object, must already exist, and must be approved. Class IDs should follow the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is chosen by you. */
+  classId?: string | undefined;
+  /** The value that will be transmitted to a Smart Tap certified terminal over NFC for this object. The class level fields `enableSmartTap` and `redemptionIssuers` must also be set up correctly in order for the pass to support Smart Tap. Only ASCII characters are supported. */
+  smartTapRedemptionValue?: string | undefined;
+  /** The background color for the card. If not set, the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used and if logo is not set, a color would be chosen by Google. */
+  hexBackgroundColor?: string | undefined;
+  /** Restrictions on the object that needs to be verified before the user tries to save the pass. Note that this restrictions will only be applied during save time. If the restrictions changed after a user saves the pass, the new restrictions will not be applied to an already saved pass. */
+  saveRestrictions?: SaveRestrictions | undefined;
+  /** The rotating barcode settings/details. */
+  rotatingBarcode?: RotatingBarcode | undefined;
 }
 /** Response to adding a new issuer message to the object. This contains the entire updated GenericObject. */
 export interface GenericObjectAddMessageResponse {
@@ -1444,14 +1444,6 @@ export interface AddmessageGiftcardclassRequest extends AddMessageRequest {
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
-export type GiftCardClassMultipleDevicesAndHoldersAllowedStatusEnum =
-  | "STATUS_UNSPECIFIED"
-  | "MULTIPLE_HOLDERS"
-  | "ONE_USER_ALL_DEVICES"
-  | "ONE_USER_ONE_DEVICE"
-  | "multipleHolders"
-  | "oneUserAllDevices"
-  | "oneUserOneDevice";
 export type GiftCardClassNotifyPreferenceEnum =
   | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
   | "NOTIFY_ON_UPDATE";
@@ -1465,96 +1457,104 @@ export type GiftCardClassReviewStatusEnum =
   | "rejected"
   | "DRAFT"
   | "draft";
+export type GiftCardClassMultipleDevicesAndHoldersAllowedStatusEnum =
+  | "STATUS_UNSPECIFIED"
+  | "MULTIPLE_HOLDERS"
+  | "ONE_USER_ALL_DEVICES"
+  | "ONE_USER_ONE_DEVICE"
+  | "multipleHolders"
+  | "oneUserAllDevices"
+  | "oneUserOneDevice";
 export type GiftCardClassViewUnlockRequirementEnum =
   | "VIEW_UNLOCK_REQUIREMENT_UNSPECIFIED"
   | "UNLOCK_NOT_REQUIRED"
   | "UNLOCK_REQUIRED_TO_VIEW";
 export interface GiftCardClass {
+  /** The logo of the gift card program or company. This logo is displayed in both the details and list views of the app. */
+  programLogo?: Image | undefined;
+  /** Translated strings for the issuer_name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. If set, this field takes precedence over `issuerName`. */
+  localizedIssuerName?: LocalizedString | undefined;
+  /** Translated strings for the merchant_name. The app may display an ellipsis after the first 20 characters to ensure full string is displayed on smaller screens. */
+  localizedMerchantName?: LocalizedString | undefined;
+  /** The label to display for event number, such as "Target Event #". */
+  eventNumberLabel?: string | undefined;
+  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding object that will be used instead. */
+  appLinkData?: AppLinkData | undefined;
+  /** The label to display for the PIN, such as "4-digit PIN". */
+  pinLabel?: string | undefined;
+  /** Whether or not field updates to this class should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If not specified, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
+  notifyPreference?: GiftCardClassNotifyPreferenceEnum | (string & {}) | undefined;
+  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
+  imageModulesData?: ImageModuleDataList | undefined;
+  /** Deprecated. Use textModulesData instead. */
+  infoModuleData?: InfoModuleData | undefined;
+  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
+  textModulesData?: TextModuleDataList | undefined;
+  /** Merchant locations. There is a maximum of ten on the class. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
+  merchantLocations?: MerchantLocationList | undefined;
+  /** Optional value added module data. Maximum of fifteen on the class. For a pass only fifteen will be displayed, prioritizing those from the object. */
+  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
+  /** Required. The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
+  id?: string | undefined;
+  /** Merchant name, such as "Adam's Apparel". The app may display an ellipsis after the first 20 characters to ensure full string is displayed on smaller screens. */
+  merchantName?: string | undefined;
+  /** Translated strings for the pin_label. */
+  localizedPinLabel?: LocalizedString | undefined;
+  /** Country code used to display the card's country (when the user is not in that country), as well as to display localized content when content is not available in the user's locale. */
+  countryCode?: string | undefined;
+  /** Note: This field is currently not supported to trigger geo notifications. */
+  locations?: LatLongPointList | undefined;
+  /** Required. The issuer name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. Ignored if `localizedIssuerName` is set, including when a patch request sets only this field. To change the issuer name of a class that has `localizedIssuerName`, update `localizedIssuerName` instead. */
+  issuerName?: string | undefined;
+  /** Translated strings for the event_number_label. */
+  localizedEventNumberLabel?: LocalizedString | undefined;
+  /** Identifies whether this class supports Smart Tap. The `redemptionIssuers` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
+  enableSmartTap?: boolean | undefined;
+  /** Deprecated. */
+  wordMark?: Image | undefined;
+  /** Callback options to be used to call the issuer back for every save/delete of an object for this class by the end-user. All objects of this class are eligible for the callback. */
+  callbackOptions?: CallbackOptions | undefined;
+  /** The review comments set by the platform when a class is marked `approved` or `rejected`. */
+  review?: Review | undefined;
+  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
+  hexBackgroundColor?: string | undefined;
+  /** Template information about how the class should be displayed. If unset, Google will fallback to a default set of fields to display. */
+  classTemplateInfo?: ClassTemplateInfo | undefined;
+  /** Deprecated. Use `multipleDevicesAndHoldersAllowedStatus` instead. */
+  allowMultipleUsersPerObject?: boolean | undefined;
+  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
+  messages?: MessageList | undefined;
+  /** The URI of your application's home page. Populating the URI in this field results in the exact same behavior as populating an URI in linksModuleData (when an object is rendered, a link to the homepage is shown in what would usually be thought of as the linksModuleData section of the object). */
+  homepageUri?: Uri | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#giftCardClass"`. */
+  kind?: string | undefined;
+  /** Required. The status of the class. This field can be set to `draft` or `underReview` using the insert, patch, or update API calls. Once the review state is changed from `draft` it may not be changed back to `draft`. You should keep this field to `draft` when the class is under development. A `draft` class cannot be used to create any object. You should set this field to `underReview` when you believe the class is ready for use. The platform will automatically set this field to `approved` and it can be immediately used to create or migrate objects. When updating an already `approved` class you should keep setting this field to `underReview`. */
+  reviewStatus?: GiftCardClassReviewStatusEnum | (string & {}) | undefined;
+  /** The label to display for the card number, such as "Card Number". */
+  cardNumberLabel?: string | undefined;
+  /** Links module data. If links module data is also defined on the object, both will be displayed. */
+  linksModuleData?: LinksModuleData | undefined;
+  /** Translated strings for the card_number_label. */
+  localizedCardNumberLabel?: LocalizedString | undefined;
+  /** Optional information about the security animation. If this is set a security animation will be rendered on pass details. */
+  securityAnimation?: SecurityAnimation | undefined;
   /** Identifies whether multiple users and devices will save the same object referencing this class. */
   multipleDevicesAndHoldersAllowedStatus?:
     | GiftCardClassMultipleDevicesAndHoldersAllowedStatusEnum
     | (string & {})
     | undefined;
-  /** The wide logo of the gift card program or company. When provided, this will be used in place of the program logo in the top left of the card view. */
-  wideProgramLogo?: Image | undefined;
-  /** Links module data. If links module data is also defined on the object, both will be displayed. */
-  linksModuleData?: LinksModuleData | undefined;
-  /** Deprecated. Use `multipleDevicesAndHoldersAllowedStatus` instead. */
-  allowMultipleUsersPerObject?: boolean | undefined;
-  /** Identifies whether this class supports Smart Tap. The `redemptionIssuers` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  enableSmartTap?: boolean | undefined;
-  /** The logo of the gift card program or company. This logo is displayed in both the details and list views of the app. */
-  programLogo?: Image | undefined;
-  /** Required. The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
-  id?: string | undefined;
-  /** Translated strings for the card_number_label. */
-  localizedCardNumberLabel?: LocalizedString | undefined;
-  /** Note: This field is currently not supported to trigger geo notifications. */
-  locations?: LatLongPointList | undefined;
-  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
-  hexBackgroundColor?: string | undefined;
-  /** Optional banner image displayed on the front of the card. If none is present, nothing will be displayed. The image will display at 100% width. */
-  heroImage?: Image | undefined;
-  /** Optional value added module data. Maximum of fifteen on the class. For a pass only fifteen will be displayed, prioritizing those from the object. */
-  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
-  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
-  messages?: MessageList | undefined;
-  /** Translated strings for the merchant_name. The app may display an ellipsis after the first 20 characters to ensure full string is displayed on smaller screens. */
-  localizedMerchantName?: LocalizedString | undefined;
-  /** Deprecated. Use textModulesData instead. */
-  infoModuleData?: InfoModuleData | undefined;
-  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
-  imageModulesData?: ImageModuleDataList | undefined;
-  /** The URI of your application's home page. Populating the URI in this field results in the exact same behavior as populating an URI in linksModuleData (when an object is rendered, a link to the homepage is shown in what would usually be thought of as the linksModuleData section of the object). */
-  homepageUri?: Uri | undefined;
-  /** Whether or not field updates to this class should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If not specified, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
-  notifyPreference?: GiftCardClassNotifyPreferenceEnum | (string & {}) | undefined;
-  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding object that will be used instead. */
-  appLinkData?: AppLinkData | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#giftCardClass"`. */
-  kind?: string | undefined;
-  /** Required. The status of the class. This field can be set to `draft` or `underReview` using the insert, patch, or update API calls. Once the review state is changed from `draft` it may not be changed back to `draft`. You should keep this field to `draft` when the class is under development. A `draft` class cannot be used to create any object. You should set this field to `underReview` when you believe the class is ready for use. The platform will automatically set this field to `approved` and it can be immediately used to create or migrate objects. When updating an already `approved` class you should keep setting this field to `underReview`. */
-  reviewStatus?: GiftCardClassReviewStatusEnum | (string & {}) | undefined;
   /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
   redemptionIssuers?: StringList | undefined;
-  /** The review comments set by the platform when a class is marked `approved` or `rejected`. */
-  review?: Review | undefined;
-  /** Translated strings for the event_number_label. */
-  localizedEventNumberLabel?: LocalizedString | undefined;
-  /** Required. The issuer name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. Ignored if `localizedIssuerName` is set, including when a patch request sets only this field. To change the issuer name of a class that has `localizedIssuerName`, update `localizedIssuerName` instead. */
-  issuerName?: string | undefined;
-  /** Merchant locations. There is a maximum of ten on the class. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
-  merchantLocations?: MerchantLocationList | undefined;
-  /** Callback options to be used to call the issuer back for every save/delete of an object for this class by the end-user. All objects of this class are eligible for the callback. */
-  callbackOptions?: CallbackOptions | undefined;
-  /** The label to display for the card number, such as "Card Number". */
-  cardNumberLabel?: string | undefined;
-  /** The label to display for the PIN, such as "4-digit PIN". */
-  pinLabel?: string | undefined;
-  /** Template information about how the class should be displayed. If unset, Google will fallback to a default set of fields to display. */
-  classTemplateInfo?: ClassTemplateInfo | undefined;
-  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
-  textModulesData?: TextModuleDataList | undefined;
-  /** Country code used to display the card's country (when the user is not in that country), as well as to display localized content when content is not available in the user's locale. */
-  countryCode?: string | undefined;
-  /** Deprecated */
-  version?: string | undefined;
-  /** Translated strings for the issuer_name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. If set, this field takes precedence over `issuerName`. */
-  localizedIssuerName?: LocalizedString | undefined;
-  /** Deprecated. */
-  wordMark?: Image | undefined;
-  /** Optional information about the security animation. If this is set a security animation will be rendered on pass details. */
-  securityAnimation?: SecurityAnimation | undefined;
-  /** Translated strings for the pin_label. */
-  localizedPinLabel?: LocalizedString | undefined;
-  /** Determines whether the merchant supports gift card redemption using barcode. If true, app displays a barcode for the gift card on the Gift card details screen. If false, a barcode is not displayed. */
-  allowBarcodeRedemption?: boolean | undefined;
   /** View Unlock Requirement options for the gift card. */
   viewUnlockRequirement?: GiftCardClassViewUnlockRequirementEnum | (string & {}) | undefined;
-  /** The label to display for event number, such as "Target Event #". */
-  eventNumberLabel?: string | undefined;
-  /** Merchant name, such as "Adam's Apparel". The app may display an ellipsis after the first 20 characters to ensure full string is displayed on smaller screens. */
-  merchantName?: string | undefined;
+  /** The wide logo of the gift card program or company. When provided, this will be used in place of the program logo in the top left of the card view. */
+  wideProgramLogo?: Image | undefined;
+  /** Determines whether the merchant supports gift card redemption using barcode. If true, app displays a barcode for the gift card on the Gift card details screen. If false, a barcode is not displayed. */
+  allowBarcodeRedemption?: boolean | undefined;
+  /** Optional banner image displayed on the front of the card. If none is present, nothing will be displayed. The image will display at 100% width. */
+  heroImage?: Image | undefined;
+  /** Deprecated */
+  version?: string | undefined;
 }
 export interface GiftCardClassAddMessageResponse {
   /** The updated GiftCardClass resource. */
@@ -1580,72 +1580,72 @@ export type GiftCardObjectStateEnum =
   | "INACTIVE"
   | "inactive";
 export interface GiftCardObject {
-  /** Indicates if the object has users. This field is set by the platform. */
-  hasUsers?: boolean | undefined;
-  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding class only object AppLinkData will be displayed. */
-  appLinkData?: AppLinkData | undefined;
-  /** Deprecated */
-  version?: string | undefined;
   /** Whether or not field updates to this object should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If set to DO_NOT_NOTIFY or NOTIFICATION_SETTINGS_UNSPECIFIED, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
   notifyPreference?: GiftCardObjectNotifyPreferenceEnum | (string & {}) | undefined;
-  /** Required. The card's number. */
-  cardNumber?: string | undefined;
+  /** Deprecated */
+  version?: string | undefined;
   /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
   imageModulesData?: ImageModuleDataList | undefined;
-  /** A copy of the inherited fields of the parent class. These fields are retrieved during a GET. */
-  classReference?: GiftCardClass | undefined;
-  /** linked_object_ids are a list of other objects such as event ticket, loyalty, offer, generic, giftcard, transit and boarding pass that should be automatically attached to this giftcard object. If a user had saved this gift card, then these linked_object_ids would be automatically pushed to the user's wallet (unless they turned off the setting to receive such linked passes). Make sure that objects present in linked_object_ids are already inserted - if not, calls would fail. Once linked, the linked objects cannot be unlinked. You cannot link objects belonging to another issuer. There is a limit to the number of objects that can be linked to a single object. After the limit is reached, new linked objects in the call will be ignored silently. Object IDs should follow the format issuer ID. identifier where the former is issued by Google and the latter is chosen by you. */
-  linkedObjectIds?: StringList | undefined;
-  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
-  messages?: MessageList | undefined;
-  /** The value that will be transmitted to a Smart Tap certified terminal over NFC for this object. The class level fields `enableSmartTap` and `redemptionIssuers` must also be set up correctly in order for the pass to support Smart Tap. Only ASCII characters are supported. */
-  smartTapRedemptionValue?: string | undefined;
-  /** Deprecated. Use textModulesData instead. */
-  infoModuleData?: InfoModuleData | undefined;
   /** Links module data. If links module data is also defined on the class, both will be displayed. */
   linksModuleData?: LinksModuleData | undefined;
-  /** The card's monetary balance. */
-  balance?: Money | undefined;
-  /** The rotating barcode type and value. */
-  rotatingBarcode?: RotatingBarcode | undefined;
-  /** Optional banner image displayed on the front of the card. If none is present, hero image of the class, if present, will be displayed. If hero image of the class is also not present, nothing will be displayed. */
-  heroImage?: Image | undefined;
-  /** Pass constraints for the object. Includes limiting NFC and screenshot behaviors. */
-  passConstraints?: PassConstraints | undefined;
-  /** The time period this object will be `active` and object can be used. An object's state will be changed to `expired` when this time period has passed. */
-  validTimeInterval?: TimeInterval | undefined;
-  /** The card's event number, an optional field used by some gift cards. */
-  eventNumber?: string | undefined;
-  /** Information that controls how passes are grouped together. */
-  groupingInfo?: GroupingInfo | undefined;
-  /** Indicates if notifications should explicitly be suppressed. If this field is set to true, regardless of the `messages` field, expiration notifications to the user will be suppressed. By default, this field is set to false. Currently, this can only be set for offers. */
-  disableExpirationNotification?: boolean | undefined;
-  /** Note: This field is currently not supported to trigger geo notifications. */
-  locations?: LatLongPointList | undefined;
-  /** Merchant locations. There is a maximum of ten on the object. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
-  merchantLocations?: MerchantLocationList | undefined;
-  /** Required. The class associated with this object. The class must be of the same type as this object, must already exist, and must be approved. Class IDs should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. */
-  classId?: string | undefined;
   /** Whether this object is currently linked to a single device. This field is set by the platform when a user saves the object, linking it to their device. Intended for use by select partners. Contact support for additional information. */
   hasLinkedDevice?: boolean | undefined;
-  /** Optional value added module data. Maximum of fifteen on the object. For a pass only fifteen will be displayed. */
-  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
-  /** The barcode type and value. */
-  barcode?: Barcode | undefined;
-  /** The card's PIN. */
-  pin?: string | undefined;
-  /** The date and time when the balance was last updated. Offset is required. If balance is updated and this property is not provided, system will default to the current time. */
-  balanceUpdateTime?: DateTime | undefined;
-  /** Required. The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. The unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
-  id?: string | undefined;
-  /** Required. The state of the object. This field is used to determine how an object is displayed in the app. For example, an `inactive` object is moved to the "Expired passes" section. */
-  state?: GiftCardObjectStateEnum | (string & {}) | undefined;
+  /** Required. The card's number. */
+  cardNumber?: string | undefined;
+  /** Pass constraints for the object. Includes limiting NFC and screenshot behaviors. */
+  passConstraints?: PassConstraints | undefined;
+  /** The card's event number, an optional field used by some gift cards. */
+  eventNumber?: string | undefined;
+  /** Deprecated. Use textModulesData instead. */
+  infoModuleData?: InfoModuleData | undefined;
   /** Restrictions on the object that needs to be verified before the user tries to save the pass. Note that this restrictions will only be applied during save time. If the restrictions changed after a user saves the pass, the new restrictions will not be applied to an already saved pass. */
   saveRestrictions?: SaveRestrictions | undefined;
+  /** A copy of the inherited fields of the parent class. These fields are retrieved during a GET. */
+  classReference?: GiftCardClass | undefined;
+  /** Required. The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. The unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
+  id?: string | undefined;
+  /** Indicates if the object has users. This field is set by the platform. */
+  hasUsers?: boolean | undefined;
+  /** Optional banner image displayed on the front of the card. If none is present, hero image of the class, if present, will be displayed. If hero image of the class is also not present, nothing will be displayed. */
+  heroImage?: Image | undefined;
+  /** Merchant locations. There is a maximum of ten on the object. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
+  merchantLocations?: MerchantLocationList | undefined;
+  /** Optional value added module data. Maximum of fifteen on the object. For a pass only fifteen will be displayed. */
+  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
+  /** linked_object_ids are a list of other objects such as event ticket, loyalty, offer, generic, giftcard, transit and boarding pass that should be automatically attached to this giftcard object. If a user had saved this gift card, then these linked_object_ids would be automatically pushed to the user's wallet (unless they turned off the setting to receive such linked passes). Make sure that objects present in linked_object_ids are already inserted - if not, calls would fail. Once linked, the linked objects cannot be unlinked. You cannot link objects belonging to another issuer. There is a limit to the number of objects that can be linked to a single object. After the limit is reached, new linked objects in the call will be ignored silently. Object IDs should follow the format issuer ID. identifier where the former is issued by Google and the latter is chosen by you. */
+  linkedObjectIds?: StringList | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#giftCardObject"`. */
   kind?: string | undefined;
+  /** The barcode type and value. */
+  barcode?: Barcode | undefined;
   /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
   textModulesData?: TextModuleDataList | undefined;
+  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding class only object AppLinkData will be displayed. */
+  appLinkData?: AppLinkData | undefined;
+  /** Information that controls how passes are grouped together. */
+  groupingInfo?: GroupingInfo | undefined;
+  /** The card's PIN. */
+  pin?: string | undefined;
+  /** The time period this object will be `active` and object can be used. An object's state will be changed to `expired` when this time period has passed. */
+  validTimeInterval?: TimeInterval | undefined;
+  /** The rotating barcode type and value. */
+  rotatingBarcode?: RotatingBarcode | undefined;
+  /** The date and time when the balance was last updated. Offset is required. If balance is updated and this property is not provided, system will default to the current time. */
+  balanceUpdateTime?: DateTime | undefined;
+  /** Indicates if notifications should explicitly be suppressed. If this field is set to true, regardless of the `messages` field, expiration notifications to the user will be suppressed. By default, this field is set to false. Currently, this can only be set for offers. */
+  disableExpirationNotification?: boolean | undefined;
+  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
+  messages?: MessageList | undefined;
+  /** Required. The state of the object. This field is used to determine how an object is displayed in the app. For example, an `inactive` object is moved to the "Expired passes" section. */
+  state?: GiftCardObjectStateEnum | (string & {}) | undefined;
+  /** The card's monetary balance. */
+  balance?: Money | undefined;
+  /** Required. The class associated with this object. The class must be of the same type as this object, must already exist, and must be approved. Class IDs should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. */
+  classId?: string | undefined;
+  /** The value that will be transmitted to a Smart Tap certified terminal over NFC for this object. The class level fields `enableSmartTap` and `redemptionIssuers` must also be set up correctly in order for the pass to support Smart Tap. Only ASCII characters are supported. */
+  smartTapRedemptionValue?: string | undefined;
+  /** Note: This field is currently not supported to trigger geo notifications. */
+  locations?: LatLongPointList | undefined;
 }
 export interface GiftCardObjectAddMessageResponse {
   /** The updated GiftCardObject resource. */
@@ -1657,6 +1657,31 @@ export interface AddmessageLoyaltyclassRequest extends AddMessageRequest {
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
+export type LoyaltyClassNotifyPreferenceEnum =
+  | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
+  | "NOTIFY_ON_UPDATE";
+export type LoyaltyClassReviewStatusEnum =
+  | "REVIEW_STATUS_UNSPECIFIED"
+  | "UNDER_REVIEW"
+  | "underReview"
+  | "APPROVED"
+  | "approved"
+  | "REJECTED"
+  | "rejected"
+  | "DRAFT"
+  | "draft";
+export type LoyaltyClassMultipleDevicesAndHoldersAllowedStatusEnum =
+  | "STATUS_UNSPECIFIED"
+  | "MULTIPLE_HOLDERS"
+  | "ONE_USER_ALL_DEVICES"
+  | "ONE_USER_ONE_DEVICE"
+  | "multipleHolders"
+  | "oneUserAllDevices"
+  | "oneUserOneDevice";
+export type LoyaltyClassViewUnlockRequirementEnum =
+  | "VIEW_UNLOCK_REQUIREMENT_UNSPECIFIED"
+  | "UNLOCK_NOT_REQUIRED"
+  | "UNLOCK_REQUIRED_TO_VIEW";
 export type DiscoverableProgramStateEnum =
   | "STATE_UNSPECIFIED"
   | "TRUSTED_TESTERS"
@@ -1665,6 +1690,11 @@ export type DiscoverableProgramStateEnum =
   | "live"
   | "DISABLED"
   | "disabled";
+/** Information about the merchant hosted signin flow for a program. */
+export interface DiscoverableProgramMerchantSigninInfo {
+  /** The URL to direct the user to for the merchant's signin site. */
+  signinWebsite?: Uri | undefined;
+}
 export type DiscoverableProgramMerchantSignupInfoSignupSharedDatasItemEnum =
   | "SHARED_DATA_TYPE_UNSPECIFIED"
   | "FIRST_NAME"
@@ -1684,150 +1714,120 @@ export type DiscoverableProgramMerchantSignupInfoSignupSharedDatasItemEnumList =
 >;
 /** Information about the merchant hosted signup flow for a program. */
 export interface DiscoverableProgramMerchantSignupInfo {
+  /** The URL to direct the user to for the merchant's signup site. */
+  signupWebsite?: Uri | undefined;
   /** User data that is sent in a POST request to the signup website URL. This information is encoded and then shared so that the merchant's website can prefill fields used to enroll the user for the discoverable program. */
   signupSharedDatas?:
     | DiscoverableProgramMerchantSignupInfoSignupSharedDatasItemEnumList
     | undefined;
-  /** The URL to direct the user to for the merchant's signup site. */
-  signupWebsite?: Uri | undefined;
-}
-/** Information about the merchant hosted signin flow for a program. */
-export interface DiscoverableProgramMerchantSigninInfo {
-  /** The URL to direct the user to for the merchant's signin site. */
-  signinWebsite?: Uri | undefined;
 }
 /** Information about how a class may be discovered and instantiated from within the Google Wallet app. This is done by searching for a loyalty or gift card program and scanning or manually entering. */
 export interface DiscoverableProgram {
   /** Visibility state of the discoverable program. */
   state?: DiscoverableProgramStateEnum | (string & {}) | undefined;
-  /** Information about the ability to signup and add a valuable for this program through a merchant site. Used when MERCHANT_HOSTED_SIGNUP is enabled. */
-  merchantSignupInfo?: DiscoverableProgramMerchantSignupInfo | undefined;
   /** Information about the ability to signin and add a valuable for this program through a merchant site. Used when MERCHANT_HOSTED_SIGNIN is enabled. */
   merchantSigninInfo?: DiscoverableProgramMerchantSigninInfo | undefined;
+  /** Information about the ability to signup and add a valuable for this program through a merchant site. Used when MERCHANT_HOSTED_SIGNUP is enabled. */
+  merchantSignupInfo?: DiscoverableProgramMerchantSignupInfo | undefined;
 }
-export type LoyaltyClassNotifyPreferenceEnum =
-  | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
-  | "NOTIFY_ON_UPDATE";
-export type LoyaltyClassViewUnlockRequirementEnum =
-  | "VIEW_UNLOCK_REQUIREMENT_UNSPECIFIED"
-  | "UNLOCK_NOT_REQUIRED"
-  | "UNLOCK_REQUIRED_TO_VIEW";
-export type LoyaltyClassMultipleDevicesAndHoldersAllowedStatusEnum =
-  | "STATUS_UNSPECIFIED"
-  | "MULTIPLE_HOLDERS"
-  | "ONE_USER_ALL_DEVICES"
-  | "ONE_USER_ONE_DEVICE"
-  | "multipleHolders"
-  | "oneUserAllDevices"
-  | "oneUserOneDevice";
-export type LoyaltyClassReviewStatusEnum =
-  | "REVIEW_STATUS_UNSPECIFIED"
-  | "UNDER_REVIEW"
-  | "underReview"
-  | "APPROVED"
-  | "approved"
-  | "REJECTED"
-  | "rejected"
-  | "DRAFT"
-  | "draft";
 export interface LoyaltyClass {
-  /** Information about how the class may be discovered and instantiated from within the Google Pay app. */
-  discoverableProgram?: DiscoverableProgram | undefined;
-  /** Whether or not field updates to this class should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If not specified, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
-  notifyPreference?: LoyaltyClassNotifyPreferenceEnum | (string & {}) | undefined;
-  /** Translated strings for the issuer_name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. If set, this field takes precedence over `issuerName`. */
-  localizedIssuerName?: LocalizedString | undefined;
-  /** Deprecated */
-  version?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#loyaltyClass"`. */
-  kind?: string | undefined;
-  /** Translated strings for the secondary_rewards_tier_label. */
-  localizedSecondaryRewardsTierLabel?: LocalizedString | undefined;
+  /** The account ID label, such as "Member ID." Recommended maximum length is 15 characters to ensure full string is displayed on smaller screens. */
+  accountIdLabel?: string | undefined;
   /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
   imageModulesData?: ImageModuleDataList | undefined;
-  /** Template information about how the class should be displayed. If unset, Google will fallback to a default set of fields to display. */
-  classTemplateInfo?: ClassTemplateInfo | undefined;
-  /** Required. The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
-  id?: string | undefined;
-  /** Translated strings for the rewards_tier_label. Recommended maximum length is 9 characters to ensure full string is displayed on smaller screens. */
-  localizedRewardsTierLabel?: LocalizedString | undefined;
+  /** Translated strings for the secondary_rewards_tier. */
+  localizedSecondaryRewardsTier?: LocalizedString | undefined;
   /** Merchant locations. There is a maximum of ten on the class. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
   merchantLocations?: MerchantLocationList | undefined;
-  /** The account name label, such as "Member Name." Recommended maximum length is 15 characters to ensure full string is displayed on smaller screens. */
-  accountNameLabel?: string | undefined;
-  /** The rewards tier, such as "Gold" or "Platinum." Recommended maximum length is 7 characters to ensure full string is displayed on smaller screens. */
-  rewardsTier?: string | undefined;
-  /** View Unlock Requirement options for the loyalty card. */
-  viewUnlockRequirement?: LoyaltyClassViewUnlockRequirementEnum | (string & {}) | undefined;
+  /** Deprecated. Use textModulesData instead. */
+  infoModuleData?: InfoModuleData | undefined;
+  /** Required. The program name, such as "Adam's Apparel". The app may display an ellipsis after the first 20 characters to ensure full string is displayed on smaller screens. */
+  programName?: string | undefined;
   /** The secondary rewards tier label, such as "Rewards Tier." */
   secondaryRewardsTierLabel?: string | undefined;
-  /** Deprecated. */
-  wordMark?: Image | undefined;
-  /** The rewards tier label, such as "Rewards Tier." Recommended maximum length is 9 characters to ensure full string is displayed on smaller screens. */
-  rewardsTierLabel?: string | undefined;
-  /** Country code used to display the card's country (when the user is not in that country), as well as to display localized content when content is not available in the user's locale. */
-  countryCode?: string | undefined;
-  /** Translated strings for the rewards_tier. Recommended maximum length is 7 characters to ensure full string is displayed on smaller screens. */
-  localizedRewardsTier?: LocalizedString | undefined;
-  /** Links module data. If links module data is also defined on the object, both will be displayed. */
-  linksModuleData?: LinksModuleData | undefined;
   /** The review comments set by the platform when a class is marked `approved` or `rejected`. */
   review?: Review | undefined;
-  /** Deprecated. Use `multipleDevicesAndHoldersAllowedStatus` instead. */
-  allowMultipleUsersPerObject?: boolean | undefined;
+  /** Whether or not field updates to this class should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If not specified, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
+  notifyPreference?: LoyaltyClassNotifyPreferenceEnum | (string & {}) | undefined;
+  /** Required. The issuer name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. Ignored if `localizedIssuerName` is set, including when a patch request sets only this field. To change the issuer name of a class that has `localizedIssuerName`, update `localizedIssuerName` instead. */
+  issuerName?: string | undefined;
+  /** The URI of your application's home page. Populating the URI in this field results in the exact same behavior as populating an URI in linksModuleData (when an object is rendered, a link to the homepage is shown in what would usually be thought of as the linksModuleData section of the object). */
+  homepageUri?: Uri | undefined;
+  /** Callback options to be used to call the issuer back for every save/delete of an object for this class by the end-user. All objects of this class are eligible for the callback. */
+  callbackOptions?: CallbackOptions | undefined;
+  /** Translated strings for the account_id_label. Recommended maximum length is 15 characters to ensure full string is displayed on smaller screens. */
+  localizedAccountIdLabel?: LocalizedString | undefined;
+  /** The wide logo of the loyalty program or company. When provided, this will be used in place of the program logo in the top left of the card view. */
+  wideProgramLogo?: Image | undefined;
+  /** Deprecated */
+  version?: string | undefined;
   /** Translated strings for the account_name_label. Recommended maximum length is 15 characters to ensure full string is displayed on smaller screens. */
   localizedAccountNameLabel?: LocalizedString | undefined;
+  /** The rewards tier, such as "Gold" or "Platinum." Recommended maximum length is 7 characters to ensure full string is displayed on smaller screens. */
+  rewardsTier?: string | undefined;
+  /** Deprecated. Use `multipleDevicesAndHoldersAllowedStatus` instead. */
+  allowMultipleUsersPerObject?: boolean | undefined;
+  /** Translated strings for the issuer_name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. If set, this field takes precedence over `issuerName`. */
+  localizedIssuerName?: LocalizedString | undefined;
+  /** Note: This field is currently not supported to trigger geo notifications. */
+  locations?: LatLongPointList | undefined;
+  /** Links module data. If links module data is also defined on the object, both will be displayed. */
+  linksModuleData?: LinksModuleData | undefined;
+  /** The secondary rewards tier, such as "Gold" or "Platinum." */
+  secondaryRewardsTier?: string | undefined;
+  /** Required. The status of the class. This field can be set to `draft` or `underReview` using the insert, patch, or update API calls. Once the review state is changed from `draft` it may not be changed back to `draft`. You should keep this field to `draft` when the class is under development. A `draft` class cannot be used to create any object. You should set this field to `underReview` when you believe the class is ready for use. The platform will automatically set this field to `approved` and it can be immediately used to create or migrate objects. When updating an already `approved` class you should keep setting this field to `underReview`. */
+  reviewStatus?: LoyaltyClassReviewStatusEnum | (string & {}) | undefined;
+  /** The account name label, such as "Member Name." Recommended maximum length is 15 characters to ensure full string is displayed on smaller screens. */
+  accountNameLabel?: string | undefined;
+  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding object that will be used instead. */
+  appLinkData?: AppLinkData | undefined;
+  /** Translated strings for the program_name. The app may display an ellipsis after the first 20 characters to ensure full string is displayed on smaller screens. */
+  localizedProgramName?: LocalizedString | undefined;
   /** Identifies whether multiple users and devices will save the same object referencing this class. */
   multipleDevicesAndHoldersAllowedStatus?:
     | LoyaltyClassMultipleDevicesAndHoldersAllowedStatusEnum
     | (string & {})
     | undefined;
-  /** The wide logo of the loyalty program or company. When provided, this will be used in place of the program logo in the top left of the card view. */
-  wideProgramLogo?: Image | undefined;
+  /** View Unlock Requirement options for the loyalty card. */
+  viewUnlockRequirement?: LoyaltyClassViewUnlockRequirementEnum | (string & {}) | undefined;
   /** Optional information about the security animation. If this is set a security animation will be rendered on pass details. */
   securityAnimation?: SecurityAnimation | undefined;
-  /** Optional value added module data. Maximum of fifteen on the class. For a pass only fifteen will be displayed, prioritizing those from the object. */
-  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
-  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding object that will be used instead. */
-  appLinkData?: AppLinkData | undefined;
-  /** Required. The issuer name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. Ignored if `localizedIssuerName` is set, including when a patch request sets only this field. To change the issuer name of a class that has `localizedIssuerName`, update `localizedIssuerName` instead. */
-  issuerName?: string | undefined;
-  /** Required. The program name, such as "Adam's Apparel". The app may display an ellipsis after the first 20 characters to ensure full string is displayed on smaller screens. */
-  programName?: string | undefined;
-  /** Deprecated. Use textModulesData instead. */
-  infoModuleData?: InfoModuleData | undefined;
-  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
-  messages?: MessageList | undefined;
-  /** Required. The status of the class. This field can be set to `draft` or `underReview` using the insert, patch, or update API calls. Once the review state is changed from `draft` it may not be changed back to `draft`. You should keep this field to `draft` when the class is under development. A `draft` class cannot be used to create any object. You should set this field to `underReview` when you believe the class is ready for use. The platform will automatically set this field to `approved` and it can be immediately used to create or migrate objects. When updating an already `approved` class you should keep setting this field to `underReview`. */
-  reviewStatus?: LoyaltyClassReviewStatusEnum | (string & {}) | undefined;
-  /** The URI of your application's home page. Populating the URI in this field results in the exact same behavior as populating an URI in linksModuleData (when an object is rendered, a link to the homepage is shown in what would usually be thought of as the linksModuleData section of the object). */
-  homepageUri?: Uri | undefined;
-  /** The account ID label, such as "Member ID." Recommended maximum length is 15 characters to ensure full string is displayed on smaller screens. */
-  accountIdLabel?: string | undefined;
-  /** The secondary rewards tier, such as "Gold" or "Platinum." */
-  secondaryRewardsTier?: string | undefined;
-  /** Translated strings for the account_id_label. Recommended maximum length is 15 characters to ensure full string is displayed on smaller screens. */
-  localizedAccountIdLabel?: LocalizedString | undefined;
-  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
-  hexBackgroundColor?: string | undefined;
-  /** Translated strings for the secondary_rewards_tier. */
-  localizedSecondaryRewardsTier?: LocalizedString | undefined;
-  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
-  textModulesData?: TextModuleDataList | undefined;
-  /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and one of object level `smartTapRedemptionValue`, barcode.value`, or `accountId` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  redemptionIssuers?: StringList | undefined;
-  /** Callback options to be used to call the issuer back for every save/delete of an object for this class by the end-user. All objects of this class are eligible for the callback. */
-  callbackOptions?: CallbackOptions | undefined;
-  /** Note: This field is currently not supported to trigger geo notifications. */
-  locations?: LatLongPointList | undefined;
-  /** Translated strings for the program_name. The app may display an ellipsis after the first 20 characters to ensure full string is displayed on smaller screens. */
-  localizedProgramName?: LocalizedString | undefined;
-  /** Identifies whether this class supports Smart Tap. The `redemptionIssuers` and one of object level `smartTapRedemptionLevel`, barcode.value`, or `accountId` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  enableSmartTap?: boolean | undefined;
-  /** Optional banner image displayed on the front of the card. If none is present, nothing will be displayed. The image will display at 100% width. */
-  heroImage?: Image | undefined;
+  /** Translated strings for the rewards_tier. Recommended maximum length is 7 characters to ensure full string is displayed on smaller screens. */
+  localizedRewardsTier?: LocalizedString | undefined;
   /** Required. The logo of the loyalty program or company. This logo is displayed in both the details and list views of the app. */
   programLogo?: Image | undefined;
+  /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and one of object level `smartTapRedemptionValue`, barcode.value`, or `accountId` fields must also be set up correctly in order for a pass to support Smart Tap. */
+  redemptionIssuers?: StringList | undefined;
+  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
+  messages?: MessageList | undefined;
+  /** Required. The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
+  id?: string | undefined;
+  /** Identifies whether this class supports Smart Tap. The `redemptionIssuers` and one of object level `smartTapRedemptionLevel`, barcode.value`, or `accountId` fields must also be set up correctly in order for a pass to support Smart Tap. */
+  enableSmartTap?: boolean | undefined;
+  /** Optional value added module data. Maximum of fifteen on the class. For a pass only fifteen will be displayed, prioritizing those from the object. */
+  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
+  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
+  hexBackgroundColor?: string | undefined;
+  /** Deprecated. */
+  wordMark?: Image | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#loyaltyClass"`. */
+  kind?: string | undefined;
+  /** Translated strings for the rewards_tier_label. Recommended maximum length is 9 characters to ensure full string is displayed on smaller screens. */
+  localizedRewardsTierLabel?: LocalizedString | undefined;
+  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
+  textModulesData?: TextModuleDataList | undefined;
+  /** Template information about how the class should be displayed. If unset, Google will fallback to a default set of fields to display. */
+  classTemplateInfo?: ClassTemplateInfo | undefined;
+  /** Information about how the class may be discovered and instantiated from within the Google Pay app. */
+  discoverableProgram?: DiscoverableProgram | undefined;
+  /** The rewards tier label, such as "Rewards Tier." Recommended maximum length is 9 characters to ensure full string is displayed on smaller screens. */
+  rewardsTierLabel?: string | undefined;
+  /** Country code used to display the card's country (when the user is not in that country), as well as to display localized content when content is not available in the user's locale. */
+  countryCode?: string | undefined;
+  /** Translated strings for the secondary_rewards_tier_label. */
+  localizedSecondaryRewardsTierLabel?: LocalizedString | undefined;
+  /** Optional banner image displayed on the front of the card. If none is present, nothing will be displayed. The image will display at 100% width. */
+  heroImage?: Image | undefined;
 }
 export interface LoyaltyClassAddMessageResponse {
   /** The updated LoyaltyClass resource. */
@@ -1839,23 +1839,26 @@ export interface AddmessageLoyaltyobjectRequest extends AddMessageRequest {
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
+export type LoyaltyObjectNotifyPreferenceEnum =
+  | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
+  | "NOTIFY_ON_UPDATE";
 export interface LoyaltyPointsBalance {
   /** The string form of a balance. Only one of these subtypes (string, int, double, money) should be populated. */
   string?: string | undefined;
+  /** The money form of a balance. Only one of these subtypes (string, int, double, money) should be populated. */
+  money?: Money | undefined;
   /** The double form of a balance. Only one of these subtypes (string, int, double, money) should be populated. */
   double?: number | undefined;
   /** The integer form of a balance. Only one of these subtypes (string, int, double, money) should be populated. */
   int?: number | undefined;
-  /** The money form of a balance. Only one of these subtypes (string, int, double, money) should be populated. */
-  money?: Money | undefined;
 }
 export interface LoyaltyPoints {
-  /** The loyalty points label, such as "Points". Recommended maximum length is 9 characters. */
-  label?: string | undefined;
-  /** The account holder's loyalty point balance, such as "500" or "$10.00". Recommended maximum length is 7 characters. This is a required field of `loyaltyPoints` and `secondaryLoyaltyPoints`. */
-  balance?: LoyaltyPointsBalance | undefined;
   /** Translated strings for the label. Recommended maximum length is 9 characters. */
   localizedLabel?: LocalizedString | undefined;
+  /** The account holder's loyalty point balance, such as "500" or "$10.00". Recommended maximum length is 7 characters. This is a required field of `loyaltyPoints` and `secondaryLoyaltyPoints`. */
+  balance?: LoyaltyPointsBalance | undefined;
+  /** The loyalty points label, such as "Points". Recommended maximum length is 9 characters. */
+  label?: string | undefined;
 }
 export type LoyaltyObjectStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1867,76 +1870,73 @@ export type LoyaltyObjectStateEnum =
   | "expired"
   | "INACTIVE"
   | "inactive";
-export type LoyaltyObjectNotifyPreferenceEnum =
-  | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
-  | "NOTIFY_ON_UPDATE";
 export interface LoyaltyObject {
-  /** Restrictions on the object that needs to be verified before the user tries to save the pass. Note that this restrictions will only be applied during save time. If the restrictions changed after a user saves the pass, the new restrictions will not be applied to an already saved pass. */
-  saveRestrictions?: SaveRestrictions | undefined;
-  /** Required. The class associated with this object. The class must be of the same type as this object, must already exist, and must be approved. Class IDs should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. */
-  classId?: string | undefined;
-  /** The loyalty reward points label, balance, and type. */
-  loyaltyPoints?: LoyaltyPoints | undefined;
-  /** The rotating barcode type and value. */
-  rotatingBarcode?: RotatingBarcode | undefined;
+  /** Whether or not field updates to this object should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If set to DO_NOT_NOTIFY or NOTIFICATION_SETTINGS_UNSPECIFIED, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
+  notifyPreference?: LoyaltyObjectNotifyPreferenceEnum | (string & {}) | undefined;
+  /** The loyalty account identifier. Recommended maximum length is 20 characters. */
+  accountId?: string | undefined;
+  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
+  imageModulesData?: ImageModuleDataList | undefined;
+  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding class only object AppLinkData will be displayed. */
+  appLinkData?: AppLinkData | undefined;
+  /** A list of offer objects linked to this loyalty card. The offer objects must already exist. Offer object IDs should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. */
+  linkedOfferIds?: StringList | undefined;
+  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
+  messages?: MessageList | undefined;
   /** The barcode type and value. */
   barcode?: Barcode | undefined;
   /** Pass constraints for the object. Includes limiting NFC and screenshot behaviors. */
   passConstraints?: PassConstraints | undefined;
-  /** Required. The state of the object. This field is used to determine how an object is displayed in the app. For example, an `inactive` object is moved to the "Expired passes" section. */
-  state?: LoyaltyObjectStateEnum | (string & {}) | undefined;
   /** Information that controls how passes are grouped together. */
   groupingInfo?: GroupingInfo | undefined;
-  /** The value that will be transmitted to a Smart Tap certified terminal over NFC for this object. The class level fields `enableSmartTap` and `redemptionIssuers` must also be set up correctly in order for the pass to support Smart Tap. Only ASCII characters are supported. If this value is not set but the class level fields `enableSmartTap` and `redemptionIssuers` are set up correctly, the `barcode.value` or the `accountId` fields are used as fallback if present. */
-  smartTapRedemptionValue?: string | undefined;
-  /** Required. The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. The unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
-  id?: string | undefined;
-  /** Links module data. If links module data is also defined on the class, both will be displayed. */
-  linksModuleData?: LinksModuleData | undefined;
-  /** linked_object_ids are a list of other objects such as event ticket, loyalty, offer, generic, giftcard, transit and boarding pass that should be automatically attached to this loyalty object. If a user had saved this loyalty card, then these linked_object_ids would be automatically pushed to the user's wallet (unless they turned off the setting to receive such linked passes). Make sure that objects present in linked_object_ids are already inserted - if not, calls would fail. Once linked, the linked objects cannot be unlinked. You cannot link objects belonging to another issuer. There is a limit to the number of objects that can be linked to a single object. After the limit is reached, new linked objects in the call will be ignored silently. Object IDs should follow the format issuer ID. identifier where the former is issued by Google and the latter is chosen by you. */
-  linkedObjectIds?: StringList | undefined;
-  /** Optional banner image displayed on the front of the card. If none is present, hero image of the class, if present, will be displayed. If hero image of the class is also not present, nothing will be displayed. */
-  heroImage?: Image | undefined;
-  /** Note: This field is currently not supported to trigger geo notifications. */
-  locations?: LatLongPointList | undefined;
-  /** Merchant locations. There is a maximum of ten on the object. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
-  merchantLocations?: MerchantLocationList | undefined;
-  /** Optional value added module data. Maximum of fifteen on the object. For a pass only fifteen will be displayed. */
-  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
-  /** A list of offer objects linked to this loyalty card. The offer objects must already exist. Offer object IDs should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. */
-  linkedOfferIds?: StringList | undefined;
-  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
-  imageModulesData?: ImageModuleDataList | undefined;
-  /** The loyalty account identifier. Recommended maximum length is 20 characters. */
-  accountId?: string | undefined;
-  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
-  textModulesData?: TextModuleDataList | undefined;
-  /** Deprecated */
-  version?: string | undefined;
-  /** Indicates if the object has users. This field is set by the platform. */
-  hasUsers?: boolean | undefined;
-  /** Whether or not field updates to this object should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If set to DO_NOT_NOTIFY or NOTIFICATION_SETTINGS_UNSPECIFIED, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
-  notifyPreference?: LoyaltyObjectNotifyPreferenceEnum | (string & {}) | undefined;
-  /** Deprecated. Use textModulesData instead. */
-  infoModuleData?: InfoModuleData | undefined;
-  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
-  messages?: MessageList | undefined;
   /** The time period this object will be `active` and object can be used. An object's state will be changed to `expired` when this time period has passed. */
   validTimeInterval?: TimeInterval | undefined;
-  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding class only object AppLinkData will be displayed. */
-  appLinkData?: AppLinkData | undefined;
-  /** The secondary loyalty reward points label, balance, and type. Shown in addition to the primary loyalty points. */
-  secondaryLoyaltyPoints?: LoyaltyPoints | undefined;
-  /** A copy of the inherited fields of the parent class. These fields are retrieved during a GET. */
-  classReference?: LoyaltyClass | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#loyaltyObject"`. */
-  kind?: string | undefined;
-  /** The loyalty account holder name, such as "John Smith." Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. */
-  accountName?: string | undefined;
+  /** Links module data. If links module data is also defined on the class, both will be displayed. */
+  linksModuleData?: LinksModuleData | undefined;
   /** Whether this object is currently linked to a single device. This field is set by the platform when a user saves the object, linking it to their device. Intended for use by select partners. Contact support for additional information. */
   hasLinkedDevice?: boolean | undefined;
+  /** Restrictions on the object that needs to be verified before the user tries to save the pass. Note that this restrictions will only be applied during save time. If the restrictions changed after a user saves the pass, the new restrictions will not be applied to an already saved pass. */
+  saveRestrictions?: SaveRestrictions | undefined;
+  /** The value that will be transmitted to a Smart Tap certified terminal over NFC for this object. The class level fields `enableSmartTap` and `redemptionIssuers` must also be set up correctly in order for the pass to support Smart Tap. Only ASCII characters are supported. If this value is not set but the class level fields `enableSmartTap` and `redemptionIssuers` are set up correctly, the `barcode.value` or the `accountId` fields are used as fallback if present. */
+  smartTapRedemptionValue?: string | undefined;
+  /** The loyalty account holder name, such as "John Smith." Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. */
+  accountName?: string | undefined;
+  /** The loyalty reward points label, balance, and type. */
+  loyaltyPoints?: LoyaltyPoints | undefined;
+  /** Required. The class associated with this object. The class must be of the same type as this object, must already exist, and must be approved. Class IDs should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. */
+  classId?: string | undefined;
+  /** Note: This field is currently not supported to trigger geo notifications. */
+  locations?: LatLongPointList | undefined;
+  /** A copy of the inherited fields of the parent class. These fields are retrieved during a GET. */
+  classReference?: LoyaltyClass | undefined;
+  /** Deprecated */
+  version?: string | undefined;
   /** Indicates if notifications should explicitly be suppressed. If this field is set to true, regardless of the `messages` field, expiration notifications to the user will be suppressed. By default, this field is set to false. Currently, this can only be set for offers. */
   disableExpirationNotification?: boolean | undefined;
+  /** Indicates if the object has users. This field is set by the platform. */
+  hasUsers?: boolean | undefined;
+  /** Required. The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. The unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
+  id?: string | undefined;
+  /** Deprecated. Use textModulesData instead. */
+  infoModuleData?: InfoModuleData | undefined;
+  /** The secondary loyalty reward points label, balance, and type. Shown in addition to the primary loyalty points. */
+  secondaryLoyaltyPoints?: LoyaltyPoints | undefined;
+  /** The rotating barcode type and value. */
+  rotatingBarcode?: RotatingBarcode | undefined;
+  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
+  textModulesData?: TextModuleDataList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#loyaltyObject"`. */
+  kind?: string | undefined;
+  /** Optional banner image displayed on the front of the card. If none is present, hero image of the class, if present, will be displayed. If hero image of the class is also not present, nothing will be displayed. */
+  heroImage?: Image | undefined;
+  /** Merchant locations. There is a maximum of ten on the object. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
+  merchantLocations?: MerchantLocationList | undefined;
+  /** linked_object_ids are a list of other objects such as event ticket, loyalty, offer, generic, giftcard, transit and boarding pass that should be automatically attached to this loyalty object. If a user had saved this loyalty card, then these linked_object_ids would be automatically pushed to the user's wallet (unless they turned off the setting to receive such linked passes). Make sure that objects present in linked_object_ids are already inserted - if not, calls would fail. Once linked, the linked objects cannot be unlinked. You cannot link objects belonging to another issuer. There is a limit to the number of objects that can be linked to a single object. After the limit is reached, new linked objects in the call will be ignored silently. Object IDs should follow the format issuer ID. identifier where the former is issued by Google and the latter is chosen by you. */
+  linkedObjectIds?: StringList | undefined;
+  /** Required. The state of the object. This field is used to determine how an object is displayed in the app. For example, an `inactive` object is moved to the "Expired passes" section. */
+  state?: LoyaltyObjectStateEnum | (string & {}) | undefined;
+  /** Optional value added module data. Maximum of fifteen on the object. For a pass only fifteen will be displayed. */
+  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
 }
 export interface LoyaltyObjectAddMessageResponse {
   /** The updated LoyaltyObject resource. */
@@ -1951,28 +1951,10 @@ export interface AddmessageOfferclassRequest extends AddMessageRequest {
 export type OfferClassNotifyPreferenceEnum =
   | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
   | "NOTIFY_ON_UPDATE";
-export type OfferClassMultipleDevicesAndHoldersAllowedStatusEnum =
-  | "STATUS_UNSPECIFIED"
-  | "MULTIPLE_HOLDERS"
-  | "ONE_USER_ALL_DEVICES"
-  | "ONE_USER_ONE_DEVICE"
-  | "multipleHolders"
-  | "oneUserAllDevices"
-  | "oneUserOneDevice";
 export type OfferClassViewUnlockRequirementEnum =
   | "VIEW_UNLOCK_REQUIREMENT_UNSPECIFIED"
   | "UNLOCK_NOT_REQUIRED"
   | "UNLOCK_REQUIRED_TO_VIEW";
-export type OfferClassRedemptionChannelEnum =
-  | "REDEMPTION_CHANNEL_UNSPECIFIED"
-  | "INSTORE"
-  | "instore"
-  | "ONLINE"
-  | "online"
-  | "BOTH"
-  | "both"
-  | "TEMPORARY_PRICE_REDUCTION"
-  | "temporaryPriceReduction";
 export type OfferClassReviewStatusEnum =
   | "REVIEW_STATUS_UNSPECIFIED"
   | "UNDER_REVIEW"
@@ -1983,98 +1965,116 @@ export type OfferClassReviewStatusEnum =
   | "rejected"
   | "DRAFT"
   | "draft";
+export type OfferClassRedemptionChannelEnum =
+  | "REDEMPTION_CHANNEL_UNSPECIFIED"
+  | "INSTORE"
+  | "instore"
+  | "ONLINE"
+  | "online"
+  | "BOTH"
+  | "both"
+  | "TEMPORARY_PRICE_REDUCTION"
+  | "temporaryPriceReduction";
+export type OfferClassMultipleDevicesAndHoldersAllowedStatusEnum =
+  | "STATUS_UNSPECIFIED"
+  | "MULTIPLE_HOLDERS"
+  | "ONE_USER_ALL_DEVICES"
+  | "ONE_USER_ONE_DEVICE"
+  | "multipleHolders"
+  | "oneUserAllDevices"
+  | "oneUserOneDevice";
 export interface OfferClass {
-  /** The help link for the offer, such as `http://myownpersonaldomain.com/help` */
-  helpUri?: Uri | undefined;
+  /** Translated strings for the details. */
+  localizedDetails?: LocalizedString | undefined;
+  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
+  messages?: MessageList | undefined;
+  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
+  hexBackgroundColor?: string | undefined;
+  /** Template information about how the class should be displayed. If unset, Google will fallback to a default set of fields to display. */
+  classTemplateInfo?: ClassTemplateInfo | undefined;
+  /** Note: This field is currently not supported to trigger geo notifications. */
+  locations?: LatLongPointList | undefined;
+  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
+  textModulesData?: TextModuleDataList | undefined;
+  /** Translated strings for the provider. Recommended maximum length is 12 characters to ensure full string is displayed on smaller screens. */
+  localizedProvider?: LocalizedString | undefined;
+  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding object that will be used instead. */
+  appLinkData?: AppLinkData | undefined;
+  /** Deprecated. Use textModulesData instead. */
+  infoModuleData?: InfoModuleData | undefined;
+  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
+  imageModulesData?: ImageModuleDataList | undefined;
+  /** Deprecated. */
+  wordMark?: Image | undefined;
   /** Whether or not field updates to this class should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If not specified, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
   notifyPreference?: OfferClassNotifyPreferenceEnum | (string & {}) | undefined;
+  /** Translated strings for the issuer_name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. If set, this field takes precedence over `issuerName`. */
+  localizedIssuerName?: LocalizedString | undefined;
+  /** The fine print or terms of the offer, such as "20% off any t-shirt at Adam's Apparel." */
+  finePrint?: string | undefined;
+  /** View Unlock Requirement options for the offer. */
+  viewUnlockRequirement?: OfferClassViewUnlockRequirementEnum | (string & {}) | undefined;
+  /** Translated strings for the short title. Recommended maximum length is 20 characters. */
+  localizedShortTitle?: LocalizedString | undefined;
+  /** Deprecated */
+  version?: string | undefined;
+  /** Translated strings for the fine_print. */
+  localizedFinePrint?: LocalizedString | undefined;
+  /** The review comments set by the platform when a class is marked `approved` or `rejected`. */
+  review?: Review | undefined;
+  /** The title image of the offer. This image is displayed in both the details and list views of the app. */
+  titleImage?: Image | undefined;
+  /** The help link for the offer, such as `http://myownpersonaldomain.com/help` */
+  helpUri?: Uri | undefined;
+  /** Required. The status of the class. This field can be set to `draft` or The status of the class. This field can be set to `draft` or `underReview` using the insert, patch, or update API calls. Once the review state is changed from `draft` it may not be changed back to `draft`. You should keep this field to `draft` when the class is under development. A `draft` class cannot be used to create any object. You should set this field to `underReview` when you believe the class is ready for use. The platform will automatically set this field to `approved` and it can be immediately used to create or migrate objects. When updating an already `approved` class you should keep setting this field to `underReview`. */
+  reviewStatus?: OfferClassReviewStatusEnum | (string & {}) | undefined;
+  /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
+  redemptionIssuers?: StringList | undefined;
+  /** Optional information about the security animation. If this is set a security animation will be rendered on pass details. */
+  securityAnimation?: SecurityAnimation | undefined;
+  /** Required. The issuer name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. Ignored if `localizedIssuerName` is set, including when a patch request sets only this field. To change the issuer name of a class that has `localizedIssuerName`, update `localizedIssuerName` instead. */
+  issuerName?: string | undefined;
   /** Country code used to display the card's country (when the user is not in that country), as well as to display localized content when content is not available in the user's locale. */
   countryCode?: string | undefined;
+  /** Required. The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
+  id?: string | undefined;
+  /** Optional banner image displayed on the front of the card. If none is present, nothing will be displayed. The image will display at 100% width. */
+  heroImage?: Image | undefined;
+  /** Links module data. If links module data is also defined on the object, both will be displayed. */
+  linksModuleData?: LinksModuleData | undefined;
+  /** Identifies whether this class supports Smart Tap. The `redemptionIssuers` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
+  enableSmartTap?: boolean | undefined;
+  /** Required. The redemption channels applicable to this offer. */
+  redemptionChannel?: OfferClassRedemptionChannelEnum | (string & {}) | undefined;
+  /** The wide title image of the offer. When provided, this will be used in place of the title image in the top left of the card view. */
+  wideTitleImage?: Image | undefined;
+  /** The details of the offer. */
+  details?: string | undefined;
+  /** Deprecated. Use `multipleDevicesAndHoldersAllowedStatus` instead. */
+  allowMultipleUsersPerObject?: boolean | undefined;
+  /** The URI of your application's home page. Populating the URI in this field results in the exact same behavior as populating an URI in linksModuleData (when an object is rendered, a link to the homepage is shown in what would usually be thought of as the linksModuleData section of the object). */
+  homepageUri?: Uri | undefined;
+  /** Required. The offer provider (either the aggregator name or merchant name). Recommended maximum length is 12 characters to ensure full string is displayed on smaller screens. */
+  provider?: string | undefined;
+  /** Callback options to be used to call the issuer back for every save/delete of an object for this class by the end-user. All objects of this class are eligible for the callback. */
+  callbackOptions?: CallbackOptions | undefined;
+  /** Required. The title of the offer, such as "20% off any t-shirt." Recommended maximum length is 60 characters to ensure full string is displayed on smaller screens. */
+  title?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#offerClass"`. */
+  kind?: string | undefined;
+  /** Translated strings for the title. Recommended maximum length is 60 characters to ensure full string is displayed on smaller screens. */
+  localizedTitle?: LocalizedString | undefined;
+  /** Optional value added module data. Maximum of fifteen on the class. For a pass only fifteen will be displayed, prioritizing those from the object. */
+  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
+  /** A shortened version of the title of the offer, such as "20% off," shown to users as a quick reference to the offer contents. Recommended maximum length is 20 characters. */
+  shortTitle?: string | undefined;
+  /** Merchant locations. There is a maximum of ten on the class. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
+  merchantLocations?: MerchantLocationList | undefined;
   /** Identifies whether multiple users and devices will save the same object referencing this class. */
   multipleDevicesAndHoldersAllowedStatus?:
     | OfferClassMultipleDevicesAndHoldersAllowedStatusEnum
     | (string & {})
     | undefined;
-  /** The details of the offer. */
-  details?: string | undefined;
-  /** Deprecated. Use textModulesData instead. */
-  infoModuleData?: InfoModuleData | undefined;
-  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
-  imageModulesData?: ImageModuleDataList | undefined;
-  /** Template information about how the class should be displayed. If unset, Google will fallback to a default set of fields to display. */
-  classTemplateInfo?: ClassTemplateInfo | undefined;
-  /** Optional value added module data. Maximum of fifteen on the class. For a pass only fifteen will be displayed, prioritizing those from the object. */
-  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
-  /** Deprecated. Use `multipleDevicesAndHoldersAllowedStatus` instead. */
-  allowMultipleUsersPerObject?: boolean | undefined;
-  /** Merchant locations. There is a maximum of ten on the class. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
-  merchantLocations?: MerchantLocationList | undefined;
-  /** Required. The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
-  id?: string | undefined;
-  /** Translated strings for the issuer_name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. If set, this field takes precedence over `issuerName`. */
-  localizedIssuerName?: LocalizedString | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#offerClass"`. */
-  kind?: string | undefined;
-  /** Note: This field is currently not supported to trigger geo notifications. */
-  locations?: LatLongPointList | undefined;
-  /** Identifies whether this class supports Smart Tap. The `redemptionIssuers` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  enableSmartTap?: boolean | undefined;
-  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
-  hexBackgroundColor?: string | undefined;
-  /** Callback options to be used to call the issuer back for every save/delete of an object for this class by the end-user. All objects of this class are eligible for the callback. */
-  callbackOptions?: CallbackOptions | undefined;
-  /** Required. The issuer name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. Ignored if `localizedIssuerName` is set, including when a patch request sets only this field. To change the issuer name of a class that has `localizedIssuerName`, update `localizedIssuerName` instead. */
-  issuerName?: string | undefined;
-  /** Optional banner image displayed on the front of the card. If none is present, nothing will be displayed. The image will display at 100% width. */
-  heroImage?: Image | undefined;
-  /** The review comments set by the platform when a class is marked `approved` or `rejected`. */
-  review?: Review | undefined;
-  /** Deprecated. */
-  wordMark?: Image | undefined;
-  /** Required. The title of the offer, such as "20% off any t-shirt." Recommended maximum length is 60 characters to ensure full string is displayed on smaller screens. */
-  title?: string | undefined;
-  /** Optional information about the security animation. If this is set a security animation will be rendered on pass details. */
-  securityAnimation?: SecurityAnimation | undefined;
-  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
-  textModulesData?: TextModuleDataList | undefined;
-  /** View Unlock Requirement options for the offer. */
-  viewUnlockRequirement?: OfferClassViewUnlockRequirementEnum | (string & {}) | undefined;
-  /** Translated strings for the fine_print. */
-  localizedFinePrint?: LocalizedString | undefined;
-  /** Translated strings for the title. Recommended maximum length is 60 characters to ensure full string is displayed on smaller screens. */
-  localizedTitle?: LocalizedString | undefined;
-  /** Required. The redemption channels applicable to this offer. */
-  redemptionChannel?: OfferClassRedemptionChannelEnum | (string & {}) | undefined;
-  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
-  messages?: MessageList | undefined;
-  /** The wide title image of the offer. When provided, this will be used in place of the title image in the top left of the card view. */
-  wideTitleImage?: Image | undefined;
-  /** The fine print or terms of the offer, such as "20% off any t-shirt at Adam's Apparel." */
-  finePrint?: string | undefined;
-  /** Translated strings for the provider. Recommended maximum length is 12 characters to ensure full string is displayed on smaller screens. */
-  localizedProvider?: LocalizedString | undefined;
-  /** Links module data. If links module data is also defined on the object, both will be displayed. */
-  linksModuleData?: LinksModuleData | undefined;
-  /** Translated strings for the short title. Recommended maximum length is 20 characters. */
-  localizedShortTitle?: LocalizedString | undefined;
-  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding object that will be used instead. */
-  appLinkData?: AppLinkData | undefined;
-  /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  redemptionIssuers?: StringList | undefined;
-  /** Required. The offer provider (either the aggregator name or merchant name). Recommended maximum length is 12 characters to ensure full string is displayed on smaller screens. */
-  provider?: string | undefined;
-  /** Translated strings for the details. */
-  localizedDetails?: LocalizedString | undefined;
-  /** The title image of the offer. This image is displayed in both the details and list views of the app. */
-  titleImage?: Image | undefined;
-  /** The URI of your application's home page. Populating the URI in this field results in the exact same behavior as populating an URI in linksModuleData (when an object is rendered, a link to the homepage is shown in what would usually be thought of as the linksModuleData section of the object). */
-  homepageUri?: Uri | undefined;
-  /** Deprecated */
-  version?: string | undefined;
-  /** A shortened version of the title of the offer, such as "20% off," shown to users as a quick reference to the offer contents. Recommended maximum length is 20 characters. */
-  shortTitle?: string | undefined;
-  /** Required. The status of the class. This field can be set to `draft` or The status of the class. This field can be set to `draft` or `underReview` using the insert, patch, or update API calls. Once the review state is changed from `draft` it may not be changed back to `draft`. You should keep this field to `draft` when the class is under development. A `draft` class cannot be used to create any object. You should set this field to `underReview` when you believe the class is ready for use. The platform will automatically set this field to `approved` and it can be immediately used to create or migrate objects. When updating an already `approved` class you should keep setting this field to `underReview`. */
-  reviewStatus?: OfferClassReviewStatusEnum | (string & {}) | undefined;
 }
 export interface OfferClassAddMessageResponse {
   /** The updated OfferClass resource. */
@@ -2086,9 +2086,6 @@ export interface AddmessageOfferobjectRequest extends AddMessageRequest {
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
-export type OfferObjectNotifyPreferenceEnum =
-  | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
-  | "NOTIFY_ON_UPDATE";
 export type OfferObjectStateEnum =
   | "STATE_UNSPECIFIED"
   | "ACTIVE"
@@ -2099,63 +2096,66 @@ export type OfferObjectStateEnum =
   | "expired"
   | "INACTIVE"
   | "inactive";
+export type OfferObjectNotifyPreferenceEnum =
+  | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
+  | "NOTIFY_ON_UPDATE";
 export interface OfferObject {
-  /** Deprecated. Use textModulesData instead. */
-  infoModuleData?: InfoModuleData | undefined;
-  /** Links module data. If links module data is also defined on the class, both will be displayed. */
-  linksModuleData?: LinksModuleData | undefined;
-  /** The time period this object will be `active` and object can be used. An object's state will be changed to `expired` when this time period has passed. */
-  validTimeInterval?: TimeInterval | undefined;
-  /** Information that controls how passes are grouped together. */
-  groupingInfo?: GroupingInfo | undefined;
-  /** Optional banner image displayed on the front of the card. If none is present, hero image of the class, if present, will be displayed. If hero image of the class is also not present, nothing will be displayed. */
-  heroImage?: Image | undefined;
-  /** The rotating barcode type and value. */
-  rotatingBarcode?: RotatingBarcode | undefined;
-  /** Restrictions on the object that needs to be verified before the user tries to save the pass. Note that this restrictions will only be applied during save time. If the restrictions changed after a user saves the pass, the new restrictions will not be applied to an already saved pass. */
-  saveRestrictions?: SaveRestrictions | undefined;
-  /** Pass constraints for the object. Includes limiting NFC and screenshot behaviors. */
-  passConstraints?: PassConstraints | undefined;
-  /** Note: This field is currently not supported to trigger geo notifications. */
-  locations?: LatLongPointList | undefined;
-  /** Deprecated */
-  version?: string | undefined;
-  /** The value that will be transmitted to a Smart Tap certified terminal over NFC for this object. The class level fields `enableSmartTap` and `redemptionIssuers` must also be set up correctly in order for the pass to support Smart Tap. Only ASCII characters are supported. */
-  smartTapRedemptionValue?: string | undefined;
-  /** linked_object_ids are a list of other objects such as event ticket, loyalty, offer, generic, giftcard, transit and boarding pass that should be automatically attached to this offer object. If a user had saved this offer, then these linked_object_ids would be automatically pushed to the user's wallet (unless they turned off the setting to receive such linked passes). Make sure that objects present in linked_object_ids are already inserted - if not, calls would fail. Once linked, the linked objects cannot be unlinked. You cannot link objects belonging to another issuer. There is a limit to the number of objects that can be linked to a single object. After the limit is reached, new linked objects in the call will be ignored silently. Object IDs should follow the format issuer ID.identifier where the former is issued by Google and the latter is chosen by you. */
-  linkedObjectIds?: StringList | undefined;
-  /** A copy of the inherited fields of the parent class. These fields are retrieved during a GET. */
-  classReference?: OfferClass | undefined;
-  /** Optional value added module data. Maximum of fifteen on the object. For a pass only fifteen will be displayed. */
-  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
-  /** Indicates if the object has users. This field is set by the platform. */
-  hasUsers?: boolean | undefined;
-  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
-  imageModulesData?: ImageModuleDataList | undefined;
-  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
-  textModulesData?: TextModuleDataList | undefined;
-  /** Indicates if notifications should explicitly be suppressed. If this field is set to true, regardless of the `messages` field, expiration notifications to the user will be suppressed. By default, this field is set to false. Currently, this can only be set for offers. */
-  disableExpirationNotification?: boolean | undefined;
-  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
-  messages?: MessageList | undefined;
-  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding class only object AppLinkData will be displayed. */
-  appLinkData?: AppLinkData | undefined;
-  /** Whether or not field updates to this object should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If set to DO_NOT_NOTIFY or NOTIFICATION_SETTINGS_UNSPECIFIED, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
-  notifyPreference?: OfferObjectNotifyPreferenceEnum | (string & {}) | undefined;
-  /** Whether this object is currently linked to a single device. This field is set by the platform when a user saves the object, linking it to their device. Intended for use by select partners. Contact support for additional information. */
-  hasLinkedDevice?: boolean | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#offerObject"`. */
   kind?: string | undefined;
-  /** Required. The state of the object. This field is used to determine how an object is displayed in the app. For example, an `inactive` object is moved to the "Expired passes" section. */
-  state?: OfferObjectStateEnum | (string & {}) | undefined;
-  /** The barcode type and value. */
-  barcode?: Barcode | undefined;
-  /** Required. The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. The unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
-  id?: string | undefined;
+  /** Indicates if the object has users. This field is set by the platform. */
+  hasUsers?: boolean | undefined;
+  /** The rotating barcode type and value. */
+  rotatingBarcode?: RotatingBarcode | undefined;
   /** Required. The class associated with this object. The class must be of the same type as this object, must already exist, and must be approved. Class IDs should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. */
   classId?: string | undefined;
   /** Merchant locations. There is a maximum of ten on the object. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
   merchantLocations?: MerchantLocationList | undefined;
+  /** Optional banner image displayed on the front of the card. If none is present, hero image of the class, if present, will be displayed. If hero image of the class is also not present, nothing will be displayed. */
+  heroImage?: Image | undefined;
+  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
+  textModulesData?: TextModuleDataList | undefined;
+  /** linked_object_ids are a list of other objects such as event ticket, loyalty, offer, generic, giftcard, transit and boarding pass that should be automatically attached to this offer object. If a user had saved this offer, then these linked_object_ids would be automatically pushed to the user's wallet (unless they turned off the setting to receive such linked passes). Make sure that objects present in linked_object_ids are already inserted - if not, calls would fail. Once linked, the linked objects cannot be unlinked. You cannot link objects belonging to another issuer. There is a limit to the number of objects that can be linked to a single object. After the limit is reached, new linked objects in the call will be ignored silently. Object IDs should follow the format issuer ID.identifier where the former is issued by Google and the latter is chosen by you. */
+  linkedObjectIds?: StringList | undefined;
+  /** The barcode type and value. */
+  barcode?: Barcode | undefined;
+  /** Required. The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. The unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
+  id?: string | undefined;
+  /** The value that will be transmitted to a Smart Tap certified terminal over NFC for this object. The class level fields `enableSmartTap` and `redemptionIssuers` must also be set up correctly in order for the pass to support Smart Tap. Only ASCII characters are supported. */
+  smartTapRedemptionValue?: string | undefined;
+  /** Required. The state of the object. This field is used to determine how an object is displayed in the app. For example, an `inactive` object is moved to the "Expired passes" section. */
+  state?: OfferObjectStateEnum | (string & {}) | undefined;
+  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding class only object AppLinkData will be displayed. */
+  appLinkData?: AppLinkData | undefined;
+  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
+  messages?: MessageList | undefined;
+  /** The time period this object will be `active` and object can be used. An object's state will be changed to `expired` when this time period has passed. */
+  validTimeInterval?: TimeInterval | undefined;
+  /** Pass constraints for the object. Includes limiting NFC and screenshot behaviors. */
+  passConstraints?: PassConstraints | undefined;
+  /** Whether or not field updates to this object should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If set to DO_NOT_NOTIFY or NOTIFICATION_SETTINGS_UNSPECIFIED, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
+  notifyPreference?: OfferObjectNotifyPreferenceEnum | (string & {}) | undefined;
+  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
+  imageModulesData?: ImageModuleDataList | undefined;
+  /** Links module data. If links module data is also defined on the class, both will be displayed. */
+  linksModuleData?: LinksModuleData | undefined;
+  /** Information that controls how passes are grouped together. */
+  groupingInfo?: GroupingInfo | undefined;
+  /** Indicates if notifications should explicitly be suppressed. If this field is set to true, regardless of the `messages` field, expiration notifications to the user will be suppressed. By default, this field is set to false. Currently, this can only be set for offers. */
+  disableExpirationNotification?: boolean | undefined;
+  /** Deprecated */
+  version?: string | undefined;
+  /** Note: This field is currently not supported to trigger geo notifications. */
+  locations?: LatLongPointList | undefined;
+  /** Whether this object is currently linked to a single device. This field is set by the platform when a user saves the object, linking it to their device. Intended for use by select partners. Contact support for additional information. */
+  hasLinkedDevice?: boolean | undefined;
+  /** Deprecated. Use textModulesData instead. */
+  infoModuleData?: InfoModuleData | undefined;
+  /** Optional value added module data. Maximum of fifteen on the object. For a pass only fifteen will be displayed. */
+  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
+  /** A copy of the inherited fields of the parent class. These fields are retrieved during a GET. */
+  classReference?: OfferClass | undefined;
+  /** Restrictions on the object that needs to be verified before the user tries to save the pass. Note that this restrictions will only be applied during save time. If the restrictions changed after a user saves the pass, the new restrictions will not be applied to an already saved pass. */
+  saveRestrictions?: SaveRestrictions | undefined;
 }
 export interface OfferObjectAddMessageResponse {
   /** The updated OfferObject resource. */
@@ -2167,14 +2167,6 @@ export interface AddmessageTransitclassRequest extends AddMessageRequest {
   /** The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
-export type TransitClassMultipleDevicesAndHoldersAllowedStatusEnum =
-  | "STATUS_UNSPECIFIED"
-  | "MULTIPLE_HOLDERS"
-  | "ONE_USER_ALL_DEVICES"
-  | "ONE_USER_ONE_DEVICE"
-  | "multipleHolders"
-  | "oneUserAllDevices"
-  | "oneUserOneDevice";
 export type TransitClassViewUnlockRequirementEnum =
   | "VIEW_UNLOCK_REQUIREMENT_UNSPECIFIED"
   | "UNLOCK_NOT_REQUIRED"
@@ -2191,13 +2183,6 @@ export type TransitClassTransitTypeEnum =
   | "ferry"
   | "OTHER"
   | "other";
-/** ActivationOptions for the class */
-export interface ActivationOptions {
-  /** Flag to allow users to make activation call from different device. This allows client to render the activation button enabled even if the activationStatus is ACTIVATED but the requested device is different than the current device. */
-  allowReactivation?: boolean | undefined;
-  /** HTTPS URL that supports REST semantics. Would be used for requesting activation from partners for given valuable, triggered by the users. */
-  activationUrl?: string | undefined;
-}
 export type TransitClassReviewStatusEnum =
   | "REVIEW_STATUS_UNSPECIFIED"
   | "UNDER_REVIEW"
@@ -2208,125 +2193,140 @@ export type TransitClassReviewStatusEnum =
   | "rejected"
   | "DRAFT"
   | "draft";
+export type TransitClassMultipleDevicesAndHoldersAllowedStatusEnum =
+  | "STATUS_UNSPECIFIED"
+  | "MULTIPLE_HOLDERS"
+  | "ONE_USER_ALL_DEVICES"
+  | "ONE_USER_ONE_DEVICE"
+  | "multipleHolders"
+  | "oneUserAllDevices"
+  | "oneUserOneDevice";
+/** ActivationOptions for the class */
+export interface ActivationOptions {
+  /** Flag to allow users to make activation call from different device. This allows client to render the activation button enabled even if the activationStatus is ACTIVATED but the requested device is different than the current device. */
+  allowReactivation?: boolean | undefined;
+  /** HTTPS URL that supports REST semantics. Would be used for requesting activation from partners for given valuable, triggered by the users. */
+  activationUrl?: string | undefined;
+}
 export type TransitClassNotifyPreferenceEnum =
   | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
   | "NOTIFY_ON_UPDATE";
 export interface TransitClass {
-  /** A custom label to use for the time restrictions details value (`transitObject.ticketRestrictions.timeRestrictions`). */
-  customTimeRestrictionsLabel?: LocalizedString | undefined;
+  /** Country code used to display the card's country (when the user is not in that country), as well as to display localized content when content is not available in the user's locale. */
+  countryCode?: string | undefined;
+  /** Merchant locations. There is a maximum of ten on the class. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
+  merchantLocations?: MerchantLocationList | undefined;
+  /** Controls the display of the single-leg itinerary for this class. By default, an itinerary will only display for multi-leg trips. */
+  enableSingleLegItinerary?: boolean | undefined;
+  /** A custom label to use for the purchase receipt number value (`transitObject.purchaseDetails.purchaseReceiptNumber`). */
+  customPurchaseReceiptNumberLabel?: LocalizedString | undefined;
+  /** Deprecated */
+  version?: string | undefined;
+  /** A custom label to use for the transit discount message value (`transitObject.purchaseDetails.ticketCost.discountMessage`). */
+  customDiscountMessageLabel?: LocalizedString | undefined;
+  /** A custom label to use for the fare class value (`transitObject.ticketLeg.ticketSeat.fareClass`). */
+  customFareClassLabel?: LocalizedString | undefined;
+  /** View Unlock Requirement options for the transit ticket. */
+  viewUnlockRequirement?: TransitClassViewUnlockRequirementEnum | (string & {}) | undefined;
+  /** Deprecated. Use textModulesData instead. */
+  infoModuleData?: InfoModuleData | undefined;
+  /** Required. The type of transit this class represents, such as "bus". */
+  transitType?: TransitClassTransitTypeEnum | (string & {}) | undefined;
+  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding object that will be used instead. */
+  appLinkData?: AppLinkData | undefined;
+  /** A custom label to use for the seat location value (`transitObject.ticketLeg.ticketSeat.seat`). */
+  customSeatLabel?: LocalizedString | undefined;
+  /** A custom label to use for the transit terminus name value (`transitObject.ticketLeg.transitTerminusName`). */
+  customTransitTerminusNameLabel?: LocalizedString | undefined;
+  /** Note: This field is currently not supported to trigger geo notifications. */
+  locations?: LatLongPointList | undefined;
+  /** A custom label to use for the route restrictions details value (`transitObject.ticketRestrictions.routeRestrictionsDetails`). */
+  customRouteRestrictionsDetailsLabel?: LocalizedString | undefined;
+  /** A custom label to use for the route restrictions value (`transitObject.ticketRestrictions.routeRestrictions`). */
+  customRouteRestrictionsLabel?: LocalizedString | undefined;
+  /** Optional information about the security animation. If this is set a security animation will be rendered on pass details. */
+  securityAnimation?: SecurityAnimation | undefined;
+  /** A custom label to use for the boarding zone value (`transitObject.ticketLeg.zone`). */
+  customZoneLabel?: LocalizedString | undefined;
+  /** The review comments set by the platform when a class is marked `approved` or `rejected`. */
+  review?: Review | undefined;
+  /** The URI of your application's home page. Populating the URI in this field results in the exact same behavior as populating an URI in linksModuleData (when an object is rendered, a link to the homepage is shown in what would usually be thought of as the linksModuleData section of the object). */
+  homepageUri?: Uri | undefined;
+  /** The name of the transit operator. */
+  transitOperatorName?: LocalizedString | undefined;
+  /** Links module data. If links module data is also defined on the object, both will be displayed. */
+  linksModuleData?: LinksModuleData | undefined;
+  /** Required. The logo image of the ticket. This image is displayed in the card detail view of the app. */
+  logo?: Image | undefined;
   /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
   messages?: MessageList | undefined;
+  /** Identifies whether this class supports Smart Tap. The `redemptionIssuers` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
+  enableSmartTap?: boolean | undefined;
+  /** A custom label to use for the confirmation code value (`transitObject.purchaseDetails.confirmationCode`). */
+  customConfirmationCodeLabel?: LocalizedString | undefined;
+  /** Required. The issuer name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. Ignored if `localizedIssuerName` is set, including when a patch request sets only this field. To change the issuer name of a class that has `localizedIssuerName`, update `localizedIssuerName` instead. */
+  issuerName?: string | undefined;
+  /** Optional value added module data. Maximum of fifteen on the class. For a pass only fifteen will be displayed, prioritizing those from the object. */
+  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
+  /** A custom label to use for the purchase face value (`transitObject.purchaseDetails.ticketCost.faceValue`). */
+  customPurchaseFaceValueLabel?: LocalizedString | undefined;
+  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
+  hexBackgroundColor?: string | undefined;
+  /** A custom label to use for the transit concession category value (`transitObject.concessionCategory`). */
+  customConcessionCategoryLabel?: LocalizedString | undefined;
+  /** A custom label to use for the coach value (`transitObject.ticketLeg.ticketSeat.coach`). */
+  customCoachLabel?: LocalizedString | undefined;
+  /** A custom label to use for the time restrictions details value (`transitObject.ticketRestrictions.timeRestrictions`). */
+  customTimeRestrictionsLabel?: LocalizedString | undefined;
+  /** The wide logo of the ticket. When provided, this will be used in place of the logo in the top left of the card view. */
+  wideLogo?: Image | undefined;
+  /** A custom label to use for the carriage value (`transitObject.ticketLeg.carriage`). */
+  customCarriageLabel?: LocalizedString | undefined;
+  /** If this field is present, transit tickets served to a user's device will always be in this language. Represents the BCP 47 language tag. Example values are "en-US", "en-GB", "de", or "de-AT". */
+  languageOverride?: string | undefined;
+  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
+  textModulesData?: TextModuleDataList | undefined;
+  /** A custom label to use for the ticket number value (`transitObject.ticketNumber`). */
+  customTicketNumberLabel?: LocalizedString | undefined;
+  /** A custom label to use for the purchase price value (`transitObject.purchaseDetails.ticketCost.purchasePrice`). */
+  customPurchasePriceLabel?: LocalizedString | undefined;
+  /** A custom label to use for the transit fare name value (`transitObject.ticketLeg.fareName`). */
+  customFareNameLabel?: LocalizedString | undefined;
+  /** Required. The status of the class. This field can be set to `draft` or `underReview` using the insert, patch, or update API calls. Once the review state is changed from `draft` it may not be changed back to `draft`. You should keep this field to `draft` when the class is under development. A `draft` class cannot be used to create any object. You should set this field to `underReview` when you believe the class is ready for use. The platform will automatically set this field to `approved` and it can be immediately used to create or migrate objects. When updating an already `approved` class you should keep setting this field to `underReview`. */
+  reviewStatus?: TransitClassReviewStatusEnum | (string & {}) | undefined;
+  /** Callback options to be used to call the issuer back for every save/delete of an object for this class by the end-user. All objects of this class are eligible for the callback. */
+  callbackOptions?: CallbackOptions | undefined;
+  /** A custom label to use for the other restrictions value (`transitObject.ticketRestrictions.otherRestrictions`). */
+  customOtherRestrictionsLabel?: LocalizedString | undefined;
+  /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
+  redemptionIssuers?: StringList | undefined;
   /** Identifies whether multiple users and devices will save the same object referencing this class. */
   multipleDevicesAndHoldersAllowedStatus?:
     | TransitClassMultipleDevicesAndHoldersAllowedStatusEnum
     | (string & {})
     | undefined;
-  /** Links module data. If links module data is also defined on the object, both will be displayed. */
-  linksModuleData?: LinksModuleData | undefined;
-  /** A custom label to use for the boarding zone value (`transitObject.ticketLeg.zone`). */
-  customZoneLabel?: LocalizedString | undefined;
-  /** Deprecated. Use textModulesData instead. */
-  infoModuleData?: InfoModuleData | undefined;
   /** Deprecated. Use `multipleDevicesAndHoldersAllowedStatus` instead. */
   allowMultipleUsersPerObject?: boolean | undefined;
-  /** View Unlock Requirement options for the transit ticket. */
-  viewUnlockRequirement?: TransitClassViewUnlockRequirementEnum | (string & {}) | undefined;
-  /** Required. The type of transit this class represents, such as "bus". */
-  transitType?: TransitClassTransitTypeEnum | (string & {}) | undefined;
-  /** Deprecated */
-  version?: string | undefined;
-  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
-  imageModulesData?: ImageModuleDataList | undefined;
-  /** Optional value added module data. Maximum of fifteen on the class. For a pass only fifteen will be displayed, prioritizing those from the object. */
-  valueAddedModuleData?: ValueAddedModuleDataList | undefined;
-  /** Template information about how the class should be displayed. If unset, Google will fallback to a default set of fields to display. */
-  classTemplateInfo?: ClassTemplateInfo | undefined;
-  /** Translated strings for the issuer_name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. If set, this field takes precedence over `issuerName`. */
-  localizedIssuerName?: LocalizedString | undefined;
-  /** A custom label to use for the fare class value (`transitObject.ticketLeg.ticketSeat.fareClass`). */
-  customFareClassLabel?: LocalizedString | undefined;
-  /** Identifies whether this class supports Smart Tap. The `redemptionIssuers` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  enableSmartTap?: boolean | undefined;
-  /** A custom label to use for the boarding platform value (`transitObject.ticketLeg.platform`). */
-  customPlatformLabel?: LocalizedString | undefined;
-  /** A custom label to use for the coach value (`transitObject.ticketLeg.ticketSeat.coach`). */
-  customCoachLabel?: LocalizedString | undefined;
   /** Activation options for an activatable ticket. */
   activationOptions?: ActivationOptions | undefined;
-  /** A custom label to use for the route restrictions details value (`transitObject.ticketRestrictions.routeRestrictionsDetails`). */
-  customRouteRestrictionsDetailsLabel?: LocalizedString | undefined;
-  /** Identifies which redemption issuers can redeem the pass over Smart Tap. Redemption issuers are identified by their issuer ID. Redemption issuers must have at least one Smart Tap key configured. The `enableSmartTap` and object level `smartTapRedemptionLevel` fields must also be set up correctly in order for a pass to support Smart Tap. */
-  redemptionIssuers?: StringList | undefined;
-  /** A custom label to use for the purchase receipt number value (`transitObject.purchaseDetails.purchaseReceiptNumber`). */
-  customPurchaseReceiptNumberLabel?: LocalizedString | undefined;
   /** Required. The unique identifier for a class. This ID must be unique across all classes from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   id?: string | undefined;
-  /** A custom label to use for the other restrictions value (`transitObject.ticketRestrictions.otherRestrictions`). */
-  customOtherRestrictionsLabel?: LocalizedString | undefined;
-  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
-  textModulesData?: TextModuleDataList | undefined;
-  /** A custom label to use for the transit terminus name value (`transitObject.ticketLeg.transitTerminusName`). */
-  customTransitTerminusNameLabel?: LocalizedString | undefined;
-  /** A custom label to use for the transit fare name value (`transitObject.ticketLeg.fareName`). */
-  customFareNameLabel?: LocalizedString | undefined;
-  /** A custom label to use for the transit discount message value (`transitObject.purchaseDetails.ticketCost.discountMessage`). */
-  customDiscountMessageLabel?: LocalizedString | undefined;
-  /** Required. The logo image of the ticket. This image is displayed in the card detail view of the app. */
-  logo?: Image | undefined;
-  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding object that will be used instead. */
-  appLinkData?: AppLinkData | undefined;
-  /** Controls the display of the single-leg itinerary for this class. By default, an itinerary will only display for multi-leg trips. */
-  enableSingleLegItinerary?: boolean | undefined;
-  /** A custom label to use for the transit concession category value (`transitObject.concessionCategory`). */
-  customConcessionCategoryLabel?: LocalizedString | undefined;
-  /** Required. The issuer name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. Ignored if `localizedIssuerName` is set, including when a patch request sets only this field. To change the issuer name of a class that has `localizedIssuerName`, update `localizedIssuerName` instead. */
-  issuerName?: string | undefined;
-  /** Note: This field is currently not supported to trigger geo notifications. */
-  locations?: LatLongPointList | undefined;
-  /** Optional banner image displayed on the front of the card. If none is present, nothing will be displayed. The image will display at 100% width. */
-  heroImage?: Image | undefined;
-  /** A custom label to use for the carriage value (`transitObject.ticketLeg.carriage`). */
-  customCarriageLabel?: LocalizedString | undefined;
-  /** Optional information about the security animation. If this is set a security animation will be rendered on pass details. */
-  securityAnimation?: SecurityAnimation | undefined;
-  /** Country code used to display the card's country (when the user is not in that country), as well as to display localized content when content is not available in the user's locale. */
-  countryCode?: string | undefined;
-  /** Watermark image to display on the user's device. */
-  watermark?: Image | undefined;
-  /** A custom label to use for the purchase face value (`transitObject.purchaseDetails.ticketCost.faceValue`). */
-  customPurchaseFaceValueLabel?: LocalizedString | undefined;
-  /** Required. The status of the class. This field can be set to `draft` or `underReview` using the insert, patch, or update API calls. Once the review state is changed from `draft` it may not be changed back to `draft`. You should keep this field to `draft` when the class is under development. A `draft` class cannot be used to create any object. You should set this field to `underReview` when you believe the class is ready for use. The platform will automatically set this field to `approved` and it can be immediately used to create or migrate objects. When updating an already `approved` class you should keep setting this field to `underReview`. */
-  reviewStatus?: TransitClassReviewStatusEnum | (string & {}) | undefined;
-  /** A custom label to use for the purchase price value (`transitObject.purchaseDetails.ticketCost.purchasePrice`). */
-  customPurchasePriceLabel?: LocalizedString | undefined;
   /** Whether or not field updates to this class should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If set to DO_NOT_NOTIFY or NOTIFICATION_SETTINGS_UNSPECIFIED, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
   notifyPreference?: TransitClassNotifyPreferenceEnum | (string & {}) | undefined;
-  /** Merchant locations. There is a maximum of ten on the class. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
-  merchantLocations?: MerchantLocationList | undefined;
-  /** Callback options to be used to call the issuer back for every save/delete of an object for this class by the end-user. All objects of this class are eligible for the callback. */
-  callbackOptions?: CallbackOptions | undefined;
-  /** The name of the transit operator. */
-  transitOperatorName?: LocalizedString | undefined;
-  /** A custom label to use for the ticket number value (`transitObject.ticketNumber`). */
-  customTicketNumberLabel?: LocalizedString | undefined;
-  /** A custom label to use for the route restrictions value (`transitObject.ticketRestrictions.routeRestrictions`). */
-  customRouteRestrictionsLabel?: LocalizedString | undefined;
-  /** If this field is present, transit tickets served to a user's device will always be in this language. Represents the BCP 47 language tag. Example values are "en-US", "en-GB", "de", or "de-AT". */
-  languageOverride?: string | undefined;
-  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
-  hexBackgroundColor?: string | undefined;
-  /** A custom label to use for the confirmation code value (`transitObject.purchaseDetails.confirmationCode`). */
-  customConfirmationCodeLabel?: LocalizedString | undefined;
-  /** The URI of your application's home page. Populating the URI in this field results in the exact same behavior as populating an URI in linksModuleData (when an object is rendered, a link to the homepage is shown in what would usually be thought of as the linksModuleData section of the object). */
-  homepageUri?: Uri | undefined;
-  /** The review comments set by the platform when a class is marked `approved` or `rejected`. */
-  review?: Review | undefined;
-  /** A custom label to use for the seat location value (`transitObject.ticketLeg.ticketSeat.seat`). */
-  customSeatLabel?: LocalizedString | undefined;
+  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
+  imageModulesData?: ImageModuleDataList | undefined;
+  /** Translated strings for the issuer_name. Recommended maximum length is 20 characters to ensure full string is displayed on smaller screens. If set, this field takes precedence over `issuerName`. */
+  localizedIssuerName?: LocalizedString | undefined;
+  /** Optional banner image displayed on the front of the card. If none is present, nothing will be displayed. The image will display at 100% width. */
+  heroImage?: Image | undefined;
+  /** Template information about how the class should be displayed. If unset, Google will fallback to a default set of fields to display. */
+  classTemplateInfo?: ClassTemplateInfo | undefined;
   /** Deprecated. */
   wordMark?: Image | undefined;
-  /** The wide logo of the ticket. When provided, this will be used in place of the logo in the top left of the card view. */
-  wideLogo?: Image | undefined;
+  /** Watermark image to display on the user's device. */
+  watermark?: Image | undefined;
+  /** A custom label to use for the boarding platform value (`transitObject.ticketLeg.platform`). */
+  customPlatformLabel?: LocalizedString | undefined;
 }
 export interface TransitClassAddMessageResponse {
   /** The updated TransitClass resource. */
@@ -2338,6 +2338,83 @@ export interface AddmessageTransitobjectRequest extends AddMessageRequest {
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
+export type TransitObjectPassengerTypeEnum =
+  | "PASSENGER_TYPE_UNSPECIFIED"
+  | "SINGLE_PASSENGER"
+  | "singlePassenger"
+  | "MULTIPLE_PASSENGERS"
+  | "multiplePassengers";
+export interface TicketCost {
+  /** The face value of the ticket. */
+  faceValue?: Money | undefined;
+  /** The actual purchase price of the ticket, after tax and/or discounts. */
+  purchasePrice?: Money | undefined;
+  /** A message describing any kind of discount that was applied. */
+  discountMessage?: LocalizedString | undefined;
+}
+export interface PurchaseDetails {
+  /** ID of the account used to purchase the ticket. */
+  accountId?: string | undefined;
+  /** The confirmation code for the purchase. This may be the same for multiple different tickets and is used to group tickets together. */
+  confirmationCode?: string | undefined;
+  /** The cost of the ticket. */
+  ticketCost?: TicketCost | undefined;
+  /** The purchase date/time of the ticket. This is an ISO 8601 extended format date/time, with or without an offset. Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the event were in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. `1985-04-12T19:20:50.52` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985 with no offset information. Without offset information, some rich features may not be available. */
+  purchaseDateTime?: string | undefined;
+  /** Receipt number/identifier for tracking the ticket purchase via the body that sold the ticket. */
+  purchaseReceiptNumber?: string | undefined;
+}
+export type TicketSeatFareClassEnum =
+  | "FARE_CLASS_UNSPECIFIED"
+  | "ECONOMY"
+  | "economy"
+  | "FIRST"
+  | "first"
+  | "BUSINESS"
+  | "business";
+export interface TicketSeat {
+  /** A custome fare class to be used if no `fareClass` applies. Both `fareClass` and `customFareClass` may not be set. */
+  customFareClass?: LocalizedString | undefined;
+  /** The passenger's seat assignment. Eg. "no specific seat". To be used when there is no specific identifier to use in `seat`. */
+  seatAssignment?: LocalizedString | undefined;
+  /** The fare class of the ticketed seat. */
+  fareClass?: TicketSeatFareClassEnum | (string & {}) | undefined;
+  /** The identifier of the train car or coach in which the ticketed seat is located. Eg. "10" */
+  coach?: string | undefined;
+  /** The identifier of where the ticketed seat is located. Eg. "42". If there is no specific identifier, use `seatAssigment` instead. */
+  seat?: string | undefined;
+}
+export type TicketSeatList = Array<TicketSeat>;
+export interface TicketLeg {
+  /** The date/time of arrival. This is an ISO 8601 extended format date/time, with or without an offset. Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the event were in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. `1985-04-12T19:20:50.52` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985 with no offset information. The portion of the date/time without the offset is considered the "local date/time". This should be the local date/time at the destination station. For example, if the event occurs at the 20th hour of June 5th, 2018 at the destination station, the local date/time portion should be `2018-06-05T20:00:00`. If the local date/time at the destination station is 4 hours before UTC, an offset of `-04:00` may be appended. Without offset information, some rich features may not be available. */
+  arrivalDateTime?: string | undefined;
+  /** The date/time of departure. This is required if there is no validity time interval set on the transit object. This is an ISO 8601 extended format date/time, with or without an offset. Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the event were in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. `1985-04-12T19:20:50.52` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985 with no offset information. The portion of the date/time without the offset is considered the "local date/time". This should be the local date/time at the origin station. For example, if the departure occurs at the 20th hour of June 5th, 2018 at the origin station, the local date/time portion should be `2018-06-05T20:00:00`. If the local date/time at the origin station is 4 hours before UTC, an offset of `-04:00` may be appended. Without offset information, some rich features may not be available. */
+  departureDateTime?: string | undefined;
+  /** The destination name. */
+  destinationName?: LocalizedString | undefined;
+  /** The reserved seat for the passenger(s). If more than one seat is to be specified then use the `ticketSeats` field instead. Both `ticketSeat` and `ticketSeats` may not be set. */
+  ticketSeat?: TicketSeat | undefined;
+  /** The name of the transit operator that is operating this leg of a trip. */
+  transitOperatorName?: LocalizedString | undefined;
+  /** The zone of boarding within the platform. */
+  zone?: string | undefined;
+  /** Short description/name of the fare for this leg of travel. Eg "Anytime Single Use". */
+  fareName?: LocalizedString | undefined;
+  /** The origin station code. This is required if `destinationStationCode` is present or if `originName` is not present. */
+  originStationCode?: string | undefined;
+  /** Terminus station or destination of the train/bus/etc. */
+  transitTerminusName?: LocalizedString | undefined;
+  /** The platform or gate where the passenger can board the carriage. */
+  platform?: string | undefined;
+  /** The reserved seat for the passenger(s). If only one seat is to be specified then use the `ticketSeat` field instead. Both `ticketSeat` and `ticketSeats` may not be set. */
+  ticketSeats?: TicketSeatList | undefined;
+  /** The name of the origin station. This is required if `desinationName` is present or if `originStationCode` is not present. */
+  originName?: LocalizedString | undefined;
+  /** The destination station code. */
+  destinationStationCode?: string | undefined;
+  /** The train or ship name/number that the passsenger needs to board. */
+  carriage?: string | undefined;
+}
 export interface TicketRestrictions {
   /** Restrictions about times this ticket may be used. */
   timeRestrictions?: LocalizedString | undefined;
@@ -2348,124 +2425,10 @@ export interface TicketRestrictions {
   /** Extra restrictions that don't fall under the "route" or "time" categories. */
   otherRestrictions?: LocalizedString | undefined;
 }
-export type TransitObjectTicketStatusEnum =
-  | "TICKET_STATUS_UNSPECIFIED"
-  | "USED"
-  | "used"
-  | "REFUNDED"
-  | "refunded"
-  | "EXCHANGED"
-  | "exchanged";
-export type TicketSeatFareClassEnum =
-  | "FARE_CLASS_UNSPECIFIED"
-  | "ECONOMY"
-  | "economy"
-  | "FIRST"
-  | "first"
-  | "BUSINESS"
-  | "business";
-export interface TicketSeat {
-  /** The identifier of the train car or coach in which the ticketed seat is located. Eg. "10" */
-  coach?: string | undefined;
-  /** The fare class of the ticketed seat. */
-  fareClass?: TicketSeatFareClassEnum | (string & {}) | undefined;
-  /** The identifier of where the ticketed seat is located. Eg. "42". If there is no specific identifier, use `seatAssigment` instead. */
-  seat?: string | undefined;
-  /** The passenger's seat assignment. Eg. "no specific seat". To be used when there is no specific identifier to use in `seat`. */
-  seatAssignment?: LocalizedString | undefined;
-  /** A custome fare class to be used if no `fareClass` applies. Both `fareClass` and `customFareClass` may not be set. */
-  customFareClass?: LocalizedString | undefined;
-}
-export type TicketSeatList = Array<TicketSeat>;
-export interface TicketLeg {
-  /** Terminus station or destination of the train/bus/etc. */
-  transitTerminusName?: LocalizedString | undefined;
-  /** The origin station code. This is required if `destinationStationCode` is present or if `originName` is not present. */
-  originStationCode?: string | undefined;
-  /** The zone of boarding within the platform. */
-  zone?: string | undefined;
-  /** The platform or gate where the passenger can board the carriage. */
-  platform?: string | undefined;
-  /** The name of the transit operator that is operating this leg of a trip. */
-  transitOperatorName?: LocalizedString | undefined;
-  /** The destination station code. */
-  destinationStationCode?: string | undefined;
-  /** The date/time of arrival. This is an ISO 8601 extended format date/time, with or without an offset. Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the event were in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. `1985-04-12T19:20:50.52` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985 with no offset information. The portion of the date/time without the offset is considered the "local date/time". This should be the local date/time at the destination station. For example, if the event occurs at the 20th hour of June 5th, 2018 at the destination station, the local date/time portion should be `2018-06-05T20:00:00`. If the local date/time at the destination station is 4 hours before UTC, an offset of `-04:00` may be appended. Without offset information, some rich features may not be available. */
-  arrivalDateTime?: string | undefined;
-  /** The reserved seat for the passenger(s). If more than one seat is to be specified then use the `ticketSeats` field instead. Both `ticketSeat` and `ticketSeats` may not be set. */
-  ticketSeat?: TicketSeat | undefined;
-  /** The destination name. */
-  destinationName?: LocalizedString | undefined;
-  /** The date/time of departure. This is required if there is no validity time interval set on the transit object. This is an ISO 8601 extended format date/time, with or without an offset. Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the event were in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. `1985-04-12T19:20:50.52` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985 with no offset information. The portion of the date/time without the offset is considered the "local date/time". This should be the local date/time at the origin station. For example, if the departure occurs at the 20th hour of June 5th, 2018 at the origin station, the local date/time portion should be `2018-06-05T20:00:00`. If the local date/time at the origin station is 4 hours before UTC, an offset of `-04:00` may be appended. Without offset information, some rich features may not be available. */
-  departureDateTime?: string | undefined;
-  /** The name of the origin station. This is required if `desinationName` is present or if `originStationCode` is not present. */
-  originName?: LocalizedString | undefined;
-  /** The train or ship name/number that the passsenger needs to board. */
-  carriage?: string | undefined;
-  /** Short description/name of the fare for this leg of travel. Eg "Anytime Single Use". */
-  fareName?: LocalizedString | undefined;
-  /** The reserved seat for the passenger(s). If only one seat is to be specified then use the `ticketSeat` field instead. Both `ticketSeat` and `ticketSeats` may not be set. */
-  ticketSeats?: TicketSeatList | undefined;
-}
-export type TicketLegList = Array<TicketLeg>;
-export type TransitObjectPassengerTypeEnum =
-  | "PASSENGER_TYPE_UNSPECIFIED"
-  | "SINGLE_PASSENGER"
-  | "singlePassenger"
-  | "MULTIPLE_PASSENGERS"
-  | "multiplePassengers";
-/** Device context associated with the object. */
-export interface DeviceContext {
-  /** If set, redemption information will only be returned to the given device upon activation of the object. This should not be used as a stable identifier to trace a user's device. It can change across different passes for the same device or even across different activations for the same device. When setting this, callers must also set has_linked_device on the object being activated. */
-  deviceToken?: Redacted.Redacted<string> | undefined;
-}
-export type TransitObjectTripTypeEnum =
-  | "TRIP_TYPE_UNSPECIFIED"
-  | "ROUND_TRIP"
-  | "roundTrip"
-  | "ONE_WAY"
-  | "oneWay";
-export type TransitObjectConcessionCategoryEnum =
-  | "CONCESSION_CATEGORY_UNSPECIFIED"
-  | "ADULT"
-  | "adult"
-  | "CHILD"
-  | "child"
-  | "SENIOR"
-  | "senior";
 export type TransitObjectNotifyPreferenceEnum =
   | "NOTIFICATION_SETTINGS_FOR_UPDATES_UNSPECIFIED"
   | "NOTIFY_ON_UPDATE";
-export type TransitObjectStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "active"
-  | "COMPLETED"
-  | "completed"
-  | "EXPIRED"
-  | "expired"
-  | "INACTIVE"
-  | "inactive";
-export interface TicketCost {
-  /** A message describing any kind of discount that was applied. */
-  discountMessage?: LocalizedString | undefined;
-  /** The actual purchase price of the ticket, after tax and/or discounts. */
-  purchasePrice?: Money | undefined;
-  /** The face value of the ticket. */
-  faceValue?: Money | undefined;
-}
-export interface PurchaseDetails {
-  /** The cost of the ticket. */
-  ticketCost?: TicketCost | undefined;
-  /** ID of the account used to purchase the ticket. */
-  accountId?: string | undefined;
-  /** The purchase date/time of the ticket. This is an ISO 8601 extended format date/time, with or without an offset. Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the event were in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. `1985-04-12T19:20:50.52` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985 with no offset information. Without offset information, some rich features may not be available. */
-  purchaseDateTime?: string | undefined;
-  /** The confirmation code for the purchase. This may be the same for multiple different tickets and is used to group tickets together. */
-  confirmationCode?: string | undefined;
-  /** Receipt number/identifier for tracking the ticket purchase via the body that sold the ticket. */
-  purchaseReceiptNumber?: string | undefined;
-}
+export type TicketLegList = Array<TicketLeg>;
 export type ActivationStatusStateEnum =
   | "UNKNOWN_STATE"
   | "NOT_ACTIVATED"
@@ -2476,93 +2439,130 @@ export type ActivationStatusStateEnum =
 export interface ActivationStatus {
   state?: ActivationStatusStateEnum | (string & {}) | undefined;
 }
+export type TransitObjectStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "active"
+  | "COMPLETED"
+  | "completed"
+  | "EXPIRED"
+  | "expired"
+  | "INACTIVE"
+  | "inactive";
+export type TransitObjectTicketStatusEnum =
+  | "TICKET_STATUS_UNSPECIFIED"
+  | "USED"
+  | "used"
+  | "REFUNDED"
+  | "refunded"
+  | "EXCHANGED"
+  | "exchanged";
+export type TransitObjectTripTypeEnum =
+  | "TRIP_TYPE_UNSPECIFIED"
+  | "ROUND_TRIP"
+  | "roundTrip"
+  | "ONE_WAY"
+  | "oneWay";
+/** Device context associated with the object. */
+export interface DeviceContext {
+  /** If set, redemption information will only be returned to the given device upon activation of the object. This should not be used as a stable identifier to trace a user's device. It can change across different passes for the same device or even across different activations for the same device. When setting this, callers must also set has_linked_device on the object being activated. */
+  deviceToken?: Redacted.Redacted<string> | undefined;
+}
+export type TransitObjectConcessionCategoryEnum =
+  | "CONCESSION_CATEGORY_UNSPECIFIED"
+  | "ADULT"
+  | "adult"
+  | "CHILD"
+  | "child"
+  | "SENIOR"
+  | "senior";
 export interface TransitObject {
-  /** Information about what kind of restrictions there are on using this ticket. For example, which days of the week it must be used, or which routes are allowed to be taken. */
-  ticketRestrictions?: TicketRestrictions | undefined;
-  /** The status of the ticket. For states which affect display, use the `state` field instead. */
-  ticketStatus?: TransitObjectTicketStatusEnum | (string & {}) | undefined;
-  /** Note: This field is currently not supported to trigger geo notifications. */
-  locations?: LatLongPointList | undefined;
-  /** Each ticket may contain one or more legs. Each leg contains departure and arrival information along with boarding and seating information. If only one leg is to be specified then use the `ticketLeg` field instead. Both `ticketLeg` and `ticketLegs` may not be set. */
-  ticketLegs?: TicketLegList | undefined;
-  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
-  messages?: MessageList | undefined;
-  /** Optional banner image displayed on the front of the card. If none is present, hero image of the class, if present, will be displayed. If hero image of the class is also not present, nothing will be displayed. */
-  heroImage?: Image | undefined;
-  /** Information that controls how passes are grouped together. */
-  groupingInfo?: GroupingInfo | undefined;
-  /** This id is used to group tickets together if the user has saved multiple tickets for the same trip. */
-  tripId?: string | undefined;
-  /** Indicates if the object has users. This field is set by the platform. */
-  hasUsers?: boolean | undefined;
-  /** Restrictions on the object that needs to be verified before the user tries to save the pass. Note that this restrictions will only be applied during save time. If the restrictions changed after a user saves the pass, the new restrictions will not be applied to an already saved pass. */
-  saveRestrictions?: SaveRestrictions | undefined;
-  /** The value that will be transmitted to a Smart Tap certified terminal over NFC for this object. The class level fields `enableSmartTap` and `redemptionIssuers` must also be set up correctly in order for the pass to support Smart Tap. Only ASCII characters are supported. */
-  smartTapRedemptionValue?: string | undefined;
-  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
-  textModulesData?: TextModuleDataList | undefined;
-  /** A custom status to use for the ticket status value when `ticketStatus` does not provide the right option. Both `ticketStatus` and `customTicketStatus` may not be set. */
-  customTicketStatus?: LocalizedString | undefined;
-  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
-  hexBackgroundColor?: string | undefined;
-  /** Deprecated */
-  version?: string | undefined;
-  /** A single ticket leg contains departure and arrival information along with boarding and seating information. If more than one leg is to be specified then use the `ticketLegs` field instead. Both `ticketLeg` and `ticketLegs` may not be set. */
-  ticketLeg?: TicketLeg | undefined;
-  /** The name(s) of the passengers the ticket is assigned to. The above `passengerType` field is meant to give Google context on this field. */
-  passengerNames?: string | undefined;
-  /** Whether this object is currently linked to a single device. This field is set by the platform when a user saves the object, linking it to their device. Intended for use by select partners. Contact support for additional information. */
-  hasLinkedDevice?: boolean | undefined;
-  /** The number of the ticket. This is a unique identifier for the ticket in the transit operator's system. */
-  ticketNumber?: string | undefined;
   /** The number of passengers. */
   passengerType?: TransitObjectPassengerTypeEnum | (string & {}) | undefined;
-  /** The time period this object will be `active` and object can be used. An object's state will be changed to `expired` when this time period has passed. */
-  validTimeInterval?: TimeInterval | undefined;
-  /** Required. The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. The unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
-  id?: string | undefined;
-  /** Deprecated. Use textModulesData instead. */
-  infoModuleData?: InfoModuleData | undefined;
-  /** Links module data. If links module data is also defined on the class, both will be displayed. */
-  linksModuleData?: LinksModuleData | undefined;
-  /** Device context associated with the object. */
-  deviceContext?: DeviceContext | undefined;
-  /** Merchant locations. There is a maximum of ten on the object. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
-  merchantLocations?: MerchantLocationList | undefined;
-  /** Required. The type of trip this transit object represents. Used to determine the pass title and/or which symbol to use between the origin and destination. */
-  tripType?: TransitObjectTripTypeEnum | (string & {}) | undefined;
-  /** The concession category for the ticket. */
-  concessionCategory?: TransitObjectConcessionCategoryEnum | (string & {}) | undefined;
-  /** Whether or not field updates to this object should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If set to DO_NOT_NOTIFY or NOTIFICATION_SETTINGS_UNSPECIFIED, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
-  notifyPreference?: TransitObjectNotifyPreferenceEnum | (string & {}) | undefined;
-  /** Required. The state of the object. This field is used to determine how an object is displayed in the app. For example, an `inactive` object is moved to the "Expired passes" section. */
-  state?: TransitObjectStateEnum | (string & {}) | undefined;
-  /** Indicates if notifications should explicitly be suppressed. If this field is set to true, regardless of the `messages` field, expiration notifications to the user will be suppressed. By default, this field is set to false. Currently, this can only be set for offers. */
-  disableExpirationNotification?: boolean | undefined;
-  /** Pass constraints for the object. Includes limiting NFC and screenshot behaviors. */
-  passConstraints?: PassConstraints | undefined;
   /** Purchase details for this ticket. */
   purchaseDetails?: PurchaseDetails | undefined;
-  /** The rotating barcode type and value. */
-  rotatingBarcode?: RotatingBarcode | undefined;
-  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
-  imageModulesData?: ImageModuleDataList | undefined;
-  /** The barcode type and value. */
-  barcode?: Barcode | undefined;
-  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding class only object AppLinkData will be displayed. */
-  appLinkData?: AppLinkData | undefined;
-  /** Required. The class associated with this object. The class must be of the same type as this object, must already exist, and must be approved. Class IDs should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. */
-  classId?: string | undefined;
+  /** A copy of the inherited fields of the parent class. These fields are retrieved during a GET. */
+  classReference?: TransitClass | undefined;
+  /** Deprecated. Use textModulesData instead. */
+  infoModuleData?: InfoModuleData | undefined;
+  /** Restrictions on the object that needs to be verified before the user tries to save the pass. Note that this restrictions will only be applied during save time. If the restrictions changed after a user saves the pass, the new restrictions will not be applied to an already saved pass. */
+  saveRestrictions?: SaveRestrictions | undefined;
+  /** A single ticket leg contains departure and arrival information along with boarding and seating information. If more than one leg is to be specified then use the `ticketLegs` field instead. Both `ticketLeg` and `ticketLegs` may not be set. */
+  ticketLeg?: TicketLeg | undefined;
   /** Optional value added module data. Maximum of fifteen on the object. For a pass only fifteen will be displayed. */
   valueAddedModuleData?: ValueAddedModuleDataList | undefined;
-  /** The activation status for the object. Required if the class has `activationOptions` set. */
-  activationStatus?: ActivationStatus | undefined;
+  /** Required. The class associated with this object. The class must be of the same type as this object, must already exist, and must be approved. Class IDs should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. */
+  classId?: string | undefined;
+  /** Merchant locations. There is a maximum of ten on the object. Any additional MerchantLocations added beyond the 10 will be rejected. These locations will trigger a notification when a user enters within a Google-set radius of the point. This field replaces the deprecated LatLongPoints. */
+  merchantLocations?: MerchantLocationList | undefined;
+  /** The value that will be transmitted to a Smart Tap certified terminal over NFC for this object. The class level fields `enableSmartTap` and `redemptionIssuers` must also be set up correctly in order for the pass to support Smart Tap. Only ASCII characters are supported. */
+  smartTapRedemptionValue?: string | undefined;
+  /** Information about what kind of restrictions there are on using this ticket. For example, which days of the week it must be used, or which routes are allowed to be taken. */
+  ticketRestrictions?: TicketRestrictions | undefined;
+  /** The rotating barcode type and value. */
+  rotatingBarcode?: RotatingBarcode | undefined;
+  /** An array of messages displayed in the app. All users of this object will receive its associated messages. The maximum number of these fields is 10. */
+  messages?: MessageList | undefined;
+  /** Whether or not field updates to this object should trigger notifications. When set to NOTIFY, we will attempt to trigger a field update notification to users. These notifications will only be sent to users if the field is part of an allowlist. If set to DO_NOT_NOTIFY or NOTIFICATION_SETTINGS_UNSPECIFIED, no notification will be triggered. This setting is ephemeral and needs to be set with each PATCH or UPDATE request, otherwise a notification will not be triggered. */
+  notifyPreference?: TransitObjectNotifyPreferenceEnum | (string & {}) | undefined;
+  /** This id is used to group tickets together if the user has saved multiple tickets for the same trip. */
+  tripId?: string | undefined;
+  /** Image module data. The maximum number of these fields displayed is 1 from object level and 1 for class object level. */
+  imageModulesData?: ImageModuleDataList | undefined;
+  /** Text module data. If text module data is also defined on the class, both will be displayed. The maximum number of these fields displayed is 10 from the object and 10 from the class. */
+  textModulesData?: TextModuleDataList | undefined;
+  /** Note: This field is currently not supported to trigger geo notifications. */
+  locations?: LatLongPointList | undefined;
+  /** The number of the ticket. This is a unique identifier for the ticket in the transit operator's system. */
+  ticketNumber?: string | undefined;
+  /** Each ticket may contain one or more legs. Each leg contains departure and arrival information along with boarding and seating information. If only one leg is to be specified then use the `ticketLeg` field instead. Both `ticketLeg` and `ticketLegs` may not be set. */
+  ticketLegs?: TicketLegList | undefined;
+  /** The barcode type and value. */
+  barcode?: Barcode | undefined;
   /** A custom concession category to use when `concessionCategory` does not provide the right option. Both `concessionCategory` and `customConcessionCategory` may not be set. */
   customConcessionCategory?: LocalizedString | undefined;
   /** linked_object_ids are a list of other objects such as event ticket, loyalty, offer, generic, giftcard, transit and boarding pass that should be automatically attached to this transit object. If a user had saved this transit card, then these linked_object_ids would be automatically pushed to the user's wallet (unless they turned off the setting to receive such linked passes). Make sure that objects present in linked_object_ids are already inserted - if not, calls would fail. Once linked, the linked objects cannot be unlinked. You cannot link objects belonging to another issuer. There is a limit to the number of objects that can be linked to a single object. After the limit is reached, new linked objects in the call will be ignored silently. Object IDs should follow the format issuer ID. identifier where the former is issued by Google and the latter is chosen by you. */
   linkedObjectIds?: StringList | undefined;
-  /** A copy of the inherited fields of the parent class. These fields are retrieved during a GET. */
-  classReference?: TransitClass | undefined;
+  /** Information that controls how passes are grouped together. */
+  groupingInfo?: GroupingInfo | undefined;
+  /** The time period this object will be `active` and object can be used. An object's state will be changed to `expired` when this time period has passed. */
+  validTimeInterval?: TimeInterval | undefined;
+  /** The activation status for the object. Required if the class has `activationOptions` set. */
+  activationStatus?: ActivationStatus | undefined;
+  /** Required. The state of the object. This field is used to determine how an object is displayed in the app. For example, an `inactive` object is moved to the "Expired passes" section. */
+  state?: TransitObjectStateEnum | (string & {}) | undefined;
+  /** The status of the ticket. For states which affect display, use the `state` field instead. */
+  ticketStatus?: TransitObjectTicketStatusEnum | (string & {}) | undefined;
+  /** Pass constraints for the object. Includes limiting NFC and screenshot behaviors. */
+  passConstraints?: PassConstraints | undefined;
+  /** Indicates if notifications should explicitly be suppressed. If this field is set to true, regardless of the `messages` field, expiration notifications to the user will be suppressed. By default, this field is set to false. Currently, this can only be set for offers. */
+  disableExpirationNotification?: boolean | undefined;
+  /** Indicates if the object has users. This field is set by the platform. */
+  hasUsers?: boolean | undefined;
+  /** A custom status to use for the ticket status value when `ticketStatus` does not provide the right option. Both `ticketStatus` and `customTicketStatus` may not be set. */
+  customTicketStatus?: LocalizedString | undefined;
+  /** Required. The type of trip this transit object represents. Used to determine the pass title and/or which symbol to use between the origin and destination. */
+  tripType?: TransitObjectTripTypeEnum | (string & {}) | undefined;
+  /** Whether this object is currently linked to a single device. This field is set by the platform when a user saves the object, linking it to their device. Intended for use by select partners. Contact support for additional information. */
+  hasLinkedDevice?: boolean | undefined;
+  /** The background color for the card. If not set the dominant color of the hero image is used, and if no hero image is set, the dominant color of the logo is used. The format is #rrggbb where rrggbb is a hex RGB triplet, such as `#ffcc00`. You can also use the shorthand version of the RGB triplet which is #rgb, such as `#fc0`. */
+  hexBackgroundColor?: string | undefined;
+  /** Optional banner image displayed on the front of the card. If none is present, hero image of the class, if present, will be displayed. If hero image of the class is also not present, nothing will be displayed. */
+  heroImage?: Image | undefined;
+  /** Deprecated */
+  version?: string | undefined;
+  /** Required. The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID.identifier where the former is issued by Google and latter is chosen by you. The unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
+  id?: string | undefined;
+  /** Links module data. If links module data is also defined on the class, both will be displayed. */
+  linksModuleData?: LinksModuleData | undefined;
+  /** Device context associated with the object. */
+  deviceContext?: DeviceContext | undefined;
+  /** The concession category for the ticket. */
+  concessionCategory?: TransitObjectConcessionCategoryEnum | (string & {}) | undefined;
+  /** The name(s) of the passengers the ticket is assigned to. The above `passengerType` field is meant to give Google context on this field. */
+  passengerNames?: string | undefined;
+  /** Optional app or website link that will be displayed as a button on the front of the pass. If AppLinkData is provided for the corresponding class only object AppLinkData will be displayed. */
+  appLinkData?: AppLinkData | undefined;
 }
 export interface TransitObjectAddMessageResponse {
   /** The updated TransitObject resource. */
@@ -2574,6 +2574,21 @@ export interface DownloadMediaRequest {
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
+/** This is a copy of the tech.blob.ObjectId proto, which could not be used directly here due to transitive closure issues with JavaScript support; see http://b/8801763. */
+export interface ObjectId {
+  /** Generation of the object. Generations are monotonically increasing across writes, allowing them to be be compared to determine which generation is newer. If this is omitted in a request, then you are requesting the live object. See http://go/bigstore-versions */
+  generation?: string | undefined;
+  /** The name of the bucket to which this object belongs. */
+  bucketName?: string | undefined;
+  /** The name of the object. */
+  objectName?: string | undefined;
+}
+export type CompositeMediaReferenceTypeEnum =
+  | "PATH"
+  | "BLOB_REF"
+  | "INLINE"
+  | "BIGSTORE_REF"
+  | "COSMO_BINARY_REFERENCE";
 /** Information to read/write to blobstore2. */
 export interface Blobstore2Info {
   /** The blob id, e.g., /blobstore/prod/playground/scotty */
@@ -2582,59 +2597,59 @@ export interface Blobstore2Info {
   readToken?: Redacted.Redacted<string> | undefined;
   /** A serialized External Read Token passed from Bigstore -> Scotty for a GCS download. This field must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
   downloadExternalReadToken?: Redacted.Redacted<string> | undefined;
+  /** Metadata passed from Blobstore -> Scotty for a new GCS upload. This is a signed, serialized blobstore2.BlobMetadataContainer proto which must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
+  uploadMetadataContainer?: string | undefined;
   /** The blob generation id. */
   blobGeneration?: string | undefined;
   /** Read handle passed from Bigstore -> Scotty for a GCS download. This is a signed, serialized blobstore2.ReadHandle proto which must never be set outside of Bigstore, and is not applicable to non-GCS media downloads. */
   downloadReadHandle?: string | undefined;
   /** A serialized Object Fragment List Creation Info passed from Bigstore -> Scotty for a GCS upload. This field must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
   uploadFragmentListCreationInfo?: string | undefined;
-  /** Metadata passed from Blobstore -> Scotty for a new GCS upload. This is a signed, serialized blobstore2.BlobMetadataContainer proto which must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
-  uploadMetadataContainer?: string | undefined;
-}
-export type CompositeMediaReferenceTypeEnum =
-  | "PATH"
-  | "BLOB_REF"
-  | "INLINE"
-  | "BIGSTORE_REF"
-  | "COSMO_BINARY_REFERENCE";
-/** This is a copy of the tech.blob.ObjectId proto, which could not be used directly here due to transitive closure issues with JavaScript support; see http://b/8801763. */
-export interface ObjectId {
-  /** The name of the object. */
-  objectName?: string | undefined;
-  /** The name of the bucket to which this object belongs. */
-  bucketName?: string | undefined;
-  /** Generation of the object. Generations are monotonically increasing across writes, allowing them to be be compared to determine which generation is newer. If this is omitted in a request, then you are requesting the live object. See http://go/bigstore-versions */
-  generation?: string | undefined;
 }
 /** A sequence of media data references representing composite data. Introduced to support Bigstore composite objects. For details, visit http://go/bigstore-composites. */
 export interface CompositeMedia {
-  /** Size of the data, in bytes */
-  length?: string | undefined;
-  /** Blobstore v2 info, set if reference_type is BLOBSTORE_REF and it refers to a v2 blob. */
-  blobstore2Info?: Blobstore2Info | undefined;
-  /** Path to the data, set if reference_type is PATH */
-  path?: string | undefined;
-  /** Blobstore v1 reference, set if reference_type is BLOBSTORE_REF This should be the byte representation of a blobstore.BlobRef. Since Blobstore is deprecating v1, use blobstore2_info instead. For now, any v2 blob will also be represented in this field as v1 BlobRef. */
-  blobRef?: string | undefined;
-  /** Describes what the field reference contains. */
-  referenceType?: CompositeMediaReferenceTypeEnum | (string & {}) | undefined;
   /** crc32.c hash for the payload. */
   crc32cHash?: number | undefined;
   /** Reference to a TI Blob, set if reference_type is BIGSTORE_REF. */
   objectId?: ObjectId | undefined;
-  /** MD5 hash for the payload. */
-  md5Hash?: string | undefined;
-  /** Media data, set if reference_type is INLINE */
-  inline?: string | undefined;
   /** SHA-1 hash for the payload. */
   sha1Hash?: string | undefined;
+  /** Path to the data, set if reference_type is PATH */
+  path?: string | undefined;
+  /** MD5 hash for the payload. */
+  md5Hash?: string | undefined;
+  /** Size of the data, in bytes */
+  length?: string | undefined;
   /** A binary data reference for a media download. Serves as a technology-agnostic binary reference in some Google infrastructure. This value is a serialized storage_cosmo.BinaryReference proto. Storing it as bytes is a hack to get around the fact that the cosmo proto (as well as others it includes) doesn't support JavaScript. This prevents us from including the actual type of this field. */
   cosmoBinaryReference?: string | undefined;
+  /** Media data, set if reference_type is INLINE */
+  inline?: string | undefined;
+  /** Describes what the field reference contains. */
+  referenceType?: CompositeMediaReferenceTypeEnum | (string & {}) | undefined;
+  /** Blobstore v1 reference, set if reference_type is BLOBSTORE_REF This should be the byte representation of a blobstore.BlobRef. Since Blobstore is deprecating v1, use blobstore2_info instead. For now, any v2 blob will also be represented in this field as v1 BlobRef. */
+  blobRef?: string | undefined;
+  /** Blobstore v2 info, set if reference_type is BLOBSTORE_REF and it refers to a v2 blob. */
+  blobstore2Info?: Blobstore2Info | undefined;
 }
+/** A Diff upload request. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol. */
+export interface DiffUploadRequest {
+  /** The location of the checksums for the new object. Agents must clone the object located here, as the upload server will delete the contents once a response is received. For details on the format of the checksums, see http://go/scotty-diff-protocol. */
+  checksumsInfo?: CompositeMedia | undefined;
+  /** The object version of the object that is the base version the incoming diff script will be applied to. This field will always be filled in. */
+  objectVersion?: string | undefined;
+  /** The location of the new object. Agents must clone the object located here, as the upload server will delete the contents once a response is received. */
+  objectInfo?: CompositeMedia | undefined;
+}
+/** Backend response for a Diff get version response. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol. */
+export interface DiffVersionResponse {
+  /** The total size of the server object. */
+  objectSizeBytes?: string | undefined;
+  /** The version of the object stored at the server. */
+  objectVersion?: string | undefined;
+}
+export type CompositeMediaList = Array<CompositeMedia>;
 /** Backend response for a Diff get checksums response. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol. */
 export interface DiffChecksumsResponse {
-  /** The object version of the object the checksums are being returned for. */
-  objectVersion?: string | undefined;
   /** Exactly one of these fields must be populated. If checksums_location is filled, the server will return the corresponding contents to the user. If object_location is filled, the server will calculate the checksums based on the content there and return that to the user. For details on the format of the checksums, see http://go/scotty-diff-protocol. */
   checksumsLocation?: CompositeMedia | undefined;
   /** The chunk size of checksums. Must be a multiple of 256KB. */
@@ -2643,12 +2658,31 @@ export interface DiffChecksumsResponse {
   objectLocation?: CompositeMedia | undefined;
   /** The total size of the server object. */
   objectSizeBytes?: string | undefined;
+  /** The object version of the object the checksums are being returned for. */
+  objectVersion?: string | undefined;
 }
-/** Backend response for a Diff get version response. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol. */
-export interface DiffVersionResponse {
-  /** The total size of the server object. */
-  objectSizeBytes?: string | undefined;
-  /** The version of the object stored at the server. */
+/** Detailed Content-Type information from Scotty. The Content-Type of the media will typically be filled in by the header or Scotty's best_guess, but this extended information provides the backend with more information so that it can make a better decision if needed. This is only used on media upload requests from Scotty. */
+export interface ContentTypeInfo {
+  /** The content type of the file detected by Fusion ID. go/fusionid */
+  fromFusionId?: string | undefined;
+  /** Scotty's best guess of what the content type of the file is. */
+  bestGuess?: string | undefined;
+  /** The content type of the file derived by looking at specific bytes (i.e. "magic bytes") of the actual file. */
+  fromBytes?: string | undefined;
+  /** The content type of the file as specified in the request headers, multipart headers, or RUPIO start request. */
+  fromHeader?: string | undefined;
+  /** The content type of the file derived from the file extension of the original file name used by the client. */
+  fromFileName?: string | undefined;
+  /** Metadata information from Fusion ID detection. Serialized FusionIdDetectionMetadata proto. Only set if from_fusion_id is set. */
+  fusionIdDetectionMetadata?: string | undefined;
+  /** The content type of the file derived from the file extension of the URL path. The URL path is assumed to represent a file name (which is typically only true for agents that are providing a REST API). */
+  fromUrlPath?: string | undefined;
+}
+/** Backend response for a Diff upload request. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol. */
+export interface DiffUploadResponse {
+  /** The location of the original file for a diff upload request. Must be filled in if responding to an upload start notification. */
+  originalObject?: CompositeMedia | undefined;
+  /** The object version of the object at the server. Must be included in the end notification response. The version in the end notification response must correspond to the new version of the object that is now stored at the server, after the upload. */
   objectVersion?: string | undefined;
 }
 /** Parameters specific to media downloads. */
@@ -2658,28 +2692,10 @@ export interface DownloadParameters {
   /** A boolean to be returned in the response to Scotty. Allows/disallows gzip encoding of the payload content when the server thinks it's advantageous (hence, does not guarantee compression) which allows Scotty to GZip the response to the client. */
   allowGzipCompression?: boolean | undefined;
 }
-export type CompositeMediaList = Array<CompositeMedia>;
 /** Backend response for a Diff download response. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol. */
 export interface DiffDownloadResponse {
   /** The original object location. */
   objectLocation?: CompositeMedia | undefined;
-}
-/** Detailed Content-Type information from Scotty. The Content-Type of the media will typically be filled in by the header or Scotty's best_guess, but this extended information provides the backend with more information so that it can make a better decision if needed. This is only used on media upload requests from Scotty. */
-export interface ContentTypeInfo {
-  /** Metadata information from Fusion ID detection. Serialized FusionIdDetectionMetadata proto. Only set if from_fusion_id is set. */
-  fusionIdDetectionMetadata?: string | undefined;
-  /** The content type of the file derived from the file extension of the original file name used by the client. */
-  fromFileName?: string | undefined;
-  /** The content type of the file as specified in the request headers, multipart headers, or RUPIO start request. */
-  fromHeader?: string | undefined;
-  /** Scotty's best guess of what the content type of the file is. */
-  bestGuess?: string | undefined;
-  /** The content type of the file detected by Fusion ID. go/fusionid */
-  fromFusionId?: string | undefined;
-  /** The content type of the file derived by looking at specific bytes (i.e. "magic bytes") of the actual file. */
-  fromBytes?: string | undefined;
-  /** The content type of the file derived from the file extension of the URL path. The URL path is assumed to represent a file name (which is typically only true for agents that are providing a REST API). */
-  fromUrlPath?: string | undefined;
 }
 export type MediaReferenceTypeEnum =
   | "PATH"
@@ -2695,86 +2711,70 @@ export type MediaReferenceTypeEnum =
   | "DIFF_UPLOAD_RESPONSE"
   | "COSMO_BINARY_REFERENCE"
   | "ARBITRARY_BYTES";
-/** A Diff upload request. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol. */
-export interface DiffUploadRequest {
-  /** The location of the checksums for the new object. Agents must clone the object located here, as the upload server will delete the contents once a response is received. For details on the format of the checksums, see http://go/scotty-diff-protocol. */
-  checksumsInfo?: CompositeMedia | undefined;
-  /** The object version of the object that is the base version the incoming diff script will be applied to. This field will always be filled in. */
-  objectVersion?: string | undefined;
-  /** The location of the new object. Agents must clone the object located here, as the upload server will delete the contents once a response is received. */
-  objectInfo?: CompositeMedia | undefined;
-}
-/** Backend response for a Diff upload request. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol. */
-export interface DiffUploadResponse {
-  /** The object version of the object at the server. Must be included in the end notification response. The version in the end notification response must correspond to the new version of the object that is now stored at the server, after the upload. */
-  objectVersion?: string | undefined;
-  /** The location of the original file for a diff upload request. Must be filled in if responding to an upload start notification. */
-  originalObject?: CompositeMedia | undefined;
-}
 /** A reference to data stored on the filesystem, on GFS or in blobstore. */
 export interface Media {
-  /** For Scotty uploads only. If a user sends a hash code and the backend has requested that Scotty verify the upload against the client hash, Scotty will perform the check on behalf of the backend and will reject it if the hashes don't match. This is set to true if Scotty performed this verification. */
-  hashVerified?: boolean | undefined;
-  /** Set if reference_type is DIFF_CHECKSUMS_RESPONSE. */
-  diffChecksumsResponse?: DiffChecksumsResponse | undefined;
-  /** Set if reference_type is DIFF_VERSION_RESPONSE. */
-  diffVersionResponse?: DiffVersionResponse | undefined;
-  /** Time at which the media data was last updated, in milliseconds since UNIX epoch */
-  timestamp?: string | undefined;
-  /** A unique fingerprint/version id for the media data */
-  token?: string | undefined;
-  /** Parameters for a media download. */
-  downloadParameters?: DownloadParameters | undefined;
-  /** A composite media composed of one or more media objects, set if reference_type is COMPOSITE_MEDIA. The media length field must be set to the sum of the lengths of all composite media objects. Note: All composite media must have length specified. */
-  compositeMedia?: CompositeMediaList | undefined;
-  /** Scotty-provided SHA512 hash for an upload. */
-  sha512Hash?: string | undefined;
-  /** Deprecated, use one of explicit hash type fields instead. Algorithm used for calculating the hash. As of 2011/01/21, "MD5" is the only possible value for this field. New values may be added at any time. */
-  algorithm?: string | undefined;
-  /** Reference to a TI Blob, set if reference_type is BIGSTORE_REF. */
-  objectId?: ObjectId | undefined;
-  /** For Scotty Uploads: Scotty-provided hashes for uploads For Scotty Downloads: (WARNING: DO NOT USE WITHOUT PERMISSION FROM THE SCOTTY TEAM.) A Hash provided by the agent to be used to verify the data being downloaded. Currently only supported for inline payloads. Further, only crc32c_hash is currently supported. */
-  crc32cHash?: number | undefined;
-  /** Scotty-provided MD5 hash for an upload. */
-  md5Hash?: string | undefined;
-  /** Use object_id instead. */
-  bigstoreObjectRef?: string | undefined;
-  /** Scotty-provided SHA256 hash for an upload. */
-  sha256Hash?: string | undefined;
-  /** Media data, set if reference_type is INLINE */
-  inline?: string | undefined;
-  /** Set if reference_type is DIFF_DOWNLOAD_RESPONSE. */
-  diffDownloadResponse?: DiffDownloadResponse | undefined;
-  /** |is_potential_retry| is set false only when Scotty is certain that it has not sent the request before. When a client resumes an upload, this field must be set true in agent calls, because Scotty cannot be certain that it has never sent the request before due to potential failure in the session state persistence. */
-  isPotentialRetry?: boolean | undefined;
-  /** A binary data reference for a media download. Serves as a technology-agnostic binary reference in some Google infrastructure. This value is a serialized storage_cosmo.BinaryReference proto. Storing it as bytes is a hack to get around the fact that the cosmo proto (as well as others it includes) doesn't support JavaScript. This prevents us from including the actual type of this field. */
-  cosmoBinaryReference?: string | undefined;
-  /** Extended content type information provided for Scotty uploads. */
-  contentTypeInfo?: ContentTypeInfo | undefined;
-  /** Media id to forward to the operation GetMedia. Can be set if reference_type is GET_MEDIA. */
-  mediaId?: string | undefined;
-  /** Blobstore v2 info, set if reference_type is BLOBSTORE_REF and it refers to a v2 blob. */
-  blobstore2Info?: Blobstore2Info | undefined;
-  /** Deprecated, use one of explicit hash type fields instead. These two hash related fields will only be populated on Scotty based media uploads and will contain the content of the hash group in the NotificationRequest: http://cs/#google3/blobstore2/api/scotty/service/proto/upload_listener.proto&q=class:Hash Hex encoded hash value of the uploaded media. */
-  hash?: string | undefined;
-  /** Describes what the field reference contains. */
-  referenceType?: MediaReferenceTypeEnum | (string & {}) | undefined;
-  /** Original file name */
-  filename?: string | undefined;
   /** Set if reference_type is DIFF_UPLOAD_REQUEST. */
   diffUploadRequest?: DiffUploadRequest | undefined;
-  /** MIME type of the data */
-  contentType?: string | undefined;
-  /** Blobstore v1 reference, set if reference_type is BLOBSTORE_REF This should be the byte representation of a blobstore.BlobRef. Since Blobstore is deprecating v1, use blobstore2_info instead. For now, any v2 blob will also be represented in this field as v1 BlobRef. */
-  blobRef?: string | undefined;
-  /** Set if reference_type is DIFF_UPLOAD_RESPONSE. */
-  diffUploadResponse?: DiffUploadResponse | undefined;
-  /** Scotty-provided SHA1 hash for an upload. */
-  sha1Hash?: string | undefined;
+  /** Deprecated, use one of explicit hash type fields instead. Algorithm used for calculating the hash. As of 2011/01/21, "MD5" is the only possible value for this field. New values may be added at any time. */
+  algorithm?: string | undefined;
+  /** Set if reference_type is DIFF_VERSION_RESPONSE. */
+  diffVersionResponse?: DiffVersionResponse | undefined;
+  /** For Scotty Uploads: Scotty-provided hashes for uploads For Scotty Downloads: (WARNING: DO NOT USE WITHOUT PERMISSION FROM THE SCOTTY TEAM.) A Hash provided by the agent to be used to verify the data being downloaded. Currently only supported for inline payloads. Further, only crc32c_hash is currently supported. */
+  crc32cHash?: number | undefined;
+  /** Scotty-provided SHA512 hash for an upload. */
+  sha512Hash?: string | undefined;
+  /** A composite media composed of one or more media objects, set if reference_type is COMPOSITE_MEDIA. The media length field must be set to the sum of the lengths of all composite media objects. Note: All composite media must have length specified. */
+  compositeMedia?: CompositeMediaList | undefined;
   /** Path to the data, set if reference_type is PATH */
   path?: string | undefined;
   /** Size of the data, in bytes */
   length?: string | undefined;
+  /** MIME type of the data */
+  contentType?: string | undefined;
+  /** Media data, set if reference_type is INLINE */
+  inline?: string | undefined;
+  /** Set if reference_type is DIFF_CHECKSUMS_RESPONSE. */
+  diffChecksumsResponse?: DiffChecksumsResponse | undefined;
+  /** A binary data reference for a media download. Serves as a technology-agnostic binary reference in some Google infrastructure. This value is a serialized storage_cosmo.BinaryReference proto. Storing it as bytes is a hack to get around the fact that the cosmo proto (as well as others it includes) doesn't support JavaScript. This prevents us from including the actual type of this field. */
+  cosmoBinaryReference?: string | undefined;
+  /** Blobstore v2 info, set if reference_type is BLOBSTORE_REF and it refers to a v2 blob. */
+  blobstore2Info?: Blobstore2Info | undefined;
+  /** Media id to forward to the operation GetMedia. Can be set if reference_type is GET_MEDIA. */
+  mediaId?: string | undefined;
+  /** Scotty-provided SHA256 hash for an upload. */
+  sha256Hash?: string | undefined;
+  /** Use object_id instead. */
+  bigstoreObjectRef?: string | undefined;
+  /** Extended content type information provided for Scotty uploads. */
+  contentTypeInfo?: ContentTypeInfo | undefined;
+  /** Scotty-provided MD5 hash for an upload. */
+  md5Hash?: string | undefined;
+  /** Time at which the media data was last updated, in milliseconds since UNIX epoch */
+  timestamp?: string | undefined;
+  /** Set if reference_type is DIFF_UPLOAD_RESPONSE. */
+  diffUploadResponse?: DiffUploadResponse | undefined;
+  /** A unique fingerprint/version id for the media data */
+  token?: string | undefined;
+  /** Original file name */
+  filename?: string | undefined;
+  /** Blobstore v1 reference, set if reference_type is BLOBSTORE_REF This should be the byte representation of a blobstore.BlobRef. Since Blobstore is deprecating v1, use blobstore2_info instead. For now, any v2 blob will also be represented in this field as v1 BlobRef. */
+  blobRef?: string | undefined;
+  /** |is_potential_retry| is set false only when Scotty is certain that it has not sent the request before. When a client resumes an upload, this field must be set true in agent calls, because Scotty cannot be certain that it has never sent the request before due to potential failure in the session state persistence. */
+  isPotentialRetry?: boolean | undefined;
+  /** Deprecated, use one of explicit hash type fields instead. These two hash related fields will only be populated on Scotty based media uploads and will contain the content of the hash group in the NotificationRequest: http://cs/#google3/blobstore2/api/scotty/service/proto/upload_listener.proto&q=class:Hash Hex encoded hash value of the uploaded media. */
+  hash?: string | undefined;
+  /** Parameters for a media download. */
+  downloadParameters?: DownloadParameters | undefined;
+  /** Scotty-provided SHA1 hash for an upload. */
+  sha1Hash?: string | undefined;
+  /** Set if reference_type is DIFF_DOWNLOAD_RESPONSE. */
+  diffDownloadResponse?: DiffDownloadResponse | undefined;
+  /** For Scotty uploads only. If a user sends a hash code and the backend has requested that Scotty verify the upload against the client hash, Scotty will perform the check on behalf of the backend and will reject it if the hashes don't match. This is set to true if Scotty performed this verification. */
+  hashVerified?: boolean | undefined;
+  /** Reference to a TI Blob, set if reference_type is BIGSTORE_REF. */
+  objectId?: ObjectId | undefined;
+  /** Describes what the field reference contains. */
+  referenceType?: MediaReferenceTypeEnum | (string & {}) | undefined;
 }
 export interface GetEventticketclassRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2830,11 +2830,21 @@ export interface GetIssuerRequest {
   /** The unique identifier for an issuer. */
   resourceId: string;
 }
+export interface IssuerContactInfo {
+  /** Email addresses which will receive alerts. */
+  alertsEmails?: StringList | undefined;
+  /** The primary contact phone number. */
+  phone?: string | undefined;
+  /** The primary contact name. */
+  name?: string | undefined;
+  /** The primary contact email address. */
+  email?: string | undefined;
+}
 export interface AuthenticationKey {
   /** Available only to Smart Tap enabled partners. Contact support for additional guidance. */
-  id?: number | undefined;
-  /** Available only to Smart Tap enabled partners. Contact support for additional guidance. */
   publicKeyPem?: string | undefined;
+  /** Available only to Smart Tap enabled partners. Contact support for additional guidance. */
+  id?: number | undefined;
 }
 export type AuthenticationKeyList = Array<AuthenticationKey>;
 export interface SmartTapMerchantData {
@@ -2843,29 +2853,19 @@ export interface SmartTapMerchantData {
   /** Available only to Smart Tap enabled partners. Contact support for additional guidance. */
   authenticationKeys?: AuthenticationKeyList | undefined;
 }
-export interface IssuerContactInfo {
-  /** Email addresses which will receive alerts. */
-  alertsEmails?: StringList | undefined;
-  /** The primary contact phone number. */
-  phone?: string | undefined;
-  /** The primary contact email address. */
-  email?: string | undefined;
-  /** The primary contact name. */
-  name?: string | undefined;
-}
 export interface Issuer {
-  /** Available only to Smart Tap enabled partners. Contact support for additional guidance. */
-  smartTapMerchantData?: SmartTapMerchantData | undefined;
-  /** URL for the issuer's home page. */
-  homepageUrl?: string | undefined;
-  /** The account name of the issuer. */
-  name?: string | undefined;
-  /** Allows the issuer to provide their callback settings. */
-  callbackOptions?: CallbackOptions | undefined;
-  /** The unique identifier for an issuer account. This is automatically generated when the issuer is inserted. */
-  issuerId?: string | undefined;
   /** Issuer contact information. */
   contactInfo?: IssuerContactInfo | undefined;
+  /** Allows the issuer to provide their callback settings. */
+  callbackOptions?: CallbackOptions | undefined;
+  /** Available only to Smart Tap enabled partners. Contact support for additional guidance. */
+  smartTapMerchantData?: SmartTapMerchantData | undefined;
+  /** The account name of the issuer. */
+  name?: string | undefined;
+  /** The unique identifier for an issuer account. This is automatically generated when the issuer is inserted. */
+  issuerId?: string | undefined;
+  /** URL for the issuer's home page. */
+  homepageUrl?: string | undefined;
 }
 export interface GetLoyaltyclassRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2906,17 +2906,17 @@ export type PermissionRoleEnum =
   | "WRITER"
   | "writer";
 export interface Permission {
-  /** The email address of the user, group, or service account to which this permission refers to. */
-  emailAddress?: string | undefined;
   /** The role granted by this permission. */
   role?: PermissionRoleEnum | (string & {}) | undefined;
+  /** The email address of the user, group, or service account to which this permission refers to. */
+  emailAddress?: string | undefined;
 }
 export type PermissionList = Array<Permission>;
 export interface Permissions {
-  /** ID of the issuer the list of permissions refer to. */
-  issuerId?: string | undefined;
   /** The complete list of permissions for the issuer account. */
   permissions?: PermissionList | undefined;
+  /** ID of the issuer the list of permissions refer to. */
+  issuerId?: string | undefined;
 }
 export interface GetTransitclassRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2975,55 +2975,55 @@ export interface InsertJwtRequest extends JwtResource {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
 }
-export type FlightClassList = Array<FlightClass>;
-export type GiftCardObjectList = Array<GiftCardObject>;
 export type TransitClassList = Array<TransitClass>;
+export type LoyaltyObjectList = Array<LoyaltyObject>;
 export type TransitObjectList = Array<TransitObject>;
-export type EventTicketObjectList = Array<EventTicketObject>;
-export type OfferObjectList = Array<OfferObject>;
 export type GiftCardClassList = Array<GiftCardClass>;
+export type FlightClassList = Array<FlightClass>;
+export type EventTicketClassList = Array<EventTicketClass>;
+export type EventTicketObjectList = Array<EventTicketObject>;
 export type LoyaltyClassList = Array<LoyaltyClass>;
 export type FlightObjectList = Array<FlightObject>;
-export type LoyaltyObjectList = Array<LoyaltyObject>;
+export type GiftCardObjectList = Array<GiftCardObject>;
 export type OfferClassList = Array<OfferClass>;
-export type EventTicketClassList = Array<EventTicketClass>;
 export type GenericClassList = Array<GenericClass>;
 export type GenericObjectList = Array<GenericObject>;
+export type OfferObjectList = Array<OfferObject>;
 export interface Resources {
-  /** A list of flight classes. */
-  flightClasses?: FlightClassList | undefined;
-  /** A list of gift card objects. */
-  giftCardObjects?: GiftCardObjectList | undefined;
   /** A list of transit classes. */
   transitClasses?: TransitClassList | undefined;
+  /** A list of loyalty objects. */
+  loyaltyObjects?: LoyaltyObjectList | undefined;
   /** A list of transit objects. */
   transitObjects?: TransitObjectList | undefined;
-  /** A list of event ticket objects. */
-  eventTicketObjects?: EventTicketObjectList | undefined;
-  /** A list of offer objects. */
-  offerObjects?: OfferObjectList | undefined;
   /** A list of gift card classes. */
   giftCardClasses?: GiftCardClassList | undefined;
+  /** A list of flight classes. */
+  flightClasses?: FlightClassList | undefined;
+  /** A list of event ticket classes. */
+  eventTicketClasses?: EventTicketClassList | undefined;
+  /** A list of event ticket objects. */
+  eventTicketObjects?: EventTicketObjectList | undefined;
   /** A list of loyalty classes. */
   loyaltyClasses?: LoyaltyClassList | undefined;
   /** A list of flight objects. */
   flightObjects?: FlightObjectList | undefined;
-  /** A list of loyalty objects. */
-  loyaltyObjects?: LoyaltyObjectList | undefined;
+  /** A list of gift card objects. */
+  giftCardObjects?: GiftCardObjectList | undefined;
   /** A list of offer classes. */
   offerClasses?: OfferClassList | undefined;
-  /** A list of event ticket classes. */
-  eventTicketClasses?: EventTicketClassList | undefined;
   /** A list of generic classes. */
   genericClasses?: GenericClassList | undefined;
   /** A list of generic objects. */
   genericObjects?: GenericObjectList | undefined;
+  /** A list of offer objects. */
+  offerObjects?: OfferObjectList | undefined;
 }
 export interface JwtInsertResponse {
-  /** Data that corresponds to the ids of the provided classes and objects in the JWT. resources will only include the non-empty arrays (i.e. if the JWT only includes eventTicketObjects, then that is the only field that will be present in resources). */
-  resources?: Resources | undefined;
   /** A URI that, when opened, will allow the end user to save the object(s) identified in the JWT to their Google account. */
   saveUri?: string | undefined;
+  /** Data that corresponds to the ids of the provided classes and objects in the JWT. resources will only include the non-empty arrays (i.e. if the JWT only includes eventTicketObjects, then that is the only field that will be present in resources). */
+  resources?: Resources | undefined;
 }
 export interface InsertLoyaltyclassRequest extends LoyaltyClass {
   /** Selector specifying which fields to include in a partial response. */
@@ -3041,21 +3041,21 @@ export interface InsertOfferobjectRequest extends OfferObject {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
 }
+export interface SignUpInfo {
+  /** ID of the class the user can sign up for. */
+  classId?: string | undefined;
+}
 export type IssuerToUserInfoActionEnum =
   | "ACTION_UNSPECIFIED"
   | "S2AP"
   | "s2ap"
   | "SIGN_UP"
   | "signUp";
-export interface SignUpInfo {
-  /** ID of the class the user can sign up for. */
-  classId?: string | undefined;
-}
 export interface IssuerToUserInfo {
-  action?: IssuerToUserInfoActionEnum | (string & {}) | undefined;
   /** Currently not used, consider deprecating. */
   url?: string | undefined;
   signUpInfo?: SignUpInfo | undefined;
+  action?: IssuerToUserInfoActionEnum | (string & {}) | undefined;
   /** JSON web token for action S2AP. */
   value?: string | undefined;
 }
@@ -3065,10 +3065,10 @@ export interface SmartTap {
   kind?: string | undefined;
   /** Smart Tap merchant ID of who engaged in the Smart Tap interaction. */
   merchantId?: string | undefined;
-  /** The unique identifier for a smart tap. This value should follow the format issuer ID.identifier where the former is issued by Google and latter is the Smart Tap id. The Smart Tap id is a Base64 encoded string which represents the id which was generated by the Google Pay app. */
-  id?: string | undefined;
   /** Communication from merchant to user. */
   infos?: IssuerToUserInfoList | undefined;
+  /** The unique identifier for a smart tap. This value should follow the format issuer ID.identifier where the former is issued by Google and latter is the Smart Tap id. The Smart Tap id is a Base64 encoded string which represents the id which was generated by the Google Pay app. */
+  id?: string | undefined;
 }
 export interface InsertSmarttapRequest extends SmartTap {
   /** Selector specifying which fields to include in a partial response. */
@@ -3085,66 +3085,66 @@ export interface InsertTransitobjectRequest extends TransitObject {
 export interface ListEventticketclassRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The ID of the issuer authorized to list classes. */
+  issuerId?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
   maxResults?: number | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` classes are available in a list. For example, if you have a list of 200 classes and you call list with `maxResults` set to 20, list will return the first 20 classes and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 classes. */
   token?: string | undefined;
-  /** The ID of the issuer authorized to list classes. */
-  issuerId?: string | undefined;
 }
 export interface Pagination {
-  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#pagination"`. */
-  kind?: string | undefined;
   /** Page token to send to fetch the next page. */
   nextPageToken?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"walletobjects#pagination"`. */
+  kind?: string | undefined;
   /** Number of results returned in this page. */
   resultsPerPage?: number | undefined;
 }
 export interface EventTicketClassListResponse {
-  /** Resources corresponding to the list request. */
-  resources?: EventTicketClassList | undefined;
   /** Pagination of the response. */
   pagination?: Pagination | undefined;
+  /** Resources corresponding to the list request. */
+  resources?: EventTicketClassList | undefined;
 }
 export interface ListEventticketobjectRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
-  maxResults?: number | undefined;
   /** The ID of the class whose objects will be listed. */
   classId?: string | undefined;
+  /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
+  maxResults?: number | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` objects are available in a list. For example, if you have a list of 200 objects and you call list with `maxResults` set to 20, list will return the first 20 objects and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 objects. */
   token?: string | undefined;
 }
 export interface EventTicketObjectListResponse {
-  /** Pagination of the response. */
-  pagination?: Pagination | undefined;
   /** Resources corresponding to the list request. */
   resources?: EventTicketObjectList | undefined;
+  /** Pagination of the response. */
+  pagination?: Pagination | undefined;
 }
 export interface ListFlightclassRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` classes are available in a list. For example, if you have a list of 200 classes and you call list with `maxResults` set to 20, list will return the first 20 classes and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 classes. */
   token?: string | undefined;
-  /** The ID of the issuer authorized to list classes. */
-  issuerId?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
   maxResults?: number | undefined;
+  /** The ID of the issuer authorized to list classes. */
+  issuerId?: string | undefined;
 }
 export interface FlightClassListResponse {
-  /** Pagination of the response. */
-  pagination?: Pagination | undefined;
   /** Resources corresponding to the list request. */
   resources?: FlightClassList | undefined;
+  /** Pagination of the response. */
+  pagination?: Pagination | undefined;
 }
 export interface ListFlightobjectRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
-  maxResults?: number | undefined;
   /** The ID of the class whose objects will be listed. */
   classId?: string | undefined;
+  /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
+  maxResults?: number | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` objects are available in a list. For example, if you have a list of 200 objects and you call list with `maxResults` set to 20, list will return the first 20 objects and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 objects. */
   token?: string | undefined;
 }
@@ -3174,12 +3174,12 @@ export interface GenericClassListResponse {
 export interface ListGenericobjectRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
-  maxResults?: number | undefined;
-  /** The ID of the class whose objects will be listed. */
-  classId?: string | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` objects are available in a list. For example, if you have a list of 200 objects and you call list with `maxResults` set to 20, list will return the first 20 objects and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 objects. */
   token?: string | undefined;
+  /** The ID of the class whose objects will be listed. */
+  classId?: string | undefined;
+  /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
+  maxResults?: number | undefined;
 }
 /** List response which contains the list of all generic objects for a given issuer ID. */
 export interface GenericObjectListResponse {
@@ -3191,12 +3191,12 @@ export interface GenericObjectListResponse {
 export interface ListGiftcardclassRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
-  maxResults?: number | undefined;
-  /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` classes are available in a list. For example, if you have a list of 200 classes and you call list with `maxResults` set to 20, list will return the first 20 classes and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 classes. */
-  token?: string | undefined;
   /** The ID of the issuer authorized to list classes. */
   issuerId?: string | undefined;
+  /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` classes are available in a list. For example, if you have a list of 200 classes and you call list with `maxResults` set to 20, list will return the first 20 classes and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 classes. */
+  token?: string | undefined;
+  /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
+  maxResults?: number | undefined;
 }
 export interface GiftCardClassListResponse {
   /** Pagination of the response. */
@@ -3209,16 +3209,16 @@ export interface ListGiftcardobjectRequest {
   fields?: string | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` objects are available in a list. For example, if you have a list of 200 objects and you call list with `maxResults` set to 20, list will return the first 20 objects and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 objects. */
   token?: string | undefined;
-  /** The ID of the class whose objects will be listed. */
-  classId?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
   maxResults?: number | undefined;
+  /** The ID of the class whose objects will be listed. */
+  classId?: string | undefined;
 }
 export interface GiftCardObjectListResponse {
-  /** Pagination of the response. */
-  pagination?: Pagination | undefined;
   /** Resources corresponding to the list request. */
   resources?: GiftCardObjectList | undefined;
+  /** Pagination of the response. */
+  pagination?: Pagination | undefined;
 }
 export interface ListIssuerRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3240,20 +3240,20 @@ export interface ListLoyaltyclassRequest {
   token?: string | undefined;
 }
 export interface LoyaltyClassListResponse {
-  /** Pagination of the response. */
-  pagination?: Pagination | undefined;
   /** Resources corresponding to the list request. */
   resources?: LoyaltyClassList | undefined;
+  /** Pagination of the response. */
+  pagination?: Pagination | undefined;
 }
 export interface ListLoyaltyobjectRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the class whose objects will be listed. */
-  classId?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
   maxResults?: number | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` objects are available in a list. For example, if you have a list of 200 objects and you call list with `maxResults` set to 20, list will return the first 20 objects and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 objects. */
   token?: string | undefined;
+  /** The ID of the class whose objects will be listed. */
+  classId?: string | undefined;
 }
 export interface LoyaltyObjectListResponse {
   /** Resources corresponding to the list request. */
@@ -3266,40 +3266,40 @@ export interface ListOfferclassRequest {
   fields?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
   maxResults?: number | undefined;
-  /** The ID of the issuer authorized to list classes. */
-  issuerId?: string | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` classes are available in a list. For example, if you have a list of 200 classes and you call list with `maxResults` set to 20, list will return the first 20 classes and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 classes. */
   token?: string | undefined;
+  /** The ID of the issuer authorized to list classes. */
+  issuerId?: string | undefined;
 }
 export interface OfferClassListResponse {
-  /** Resources corresponding to the list request. */
-  resources?: OfferClassList | undefined;
   /** Pagination of the response. */
   pagination?: Pagination | undefined;
+  /** Resources corresponding to the list request. */
+  resources?: OfferClassList | undefined;
 }
 export interface ListOfferobjectRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the class whose objects will be listed. */
-  classId?: string | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` objects are available in a list. For example, if you have a list of 200 objects and you call list with `maxResults` set to 20, list will return the first 20 objects and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 objects. */
   token?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
   maxResults?: number | undefined;
+  /** The ID of the class whose objects will be listed. */
+  classId?: string | undefined;
 }
 export interface OfferObjectListResponse {
-  /** Pagination of the response. */
-  pagination?: Pagination | undefined;
   /** Resources corresponding to the list request. */
   resources?: OfferObjectList | undefined;
+  /** Pagination of the response. */
+  pagination?: Pagination | undefined;
 }
 export interface ListTransitclassRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
-  maxResults?: number | undefined;
   /** The ID of the issuer authorized to list classes. */
   issuerId?: string | undefined;
+  /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
+  maxResults?: number | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` classes are available in a list. For example, if you have a list of 200 classes and you call list with `maxResults` set to 20, list will return the first 20 classes and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 classes. */
   token?: string | undefined;
 }
@@ -3312,10 +3312,10 @@ export interface TransitClassListResponse {
 export interface ListTransitobjectRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the class whose objects will be listed. */
-  classId?: string | undefined;
   /** Identifies the max number of results returned by a list. All results are returned if `maxResults` isn't defined. */
   maxResults?: number | undefined;
+  /** The ID of the class whose objects will be listed. */
+  classId?: string | undefined;
   /** Used to get the next set of results if `maxResults` is specified, but more than `maxResults` objects are available in a list. For example, if you have a list of 200 objects and you call list with `maxResults` set to 20, list will return the first 20 objects and a token. Call list again with `maxResults` set to 20 and the token to get the next 20 objects. */
   token?: string | undefined;
 }
@@ -3326,10 +3326,10 @@ export interface TransitObjectListResponse {
   resources?: TransitObjectList | undefined;
 }
 export interface ModifyLinkedOfferObjects {
-  /** The linked offer object ids to remove from the object. */
-  removeLinkedOfferObjectIds?: StringList | undefined;
   /** The linked offer object ids to add to the object. */
   addLinkedOfferObjectIds?: StringList | undefined;
+  /** The linked offer object ids to remove from the object. */
+  removeLinkedOfferObjectIds?: StringList | undefined;
 }
 export interface ModifyLinkedOfferObjectsRequest {
   /** The linked offer object ids to add or remove from the object. */
@@ -3437,14 +3437,67 @@ export interface PatchTransitobjectRequest extends TransitObject {
   /** The unique identifier for an object. This ID must be unique across all objects from an issuer. This value should follow the format issuer ID. identifier where the former is issued by Google and latter is chosen by you. Your unique identifier should only include alphanumeric characters, '.', '_', or '-'. */
   resourceId: string;
 }
+export interface QueryAnalyticsAnalyticsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  "endDate.day"?: number | undefined;
+  /** Required. The ID of the issuer account. */
+  issuerId: string;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  "startDate.day"?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  "endDate.year"?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  "endDate.month"?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  "startDate.month"?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  "startDate.year"?: number | undefined;
+  /** Required. The ID of the class. Analytics data is queried on a per-class basis. Class IDs should follow the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is chosen by you. */
+  classId?: string | undefined;
+}
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface Walletobjects_Date {
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+}
+/** The aggregated metrics over a single time window. */
+export interface Metric {
+  /** The number of views of saved passes. */
+  passViewsCount?: string | undefined;
+  /** The number of passes saved. */
+  passesSavedCount?: string | undefined;
+  /** The number of objects created. */
+  objectsCreatedCount?: string | undefined;
+}
+/** The aggregated metrics over a single time window specified by the given dates. */
+export interface DatedMetric {
+  /** The end of the date range (exclusive) covered by the metric. */
+  endDate?: Walletobjects_Date | undefined;
+  /** The aggregated metrics from start_date (inclusive) to end_date (exclusive). */
+  metric?: Metric | undefined;
+  /** The start of the date range (inclusive) covered by the metric. */
+  startDate?: Walletobjects_Date | undefined;
+}
+export type DatedMetricList = Array<DatedMetric>;
+/** Response with the queried analytics. */
+export interface QueryAnalyticsResponse {
+  /** The series of metrics over the requested date range. */
+  metrics?: DatedMetricList | undefined;
+}
 /** Request to send a private pass update notice information to Google, so that devices can then fetch the notice prompting the user to update a pass. */
 export interface SetPassUpdateNoticeRequest {
-  /** Required. The issuer endpoint URI the pass holder needs to follow in order to receive an updated pass JWT. It can not contain any sensitive information. The endpoint needs to authenticate the user before giving the user the updated JWT. Example update URI https://someissuer.com/update/passId=someExternalPassId */
-  updateUri?: string | undefined;
   /** Required. The JWT signature of the updated pass that the issuer wants to notify Google about. Only devices that report a different JWT signature than this JWT signature will receive the update notification. */
   updatedPassJwtSignature?: string | undefined;
   /** Required. A fully qualified identifier of the pass that the issuer wants to notify the pass holder(s) about. Formatted as . */
   externalPassId?: string | undefined;
+  /** Required. The issuer endpoint URI the pass holder needs to follow in order to receive an updated pass JWT. It can not contain any sensitive information. The endpoint needs to authenticate the user before giving the user the updated JWT. Example update URI https://someissuer.com/update/passId=someExternalPassId */
+  updateUri?: string | undefined;
 }
 export interface SetPassUpdateNoticeWalletobjectsV1PrivateContentRequest extends SetPassUpdateNoticeRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3556,33 +3609,33 @@ export type MediaRequestInfoNotificationTypeEnum =
   | "ERROR";
 /** Extra information added to operations that support Scotty media requests. */
 export interface MediaRequestInfo {
-  /** The type of notification received from Scotty. */
-  notificationType?: MediaRequestInfoNotificationTypeEnum | (string & {}) | undefined;
-  /** The physical headers provided by RequestReceivedParameters in Scotty request. type is uploader_service.KeyValuePairs. */
-  physicalHeaders?: string | undefined;
   /** The Scotty request ID. */
   requestId?: string | undefined;
-  /** Set if the http request info is diff encoded. The value of this field is the version number of the base revision. This is corresponding to Apiary's mediaDiffObjectVersion (//depot/google3/java/com/google/api/server/media/variable/DiffObjectVersionVariable.java). See go/esf-scotty-diff-upload for more information. */
-  diffObjectVersion?: string | undefined;
-  /** The existence of the final_status field indicates that this is the last call to the agent for this request_id. http://google3/uploader/agent/scotty_agent.proto?l=737&rcl=347601929 */
-  finalStatus?: number | undefined;
-  /** The total size of the file. */
-  totalBytes?: string | undefined;
-  /** Data to be copied to backend requests. Custom data is returned to Scotty in the agent_state field, which Scotty will then provide in subsequent upload notifications. */
-  customData?: string | undefined;
-  /** The partition of the Scotty server handling this request. type is uploader_service.RequestReceivedParamsServingInfo LINT.IfChange(request_received_params_serving_info_annotations) LINT.ThenChange() */
-  requestReceivedParamsServingInfo?: string | undefined;
+  /** The type of notification received from Scotty. */
+  notificationType?: MediaRequestInfoNotificationTypeEnum | (string & {}) | undefined;
   /** Whether the total bytes field contains an estimated data. */
   totalBytesIsEstimated?: boolean | undefined;
+  /** The physical headers provided by RequestReceivedParameters in Scotty request. type is uploader_service.KeyValuePairs. */
+  physicalHeaders?: string | undefined;
+  /** The total size of the file. */
+  totalBytes?: string | undefined;
+  /** The partition of the Scotty server handling this request. type is uploader_service.RequestReceivedParamsServingInfo LINT.IfChange(request_received_params_serving_info_annotations) LINT.ThenChange() */
+  requestReceivedParamsServingInfo?: string | undefined;
   /** The number of current bytes uploaded or downloaded. */
   currentBytes?: string | undefined;
+  /** Data to be copied to backend requests. Custom data is returned to Scotty in the agent_state field, which Scotty will then provide in subsequent upload notifications. */
+  customData?: string | undefined;
+  /** The existence of the final_status field indicates that this is the last call to the agent for this request_id. http://google3/uploader/agent/scotty_agent.proto?l=737&rcl=347601929 */
+  finalStatus?: number | undefined;
+  /** Set if the http request info is diff encoded. The value of this field is the version number of the base revision. This is corresponding to Apiary's mediaDiffObjectVersion (//depot/google3/java/com/google/api/server/media/variable/DiffObjectVersionVariable.java). See go/esf-scotty-diff-upload for more information. */
+  diffObjectVersion?: string | undefined;
 }
 /** Request to upload rotating barcode values. */
 export interface TransitObjectUploadRotatingBarcodeValuesRequest {
-  /** Extra information about the uploaded media. */
-  mediaRequestInfo?: MediaRequestInfo | undefined;
   /** A reference to the rotating barcode values payload that was uploaded. */
   blob?: Media | undefined;
+  /** Extra information about the uploaded media. */
+  mediaRequestInfo?: MediaRequestInfo | undefined;
 }
 export interface UploadMediaRequest extends TransitObjectUploadRotatingBarcodeValuesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3603,10 +3656,10 @@ export interface JsonResource {
 }
 /** Request to validate the JWT or JSON representation of a pass. */
 export interface JwtValidateRequest {
-  /** Optional. A JSON representation of a pass to be validated. Either this or jwt_resource should be set. Requests setting both or neither will be rejected. */
-  jsonResource?: JsonResource | undefined;
   /** Optional. A JWT representation of a pass to be validated. Either this or json_resource should be set. Requests setting both or neither will be rejected. */
   jwtResource?: JwtResource | undefined;
+  /** Optional. A JSON representation of a pass to be validated. Either this or jwt_resource should be set. Requests setting both or neither will be rejected. */
+  jsonResource?: JsonResource | undefined;
 }
 export interface ValidateJwtRequest extends JwtValidateRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3627,8 +3680,8 @@ export const addmessageEventticketclass: API.OperationMethod<
   AddmessageEventticketclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<AddmessageEventticketclassRequest>,
-  output: __S(1409, __c44, 1) as any as S.Schema<EventTicketClassAddMessageResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<AddmessageEventticketclassRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<EventTicketClassAddMessageResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3650,8 +3703,8 @@ export const addmessageEventticketobject: API.OperationMethod<
   AddmessageEventticketobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<AddmessageEventticketobjectRequest>,
-  output: __S(2465, __c77, 1) as any as S.Schema<EventTicketObjectAddMessageResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<AddmessageEventticketobjectRequest>,
+  output: __S(2497, __c78, 1) as any as S.Schema<EventTicketObjectAddMessageResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3668,8 +3721,8 @@ export const addmessageFlightclass: API.OperationMethod<
   AddmessageFlightclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<AddmessageFlightclassRequest>,
-  output: __S(2977, __c93, 1) as any as S.Schema<FlightClassAddMessageResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<AddmessageFlightclassRequest>,
+  output: __S(3009, __c94, 1) as any as S.Schema<FlightClassAddMessageResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3686,8 +3739,8 @@ export const addmessageFlightobject: API.OperationMethod<
   AddmessageFlightobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<AddmessageFlightobjectRequest>,
-  output: __S(3393, __c106, 1) as any as S.Schema<FlightObjectAddMessageResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<AddmessageFlightobjectRequest>,
+  output: __S(3425, __c107, 1) as any as S.Schema<FlightObjectAddMessageResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3704,8 +3757,8 @@ export const addmessageGenericclass: API.OperationMethod<
   AddmessageGenericclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<AddmessageGenericclassRequest>,
-  output: __S(3777, __c118, 1) as any as S.Schema<GenericClassAddMessageResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<AddmessageGenericclassRequest>,
+  output: __S(3809, __c119, 1) as any as S.Schema<GenericClassAddMessageResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3727,8 +3780,8 @@ export const addmessageGenericobject: API.OperationMethod<
   AddmessageGenericobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<AddmessageGenericobjectRequest>,
-  output: __S(4193, __c131, 1) as any as S.Schema<GenericObjectAddMessageResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<AddmessageGenericobjectRequest>,
+  output: __S(4225, __c132, 1) as any as S.Schema<GenericObjectAddMessageResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3773,8 +3826,8 @@ export const addmessageGiftcardobject: API.OperationMethod<
   AddmessageGiftcardobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<AddmessageGiftcardobjectRequest>,
-  output: __S(161, __c5, 1) as any as S.Schema<GiftCardObjectAddMessageResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<AddmessageGiftcardobjectRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<GiftCardObjectAddMessageResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3791,8 +3844,8 @@ export const addmessageLoyaltyclass: API.OperationMethod<
   AddmessageLoyaltyclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<AddmessageLoyaltyclassRequest>,
-  output: __S(225, __c7, 1) as any as S.Schema<LoyaltyClassAddMessageResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<AddmessageLoyaltyclassRequest>,
+  output: __S(257, __c8, 1) as any as S.Schema<LoyaltyClassAddMessageResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3814,8 +3867,8 @@ export const addmessageLoyaltyobject: API.OperationMethod<
   AddmessageLoyaltyobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<AddmessageLoyaltyobjectRequest>,
-  output: __S(289, __c9, 1) as any as S.Schema<LoyaltyObjectAddMessageResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<AddmessageLoyaltyobjectRequest>,
+  output: __S(321, __c10, 1) as any as S.Schema<LoyaltyObjectAddMessageResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3832,8 +3885,8 @@ export const addmessageOfferclass: API.OperationMethod<
   AddmessageOfferclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<AddmessageOfferclassRequest>,
-  output: __S(353, __c11, 1) as any as S.Schema<OfferClassAddMessageResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<AddmessageOfferclassRequest>,
+  output: __S(385, __c12, 1) as any as S.Schema<OfferClassAddMessageResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3850,8 +3903,8 @@ export const addmessageOfferobject: API.OperationMethod<
   AddmessageOfferobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<AddmessageOfferobjectRequest>,
-  output: __S(417, __c13, 1) as any as S.Schema<OfferObjectAddMessageResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<AddmessageOfferobjectRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<OfferObjectAddMessageResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3868,8 +3921,8 @@ export const addmessageTransitclass: API.OperationMethod<
   AddmessageTransitclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<AddmessageTransitclassRequest>,
-  output: __S(481, __c15, 1) as any as S.Schema<TransitClassAddMessageResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<AddmessageTransitclassRequest>,
+  output: __S(513, __c16, 1) as any as S.Schema<TransitClassAddMessageResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3891,8 +3944,8 @@ export const addmessageTransitobject: API.OperationMethod<
   AddmessageTransitobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<AddmessageTransitobjectRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<TransitObjectAddMessageResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<AddmessageTransitobjectRequest>,
+  output: __S(577, __c18, 1) as any as S.Schema<TransitObjectAddMessageResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3909,8 +3962,8 @@ export const downloadMedia: API.OperationMethod<
   DownloadMediaError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<DownloadMediaRequest>,
-  output: __S(651, __c20, 11) as any as S.Schema<Media>,
+  input: __S(640, __c20, 0) as any as S.Schema<DownloadMediaRequest>,
+  output: __S(683, __c21, 11) as any as S.Schema<Media>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3927,8 +3980,8 @@ export const getEventticketclass: API.OperationMethod<
   GetEventticketclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetEventticketclassRequest>,
-  output: __S(1442, __c45, 2) as any as S.Schema<EventTicketClass>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetEventticketclassRequest>,
+  output: __S(1474, __c46, 2) as any as S.Schema<EventTicketClass>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3945,8 +3998,8 @@ export const getEventticketobject: API.OperationMethod<
   GetEventticketobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetEventticketobjectRequest>,
-  output: __S(2530, __c79, 2) as any as S.Schema<EventTicketObject>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetEventticketobjectRequest>,
+  output: __S(2562, __c80, 2) as any as S.Schema<EventTicketObject>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3963,8 +4016,8 @@ export const getFlightclass: API.OperationMethod<
   GetFlightclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<GetFlightclassRequest>,
-  output: __S(3012, __c94, 4) as any as S.Schema<FlightClass>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetFlightclassRequest>,
+  output: __S(3044, __c95, 4) as any as S.Schema<FlightClass>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3981,8 +4034,8 @@ export const getFlightobject: API.OperationMethod<
   GetFlightobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<GetFlightobjectRequest>,
-  output: __S(3427, __c107, 3) as any as S.Schema<FlightObject>,
+  input: __S(800, __c25, 0) as any as S.Schema<GetFlightobjectRequest>,
+  output: __S(3459, __c108, 3) as any as S.Schema<FlightObject>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3999,8 +4052,8 @@ export const getGenericclass: API.OperationMethod<
   GetGenericclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<GetGenericclassRequest>,
-  output: __S(3808, __c119, 0) as any as S.Schema<GenericClass>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetGenericclassRequest>,
+  output: __S(3840, __c120, 0) as any as S.Schema<GenericClass>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4017,8 +4070,8 @@ export const getGenericobject: API.OperationMethod<
   GetGenericobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetGenericobjectRequest>,
-  output: __S(4226, __c132, 2) as any as S.Schema<GenericObject>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetGenericobjectRequest>,
+  output: __S(4258, __c133, 2) as any as S.Schema<GenericObject>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4035,7 +4088,7 @@ export const getGiftcardclass: API.OperationMethod<
   GetGiftcardclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<GetGiftcardclassRequest>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetGiftcardclassRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GiftCardClass>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -4053,8 +4106,8 @@ export const getGiftcardobject: API.OperationMethod<
   GetGiftcardobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetGiftcardobjectRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GiftCardObject>,
+  input: __S(928, __c29, 0) as any as S.Schema<GetGiftcardobjectRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<GiftCardObject>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4071,8 +4124,8 @@ export const getIssuer: API.OperationMethod<
   GetIssuerError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<GetIssuerRequest>,
-  output: __S(964, __c30, 4) as any as S.Schema<Issuer>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetIssuerRequest>,
+  output: __S(996, __c31, 4) as any as S.Schema<Issuer>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4089,8 +4142,8 @@ export const getLoyaltyclass: API.OperationMethod<
   GetLoyaltyclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<GetLoyaltyclassRequest>,
-  output: __S(259, __c8, 3) as any as S.Schema<LoyaltyClass>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetLoyaltyclassRequest>,
+  output: __S(291, __c9, 3) as any as S.Schema<LoyaltyClass>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4107,8 +4160,8 @@ export const getLoyaltyobject: API.OperationMethod<
   GetLoyaltyobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<GetLoyaltyobjectRequest>,
-  output: __S(322, __c10, 2) as any as S.Schema<LoyaltyObject>,
+  input: __S(1056, __c33, 0) as any as S.Schema<GetLoyaltyobjectRequest>,
+  output: __S(354, __c11, 2) as any as S.Schema<LoyaltyObject>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4125,8 +4178,8 @@ export const getOfferclass: API.OperationMethod<
   GetOfferclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<GetOfferclassRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<OfferClass>,
+  input: __S(1088, __c34, 0) as any as S.Schema<GetOfferclassRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<OfferClass>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4143,8 +4196,8 @@ export const getOfferobject: API.OperationMethod<
   GetOfferobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<GetOfferobjectRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<OfferObject>,
+  input: __S(1120, __c35, 0) as any as S.Schema<GetOfferobjectRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<OfferObject>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4161,8 +4214,8 @@ export const getPermissions: API.OperationMethod<
   GetPermissionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<GetPermissionsRequest>,
-  output: __S(1154, __c36, 2) as any as S.Schema<Permissions>,
+  input: __S(1152, __c36, 0) as any as S.Schema<GetPermissionsRequest>,
+  output: __S(1186, __c37, 2) as any as S.Schema<Permissions>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4179,8 +4232,8 @@ export const getTransitclass: API.OperationMethod<
   GetTransitclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<GetTransitclassRequest>,
-  output: __S(513, __c16, 1) as any as S.Schema<TransitClass>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetTransitclassRequest>,
+  output: __S(545, __c17, 1) as any as S.Schema<TransitClass>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4197,8 +4250,8 @@ export const getTransitobject: API.OperationMethod<
   GetTransitobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<GetTransitobjectRequest>,
-  output: __S(585, __c18, 9) as any as S.Schema<TransitObject>,
+  input: __S(1248, __c39, 0) as any as S.Schema<GetTransitobjectRequest>,
+  output: __S(617, __c19, 9) as any as S.Schema<TransitObject>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4215,8 +4268,8 @@ export const insertEventticketclass: API.OperationMethod<
   InsertEventticketclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<InsertEventticketclassRequest>,
-  output: __S(1442, __c45, 2) as any as S.Schema<EventTicketClass>,
+  input: __S(1280, __c40, 0) as any as S.Schema<InsertEventticketclassRequest>,
+  output: __S(1474, __c46, 2) as any as S.Schema<EventTicketClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4238,8 +4291,8 @@ export const insertEventticketobject: API.OperationMethod<
   InsertEventticketobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<InsertEventticketobjectRequest>,
-  output: __S(2530, __c79, 2) as any as S.Schema<EventTicketObject>,
+  input: __S(1312, __c41, 0) as any as S.Schema<InsertEventticketobjectRequest>,
+  output: __S(2562, __c80, 2) as any as S.Schema<EventTicketObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4256,8 +4309,8 @@ export const insertFlightclass: API.OperationMethod<
   InsertFlightclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<InsertFlightclassRequest>,
-  output: __S(3012, __c94, 4) as any as S.Schema<FlightClass>,
+  input: __S(1344, __c42, 0) as any as S.Schema<InsertFlightclassRequest>,
+  output: __S(3044, __c95, 4) as any as S.Schema<FlightClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4274,8 +4327,8 @@ export const insertFlightobject: API.OperationMethod<
   InsertFlightobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<InsertFlightobjectRequest>,
-  output: __S(3427, __c107, 3) as any as S.Schema<FlightObject>,
+  input: __S(1376, __c43, 0) as any as S.Schema<InsertFlightobjectRequest>,
+  output: __S(3459, __c108, 3) as any as S.Schema<FlightObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4292,8 +4345,8 @@ export const insertGenericclass: API.OperationMethod<
   InsertGenericclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<InsertGenericclassRequest>,
-  output: __S(3808, __c119, 0) as any as S.Schema<GenericClass>,
+  input: __S(1408, __c44, 0) as any as S.Schema<InsertGenericclassRequest>,
+  output: __S(3840, __c120, 0) as any as S.Schema<GenericClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4310,8 +4363,8 @@ export const insertGenericobject: API.OperationMethod<
   InsertGenericobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<InsertGenericobjectRequest>,
-  output: __S(4226, __c132, 2) as any as S.Schema<GenericObject>,
+  input: __S(1696, __c53, 0) as any as S.Schema<InsertGenericobjectRequest>,
+  output: __S(4258, __c133, 2) as any as S.Schema<GenericObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4328,7 +4381,7 @@ export const insertGiftcardclass: API.OperationMethod<
   InsertGiftcardclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<InsertGiftcardclassRequest>,
+  input: __S(1728, __c54, 0) as any as S.Schema<InsertGiftcardclassRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GiftCardClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4346,8 +4399,8 @@ export const insertGiftcardobject: API.OperationMethod<
   InsertGiftcardobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<InsertGiftcardobjectRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GiftCardObject>,
+  input: __S(1760, __c55, 0) as any as S.Schema<InsertGiftcardobjectRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<GiftCardObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4364,8 +4417,8 @@ export const insertIssuer: API.OperationMethod<
   InsertIssuerError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<InsertIssuerRequest>,
-  output: __S(964, __c30, 4) as any as S.Schema<Issuer>,
+  input: __S(1792, __c56, 0) as any as S.Schema<InsertIssuerRequest>,
+  output: __S(996, __c31, 4) as any as S.Schema<Issuer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4382,8 +4435,8 @@ export const insertJwt: API.OperationMethod<
   InsertJwtError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<InsertJwtRequest>,
-  output: __S(1794, __c56, 2) as any as S.Schema<JwtInsertResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<InsertJwtRequest>,
+  output: __S(1826, __c57, 2) as any as S.Schema<JwtInsertResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4400,8 +4453,8 @@ export const insertLoyaltyclass: API.OperationMethod<
   InsertLoyaltyclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<InsertLoyaltyclassRequest>,
-  output: __S(259, __c8, 3) as any as S.Schema<LoyaltyClass>,
+  input: __S(2336, __c73, 0) as any as S.Schema<InsertLoyaltyclassRequest>,
+  output: __S(291, __c9, 3) as any as S.Schema<LoyaltyClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4418,8 +4471,8 @@ export const insertLoyaltyobject: API.OperationMethod<
   InsertLoyaltyobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<InsertLoyaltyobjectRequest>,
-  output: __S(322, __c10, 2) as any as S.Schema<LoyaltyObject>,
+  input: __S(2368, __c74, 0) as any as S.Schema<InsertLoyaltyobjectRequest>,
+  output: __S(354, __c11, 2) as any as S.Schema<LoyaltyObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4436,8 +4489,8 @@ export const insertOfferclass: API.OperationMethod<
   InsertOfferclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<InsertOfferclassRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<OfferClass>,
+  input: __S(2400, __c75, 0) as any as S.Schema<InsertOfferclassRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<OfferClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4454,8 +4507,8 @@ export const insertOfferobject: API.OperationMethod<
   InsertOfferobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<InsertOfferobjectRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<OfferObject>,
+  input: __S(2432, __c76, 0) as any as S.Schema<InsertOfferobjectRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<OfferObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4472,8 +4525,8 @@ export const insertSmarttap: API.OperationMethod<
   InsertSmarttapError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2436, __c76, 4) as any as S.Schema<InsertSmarttapRequest>,
-  output: __S(2435, __c76, 3) as any as S.Schema<SmartTap>,
+  input: __S(2468, __c77, 4) as any as S.Schema<InsertSmarttapRequest>,
+  output: __S(2467, __c77, 3) as any as S.Schema<SmartTap>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4490,8 +4543,8 @@ export const insertTransitclass: API.OperationMethod<
   InsertTransitclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<InsertTransitclassRequest>,
-  output: __S(513, __c16, 1) as any as S.Schema<TransitClass>,
+  input: __S(2656, __c83, 0) as any as S.Schema<InsertTransitclassRequest>,
+  output: __S(545, __c17, 1) as any as S.Schema<TransitClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4508,8 +4561,8 @@ export const insertTransitobject: API.OperationMethod<
   InsertTransitobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<InsertTransitobjectRequest>,
-  output: __S(585, __c18, 9) as any as S.Schema<TransitObject>,
+  input: __S(2688, __c84, 0) as any as S.Schema<InsertTransitobjectRequest>,
+  output: __S(617, __c19, 9) as any as S.Schema<TransitObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4526,8 +4579,8 @@ export const listEventticketclass: API.OperationMethod<
   ListEventticketclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<ListEventticketclassRequest>,
-  output: __S(2689, __c84, 1) as any as S.Schema<EventTicketClassListResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<ListEventticketclassRequest>,
+  output: __S(2721, __c85, 1) as any as S.Schema<EventTicketClassListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4544,8 +4597,8 @@ export const listEventticketobject: API.OperationMethod<
   ListEventticketobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<ListEventticketobjectRequest>,
-  output: __S(2753, __c86, 1) as any as S.Schema<EventTicketObjectListResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<ListEventticketobjectRequest>,
+  output: __S(2785, __c87, 1) as any as S.Schema<EventTicketObjectListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4562,8 +4615,8 @@ export const listFlightclass: API.OperationMethod<
   ListFlightclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<ListFlightclassRequest>,
-  output: __S(2785, __c87, 1) as any as S.Schema<FlightClassListResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<ListFlightclassRequest>,
+  output: __S(2817, __c88, 1) as any as S.Schema<FlightClassListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4580,8 +4633,8 @@ export const listFlightobject: API.OperationMethod<
   ListFlightobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<ListFlightobjectRequest>,
-  output: __S(2817, __c88, 1) as any as S.Schema<FlightObjectListResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<ListFlightobjectRequest>,
+  output: __S(2849, __c89, 1) as any as S.Schema<FlightObjectListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4598,8 +4651,8 @@ export const listGenericclass: API.OperationMethod<
   ListGenericclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<ListGenericclassRequest>,
-  output: __S(2849, __c89, 1) as any as S.Schema<GenericClassListResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<ListGenericclassRequest>,
+  output: __S(2881, __c90, 1) as any as S.Schema<GenericClassListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4616,8 +4669,8 @@ export const listGenericobject: API.OperationMethod<
   ListGenericobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<ListGenericobjectRequest>,
-  output: __S(2881, __c90, 1) as any as S.Schema<GenericObjectListResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<ListGenericobjectRequest>,
+  output: __S(2913, __c91, 1) as any as S.Schema<GenericObjectListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4634,8 +4687,8 @@ export const listGiftcardclass: API.OperationMethod<
   ListGiftcardclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<ListGiftcardclassRequest>,
-  output: __S(2913, __c91, 1) as any as S.Schema<GiftCardClassListResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<ListGiftcardclassRequest>,
+  output: __S(2945, __c92, 1) as any as S.Schema<GiftCardClassListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4652,8 +4705,8 @@ export const listGiftcardobject: API.OperationMethod<
   ListGiftcardobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<ListGiftcardobjectRequest>,
-  output: __S(2945, __c92, 1) as any as S.Schema<GiftCardObjectListResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<ListGiftcardobjectRequest>,
+  output: __S(2977, __c93, 1) as any as S.Schema<GiftCardObjectListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4670,8 +4723,8 @@ export const listIssuer: API.OperationMethod<
   ListIssuerError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<ListIssuerRequest>,
-  output: __S(3042, __c95, 2) as any as S.Schema<IssuerListResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<ListIssuerRequest>,
+  output: __S(3074, __c96, 2) as any as S.Schema<IssuerListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4688,8 +4741,8 @@ export const listLoyaltyclass: API.OperationMethod<
   ListLoyaltyclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<ListLoyaltyclassRequest>,
-  output: __S(3073, __c96, 1) as any as S.Schema<LoyaltyClassListResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<ListLoyaltyclassRequest>,
+  output: __S(3105, __c97, 1) as any as S.Schema<LoyaltyClassListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4706,8 +4759,8 @@ export const listLoyaltyobject: API.OperationMethod<
   ListLoyaltyobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<ListLoyaltyobjectRequest>,
-  output: __S(3105, __c97, 1) as any as S.Schema<LoyaltyObjectListResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<ListLoyaltyobjectRequest>,
+  output: __S(3137, __c98, 1) as any as S.Schema<LoyaltyObjectListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4724,8 +4777,8 @@ export const listOfferclass: API.OperationMethod<
   ListOfferclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<ListOfferclassRequest>,
-  output: __S(3137, __c98, 1) as any as S.Schema<OfferClassListResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<ListOfferclassRequest>,
+  output: __S(3169, __c99, 1) as any as S.Schema<OfferClassListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4742,8 +4795,8 @@ export const listOfferobject: API.OperationMethod<
   ListOfferobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<ListOfferobjectRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<OfferObjectListResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<ListOfferobjectRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<OfferObjectListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4760,8 +4813,8 @@ export const listTransitclass: API.OperationMethod<
   ListTransitclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<ListTransitclassRequest>,
-  output: __S(3201, __c100, 1) as any as S.Schema<TransitClassListResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<ListTransitclassRequest>,
+  output: __S(3233, __c101, 1) as any as S.Schema<TransitClassListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4778,8 +4831,8 @@ export const listTransitobject: API.OperationMethod<
   ListTransitobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<ListTransitobjectRequest>,
-  output: __S(3233, __c101, 1) as any as S.Schema<TransitObjectListResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<ListTransitobjectRequest>,
+  output: __S(3265, __c102, 1) as any as S.Schema<TransitObjectListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4801,8 +4854,8 @@ export const modifylinkedofferobjectsEventticketobject: API.OperationMethod<
   ModifylinkedofferobjectsEventticketobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<ModifylinkedofferobjectsEventticketobjectRequest>,
-  output: __S(2530, __c79, 2) as any as S.Schema<EventTicketObject>,
+  input: __S(3296, __c103, 0) as any as S.Schema<ModifylinkedofferobjectsEventticketobjectRequest>,
+  output: __S(2562, __c80, 2) as any as S.Schema<EventTicketObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4824,8 +4877,8 @@ export const modifylinkedofferobjectsLoyaltyobject: API.OperationMethod<
   ModifylinkedofferobjectsLoyaltyobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<ModifylinkedofferobjectsLoyaltyobjectRequest>,
-  output: __S(322, __c10, 2) as any as S.Schema<LoyaltyObject>,
+  input: __S(3360, __c105, 0) as any as S.Schema<ModifylinkedofferobjectsLoyaltyobjectRequest>,
+  output: __S(354, __c11, 2) as any as S.Schema<LoyaltyObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4842,8 +4895,8 @@ export const patchEventticketclass: API.OperationMethod<
   PatchEventticketclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<PatchEventticketclassRequest>,
-  output: __S(1442, __c45, 2) as any as S.Schema<EventTicketClass>,
+  input: __S(3392, __c106, 0) as any as S.Schema<PatchEventticketclassRequest>,
+  output: __S(1474, __c46, 2) as any as S.Schema<EventTicketClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4860,8 +4913,8 @@ export const patchEventticketobject: API.OperationMethod<
   PatchEventticketobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<PatchEventticketobjectRequest>,
-  output: __S(2530, __c79, 2) as any as S.Schema<EventTicketObject>,
+  input: __S(3488, __c109, 0) as any as S.Schema<PatchEventticketobjectRequest>,
+  output: __S(2562, __c80, 2) as any as S.Schema<EventTicketObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4878,8 +4931,8 @@ export const patchFlightclass: API.OperationMethod<
   PatchFlightclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<PatchFlightclassRequest>,
-  output: __S(3012, __c94, 4) as any as S.Schema<FlightClass>,
+  input: __S(3520, __c110, 0) as any as S.Schema<PatchFlightclassRequest>,
+  output: __S(3044, __c95, 4) as any as S.Schema<FlightClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4896,8 +4949,8 @@ export const patchFlightobject: API.OperationMethod<
   PatchFlightobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<PatchFlightobjectRequest>,
-  output: __S(3427, __c107, 3) as any as S.Schema<FlightObject>,
+  input: __S(3552, __c111, 0) as any as S.Schema<PatchFlightobjectRequest>,
+  output: __S(3459, __c108, 3) as any as S.Schema<FlightObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4914,8 +4967,8 @@ export const patchGenericclass: API.OperationMethod<
   PatchGenericclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<PatchGenericclassRequest>,
-  output: __S(3808, __c119, 0) as any as S.Schema<GenericClass>,
+  input: __S(3584, __c112, 0) as any as S.Schema<PatchGenericclassRequest>,
+  output: __S(3840, __c120, 0) as any as S.Schema<GenericClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4932,8 +4985,8 @@ export const patchGenericobject: API.OperationMethod<
   PatchGenericobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<PatchGenericobjectRequest>,
-  output: __S(4226, __c132, 2) as any as S.Schema<GenericObject>,
+  input: __S(3616, __c113, 0) as any as S.Schema<PatchGenericobjectRequest>,
+  output: __S(4258, __c133, 2) as any as S.Schema<GenericObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4950,7 +5003,7 @@ export const patchGiftcardclass: API.OperationMethod<
   PatchGiftcardclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<PatchGiftcardclassRequest>,
+  input: __S(3648, __c114, 0) as any as S.Schema<PatchGiftcardclassRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GiftCardClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4968,8 +5021,8 @@ export const patchGiftcardobject: API.OperationMethod<
   PatchGiftcardobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<PatchGiftcardobjectRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GiftCardObject>,
+  input: __S(3680, __c115, 0) as any as S.Schema<PatchGiftcardobjectRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<GiftCardObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4986,8 +5039,8 @@ export const patchIssuer: API.OperationMethod<
   PatchIssuerError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<PatchIssuerRequest>,
-  output: __S(964, __c30, 4) as any as S.Schema<Issuer>,
+  input: __S(3712, __c116, 0) as any as S.Schema<PatchIssuerRequest>,
+  output: __S(996, __c31, 4) as any as S.Schema<Issuer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5004,8 +5057,8 @@ export const patchLoyaltyclass: API.OperationMethod<
   PatchLoyaltyclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<PatchLoyaltyclassRequest>,
-  output: __S(259, __c8, 3) as any as S.Schema<LoyaltyClass>,
+  input: __S(3744, __c117, 0) as any as S.Schema<PatchLoyaltyclassRequest>,
+  output: __S(291, __c9, 3) as any as S.Schema<LoyaltyClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5022,8 +5075,8 @@ export const patchLoyaltyobject: API.OperationMethod<
   PatchLoyaltyobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<PatchLoyaltyobjectRequest>,
-  output: __S(322, __c10, 2) as any as S.Schema<LoyaltyObject>,
+  input: __S(3776, __c118, 0) as any as S.Schema<PatchLoyaltyobjectRequest>,
+  output: __S(354, __c11, 2) as any as S.Schema<LoyaltyObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5040,8 +5093,8 @@ export const patchOfferclass: API.OperationMethod<
   PatchOfferclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<PatchOfferclassRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<OfferClass>,
+  input: __S(3872, __c121, 0) as any as S.Schema<PatchOfferclassRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<OfferClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5058,8 +5111,8 @@ export const patchOfferobject: API.OperationMethod<
   PatchOfferobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<PatchOfferobjectRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<OfferObject>,
+  input: __S(3904, __c122, 0) as any as S.Schema<PatchOfferobjectRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<OfferObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5076,8 +5129,8 @@ export const patchTransitclass: API.OperationMethod<
   PatchTransitclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<PatchTransitclassRequest>,
-  output: __S(513, __c16, 1) as any as S.Schema<TransitClass>,
+  input: __S(3936, __c123, 0) as any as S.Schema<PatchTransitclassRequest>,
+  output: __S(545, __c17, 1) as any as S.Schema<TransitClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5094,14 +5147,32 @@ export const patchTransitobject: API.OperationMethod<
   PatchTransitobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<PatchTransitobjectRequest>,
-  output: __S(585, __c18, 9) as any as S.Schema<TransitObject>,
+  input: __S(3968, __c124, 0) as any as S.Schema<PatchTransitobjectRequest>,
+  output: __S(617, __c19, 9) as any as S.Schema<TransitObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PatchTransitobject",
+}));
+
+export type QueryAnalyticsAnalyticsError = NotFound | Forbidden | GcpOpError;
+/** Returns analytics for a particular class over a requested date range. */
+export const queryAnalyticsAnalytics: API.OperationMethod<
+  QueryAnalyticsAnalyticsRequest,
+  QueryAnalyticsResponse,
+  QueryAnalyticsAnalyticsError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4000, __c125, 0) as any as S.Schema<QueryAnalyticsAnalyticsRequest>,
+  output: __S(4005, __c125, 5) as any as S.Schema<QueryAnalyticsResponse>,
+  errors: [NotFound, Forbidden],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "QueryAnalyticsAnalytics",
 }));
 
 export type SetPassUpdateNoticeWalletobjectsV1PrivateContentError =
@@ -5118,11 +5189,11 @@ export const setPassUpdateNoticeWalletobjectsV1PrivateContent: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3969,
-    __c124,
+    4033,
+    __c126,
     1,
   ) as any as S.Schema<SetPassUpdateNoticeWalletobjectsV1PrivateContentRequest>,
-  output: __S(4000, __c125, 0) as any as S.Schema<SetPassUpdateNoticeResponse>,
+  output: __S(4064, __c127, 0) as any as S.Schema<SetPassUpdateNoticeResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5139,8 +5210,8 @@ export const updateEventticketclass: API.OperationMethod<
   UpdateEventticketclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<UpdateEventticketclassRequest>,
-  output: __S(1442, __c45, 2) as any as S.Schema<EventTicketClass>,
+  input: __S(4096, __c128, 0) as any as S.Schema<UpdateEventticketclassRequest>,
+  output: __S(1474, __c46, 2) as any as S.Schema<EventTicketClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5162,8 +5233,8 @@ export const updateEventticketobject: API.OperationMethod<
   UpdateEventticketobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<UpdateEventticketobjectRequest>,
-  output: __S(2530, __c79, 2) as any as S.Schema<EventTicketObject>,
+  input: __S(4128, __c129, 0) as any as S.Schema<UpdateEventticketobjectRequest>,
+  output: __S(2562, __c80, 2) as any as S.Schema<EventTicketObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5180,8 +5251,8 @@ export const updateFlightclass: API.OperationMethod<
   UpdateFlightclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<UpdateFlightclassRequest>,
-  output: __S(3012, __c94, 4) as any as S.Schema<FlightClass>,
+  input: __S(4160, __c130, 0) as any as S.Schema<UpdateFlightclassRequest>,
+  output: __S(3044, __c95, 4) as any as S.Schema<FlightClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5198,8 +5269,8 @@ export const updateFlightobject: API.OperationMethod<
   UpdateFlightobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<UpdateFlightobjectRequest>,
-  output: __S(3427, __c107, 3) as any as S.Schema<FlightObject>,
+  input: __S(4192, __c131, 0) as any as S.Schema<UpdateFlightobjectRequest>,
+  output: __S(3459, __c108, 3) as any as S.Schema<FlightObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5216,8 +5287,8 @@ export const updateGenericclass: API.OperationMethod<
   UpdateGenericclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<UpdateGenericclassRequest>,
-  output: __S(3808, __c119, 0) as any as S.Schema<GenericClass>,
+  input: __S(4288, __c134, 0) as any as S.Schema<UpdateGenericclassRequest>,
+  output: __S(3840, __c120, 0) as any as S.Schema<GenericClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5234,8 +5305,8 @@ export const updateGenericobject: API.OperationMethod<
   UpdateGenericobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<UpdateGenericobjectRequest>,
-  output: __S(4226, __c132, 2) as any as S.Schema<GenericObject>,
+  input: __S(4320, __c135, 0) as any as S.Schema<UpdateGenericobjectRequest>,
+  output: __S(4258, __c133, 2) as any as S.Schema<GenericObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5252,7 +5323,7 @@ export const updateGiftcardclass: API.OperationMethod<
   UpdateGiftcardclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<UpdateGiftcardclassRequest>,
+  input: __S(4352, __c136, 0) as any as S.Schema<UpdateGiftcardclassRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GiftCardClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -5270,8 +5341,8 @@ export const updateGiftcardobject: API.OperationMethod<
   UpdateGiftcardobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<UpdateGiftcardobjectRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GiftCardObject>,
+  input: __S(4384, __c137, 0) as any as S.Schema<UpdateGiftcardobjectRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<GiftCardObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5288,8 +5359,8 @@ export const updateIssuer: API.OperationMethod<
   UpdateIssuerError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<UpdateIssuerRequest>,
-  output: __S(964, __c30, 4) as any as S.Schema<Issuer>,
+  input: __S(4416, __c138, 0) as any as S.Schema<UpdateIssuerRequest>,
+  output: __S(996, __c31, 4) as any as S.Schema<Issuer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5306,8 +5377,8 @@ export const updateLoyaltyclass: API.OperationMethod<
   UpdateLoyaltyclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<UpdateLoyaltyclassRequest>,
-  output: __S(259, __c8, 3) as any as S.Schema<LoyaltyClass>,
+  input: __S(4448, __c139, 0) as any as S.Schema<UpdateLoyaltyclassRequest>,
+  output: __S(291, __c9, 3) as any as S.Schema<LoyaltyClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5324,8 +5395,8 @@ export const updateLoyaltyobject: API.OperationMethod<
   UpdateLoyaltyobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<UpdateLoyaltyobjectRequest>,
-  output: __S(322, __c10, 2) as any as S.Schema<LoyaltyObject>,
+  input: __S(4480, __c140, 0) as any as S.Schema<UpdateLoyaltyobjectRequest>,
+  output: __S(354, __c11, 2) as any as S.Schema<LoyaltyObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5342,8 +5413,8 @@ export const updateOfferclass: API.OperationMethod<
   UpdateOfferclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<UpdateOfferclassRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<OfferClass>,
+  input: __S(4512, __c141, 0) as any as S.Schema<UpdateOfferclassRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<OfferClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5360,8 +5431,8 @@ export const updateOfferobject: API.OperationMethod<
   UpdateOfferobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<UpdateOfferobjectRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<OfferObject>,
+  input: __S(4544, __c142, 0) as any as S.Schema<UpdateOfferobjectRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<OfferObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5378,8 +5449,8 @@ export const updatePermissions: API.OperationMethod<
   UpdatePermissionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<UpdatePermissionsRequest>,
-  output: __S(1154, __c36, 2) as any as S.Schema<Permissions>,
+  input: __S(4576, __c143, 0) as any as S.Schema<UpdatePermissionsRequest>,
+  output: __S(1186, __c37, 2) as any as S.Schema<Permissions>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5396,8 +5467,8 @@ export const updateTransitclass: API.OperationMethod<
   UpdateTransitclassError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<UpdateTransitclassRequest>,
-  output: __S(513, __c16, 1) as any as S.Schema<TransitClass>,
+  input: __S(64, __c2, 0) as any as S.Schema<UpdateTransitclassRequest>,
+  output: __S(545, __c17, 1) as any as S.Schema<TransitClass>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5414,8 +5485,8 @@ export const updateTransitobject: API.OperationMethod<
   UpdateTransitobjectError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<UpdateTransitobjectRequest>,
-  output: __S(585, __c18, 9) as any as S.Schema<TransitObject>,
+  input: __S(96, __c3, 0) as any as S.Schema<UpdateTransitobjectRequest>,
+  output: __S(617, __c19, 9) as any as S.Schema<TransitObject>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5432,8 +5503,8 @@ export const uploadMedia: API.OperationMethod<
   UploadMediaError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(98, __c3, 2) as any as S.Schema<UploadMediaRequest>,
-  output: __S(4000, __c125, 0) as any as S.Schema<TransitObjectUploadRotatingBarcodeValuesResponse>,
+  input: __S(130, __c4, 2) as any as S.Schema<UploadMediaRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<TransitObjectUploadRotatingBarcodeValuesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5450,8 +5521,8 @@ export const validateJwt: API.OperationMethod<
   ValidateJwtError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(130, __c4, 2) as any as S.Schema<ValidateJwtRequest>,
-  output: __S(4000, __c125, 0) as any as S.Schema<JwtValidateResponse>,
+  input: __S(162, __c5, 2) as any as S.Schema<ValidateJwtRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<JwtValidateResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5466,7 +5537,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1568, __c49, 0),
+          __S(1600, __c50, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -5492,47 +5563,47 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
-          wideProgramLogo: S.optional(__S(1640, __c51, 8)),
-          linksModuleData: S.optional(__S(1655, __c51, 23)),
-          allowMultipleUsersPerObject: S.optional(S.Boolean),
-          enableSmartTap: S.optional(S.Boolean),
-          programLogo: S.optional(__S(1640, __c51, 8)),
-          id: S.optional(S.String),
-          localizedCardNumberLabel: S.optional(__S(1634, __c51, 2)),
-          locations: S.optional(__S(1479, __c46, 7)),
-          hexBackgroundColor: S.optional(S.String),
-          heroImage: S.optional(__S(1640, __c51, 8)),
-          valueAddedModuleData: S.optional(__S(1649, __c51, 17)),
-          messages: S.optional(__S(1638, __c51, 6)),
-          localizedMerchantName: S.optional(__S(1634, __c51, 2)),
-          infoModuleData: S.optional(__S(1477, __c46, 5)),
-          imageModulesData: S.optional(__S(1653, __c51, 21)),
-          homepageUri: S.optional(__S(1641, __c51, 9)),
+          programLogo: S.optional(__S(1672, __c52, 8)),
+          localizedIssuerName: S.optional(__S(1668, __c52, 4)),
+          localizedMerchantName: S.optional(__S(1668, __c52, 4)),
+          eventNumberLabel: S.optional(S.String),
+          appLinkData: S.optional(__S(1678, __c52, 14)),
+          pinLabel: S.optional(S.String),
           notifyPreference: S.optional(S.String),
-          appLinkData: S.optional(__S(1644, __c51, 12)),
+          imageModulesData: S.optional(__S(1683, __c52, 19)),
+          infoModuleData: S.optional(__S(1511, __c47, 7)),
+          textModulesData: S.optional(__S(1680, __c52, 16)),
+          merchantLocations: S.optional(__S(1687, __c52, 23)),
+          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          id: S.optional(S.String),
+          merchantName: S.optional(S.String),
+          localizedPinLabel: S.optional(__S(1668, __c52, 4)),
+          countryCode: S.optional(S.String),
+          locations: S.optional(__S(1505, __c47, 1)),
+          issuerName: S.optional(S.String),
+          localizedEventNumberLabel: S.optional(__S(1668, __c52, 4)),
+          enableSmartTap: S.optional(S.Boolean),
+          wordMark: S.optional(__S(1672, __c52, 8)),
+          callbackOptions: S.optional(__S(1536, __c48, 0)),
+          review: S.optional(__S(1506, __c47, 2)),
+          hexBackgroundColor: S.optional(S.String),
+          classTemplateInfo: S.optional(__S(1584, __c49, 16)),
+          allowMultipleUsersPerObject: S.optional(S.Boolean),
+          messages: S.optional(__S(1681, __c52, 17)),
+          homepageUri: S.optional(__S(1675, __c52, 11)),
           kind: S.optional(S.String),
           reviewStatus: S.optional(S.String),
-          redemptionIssuers: S.optional(__S(1600, __c50, 0)),
-          review: S.optional(__S(1472, __c46, 0)),
-          localizedEventNumberLabel: S.optional(__S(1634, __c51, 2)),
-          issuerName: S.optional(S.String),
-          merchantLocations: S.optional(__S(1651, __c51, 19)),
-          callbackOptions: S.optional(__S(1504, __c47, 0)),
           cardNumberLabel: S.optional(S.String),
-          pinLabel: S.optional(S.String),
-          classTemplateInfo: S.optional(__S(1552, __c48, 16)),
-          textModulesData: S.optional(__S(1646, __c51, 14)),
-          countryCode: S.optional(S.String),
-          version: S.optional(S.String),
-          localizedIssuerName: S.optional(__S(1634, __c51, 2)),
-          wordMark: S.optional(__S(1640, __c51, 8)),
-          securityAnimation: S.optional(__S(1553, __c48, 17)),
-          localizedPinLabel: S.optional(__S(1634, __c51, 2)),
-          allowBarcodeRedemption: S.optional(S.Boolean),
+          linksModuleData: S.optional(__S(1685, __c52, 21)),
+          localizedCardNumberLabel: S.optional(__S(1668, __c52, 4)),
+          securityAnimation: S.optional(__S(1585, __c49, 17)),
+          multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
+          redemptionIssuers: S.optional(__S(1632, __c51, 0)),
           viewUnlockRequirement: S.optional(S.String),
-          eventNumberLabel: S.optional(S.String),
-          merchantName: S.optional(S.String),
+          wideProgramLogo: S.optional(__S(1672, __c52, 8)),
+          allowBarcodeRedemption: S.optional(S.Boolean),
+          heroImage: S.optional(__S(1672, __c52, 8)),
+          version: S.optional(S.String),
         }),
       ).annotate({ identifier: "GiftCardClass" });
   }
@@ -5542,7 +5613,27 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(585, __c18, 9),
+          __S(545, __c17, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            resourceId: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "walletobjects/v1/transitClass/{resourceId}",
+            baseUrl: "https://walletobjects.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateTransitclassRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(617, __c19, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -5557,34 +5648,34 @@ function __c2(j: number): any {
       ).annotate({ identifier: "UpdateTransitobjectRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          notificationType: S.optional(S.String),
-          physicalHeaders: S.optional(S.String),
           requestId: S.optional(S.String),
-          diffObjectVersion: S.optional(S.String),
-          finalStatus: S.optional(S.Number),
-          totalBytes: S.optional(S.String),
-          customData: S.optional(S.String),
-          requestReceivedParamsServingInfo: S.optional(S.String),
+          notificationType: S.optional(S.String),
           totalBytesIsEstimated: S.optional(S.Boolean),
+          physicalHeaders: S.optional(S.String),
+          totalBytes: S.optional(S.String),
+          requestReceivedParamsServingInfo: S.optional(S.String),
           currentBytes: S.optional(S.String),
+          customData: S.optional(S.String),
+          finalStatus: S.optional(S.Number),
+          diffObjectVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "MediaRequestInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          mediaRequestInfo: S.optional(__S(96, __c3, 0)),
-          blob: S.optional(__S(651, __c20, 11)),
+          blob: S.optional(__S(683, __c21, 11)),
+          mediaRequestInfo: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "TransitObjectUploadRotatingBarcodeValuesRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(97, __c3, 1),
+          __S(129, __c4, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -5606,7 +5697,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "UploadMediaRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5617,14 +5708,14 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          jsonResource: S.optional(__S(128, __c4, 0)),
-          jwtResource: S.optional(__S(1824, __c57, 0)),
+          jwtResource: S.optional(__S(1856, __c58, 0)),
+          jsonResource: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "JwtValidateRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(129, __c4, 1),
+          __S(161, __c5, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5638,12 +5729,12 @@ function __c4(j: number): any {
       ).annotate({ identifier: "ValidateJwtRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1568, __c49, 0),
+          __S(1600, __c50, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -5659,59 +5750,59 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(__S(192, __c6, 0)),
+          resource: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "GiftCardObjectAddMessageResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          hasUsers: S.optional(S.Boolean),
-          appLinkData: S.optional(__S(1644, __c51, 12)),
-          version: S.optional(S.String),
-          notifyPreference: S.optional(S.String),
-          cardNumber: S.optional(S.String),
-          imageModulesData: S.optional(__S(1653, __c51, 21)),
-          classReference: S.optional(__S(32, __c1, 0)),
-          linkedObjectIds: S.optional(__S(1600, __c50, 0)),
-          messages: S.optional(__S(1638, __c51, 6)),
-          smartTapRedemptionValue: S.optional(S.String),
-          infoModuleData: S.optional(__S(1477, __c46, 5)),
-          linksModuleData: S.optional(__S(1655, __c51, 23)),
-          balance: S.optional(__S(2496, __c78, 0)),
-          rotatingBarcode: S.optional(__S(2599, __c81, 7)),
-          heroImage: S.optional(__S(1640, __c51, 8)),
-          passConstraints: S.optional(__S(2600, __c81, 8)),
-          validTimeInterval: S.optional(__S(1636, __c51, 4)),
-          eventNumber: S.optional(S.String),
-          groupingInfo: S.optional(__S(2592, __c81, 0)),
-          disableExpirationNotification: S.optional(S.Boolean),
-          locations: S.optional(__S(1479, __c46, 7)),
-          merchantLocations: S.optional(__S(1651, __c51, 19)),
-          classId: S.optional(S.String),
-          hasLinkedDevice: S.optional(S.Boolean),
-          valueAddedModuleData: S.optional(__S(1649, __c51, 17)),
-          barcode: S.optional(__S(2594, __c81, 2)),
-          pin: S.optional(S.String),
-          balanceUpdateTime: S.optional(__S(1635, __c51, 3)),
-          id: S.optional(S.String),
-          state: S.optional(S.String),
-          saveRestrictions: S.optional(__S(2593, __c81, 1)),
-          kind: S.optional(S.String),
-          textModulesData: S.optional(__S(1646, __c51, 14)),
-        }),
-      ).annotate({ identifier: "GiftCardObject" });
   }
 }
 function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          notifyPreference: S.optional(S.String),
+          version: S.optional(S.String),
+          imageModulesData: S.optional(__S(1683, __c52, 19)),
+          linksModuleData: S.optional(__S(1685, __c52, 21)),
+          hasLinkedDevice: S.optional(S.Boolean),
+          cardNumber: S.optional(S.String),
+          passConstraints: S.optional(__S(2625, __c82, 1)),
+          eventNumber: S.optional(S.String),
+          infoModuleData: S.optional(__S(1511, __c47, 7)),
+          saveRestrictions: S.optional(__S(2624, __c82, 0)),
+          classReference: S.optional(__S(32, __c1, 0)),
+          id: S.optional(S.String),
+          hasUsers: S.optional(S.Boolean),
+          heroImage: S.optional(__S(1672, __c52, 8)),
+          merchantLocations: S.optional(__S(1687, __c52, 23)),
+          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          linkedObjectIds: S.optional(__S(1632, __c51, 0)),
+          kind: S.optional(S.String),
+          barcode: S.optional(__S(2627, __c82, 3)),
+          textModulesData: S.optional(__S(1680, __c52, 16)),
+          appLinkData: S.optional(__S(1678, __c52, 14)),
+          groupingInfo: S.optional(__S(2626, __c82, 2)),
+          pin: S.optional(S.String),
+          validTimeInterval: S.optional(__S(1665, __c52, 1)),
+          rotatingBarcode: S.optional(__S(2632, __c82, 8)),
+          balanceUpdateTime: S.optional(__S(1664, __c52, 0)),
+          disableExpirationNotification: S.optional(S.Boolean),
+          messages: S.optional(__S(1681, __c52, 17)),
+          state: S.optional(S.String),
+          balance: S.optional(__S(2528, __c79, 0)),
+          classId: S.optional(S.String),
+          smartTapRedemptionValue: S.optional(S.String),
+          locations: S.optional(__S(1505, __c47, 1)),
+        }),
+      ).annotate({ identifier: "GiftCardObject" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(1568, __c49, 0),
+          __S(1600, __c50, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -5727,94 +5818,94 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(__S(259, __c8, 3)),
+          resource: S.optional(__S(291, __c9, 3)),
         }),
       ).annotate({ identifier: "LoyaltyClassAddMessageResponse" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          signupSharedDatas: S.optional(__S(2560, __c80, 0)),
-          signupWebsite: S.optional(__S(1641, __c51, 9)),
-        }),
-      ).annotate({ identifier: "DiscoverableProgramMerchantSignupInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          signinWebsite: S.optional(__S(1641, __c51, 9)),
-        }),
-      ).annotate({ identifier: "DiscoverableProgramMerchantSigninInfo" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.optional(S.String),
-          merchantSignupInfo: S.optional(__S(256, __c8, 0)),
-          merchantSigninInfo: S.optional(__S(257, __c8, 1)),
-        }),
-      ).annotate({ identifier: "DiscoverableProgram" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          discoverableProgram: S.optional(__S(258, __c8, 2)),
-          notifyPreference: S.optional(S.String),
-          localizedIssuerName: S.optional(__S(1634, __c51, 2)),
-          version: S.optional(S.String),
-          kind: S.optional(S.String),
-          localizedSecondaryRewardsTierLabel: S.optional(__S(1634, __c51, 2)),
-          imageModulesData: S.optional(__S(1653, __c51, 21)),
-          classTemplateInfo: S.optional(__S(1552, __c48, 16)),
-          id: S.optional(S.String),
-          localizedRewardsTierLabel: S.optional(__S(1634, __c51, 2)),
-          merchantLocations: S.optional(__S(1651, __c51, 19)),
-          accountNameLabel: S.optional(S.String),
-          rewardsTier: S.optional(S.String),
-          viewUnlockRequirement: S.optional(S.String),
-          secondaryRewardsTierLabel: S.optional(S.String),
-          wordMark: S.optional(__S(1640, __c51, 8)),
-          rewardsTierLabel: S.optional(S.String),
-          countryCode: S.optional(S.String),
-          localizedRewardsTier: S.optional(__S(1634, __c51, 2)),
-          linksModuleData: S.optional(__S(1655, __c51, 23)),
-          review: S.optional(__S(1472, __c46, 0)),
-          allowMultipleUsersPerObject: S.optional(S.Boolean),
-          localizedAccountNameLabel: S.optional(__S(1634, __c51, 2)),
-          multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
-          wideProgramLogo: S.optional(__S(1640, __c51, 8)),
-          securityAnimation: S.optional(__S(1553, __c48, 17)),
-          valueAddedModuleData: S.optional(__S(1649, __c51, 17)),
-          appLinkData: S.optional(__S(1644, __c51, 12)),
-          issuerName: S.optional(S.String),
-          programName: S.optional(S.String),
-          infoModuleData: S.optional(__S(1477, __c46, 5)),
-          messages: S.optional(__S(1638, __c51, 6)),
-          reviewStatus: S.optional(S.String),
-          homepageUri: S.optional(__S(1641, __c51, 9)),
-          accountIdLabel: S.optional(S.String),
-          secondaryRewardsTier: S.optional(S.String),
-          localizedAccountIdLabel: S.optional(__S(1634, __c51, 2)),
-          hexBackgroundColor: S.optional(S.String),
-          localizedSecondaryRewardsTier: S.optional(__S(1634, __c51, 2)),
-          textModulesData: S.optional(__S(1646, __c51, 14)),
-          redemptionIssuers: S.optional(__S(1600, __c50, 0)),
-          callbackOptions: S.optional(__S(1504, __c47, 0)),
-          locations: S.optional(__S(1479, __c46, 7)),
-          localizedProgramName: S.optional(__S(1634, __c51, 2)),
-          enableSmartTap: S.optional(S.Boolean),
-          heroImage: S.optional(__S(1640, __c51, 8)),
-          programLogo: S.optional(__S(1640, __c51, 8)),
-        }),
-      ).annotate({ identifier: "LoyaltyClass" });
   }
 }
 function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          signinWebsite: S.optional(__S(1675, __c52, 11)),
+        }),
+      ).annotate({ identifier: "DiscoverableProgramMerchantSigninInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          signupWebsite: S.optional(__S(1675, __c52, 11)),
+          signupSharedDatas: S.optional(__S(2592, __c81, 0)),
+        }),
+      ).annotate({ identifier: "DiscoverableProgramMerchantSignupInfo" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          merchantSigninInfo: S.optional(__S(288, __c9, 0)),
+          merchantSignupInfo: S.optional(__S(289, __c9, 1)),
+        }),
+      ).annotate({ identifier: "DiscoverableProgram" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          accountIdLabel: S.optional(S.String),
+          imageModulesData: S.optional(__S(1683, __c52, 19)),
+          localizedSecondaryRewardsTier: S.optional(__S(1668, __c52, 4)),
+          merchantLocations: S.optional(__S(1687, __c52, 23)),
+          infoModuleData: S.optional(__S(1511, __c47, 7)),
+          programName: S.optional(S.String),
+          secondaryRewardsTierLabel: S.optional(S.String),
+          review: S.optional(__S(1506, __c47, 2)),
+          notifyPreference: S.optional(S.String),
+          issuerName: S.optional(S.String),
+          homepageUri: S.optional(__S(1675, __c52, 11)),
+          callbackOptions: S.optional(__S(1536, __c48, 0)),
+          localizedAccountIdLabel: S.optional(__S(1668, __c52, 4)),
+          wideProgramLogo: S.optional(__S(1672, __c52, 8)),
+          version: S.optional(S.String),
+          localizedAccountNameLabel: S.optional(__S(1668, __c52, 4)),
+          rewardsTier: S.optional(S.String),
+          allowMultipleUsersPerObject: S.optional(S.Boolean),
+          localizedIssuerName: S.optional(__S(1668, __c52, 4)),
+          locations: S.optional(__S(1505, __c47, 1)),
+          linksModuleData: S.optional(__S(1685, __c52, 21)),
+          secondaryRewardsTier: S.optional(S.String),
+          reviewStatus: S.optional(S.String),
+          accountNameLabel: S.optional(S.String),
+          appLinkData: S.optional(__S(1678, __c52, 14)),
+          localizedProgramName: S.optional(__S(1668, __c52, 4)),
+          multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
+          viewUnlockRequirement: S.optional(S.String),
+          securityAnimation: S.optional(__S(1585, __c49, 17)),
+          localizedRewardsTier: S.optional(__S(1668, __c52, 4)),
+          programLogo: S.optional(__S(1672, __c52, 8)),
+          redemptionIssuers: S.optional(__S(1632, __c51, 0)),
+          messages: S.optional(__S(1681, __c52, 17)),
+          id: S.optional(S.String),
+          enableSmartTap: S.optional(S.Boolean),
+          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          hexBackgroundColor: S.optional(S.String),
+          wordMark: S.optional(__S(1672, __c52, 8)),
+          kind: S.optional(S.String),
+          localizedRewardsTierLabel: S.optional(__S(1668, __c52, 4)),
+          textModulesData: S.optional(__S(1680, __c52, 16)),
+          classTemplateInfo: S.optional(__S(1584, __c49, 16)),
+          discoverableProgram: S.optional(__S(290, __c9, 2)),
+          rewardsTierLabel: S.optional(S.String),
+          countryCode: S.optional(S.String),
+          localizedSecondaryRewardsTierLabel: S.optional(__S(1668, __c52, 4)),
+          heroImage: S.optional(__S(1672, __c52, 8)),
+        }),
+      ).annotate({ identifier: "LoyaltyClass" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(1568, __c49, 0),
+          __S(1600, __c50, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -5830,76 +5921,76 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(__S(322, __c10, 2)),
+          resource: S.optional(__S(354, __c11, 2)),
         }),
       ).annotate({ identifier: "LoyaltyObjectAddMessageResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          string: S.optional(S.String),
-          double: S.optional(S.Number),
-          int: S.optional(S.Number),
-          money: S.optional(__S(2496, __c78, 0)),
-        }),
-      ).annotate({ identifier: "LoyaltyPointsBalance" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          label: S.optional(S.String),
-          balance: S.optional(__S(320, __c10, 0)),
-          localizedLabel: S.optional(__S(1634, __c51, 2)),
-        }),
-      ).annotate({ identifier: "LoyaltyPoints" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          saveRestrictions: S.optional(__S(2593, __c81, 1)),
-          classId: S.optional(S.String),
-          loyaltyPoints: S.optional(__S(321, __c10, 1)),
-          rotatingBarcode: S.optional(__S(2599, __c81, 7)),
-          barcode: S.optional(__S(2594, __c81, 2)),
-          passConstraints: S.optional(__S(2600, __c81, 8)),
-          state: S.optional(S.String),
-          groupingInfo: S.optional(__S(2592, __c81, 0)),
-          smartTapRedemptionValue: S.optional(S.String),
-          id: S.optional(S.String),
-          linksModuleData: S.optional(__S(1655, __c51, 23)),
-          linkedObjectIds: S.optional(__S(1600, __c50, 0)),
-          heroImage: S.optional(__S(1640, __c51, 8)),
-          locations: S.optional(__S(1479, __c46, 7)),
-          merchantLocations: S.optional(__S(1651, __c51, 19)),
-          valueAddedModuleData: S.optional(__S(1649, __c51, 17)),
-          linkedOfferIds: S.optional(__S(1600, __c50, 0)),
-          imageModulesData: S.optional(__S(1653, __c51, 21)),
-          accountId: S.optional(S.String),
-          textModulesData: S.optional(__S(1646, __c51, 14)),
-          version: S.optional(S.String),
-          hasUsers: S.optional(S.Boolean),
-          notifyPreference: S.optional(S.String),
-          infoModuleData: S.optional(__S(1477, __c46, 5)),
-          messages: S.optional(__S(1638, __c51, 6)),
-          validTimeInterval: S.optional(__S(1636, __c51, 4)),
-          appLinkData: S.optional(__S(1644, __c51, 12)),
-          secondaryLoyaltyPoints: S.optional(__S(321, __c10, 1)),
-          classReference: S.optional(__S(259, __c8, 3)),
-          kind: S.optional(S.String),
-          accountName: S.optional(S.String),
-          hasLinkedDevice: S.optional(S.Boolean),
-          disableExpirationNotification: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "LoyaltyObject" });
   }
 }
 function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          string: S.optional(S.String),
+          money: S.optional(__S(2528, __c79, 0)),
+          double: S.optional(S.Number),
+          int: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "LoyaltyPointsBalance" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          localizedLabel: S.optional(__S(1668, __c52, 4)),
+          balance: S.optional(__S(352, __c11, 0)),
+          label: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LoyaltyPoints" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          notifyPreference: S.optional(S.String),
+          accountId: S.optional(S.String),
+          imageModulesData: S.optional(__S(1683, __c52, 19)),
+          appLinkData: S.optional(__S(1678, __c52, 14)),
+          linkedOfferIds: S.optional(__S(1632, __c51, 0)),
+          messages: S.optional(__S(1681, __c52, 17)),
+          barcode: S.optional(__S(2627, __c82, 3)),
+          passConstraints: S.optional(__S(2625, __c82, 1)),
+          groupingInfo: S.optional(__S(2626, __c82, 2)),
+          validTimeInterval: S.optional(__S(1665, __c52, 1)),
+          linksModuleData: S.optional(__S(1685, __c52, 21)),
+          hasLinkedDevice: S.optional(S.Boolean),
+          saveRestrictions: S.optional(__S(2624, __c82, 0)),
+          smartTapRedemptionValue: S.optional(S.String),
+          accountName: S.optional(S.String),
+          loyaltyPoints: S.optional(__S(353, __c11, 1)),
+          classId: S.optional(S.String),
+          locations: S.optional(__S(1505, __c47, 1)),
+          classReference: S.optional(__S(291, __c9, 3)),
+          version: S.optional(S.String),
+          disableExpirationNotification: S.optional(S.Boolean),
+          hasUsers: S.optional(S.Boolean),
+          id: S.optional(S.String),
+          infoModuleData: S.optional(__S(1511, __c47, 7)),
+          secondaryLoyaltyPoints: S.optional(__S(353, __c11, 1)),
+          rotatingBarcode: S.optional(__S(2632, __c82, 8)),
+          textModulesData: S.optional(__S(1680, __c52, 16)),
+          kind: S.optional(S.String),
+          heroImage: S.optional(__S(1672, __c52, 8)),
+          merchantLocations: S.optional(__S(1687, __c52, 23)),
+          linkedObjectIds: S.optional(__S(1632, __c51, 0)),
+          state: S.optional(S.String),
+          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+        }),
+      ).annotate({ identifier: "LoyaltyObject" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(1568, __c49, 0),
+          __S(1600, __c50, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -5915,70 +6006,70 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(__S(384, __c12, 0)),
+          resource: S.optional(__S(416, __c13, 0)),
         }),
       ).annotate({ identifier: "OfferClassAddMessageResponse" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          helpUri: S.optional(__S(1641, __c51, 9)),
-          notifyPreference: S.optional(S.String),
-          countryCode: S.optional(S.String),
-          multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
-          details: S.optional(S.String),
-          infoModuleData: S.optional(__S(1477, __c46, 5)),
-          imageModulesData: S.optional(__S(1653, __c51, 21)),
-          classTemplateInfo: S.optional(__S(1552, __c48, 16)),
-          valueAddedModuleData: S.optional(__S(1649, __c51, 17)),
-          allowMultipleUsersPerObject: S.optional(S.Boolean),
-          merchantLocations: S.optional(__S(1651, __c51, 19)),
-          id: S.optional(S.String),
-          localizedIssuerName: S.optional(__S(1634, __c51, 2)),
-          kind: S.optional(S.String),
-          locations: S.optional(__S(1479, __c46, 7)),
-          enableSmartTap: S.optional(S.Boolean),
-          hexBackgroundColor: S.optional(S.String),
-          callbackOptions: S.optional(__S(1504, __c47, 0)),
-          issuerName: S.optional(S.String),
-          heroImage: S.optional(__S(1640, __c51, 8)),
-          review: S.optional(__S(1472, __c46, 0)),
-          wordMark: S.optional(__S(1640, __c51, 8)),
-          title: S.optional(S.String),
-          securityAnimation: S.optional(__S(1553, __c48, 17)),
-          textModulesData: S.optional(__S(1646, __c51, 14)),
-          viewUnlockRequirement: S.optional(S.String),
-          localizedFinePrint: S.optional(__S(1634, __c51, 2)),
-          localizedTitle: S.optional(__S(1634, __c51, 2)),
-          redemptionChannel: S.optional(S.String),
-          messages: S.optional(__S(1638, __c51, 6)),
-          wideTitleImage: S.optional(__S(1640, __c51, 8)),
-          finePrint: S.optional(S.String),
-          localizedProvider: S.optional(__S(1634, __c51, 2)),
-          linksModuleData: S.optional(__S(1655, __c51, 23)),
-          localizedShortTitle: S.optional(__S(1634, __c51, 2)),
-          appLinkData: S.optional(__S(1644, __c51, 12)),
-          redemptionIssuers: S.optional(__S(1600, __c50, 0)),
-          provider: S.optional(S.String),
-          localizedDetails: S.optional(__S(1634, __c51, 2)),
-          titleImage: S.optional(__S(1640, __c51, 8)),
-          homepageUri: S.optional(__S(1641, __c51, 9)),
-          version: S.optional(S.String),
-          shortTitle: S.optional(S.String),
-          reviewStatus: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OfferClass" });
   }
 }
 function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          localizedDetails: S.optional(__S(1668, __c52, 4)),
+          messages: S.optional(__S(1681, __c52, 17)),
+          hexBackgroundColor: S.optional(S.String),
+          classTemplateInfo: S.optional(__S(1584, __c49, 16)),
+          locations: S.optional(__S(1505, __c47, 1)),
+          textModulesData: S.optional(__S(1680, __c52, 16)),
+          localizedProvider: S.optional(__S(1668, __c52, 4)),
+          appLinkData: S.optional(__S(1678, __c52, 14)),
+          infoModuleData: S.optional(__S(1511, __c47, 7)),
+          imageModulesData: S.optional(__S(1683, __c52, 19)),
+          wordMark: S.optional(__S(1672, __c52, 8)),
+          notifyPreference: S.optional(S.String),
+          localizedIssuerName: S.optional(__S(1668, __c52, 4)),
+          finePrint: S.optional(S.String),
+          viewUnlockRequirement: S.optional(S.String),
+          localizedShortTitle: S.optional(__S(1668, __c52, 4)),
+          version: S.optional(S.String),
+          localizedFinePrint: S.optional(__S(1668, __c52, 4)),
+          review: S.optional(__S(1506, __c47, 2)),
+          titleImage: S.optional(__S(1672, __c52, 8)),
+          helpUri: S.optional(__S(1675, __c52, 11)),
+          reviewStatus: S.optional(S.String),
+          redemptionIssuers: S.optional(__S(1632, __c51, 0)),
+          securityAnimation: S.optional(__S(1585, __c49, 17)),
+          issuerName: S.optional(S.String),
+          countryCode: S.optional(S.String),
+          id: S.optional(S.String),
+          heroImage: S.optional(__S(1672, __c52, 8)),
+          linksModuleData: S.optional(__S(1685, __c52, 21)),
+          enableSmartTap: S.optional(S.Boolean),
+          redemptionChannel: S.optional(S.String),
+          wideTitleImage: S.optional(__S(1672, __c52, 8)),
+          details: S.optional(S.String),
+          allowMultipleUsersPerObject: S.optional(S.Boolean),
+          homepageUri: S.optional(__S(1675, __c52, 11)),
+          provider: S.optional(S.String),
+          callbackOptions: S.optional(__S(1536, __c48, 0)),
+          title: S.optional(S.String),
+          kind: S.optional(S.String),
+          localizedTitle: S.optional(__S(1668, __c52, 4)),
+          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          shortTitle: S.optional(S.String),
+          merchantLocations: S.optional(__S(1687, __c52, 23)),
+          multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OfferClass" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(1568, __c49, 0),
+          __S(1600, __c50, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -5994,54 +6085,54 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(__S(448, __c14, 0)),
+          resource: S.optional(__S(480, __c15, 0)),
         }),
       ).annotate({ identifier: "OfferObjectAddMessageResponse" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          infoModuleData: S.optional(__S(1477, __c46, 5)),
-          linksModuleData: S.optional(__S(1655, __c51, 23)),
-          validTimeInterval: S.optional(__S(1636, __c51, 4)),
-          groupingInfo: S.optional(__S(2592, __c81, 0)),
-          heroImage: S.optional(__S(1640, __c51, 8)),
-          rotatingBarcode: S.optional(__S(2599, __c81, 7)),
-          saveRestrictions: S.optional(__S(2593, __c81, 1)),
-          passConstraints: S.optional(__S(2600, __c81, 8)),
-          locations: S.optional(__S(1479, __c46, 7)),
-          version: S.optional(S.String),
-          smartTapRedemptionValue: S.optional(S.String),
-          linkedObjectIds: S.optional(__S(1600, __c50, 0)),
-          classReference: S.optional(__S(384, __c12, 0)),
-          valueAddedModuleData: S.optional(__S(1649, __c51, 17)),
-          hasUsers: S.optional(S.Boolean),
-          imageModulesData: S.optional(__S(1653, __c51, 21)),
-          textModulesData: S.optional(__S(1646, __c51, 14)),
-          disableExpirationNotification: S.optional(S.Boolean),
-          messages: S.optional(__S(1638, __c51, 6)),
-          appLinkData: S.optional(__S(1644, __c51, 12)),
-          notifyPreference: S.optional(S.String),
-          hasLinkedDevice: S.optional(S.Boolean),
-          kind: S.optional(S.String),
-          state: S.optional(S.String),
-          barcode: S.optional(__S(2594, __c81, 2)),
-          id: S.optional(S.String),
-          classId: S.optional(S.String),
-          merchantLocations: S.optional(__S(1651, __c51, 19)),
-        }),
-      ).annotate({ identifier: "OfferObject" });
   }
 }
 function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          hasUsers: S.optional(S.Boolean),
+          rotatingBarcode: S.optional(__S(2632, __c82, 8)),
+          classId: S.optional(S.String),
+          merchantLocations: S.optional(__S(1687, __c52, 23)),
+          heroImage: S.optional(__S(1672, __c52, 8)),
+          textModulesData: S.optional(__S(1680, __c52, 16)),
+          linkedObjectIds: S.optional(__S(1632, __c51, 0)),
+          barcode: S.optional(__S(2627, __c82, 3)),
+          id: S.optional(S.String),
+          smartTapRedemptionValue: S.optional(S.String),
+          state: S.optional(S.String),
+          appLinkData: S.optional(__S(1678, __c52, 14)),
+          messages: S.optional(__S(1681, __c52, 17)),
+          validTimeInterval: S.optional(__S(1665, __c52, 1)),
+          passConstraints: S.optional(__S(2625, __c82, 1)),
+          notifyPreference: S.optional(S.String),
+          imageModulesData: S.optional(__S(1683, __c52, 19)),
+          linksModuleData: S.optional(__S(1685, __c52, 21)),
+          groupingInfo: S.optional(__S(2626, __c82, 2)),
+          disableExpirationNotification: S.optional(S.Boolean),
+          version: S.optional(S.String),
+          locations: S.optional(__S(1505, __c47, 1)),
+          hasLinkedDevice: S.optional(S.Boolean),
+          infoModuleData: S.optional(__S(1511, __c47, 7)),
+          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          classReference: S.optional(__S(416, __c13, 0)),
+          saveRestrictions: S.optional(__S(2624, __c82, 0)),
+        }),
+      ).annotate({ identifier: "OfferObject" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(1568, __c49, 0),
+          __S(1600, __c50, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -6057,12 +6148,12 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(__S(513, __c16, 1)),
+          resource: S.optional(__S(545, __c17, 1)),
         }),
       ).annotate({ identifier: "TransitClassAddMessageResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6074,72 +6165,72 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          customTimeRestrictionsLabel: S.optional(__S(1634, __c51, 2)),
-          messages: S.optional(__S(1638, __c51, 6)),
-          multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
-          linksModuleData: S.optional(__S(1655, __c51, 23)),
-          customZoneLabel: S.optional(__S(1634, __c51, 2)),
-          infoModuleData: S.optional(__S(1477, __c46, 5)),
-          allowMultipleUsersPerObject: S.optional(S.Boolean),
-          viewUnlockRequirement: S.optional(S.String),
-          transitType: S.optional(S.String),
-          version: S.optional(S.String),
-          imageModulesData: S.optional(__S(1653, __c51, 21)),
-          valueAddedModuleData: S.optional(__S(1649, __c51, 17)),
-          classTemplateInfo: S.optional(__S(1552, __c48, 16)),
-          localizedIssuerName: S.optional(__S(1634, __c51, 2)),
-          customFareClassLabel: S.optional(__S(1634, __c51, 2)),
-          enableSmartTap: S.optional(S.Boolean),
-          customPlatformLabel: S.optional(__S(1634, __c51, 2)),
-          customCoachLabel: S.optional(__S(1634, __c51, 2)),
-          activationOptions: S.optional(__S(512, __c16, 0)),
-          customRouteRestrictionsDetailsLabel: S.optional(__S(1634, __c51, 2)),
-          redemptionIssuers: S.optional(__S(1600, __c50, 0)),
-          customPurchaseReceiptNumberLabel: S.optional(__S(1634, __c51, 2)),
-          id: S.optional(S.String),
-          customOtherRestrictionsLabel: S.optional(__S(1634, __c51, 2)),
-          textModulesData: S.optional(__S(1646, __c51, 14)),
-          customTransitTerminusNameLabel: S.optional(__S(1634, __c51, 2)),
-          customFareNameLabel: S.optional(__S(1634, __c51, 2)),
-          customDiscountMessageLabel: S.optional(__S(1634, __c51, 2)),
-          logo: S.optional(__S(1640, __c51, 8)),
-          appLinkData: S.optional(__S(1644, __c51, 12)),
-          enableSingleLegItinerary: S.optional(S.Boolean),
-          customConcessionCategoryLabel: S.optional(__S(1634, __c51, 2)),
-          issuerName: S.optional(S.String),
-          locations: S.optional(__S(1479, __c46, 7)),
-          heroImage: S.optional(__S(1640, __c51, 8)),
-          customCarriageLabel: S.optional(__S(1634, __c51, 2)),
-          securityAnimation: S.optional(__S(1553, __c48, 17)),
           countryCode: S.optional(S.String),
-          watermark: S.optional(__S(1640, __c51, 8)),
-          customPurchaseFaceValueLabel: S.optional(__S(1634, __c51, 2)),
-          reviewStatus: S.optional(S.String),
-          customPurchasePriceLabel: S.optional(__S(1634, __c51, 2)),
-          notifyPreference: S.optional(S.String),
-          merchantLocations: S.optional(__S(1651, __c51, 19)),
-          callbackOptions: S.optional(__S(1504, __c47, 0)),
-          transitOperatorName: S.optional(__S(1634, __c51, 2)),
-          customTicketNumberLabel: S.optional(__S(1634, __c51, 2)),
-          customRouteRestrictionsLabel: S.optional(__S(1634, __c51, 2)),
-          languageOverride: S.optional(S.String),
+          merchantLocations: S.optional(__S(1687, __c52, 23)),
+          enableSingleLegItinerary: S.optional(S.Boolean),
+          customPurchaseReceiptNumberLabel: S.optional(__S(1668, __c52, 4)),
+          version: S.optional(S.String),
+          customDiscountMessageLabel: S.optional(__S(1668, __c52, 4)),
+          customFareClassLabel: S.optional(__S(1668, __c52, 4)),
+          viewUnlockRequirement: S.optional(S.String),
+          infoModuleData: S.optional(__S(1511, __c47, 7)),
+          transitType: S.optional(S.String),
+          appLinkData: S.optional(__S(1678, __c52, 14)),
+          customSeatLabel: S.optional(__S(1668, __c52, 4)),
+          customTransitTerminusNameLabel: S.optional(__S(1668, __c52, 4)),
+          locations: S.optional(__S(1505, __c47, 1)),
+          customRouteRestrictionsDetailsLabel: S.optional(__S(1668, __c52, 4)),
+          customRouteRestrictionsLabel: S.optional(__S(1668, __c52, 4)),
+          securityAnimation: S.optional(__S(1585, __c49, 17)),
+          customZoneLabel: S.optional(__S(1668, __c52, 4)),
+          review: S.optional(__S(1506, __c47, 2)),
+          homepageUri: S.optional(__S(1675, __c52, 11)),
+          transitOperatorName: S.optional(__S(1668, __c52, 4)),
+          linksModuleData: S.optional(__S(1685, __c52, 21)),
+          logo: S.optional(__S(1672, __c52, 8)),
+          messages: S.optional(__S(1681, __c52, 17)),
+          enableSmartTap: S.optional(S.Boolean),
+          customConfirmationCodeLabel: S.optional(__S(1668, __c52, 4)),
+          issuerName: S.optional(S.String),
+          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          customPurchaseFaceValueLabel: S.optional(__S(1668, __c52, 4)),
           hexBackgroundColor: S.optional(S.String),
-          customConfirmationCodeLabel: S.optional(__S(1634, __c51, 2)),
-          homepageUri: S.optional(__S(1641, __c51, 9)),
-          review: S.optional(__S(1472, __c46, 0)),
-          customSeatLabel: S.optional(__S(1634, __c51, 2)),
-          wordMark: S.optional(__S(1640, __c51, 8)),
-          wideLogo: S.optional(__S(1640, __c51, 8)),
+          customConcessionCategoryLabel: S.optional(__S(1668, __c52, 4)),
+          customCoachLabel: S.optional(__S(1668, __c52, 4)),
+          customTimeRestrictionsLabel: S.optional(__S(1668, __c52, 4)),
+          wideLogo: S.optional(__S(1672, __c52, 8)),
+          customCarriageLabel: S.optional(__S(1668, __c52, 4)),
+          languageOverride: S.optional(S.String),
+          textModulesData: S.optional(__S(1680, __c52, 16)),
+          customTicketNumberLabel: S.optional(__S(1668, __c52, 4)),
+          customPurchasePriceLabel: S.optional(__S(1668, __c52, 4)),
+          customFareNameLabel: S.optional(__S(1668, __c52, 4)),
+          reviewStatus: S.optional(S.String),
+          callbackOptions: S.optional(__S(1536, __c48, 0)),
+          customOtherRestrictionsLabel: S.optional(__S(1668, __c52, 4)),
+          redemptionIssuers: S.optional(__S(1632, __c51, 0)),
+          multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
+          allowMultipleUsersPerObject: S.optional(S.Boolean),
+          activationOptions: S.optional(__S(544, __c17, 0)),
+          id: S.optional(S.String),
+          notifyPreference: S.optional(S.String),
+          imageModulesData: S.optional(__S(1683, __c52, 19)),
+          localizedIssuerName: S.optional(__S(1668, __c52, 4)),
+          heroImage: S.optional(__S(1672, __c52, 8)),
+          classTemplateInfo: S.optional(__S(1584, __c49, 16)),
+          wordMark: S.optional(__S(1672, __c52, 8)),
+          watermark: S.optional(__S(1672, __c52, 8)),
+          customPlatformLabel: S.optional(__S(1668, __c52, 4)),
         }),
       ).annotate({ identifier: "TransitClass" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1568, __c49, 0),
+          __S(1600, __c50, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -6155,136 +6246,136 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(__S(585, __c18, 9)),
+          resource: S.optional(__S(617, __c19, 9)),
         }),
       ).annotate({ identifier: "TransitObjectAddMessageResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timeRestrictions: S.optional(__S(1634, __c51, 2)),
-          routeRestrictionsDetails: S.optional(__S(1634, __c51, 2)),
-          routeRestrictions: S.optional(__S(1634, __c51, 2)),
-          otherRestrictions: S.optional(__S(1634, __c51, 2)),
+          faceValue: S.optional(__S(2528, __c79, 0)),
+          purchasePrice: S.optional(__S(2528, __c79, 0)),
+          discountMessage: S.optional(__S(1668, __c52, 4)),
         }),
-      ).annotate({ identifier: "TicketRestrictions" });
+      ).annotate({ identifier: "TicketCost" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          coach: S.optional(S.String),
-          fareClass: S.optional(S.String),
-          seat: S.optional(S.String),
-          seatAssignment: S.optional(__S(1634, __c51, 2)),
-          customFareClass: S.optional(__S(1634, __c51, 2)),
-        }),
-      ).annotate({ identifier: "TicketSeat" });
-    case 2:
-      return S.Array(__S(577, __c18, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          transitTerminusName: S.optional(__S(1634, __c51, 2)),
-          originStationCode: S.optional(S.String),
-          zone: S.optional(S.String),
-          platform: S.optional(S.String),
-          transitOperatorName: S.optional(__S(1634, __c51, 2)),
-          destinationStationCode: S.optional(S.String),
-          arrivalDateTime: S.optional(S.String),
-          ticketSeat: S.optional(__S(577, __c18, 1)),
-          destinationName: S.optional(__S(1634, __c51, 2)),
-          departureDateTime: S.optional(S.String),
-          originName: S.optional(__S(1634, __c51, 2)),
-          carriage: S.optional(S.String),
-          fareName: S.optional(__S(1634, __c51, 2)),
-          ticketSeats: S.optional(__S(578, __c18, 2)),
-        }),
-      ).annotate({ identifier: "TicketLeg" });
-    case 4:
-      return S.Array(__S(579, __c18, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          deviceToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "DeviceContext" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          discountMessage: S.optional(__S(1634, __c51, 2)),
-          purchasePrice: S.optional(__S(2496, __c78, 0)),
-          faceValue: S.optional(__S(2496, __c78, 0)),
-        }),
-      ).annotate({ identifier: "TicketCost" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          ticketCost: S.optional(__S(582, __c18, 6)),
           accountId: S.optional(S.String),
-          purchaseDateTime: S.optional(S.String),
           confirmationCode: S.optional(S.String),
+          ticketCost: S.optional(__S(608, __c19, 0)),
+          purchaseDateTime: S.optional(S.String),
           purchaseReceiptNumber: S.optional(S.String),
         }),
       ).annotate({ identifier: "PurchaseDetails" });
-    case 8:
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          customFareClass: S.optional(__S(1668, __c52, 4)),
+          seatAssignment: S.optional(__S(1668, __c52, 4)),
+          fareClass: S.optional(S.String),
+          coach: S.optional(S.String),
+          seat: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TicketSeat" });
+    case 3:
+      return S.Array(__S(610, __c19, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          arrivalDateTime: S.optional(S.String),
+          departureDateTime: S.optional(S.String),
+          destinationName: S.optional(__S(1668, __c52, 4)),
+          ticketSeat: S.optional(__S(610, __c19, 2)),
+          transitOperatorName: S.optional(__S(1668, __c52, 4)),
+          zone: S.optional(S.String),
+          fareName: S.optional(__S(1668, __c52, 4)),
+          originStationCode: S.optional(S.String),
+          transitTerminusName: S.optional(__S(1668, __c52, 4)),
+          platform: S.optional(S.String),
+          ticketSeats: S.optional(__S(611, __c19, 3)),
+          originName: S.optional(__S(1668, __c52, 4)),
+          destinationStationCode: S.optional(S.String),
+          carriage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TicketLeg" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          timeRestrictions: S.optional(__S(1668, __c52, 4)),
+          routeRestrictionsDetails: S.optional(__S(1668, __c52, 4)),
+          routeRestrictions: S.optional(__S(1668, __c52, 4)),
+          otherRestrictions: S.optional(__S(1668, __c52, 4)),
+        }),
+      ).annotate({ identifier: "TicketRestrictions" });
+    case 6:
+      return S.Array(__S(612, __c19, 4));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActivationStatus" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          deviceToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "DeviceContext" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          ticketRestrictions: S.optional(__S(576, __c18, 0)),
-          ticketStatus: S.optional(S.String),
-          locations: S.optional(__S(1479, __c46, 7)),
-          ticketLegs: S.optional(__S(580, __c18, 4)),
-          messages: S.optional(__S(1638, __c51, 6)),
-          heroImage: S.optional(__S(1640, __c51, 8)),
-          groupingInfo: S.optional(__S(2592, __c81, 0)),
-          tripId: S.optional(S.String),
-          hasUsers: S.optional(S.Boolean),
-          saveRestrictions: S.optional(__S(2593, __c81, 1)),
-          smartTapRedemptionValue: S.optional(S.String),
-          textModulesData: S.optional(__S(1646, __c51, 14)),
-          customTicketStatus: S.optional(__S(1634, __c51, 2)),
-          hexBackgroundColor: S.optional(S.String),
-          version: S.optional(S.String),
-          ticketLeg: S.optional(__S(579, __c18, 3)),
-          passengerNames: S.optional(S.String),
-          hasLinkedDevice: S.optional(S.Boolean),
-          ticketNumber: S.optional(S.String),
           passengerType: S.optional(S.String),
-          validTimeInterval: S.optional(__S(1636, __c51, 4)),
-          id: S.optional(S.String),
-          infoModuleData: S.optional(__S(1477, __c46, 5)),
-          linksModuleData: S.optional(__S(1655, __c51, 23)),
-          deviceContext: S.optional(__S(581, __c18, 5)),
-          merchantLocations: S.optional(__S(1651, __c51, 19)),
-          tripType: S.optional(S.String),
-          concessionCategory: S.optional(S.String),
-          notifyPreference: S.optional(S.String),
-          state: S.optional(S.String),
-          disableExpirationNotification: S.optional(S.Boolean),
-          passConstraints: S.optional(__S(2600, __c81, 8)),
-          purchaseDetails: S.optional(__S(583, __c18, 7)),
-          rotatingBarcode: S.optional(__S(2599, __c81, 7)),
-          imageModulesData: S.optional(__S(1653, __c51, 21)),
-          barcode: S.optional(__S(2594, __c81, 2)),
-          appLinkData: S.optional(__S(1644, __c51, 12)),
+          purchaseDetails: S.optional(__S(609, __c19, 1)),
+          classReference: S.optional(__S(545, __c17, 1)),
+          infoModuleData: S.optional(__S(1511, __c47, 7)),
+          saveRestrictions: S.optional(__S(2624, __c82, 0)),
+          ticketLeg: S.optional(__S(612, __c19, 4)),
+          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
           classId: S.optional(S.String),
-          valueAddedModuleData: S.optional(__S(1649, __c51, 17)),
-          activationStatus: S.optional(__S(584, __c18, 8)),
-          customConcessionCategory: S.optional(__S(1634, __c51, 2)),
-          linkedObjectIds: S.optional(__S(1600, __c50, 0)),
-          classReference: S.optional(__S(513, __c16, 1)),
+          merchantLocations: S.optional(__S(1687, __c52, 23)),
+          smartTapRedemptionValue: S.optional(S.String),
+          ticketRestrictions: S.optional(__S(613, __c19, 5)),
+          rotatingBarcode: S.optional(__S(2632, __c82, 8)),
+          messages: S.optional(__S(1681, __c52, 17)),
+          notifyPreference: S.optional(S.String),
+          tripId: S.optional(S.String),
+          imageModulesData: S.optional(__S(1683, __c52, 19)),
+          textModulesData: S.optional(__S(1680, __c52, 16)),
+          locations: S.optional(__S(1505, __c47, 1)),
+          ticketNumber: S.optional(S.String),
+          ticketLegs: S.optional(__S(614, __c19, 6)),
+          barcode: S.optional(__S(2627, __c82, 3)),
+          customConcessionCategory: S.optional(__S(1668, __c52, 4)),
+          linkedObjectIds: S.optional(__S(1632, __c51, 0)),
+          groupingInfo: S.optional(__S(2626, __c82, 2)),
+          validTimeInterval: S.optional(__S(1665, __c52, 1)),
+          activationStatus: S.optional(__S(615, __c19, 7)),
+          state: S.optional(S.String),
+          ticketStatus: S.optional(S.String),
+          passConstraints: S.optional(__S(2625, __c82, 1)),
+          disableExpirationNotification: S.optional(S.Boolean),
+          hasUsers: S.optional(S.Boolean),
+          customTicketStatus: S.optional(__S(1668, __c52, 4)),
+          tripType: S.optional(S.String),
+          hasLinkedDevice: S.optional(S.Boolean),
+          hexBackgroundColor: S.optional(S.String),
+          heroImage: S.optional(__S(1672, __c52, 8)),
+          version: S.optional(S.String),
+          id: S.optional(S.String),
+          linksModuleData: S.optional(__S(1685, __c52, 21)),
+          deviceContext: S.optional(__S(616, __c19, 8)),
+          concessionCategory: S.optional(S.String),
+          passengerNames: S.optional(S.String),
+          appLinkData: S.optional(__S(1678, __c52, 14)),
         }),
       ).annotate({ identifier: "TransitObject" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6301,54 +6392,52 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DownloadMediaRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          generation: S.optional(S.String),
+          bucketName: S.optional(S.String),
+          objectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ObjectId" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           blobId: S.optional(S.String),
           readToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           downloadExternalReadToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          uploadMetadataContainer: S.optional(S.String),
           blobGeneration: S.optional(S.String),
           downloadReadHandle: S.optional(S.String),
           uploadFragmentListCreationInfo: S.optional(S.String),
-          uploadMetadataContainer: S.optional(S.String),
         }),
       ).annotate({ identifier: "Blobstore2Info" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          objectName: S.optional(S.String),
-          bucketName: S.optional(S.String),
-          generation: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ObjectId" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          length: S.optional(S.String),
-          blobstore2Info: S.optional(__S(640, __c20, 0)),
-          path: S.optional(S.String),
-          blobRef: S.optional(S.String),
-          referenceType: S.optional(S.String),
           crc32cHash: S.optional(S.Number),
-          objectId: S.optional(__S(641, __c20, 1)),
-          md5Hash: S.optional(S.String),
-          inline: S.optional(S.String),
+          objectId: S.optional(__S(672, __c21, 0)),
           sha1Hash: S.optional(S.String),
+          path: S.optional(S.String),
+          md5Hash: S.optional(S.String),
+          length: S.optional(S.String),
           cosmoBinaryReference: S.optional(S.String),
+          inline: S.optional(S.String),
+          referenceType: S.optional(S.String),
+          blobRef: S.optional(S.String),
+          blobstore2Info: S.optional(__S(673, __c21, 1)),
         }),
       ).annotate({ identifier: "CompositeMedia" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          checksumsInfo: S.optional(__S(674, __c21, 2)),
           objectVersion: S.optional(S.String),
-          checksumsLocation: S.optional(__S(642, __c20, 2)),
-          chunkSizeBytes: S.optional(S.String),
-          objectLocation: S.optional(__S(642, __c20, 2)),
-          objectSizeBytes: S.optional(S.String),
+          objectInfo: S.optional(__S(674, __c21, 2)),
         }),
-      ).annotate({ identifier: "DiffChecksumsResponse" });
+      ).annotate({ identifier: "DiffUploadRequest" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -6357,86 +6446,88 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "DiffVersionResponse" });
     case 5:
+      return S.Array(__S(674, __c21, 2));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          checksumsLocation: S.optional(__S(674, __c21, 2)),
+          chunkSizeBytes: S.optional(S.String),
+          objectLocation: S.optional(__S(674, __c21, 2)),
+          objectSizeBytes: S.optional(S.String),
+          objectVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DiffChecksumsResponse" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          fromFusionId: S.optional(S.String),
+          bestGuess: S.optional(S.String),
+          fromBytes: S.optional(S.String),
+          fromHeader: S.optional(S.String),
+          fromFileName: S.optional(S.String),
+          fusionIdDetectionMetadata: S.optional(S.String),
+          fromUrlPath: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ContentTypeInfo" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          originalObject: S.optional(__S(674, __c21, 2)),
+          objectVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DiffUploadResponse" });
+    case 9:
       return S.suspend(() =>
         S.Struct({
           ignoreRange: S.optional(S.Boolean),
           allowGzipCompression: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DownloadParameters" });
-    case 6:
-      return S.Array(__S(642, __c20, 2));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          objectLocation: S.optional(__S(642, __c20, 2)),
-        }),
-      ).annotate({ identifier: "DiffDownloadResponse" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          fusionIdDetectionMetadata: S.optional(S.String),
-          fromFileName: S.optional(S.String),
-          fromHeader: S.optional(S.String),
-          bestGuess: S.optional(S.String),
-          fromFusionId: S.optional(S.String),
-          fromBytes: S.optional(S.String),
-          fromUrlPath: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ContentTypeInfo" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          checksumsInfo: S.optional(__S(642, __c20, 2)),
-          objectVersion: S.optional(S.String),
-          objectInfo: S.optional(__S(642, __c20, 2)),
-        }),
-      ).annotate({ identifier: "DiffUploadRequest" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          objectVersion: S.optional(S.String),
-          originalObject: S.optional(__S(642, __c20, 2)),
+          objectLocation: S.optional(__S(674, __c21, 2)),
         }),
-      ).annotate({ identifier: "DiffUploadResponse" });
+      ).annotate({ identifier: "DiffDownloadResponse" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          hashVerified: S.optional(S.Boolean),
-          diffChecksumsResponse: S.optional(__S(643, __c20, 3)),
-          diffVersionResponse: S.optional(__S(644, __c20, 4)),
-          timestamp: S.optional(S.String),
-          token: S.optional(S.String),
-          downloadParameters: S.optional(__S(645, __c20, 5)),
-          compositeMedia: S.optional(__S(646, __c20, 6)),
-          sha512Hash: S.optional(S.String),
+          diffUploadRequest: S.optional(__S(675, __c21, 3)),
           algorithm: S.optional(S.String),
-          objectId: S.optional(__S(641, __c20, 1)),
+          diffVersionResponse: S.optional(__S(676, __c21, 4)),
           crc32cHash: S.optional(S.Number),
-          md5Hash: S.optional(S.String),
-          bigstoreObjectRef: S.optional(S.String),
-          sha256Hash: S.optional(S.String),
-          inline: S.optional(S.String),
-          diffDownloadResponse: S.optional(__S(647, __c20, 7)),
-          isPotentialRetry: S.optional(S.Boolean),
-          cosmoBinaryReference: S.optional(S.String),
-          contentTypeInfo: S.optional(__S(648, __c20, 8)),
-          mediaId: S.optional(S.String),
-          blobstore2Info: S.optional(__S(640, __c20, 0)),
-          hash: S.optional(S.String),
-          referenceType: S.optional(S.String),
-          filename: S.optional(S.String),
-          diffUploadRequest: S.optional(__S(649, __c20, 9)),
-          contentType: S.optional(S.String),
-          blobRef: S.optional(S.String),
-          diffUploadResponse: S.optional(__S(650, __c20, 10)),
-          sha1Hash: S.optional(S.String),
+          sha512Hash: S.optional(S.String),
+          compositeMedia: S.optional(__S(677, __c21, 5)),
           path: S.optional(S.String),
           length: S.optional(S.String),
+          contentType: S.optional(S.String),
+          inline: S.optional(S.String),
+          diffChecksumsResponse: S.optional(__S(678, __c21, 6)),
+          cosmoBinaryReference: S.optional(S.String),
+          blobstore2Info: S.optional(__S(673, __c21, 1)),
+          mediaId: S.optional(S.String),
+          sha256Hash: S.optional(S.String),
+          bigstoreObjectRef: S.optional(S.String),
+          contentTypeInfo: S.optional(__S(679, __c21, 7)),
+          md5Hash: S.optional(S.String),
+          timestamp: S.optional(S.String),
+          diffUploadResponse: S.optional(__S(680, __c21, 8)),
+          token: S.optional(S.String),
+          filename: S.optional(S.String),
+          blobRef: S.optional(S.String),
+          isPotentialRetry: S.optional(S.Boolean),
+          hash: S.optional(S.String),
+          downloadParameters: S.optional(__S(681, __c21, 9)),
+          sha1Hash: S.optional(S.String),
+          diffDownloadResponse: S.optional(__S(682, __c21, 10)),
+          hashVerified: S.optional(S.Boolean),
+          objectId: S.optional(__S(672, __c21, 0)),
+          referenceType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Media" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6453,7 +6544,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetEventticketclassRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6470,7 +6561,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetEventticketobjectRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6487,7 +6578,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetFlightclassRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6504,7 +6595,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetFlightobjectRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6521,7 +6612,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetGenericclassRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6538,7 +6629,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetGenericobjectRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6555,7 +6646,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetGiftcardclassRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6572,7 +6663,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetGiftcardobjectRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6589,47 +6680,47 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetIssuerRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.Number),
-          publicKeyPem: S.optional(S.String),
+          alertsEmails: S.optional(__S(1632, __c51, 0)),
+          phone: S.optional(S.String),
+          name: S.optional(S.String),
+          email: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AuthenticationKey" });
+      ).annotate({ identifier: "IssuerContactInfo" });
     case 1:
-      return S.Array(__S(960, __c30, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          smartTapMerchantId: S.optional(S.String),
-          authenticationKeys: S.optional(__S(961, __c30, 1)),
+          publicKeyPem: S.optional(S.String),
+          id: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "SmartTapMerchantData" });
+      ).annotate({ identifier: "AuthenticationKey" });
+    case 2:
+      return S.Array(__S(993, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          alertsEmails: S.optional(__S(1600, __c50, 0)),
-          phone: S.optional(S.String),
-          email: S.optional(S.String),
-          name: S.optional(S.String),
+          smartTapMerchantId: S.optional(S.String),
+          authenticationKeys: S.optional(__S(994, __c31, 2)),
         }),
-      ).annotate({ identifier: "IssuerContactInfo" });
+      ).annotate({ identifier: "SmartTapMerchantData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          smartTapMerchantData: S.optional(__S(962, __c30, 2)),
-          homepageUrl: S.optional(S.String),
+          contactInfo: S.optional(__S(992, __c31, 0)),
+          callbackOptions: S.optional(__S(1536, __c48, 0)),
+          smartTapMerchantData: S.optional(__S(995, __c31, 3)),
           name: S.optional(S.String),
-          callbackOptions: S.optional(__S(1504, __c47, 0)),
           issuerId: S.optional(S.String),
-          contactInfo: S.optional(__S(963, __c30, 3)),
+          homepageUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "Issuer" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6646,7 +6737,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetLoyaltyclassRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6663,7 +6754,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetLoyaltyobjectRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6680,7 +6771,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetOfferclassRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6697,7 +6788,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetOfferobjectRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6714,27 +6805,27 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetPermissionsRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          emailAddress: S.optional(S.String),
           role: S.optional(S.String),
+          emailAddress: S.optional(S.String),
         }),
       ).annotate({ identifier: "Permission" });
     case 1:
-      return S.Array(__S(1152, __c36, 0));
+      return S.Array(__S(1184, __c37, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          permissions: S.optional(__S(1185, __c37, 1)),
           issuerId: S.optional(S.String),
-          permissions: S.optional(__S(1153, __c36, 1)),
         }),
       ).annotate({ identifier: "Permissions" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6751,7 +6842,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetTransitclassRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6768,12 +6859,12 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetTransitobjectRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1442, __c45, 2),
+          __S(1474, __c46, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6787,12 +6878,12 @@ function __c39(j: number): any {
       ).annotate({ identifier: "InsertEventticketclassRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2530, __c79, 2),
+          __S(2562, __c80, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6806,12 +6897,12 @@ function __c40(j: number): any {
       ).annotate({ identifier: "InsertEventticketobjectRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3012, __c94, 4),
+          __S(3044, __c95, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6825,12 +6916,12 @@ function __c41(j: number): any {
       ).annotate({ identifier: "InsertFlightclassRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3427, __c107, 3),
+          __S(3459, __c108, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6844,12 +6935,12 @@ function __c42(j: number): any {
       ).annotate({ identifier: "InsertFlightobjectRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3808, __c119, 0),
+          __S(3840, __c120, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6863,12 +6954,12 @@ function __c43(j: number): any {
       ).annotate({ identifier: "InsertGenericclassRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1568, __c49, 0),
+          __S(1600, __c50, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -6884,84 +6975,9 @@ function __c44(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(__S(1442, __c45, 2)),
+          resource: S.optional(__S(1474, __c46, 2)),
         }),
       ).annotate({ identifier: "EventTicketClassAddMessageResponse" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.String),
-          doorsOpenLabel: S.optional(S.String),
-          end: S.optional(S.String),
-          start: S.optional(S.String),
-          doorsOpen: S.optional(S.String),
-          customDoorsOpenLabel: S.optional(__S(1634, __c51, 2)),
-        }),
-      ).annotate({ identifier: "EventDateTime" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(__S(1634, __c51, 2)),
-          kind: S.optional(S.String),
-          address: S.optional(__S(1634, __c51, 2)),
-        }),
-      ).annotate({ identifier: "EventVenue" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          eventName: S.optional(__S(1634, __c51, 2)),
-          issuerName: S.optional(S.String),
-          finePrint: S.optional(__S(1634, __c51, 2)),
-          dateTime: S.optional(__S(1440, __c45, 0)),
-          customConfirmationCodeLabel: S.optional(__S(1634, __c51, 2)),
-          customSeatLabel: S.optional(__S(1634, __c51, 2)),
-          kind: S.optional(S.String),
-          messages: S.optional(__S(1638, __c51, 6)),
-          appLinkData: S.optional(__S(1644, __c51, 12)),
-          callbackOptions: S.optional(__S(1504, __c47, 0)),
-          review: S.optional(__S(1472, __c46, 0)),
-          textModulesData: S.optional(__S(1646, __c51, 14)),
-          sectionLabel: S.optional(S.String),
-          homepageUri: S.optional(__S(1641, __c51, 9)),
-          redemptionIssuers: S.optional(__S(1600, __c50, 0)),
-          valueAddedModuleData: S.optional(__S(1649, __c51, 17)),
-          merchantLocations: S.optional(__S(1651, __c51, 19)),
-          notifyPreference: S.optional(S.String),
-          version: S.optional(S.String),
-          gateLabel: S.optional(S.String),
-          infoModuleData: S.optional(__S(1477, __c46, 5)),
-          imageModulesData: S.optional(__S(1653, __c51, 21)),
-          countryCode: S.optional(S.String),
-          logo: S.optional(__S(1640, __c51, 8)),
-          confirmationCodeLabel: S.optional(S.String),
-          seatLabel: S.optional(S.String),
-          rowLabel: S.optional(S.String),
-          hexBackgroundColor: S.optional(S.String),
-          viewUnlockRequirement: S.optional(S.String),
-          wordMark: S.optional(__S(1640, __c51, 8)),
-          localizedIssuerName: S.optional(__S(1634, __c51, 2)),
-          reviewStatus: S.optional(S.String),
-          classTemplateInfo: S.optional(__S(1552, __c48, 16)),
-          wideLogo: S.optional(__S(1640, __c51, 8)),
-          venue: S.optional(__S(1441, __c45, 1)),
-          id: S.optional(S.String),
-          customRowLabel: S.optional(__S(1634, __c51, 2)),
-          customGateLabel: S.optional(__S(1634, __c51, 2)),
-          locations: S.optional(__S(1479, __c46, 7)),
-          allowMultipleUsersPerObject: S.optional(S.Boolean),
-          linksModuleData: S.optional(__S(1655, __c51, 23)),
-          enableSmartTap: S.optional(S.Boolean),
-          securityAnimation: S.optional(__S(1553, __c48, 17)),
-          heroImage: S.optional(__S(1640, __c51, 8)),
-          customSectionLabel: S.optional(__S(1634, __c51, 2)),
-          multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
-          eventId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EventTicketClass" });
   }
 }
 function __c46(j: number): any {
@@ -6969,45 +6985,74 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          comments: S.optional(S.String),
+          start: S.optional(S.String),
+          doorsOpen: S.optional(S.String),
+          customDoorsOpenLabel: S.optional(__S(1668, __c52, 4)),
+          kind: S.optional(S.String),
+          doorsOpenLabel: S.optional(S.String),
+          end: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Review" });
+      ).annotate({ identifier: "EventDateTime" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          label: S.optional(S.String),
-          value: S.optional(S.String),
-          localizedLabel: S.optional(__S(1634, __c51, 2)),
-          localizedValue: S.optional(__S(1634, __c51, 2)),
-        }),
-      ).annotate({ identifier: "LabelValue" });
-    case 2:
-      return S.Array(__S(1473, __c46, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          columns: S.optional(__S(1474, __c46, 2)),
-        }),
-      ).annotate({ identifier: "LabelValueRow" });
-    case 4:
-      return S.Array(__S(1475, __c46, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          showLastUpdateTime: S.optional(S.Boolean),
-          labelValueRows: S.optional(__S(1476, __c46, 4)),
-        }),
-      ).annotate({ identifier: "InfoModuleData" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          latitude: S.optional(S.Number),
+          address: S.optional(__S(1668, __c52, 4)),
+          name: S.optional(__S(1668, __c52, 4)),
           kind: S.optional(S.String),
-          longitude: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "LatLongPoint" });
-    case 7:
-      return S.Array(__S(1478, __c46, 6));
+      ).annotate({ identifier: "EventVenue" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          reviewStatus: S.optional(S.String),
+          customSeatLabel: S.optional(__S(1668, __c52, 4)),
+          classTemplateInfo: S.optional(__S(1584, __c49, 16)),
+          dateTime: S.optional(__S(1472, __c46, 0)),
+          appLinkData: S.optional(__S(1678, __c52, 14)),
+          textModulesData: S.optional(__S(1680, __c52, 16)),
+          multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
+          viewUnlockRequirement: S.optional(S.String),
+          locations: S.optional(__S(1505, __c47, 1)),
+          localizedIssuerName: S.optional(__S(1668, __c52, 4)),
+          customSectionLabel: S.optional(__S(1668, __c52, 4)),
+          version: S.optional(S.String),
+          redemptionIssuers: S.optional(__S(1632, __c51, 0)),
+          seatLabel: S.optional(S.String),
+          securityAnimation: S.optional(__S(1585, __c49, 17)),
+          countryCode: S.optional(S.String),
+          wordMark: S.optional(__S(1672, __c52, 8)),
+          finePrint: S.optional(__S(1668, __c52, 4)),
+          eventId: S.optional(S.String),
+          rowLabel: S.optional(S.String),
+          enableSmartTap: S.optional(S.Boolean),
+          messages: S.optional(__S(1681, __c52, 17)),
+          imageModulesData: S.optional(__S(1683, __c52, 19)),
+          allowMultipleUsersPerObject: S.optional(S.Boolean),
+          notifyPreference: S.optional(S.String),
+          wideLogo: S.optional(__S(1672, __c52, 8)),
+          homepageUri: S.optional(__S(1675, __c52, 11)),
+          customRowLabel: S.optional(__S(1668, __c52, 4)),
+          review: S.optional(__S(1506, __c47, 2)),
+          sectionLabel: S.optional(S.String),
+          linksModuleData: S.optional(__S(1685, __c52, 21)),
+          venue: S.optional(__S(1473, __c46, 1)),
+          merchantLocations: S.optional(__S(1687, __c52, 23)),
+          kind: S.optional(S.String),
+          confirmationCodeLabel: S.optional(S.String),
+          id: S.optional(S.String),
+          customConfirmationCodeLabel: S.optional(__S(1668, __c52, 4)),
+          heroImage: S.optional(__S(1672, __c52, 8)),
+          customGateLabel: S.optional(__S(1668, __c52, 4)),
+          infoModuleData: S.optional(__S(1511, __c47, 7)),
+          logo: S.optional(__S(1672, __c52, 8)),
+          callbackOptions: S.optional(__S(1536, __c48, 0)),
+          issuerName: S.optional(S.String),
+          hexBackgroundColor: S.optional(S.String),
+          eventName: S.optional(__S(1668, __c52, 4)),
+          gateLabel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EventTicketClass" });
   }
 }
 function __c47(j: number): any {
@@ -7015,13 +7060,59 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
+          kind: S.optional(S.String),
+          latitude: S.optional(S.Number),
+          longitude: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "LatLongPoint" });
+    case 1:
+      return S.Array(__S(1504, __c47, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          comments: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Review" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.optional(S.String),
+          localizedValue: S.optional(__S(1668, __c52, 4)),
+          value: S.optional(S.String),
+          localizedLabel: S.optional(__S(1668, __c52, 4)),
+        }),
+      ).annotate({ identifier: "LabelValue" });
+    case 4:
+      return S.Array(__S(1507, __c47, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          columns: S.optional(__S(1508, __c47, 4)),
+        }),
+      ).annotate({ identifier: "LabelValueRow" });
+    case 6:
+      return S.Array(__S(1509, __c47, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          labelValueRows: S.optional(__S(1510, __c47, 6)),
+          showLastUpdateTime: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "InfoModuleData" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           updateRequestUrl: S.optional(S.String),
+          url: S.optional(S.String),
         }),
       ).annotate({ identifier: "CallbackOptions" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7031,102 +7122,102 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "FieldReference" });
     case 1:
-      return S.Array(__S(1536, __c48, 0));
+      return S.Array(__S(1568, __c49, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(1537, __c48, 1)),
+          fields: S.optional(__S(1569, __c49, 1)),
         }),
       ).annotate({ identifier: "FieldSelector" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          predefinedItem: S.optional(S.String),
-          firstValue: S.optional(__S(1538, __c48, 2)),
-          secondValue: S.optional(__S(1538, __c48, 2)),
+          transitOption: S.optional(S.String),
+          fieldOption: S.optional(__S(1570, __c49, 2)),
         }),
-      ).annotate({ identifier: "TemplateItem" });
+      ).annotate({ identifier: "FirstRowOption" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          endItem: S.optional(__S(1539, __c48, 3)),
-          startItem: S.optional(__S(1539, __c48, 3)),
+          firstRowOption: S.optional(__S(1571, __c49, 3)),
+          thirdRowOption: S.optional(__S(1570, __c49, 2)),
+          secondRowOption: S.optional(__S(1570, __c49, 2)),
         }),
-      ).annotate({ identifier: "CardRowTwoItems" });
+      ).annotate({ identifier: "ListTemplateOverride" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          startItem: S.optional(__S(1539, __c48, 3)),
-          endItem: S.optional(__S(1539, __c48, 3)),
-          middleItem: S.optional(__S(1539, __c48, 3)),
+          firstValue: S.optional(__S(1570, __c49, 2)),
+          secondValue: S.optional(__S(1570, __c49, 2)),
+          predefinedItem: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CardRowThreeItems" });
+      ).annotate({ identifier: "TemplateItem" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          item: S.optional(__S(1539, __c48, 3)),
+          item: S.optional(__S(1573, __c49, 5)),
         }),
       ).annotate({ identifier: "CardRowOneItem" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          twoItems: S.optional(__S(1540, __c48, 4)),
-          threeItems: S.optional(__S(1541, __c48, 5)),
-          oneItem: S.optional(__S(1542, __c48, 6)),
+          endItem: S.optional(__S(1573, __c49, 5)),
+          startItem: S.optional(__S(1573, __c49, 5)),
         }),
-      ).annotate({ identifier: "CardRowTemplateInfo" });
+      ).annotate({ identifier: "CardRowTwoItems" });
     case 8:
-      return S.Array(__S(1543, __c48, 7));
+      return S.suspend(() =>
+        S.Struct({
+          endItem: S.optional(__S(1573, __c49, 5)),
+          startItem: S.optional(__S(1573, __c49, 5)),
+          middleItem: S.optional(__S(1573, __c49, 5)),
+        }),
+      ).annotate({ identifier: "CardRowThreeItems" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          cardRowTemplateInfos: S.optional(__S(1544, __c48, 8)),
+          oneItem: S.optional(__S(1574, __c49, 6)),
+          twoItems: S.optional(__S(1575, __c49, 7)),
+          threeItems: S.optional(__S(1576, __c49, 8)),
         }),
-      ).annotate({ identifier: "CardTemplateOverride" });
+      ).annotate({ identifier: "CardRowTemplateInfo" });
     case 10:
-      return S.Array(__S(1542, __c48, 6));
+      return S.Array(__S(1577, __c49, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          detailsItemInfos: S.optional(__S(1546, __c48, 10)),
+          cardRowTemplateInfos: S.optional(__S(1578, __c49, 10)),
         }),
-      ).annotate({ identifier: "DetailsTemplateOverride" });
+      ).annotate({ identifier: "CardTemplateOverride" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          transitOption: S.optional(S.String),
-          fieldOption: S.optional(__S(1538, __c48, 2)),
+          fieldSelector: S.optional(__S(1570, __c49, 2)),
         }),
-      ).annotate({ identifier: "FirstRowOption" });
+      ).annotate({ identifier: "BarcodeSectionDetail" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          thirdRowOption: S.optional(__S(1538, __c48, 2)),
-          secondRowOption: S.optional(__S(1538, __c48, 2)),
-          firstRowOption: S.optional(__S(1548, __c48, 12)),
+          secondTopDetail: S.optional(__S(1580, __c49, 12)),
+          firstTopDetail: S.optional(__S(1580, __c49, 12)),
+          firstBottomDetail: S.optional(__S(1580, __c49, 12)),
         }),
-      ).annotate({ identifier: "ListTemplateOverride" });
+      ).annotate({ identifier: "CardBarcodeSectionDetails" });
     case 14:
-      return S.suspend(() =>
-        S.Struct({
-          fieldSelector: S.optional(__S(1538, __c48, 2)),
-        }),
-      ).annotate({ identifier: "BarcodeSectionDetail" });
+      return S.Array(__S(1574, __c49, 6));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          firstBottomDetail: S.optional(__S(1550, __c48, 14)),
-          firstTopDetail: S.optional(__S(1550, __c48, 14)),
-          secondTopDetail: S.optional(__S(1550, __c48, 14)),
+          detailsItemInfos: S.optional(__S(1582, __c49, 14)),
         }),
-      ).annotate({ identifier: "CardBarcodeSectionDetails" });
+      ).annotate({ identifier: "DetailsTemplateOverride" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          cardTemplateOverride: S.optional(__S(1545, __c48, 9)),
-          detailsTemplateOverride: S.optional(__S(1547, __c48, 11)),
-          listTemplateOverride: S.optional(__S(1549, __c48, 13)),
-          cardBarcodeSectionDetails: S.optional(__S(1551, __c48, 15)),
+          listTemplateOverride: S.optional(__S(1572, __c49, 4)),
+          cardTemplateOverride: S.optional(__S(1579, __c49, 11)),
+          cardBarcodeSectionDetails: S.optional(__S(1581, __c49, 13)),
+          detailsTemplateOverride: S.optional(__S(1583, __c49, 15)),
         }),
       ).annotate({ identifier: "ClassTemplateInfo" });
     case 17:
@@ -7137,188 +7228,188 @@ function __c48(j: number): any {
       ).annotate({ identifier: "SecurityAnimation" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(__S(1637, __c51, 5)),
+          message: S.optional(__S(1669, __c52, 5)),
         }),
       ).annotate({ identifier: "AddMessageRequest" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c51(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
-          language: S.optional(S.String),
-          kind: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TranslatedString" });
-    case 1:
-      return S.Array(__S(1632, __c51, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.String),
-          defaultValue: S.optional(__S(1632, __c51, 0)),
-          translatedValues: S.optional(__S(1633, __c51, 1)),
-        }),
-      ).annotate({ identifier: "LocalizedString" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          date: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DateTime" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          start: S.optional(__S(1635, __c51, 3)),
-          kind: S.optional(S.String),
-          end: S.optional(__S(1635, __c51, 3)),
-        }),
-      ).annotate({ identifier: "TimeInterval" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          localizedHeader: S.optional(__S(1634, __c51, 2)),
-          id: S.optional(S.String),
-          displayInterval: S.optional(__S(1636, __c51, 4)),
-          kind: S.optional(S.String),
-          messageType: S.optional(S.String),
-          localizedBody: S.optional(__S(1634, __c51, 2)),
-          header: S.optional(S.String),
-          body: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Message" });
-    case 6:
-      return S.Array(__S(1637, __c51, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          localizedDescription: S.optional(__S(1634, __c51, 2)),
-          description: S.optional(S.String),
-          uri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ImageUri" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          privateImageId: S.optional(S.String),
-          sourceUri: S.optional(__S(1639, __c51, 7)),
-          kind: S.optional(S.String),
-          contentDescription: S.optional(__S(1634, __c51, 2)),
-        }),
-      ).annotate({ identifier: "Image" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          kind: S.optional(S.String),
-          uri: S.optional(S.String),
-          localizedDescription: S.optional(__S(1634, __c51, 2)),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Uri" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          packageName: S.optional(S.String),
-          targetUri: S.optional(__S(1641, __c51, 9)),
-        }),
-      ).annotate({ identifier: "AppLinkDataAppLinkInfoAppTarget" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          appLogoImage: S.optional(__S(1640, __c51, 8)),
-          appTarget: S.optional(__S(1642, __c51, 10)),
-          title: S.optional(__S(1634, __c51, 2)),
-          description: S.optional(__S(1634, __c51, 2)),
-        }),
-      ).annotate({ identifier: "AppLinkDataAppLinkInfo" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          androidAppLinkInfo: S.optional(__S(1643, __c51, 11)),
-          iosAppLinkInfo: S.optional(__S(1643, __c51, 11)),
-          webAppLinkInfo: S.optional(__S(1643, __c51, 11)),
-          displayText: S.optional(__S(1634, __c51, 2)),
-        }),
-      ).annotate({ identifier: "AppLinkData" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          body: S.optional(S.String),
-          header: S.optional(S.String),
-          localizedBody: S.optional(__S(1634, __c51, 2)),
-          id: S.optional(S.String),
-          localizedHeader: S.optional(__S(1634, __c51, 2)),
-        }),
-      ).annotate({ identifier: "TextModuleData" });
-    case 14:
-      return S.Array(__S(1645, __c51, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          displayInterval: S.optional(__S(1636, __c51, 4)),
-        }),
-      ).annotate({ identifier: "ModuleViewConstraints" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          image: S.optional(__S(1640, __c51, 8)),
-          sortIndex: S.optional(S.Number),
-          viewConstraints: S.optional(__S(1647, __c51, 15)),
-          uri: S.optional(S.String),
-          header: S.optional(__S(1634, __c51, 2)),
-          body: S.optional(__S(1634, __c51, 2)),
-        }),
-      ).annotate({ identifier: "ValueAddedModuleData" });
-    case 17:
-      return S.Array(__S(1648, __c51, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          latitude: S.optional(S.Number),
-          longitude: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "MerchantLocation" });
-    case 19:
-      return S.Array(__S(1650, __c51, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          mainImage: S.optional(__S(1640, __c51, 8)),
-        }),
-      ).annotate({ identifier: "ImageModuleData" });
-    case 21:
-      return S.Array(__S(1652, __c51, 20));
-    case 22:
-      return S.Array(__S(1641, __c51, 9));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          uris: S.optional(__S(1654, __c51, 22)),
-        }),
-      ).annotate({ identifier: "LinksModuleData" });
+      return S.Array(S.String);
   }
 }
 function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          date: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DateTime" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          start: S.optional(__S(1664, __c52, 0)),
+          end: S.optional(__S(1664, __c52, 0)),
+        }),
+      ).annotate({ identifier: "TimeInterval" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
+          kind: S.optional(S.String),
+          language: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TranslatedString" });
+    case 3:
+      return S.Array(__S(1666, __c52, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          translatedValues: S.optional(__S(1667, __c52, 3)),
+          defaultValue: S.optional(__S(1666, __c52, 2)),
+        }),
+      ).annotate({ identifier: "LocalizedString" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          messageType: S.optional(S.String),
+          displayInterval: S.optional(__S(1665, __c52, 1)),
+          header: S.optional(S.String),
+          localizedBody: S.optional(__S(1668, __c52, 4)),
+          id: S.optional(S.String),
+          body: S.optional(S.String),
+          kind: S.optional(S.String),
+          localizedHeader: S.optional(__S(1668, __c52, 4)),
+        }),
+      ).annotate({ identifier: "Message" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          displayInterval: S.optional(__S(1665, __c52, 1)),
+        }),
+      ).annotate({ identifier: "ModuleViewConstraints" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          localizedDescription: S.optional(__S(1668, __c52, 4)),
+          uri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ImageUri" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          privateImageId: S.optional(S.String),
+          contentDescription: S.optional(__S(1668, __c52, 4)),
+          sourceUri: S.optional(__S(1671, __c52, 7)),
+        }),
+      ).annotate({ identifier: "Image" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          viewConstraints: S.optional(__S(1670, __c52, 6)),
+          sortIndex: S.optional(S.Number),
+          image: S.optional(__S(1672, __c52, 8)),
+          header: S.optional(__S(1668, __c52, 4)),
+          body: S.optional(__S(1668, __c52, 4)),
+          uri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ValueAddedModuleData" });
+    case 10:
+      return S.Array(__S(1673, __c52, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+          kind: S.optional(S.String),
+          localizedDescription: S.optional(__S(1668, __c52, 4)),
+          description: S.optional(S.String),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Uri" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          targetUri: S.optional(__S(1675, __c52, 11)),
+          packageName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppLinkDataAppLinkInfoAppTarget" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(__S(1668, __c52, 4)),
+          appLogoImage: S.optional(__S(1672, __c52, 8)),
+          title: S.optional(__S(1668, __c52, 4)),
+          appTarget: S.optional(__S(1676, __c52, 12)),
+        }),
+      ).annotate({ identifier: "AppLinkDataAppLinkInfo" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          displayText: S.optional(__S(1668, __c52, 4)),
+          androidAppLinkInfo: S.optional(__S(1677, __c52, 13)),
+          iosAppLinkInfo: S.optional(__S(1677, __c52, 13)),
+          webAppLinkInfo: S.optional(__S(1677, __c52, 13)),
+        }),
+      ).annotate({ identifier: "AppLinkData" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          localizedBody: S.optional(__S(1668, __c52, 4)),
+          id: S.optional(S.String),
+          header: S.optional(S.String),
+          body: S.optional(S.String),
+          localizedHeader: S.optional(__S(1668, __c52, 4)),
+        }),
+      ).annotate({ identifier: "TextModuleData" });
+    case 16:
+      return S.Array(__S(1679, __c52, 15));
+    case 17:
+      return S.Array(__S(1669, __c52, 5));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          mainImage: S.optional(__S(1672, __c52, 8)),
+        }),
+      ).annotate({ identifier: "ImageModuleData" });
+    case 19:
+      return S.Array(__S(1682, __c52, 18));
+    case 20:
+      return S.Array(__S(1675, __c52, 11));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          uris: S.optional(__S(1684, __c52, 20)),
+        }),
+      ).annotate({ identifier: "LinksModuleData" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          latitude: S.optional(S.Number),
+          longitude: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "MerchantLocation" });
+    case 23:
+      return S.Array(__S(1686, __c52, 22));
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(4226, __c132, 2),
+          __S(4258, __c133, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7332,7 +7423,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "InsertGenericobjectRequest" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7351,12 +7442,12 @@ function __c53(j: number): any {
       ).annotate({ identifier: "InsertGiftcardclassRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(192, __c6, 0),
+          __S(224, __c7, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7370,12 +7461,12 @@ function __c54(j: number): any {
       ).annotate({ identifier: "InsertGiftcardobjectRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(964, __c30, 4),
+          __S(996, __c31, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7389,12 +7480,12 @@ function __c55(j: number): any {
       ).annotate({ identifier: "InsertIssuerRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1824, __c57, 0),
+          __S(1856, __c58, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7409,32 +7500,32 @@ function __c56(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          flightClasses: S.optional(__S(1920, __c60, 0)),
-          giftCardObjects: S.optional(__S(2080, __c65, 0)),
-          transitClasses: S.optional(__S(2240, __c70, 0)),
-          transitObjects: S.optional(__S(2272, __c71, 0)),
-          eventTicketObjects: S.optional(__S(1888, __c59, 0)),
-          offerObjects: S.optional(__S(2208, __c69, 0)),
-          giftCardClasses: S.optional(__S(2048, __c64, 0)),
-          loyaltyClasses: S.optional(__S(2112, __c66, 0)),
-          flightObjects: S.optional(__S(1952, __c61, 0)),
-          loyaltyObjects: S.optional(__S(2144, __c67, 0)),
-          offerClasses: S.optional(__S(2176, __c68, 0)),
-          eventTicketClasses: S.optional(__S(1856, __c58, 0)),
-          genericClasses: S.optional(__S(1984, __c62, 0)),
-          genericObjects: S.optional(__S(2016, __c63, 0)),
+          transitClasses: S.optional(__S(2272, __c71, 0)),
+          loyaltyObjects: S.optional(__S(2176, __c68, 0)),
+          transitObjects: S.optional(__S(2304, __c72, 0)),
+          giftCardClasses: S.optional(__S(2080, __c65, 0)),
+          flightClasses: S.optional(__S(1952, __c61, 0)),
+          eventTicketClasses: S.optional(__S(1888, __c59, 0)),
+          eventTicketObjects: S.optional(__S(1920, __c60, 0)),
+          loyaltyClasses: S.optional(__S(2144, __c67, 0)),
+          flightObjects: S.optional(__S(1984, __c62, 0)),
+          giftCardObjects: S.optional(__S(2112, __c66, 0)),
+          offerClasses: S.optional(__S(2208, __c69, 0)),
+          genericClasses: S.optional(__S(2016, __c63, 0)),
+          genericObjects: S.optional(__S(2048, __c64, 0)),
+          offerObjects: S.optional(__S(2240, __c70, 0)),
         }),
       ).annotate({ identifier: "Resources" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(1793, __c56, 1)),
           saveUri: S.optional(S.String),
+          resources: S.optional(__S(1825, __c57, 1)),
         }),
       ).annotate({ identifier: "JwtInsertResponse" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7444,96 +7535,96 @@ function __c57(j: number): any {
       ).annotate({ identifier: "JwtResource" });
   }
 }
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1442, __c45, 2));
-  }
-}
 function __c59(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2530, __c79, 2));
+      return S.Array(__S(1474, __c46, 2));
   }
 }
 function __c60(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3012, __c94, 4));
+      return S.Array(__S(2562, __c80, 2));
   }
 }
 function __c61(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3427, __c107, 3));
+      return S.Array(__S(3044, __c95, 4));
   }
 }
 function __c62(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3808, __c119, 0));
+      return S.Array(__S(3459, __c108, 3));
   }
 }
 function __c63(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4226, __c132, 2));
+      return S.Array(__S(3840, __c120, 0));
   }
 }
 function __c64(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(32, __c1, 0));
+      return S.Array(__S(4258, __c133, 2));
   }
 }
 function __c65(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(192, __c6, 0));
+      return S.Array(__S(32, __c1, 0));
   }
 }
 function __c66(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(259, __c8, 3));
+      return S.Array(__S(224, __c7, 0));
   }
 }
 function __c67(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(322, __c10, 2));
+      return S.Array(__S(291, __c9, 3));
   }
 }
 function __c68(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(384, __c12, 0));
+      return S.Array(__S(354, __c11, 2));
   }
 }
 function __c69(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(448, __c14, 0));
+      return S.Array(__S(416, __c13, 0));
   }
 }
 function __c70(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(513, __c16, 1));
+      return S.Array(__S(480, __c15, 0));
   }
 }
 function __c71(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(585, __c18, 9));
+      return S.Array(__S(545, __c17, 1));
   }
 }
 function __c72(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(617, __c19, 9));
+  }
+}
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(259, __c8, 3),
+          __S(291, __c9, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7547,12 +7638,12 @@ function __c72(j: number): any {
       ).annotate({ identifier: "InsertLoyaltyclassRequest" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(322, __c10, 2),
+          __S(354, __c11, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7566,12 +7657,12 @@ function __c73(j: number): any {
       ).annotate({ identifier: "InsertLoyaltyobjectRequest" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(384, __c12, 0),
+          __S(416, __c13, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7585,12 +7676,12 @@ function __c74(j: number): any {
       ).annotate({ identifier: "InsertOfferclassRequest" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(448, __c14, 0),
+          __S(480, __c15, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7604,7 +7695,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "InsertOfferobjectRequest" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7615,27 +7706,27 @@ function __c76(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String),
           url: S.optional(S.String),
-          signUpInfo: S.optional(__S(2432, __c76, 0)),
+          signUpInfo: S.optional(__S(2464, __c77, 0)),
+          action: S.optional(S.String),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "IssuerToUserInfo" });
     case 2:
-      return S.Array(__S(2433, __c76, 1));
+      return S.Array(__S(2465, __c77, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
           merchantId: S.optional(S.String),
+          infos: S.optional(__S(2466, __c77, 2)),
           id: S.optional(S.String),
-          infos: S.optional(__S(2434, __c76, 2)),
         }),
       ).annotate({ identifier: "SmartTap" });
     case 4:
       return S.suspend(() =>
         S.Extend(
-          __S(2435, __c76, 3),
+          __S(2467, __c77, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7649,12 +7740,12 @@ function __c76(j: number): any {
       ).annotate({ identifier: "InsertSmarttapRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1568, __c49, 0),
+          __S(1600, __c50, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -7670,12 +7761,12 @@ function __c77(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(__S(2530, __c79, 2)),
+          resource: S.optional(__S(2562, __c80, 2)),
         }),
       ).annotate({ identifier: "EventTicketObjectAddMessageResponse" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7687,152 +7778,152 @@ function __c78(j: number): any {
       ).annotate({ identifier: "Money" });
   }
 }
-function __c79(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.String),
-          confirmationCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EventReservationInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.String),
-          gate: S.optional(__S(1634, __c51, 2)),
-          row: S.optional(__S(1634, __c51, 2)),
-          seat: S.optional(__S(1634, __c51, 2)),
-          section: S.optional(__S(1634, __c51, 2)),
-        }),
-      ).annotate({ identifier: "EventSeat" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          groupingInfo: S.optional(__S(2592, __c81, 0)),
-          smartTapRedemptionValue: S.optional(S.String),
-          reservationInfo: S.optional(__S(2528, __c79, 0)),
-          ticketType: S.optional(__S(1634, __c51, 2)),
-          hasLinkedDevice: S.optional(S.Boolean),
-          faceValue: S.optional(__S(2496, __c78, 0)),
-          textModulesData: S.optional(__S(1646, __c51, 14)),
-          validTimeInterval: S.optional(__S(1636, __c51, 4)),
-          saveRestrictions: S.optional(__S(2593, __c81, 1)),
-          classId: S.optional(S.String),
-          seatInfo: S.optional(__S(2529, __c79, 1)),
-          ticketNumber: S.optional(S.String),
-          id: S.optional(S.String),
-          barcode: S.optional(__S(2594, __c81, 2)),
-          heroImage: S.optional(__S(1640, __c51, 8)),
-          ticketHolderName: S.optional(S.String),
-          linkedObjectIds: S.optional(__S(1600, __c50, 0)),
-          locations: S.optional(__S(1479, __c46, 7)),
-          kind: S.optional(S.String),
-          merchantLocations: S.optional(__S(1651, __c51, 19)),
-          state: S.optional(S.String),
-          classReference: S.optional(__S(1442, __c45, 2)),
-          rotatingBarcode: S.optional(__S(2599, __c81, 7)),
-          notifyPreference: S.optional(S.String),
-          hasUsers: S.optional(S.Boolean),
-          passConstraints: S.optional(__S(2600, __c81, 8)),
-          infoModuleData: S.optional(__S(1477, __c46, 5)),
-          disableExpirationNotification: S.optional(S.Boolean),
-          imageModulesData: S.optional(__S(1653, __c51, 21)),
-          valueAddedModuleData: S.optional(__S(1649, __c51, 17)),
-          hexBackgroundColor: S.optional(S.String),
-          appLinkData: S.optional(__S(1644, __c51, 12)),
-          linksModuleData: S.optional(__S(1655, __c51, 23)),
-          linkedOfferIds: S.optional(__S(1600, __c50, 0)),
-          version: S.optional(S.String),
-          messages: S.optional(__S(1638, __c51, 6)),
-        }),
-      ).annotate({ identifier: "EventTicketObject" });
-  }
-}
 function __c80(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          gate: S.optional(__S(1668, __c52, 4)),
+          kind: S.optional(S.String),
+          section: S.optional(__S(1668, __c52, 4)),
+          seat: S.optional(__S(1668, __c52, 4)),
+          row: S.optional(__S(1668, __c52, 4)),
+        }),
+      ).annotate({ identifier: "EventSeat" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          confirmationCode: S.optional(S.String),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EventReservationInfo" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          linksModuleData: S.optional(__S(1685, __c52, 21)),
+          infoModuleData: S.optional(__S(1511, __c47, 7)),
+          version: S.optional(S.String),
+          classReference: S.optional(__S(1474, __c46, 2)),
+          saveRestrictions: S.optional(__S(2624, __c82, 0)),
+          hasLinkedDevice: S.optional(S.Boolean),
+          heroImage: S.optional(__S(1672, __c52, 8)),
+          state: S.optional(S.String),
+          kind: S.optional(S.String),
+          messages: S.optional(__S(1681, __c52, 17)),
+          id: S.optional(S.String),
+          notifyPreference: S.optional(S.String),
+          hexBackgroundColor: S.optional(S.String),
+          ticketNumber: S.optional(S.String),
+          ticketHolderName: S.optional(S.String),
+          imageModulesData: S.optional(__S(1683, __c52, 19)),
+          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          passConstraints: S.optional(__S(2625, __c82, 1)),
+          groupingInfo: S.optional(__S(2626, __c82, 2)),
+          merchantLocations: S.optional(__S(1687, __c52, 23)),
+          textModulesData: S.optional(__S(1680, __c52, 16)),
+          appLinkData: S.optional(__S(1678, __c52, 14)),
+          linkedOfferIds: S.optional(__S(1632, __c51, 0)),
+          faceValue: S.optional(__S(2528, __c79, 0)),
+          smartTapRedemptionValue: S.optional(S.String),
+          linkedObjectIds: S.optional(__S(1632, __c51, 0)),
+          barcode: S.optional(__S(2627, __c82, 3)),
+          locations: S.optional(__S(1505, __c47, 1)),
+          seatInfo: S.optional(__S(2560, __c80, 0)),
+          hasUsers: S.optional(S.Boolean),
+          ticketType: S.optional(__S(1668, __c52, 4)),
+          validTimeInterval: S.optional(__S(1665, __c52, 1)),
+          reservationInfo: S.optional(__S(2561, __c80, 1)),
+          rotatingBarcode: S.optional(__S(2632, __c82, 8)),
+          classId: S.optional(S.String),
+          disableExpirationNotification: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "EventTicketObject" });
   }
 }
 function __c81(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          groupingId: S.optional(S.String),
-          sortIndex: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GroupingInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          restrictToEmailSha256: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SaveRestrictions" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          alternateText: S.optional(S.String),
-          kind: S.optional(S.String),
-          renderEncoding: S.optional(S.String),
-          value: S.optional(S.String),
-          showCodeText: S.optional(__S(1634, __c51, 2)),
-        }),
-      ).annotate({ identifier: "Barcode" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(1600, __c50, 0)),
-          periodMillis: S.optional(S.String),
-          startDateTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RotatingBarcodeValues" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          valueLength: S.optional(S.Number),
-          key: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RotatingBarcodeTotpDetailsTotpParameters" });
-    case 5:
-      return S.Array(__S(2596, __c81, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          algorithm: S.optional(S.String),
-          periodMillis: S.optional(S.String),
-          parameters: S.optional(__S(2597, __c81, 5)),
-        }),
-      ).annotate({ identifier: "RotatingBarcodeTotpDetails" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          alternateText: S.optional(S.String),
-          initialRotatingBarcodeValues: S.optional(__S(2595, __c81, 3)),
-          totpDetails: S.optional(__S(2598, __c81, 6)),
-          renderEncoding: S.optional(S.String),
-          type: S.optional(S.String),
-          valuePattern: S.optional(S.String),
-          showCodeText: S.optional(__S(1634, __c51, 2)),
-        }),
-      ).annotate({ identifier: "RotatingBarcode" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          nfcConstraint: S.optional(__S(2560, __c80, 0)),
-          screenshotEligibility: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PassConstraints" });
+      return S.Array(S.String);
   }
 }
 function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          restrictToEmailSha256: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SaveRestrictions" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          screenshotEligibility: S.optional(S.String),
+          nfcConstraint: S.optional(__S(2592, __c81, 0)),
+        }),
+      ).annotate({ identifier: "PassConstraints" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          groupingId: S.optional(S.String),
+          sortIndex: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GroupingInfo" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          showCodeText: S.optional(__S(1668, __c52, 4)),
+          alternateText: S.optional(S.String),
+          type: S.optional(S.String),
+          kind: S.optional(S.String),
+          value: S.optional(S.String),
+          renderEncoding: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Barcode" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          startDateTime: S.optional(S.String),
+          values: S.optional(__S(1632, __c51, 0)),
+          periodMillis: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RotatingBarcodeValues" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          valueLength: S.optional(S.Number),
+          key: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RotatingBarcodeTotpDetailsTotpParameters" });
+    case 6:
+      return S.Array(__S(2629, __c82, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          periodMillis: S.optional(S.String),
+          algorithm: S.optional(S.String),
+          parameters: S.optional(__S(2630, __c82, 6)),
+        }),
+      ).annotate({ identifier: "RotatingBarcodeTotpDetails" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          initialRotatingBarcodeValues: S.optional(__S(2628, __c82, 4)),
+          renderEncoding: S.optional(S.String),
+          showCodeText: S.optional(__S(1668, __c52, 4)),
+          totpDetails: S.optional(__S(2631, __c82, 7)),
+          valuePattern: S.optional(S.String),
+          alternateText: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RotatingBarcode" });
+  }
+}
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(513, __c16, 1),
+          __S(545, __c17, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7846,12 +7937,12 @@ function __c82(j: number): any {
       ).annotate({ identifier: "InsertTransitclassRequest" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(585, __c18, 9),
+          __S(617, __c19, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -7865,15 +7956,15 @@ function __c83(j: number): any {
       ).annotate({ identifier: "InsertTransitobjectRequest" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          issuerId: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
-          issuerId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7885,22 +7976,10 @@ function __c84(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(1856, __c58, 0)),
-          pagination: S.optional(__S(2720, __c85, 0)),
+          pagination: S.optional(__S(2752, __c86, 0)),
+          resources: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "EventTicketClassListResponse" });
-  }
-}
-function __c85(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.String),
-          nextPageToken: S.optional(S.String),
-          resultsPerPage: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Pagination" });
   }
 }
 function __c86(j: number): any {
@@ -7908,9 +7987,21 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
+          kind: S.optional(S.String),
+          resultsPerPage: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Pagination" });
+  }
+}
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
           classId: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7923,21 +8014,21 @@ function __c86(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pagination: S.optional(__S(2720, __c85, 0)),
-          resources: S.optional(__S(1888, __c59, 0)),
+          resources: S.optional(__S(1920, __c60, 0)),
+          pagination: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "EventTicketObjectListResponse" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
-          issuerId: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          issuerId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7949,20 +8040,20 @@ function __c87(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pagination: S.optional(__S(2720, __c85, 0)),
-          resources: S.optional(__S(1920, __c60, 0)),
+          resources: S.optional(__S(1952, __c61, 0)),
+          pagination: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "FlightClassListResponse" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
           classId: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7975,13 +8066,13 @@ function __c88(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(1952, __c61, 0)),
-          pagination: S.optional(__S(2720, __c85, 0)),
+          resources: S.optional(__S(1984, __c62, 0)),
+          pagination: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "FlightObjectListResponse" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8001,21 +8092,21 @@ function __c89(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(1984, __c62, 0)),
-          pagination: S.optional(__S(2720, __c85, 0)),
+          resources: S.optional(__S(2016, __c63, 0)),
+          pagination: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "GenericClassListResponse" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          classId: S.optional(S.String.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
+          classId: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8027,21 +8118,21 @@ function __c90(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pagination: S.optional(__S(2720, __c85, 0)),
-          resources: S.optional(__S(2016, __c63, 0)),
+          pagination: S.optional(__S(2752, __c86, 0)),
+          resources: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "GenericObjectListResponse" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          token: S.optional(S.String.pipe(T.Query())),
           issuerId: S.optional(S.String.pipe(T.Query())),
+          token: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8053,21 +8144,21 @@ function __c91(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pagination: S.optional(__S(2720, __c85, 0)),
-          resources: S.optional(__S(2048, __c64, 0)),
+          pagination: S.optional(__S(2752, __c86, 0)),
+          resources: S.optional(__S(2080, __c65, 0)),
         }),
       ).annotate({ identifier: "GiftCardClassListResponse" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
-          classId: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          classId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8079,18 +8170,18 @@ function __c92(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pagination: S.optional(__S(2720, __c85, 0)),
-          resources: S.optional(__S(2080, __c65, 0)),
+          resources: S.optional(__S(2112, __c66, 0)),
+          pagination: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "GiftCardObjectListResponse" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1568, __c49, 0),
+          __S(1600, __c50, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8106,47 +8197,14 @@ function __c93(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(__S(3012, __c94, 4)),
+          resource: S.optional(__S(3044, __c95, 4)),
         }),
       ).annotate({ identifier: "FlightClassAddMessageResponse" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.String),
-          carrierIcaoCode: S.optional(S.String),
-          airlineLogo: S.optional(__S(1640, __c51, 8)),
-          airlineAllianceLogo: S.optional(__S(1640, __c51, 8)),
-          airlineName: S.optional(__S(1634, __c51, 2)),
-          carrierIataCode: S.optional(S.String),
-          wideAirlineLogo: S.optional(__S(1640, __c51, 8)),
-        }),
-      ).annotate({ identifier: "FlightCarrier" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          carrier: S.optional(__S(3008, __c94, 0)),
-          flightNumber: S.optional(S.String),
-          operatingFlightNumber: S.optional(S.String),
-          flightNumberDisplayOverride: S.optional(S.String),
-          kind: S.optional(S.String),
-          operatingCarrier: S.optional(__S(3008, __c94, 0)),
-        }),
-      ).annotate({ identifier: "FlightHeader" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          gate: S.optional(S.String),
-          kind: S.optional(S.String),
-          airportNameOverride: S.optional(__S(1634, __c51, 2)),
-          terminal: S.optional(S.String),
-          airportIataCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AirportInfo" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
@@ -8154,56 +8212,89 @@ function __c94(j: number): any {
           seatClassPolicy: S.optional(S.String),
         }),
       ).annotate({ identifier: "BoardingAndSeatingPolicy" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          airportIataCode: S.optional(S.String),
+          airportNameOverride: S.optional(__S(1668, __c52, 4)),
+          kind: S.optional(S.String),
+          gate: S.optional(S.String),
+          terminal: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AirportInfo" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          airlineAllianceLogo: S.optional(__S(1672, __c52, 8)),
+          wideAirlineLogo: S.optional(__S(1672, __c52, 8)),
+          kind: S.optional(S.String),
+          airlineLogo: S.optional(__S(1672, __c52, 8)),
+          carrierIataCode: S.optional(S.String),
+          carrierIcaoCode: S.optional(S.String),
+          airlineName: S.optional(__S(1668, __c52, 4)),
+        }),
+      ).annotate({ identifier: "FlightCarrier" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          flightNumberDisplayOverride: S.optional(S.String),
+          operatingCarrier: S.optional(__S(3042, __c95, 2)),
+          carrier: S.optional(__S(3042, __c95, 2)),
+          operatingFlightNumber: S.optional(S.String),
+          flightNumber: S.optional(S.String),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FlightHeader" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          messages: S.optional(__S(1638, __c51, 6)),
-          localScheduledArrivalDateTime: S.optional(S.String),
-          homepageUri: S.optional(__S(1641, __c51, 9)),
-          callbackOptions: S.optional(__S(1504, __c47, 0)),
-          languageOverride: S.optional(S.String),
-          issuerName: S.optional(S.String),
-          textModulesData: S.optional(__S(1646, __c51, 14)),
-          flightHeader: S.optional(__S(3009, __c94, 1)),
-          enableSmartTap: S.optional(S.Boolean),
-          flightStatus: S.optional(S.String),
-          viewUnlockRequirement: S.optional(S.String),
-          appLinkData: S.optional(__S(1644, __c51, 12)),
-          localEstimatedOrActualDepartureDateTime: S.optional(S.String),
-          redemptionIssuers: S.optional(__S(1600, __c50, 0)),
-          valueAddedModuleData: S.optional(__S(1649, __c51, 17)),
-          review: S.optional(__S(1472, __c46, 0)),
-          origin: S.optional(__S(3010, __c94, 2)),
-          infoModuleData: S.optional(__S(1477, __c46, 5)),
-          destination: S.optional(__S(3010, __c94, 2)),
-          classTemplateInfo: S.optional(__S(1552, __c48, 16)),
-          linksModuleData: S.optional(__S(1655, __c51, 23)),
-          kind: S.optional(S.String),
-          localGateClosingDateTime: S.optional(S.String),
-          heroImage: S.optional(__S(1640, __c51, 8)),
-          locations: S.optional(__S(1479, __c46, 7)),
-          merchantLocations: S.optional(__S(1651, __c51, 19)),
-          localBoardingDateTime: S.optional(S.String),
-          id: S.optional(S.String),
-          localScheduledDepartureDateTime: S.optional(S.String),
-          version: S.optional(S.String),
-          hexBackgroundColor: S.optional(S.String),
-          boardingAndSeatingPolicy: S.optional(__S(3011, __c94, 3)),
           reviewStatus: S.optional(S.String),
-          imageModulesData: S.optional(__S(1653, __c51, 21)),
-          countryCode: S.optional(S.String),
-          securityAnimation: S.optional(__S(1553, __c48, 17)),
-          localizedIssuerName: S.optional(__S(1634, __c51, 2)),
+          appLinkData: S.optional(__S(1678, __c52, 14)),
+          localGateClosingDateTime: S.optional(S.String),
+          securityAnimation: S.optional(__S(1585, __c49, 17)),
+          textModulesData: S.optional(__S(1680, __c52, 16)),
+          version: S.optional(S.String),
+          redemptionIssuers: S.optional(__S(1632, __c51, 0)),
+          localScheduledArrivalDateTime: S.optional(S.String),
+          infoModuleData: S.optional(__S(1511, __c47, 7)),
+          localizedIssuerName: S.optional(__S(1668, __c52, 4)),
+          locations: S.optional(__S(1505, __c47, 1)),
+          review: S.optional(__S(1506, __c47, 2)),
+          boardingAndSeatingPolicy: S.optional(__S(3040, __c95, 0)),
           localEstimatedOrActualArrivalDateTime: S.optional(S.String),
+          destination: S.optional(__S(3041, __c95, 1)),
+          flightHeader: S.optional(__S(3043, __c95, 3)),
           notifyPreference: S.optional(S.String),
-          wordMark: S.optional(__S(1640, __c51, 8)),
+          classTemplateInfo: S.optional(__S(1584, __c49, 16)),
+          countryCode: S.optional(S.String),
+          imageModulesData: S.optional(__S(1683, __c52, 19)),
+          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          enableSmartTap: S.optional(S.Boolean),
+          merchantLocations: S.optional(__S(1687, __c52, 23)),
+          flightStatus: S.optional(S.String),
+          id: S.optional(S.String),
           multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
+          linksModuleData: S.optional(__S(1685, __c52, 21)),
+          languageOverride: S.optional(S.String),
+          wordMark: S.optional(__S(1672, __c52, 8)),
+          homepageUri: S.optional(__S(1675, __c52, 11)),
+          localEstimatedOrActualDepartureDateTime: S.optional(S.String),
+          messages: S.optional(__S(1681, __c52, 17)),
+          callbackOptions: S.optional(__S(1536, __c48, 0)),
+          localBoardingDateTime: S.optional(S.String),
+          hexBackgroundColor: S.optional(S.String),
+          heroImage: S.optional(__S(1672, __c52, 8)),
+          localScheduledDepartureDateTime: S.optional(S.String),
+          origin: S.optional(__S(3041, __c95, 1)),
+          issuerName: S.optional(S.String),
+          kind: S.optional(S.String),
+          viewUnlockRequirement: S.optional(S.String),
           allowMultipleUsersPerObject: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "FlightClass" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8218,16 +8309,16 @@ function __c95(j: number): any {
         ),
       ).annotate({ identifier: "ListIssuerRequest" });
     case 1:
-      return S.Array(__S(964, __c30, 4));
+      return S.Array(__S(996, __c31, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(3041, __c95, 1)),
+          resources: S.optional(__S(3073, __c96, 1)),
         }),
       ).annotate({ identifier: "IssuerListResponse" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8247,21 +8338,21 @@ function __c96(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pagination: S.optional(__S(2720, __c85, 0)),
-          resources: S.optional(__S(2112, __c66, 0)),
+          resources: S.optional(__S(2144, __c67, 0)),
+          pagination: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "LoyaltyClassListResponse" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          classId: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
+          classId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8273,21 +8364,21 @@ function __c97(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(2144, __c67, 0)),
-          pagination: S.optional(__S(2720, __c85, 0)),
+          resources: S.optional(__S(2176, __c68, 0)),
+          pagination: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "LoyaltyObjectListResponse" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          issuerId: S.optional(S.String.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
+          issuerId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8299,21 +8390,21 @@ function __c98(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(2176, __c68, 0)),
-          pagination: S.optional(__S(2720, __c85, 0)),
+          pagination: S.optional(__S(2752, __c86, 0)),
+          resources: S.optional(__S(2208, __c69, 0)),
         }),
       ).annotate({ identifier: "OfferClassListResponse" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          classId: S.optional(S.String.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          classId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8325,20 +8416,20 @@ function __c99(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pagination: S.optional(__S(2720, __c85, 0)),
-          resources: S.optional(__S(2208, __c69, 0)),
+          resources: S.optional(__S(2240, __c70, 0)),
+          pagination: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "OfferObjectListResponse" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
           issuerId: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8351,20 +8442,20 @@ function __c100(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(2240, __c70, 0)),
-          pagination: S.optional(__S(2720, __c85, 0)),
+          resources: S.optional(__S(2272, __c71, 0)),
+          pagination: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "TransitClassListResponse" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          classId: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          classId: S.optional(S.String.pipe(T.Query())),
           token: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8377,18 +8468,18 @@ function __c101(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pagination: S.optional(__S(2720, __c85, 0)),
-          resources: S.optional(__S(2272, __c71, 0)),
+          pagination: S.optional(__S(2752, __c86, 0)),
+          resources: S.optional(__S(2304, __c72, 0)),
         }),
       ).annotate({ identifier: "TransitObjectListResponse" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3297, __c103, 1),
+          __S(3329, __c104, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8403,29 +8494,29 @@ function __c102(j: number): any {
       ).annotate({ identifier: "ModifylinkedofferobjectsEventticketobjectRequest" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          removeLinkedOfferObjectIds: S.optional(__S(1600, __c50, 0)),
-          addLinkedOfferObjectIds: S.optional(__S(1600, __c50, 0)),
+          addLinkedOfferObjectIds: S.optional(__S(1632, __c51, 0)),
+          removeLinkedOfferObjectIds: S.optional(__S(1632, __c51, 0)),
         }),
       ).annotate({ identifier: "ModifyLinkedOfferObjects" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          linkedOfferObjectIds: S.optional(__S(3296, __c103, 0)),
+          linkedOfferObjectIds: S.optional(__S(3328, __c104, 0)),
         }),
       ).annotate({ identifier: "ModifyLinkedOfferObjectsRequest" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3297, __c103, 1),
+          __S(3329, __c104, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8440,12 +8531,12 @@ function __c104(j: number): any {
       ).annotate({ identifier: "ModifylinkedofferobjectsLoyaltyobjectRequest" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1442, __c45, 2),
+          __S(1474, __c46, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8460,12 +8551,12 @@ function __c105(j: number): any {
       ).annotate({ identifier: "PatchEventticketclassRequest" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1568, __c49, 0),
+          __S(1600, __c50, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8481,90 +8572,90 @@ function __c106(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(__S(3427, __c107, 3)),
+          resource: S.optional(__S(3459, __c108, 3)),
         }),
       ).annotate({ identifier: "FlightObjectAddMessageResponse" });
-  }
-}
-function __c107(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          frequentFlyerNumber: S.optional(S.String),
-          kind: S.optional(S.String),
-          frequentFlyerProgramName: S.optional(__S(1634, __c51, 2)),
-        }),
-      ).annotate({ identifier: "FrequentFlyerInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          frequentFlyerInfo: S.optional(__S(3424, __c107, 0)),
-          kind: S.optional(S.String),
-          eticketNumber: S.optional(S.String),
-          confirmationCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ReservationInfo" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          boardingPrivilegeImage: S.optional(__S(1640, __c51, 8)),
-          boardingGroup: S.optional(S.String),
-          seatAssignment: S.optional(__S(1634, __c51, 2)),
-          boardingPosition: S.optional(S.String),
-          seatClass: S.optional(S.String),
-          seatNumber: S.optional(S.String),
-          boardingDoor: S.optional(S.String),
-          kind: S.optional(S.String),
-          sequenceNumber: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BoardingAndSeatingInfo" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          reservationInfo: S.optional(__S(3425, __c107, 1)),
-          saveRestrictions: S.optional(__S(2593, __c81, 1)),
-          locations: S.optional(__S(1479, __c46, 7)),
-          heroImage: S.optional(__S(1640, __c51, 8)),
-          state: S.optional(S.String),
-          infoModuleData: S.optional(__S(1477, __c46, 5)),
-          hasLinkedDevice: S.optional(S.Boolean),
-          groupingInfo: S.optional(__S(2592, __c81, 0)),
-          id: S.optional(S.String),
-          textModulesData: S.optional(__S(1646, __c51, 14)),
-          kind: S.optional(S.String),
-          classReference: S.optional(__S(3012, __c94, 4)),
-          merchantLocations: S.optional(__S(1651, __c51, 19)),
-          version: S.optional(S.String),
-          validTimeInterval: S.optional(__S(1636, __c51, 4)),
-          hasUsers: S.optional(S.Boolean),
-          imageModulesData: S.optional(__S(1653, __c51, 21)),
-          notifyPreference: S.optional(S.String),
-          linkedObjectIds: S.optional(__S(1600, __c50, 0)),
-          securityProgramLogo: S.optional(__S(1640, __c51, 8)),
-          appLinkData: S.optional(__S(1644, __c51, 12)),
-          boardingAndSeatingInfo: S.optional(__S(3426, __c107, 2)),
-          messages: S.optional(__S(1638, __c51, 6)),
-          smartTapRedemptionValue: S.optional(S.String),
-          passConstraints: S.optional(__S(2600, __c81, 8)),
-          disableExpirationNotification: S.optional(S.Boolean),
-          rotatingBarcode: S.optional(__S(2599, __c81, 7)),
-          valueAddedModuleData: S.optional(__S(1649, __c51, 17)),
-          hexBackgroundColor: S.optional(S.String),
-          linksModuleData: S.optional(__S(1655, __c51, 23)),
-          passengerName: S.optional(S.String),
-          classId: S.optional(S.String),
-          barcode: S.optional(__S(2594, __c81, 2)),
-        }),
-      ).annotate({ identifier: "FlightObject" });
   }
 }
 function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          frequentFlyerProgramName: S.optional(__S(1668, __c52, 4)),
+          frequentFlyerNumber: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FrequentFlyerInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          frequentFlyerInfo: S.optional(__S(3456, __c108, 0)),
+          kind: S.optional(S.String),
+          confirmationCode: S.optional(S.String),
+          eticketNumber: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ReservationInfo" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          boardingPrivilegeImage: S.optional(__S(1672, __c52, 8)),
+          seatClass: S.optional(S.String),
+          boardingGroup: S.optional(S.String),
+          kind: S.optional(S.String),
+          sequenceNumber: S.optional(S.String),
+          boardingDoor: S.optional(S.String),
+          boardingPosition: S.optional(S.String),
+          seatNumber: S.optional(S.String),
+          seatAssignment: S.optional(__S(1668, __c52, 4)),
+        }),
+      ).annotate({ identifier: "BoardingAndSeatingInfo" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          rotatingBarcode: S.optional(__S(2632, __c82, 8)),
+          infoModuleData: S.optional(__S(1511, __c47, 7)),
+          locations: S.optional(__S(1505, __c47, 1)),
+          reservationInfo: S.optional(__S(3457, __c108, 1)),
+          boardingAndSeatingInfo: S.optional(__S(3458, __c108, 2)),
+          classReference: S.optional(__S(3044, __c95, 4)),
+          version: S.optional(S.String),
+          smartTapRedemptionValue: S.optional(S.String),
+          linkedObjectIds: S.optional(__S(1632, __c51, 0)),
+          state: S.optional(S.String),
+          groupingInfo: S.optional(__S(2626, __c82, 2)),
+          appLinkData: S.optional(__S(1678, __c52, 14)),
+          textModulesData: S.optional(__S(1680, __c52, 16)),
+          messages: S.optional(__S(1681, __c52, 17)),
+          validTimeInterval: S.optional(__S(1665, __c52, 1)),
+          barcode: S.optional(__S(2627, __c82, 3)),
+          passengerName: S.optional(S.String),
+          hexBackgroundColor: S.optional(S.String),
+          saveRestrictions: S.optional(__S(2624, __c82, 0)),
+          kind: S.optional(S.String),
+          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          passConstraints: S.optional(__S(2625, __c82, 1)),
+          disableExpirationNotification: S.optional(S.Boolean),
+          heroImage: S.optional(__S(1672, __c52, 8)),
+          securityProgramLogo: S.optional(__S(1672, __c52, 8)),
+          imageModulesData: S.optional(__S(1683, __c52, 19)),
+          classId: S.optional(S.String),
+          merchantLocations: S.optional(__S(1687, __c52, 23)),
+          notifyPreference: S.optional(S.String),
+          hasLinkedDevice: S.optional(S.Boolean),
+          hasUsers: S.optional(S.Boolean),
+          linksModuleData: S.optional(__S(1685, __c52, 21)),
+        }),
+      ).annotate({ identifier: "FlightObject" });
+  }
+}
+function __c109(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(2530, __c79, 2),
+          __S(2562, __c80, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8579,12 +8670,12 @@ function __c108(j: number): any {
       ).annotate({ identifier: "PatchEventticketobjectRequest" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3012, __c94, 4),
+          __S(3044, __c95, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8599,12 +8690,12 @@ function __c109(j: number): any {
       ).annotate({ identifier: "PatchFlightclassRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3427, __c107, 3),
+          __S(3459, __c108, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8619,12 +8710,12 @@ function __c110(j: number): any {
       ).annotate({ identifier: "PatchFlightobjectRequest" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3808, __c119, 0),
+          __S(3840, __c120, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8639,12 +8730,12 @@ function __c111(j: number): any {
       ).annotate({ identifier: "PatchGenericclassRequest" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4226, __c132, 2),
+          __S(4258, __c133, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8659,7 +8750,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "PatchGenericobjectRequest" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8679,12 +8770,12 @@ function __c113(j: number): any {
       ).annotate({ identifier: "PatchGiftcardclassRequest" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(192, __c6, 0),
+          __S(224, __c7, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8699,12 +8790,12 @@ function __c114(j: number): any {
       ).annotate({ identifier: "PatchGiftcardobjectRequest" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(964, __c30, 4),
+          __S(996, __c31, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8719,12 +8810,12 @@ function __c115(j: number): any {
       ).annotate({ identifier: "PatchIssuerRequest" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(259, __c8, 3),
+          __S(291, __c9, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8739,12 +8830,12 @@ function __c116(j: number): any {
       ).annotate({ identifier: "PatchLoyaltyclassRequest" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(322, __c10, 2),
+          __S(354, __c11, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8759,12 +8850,12 @@ function __c117(j: number): any {
       ).annotate({ identifier: "PatchLoyaltyobjectRequest" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1568, __c49, 0),
+          __S(1600, __c50, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8780,41 +8871,41 @@ function __c118(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(__S(3808, __c119, 0)),
+          resource: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({ identifier: "GenericClassAddMessageResponse" });
-  }
-}
-function __c119(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          classTemplateInfo: S.optional(__S(1552, __c48, 16)),
-          viewUnlockRequirement: S.optional(S.String),
-          valueAddedModuleData: S.optional(__S(1649, __c51, 17)),
-          merchantLocations: S.optional(__S(1651, __c51, 19)),
-          multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
-          redemptionIssuers: S.optional(__S(1600, __c50, 0)),
-          linksModuleData: S.optional(__S(1655, __c51, 23)),
-          callbackOptions: S.optional(__S(1504, __c47, 0)),
-          appLinkData: S.optional(__S(1644, __c51, 12)),
-          securityAnimation: S.optional(__S(1553, __c48, 17)),
-          messages: S.optional(__S(1638, __c51, 6)),
-          textModulesData: S.optional(__S(1646, __c51, 14)),
-          imageModulesData: S.optional(__S(1653, __c51, 21)),
-          enableSmartTap: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GenericClass" });
   }
 }
 function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          viewUnlockRequirement: S.optional(S.String),
+          classTemplateInfo: S.optional(__S(1584, __c49, 16)),
+          multipleDevicesAndHoldersAllowedStatus: S.optional(S.String),
+          textModulesData: S.optional(__S(1680, __c52, 16)),
+          linksModuleData: S.optional(__S(1685, __c52, 21)),
+          id: S.optional(S.String),
+          enableSmartTap: S.optional(S.Boolean),
+          messages: S.optional(__S(1681, __c52, 17)),
+          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          appLinkData: S.optional(__S(1678, __c52, 14)),
+          callbackOptions: S.optional(__S(1536, __c48, 0)),
+          merchantLocations: S.optional(__S(1687, __c52, 23)),
+          securityAnimation: S.optional(__S(1585, __c49, 17)),
+          imageModulesData: S.optional(__S(1683, __c52, 19)),
+          redemptionIssuers: S.optional(__S(1632, __c51, 0)),
+        }),
+      ).annotate({ identifier: "GenericClass" });
+  }
+}
+function __c121(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(384, __c12, 0),
+          __S(416, __c13, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8829,12 +8920,12 @@ function __c120(j: number): any {
       ).annotate({ identifier: "PatchOfferclassRequest" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(448, __c14, 0),
+          __S(480, __c15, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8849,12 +8940,12 @@ function __c121(j: number): any {
       ).annotate({ identifier: "PatchOfferobjectRequest" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(513, __c16, 1),
+          __S(545, __c17, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8869,12 +8960,12 @@ function __c122(j: number): any {
       ).annotate({ identifier: "PatchTransitclassRequest" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(585, __c18, 9),
+          __S(617, __c19, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8889,20 +8980,76 @@ function __c123(j: number): any {
       ).annotate({ identifier: "PatchTransitobjectRequest" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateUri: S.optional(S.String),
+          fields: S.optional(S.String.pipe(T.Query())),
+          "endDate.day": S.optional(S.Number.pipe(T.Query())),
+          issuerId: S.String.pipe(T.Label()),
+          "startDate.day": S.optional(S.Number.pipe(T.Query())),
+          "endDate.year": S.optional(S.Number.pipe(T.Query())),
+          "endDate.month": S.optional(S.Number.pipe(T.Query())),
+          "startDate.month": S.optional(S.Number.pipe(T.Query())),
+          "startDate.year": S.optional(S.Number.pipe(T.Query())),
+          classId: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "walletobjects/v1/analytics/{issuerId}",
+            baseUrl: "https://walletobjects.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "QueryAnalyticsAnalyticsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          day: S.optional(S.Number),
+          month: S.optional(S.Number),
+          year: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Walletobjects_Date" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          passViewsCount: S.optional(S.String),
+          passesSavedCount: S.optional(S.String),
+          objectsCreatedCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Metric" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          endDate: S.optional(__S(4001, __c125, 1)),
+          metric: S.optional(__S(4002, __c125, 2)),
+          startDate: S.optional(__S(4001, __c125, 1)),
+        }),
+      ).annotate({ identifier: "DatedMetric" });
+    case 4:
+      return S.Array(__S(4003, __c125, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          metrics: S.optional(__S(4004, __c125, 4)),
+        }),
+      ).annotate({ identifier: "QueryAnalyticsResponse" });
+  }
+}
+function __c126(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           updatedPassJwtSignature: S.optional(S.String),
           externalPassId: S.optional(S.String),
+          updateUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetPassUpdateNoticeRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3968, __c124, 0),
+          __S(4032, __c126, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8916,18 +9063,18 @@ function __c124(j: number): any {
       ).annotate({ identifier: "SetPassUpdateNoticeWalletobjectsV1PrivateContentRequest" });
   }
 }
-function __c125(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "SetPassUpdateNoticeResponse" });
   }
 }
-function __c126(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1442, __c45, 2),
+          __S(1474, __c46, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8942,12 +9089,12 @@ function __c126(j: number): any {
       ).annotate({ identifier: "UpdateEventticketclassRequest" });
   }
 }
-function __c127(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2530, __c79, 2),
+          __S(2562, __c80, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8962,12 +9109,12 @@ function __c127(j: number): any {
       ).annotate({ identifier: "UpdateEventticketobjectRequest" });
   }
 }
-function __c128(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3012, __c94, 4),
+          __S(3044, __c95, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -8982,12 +9129,12 @@ function __c128(j: number): any {
       ).annotate({ identifier: "UpdateFlightclassRequest" });
   }
 }
-function __c129(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3427, __c107, 3),
+          __S(3459, __c108, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -9002,32 +9149,12 @@ function __c129(j: number): any {
       ).annotate({ identifier: "UpdateFlightobjectRequest" });
   }
 }
-function __c130(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3808, __c119, 0),
-          S.Struct({
-            fields: S.optional(S.String.pipe(T.Query())),
-            resourceId: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "walletobjects/v1/genericClass/{resourceId}",
-            baseUrl: "https://walletobjects.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "UpdateGenericclassRequest" });
-  }
-}
-function __c131(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1568, __c49, 0),
+          __S(1600, __c50, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -9043,12 +9170,12 @@ function __c131(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(__S(4226, __c132, 2)),
+          resource: S.optional(__S(4258, __c133, 2)),
         }),
       ).annotate({ identifier: "GenericObjectAddMessageResponse" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9059,51 +9186,71 @@ function __c132(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          upcomingNotification: S.optional(__S(4224, __c132, 0)),
-          expiryNotification: S.optional(__S(4224, __c132, 0)),
+          upcomingNotification: S.optional(__S(4256, __c133, 0)),
+          expiryNotification: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "Notifications" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          messages: S.optional(__S(1638, __c51, 6)),
-          validTimeInterval: S.optional(__S(1636, __c51, 4)),
-          textModulesData: S.optional(__S(1646, __c51, 14)),
-          state: S.optional(S.String),
-          hasUsers: S.optional(S.Boolean),
-          barcode: S.optional(__S(2594, __c81, 2)),
-          smartTapRedemptionValue: S.optional(S.String),
-          heroImage: S.optional(__S(1640, __c51, 8)),
-          valueAddedModuleData: S.optional(__S(1649, __c51, 17)),
-          classId: S.optional(S.String),
-          imageModulesData: S.optional(__S(1653, __c51, 21)),
-          genericType: S.optional(S.String),
+          validTimeInterval: S.optional(__S(1665, __c52, 1)),
+          subheader: S.optional(__S(1668, __c52, 4)),
+          cardTitle: S.optional(__S(1668, __c52, 4)),
           id: S.optional(S.String),
-          notifications: S.optional(__S(4225, __c132, 1)),
-          appLinkData: S.optional(__S(1644, __c51, 12)),
-          linksModuleData: S.optional(__S(1655, __c51, 23)),
-          passConstraints: S.optional(__S(2600, __c81, 8)),
-          rotatingBarcode: S.optional(__S(2599, __c81, 7)),
-          groupingInfo: S.optional(__S(2592, __c81, 0)),
+          hasUsers: S.optional(S.Boolean),
+          linksModuleData: S.optional(__S(1685, __c52, 21)),
+          state: S.optional(S.String),
+          header: S.optional(__S(1668, __c52, 4)),
+          genericType: S.optional(S.String),
+          appLinkData: S.optional(__S(1678, __c52, 14)),
+          wideLogo: S.optional(__S(1672, __c52, 8)),
+          passConstraints: S.optional(__S(2625, __c82, 1)),
+          notifications: S.optional(__S(4257, __c133, 1)),
+          heroImage: S.optional(__S(1672, __c52, 8)),
+          valueAddedModuleData: S.optional(__S(1674, __c52, 10)),
+          imageModulesData: S.optional(__S(1683, __c52, 19)),
+          barcode: S.optional(__S(2627, __c82, 3)),
+          logo: S.optional(__S(1672, __c52, 8)),
+          linkedObjectIds: S.optional(__S(1632, __c51, 0)),
+          groupingInfo: S.optional(__S(2626, __c82, 2)),
+          merchantLocations: S.optional(__S(1687, __c52, 23)),
+          messages: S.optional(__S(1681, __c52, 17)),
+          textModulesData: S.optional(__S(1680, __c52, 16)),
+          classId: S.optional(S.String),
+          smartTapRedemptionValue: S.optional(S.String),
           hexBackgroundColor: S.optional(S.String),
-          logo: S.optional(__S(1640, __c51, 8)),
-          subheader: S.optional(__S(1634, __c51, 2)),
-          saveRestrictions: S.optional(__S(2593, __c81, 1)),
-          merchantLocations: S.optional(__S(1651, __c51, 19)),
-          cardTitle: S.optional(__S(1634, __c51, 2)),
-          header: S.optional(__S(1634, __c51, 2)),
-          linkedObjectIds: S.optional(__S(1600, __c50, 0)),
-          wideLogo: S.optional(__S(1640, __c51, 8)),
+          saveRestrictions: S.optional(__S(2624, __c82, 0)),
+          rotatingBarcode: S.optional(__S(2632, __c82, 8)),
         }),
       ).annotate({ identifier: "GenericObject" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4226, __c132, 2),
+          __S(3840, __c120, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            resourceId: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "walletobjects/v1/genericClass/{resourceId}",
+            baseUrl: "https://walletobjects.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateGenericclassRequest" });
+  }
+}
+function __c135(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(4258, __c133, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -9118,7 +9265,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "UpdateGenericobjectRequest" });
   }
 }
-function __c134(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9138,12 +9285,12 @@ function __c134(j: number): any {
       ).annotate({ identifier: "UpdateGiftcardclassRequest" });
   }
 }
-function __c135(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(192, __c6, 0),
+          __S(224, __c7, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -9158,12 +9305,12 @@ function __c135(j: number): any {
       ).annotate({ identifier: "UpdateGiftcardobjectRequest" });
   }
 }
-function __c136(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(964, __c30, 4),
+          __S(996, __c31, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -9178,12 +9325,12 @@ function __c136(j: number): any {
       ).annotate({ identifier: "UpdateIssuerRequest" });
   }
 }
-function __c137(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(259, __c8, 3),
+          __S(291, __c9, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -9198,12 +9345,12 @@ function __c137(j: number): any {
       ).annotate({ identifier: "UpdateLoyaltyclassRequest" });
   }
 }
-function __c138(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(322, __c10, 2),
+          __S(354, __c11, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -9218,12 +9365,12 @@ function __c138(j: number): any {
       ).annotate({ identifier: "UpdateLoyaltyobjectRequest" });
   }
 }
-function __c139(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(384, __c12, 0),
+          __S(416, __c13, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -9238,12 +9385,12 @@ function __c139(j: number): any {
       ).annotate({ identifier: "UpdateOfferclassRequest" });
   }
 }
-function __c140(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(448, __c14, 0),
+          __S(480, __c15, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -9258,12 +9405,12 @@ function __c140(j: number): any {
       ).annotate({ identifier: "UpdateOfferobjectRequest" });
   }
 }
-function __c141(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1154, __c36, 2),
+          __S(1186, __c37, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resourceId: S.String.pipe(T.Label()),
@@ -9276,26 +9423,6 @@ function __c141(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdatePermissionsRequest" });
-  }
-}
-function __c142(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(513, __c16, 1),
-          S.Struct({
-            fields: S.optional(S.String.pipe(T.Query())),
-            resourceId: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "walletobjects/v1/transitClass/{resourceId}",
-            baseUrl: "https://walletobjects.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "UpdateTransitclassRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
