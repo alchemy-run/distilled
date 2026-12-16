@@ -5198,6 +5198,16 @@ export interface PutDispatchNamespaceScriptBindingK2 {
   stream: string;
   type: PutDispatchNamespaceScriptBindingK2Type;
 }
+export type PutDispatchNamespaceScriptBindingOidcTokenAlg = "ES256" | "RS256";
+export type PutDispatchNamespaceScriptBindingOidcTokenType = "oidc_token";
+export interface PutDispatchNamespaceScriptBindingOidcToken {
+  name: string;
+  /** The `aud` of every token the binding issues: 1 to 2048 printable ASCII characters, no whitespace. */
+  audience: string;
+  /** The JWS algorithm that signs the tokens. Defaults to ES256. */
+  alg?: PutDispatchNamespaceScriptBindingOidcTokenAlg | (string & {}) | undefined;
+  type: PutDispatchNamespaceScriptBindingOidcTokenType;
+}
 export type PutDispatchNamespaceScriptBinding =
   | PutDispatchNamespaceScriptBindingAi
   | PutDispatchNamespaceScriptBindingAiSearch
@@ -5237,7 +5247,8 @@ export type PutDispatchNamespaceScriptBinding =
   | PutDispatchNamespaceScriptBindingWorkerLoader
   | PutDispatchNamespaceScriptBindingArtifacts
   | PutDispatchNamespaceScriptBindingStream
-  | PutDispatchNamespaceScriptBindingK2;
+  | PutDispatchNamespaceScriptBindingK2
+  | PutDispatchNamespaceScriptBindingOidcToken;
 export type PutDispatchNamespaceScriptMetadataBindingsList =
   Array<PutDispatchNamespaceScriptBinding>;
 export type ContainerImageMap = { [key: string]: string | undefined };
@@ -8709,6 +8720,7 @@ function __c29(j: number): any {
             ["name", "namespace", "type"],
             ["name", "type"],
             ["name", "stream", "type"],
+            ["name", "audience", "alg", "type"],
           ],
           {
             key: "type",
@@ -8752,6 +8764,7 @@ function __c29(j: number): any {
               "artifacts",
               "stream",
               "k2",
+              "oidc_token",
             ],
           },
           [
@@ -8780,6 +8793,7 @@ function __c29(j: number): any {
             {},
             {},
             { props: {} },
+            {},
             {},
             {},
             {},

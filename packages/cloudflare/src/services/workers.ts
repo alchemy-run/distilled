@@ -2983,6 +2983,16 @@ export interface PutScriptBindingK2 {
   stream: string;
   type: PutScriptBindingK2Type;
 }
+export type PutScriptBindingOidcTokenAlg = "ES256" | "RS256";
+export type PutScriptBindingOidcTokenType = "oidc_token";
+export interface PutScriptBindingOidcToken {
+  name: string;
+  /** The `aud` of every token the binding issues: 1 to 2048 printable ASCII characters, no whitespace. */
+  audience: string;
+  /** The JWS algorithm that signs the tokens. Defaults to ES256. */
+  alg?: PutScriptBindingOidcTokenAlg | (string & {}) | undefined;
+  type: PutScriptBindingOidcTokenType;
+}
 export type PutScriptBinding =
   | PutScriptBindingAi
   | PutScriptBindingAiSearch
@@ -3022,7 +3032,8 @@ export type PutScriptBinding =
   | PutScriptBindingWorkerLoader
   | PutScriptBindingArtifacts
   | PutScriptBindingStream
-  | PutScriptBindingK2;
+  | PutScriptBindingK2
+  | PutScriptBindingOidcToken;
 export type PutScriptMetadataBindingsList = Array<PutScriptBinding>;
 export type PutScriptContainer = CreatePreviewDeploymentMetadataContainer;
 export type PutScriptMetadataContainersList = Array<CreatePreviewDeploymentMetadataContainer>;
@@ -19539,6 +19550,7 @@ function __c97(j: number): any {
             ["name", "namespace", "type"],
             ["name", "type"],
             ["name", "stream", "type"],
+            ["name", "audience", "alg", "type"],
           ],
           {
             key: "type",
@@ -19582,6 +19594,7 @@ function __c97(j: number): any {
               "artifacts",
               "stream",
               "k2",
+              "oidc_token",
             ],
           },
           [
@@ -19610,6 +19623,7 @@ function __c97(j: number): any {
             {},
             {},
             { props: {} },
+            {},
             {},
             {},
             {},

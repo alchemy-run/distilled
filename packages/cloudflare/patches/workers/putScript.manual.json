@@ -1,5 +1,5 @@
 {
-  "description": "Hand-authored typed multipart Worker upload metadata. Keep shared metadata shapes manually synchronized with workers_for_platforms/putDispatchNamespaceScript.manual.json. Wire names verified against Cloudflare workers-sdk packages/workers-utils/src/types.ts (AssetConfigMetadata) and packages/deploy-helpers/src/deploy/helpers/create-worker-upload-form.ts: assets.config contains _headers and _redirects strings, and run_worker_first is boolean | string[]. Shapes originally transcribed from distilled v0. The version endpoint reuses these shapes; endpoint support for individual settings may differ. Workers Issues observability.issues.enabled is documented at https://developers.cloudflare.com/workers/observability/issues/ (Wrangler 4.134.0+); omitting it on redeploy disables Issues. Alchemy WorkerIssues.test.ts live tests on 2026-10-05 verified PUT with issues-only observability (without top-level enabled), GET script-settings, combined GET settings, and PATCH false-to-true while preserving logs/traces. Top-level enabled is optional for independent Issues configuration. A service binding carries an optional props object, which the bound entrypoint reads as ctx.props (https://developers.cloudflare.com/workers/runtime-apis/context/#props); Wrangler sends it in packages/deploy-helpers/src/deploy/helpers/create-worker-upload-form.ts. props and a json binding's json are the caller's own JSON, which the Worker reads back unchanged, so both carry an empty keyDictionary and keep their keys instead of being renamed through the Workers fallback dictionary.",
+  "description": "Hand-authored typed multipart Worker upload metadata. Keep shared metadata shapes manually synchronized with workers_for_platforms/putDispatchNamespaceScript.manual.json. Wire names verified against Cloudflare workers-sdk packages/workers-utils/src/types.ts (AssetConfigMetadata) and packages/deploy-helpers/src/deploy/helpers/create-worker-upload-form.ts: assets.config contains _headers and _redirects strings, and run_worker_first is boolean | string[]. Shapes originally transcribed from distilled v0. The version endpoint reuses these shapes; endpoint support for individual settings may differ. Workers Issues observability.issues.enabled is documented at https://developers.cloudflare.com/workers/observability/issues/ (Wrangler 4.134.0+); omitting it on redeploy disables Issues. Alchemy WorkerIssues.test.ts live tests on 2026-10-05 verified PUT with issues-only observability (without top-level enabled), GET script-settings, combined GET settings, and PATCH false-to-true while preserving logs/traces. Top-level enabled is optional for independent Issues configuration. A service binding carries an optional props object, which the bound entrypoint reads as ctx.props (https://developers.cloudflare.com/workers/runtime-apis/context/#props); Wrangler sends it in packages/deploy-helpers/src/deploy/helpers/create-worker-upload-form.ts. props and a json binding's json are the caller's own JSON, which the Worker reads back unchanged, so both carry an empty keyDictionary and keep their keys instead of being renamed through the Workers fallback dictionary. The oidc_token binding (Workers OIDC tokens, open beta) mirrors workers-sdk PR #17088: { type: \"oidc_token\", name, audience, alg? }.",
   "patches": [
     {
       "op": "add",
@@ -1328,6 +1328,76 @@
     },
     {
       "op": "add",
+      "path": "/shapes/com.cloudflare.workers#PutScriptBindingOidcTokenType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "OIDC_TOKEN": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "oidc_token"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#PutScriptBindingOidcTokenAlg",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ES256": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ES256"
+            }
+          },
+          "RS256": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "RS256"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#PutScriptBindingOidcToken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "audience": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The `aud` of every token the binding issues: 1 to 2048 printable ASCII characters, no whitespace."
+            }
+          },
+          "alg": {
+            "target": "com.cloudflare.workers#PutScriptBindingOidcTokenAlg",
+            "traits": {
+              "smithy.api#documentation": "The JWS algorithm that signs the tokens. Defaults to ES256."
+            }
+          },
+          "type": {
+            "target": "com.cloudflare.workers#PutScriptBindingOidcTokenType",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
       "path": "/shapes/com.cloudflare.workers#PutScriptBindingQueueType",
       "value": {
         "type": "enum",
@@ -2286,6 +2356,9 @@
           },
           "case38": {
             "target": "com.cloudflare.workers#PutScriptBindingK2"
+          },
+          "case39": {
+            "target": "com.cloudflare.workers#PutScriptBindingOidcToken"
           }
         }
       }
