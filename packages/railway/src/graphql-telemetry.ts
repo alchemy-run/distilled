@@ -38,6 +38,10 @@ export const TELEMETRY: GraphQLTelemetry = {
     "query.cloudAgentCheckpoint": { id: [{ name: "railway.cloud_agent_checkpoint_id" }] },
     "query.cloudAgentCheckpoints": { environmentId: [{ name: "railway.environment_id" }] },
     "query.cloudAgentConsoleSessions": { cloudAgentId: [{ name: "railway.cloud_agent_id" }] },
+    "query.cloudAgentOutputNames": {
+      cloudAgentId: [{ name: "railway.cloud_agent_id" }],
+      sessionId: [{ name: "railway.session_id" }],
+    },
     "query.cloudAgents": { environmentId: [{ name: "railway.environment_id" }] },
     "query.cloudAgentTask": {
       cloudAgentId: [{ name: "railway.cloud_agent_id" }],
@@ -354,6 +358,10 @@ export const TELEMETRY: GraphQLTelemetry = {
       id: [{ name: "railway.string_id" }],
     },
     "mutation.cloudAgentMarkSeen": {
+      cloudAgentId: [{ name: "railway.cloud_agent_id" }],
+      sessionId: [{ name: "railway.session_id" }],
+    },
+    "mutation.cloudAgentOutputName": {
       cloudAgentId: [{ name: "railway.cloud_agent_id" }],
       sessionId: [{ name: "railway.session_id" }],
     },
