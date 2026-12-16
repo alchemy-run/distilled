@@ -382,6 +382,8 @@ export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0 {
   endpoint: string;
   headers: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0HeadersMap;
   secret?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Type;
 }
 export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1AuthCase0Mode =
@@ -433,6 +435,8 @@ export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1 {
   endpoint: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Endpoint;
   headers: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1HeadersMap;
   secret?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Type;
 }
 export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase2Type = "clickhouse";
@@ -701,6 +705,8 @@ export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0 {
   endpoint: string;
   headers: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0HeadersMap;
   secret?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Type;
 }
 export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1AuthCase0Mode =
@@ -751,6 +757,8 @@ export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1 {
   endpoint: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Endpoint;
   headers: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1HeadersMap;
   secret?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Type;
 }
 export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase2Type = "clickhouse";
