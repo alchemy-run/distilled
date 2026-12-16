@@ -727,7 +727,8 @@ export type AccountRequiredActionAction =
   | "accept_payout_terms"
   | "enable_two_factor_authentication"
   | "respond_to_abuse_report"
-  | "update_external_account";
+  | "update_external_account"
+  | "negative_balance_repayment";
 export type AccountRequiredActionBlockedCapabilitiesList = Array<string>;
 /** required (act now) or pending (under review) */
 export type AccountRequiredActionStatus = "required" | "pending";
@@ -1654,17 +1655,17 @@ export type AccountFeeRegion =
 /** Where the regional rate in effect comes from: `default` is the platform rate, `custom` a rate negotiated for this account, and `inherited` a rate negotiated by the platform this account is connected to. */
 export type AccountFeeRegionalRateSource = "default" | "custom" | "inherited";
 export interface AccountFeeRegionalRate {
-  /** The platform rate for this region before custom or inherited pricing is applied. */
+  /** The platform rate for this region before custom or inherited pricing applies. Components that depend on the payout destination are `null`. */
   default: AccountFeeRate;
-  /** The amount charged per event in effect. `null` when the fee has no fixed component. */
+  /** The amount charged per event in effect. `null` when unavailable or when the payout destination sets the amount. */
   fixed: Money | null;
   /** The highest regional rate the caller may set. `null` when the fee is not adjustable or the caller is not capped. */
   maximum: AccountFeeRate | null;
   /** The lowest regional rate the caller may set, present only when the fee is adjustable. */
   minimum: AccountFeeRate | null;
-  /** The percentage of the transaction in effect, where `2` means 2%. `null` when the fee has no percentage component. */
+  /** The percentage of the transaction in effect, where `2` means 2%. `null` when unavailable or when the payout destination sets the rate. */
   percentage: number | null;
-  /** The regional rate that takes effect when this account's custom rate is cleared, including inherited pricing. */
+  /** The regional rate that takes effect after you clear the custom rate. Components that depend on the payout destination are `null`. */
   reset: AccountFeeRate;
   /** Where the regional rate in effect comes from: `default` is the platform rate, `custom` a rate negotiated for this account, and `inherited` a rate negotiated by the platform this account is connected to. */
   source: AccountFeeRegionalRateSource | null;
@@ -2137,6 +2138,10 @@ export interface GetAccountPreferencesResponse {
   apple_iap_fee_payer: GetAccountPreferencesResponseAppleIapFeePayer;
   /** Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`. */
   cancellation_emails: boolean;
+  /** ID of the account whose card image `card_application_image_url` shows: this account, or its parent when it has no image of its own. Show that account's name and logo beside the image. `null` when the application shows the Whop Card. */
+  card_application_image_account_id: string | null;
+  /** URL of the card image on this account's hosted card application, in place of the Whop Card. Set it with `card_application_image`. An account without its own image shows its parent's, so a platform's image reaches its subaccounts. `null` when the application shows the Whop Card. */
+  card_application_image_url: string | null;
   /** Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `card_present_readiness` on the account for the status on each platform. */
   card_present_enabled: boolean;
   /** The card surcharge a point of sale adds to credit card payments. Debit and prepaid cards never pay it. */
@@ -3832,6 +3837,11 @@ export interface UpdateAccountPreferencesRequestAffiliateProgram {
 }
 /** Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. Set it to `company` to sell at the product's own price and pay the fee from the sale. Set it to `buyer` to add about 43% to the iOS price, so the buyer pays the fee. Requires the `company:update` scope on your API key. */
 export type UpdateAccountPreferencesRequestAppleIapFeePayer = "buyer" | "company";
+/** The card image on the hosted card application of this account and its subaccounts, in place of the Whop Card, replaced as a whole. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file). Use a PNG, JPEG or WebP of at most 5 MB. It is cropped to the card's 330:208 shape, so 1320 × 832 pixels fits best. Pass `null` to remove it, so the account shows its parent's image or the Whop Card. The account needs custom cards turned on by Whop first. Until then, setting an image is refused. Requires the `payout:account:update` scope on your API key. */
+export interface UpdateAccountPreferencesRequestCardApplicationImage {
+  /** The ID of an uploaded file, prefixed `file_`. */
+  id: string;
+}
 /** The card surcharge a point of sale adds to credit card payments, replaced as a whole. You can always turn it off. You can turn it on only when `card_surcharge.maximum_percentage` is not null. Requires the `company:update` scope on your API key. */
 export interface UpdateAccountPreferencesRequestCardSurcharge {
   /** Whether credit card payments with `apply_surcharge` add the surcharge. */
@@ -3975,6 +3985,8 @@ export interface UpdateAccountPreferencesRequest {
   apple_iap_fee_payer?: UpdateAccountPreferencesRequestAppleIapFeePayer | (string & {}) | undefined;
   /** Whether Whop emails members when their membership is canceled or terminated. Set it to `false` to stop these emails while keeping the account's other customer emails. Requires the `company:update` scope on your API key. */
   cancellation_emails?: boolean | undefined;
+  /** The card image on the hosted card application of this account and its subaccounts, in place of the Whop Card, replaced as a whole. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file). Use a PNG, JPEG or WebP of at most 5 MB. It is cropped to the card's 330:208 shape, so 1320 × 832 pixels fits best. Pass `null` to remove it, so the account shows its parent's image or the Whop Card. The account needs custom cards turned on by Whop first. Until then, setting an image is refused. Requires the `payout:account:update` scope on your API key. */
+  card_application_image?: UpdateAccountPreferencesRequestCardApplicationImage | null | undefined;
   /** Set it to `true` to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Sending `true` again refreshes a `pending` account. Setting it to `false` is not supported and returns a `400`. Requires the `payout:account:update` scope on your API key. */
   card_present_enabled?: boolean | undefined;
   /** The card surcharge a point of sale adds to credit card payments, replaced as a whole. You can always turn it off. You can turn it on only when `card_surcharge.maximum_percentage` is not null. Requires the `company:update` scope on your API key. */
@@ -4235,6 +4247,10 @@ export interface UpdateAccountPreferencesResponse {
   apple_iap_fee_payer: UpdateAccountPreferencesResponseAppleIapFeePayer;
   /** Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`. */
   cancellation_emails: boolean;
+  /** ID of the account whose card image `card_application_image_url` shows: this account, or its parent when it has no image of its own. Show that account's name and logo beside the image. `null` when the application shows the Whop Card. */
+  card_application_image_account_id: string | null;
+  /** URL of the card image on this account's hosted card application, in place of the Whop Card. Set it with `card_application_image`. An account without its own image shows its parent's, so a platform's image reaches its subaccounts. `null` when the application shows the Whop Card. */
+  card_application_image_url: string | null;
   /** Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `card_present_readiness` on the account for the status on each platform. */
   card_present_enabled: boolean;
   /** The card surcharge a point of sale adds to credit card payments. Debit and prepaid cards never pay it. */
@@ -4691,14 +4707,14 @@ export type UpdateAccountPreferencesError =
   | NotFound
   | Conflict
   | WhopOpError;
-/** Update Account Preferences Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole. The required scope depends on which preferences you update. - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`. - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`. - `payment:manage`: `off_session_payment_rules`. - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`. - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`. - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`. - `affiliate:update`: `affiliate_program`. To update keys under more than one scope, the API key needs all of those scopes. */
+/** Update Account Preferences Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole. The required scope depends on which preferences you update. - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`. - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `card_application_image`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`. - `payment:manage`: `off_session_payment_rules`. - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`. - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`. - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`. - `affiliate:update`: `affiliate_program`. To update keys under more than one scope, the API key needs all of those scopes. */
 export const updateAccountPreferences: API.OperationMethod<
   UpdateAccountPreferencesRequest,
   UpdateAccountPreferencesResponse,
   UpdateAccountPreferencesError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(561, __c17, 17) as any as S.Schema<UpdateAccountPreferencesRequest>,
+  input: __S(562, __c17, 18) as any as S.Schema<UpdateAccountPreferencesRequest>,
   output: __S(177, __c5, 17) as any as S.Schema<UpdateAccountPreferencesResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
@@ -5052,6 +5068,8 @@ function __c5(j: number): any {
           affiliate_program: __S(1058, __c33, 2),
           apple_iap_fee_payer: S.String,
           cancellation_emails: S.Boolean,
+          card_application_image_account_id: S.NullOr(S.String),
+          card_application_image_url: S.NullOr(S.String),
           card_present_enabled: S.Boolean,
           card_surcharge: __S(166, __c5, 6),
           cards_auto_top_up: S.Boolean,
@@ -5656,11 +5674,17 @@ function __c17(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+        }),
+      ).annotate({ identifier: "UpdateAccountPreferencesRequestCardApplicationImage" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           enabled: S.Boolean,
           percentage: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestCardSurcharge" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           accent_color: S.optional(S.NullOr(S.String)),
@@ -5671,13 +5695,13 @@ function __c17(j: number): any {
           support_url: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestCustomerTracking" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           enrolled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestDisputeInsurance" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           category: S.String,
@@ -5685,9 +5709,9 @@ function __c17(j: number): any {
           label: S.String,
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestFeedbackOptionsItem" });
-    case 12:
-      return S.Array(__S(555, __c17, 11));
     case 13:
+      return S.Array(__S(556, __c17, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           file_id: S.optional(S.NullOr(S.String)),
@@ -5695,7 +5719,7 @@ function __c17(j: number): any {
           style: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestPosReceiptLogo" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           label: S.optional(S.NullOr(S.String)),
@@ -5703,22 +5727,22 @@ function __c17(j: number): any {
           value: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestPosReceiptQrCodesItem" });
-    case 15:
-      return S.Array(__S(558, __c17, 14));
     case 16:
+      return S.Array(__S(559, __c17, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           footer_message: S.optional(S.NullOr(S.String)),
           header_message: S.optional(S.NullOr(S.String)),
-          logo: S.optional(S.NullOr(__S(557, __c17, 13))),
+          logo: S.optional(S.NullOr(__S(558, __c17, 14))),
           paper_width: S.optional(S.NullOr(S.String)),
           print_after_sales: S.optional(S.Boolean),
-          qr_codes: S.optional(S.NullOr(__S(559, __c17, 15))),
+          qr_codes: S.optional(S.NullOr(__S(560, __c17, 16))),
           return_policy: S.optional(S.NullOr(S.String)),
           show_address: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestPosReceipt" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           account_id: S.String.pipe(T.Label()),
@@ -5730,23 +5754,24 @@ function __c17(j: number): any {
           affiliate_program: S.optional(__S(551, __c17, 7)),
           apple_iap_fee_payer: S.optional(S.String),
           cancellation_emails: S.optional(S.Boolean),
+          card_application_image: S.optional(S.NullOr(__S(552, __c17, 8))),
           card_present_enabled: S.optional(S.Boolean),
-          card_surcharge: S.optional(__S(552, __c17, 8)),
+          card_surcharge: S.optional(__S(553, __c17, 9)),
           cards_auto_top_up: S.optional(S.Boolean),
           cards_notifications: S.optional(S.Boolean),
           covers_subaccount_negative_balances: S.optional(S.Boolean),
-          customer_tracking: S.optional(S.NullOr(__S(553, __c17, 9))),
+          customer_tracking: S.optional(S.NullOr(__S(554, __c17, 10))),
           dispute_alert_auto_refund_threshold_usd: S.optional(S.Number),
           dispute_fighter_enabled: S.optional(S.Boolean),
-          dispute_insurance: S.optional(__S(554, __c17, 10)),
+          dispute_insurance: S.optional(__S(555, __c17, 11)),
           economic_intelligence_auto_renew: S.optional(S.Boolean),
           economic_intelligence_duration_key: S.optional(S.String),
           failed_payment_emails: S.optional(S.Boolean),
-          feedback_options: S.optional(__S(556, __c17, 12)),
+          feedback_options: S.optional(__S(557, __c17, 13)),
           invoice_reminder_emails: S.optional(S.Boolean),
           merchant_of_record: S.optional(S.String),
           off_session_payment_rules: S.optional(S.Boolean),
-          pos_receipt: S.optional(__S(560, __c17, 16)),
+          pos_receipt: S.optional(__S(561, __c17, 17)),
           preferred_settlement_currency: S.optional(S.NullOr(S.String)),
           renewal_reminder_emails: S.optional(S.Boolean),
           review_request_emails: S.optional(S.Boolean),

@@ -1762,6 +1762,8 @@ export interface UserSummary {
 export type LedgerActivitySourceFeeKind = "payout" | "transfer" | "deposit" | "swap" | "card_spend";
 /** Whether withdrawal fees are inclusive or exclusive. Requires payout:withdrawal:read. */
 export type LedgerActivitySourceFeeType = "exclusive" | "inclusive";
+/** IDs of the payments whose funds this settlement moved to the available balance, prefixed `pay_`, up to 1,000. Present only on settlement sources in `financial_activity.funds_available`. */
+export type LedgerActivitySourcePaymentIdsList = Array<string>;
 /** Payout destination display info (payout sources only). */
 export interface LedgerActivitySourcePayoutDestination {
   icon_url?: string | null | undefined;
@@ -1799,6 +1801,8 @@ export interface LedgerActivitySource {
   from_amount?: string | null | undefined;
   /** Lowercase currency code converted from (swap sources only). */
   from_currency?: string | null | undefined;
+  /** Whether the settlement moved more payments than `payment_ids` lists. Present only on settlement sources in `financial_activity.funds_available`. */
+  has_more_payment_ids?: boolean | undefined;
   id: string;
   /** Memo attached to the transfer, payout, or bank_deposit source, or null when none was provided (on payout sources requires payout:withdrawal:read). */
   notes?: string | null | undefined;
@@ -1807,6 +1811,8 @@ export interface LedgerActivitySource {
   payer_name?: string | null | undefined;
   /** Total charged by the payment source. */
   payment_amount?: Money | null | undefined;
+  /** IDs of the payments whose funds this settlement moved to the available balance, prefixed `pay_`, up to 1,000. Present only on settlement sources in `financial_activity.funds_available`. */
+  payment_ids?: LedgerActivitySourcePaymentIdsList | undefined;
   /** Payment method used by the payment source. On bank_deposit sources, the transfer rail: `wire`, `ach`, or `rtp`. */
   payment_method_type?: string | null | undefined;
   /** Processor used by the payment source. */
@@ -1928,8 +1934,8 @@ export const getFinancialReportBreakdown: API.OperationMethod<
   GetFinancialReportBreakdownError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetFinancialReportBreakdownRequest>,
-  output: __S(85, __c5, 5) as any as S.Schema<GetFinancialReportBreakdownResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetFinancialReportBreakdownRequest>,
+  output: __S(69, __c4, 5) as any as S.Schema<GetFinancialReportBreakdownResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1946,8 +1952,8 @@ export const listFinancialActivity: API.OperationMethod<
   ListFinancialActivityError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<ListFinancialActivityRequest>,
-  output: __S(111, __c6, 15) as any as S.Schema<ListFinancialActivityResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<ListFinancialActivityRequest>,
+  output: __S(95, __c5, 15) as any as S.Schema<ListFinancialActivityResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1988,7 +1994,7 @@ function __c1(j: number): any {
           to: S.optional(S.String.pipe(T.Query())),
           group_by: S.optional(S.String.pipe(T.Query())),
           timezone: S.optional(S.String.pipe(T.Query())),
-          line_types: S.optional(__S(64, __c4, 0).pipe(T.Query())),
+          line_types: S.optional(__S(48, __c3, 0).pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           include_payment_fee_breakdown: S.optional(S.Boolean.pipe(T.Query())),
           period_only_currencies: S.optional(S.Boolean.pipe(T.Query())),
@@ -1997,10 +2003,10 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          amount: __S(48, __c3, 0),
+          amount: __S(32, __c2, 0),
           counterpart_balance: S.NullOr(S.String),
           line_category: S.String,
-          units: __S(48, __c3, 0),
+          units: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "GetFinancialReportResponseBalancesItemMovementsItem" });
     case 2:
@@ -2009,12 +2015,12 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           balance: S.String,
-          closing_balance: __S(48, __c3, 0),
-          closing_units: __S(48, __c3, 0),
+          closing_balance: __S(32, __c2, 0),
+          closing_units: __S(32, __c2, 0),
           currency: S.String,
           movements: __S(18, __c1, 2),
-          opening_balance: __S(48, __c3, 0),
-          opening_units: __S(48, __c3, 0),
+          opening_balance: __S(32, __c2, 0),
+          opening_units: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "GetFinancialReportResponseBalancesItem" });
     case 4:
@@ -2022,7 +2028,7 @@ function __c1(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          amount: __S(48, __c3, 0),
+          amount: __S(32, __c2, 0),
           category: S.String,
           payment_method: S.String,
           period: S.String,
@@ -2055,8 +2061,8 @@ function __c1(j: number): any {
           opening_shares: S.String,
           shares_swapped_in: S.String,
           shares_swapped_out: S.String,
-          value_swapped_in: __S(48, __c3, 0),
-          value_swapped_out: __S(48, __c3, 0),
+          value_swapped_in: __S(32, __c2, 0),
+          value_swapped_out: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "GetFinancialReportResponseSavings" });
     case 10:
@@ -2064,9 +2070,9 @@ function __c1(j: number): any {
         S.Struct({
           balances: S.optional(__S(20, __c1, 4)),
           beginning_balance: S.optional(S.NullOr(S.Number)),
-          currencies: S.optional(__S(32, __c2, 0)),
+          currencies: S.optional(__S(33, __c2, 1)),
           ending_balance: S.optional(S.NullOr(S.Number)),
-          fx_excluded_currencies: S.optional(__S(32, __c2, 0)),
+          fx_excluded_currencies: S.optional(__S(33, __c2, 1)),
           payment_fee_breakdown: S.optional(__S(22, __c1, 6)),
           report_type: S.String,
           rows: __S(24, __c1, 8),
@@ -2079,12 +2085,6 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           amount: S.String,
@@ -2093,15 +2093,17 @@ function __c3(j: number): any {
           display_decimals: S.Number,
         }),
       ).annotate({ identifier: "Money" });
+    case 1:
+      return S.Array(S.String);
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2120,7 +2122,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           direction: S.String,
-          line_types: __S(32, __c2, 0),
+          line_types: __S(33, __c2, 1),
         }),
       ).annotate({ identifier: "GetFinancialReportBreakdownResponseActivityFilters" });
     case 2:
@@ -2133,8 +2135,8 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          amount: __S(48, __c3, 0),
-          avatar: S.NullOr(__S(82, __c5, 2)),
+          amount: __S(32, __c2, 0),
+          avatar: S.NullOr(__S(66, __c4, 2)),
           image_url: S.NullOr(S.String),
           key: S.String,
           name: S.String,
@@ -2143,22 +2145,22 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "GetFinancialReportBreakdownResponseItemsItem" });
     case 4:
-      return S.Array(__S(83, __c5, 3));
+      return S.Array(__S(67, __c4, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          activity_filters: __S(81, __c5, 1),
+          activity_filters: __S(65, __c4, 1),
           bucket: S.String,
           currency: S.String,
           direction: S.String,
-          items: __S(84, __c5, 4),
-          other_amount: S.NullOr(__S(48, __c3, 0)),
+          items: __S(68, __c4, 4),
+          other_amount: S.NullOr(__S(32, __c2, 0)),
           other_name: S.String,
         }),
       ).annotate({ identifier: "GetFinancialReportBreakdownResponse" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2167,7 +2169,7 @@ function __c6(j: number): any {
           user_id: S.optional(S.String.pipe(T.Query())),
           include_owned_accounts: S.optional(S.Boolean.pipe(T.Query())),
           include_resource: S.optional(S.Boolean.pipe(T.Query())),
-          line_types: S.optional(__S(64, __c4, 0).pipe(T.Query())),
+          line_types: S.optional(__S(48, __c3, 0).pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           resource_id: S.optional(S.String.pipe(T.Query())),
           payment_id: S.optional(S.String.pipe(T.Query())),
@@ -2216,7 +2218,7 @@ function __c6(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          amount: S.NullOr(__S(48, __c3, 0)),
+          amount: S.NullOr(__S(32, __c2, 0)),
           card_brand: S.NullOr(S.String),
           card_last4: S.NullOr(S.String),
           created_at: S.String,
@@ -2224,9 +2226,9 @@ function __c6(j: number): any {
           object: S.String,
           payment_method_type: S.NullOr(S.String),
           payment_processor: S.NullOr(S.String),
-          plan: S.NullOr(__S(98, __c6, 2)),
-          product: S.NullOr(__S(99, __c6, 3)),
-          user: S.NullOr(__S(100, __c6, 4)),
+          plan: S.NullOr(__S(82, __c5, 2)),
+          product: S.NullOr(__S(83, __c5, 3)),
+          user: S.NullOr(__S(84, __c5, 4)),
         }),
       ).annotate({ identifier: "LedgerActivityPayment" });
     case 6:
@@ -2236,7 +2238,7 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "UserBadge" });
     case 7:
-      return S.Array(__S(102, __c6, 6));
+      return S.Array(__S(86, __c5, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -2246,10 +2248,10 @@ function __c6(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          badges: __S(103, __c6, 7),
+          badges: __S(87, __c5, 7),
           id: S.String,
           name: S.NullOr(S.String),
-          profile_picture: __S(104, __c6, 8),
+          profile_picture: __S(88, __c5, 8),
           username: S.String,
         }),
       ).annotate({ identifier: "UserSummary" });
@@ -2272,22 +2274,24 @@ function __c6(j: number): any {
             chain: S.optional(S.NullOr(S.String)),
             claim_url: S.optional(S.NullOr(S.String)),
             created_at: S.optional(S.NullOr(S.String)),
-            created_by_user: S.optional(S.NullOr(__S(105, __c6, 9))),
+            created_by_user: S.optional(S.NullOr(__S(89, __c5, 9))),
             estimated_arrival: S.optional(S.NullOr(S.String)),
-            fee_amount: S.optional(S.NullOr(__S(48, __c3, 0))),
+            fee_amount: S.optional(S.NullOr(__S(32, __c2, 0))),
             fee_kind: S.optional(S.NullOr(S.String)),
             fee_type: S.optional(S.NullOr(S.String)),
             from_amount: S.optional(S.NullOr(S.String)),
             from_currency: S.optional(S.NullOr(S.String)),
+            has_more_payment_ids: S.optional(S.Boolean),
             id: S.String,
             notes: S.optional(S.NullOr(S.String)),
             object: S.String,
             payer_name: S.optional(S.NullOr(S.String)),
-            payment_amount: S.optional(S.NullOr(__S(48, __c3, 0))),
+            payment_amount: S.optional(S.NullOr(__S(32, __c2, 0))),
+            payment_ids: S.optional(__S(33, __c2, 1)),
             payment_method_type: S.optional(S.NullOr(S.String)),
             payment_processor: S.optional(S.NullOr(S.String)),
-            payout_amount: S.optional(S.NullOr(__S(48, __c3, 0))),
-            payout_destination: S.optional(S.NullOr(__S(106, __c6, 10))),
+            payout_amount: S.optional(S.NullOr(__S(32, __c2, 0))),
+            payout_destination: S.optional(S.NullOr(__S(90, __c5, 10))),
             payout_token_nickname: S.optional(S.NullOr(S.String)),
             reason: S.optional(S.NullOr(S.String)),
             risk_review_hold: S.optional(S.NullOr(S.Boolean)),
@@ -2308,12 +2312,12 @@ function __c6(j: number): any {
           account: S.optional(S.Unknown),
           amount: S.String,
           available_at: S.NullOr(S.String),
-          currency: __S(97, __c6, 1),
+          currency: __S(81, __c5, 1),
           id: S.String,
           ledger_account_id: S.optional(S.NullOr(S.String)),
           line_type: S.String,
           object: S.String,
-          payment: S.optional(S.NullOr(__S(101, __c6, 5))),
+          payment: S.optional(S.NullOr(__S(85, __c5, 5))),
           payment_id: S.optional(S.NullOr(S.String)),
           plan_id: S.optional(S.NullOr(S.String)),
           plan_name: S.optional(S.NullOr(S.String)),
@@ -2321,7 +2325,7 @@ function __c6(j: number): any {
           product_id: S.optional(S.NullOr(S.String)),
           product_name: S.optional(S.NullOr(S.String)),
           resource: S.NullOr(S.Unknown),
-          source: S.NullOr(__S(107, __c6, 11)),
+          source: S.NullOr(__S(91, __c5, 11)),
           usd_amount: S.NullOr(S.String),
           user_email: S.optional(S.NullOr(S.String)),
           user_id: S.optional(S.NullOr(S.String)),
@@ -2329,7 +2333,7 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "LedgerActivity" });
     case 13:
-      return S.Array(__S(108, __c6, 12));
+      return S.Array(__S(92, __c5, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -2342,8 +2346,8 @@ function __c6(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          data: __S(109, __c6, 13),
-          page_info: __S(110, __c6, 14),
+          data: __S(93, __c5, 13),
+          page_info: __S(94, __c5, 14),
         }),
       ).annotate({ identifier: "ListFinancialActivityResponse" });
   }
