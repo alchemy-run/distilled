@@ -471,6 +471,8 @@ export interface DataRepositoryTaskAttribute {
   OutputPrefix?: string | null | undefined;
   EnableCustomSrcPath?: boolean | null | undefined;
   CustomSrcPath?: string | null | undefined;
+  FilePerSec?: number | undefined;
+  BytesPerSec?: number | undefined;
 }
 export type DataRepositoryTaskAttributeList = Array<DataRepositoryTaskAttribute>;
 export interface DescribeDataRepositoryTasksResponse {
@@ -2336,6 +2338,8 @@ function __c27(j: number): any {
           OutputPrefix: S.optional(S.NullOr(S.String)),
           EnableCustomSrcPath: S.optional(S.NullOr(S.Boolean)),
           CustomSrcPath: S.optional(S.NullOr(S.String)),
+          FilePerSec: S.optional(S.Number),
+          BytesPerSec: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DataRepositoryTaskAttribute" });
     case 2:
