@@ -673,6 +673,7 @@ export type WebhookEventType =
   | "Sub-merchant RFI Sent"
   | "Sub-merchant RFI Submitted"
   | "Sub-merchant Bank Account Rejected"
+  | "Sub-merchant Requirements Changed"
   | "Withdraw Pending"
   | "Withdraw Success"
   | "Withdraw Failure"
@@ -718,7 +719,14 @@ export type WebhookEventType =
   | "Unknown Wire Payment Reconciled"
   | "Unknown Wire Payment Returned"
   | "Config Method Status Changed"
-  | "Config Fee Changed";
+  | "Config Fee Changed"
+  | "Invoice Issued"
+  | "Invoice Reopened"
+  | "Invoice Reissued"
+  | "Invoice Paid"
+  | "Invoice Payment Failed"
+  | "Invoice Voided"
+  | "Invoice Written Off";
 export type ExternalMerchantResponseWebhookSettingsSubscriptionsList = Array<WebhookEventType>;
 export type WebhookVersion = "Legacy" | "Version 1" | "Version 2" | "Version 3";
 export type ExternalMerchantResponseWebhookSettingsDisabledWebhookUrlsList = Array<string>;
@@ -803,6 +811,7 @@ export interface ExternalMerchantResponseCardSettings {
   threeDsChallengePreference: ThreeDsChallengePreference;
   avsCheck: boolean;
   verificationSettings?: ExternalMerchantResponseCardSettingsVerificationSettings | undefined;
+  individualNameMatchThreshold?: number | undefined;
   nameMatchThreshold?: number | undefined;
   saveCardDefault?: boolean | undefined;
   supportsApplePay?: boolean | undefined;
@@ -2088,6 +2097,7 @@ function __c6(j: number): any {
           threeDsChallengePreference: S.String,
           avsCheck: S.Boolean,
           verificationSettings: S.optional(__S(196, __c6, 4)),
+          individualNameMatchThreshold: S.optional(S.Number),
           nameMatchThreshold: S.optional(S.Number),
           saveCardDefault: S.optional(S.Boolean),
           supportsApplePay: S.optional(S.Boolean),

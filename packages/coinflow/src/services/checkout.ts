@@ -2464,6 +2464,8 @@ export interface IbanPaymentDetails {
   address: PickAddressExcludeKeyofAddressState;
   accountHolderName: string;
   reference?: string | undefined;
+  /** The payer must use this account holder name and reference exactly, or the deposit is held. */
+  exactPayeeDetails?: boolean | undefined;
 }
 export interface IbanTokenCheckoutRequest {
   userLocation?: IUserLocation | undefined;
@@ -5273,6 +5275,7 @@ function __c37(j: number): any {
           address: __S(592, __c37, 0),
           accountHolderName: S.String,
           reference: S.optional(S.String),
+          exactPayeeDetails: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IbanPaymentDetails" });
   }
