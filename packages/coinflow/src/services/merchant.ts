@@ -663,6 +663,11 @@ export interface IMerchantStringApiKeysItems {
 export type IMerchantStringApiKeysList = Array<IMerchantStringApiKeysItems>;
 export type KycType = "person" | "business" | "both";
 export type StableCoin = "USDC" | "SBC" | "EUROe" | "FXUSD" | "HSUSD" | "CFUSD" | "YPUSD";
+/** The parent ISV's claim that it controls a settlement wallet it set for its sub-merchant. */
+export interface SettlementWalletIsvAttestation {
+  merchantId: string;
+  attestedAt: string;
+}
 export type DirectVendorSettlement = "brale";
 export type MpcWalletProvider = "metakeep" | "brale" | "turnkey";
 export interface IMerchantStringSettlementAddressesRecipientAddressesItems {
@@ -683,6 +688,7 @@ export interface IMerchantStringSettlementAddresses {
   stellar?: string | undefined;
   monad?: string | undefined;
   tempo?: string | undefined;
+  isvAttestation?: SettlementWalletIsvAttestation | undefined;
   directVendor?: DirectVendorSettlement | undefined;
   mpcWalletProvider?: MpcWalletProvider | undefined;
   recipientAddresses?: IMerchantStringSettlementAddressesRecipientAddressesList | undefined;
@@ -755,6 +761,7 @@ export interface MerchantGoLiveChecklist {
   corporateStructureSubmitted?: boolean | undefined;
   applicationSubmitted?: boolean | undefined;
   applicationSubmittedAt?: string | undefined;
+  applicationReopenedAt?: string | undefined;
   lockIndustry?: boolean | undefined;
 }
 export interface MerchantKybVendorAccount {
@@ -4264,6 +4271,7 @@ export interface PaymentListResponse {
   updatedAt?: string | undefined;
   idempotencyKey?: string | undefined;
   userLocation?: PaymentListResponseUserLocation | undefined;
+  signature?: string | undefined;
   error?: string | undefined;
   webhookInfo?: AnyObject | undefined;
   paymentId: string;
@@ -4277,7 +4285,6 @@ export interface PaymentListResponse {
   doNotReviewChargebackProtection: boolean;
   cart: PaymentListResponseCartList;
   sessionInfo: PaymentListResponseSessionInfo;
-  signature?: string | undefined;
   velocityDate?: string | undefined;
   bankTransferInfo?: PaymentListResponseBankTransferInfo | undefined;
   pixInfo?: PaymentListResponsePixInfo | undefined;
@@ -5835,6 +5842,7 @@ export interface SettledWebhookData3 {
   gasFees: Cents;
   fxFees: Cents;
   id: string;
+  signature: string;
   cardToken?: Redacted.Redacted<string> | undefined;
   webhookInfo: AnyObject;
   subscription?: IPopulatedSubscriptionString | undefined;
@@ -5855,7 +5863,6 @@ export interface SettledWebhookData3 {
   invoicedNetworkFees: Cents;
   rebate: Cents;
   invoicedRebate: Cents;
-  signature: string;
   networkTransactionId?: string | undefined;
   bin?: string | undefined;
   avsResponseCode: string;
@@ -7189,6 +7196,7 @@ export interface PickPaymentResponseExcludeKeyofPaymentResponseMerchant {
   updatedAt?: string | undefined;
   idempotencyKey?: string | undefined;
   userLocation?: PaymentListResponseUserLocation | undefined;
+  signature?: string | undefined;
   error?: string | undefined;
   webhookInfo?: AnyObject | undefined;
   cardInfo?: PickPaymentResponseExcludeKeyofPaymentResponseMerchantCardInfo | undefined;
@@ -7203,7 +7211,6 @@ export interface PickPaymentResponseExcludeKeyofPaymentResponseMerchant {
   doNotReviewChargebackProtection: boolean;
   cart: PickPaymentResponseExcludeKeyofPaymentResponseMerchantCartList;
   sessionInfo: PaymentListResponseSessionInfo;
-  signature?: string | undefined;
   velocityDate?: string | undefined;
   bankTransferInfo?: PaymentListResponseBankTransferInfo | undefined;
   pixInfo?: PickPaymentResponseExcludeKeyofPaymentResponseMerchantPixInfo | undefined;
@@ -8021,6 +8028,7 @@ export interface PaymentWithEnhancedResponse {
   updatedAt?: string | undefined;
   idempotencyKey?: string | undefined;
   userLocation?: PaymentListResponseUserLocation | undefined;
+  signature?: string | undefined;
   error?: string | undefined;
   webhookInfo?: AnyObject | undefined;
   cardInfo?: PaymentWithEnhancedResponseCardInfo | undefined;
@@ -8034,7 +8042,6 @@ export interface PaymentWithEnhancedResponse {
   doNotReviewChargebackProtection: boolean;
   cart: PaymentWithEnhancedResponseCartList;
   sessionInfo: PaymentListResponseSessionInfo;
-  signature?: string | undefined;
   velocityDate?: string | undefined;
   bankTransferInfo?: PaymentListResponseBankTransferInfo | undefined;
   pixInfo?: PaymentWithEnhancedResponsePixInfo | undefined;
@@ -8113,9 +8120,12 @@ export interface GetWithdrawersRequest {
   /** Comma separated merchant ids */
   merchantId?: string | undefined;
 }
+/** From T, pick a set of properties whose keys are in the union K */
+export type PickIMerchantMongooseTypesObjectIdIdOrMerchantId = PaymentListResponseMerchant;
 export type IWithdrawerWalletsList = Array<IWallet>;
-export type IWithdrawerMerchant = string | IMerchantString;
-export interface IWithdrawer {
+/** From T, pick a set of properties whose keys are in the union K */
+export interface WithMerchantRefIWithdrawerMongooseTypesObjectId {
+  merchant: PaymentListResponseMerchant;
   _id: string;
   wallet: string;
   blockchain: Blockchain;
@@ -8124,7 +8134,6 @@ export interface IWithdrawer {
   availability: IAvailability;
   currency: Currency;
   originalCurrency?: WithdrawCurrency | undefined;
-  merchant: IWithdrawerMerchant;
   verification: Verification;
   riskScoreOverride: boolean;
   country: string;
@@ -8135,7 +8144,7 @@ export interface IWithdrawer {
   duplicateIdentityExempt?: boolean | undefined;
   createdAt?: string | undefined;
 }
-export type GetWithdrawersResponseBodyList = Array<IWithdrawer>;
+export type GetWithdrawersResponseBodyList = Array<WithMerchantRefIWithdrawerMongooseTypesObjectId>;
 export type GetWithdrawersResponse = GetWithdrawersResponseBodyList;
 export interface ListExportsRequest {
   page?: number | undefined;
@@ -9732,6 +9741,7 @@ function __c9(j: number): any {
           corporateStructureSubmitted: S.optional(S.Boolean),
           applicationSubmitted: S.optional(S.Boolean),
           applicationSubmittedAt: S.optional(S.String),
+          applicationReopenedAt: S.optional(S.String),
           lockIndustry: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MerchantGoLiveChecklist" });
@@ -10618,6 +10628,7 @@ function __c20(j: number): any {
           updatedAt: S.optional(S.String),
           idempotencyKey: S.optional(S.String),
           userLocation: S.optional(__S(512, __c16, 0)),
+          signature: S.optional(S.String),
           error: S.optional(S.String),
           webhookInfo: S.optional(__S(576, __c18, 0)),
           paymentId: S.String,
@@ -10631,7 +10642,6 @@ function __c20(j: number): any {
           doNotReviewChargebackProtection: S.Boolean,
           cart: __S(577, __c18, 1),
           sessionInfo: __S(769, __c24, 1),
-          signature: S.optional(S.String),
           velocityDate: S.optional(S.String),
           bankTransferInfo: S.optional(__S(770, __c24, 2)),
           pixInfo: S.optional(__S(641, __c20, 1)),
@@ -12568,6 +12578,7 @@ function __c37(j: number): any {
           updatedAt: S.optional(S.String),
           idempotencyKey: S.optional(S.String),
           userLocation: S.optional(__S(512, __c16, 0)),
+          signature: S.optional(S.String),
           error: S.optional(S.String),
           webhookInfo: S.optional(__S(576, __c18, 0)),
           cardInfo: S.optional(__S(1182, __c36, 30)),
@@ -12582,7 +12593,6 @@ function __c37(j: number): any {
           doNotReviewChargebackProtection: S.Boolean,
           cart: __S(577, __c18, 1),
           sessionInfo: __S(769, __c24, 1),
-          signature: S.optional(S.String),
           velocityDate: S.optional(S.String),
           bankTransferInfo: S.optional(__S(770, __c24, 2)),
           pixInfo: S.optional(__S(1184, __c37, 0)),
@@ -13580,6 +13590,7 @@ function __c53(j: number): any {
           updatedAt: S.optional(S.String),
           idempotencyKey: S.optional(S.String),
           userLocation: S.optional(__S(512, __c16, 0)),
+          signature: S.optional(S.String),
           error: S.optional(S.String),
           webhookInfo: S.optional(__S(576, __c18, 0)),
           cardInfo: S.optional(__S(1698, __c53, 2)),
@@ -13593,7 +13604,6 @@ function __c53(j: number): any {
           doNotReviewChargebackProtection: S.Boolean,
           cart: __S(577, __c18, 1),
           sessionInfo: __S(769, __c24, 1),
-          signature: S.optional(S.String),
           velocityDate: S.optional(S.String),
           bankTransferInfo: S.optional(__S(770, __c24, 2)),
           pixInfo: S.optional(__S(1700, __c53, 4)),
@@ -13770,6 +13780,7 @@ function __c60(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          merchant: __S(672, __c21, 0),
           _id: S.String,
           wallet: S.String,
           blockchain: S.String,
@@ -13778,7 +13789,6 @@ function __c60(j: number): any {
           availability: __S(1376, __c43, 0),
           currency: S.String,
           originalCurrency: S.optional(S.Unknown),
-          merchant: S.Unknown,
           verification: __S(1216, __c38, 0),
           riskScoreOverride: S.Boolean,
           country: S.String,
@@ -13787,7 +13797,7 @@ function __c60(j: number): any {
           duplicateIdentityExempt: S.optional(S.Boolean),
           createdAt: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IWithdrawer" });
+      ).annotate({ identifier: "WithMerchantRefIWithdrawerMongooseTypesObjectId" });
     case 4:
       return S.Array(__S(1923, __c60, 3));
     case 5:
