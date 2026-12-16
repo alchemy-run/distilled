@@ -167,29 +167,28 @@ export class ServiceDisabled
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type GoogleCloudSecuritycenterV1SensitiveDataProtectionMappingHighSensitivityMappingEnum =
-  | "RESOURCE_VALUE_UNSPECIFIED"
-  | "HIGH"
-  | "MEDIUM"
-  | "LOW"
-  | "NONE";
 export type GoogleCloudSecuritycenterV1SensitiveDataProtectionMappingMediumSensitivityMappingEnum =
   | "RESOURCE_VALUE_UNSPECIFIED"
   | "HIGH"
   | "MEDIUM"
   | "LOW"
   | "NONE";
+export type GoogleCloudSecuritycenterV1SensitiveDataProtectionMappingHighSensitivityMappingEnum =
+  | "RESOURCE_VALUE_UNSPECIFIED"
+  | "HIGH"
+  | "MEDIUM"
+  | "LOW"
+  | "NONE";
 export interface GoogleCloudSecuritycenterV1SensitiveDataProtectionMapping {
-  highSensitivityMapping?:
-    | GoogleCloudSecuritycenterV1SensitiveDataProtectionMappingHighSensitivityMappingEnum
-    | (string & {})
-    | undefined;
   mediumSensitivityMapping?:
     | GoogleCloudSecuritycenterV1SensitiveDataProtectionMappingMediumSensitivityMappingEnum
     | (string & {})
     | undefined;
+  highSensitivityMapping?:
+    | GoogleCloudSecuritycenterV1SensitiveDataProtectionMappingHighSensitivityMappingEnum
+    | (string & {})
+    | undefined;
 }
-export type StringList = Array<string>;
 export type GoogleCloudSecuritycenterV1ResourceValueConfigCloudProviderEnum =
   | "CLOUD_PROVIDER_UNSPECIFIED"
   | "GOOGLE_CLOUD_PLATFORM"
@@ -202,30 +201,31 @@ export type GoogleCloudSecuritycenterV1ResourceValueConfigResourceValueEnum =
   | "LOW"
   | "NONE";
 export type StringMap = { [key: string]: string | undefined };
+export type StringList = Array<string>;
 export interface GoogleCloudSecuritycenterV1ResourceValueConfig {
-  scope?: string | undefined;
   sensitiveDataProtectionMapping?:
     | GoogleCloudSecuritycenterV1SensitiveDataProtectionMapping
     | undefined;
-  tagValues?: StringList | undefined;
-  resourceType?: string | undefined;
+  scope?: string | undefined;
+  name?: string | undefined;
+  description?: string | undefined;
   updateTime?: string | undefined;
+  createTime?: string | undefined;
+  resourceType?: string | undefined;
   cloudProvider?:
     | GoogleCloudSecuritycenterV1ResourceValueConfigCloudProviderEnum
     | (string & {})
     | undefined;
-  name?: string | undefined;
-  createTime?: string | undefined;
-  description?: string | undefined;
   resourceValue?:
     | GoogleCloudSecuritycenterV1ResourceValueConfigResourceValueEnum
     | (string & {})
     | undefined;
   resourceLabelsSelector?: StringMap | undefined;
+  tagValues?: StringList | undefined;
 }
 export interface CreateResourceValueConfigRequest {
-  resourceValueConfig?: GoogleCloudSecuritycenterV1ResourceValueConfig | undefined;
   parent?: string | undefined;
+  resourceValueConfig?: GoogleCloudSecuritycenterV1ResourceValueConfig | undefined;
 }
 export type CreateResourceValueConfigRequestList = Array<CreateResourceValueConfigRequest>;
 export interface BatchCreateResourceValueConfigsRequest {
@@ -243,8 +243,8 @@ export interface BatchCreateResourceValueConfigsResponse {
 }
 export type BulkMuteFindingsRequestMuteStateEnum = "MUTE_STATE_UNSPECIFIED" | "MUTED" | "UNDEFINED";
 export interface BulkMuteFindingsRequest {
-  filter?: string | undefined;
   muteAnnotation?: string | undefined;
+  filter?: string | undefined;
   muteState?: BulkMuteFindingsRequestMuteStateEnum | (string & {}) | undefined;
 }
 export interface BulkMuteFoldersFindingsRequest extends BulkMuteFindingsRequest {
@@ -260,11 +260,11 @@ export interface Status {
   details?: DocumentMapList | undefined;
 }
 export interface Operation {
+  response?: DocumentMap | undefined;
   error?: Status | undefined;
-  name?: string | undefined;
   metadata?: DocumentMap | undefined;
   done?: boolean | undefined;
-  response?: DocumentMap | undefined;
+  name?: string | undefined;
 }
 export interface BulkMuteOrganizationsFindingsRequest extends BulkMuteFindingsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -283,43 +283,43 @@ export interface CancelOrganizationsOperationsRequest {
 }
 export interface Empty {}
 export interface GoogleCloudSecuritycenterV1BigQueryExport {
-  createTime?: string | undefined;
-  principal?: string | undefined;
-  name?: string | undefined;
-  deletionNotificationsEnabled?: boolean | undefined;
-  dataset?: string | undefined;
-  description?: string | undefined;
   filter?: string | undefined;
+  dataset?: string | undefined;
   updateTime?: string | undefined;
+  principal?: string | undefined;
+  deletionNotificationsEnabled?: boolean | undefined;
   mostRecentEditor?: string | undefined;
+  createTime?: string | undefined;
+  name?: string | undefined;
+  description?: string | undefined;
 }
 export interface CreateFoldersBigQueryExportsRequest extends GoogleCloudSecuritycenterV1BigQueryExport {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   bigQueryExportId?: string | undefined;
+  parent: string;
 }
-export type EventThreatDetectionCustomModuleEnablementStateEnum =
-  | "ENABLEMENT_STATE_UNSPECIFIED"
-  | "ENABLED"
-  | "DISABLED"
-  | "INHERITED";
 export type EventThreatDetectionCustomModuleCloudProviderEnum =
   | "CLOUD_PROVIDER_UNSPECIFIED"
   | "GOOGLE_CLOUD_PLATFORM"
   | "AMAZON_WEB_SERVICES"
   | "MICROSOFT_AZURE";
+export type EventThreatDetectionCustomModuleEnablementStateEnum =
+  | "ENABLEMENT_STATE_UNSPECIFIED"
+  | "ENABLED"
+  | "DISABLED"
+  | "INHERITED";
 export interface EventThreatDetectionCustomModule {
-  name?: string | undefined;
-  lastEditor?: string | undefined;
   displayName?: string | undefined;
-  type?: string | undefined;
-  ancestorModule?: string | undefined;
-  config?: DocumentMap | undefined;
-  enablementState?: EventThreatDetectionCustomModuleEnablementStateEnum | (string & {}) | undefined;
+  description?: string | undefined;
+  name?: string | undefined;
   updateTime?: string | undefined;
   cloudProvider?: EventThreatDetectionCustomModuleCloudProviderEnum | (string & {}) | undefined;
-  description?: string | undefined;
+  ancestorModule?: string | undefined;
+  lastEditor?: string | undefined;
+  config?: DocumentMap | undefined;
+  enablementState?: EventThreatDetectionCustomModuleEnablementStateEnum | (string & {}) | undefined;
+  type?: string | undefined;
 }
 export interface CreateFoldersEventThreatDetectionSettingsCustomModulesRequest extends EventThreatDetectionCustomModule {
   /** Selector specifying which fields to include in a partial response. */
@@ -331,15 +331,15 @@ export type GoogleCloudSecuritycenterV1MuteConfigTypeEnum =
   | "STATIC"
   | "DYNAMIC";
 export interface GoogleCloudSecuritycenterV1MuteConfig {
-  updateTime?: string | undefined;
-  displayName?: string | undefined;
-  mostRecentEditor?: string | undefined;
-  filter?: string | undefined;
-  description?: string | undefined;
-  expiryTime?: string | undefined;
   type?: GoogleCloudSecuritycenterV1MuteConfigTypeEnum | (string & {}) | undefined;
-  name?: string | undefined;
+  description?: string | undefined;
+  mostRecentEditor?: string | undefined;
   createTime?: string | undefined;
+  displayName?: string | undefined;
+  expiryTime?: string | undefined;
+  name?: string | undefined;
+  updateTime?: string | undefined;
+  filter?: string | undefined;
 }
 export interface CreateFoldersMuteConfigsRequest extends GoogleCloudSecuritycenterV1MuteConfig {
   /** Selector specifying which fields to include in a partial response. */
@@ -351,75 +351,75 @@ export interface StreamingConfig {
   filter?: string | undefined;
 }
 export interface NotificationConfig {
-  deletionNotificationsEnabled?: boolean | undefined;
-  pubsubTopic?: string | undefined;
   streamingConfig?: StreamingConfig | undefined;
-  name?: string | undefined;
   serviceAccount?: string | undefined;
+  deletionNotificationsEnabled?: boolean | undefined;
   description?: string | undefined;
+  name?: string | undefined;
+  pubsubTopic?: string | undefined;
 }
 export interface CreateFoldersNotificationConfigsRequest extends NotificationConfig {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  configId?: string | undefined;
   parent: string;
+  configId?: string | undefined;
 }
-export type GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModuleCloudProviderEnum =
-  | "CLOUD_PROVIDER_UNSPECIFIED"
-  | "GOOGLE_CLOUD_PLATFORM"
-  | "AMAZON_WEB_SERVICES"
-  | "MICROSOFT_AZURE";
+export interface Expr {
+  description?: string | undefined;
+  location?: string | undefined;
+  expression?: string | undefined;
+  title?: string | undefined;
+}
 export type GoogleCloudSecuritycenterV1CustomConfigSeverityEnum =
   | "SEVERITY_UNSPECIFIED"
   | "CRITICAL"
   | "HIGH"
   | "MEDIUM"
   | "LOW";
-export interface Expr {
-  expression?: string | undefined;
-  description?: string | undefined;
-  title?: string | undefined;
-  location?: string | undefined;
-}
 export interface GoogleCloudSecuritycenterV1ResourceSelector {
   resourceTypes?: StringList | undefined;
 }
 export interface GoogleCloudSecuritycenterV1Property {
-  valueExpression?: Expr | undefined;
   name?: string | undefined;
+  valueExpression?: Expr | undefined;
 }
 export type GoogleCloudSecuritycenterV1PropertyList = Array<GoogleCloudSecuritycenterV1Property>;
 export interface GoogleCloudSecuritycenterV1CustomOutputSpec {
   properties?: GoogleCloudSecuritycenterV1PropertyList | undefined;
 }
 export interface GoogleCloudSecuritycenterV1CustomConfig {
-  severity?: GoogleCloudSecuritycenterV1CustomConfigSeverityEnum | (string & {}) | undefined;
   predicate?: Expr | undefined;
-  resourceSelector?: GoogleCloudSecuritycenterV1ResourceSelector | undefined;
-  customOutput?: GoogleCloudSecuritycenterV1CustomOutputSpec | undefined;
-  description?: string | undefined;
+  severity?: GoogleCloudSecuritycenterV1CustomConfigSeverityEnum | (string & {}) | undefined;
   recommendation?: string | undefined;
+  resourceSelector?: GoogleCloudSecuritycenterV1ResourceSelector | undefined;
+  description?: string | undefined;
+  customOutput?: GoogleCloudSecuritycenterV1CustomOutputSpec | undefined;
 }
+export type GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModuleCloudProviderEnum =
+  | "CLOUD_PROVIDER_UNSPECIFIED"
+  | "GOOGLE_CLOUD_PLATFORM"
+  | "AMAZON_WEB_SERVICES"
+  | "MICROSOFT_AZURE";
 export type GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModuleEnablementStateEnum =
   | "ENABLEMENT_STATE_UNSPECIFIED"
   | "ENABLED"
   | "DISABLED"
   | "INHERITED";
 export interface GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule {
+  customConfig?: GoogleCloudSecuritycenterV1CustomConfig | undefined;
+  ancestorModule?: string | undefined;
+  updateTime?: string | undefined;
+  displayName?: string | undefined;
   cloudProvider?:
     | GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModuleCloudProviderEnum
     | (string & {})
     | undefined;
-  lastEditor?: string | undefined;
-  customConfig?: GoogleCloudSecuritycenterV1CustomConfig | undefined;
   name?: string | undefined;
-  ancestorModule?: string | undefined;
   enablementState?:
     | GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModuleEnablementStateEnum
     | (string & {})
     | undefined;
-  displayName?: string | undefined;
-  updateTime?: string | undefined;
+  lastEditor?: string | undefined;
 }
 export interface CreateFoldersSecurityHealthAnalyticsSettingsCustomModulesRequest extends GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule {
   /** Selector specifying which fields to include in a partial response. */
@@ -429,8 +429,8 @@ export interface CreateFoldersSecurityHealthAnalyticsSettingsCustomModulesReques
 export interface CreateOrganizationsBigQueryExportsRequest extends GoogleCloudSecuritycenterV1BigQueryExport {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   bigQueryExportId?: string | undefined;
+  parent: string;
 }
 export interface CreateOrganizationsEventThreatDetectionSettingsCustomModulesRequest extends EventThreatDetectionCustomModule {
   /** Selector specifying which fields to include in a partial response. */
@@ -446,8 +446,8 @@ export interface CreateOrganizationsMuteConfigsRequest extends GoogleCloudSecuri
 export interface CreateOrganizationsNotificationConfigsRequest extends NotificationConfig {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  configId?: string | undefined;
   parent: string;
+  configId?: string | undefined;
 }
 export interface CreateOrganizationsSecurityHealthAnalyticsSettingsCustomModulesRequest extends GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule {
   /** Selector specifying which fields to include in a partial response. */
@@ -456,127 +456,14 @@ export interface CreateOrganizationsSecurityHealthAnalyticsSettingsCustomModules
 }
 export interface Source {
   canonicalName?: string | undefined;
-  displayName?: string | undefined;
   name?: string | undefined;
   description?: string | undefined;
+  displayName?: string | undefined;
 }
 export interface CreateOrganizationsSourcesRequest extends Source {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   parent: string;
-}
-export interface AgentSession {
-  sessionId?: string | undefined;
-}
-export type AgentSessionList = Array<AgentSession>;
-export type ExternalExposureFirewallDirectionEnum =
-  | "FIREWALL_DIRECTION_UNSPECIFIED"
-  | "FIREWALL_DIRECTION_INGRESS"
-  | "FIREWALL_DIRECTION_EGRESS";
-export interface HttpResponse {
-  statusCode?: string | undefined;
-  path?: string | undefined;
-}
-export type HttpResponseList = Array<HttpResponse>;
-export interface ExternalExposure {
-  loadBalancerFirewallPolicy?: string | undefined;
-  forwardingRule?: string | undefined;
-  networkEndpointGroupType?: string | undefined;
-  networkPathInsightsGenerationTime?: string | undefined;
-  firewallPolicyPriority?: number | undefined;
-  internalBackendService?: string | undefined;
-  publicPort?: string | undefined;
-  networkEndpointGroup?: string | undefined;
-  loadBalancerType?: string | undefined;
-  firewallRuleType?: string | undefined;
-  exposedApplication?: string | undefined;
-  firewallServiceAccount?: string | undefined;
-  hostnameUri?: string | undefined;
-  privatePort?: string | undefined;
-  pscNetworkAttachment?: string | undefined;
-  backendBucket?: string | undefined;
-  firewallDirection?: ExternalExposureFirewallDirectionEnum | (string & {}) | undefined;
-  firewallTargetTags?: StringList | undefined;
-  exposedService?: string | undefined;
-  exposedEndpoint?: string | undefined;
-  instanceGroup?: string | undefined;
-  privateIpAddress?: string | undefined;
-  pscServiceAttachment?: string | undefined;
-  httpResponse?: HttpResponseList | undefined;
-  backendService?: string | undefined;
-  firewallSourceRanges?: StringList | undefined;
-  firewallPriority?: number | undefined;
-  iapEnabled?: boolean | undefined;
-  detector?: string | undefined;
-  publicIpAddress?: string | undefined;
-  serviceFirewallPolicy?: string | undefined;
-  firewallTargetType?: string | undefined;
-  networkIngressFirewallPolicy?: string | undefined;
-  firewallSecureTargetTags?: StringList | undefined;
-}
-export interface SecurityMarks {
-  canonicalName?: string | undefined;
-  marks?: StringMap | undefined;
-  name?: string | undefined;
-}
-export type FileOperationTypeEnum =
-  | "OPERATION_TYPE_UNSPECIFIED"
-  | "OPEN"
-  | "READ"
-  | "RENAME"
-  | "WRITE"
-  | "EXECUTE";
-export interface FileOperation {
-  type?: FileOperationTypeEnum | (string & {}) | undefined;
-}
-export type FileOperationList = Array<FileOperation>;
-export type FileFileLoadStateEnum =
-  | "FILE_LOAD_STATE_UNSPECIFIED"
-  | "LOADED_BY_PROCESS"
-  | "NOT_LOADED_BY_PROCESS";
-export interface DiskPath {
-  relativePath?: string | undefined;
-  partitionUuid?: string | undefined;
-}
-export interface File {
-  contents?: string | undefined;
-  operations?: FileOperationList | undefined;
-  path?: string | undefined;
-  fileLoadState?: FileFileLoadStateEnum | (string & {}) | undefined;
-  hashedSize?: string | undefined;
-  sha256?: string | undefined;
-  size?: string | undefined;
-  diskPath?: DiskPath | undefined;
-  partiallyHashed?: boolean | undefined;
-}
-export type FileList = Array<File>;
-export interface EnvironmentVariable {
-  val?: string | undefined;
-  name?: string | undefined;
-}
-export type EnvironmentVariableList = Array<EnvironmentVariable>;
-export interface Process {
-  argumentsTruncated?: boolean | undefined;
-  libraries?: FileList | undefined;
-  envVariables?: EnvironmentVariableList | undefined;
-  args?: StringList | undefined;
-  parentPid?: string | undefined;
-  userId?: string | undefined;
-  binary?: File | undefined;
-  envVariablesTruncated?: boolean | undefined;
-  pid?: string | undefined;
-  name?: string | undefined;
-  script?: File | undefined;
-}
-export type ProcessList = Array<Process>;
-export interface GoogleCloudSecuritycenterV1IamRolePermission {
-  role?: string | undefined;
-  name?: string | undefined;
-}
-export type GoogleCloudSecuritycenterV1IamRolePermissionList =
-  Array<GoogleCloudSecuritycenterV1IamRolePermission>;
-export interface GoogleCloudSecuritycenterV1IamDetails {
-  iamRolePermissions?: GoogleCloudSecuritycenterV1IamRolePermissionList | undefined;
 }
 export type ConnectionProtocolEnum =
   | "PROTOCOL_UNSPECIFIED"
@@ -586,294 +473,58 @@ export type ConnectionProtocolEnum =
   | "GRE"
   | "ESP";
 export interface Connection {
-  destinationIp?: string | undefined;
-  protocol?: ConnectionProtocolEnum | (string & {}) | undefined;
   sourceIp?: string | undefined;
   destinationPort?: number | undefined;
   sourcePort?: number | undefined;
+  protocol?: ConnectionProtocolEnum | (string & {}) | undefined;
+  destinationIp?: string | undefined;
 }
 export type ConnectionList = Array<Connection>;
-export interface OrgPolicy {
-  name?: string | undefined;
+export interface ToxicCombination {
+  attackExposureScore?: number | undefined;
+  relatedFindings?: StringList | undefined;
 }
-export type OrgPolicyList = Array<OrgPolicy>;
-export interface Notebook {
-  service?: string | undefined;
-  notebookUpdateTime?: string | undefined;
-  lastAuthor?: string | undefined;
-  name?: string | undefined;
+export interface TicketInfo {
+  uri?: string | undefined;
+  status?: string | undefined;
+  updateTime?: string | undefined;
+  description?: string | undefined;
+  id?: string | undefined;
+  assignee?: string | undefined;
 }
-export type FindingSeverityEnum = "SEVERITY_UNSPECIFIED" | "CRITICAL" | "HIGH" | "MEDIUM" | "LOW";
+export interface GoogleCloudSecuritycenterV1ExternalSystem {
+  caseSla?: string | undefined;
+  ticketInfo?: TicketInfo | undefined;
+  casePriority?: string | undefined;
+  externalUid?: string | undefined;
+  caseCloseTime?: string | undefined;
+  caseCreateTime?: string | undefined;
+  assignees?: StringList | undefined;
+  caseUri?: string | undefined;
+  status?: string | undefined;
+  name?: string | undefined;
+  externalSystemUpdateTime?: string | undefined;
+}
+export type GoogleCloudSecuritycenterV1ExternalSystemMap = {
+  [key: string]: GoogleCloudSecuritycenterV1ExternalSystem | undefined;
+};
 export type GroupMembershipGroupTypeEnum =
   | "GROUP_TYPE_UNSPECIFIED"
   | "GROUP_TYPE_TOXIC_COMBINATION"
   | "GROUP_TYPE_CHOKEPOINT";
 export interface GroupMembership {
-  groupId?: string | undefined;
   groupType?: GroupMembershipGroupTypeEnum | (string & {}) | undefined;
+  groupId?: string | undefined;
 }
 export type GroupMembershipList = Array<GroupMembership>;
-export type DataAccessEventOperationEnum = "OPERATION_UNSPECIFIED" | "READ" | "MOVE" | "COPY";
-export interface DataAccessEvent {
-  eventTime?: string | undefined;
-  principalEmail?: string | undefined;
-  eventId?: string | undefined;
-  operation?: DataAccessEventOperationEnum | (string & {}) | undefined;
-}
-export type DataAccessEventList = Array<DataAccessEvent>;
-export type AgentDataAccessEventOperationEnum = "OPERATION_UNSPECIFIED" | "READ" | "MOVE" | "COPY";
-export interface AgentDataAccessEvent {
-  eventTime?: string | undefined;
-  principalSubject?: string | undefined;
-  operation?: AgentDataAccessEventOperationEnum | (string & {}) | undefined;
-  eventId?: string | undefined;
-}
-export type AgentDataAccessEventList = Array<AgentDataAccessEvent>;
-export interface Chokepoint {
-  relatedFindings?: StringList | undefined;
-}
-export type RuntimeInfoImpactEnum =
-  | "RUNTIME_IMPACT_UNSPECIFIED"
-  | "NO_IMPACT"
-  | "POTENTIAL_IMPACT"
-  | "ACTIVE_IMPACT";
-export type RuntimeInfoEvidenceEnum =
-  | "RUNTIME_EVIDENCE_UNSPECIFIED"
-  | "VULNERABLE_PACKAGE_NOT_LOADED"
-  | "VULNERABLE_PACKAGE_LOADED"
-  | "VULNERABLE_CLASS_OR_SCRIPT_LOADED"
-  | "VULNERABLE_FUNCTION_EXECUTED";
-export interface RuntimeInfo {
-  impact?: RuntimeInfoImpactEnum | (string & {}) | undefined;
-  firstObservedTime?: string | undefined;
-  evidence?: RuntimeInfoEvidenceEnum | (string & {}) | undefined;
-  lastObservedTime?: string | undefined;
-}
-export interface SecurityBulletin {
-  suggestedUpgradeVersion?: string | undefined;
-  bulletinId?: string | undefined;
-  submissionTime?: string | undefined;
-}
-export interface Reference {
-  source?: string | undefined;
-  uri?: string | undefined;
-}
-export type ReferenceList = Array<Reference>;
-export interface Cwe {
-  references?: ReferenceList | undefined;
-  id?: string | undefined;
-}
-export type CweList = Array<Cwe>;
-export type CveExploitationActivityEnum =
-  | "EXPLOITATION_ACTIVITY_UNSPECIFIED"
-  | "WIDE"
-  | "CONFIRMED"
-  | "AVAILABLE"
-  | "ANTICIPATED"
-  | "NO_KNOWN";
-export type CveImpactEnum = "RISK_RATING_UNSPECIFIED" | "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
-export type Cvssv3IntegrityImpactEnum =
-  | "IMPACT_UNSPECIFIED"
-  | "IMPACT_HIGH"
-  | "IMPACT_LOW"
-  | "IMPACT_NONE";
-export type Cvssv3AvailabilityImpactEnum =
-  | "IMPACT_UNSPECIFIED"
-  | "IMPACT_HIGH"
-  | "IMPACT_LOW"
-  | "IMPACT_NONE";
-export type Cvssv3ScopeEnum = "SCOPE_UNSPECIFIED" | "SCOPE_UNCHANGED" | "SCOPE_CHANGED";
-export type Cvssv3UserInteractionEnum =
-  | "USER_INTERACTION_UNSPECIFIED"
-  | "USER_INTERACTION_NONE"
-  | "USER_INTERACTION_REQUIRED";
-export type Cvssv3AttackComplexityEnum =
-  | "ATTACK_COMPLEXITY_UNSPECIFIED"
-  | "ATTACK_COMPLEXITY_LOW"
-  | "ATTACK_COMPLEXITY_HIGH";
-export type Cvssv3AttackVectorEnum =
-  | "ATTACK_VECTOR_UNSPECIFIED"
-  | "ATTACK_VECTOR_NETWORK"
-  | "ATTACK_VECTOR_ADJACENT"
-  | "ATTACK_VECTOR_LOCAL"
-  | "ATTACK_VECTOR_PHYSICAL";
-export type Cvssv3PrivilegesRequiredEnum =
-  | "PRIVILEGES_REQUIRED_UNSPECIFIED"
-  | "PRIVILEGES_REQUIRED_NONE"
-  | "PRIVILEGES_REQUIRED_LOW"
-  | "PRIVILEGES_REQUIRED_HIGH";
-export type Cvssv3ConfidentialityImpactEnum =
-  | "IMPACT_UNSPECIFIED"
-  | "IMPACT_HIGH"
-  | "IMPACT_LOW"
-  | "IMPACT_NONE";
-export interface Cvssv3 {
-  baseScore?: number | undefined;
-  integrityImpact?: Cvssv3IntegrityImpactEnum | (string & {}) | undefined;
-  availabilityImpact?: Cvssv3AvailabilityImpactEnum | (string & {}) | undefined;
-  scope?: Cvssv3ScopeEnum | (string & {}) | undefined;
-  userInteraction?: Cvssv3UserInteractionEnum | (string & {}) | undefined;
-  attackComplexity?: Cvssv3AttackComplexityEnum | (string & {}) | undefined;
-  attackVector?: Cvssv3AttackVectorEnum | (string & {}) | undefined;
-  privilegesRequired?: Cvssv3PrivilegesRequiredEnum | (string & {}) | undefined;
-  confidentialityImpact?: Cvssv3ConfidentialityImpactEnum | (string & {}) | undefined;
-}
-export interface Cve {
-  zeroDay?: boolean | undefined;
-  exploitReleaseDate?: string | undefined;
-  id?: string | undefined;
-  exploitationActivity?: CveExploitationActivityEnum | (string & {}) | undefined;
-  observedInTheWild?: boolean | undefined;
-  references?: ReferenceList | undefined;
-  impact?: CveImpactEnum | (string & {}) | undefined;
-  firstExploitationDate?: string | undefined;
-  upstreamFixAvailable?: boolean | undefined;
-  cvssv3?: Cvssv3 | undefined;
-}
-export interface Package {
-  cpeUri?: string | undefined;
-  packageType?: string | undefined;
-  packageName?: string | undefined;
-  packageVersion?: string | undefined;
-}
-export interface Vulnerability {
-  runtimeInfo?: RuntimeInfo | undefined;
-  securityBulletin?: SecurityBulletin | undefined;
-  providerRiskScore?: string | undefined;
-  cwes?: CweList | undefined;
-  reachable?: boolean | undefined;
-  cve?: Cve | undefined;
-  fixedPackage?: Package | undefined;
-  offendingPackage?: Package | undefined;
-}
-export type FindingFindingClassEnum =
-  | "FINDING_CLASS_UNSPECIFIED"
-  | "THREAT"
-  | "VULNERABILITY"
-  | "MISCONFIGURATION"
-  | "OBSERVATION"
-  | "SCC_ERROR"
-  | "POSTURE_VIOLATION"
-  | "TOXIC_COMBINATION"
-  | "SENSITIVE_DATA_RISK"
-  | "CHOKEPOINT"
-  | "EXTERNAL_EXPOSURE"
-  | "SECRET";
-export interface KernelRootkit {
-  unexpectedFtraceHandler?: boolean | undefined;
-  unexpectedReadOnlyDataModification?: boolean | undefined;
-  unexpectedProcessesInRunqueue?: boolean | undefined;
-  unexpectedKernelCodePages?: boolean | undefined;
-  unexpectedSystemCallHandler?: boolean | undefined;
-  name?: string | undefined;
-  unexpectedCodeModification?: boolean | undefined;
-  unexpectedInterruptHandler?: boolean | undefined;
-  unexpectedKprobeHandler?: boolean | undefined;
-}
-export type DiscoveredWorkloadWorkloadTypeEnum =
-  | "WORKLOAD_TYPE_UNSPECIFIED"
-  | "MCP_SERVER"
-  | "AI_INFERENCE"
-  | "AGENT";
-export type DiscoveredWorkloadConfidenceEnum = "CONFIDENCE_UNSPECIFIED" | "CONFIDENCE_HIGH";
-export interface DiscoveredWorkload {
-  workloadType?: DiscoveredWorkloadWorkloadTypeEnum | (string & {}) | undefined;
-  detectedRelevantPackages?: boolean | undefined;
-  detectedRelevantKeywords?: boolean | undefined;
-  confidence?: DiscoveredWorkloadConfidenceEnum | (string & {}) | undefined;
-  detectedRelevantHardware?: boolean | undefined;
-}
-export type DataRetentionDeletionEventEventTypeEnum =
-  | "EVENT_TYPE_UNSPECIFIED"
-  | "EVENT_TYPE_MAX_TTL_EXCEEDED"
-  | "EVENT_TYPE_MAX_TTL_FROM_CREATION"
-  | "EVENT_TYPE_MAX_TTL_FROM_LAST_MODIFICATION"
-  | "EVENT_TYPE_MIN_TTL_FROM_CREATION";
-export interface DataRetentionDeletionEvent {
-  maxRetentionAllowed?: string | undefined;
-  eventDetectionTime?: string | undefined;
-  minRetentionAllowed?: string | undefined;
-  eventType?: DataRetentionDeletionEventEventTypeEnum | (string & {}) | undefined;
-  dataObjectCount?: string | undefined;
-}
-export type DataRetentionDeletionEventList = Array<DataRetentionDeletionEvent>;
-export type RoleKindEnum = "KIND_UNSPECIFIED" | "ROLE" | "CLUSTER_ROLE";
-export interface Role {
-  kind?: RoleKindEnum | (string & {}) | undefined;
-  ns?: string | undefined;
+export interface GoogleCloudSecuritycenterV1IamRolePermission {
+  role?: string | undefined;
   name?: string | undefined;
 }
-export type SubjectKindEnum = "AUTH_TYPE_UNSPECIFIED" | "USER" | "SERVICEACCOUNT" | "GROUP";
-export interface Subject {
-  ns?: string | undefined;
-  name?: string | undefined;
-  kind?: SubjectKindEnum | (string & {}) | undefined;
-}
-export type SubjectList = Array<Subject>;
-export interface GoogleCloudSecuritycenterV1Binding {
-  role?: Role | undefined;
-  name?: string | undefined;
-  subjects?: SubjectList | undefined;
-  ns?: string | undefined;
-}
-export type GoogleCloudSecuritycenterV1BindingList = Array<GoogleCloudSecuritycenterV1Binding>;
-export interface Label {
-  name?: string | undefined;
-  value?: string | undefined;
-}
-export type LabelList = Array<Label>;
-export interface Container {
-  name?: string | undefined;
-  uri?: string | undefined;
-  labels?: LabelList | undefined;
-  imageId?: string | undefined;
-  createTime?: string | undefined;
-}
-export type ContainerList = Array<Container>;
-export interface Pod {
-  labels?: LabelList | undefined;
-  name?: string | undefined;
-  containers?: ContainerList | undefined;
-  ns?: string | undefined;
-}
-export type PodList = Array<Pod>;
-export type Node = OrgPolicy;
-export type NodeList = Array<OrgPolicy>;
-export type GoogleCloudSecuritycenterV1KubernetesCluster = OrgPolicy;
-export type GoogleCloudSecuritycenterV1KubernetesClusterList = Array<OrgPolicy>;
-export interface AccessReview {
-  subresource?: string | undefined;
-  resource?: string | undefined;
-  name?: string | undefined;
-  ns?: string | undefined;
-  group?: string | undefined;
-  verb?: string | undefined;
-  version?: string | undefined;
-}
-export type AccessReviewList = Array<AccessReview>;
-export interface NodePool {
-  nodes?: NodeList | undefined;
-  name?: string | undefined;
-}
-export type NodePoolList = Array<NodePool>;
-export type RoleList = Array<Role>;
-export interface Securitycenter_Object {
-  containers?: ContainerList | undefined;
-  ns?: string | undefined;
-  name?: string | undefined;
-  group?: string | undefined;
-  kind?: string | undefined;
-}
-export type Securitycenter_ObjectList = Array<Securitycenter_Object>;
-export interface Kubernetes {
-  bindings?: GoogleCloudSecuritycenterV1BindingList | undefined;
-  pods?: PodList | undefined;
-  nodes?: NodeList | undefined;
-  clusters?: GoogleCloudSecuritycenterV1KubernetesClusterList | undefined;
-  accessReviews?: AccessReviewList | undefined;
-  nodePools?: NodePoolList | undefined;
-  roles?: RoleList | undefined;
-  objects?: Securitycenter_ObjectList | undefined;
+export type GoogleCloudSecuritycenterV1IamRolePermissionList =
+  Array<GoogleCloudSecuritycenterV1IamRolePermission>;
+export interface GoogleCloudSecuritycenterV1IamDetails {
+  iamRolePermissions?: GoogleCloudSecuritycenterV1IamRolePermissionList | undefined;
 }
 export type CloudDlpDataProfileParentTypeEnum =
   | "PARENT_TYPE_UNSPECIFIED"
@@ -889,8 +540,8 @@ export interface SensitivityScore {
   score?: SensitivityScoreScoreEnum | (string & {}) | undefined;
 }
 export interface InfoType {
-  sensitivityScore?: SensitivityScore | undefined;
   version?: string | undefined;
+  sensitivityScore?: SensitivityScore | undefined;
   name?: string | undefined;
 }
 export type InfoTypeList = Array<InfoType>;
@@ -899,6 +550,191 @@ export interface CloudDlpDataProfile {
   infoTypes?: InfoTypeList | undefined;
   dataProfile?: string | undefined;
 }
+export type CloudControlTypeEnum = "CLOUD_CONTROL_TYPE_UNSPECIFIED" | "BUILT_IN" | "CUSTOM";
+export interface CloudControl {
+  cloudControlName?: string | undefined;
+  version?: number | undefined;
+  type?: CloudControlTypeEnum | (string & {}) | undefined;
+  policyType?: string | undefined;
+}
+export type FrameworkTypeEnum =
+  | "FRAMEWORK_TYPE_UNSPECIFIED"
+  | "FRAMEWORK_TYPE_BUILT_IN"
+  | "FRAMEWORK_TYPE_CUSTOM";
+export type FrameworkCategoryItemEnum =
+  | "FRAMEWORK_CATEGORY_UNSPECIFIED"
+  | "SECURITY_BENCHMARKS"
+  | "ASSURED_WORKLOADS"
+  | "DATA_SECURITY"
+  | "GOOGLE_BEST_PRACTICES"
+  | "CUSTOM_FRAMEWORK";
+export type FrameworkCategoryItemEnumList = Array<FrameworkCategoryItemEnum | (string & {})>;
+export interface Control {
+  controlName?: string | undefined;
+  displayName?: string | undefined;
+}
+export type ControlList = Array<Control>;
+export interface Framework {
+  displayName?: string | undefined;
+  type?: FrameworkTypeEnum | (string & {}) | undefined;
+  name?: string | undefined;
+  category?: FrameworkCategoryItemEnumList | undefined;
+  controls?: ControlList | undefined;
+}
+export type FrameworkList = Array<Framework>;
+export interface ComplianceDetails {
+  cloudControlDeploymentNames?: StringList | undefined;
+  cloudControl?: CloudControl | undefined;
+  frameworks?: FrameworkList | undefined;
+}
+export type DataRetentionDeletionEventEventTypeEnum =
+  | "EVENT_TYPE_UNSPECIFIED"
+  | "EVENT_TYPE_MAX_TTL_EXCEEDED"
+  | "EVENT_TYPE_MAX_TTL_FROM_CREATION"
+  | "EVENT_TYPE_MAX_TTL_FROM_LAST_MODIFICATION"
+  | "EVENT_TYPE_MIN_TTL_FROM_CREATION";
+export interface DataRetentionDeletionEvent {
+  dataObjectCount?: string | undefined;
+  eventDetectionTime?: string | undefined;
+  minRetentionAllowed?: string | undefined;
+  eventType?: DataRetentionDeletionEventEventTypeEnum | (string & {}) | undefined;
+  maxRetentionAllowed?: string | undefined;
+}
+export type DataRetentionDeletionEventList = Array<DataRetentionDeletionEvent>;
+export interface OrgPolicy {
+  name?: string | undefined;
+}
+export type OrgPolicyList = Array<OrgPolicy>;
+export interface Notebook {
+  lastAuthor?: string | undefined;
+  notebookUpdateTime?: string | undefined;
+  name?: string | undefined;
+  service?: string | undefined;
+}
+export type AgentDataAccessEventOperationEnum = "OPERATION_UNSPECIFIED" | "READ" | "MOVE" | "COPY";
+export interface AgentDataAccessEvent {
+  eventId?: string | undefined;
+  principalSubject?: string | undefined;
+  eventTime?: string | undefined;
+  operation?: AgentDataAccessEventOperationEnum | (string & {}) | undefined;
+}
+export type AgentDataAccessEventList = Array<AgentDataAccessEvent>;
+export interface Label {
+  name?: string | undefined;
+  value?: string | undefined;
+}
+export type LabelList = Array<Label>;
+export interface Container {
+  uri?: string | undefined;
+  createTime?: string | undefined;
+  imageId?: string | undefined;
+  name?: string | undefined;
+  labels?: LabelList | undefined;
+}
+export type ContainerList = Array<Container>;
+export interface PortRange {
+  max?: string | undefined;
+  min?: string | undefined;
+}
+export type PortRangeList = Array<PortRange>;
+export interface IpRule {
+  portRanges?: PortRangeList | undefined;
+  protocol?: string | undefined;
+}
+export type IpRuleList = Array<IpRule>;
+export interface Allowed {
+  ipRules?: IpRuleList | undefined;
+}
+export type IpRulesDirectionEnum = "DIRECTION_UNSPECIFIED" | "INGRESS" | "EGRESS";
+export type Denied = Allowed;
+export interface IpRules {
+  allowed?: Allowed | undefined;
+  exposedServices?: StringList | undefined;
+  sourceIpRanges?: StringList | undefined;
+  direction?: IpRulesDirectionEnum | (string & {}) | undefined;
+  denied?: Allowed | undefined;
+  destinationIpRanges?: StringList | undefined;
+}
+export type SecretStatusValidityEnum =
+  | "SECRET_VALIDITY_UNSPECIFIED"
+  | "SECRET_VALIDITY_UNSUPPORTED"
+  | "SECRET_VALIDITY_FAILED"
+  | "SECRET_VALIDITY_INVALID"
+  | "SECRET_VALIDITY_VALID";
+export interface SecretStatus {
+  validity?: SecretStatusValidityEnum | (string & {}) | undefined;
+  lastUpdatedTime?: string | undefined;
+}
+export interface SecretEnvironmentVariable {
+  key?: string | undefined;
+}
+export interface SecretFilePath {
+  path?: string | undefined;
+}
+export interface Secret {
+  status?: SecretStatus | undefined;
+  type?: string | undefined;
+  environmentVariable?: SecretEnvironmentVariable | undefined;
+  filePath?: SecretFilePath | undefined;
+}
+export interface AgentSession {
+  sessionId?: string | undefined;
+}
+export type AgentSessionList = Array<AgentSession>;
+export type JobStateEnum = "JOB_STATE_UNSPECIFIED" | "PENDING" | "RUNNING" | "SUCCEEDED" | "FAILED";
+export interface Job {
+  name?: string | undefined;
+  state?: JobStateEnum | (string & {}) | undefined;
+  errorCode?: number | undefined;
+  location?: string | undefined;
+}
+export type FindingFindingClassEnum =
+  | "FINDING_CLASS_UNSPECIFIED"
+  | "THREAT"
+  | "VULNERABILITY"
+  | "MISCONFIGURATION"
+  | "OBSERVATION"
+  | "SCC_ERROR"
+  | "POSTURE_VIOLATION"
+  | "TOXIC_COMBINATION"
+  | "SENSITIVE_DATA_RISK"
+  | "CHOKEPOINT"
+  | "EXTERNAL_EXPOSURE"
+  | "SECRET";
+export type GoogleCloudSecuritycenterV1DataprocCluster = OrgPolicy;
+export type GoogleCloudSecuritycenterV1DataprocClusterList = Array<OrgPolicy>;
+export interface Dataproc {
+  clusters?: GoogleCloudSecuritycenterV1DataprocClusterList | undefined;
+}
+export interface AffectedResources {
+  count?: string | undefined;
+}
+export type DiscoveredWorkloadWorkloadTypeEnum =
+  | "WORKLOAD_TYPE_UNSPECIFIED"
+  | "MCP_SERVER"
+  | "AI_INFERENCE"
+  | "AGENT";
+export type DiscoveredWorkloadConfidenceEnum = "CONFIDENCE_UNSPECIFIED" | "CONFIDENCE_HIGH";
+export interface DiscoveredWorkload {
+  workloadType?: DiscoveredWorkloadWorkloadTypeEnum | (string & {}) | undefined;
+  detectedRelevantHardware?: boolean | undefined;
+  detectedRelevantKeywords?: boolean | undefined;
+  confidence?: DiscoveredWorkloadConfidenceEnum | (string & {}) | undefined;
+  detectedRelevantPackages?: boolean | undefined;
+}
+export interface CloudRun {
+  revisions?: StringList | undefined;
+}
+export interface ExfilResource {
+  name?: string | undefined;
+  components?: StringList | undefined;
+}
+export type ExfilResourceList = Array<ExfilResource>;
+export interface Exfiltration {
+  targets?: ExfilResourceList | undefined;
+  sources?: ExfilResourceList | undefined;
+  totalExfiltratedBytes?: string | undefined;
+}
 export interface PolicyDriftDetails {
   field?: string | undefined;
   expectedValue?: string | undefined;
@@ -906,79 +742,311 @@ export interface PolicyDriftDetails {
 }
 export type PolicyDriftDetailsList = Array<PolicyDriftDetails>;
 export interface SecurityPosture {
-  postureDeploymentResource?: string | undefined;
-  changedPolicy?: string | undefined;
-  policyDriftDetails?: PolicyDriftDetailsList | undefined;
-  postureDeployment?: string | undefined;
   revisionId?: string | undefined;
-  name?: string | undefined;
-  policy?: string | undefined;
+  postureDeployment?: string | undefined;
+  postureDeploymentResource?: string | undefined;
   policySet?: string | undefined;
+  policy?: string | undefined;
+  changedPolicy?: string | undefined;
+  name?: string | undefined;
+  policyDriftDetails?: PolicyDriftDetailsList | undefined;
 }
-export interface Contact {
-  email?: string | undefined;
+export interface Geolocation {
+  regionCode?: string | undefined;
 }
-export type ContactList = Array<Contact>;
-export interface ContactDetails {
-  contacts?: ContactList | undefined;
+export interface ServiceAccountDelegationInfo {
+  principalSubject?: string | undefined;
+  principalEmail?: string | undefined;
 }
-export type ContactDetailsMap = { [key: string]: ContactDetails | undefined };
-export type Disk = OrgPolicy;
-export interface Agent {
-  displayName?: string | undefined;
-  id?: string | undefined;
-}
-export interface Database {
+export type ServiceAccountDelegationInfoList = Array<ServiceAccountDelegationInfo>;
+export interface Access {
+  userAgent?: string | undefined;
+  serviceAccountKeyName?: string | undefined;
+  callerIpGeo?: Geolocation | undefined;
+  methodName?: string | undefined;
+  serviceAccountDelegationInfo?: ServiceAccountDelegationInfoList | undefined;
+  serviceName?: string | undefined;
+  principalSubject?: string | undefined;
+  userAgentFamily?: string | undefined;
+  principalEmail?: string | undefined;
+  callerIp?: string | undefined;
   userName?: string | undefined;
-  grantees?: StringList | undefined;
+}
+export type AiModelDeploymentPlatformEnum =
+  | "DEPLOYMENT_PLATFORM_UNSPECIFIED"
+  | "VERTEX_AI"
+  | "GKE"
+  | "GCE"
+  | "FINE_TUNED_MODEL";
+export interface AiModel {
+  location?: string | undefined;
+  library?: string | undefined;
+  deploymentPlatform?: AiModelDeploymentPlatformEnum | (string & {}) | undefined;
+  domain?: string | undefined;
+  displayName?: string | undefined;
+  name?: string | undefined;
+  usageCategory?: string | undefined;
+  publisher?: string | undefined;
+}
+export type Disk = OrgPolicy;
+export type Network = OrgPolicy;
+export type NetworkList = Array<OrgPolicy>;
+export interface Chokepoint {
+  relatedFindings?: StringList | undefined;
+}
+export interface SecurityMarks {
+  name?: string | undefined;
+  marks?: StringMap | undefined;
+  canonicalName?: string | undefined;
+}
+export interface HttpResponse {
+  path?: string | undefined;
+  statusCode?: string | undefined;
+}
+export type HttpResponseList = Array<HttpResponse>;
+export type ExternalExposureFirewallDirectionEnum =
+  | "FIREWALL_DIRECTION_UNSPECIFIED"
+  | "FIREWALL_DIRECTION_INGRESS"
+  | "FIREWALL_DIRECTION_EGRESS";
+export interface ExternalExposure {
+  exposedApplication?: string | undefined;
+  forwardingRule?: string | undefined;
+  publicIpAddress?: string | undefined;
+  exposedEndpoint?: string | undefined;
+  backendService?: string | undefined;
+  firewallTargetType?: string | undefined;
+  detector?: string | undefined;
+  privateIpAddress?: string | undefined;
+  instanceGroup?: string | undefined;
+  backendBucket?: string | undefined;
+  hostnameUri?: string | undefined;
+  firewallRuleType?: string | undefined;
+  pscServiceAttachment?: string | undefined;
+  networkEndpointGroup?: string | undefined;
+  httpResponse?: HttpResponseList | undefined;
+  firewallServiceAccount?: string | undefined;
+  firewallPolicyPriority?: number | undefined;
+  iapEnabled?: boolean | undefined;
+  networkPathInsightsGenerationTime?: string | undefined;
+  loadBalancerFirewallPolicy?: string | undefined;
+  firewallTargetTags?: StringList | undefined;
+  publicPort?: string | undefined;
+  internalBackendService?: string | undefined;
+  privatePort?: string | undefined;
+  loadBalancerType?: string | undefined;
+  firewallSourceRanges?: StringList | undefined;
+  firewallPriority?: number | undefined;
+  firewallSecureTargetTags?: StringList | undefined;
+  pscNetworkAttachment?: string | undefined;
+  serviceFirewallPolicy?: string | undefined;
+  networkEndpointGroupType?: string | undefined;
+  firewallDirection?: ExternalExposureFirewallDirectionEnum | (string & {}) | undefined;
+  exposedService?: string | undefined;
+  networkIngressFirewallPolicy?: string | undefined;
+}
+export interface Agent {
+  id?: string | undefined;
+  displayName?: string | undefined;
+}
+export type DataFlowEventOperationEnum = "OPERATION_UNSPECIFIED" | "READ" | "MOVE" | "COPY";
+export interface DataFlowEvent {
+  eventId?: string | undefined;
+  eventTime?: string | undefined;
+  operation?: DataFlowEventOperationEnum | (string & {}) | undefined;
+  principalEmail?: string | undefined;
+  violatedLocation?: string | undefined;
+}
+export type DataFlowEventList = Array<DataFlowEvent>;
+export type FindingStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "INACTIVE";
+export type DetectorReferenceSeverityEnum =
+  | "SEVERITY_UNSPECIFIED"
+  | "CRITICAL"
+  | "HIGH"
+  | "MEDIUM"
+  | "LOW";
+export interface DetectorReference {
+  severity?: DetectorReferenceSeverityEnum | (string & {}) | undefined;
+  detectorId?: string | undefined;
+  recommendation?: string | undefined;
+  displayName?: string | undefined;
+  explanation?: string | undefined;
+}
+export type DetectorReferenceList = Array<DetectorReference>;
+export interface InvocationReference {
+  invocationId?: string | undefined;
+}
+export type InvocationReferenceList = Array<InvocationReference>;
+export interface AgentAnomaly {
+  detectorReferences?: DetectorReferenceList | undefined;
+  invocationReferences?: InvocationReferenceList | undefined;
+  confidenceScore?: number | undefined;
+}
+export type ArtifactGuardPolicyTypeEnum =
+  | "ARTIFACT_GUARD_POLICY_TYPE_UNSPECIFIED"
+  | "VULNERABILITY";
+export interface ArtifactGuardPolicy {
+  type?: ArtifactGuardPolicyTypeEnum | (string & {}) | undefined;
+  failureReason?: string | undefined;
+  policyId?: string | undefined;
+}
+export type ArtifactGuardPolicyList = Array<ArtifactGuardPolicy>;
+export interface ArtifactGuardPolicies {
+  failingPolicies?: ArtifactGuardPolicyList | undefined;
+  resourceId?: string | undefined;
+}
+export interface DynamicMuteRecord {
+  muteConfig?: string | undefined;
+  matchTime?: string | undefined;
+}
+export type DynamicMuteRecordList = Array<DynamicMuteRecord>;
+export type StaticMuteStateEnum = "MUTE_UNSPECIFIED" | "MUTED" | "UNMUTED" | "UNDEFINED";
+export interface StaticMute {
+  state?: StaticMuteStateEnum | (string & {}) | undefined;
+  applyTime?: string | undefined;
+}
+export interface MuteInfo {
+  dynamicMuteRecords?: DynamicMuteRecordList | undefined;
+  staticMute?: StaticMute | undefined;
+}
+export type FindingMuteEnum = "MUTE_UNSPECIFIED" | "MUTED" | "UNMUTED" | "UNDEFINED";
+export interface KernelRootkit {
+  unexpectedKprobeHandler?: boolean | undefined;
+  unexpectedKernelCodePages?: boolean | undefined;
+  unexpectedReadOnlyDataModification?: boolean | undefined;
+  name?: string | undefined;
+  unexpectedInterruptHandler?: boolean | undefined;
+  unexpectedFtraceHandler?: boolean | undefined;
+  unexpectedCodeModification?: boolean | undefined;
+  unexpectedProcessesInRunqueue?: boolean | undefined;
+  unexpectedSystemCallHandler?: boolean | undefined;
+}
+export interface CloudLoggingEntry {
+  insertId?: string | undefined;
+  timestamp?: string | undefined;
+  logId?: string | undefined;
+  resourceContainer?: string | undefined;
+}
+export interface LogEntry {
+  cloudLoggingEntry?: CloudLoggingEntry | undefined;
+}
+export type LogEntryList = Array<LogEntry>;
+export type FindingSeverityEnum = "SEVERITY_UNSPECIFIED" | "CRITICAL" | "HIGH" | "MEDIUM" | "LOW";
+export type DataAccessEventOperationEnum = "OPERATION_UNSPECIFIED" | "READ" | "MOVE" | "COPY";
+export interface DataAccessEvent {
+  eventId?: string | undefined;
+  principalEmail?: string | undefined;
+  eventTime?: string | undefined;
+  operation?: DataAccessEventOperationEnum | (string & {}) | undefined;
+}
+export type DataAccessEventList = Array<DataAccessEvent>;
+export interface Dataset {
+  displayName?: string | undefined;
+  source?: string | undefined;
+  name?: string | undefined;
+}
+export type DatasetList = Array<Dataset>;
+export interface Pipeline {
   name?: string | undefined;
   displayName?: string | undefined;
-  version?: string | undefined;
-  query?: string | undefined;
 }
-export interface Attack {
-  volumeBpsLong?: string | undefined;
-  volumePpsLong?: string | undefined;
-  volumeBps?: number | undefined;
-  volumePps?: number | undefined;
-  classification?: string | undefined;
+export type PipelineList = Array<Pipeline>;
+export interface VertexAi {
+  datasets?: DatasetList | undefined;
+  pipelines?: PipelineList | undefined;
 }
-export interface SecurityPolicy {
-  type?: string | undefined;
+export type Node = OrgPolicy;
+export type NodeList = Array<OrgPolicy>;
+export interface Securitycenter_Object {
   name?: string | undefined;
-  preview?: boolean | undefined;
+  group?: string | undefined;
+  ns?: string | undefined;
+  kind?: string | undefined;
+  containers?: ContainerList | undefined;
 }
-export interface Requests {
-  longTermDenied?: number | undefined;
-  shortTermAllowed?: number | undefined;
-  longTermAllowed?: number | undefined;
-  ratio?: number | undefined;
+export type Securitycenter_ObjectList = Array<Securitycenter_Object>;
+export type GoogleCloudSecuritycenterV1KubernetesCluster = OrgPolicy;
+export type GoogleCloudSecuritycenterV1KubernetesClusterList = Array<OrgPolicy>;
+export type RoleKindEnum = "KIND_UNSPECIFIED" | "ROLE" | "CLUSTER_ROLE";
+export interface Role {
+  kind?: RoleKindEnum | (string & {}) | undefined;
+  ns?: string | undefined;
+  name?: string | undefined;
 }
-export interface AdaptiveProtection {
-  confidence?: number | undefined;
+export type RoleList = Array<Role>;
+export type SubjectKindEnum = "AUTH_TYPE_UNSPECIFIED" | "USER" | "SERVICEACCOUNT" | "GROUP";
+export interface Subject {
+  name?: string | undefined;
+  kind?: SubjectKindEnum | (string & {}) | undefined;
+  ns?: string | undefined;
 }
-export interface CloudArmor {
-  attack?: Attack | undefined;
-  securityPolicy?: SecurityPolicy | undefined;
-  duration?: string | undefined;
-  requests?: Requests | undefined;
-  threatVector?: string | undefined;
-  adaptiveProtection?: AdaptiveProtection | undefined;
+export type SubjectList = Array<Subject>;
+export interface GoogleCloudSecuritycenterV1Binding {
+  role?: Role | undefined;
+  ns?: string | undefined;
+  name?: string | undefined;
+  subjects?: SubjectList | undefined;
 }
-export interface CloudRun {
-  revisions?: StringList | undefined;
+export type GoogleCloudSecuritycenterV1BindingList = Array<GoogleCloudSecuritycenterV1Binding>;
+export interface NodePool {
+  name?: string | undefined;
+  nodes?: NodeList | undefined;
+}
+export type NodePoolList = Array<NodePool>;
+export interface AccessReview {
+  name?: string | undefined;
+  subresource?: string | undefined;
+  verb?: string | undefined;
+  ns?: string | undefined;
+  version?: string | undefined;
+  group?: string | undefined;
+  resource?: string | undefined;
+}
+export type AccessReviewList = Array<AccessReview>;
+export interface Pod {
+  name?: string | undefined;
+  containers?: ContainerList | undefined;
+  labels?: LabelList | undefined;
+  ns?: string | undefined;
+}
+export type PodList = Array<Pod>;
+export interface Kubernetes {
+  nodes?: NodeList | undefined;
+  objects?: Securitycenter_ObjectList | undefined;
+  clusters?: GoogleCloudSecuritycenterV1KubernetesClusterList | undefined;
+  roles?: RoleList | undefined;
+  bindings?: GoogleCloudSecuritycenterV1BindingList | undefined;
+  nodePools?: NodePoolList | undefined;
+  accessReviews?: AccessReviewList | undefined;
+  pods?: PodList | undefined;
+}
+export type IamBindingActionEnum = "ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export interface IamBinding {
+  action?: IamBindingActionEnum | (string & {}) | undefined;
+  role?: string | undefined;
+  member?: string | undefined;
+}
+export type IamBindingList = Array<IamBinding>;
+export interface Application {
+  baseUri?: string | undefined;
+  fullUri?: string | undefined;
+}
+export interface CloudDlpInspection {
+  inspectJob?: string | undefined;
+  fullScan?: boolean | undefined;
+  infoTypeCount?: string | undefined;
+  infoType?: string | undefined;
 }
 export interface YaraRuleSignature {
   yaraRule?: string | undefined;
 }
 export interface Detection {
-  percentPagesMatched?: number | undefined;
   binary?: string | undefined;
+  percentPagesMatched?: number | undefined;
 }
 export type DetectionList = Array<Detection>;
 export interface MemoryHashSignature {
-  binaryFamily?: string | undefined;
   detections?: DetectionList | undefined;
+  binaryFamily?: string | undefined;
 }
 export type ProcessSignatureSignatureTypeEnum =
   | "SIGNATURE_TYPE_UNSPECIFIED"
@@ -991,185 +1059,116 @@ export interface ProcessSignature {
 }
 export type ProcessSignatureList = Array<ProcessSignature>;
 export interface Indicator {
+  uris?: StringList | undefined;
   domains?: StringList | undefined;
   ipAddresses?: StringList | undefined;
-  uris?: StringList | undefined;
   signatures?: ProcessSignatureList | undefined;
 }
-export type DataFlowEventOperationEnum = "OPERATION_UNSPECIFIED" | "READ" | "MOVE" | "COPY";
-export interface DataFlowEvent {
-  eventId?: string | undefined;
-  eventTime?: string | undefined;
-  operation?: DataFlowEventOperationEnum | (string & {}) | undefined;
-  violatedLocation?: string | undefined;
-  principalEmail?: string | undefined;
+export interface PolicyViolationSummary {
+  evaluationErrorsCount?: string | undefined;
+  outOfScopeResourcesCount?: string | undefined;
+  policyViolationsCount?: string | undefined;
+  conformantResourcesCount?: string | undefined;
 }
-export type DataFlowEventList = Array<DataFlowEvent>;
+export interface SecurityPolicy {
+  name?: string | undefined;
+  preview?: boolean | undefined;
+  type?: string | undefined;
+}
+export interface Requests {
+  ratio?: number | undefined;
+  shortTermAllowed?: number | undefined;
+  longTermDenied?: number | undefined;
+  longTermAllowed?: number | undefined;
+}
+export interface Attack {
+  volumeBpsLong?: string | undefined;
+  volumeBps?: number | undefined;
+  volumePps?: number | undefined;
+  volumePpsLong?: string | undefined;
+  classification?: string | undefined;
+}
+export interface AdaptiveProtection {
+  confidence?: number | undefined;
+}
+export interface CloudArmor {
+  securityPolicy?: SecurityPolicy | undefined;
+  threatVector?: string | undefined;
+  requests?: Requests | undefined;
+  attack?: Attack | undefined;
+  adaptiveProtection?: AdaptiveProtection | undefined;
+  duration?: string | undefined;
+}
+export interface DiskPath {
+  partitionUuid?: string | undefined;
+  relativePath?: string | undefined;
+}
+export type FileFileLoadStateEnum =
+  | "FILE_LOAD_STATE_UNSPECIFIED"
+  | "LOADED_BY_PROCESS"
+  | "NOT_LOADED_BY_PROCESS";
+export type FileOperationTypeEnum =
+  | "OPERATION_TYPE_UNSPECIFIED"
+  | "OPEN"
+  | "READ"
+  | "RENAME"
+  | "WRITE"
+  | "EXECUTE";
+export interface FileOperation {
+  type?: FileOperationTypeEnum | (string & {}) | undefined;
+}
+export type FileOperationList = Array<FileOperation>;
+export interface File {
+  hashedSize?: string | undefined;
+  partiallyHashed?: boolean | undefined;
+  diskPath?: DiskPath | undefined;
+  contents?: string | undefined;
+  size?: string | undefined;
+  path?: string | undefined;
+  sha256?: string | undefined;
+  fileLoadState?: FileFileLoadStateEnum | (string & {}) | undefined;
+  operations?: FileOperationList | undefined;
+}
+export type FileList = Array<File>;
 export type LoadBalancer = OrgPolicy;
 export type LoadBalancerList = Array<OrgPolicy>;
-export type CloudControlTypeEnum = "CLOUD_CONTROL_TYPE_UNSPECIFIED" | "BUILT_IN" | "CUSTOM";
-export interface CloudControl {
-  type?: CloudControlTypeEnum | (string & {}) | undefined;
-  cloudControlName?: string | undefined;
-  version?: number | undefined;
-  policyType?: string | undefined;
+export interface BackupDisasterRecovery {
+  backupTemplate?: string | undefined;
+  policies?: StringList | undefined;
+  policyOptions?: StringList | undefined;
+  storagePool?: string | undefined;
+  backupCreateTime?: string | undefined;
+  profile?: string | undefined;
+  host?: string | undefined;
+  applications?: StringList | undefined;
+  appliance?: string | undefined;
+  backupType?: string | undefined;
 }
-export type FrameworkTypeEnum =
-  | "FRAMEWORK_TYPE_UNSPECIFIED"
-  | "FRAMEWORK_TYPE_BUILT_IN"
-  | "FRAMEWORK_TYPE_CUSTOM";
-export interface Control {
-  displayName?: string | undefined;
-  controlName?: string | undefined;
+export interface Compliance {
+  standard?: string | undefined;
+  ids?: StringList | undefined;
+  version?: string | undefined;
 }
-export type ControlList = Array<Control>;
-export type FrameworkCategoryItemEnum =
-  | "FRAMEWORK_CATEGORY_UNSPECIFIED"
-  | "SECURITY_BENCHMARKS"
-  | "ASSURED_WORKLOADS"
-  | "DATA_SECURITY"
-  | "GOOGLE_BEST_PRACTICES"
-  | "CUSTOM_FRAMEWORK";
-export type FrameworkCategoryItemEnumList = Array<FrameworkCategoryItemEnum | (string & {})>;
-export interface Framework {
-  type?: FrameworkTypeEnum | (string & {}) | undefined;
-  controls?: ControlList | undefined;
-  name?: string | undefined;
-  displayName?: string | undefined;
-  category?: FrameworkCategoryItemEnumList | undefined;
-}
-export type FrameworkList = Array<Framework>;
-export interface ComplianceDetails {
-  cloudControlDeploymentNames?: StringList | undefined;
-  cloudControl?: CloudControl | undefined;
-  frameworks?: FrameworkList | undefined;
-}
-export type JobStateEnum = "JOB_STATE_UNSPECIFIED" | "PENDING" | "RUNNING" | "SUCCEEDED" | "FAILED";
-export interface Job {
-  state?: JobStateEnum | (string & {}) | undefined;
-  location?: string | undefined;
-  errorCode?: number | undefined;
+export type ComplianceList = Array<Compliance>;
+export interface EnvironmentVariable {
+  val?: string | undefined;
   name?: string | undefined;
 }
-export interface ToxicCombination {
-  relatedFindings?: StringList | undefined;
-  attackExposureScore?: number | undefined;
-}
-export type IamBindingActionEnum = "ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
-export interface IamBinding {
-  role?: string | undefined;
-  action?: IamBindingActionEnum | (string & {}) | undefined;
-  member?: string | undefined;
-}
-export type IamBindingList = Array<IamBinding>;
-export interface CloudDlpInspection {
-  inspectJob?: string | undefined;
-  infoType?: string | undefined;
-  fullScan?: boolean | undefined;
-  infoTypeCount?: string | undefined;
-}
-export interface ExfilResource {
-  components?: StringList | undefined;
+export type EnvironmentVariableList = Array<EnvironmentVariable>;
+export interface Process {
+  libraries?: FileList | undefined;
+  parentPid?: string | undefined;
+  binary?: File | undefined;
+  script?: File | undefined;
+  pid?: string | undefined;
+  argumentsTruncated?: boolean | undefined;
   name?: string | undefined;
+  args?: StringList | undefined;
+  envVariables?: EnvironmentVariableList | undefined;
+  userId?: string | undefined;
+  envVariablesTruncated?: boolean | undefined;
 }
-export type ExfilResourceList = Array<ExfilResource>;
-export interface Exfiltration {
-  targets?: ExfilResourceList | undefined;
-  sources?: ExfilResourceList | undefined;
-  totalExfiltratedBytes?: string | undefined;
-}
-export type GoogleCloudSecuritycenterV1DataprocCluster = OrgPolicy;
-export type GoogleCloudSecuritycenterV1DataprocClusterList = Array<OrgPolicy>;
-export interface Dataproc {
-  clusters?: GoogleCloudSecuritycenterV1DataprocClusterList | undefined;
-}
-export interface AffectedResources {
-  count?: string | undefined;
-}
-export interface DynamicMuteRecord {
-  matchTime?: string | undefined;
-  muteConfig?: string | undefined;
-}
-export type DynamicMuteRecordList = Array<DynamicMuteRecord>;
-export type StaticMuteStateEnum = "MUTE_UNSPECIFIED" | "MUTED" | "UNMUTED" | "UNDEFINED";
-export interface StaticMute {
-  applyTime?: string | undefined;
-  state?: StaticMuteStateEnum | (string & {}) | undefined;
-}
-export interface MuteInfo {
-  dynamicMuteRecords?: DynamicMuteRecordList | undefined;
-  staticMute?: StaticMute | undefined;
-}
-export interface PolicyViolationSummary {
-  outOfScopeResourcesCount?: string | undefined;
-  conformantResourcesCount?: string | undefined;
-  policyViolationsCount?: string | undefined;
-  evaluationErrorsCount?: string | undefined;
-}
-export type AttackExposureStateEnum = "STATE_UNSPECIFIED" | "CALCULATED" | "NOT_CALCULATED";
-export interface AttackExposure {
-  attackExposureResult?: string | undefined;
-  score?: number | undefined;
-  state?: AttackExposureStateEnum | (string & {}) | undefined;
-  exposedHighValueResourcesCount?: number | undefined;
-  exposedMediumValueResourcesCount?: number | undefined;
-  latestCalculationTime?: string | undefined;
-  exposedLowValueResourcesCount?: number | undefined;
-}
-export interface Dataset {
-  displayName?: string | undefined;
-  name?: string | undefined;
-  source?: string | undefined;
-}
-export type DatasetList = Array<Dataset>;
-export interface Pipeline {
-  name?: string | undefined;
-  displayName?: string | undefined;
-}
-export type PipelineList = Array<Pipeline>;
-export interface VertexAi {
-  datasets?: DatasetList | undefined;
-  pipelines?: PipelineList | undefined;
-}
-export type IpRulesDirectionEnum = "DIRECTION_UNSPECIFIED" | "INGRESS" | "EGRESS";
-export interface PortRange {
-  min?: string | undefined;
-  max?: string | undefined;
-}
-export type PortRangeList = Array<PortRange>;
-export interface IpRule {
-  portRanges?: PortRangeList | undefined;
-  protocol?: string | undefined;
-}
-export type IpRuleList = Array<IpRule>;
-export interface Allowed {
-  ipRules?: IpRuleList | undefined;
-}
-export type Denied = Allowed;
-export interface IpRules {
-  direction?: IpRulesDirectionEnum | (string & {}) | undefined;
-  allowed?: Allowed | undefined;
-  sourceIpRanges?: StringList | undefined;
-  denied?: Allowed | undefined;
-  exposedServices?: StringList | undefined;
-  destinationIpRanges?: StringList | undefined;
-}
-export type MitreAttackPrimaryTacticEnum =
-  | "TACTIC_UNSPECIFIED"
-  | "RECONNAISSANCE"
-  | "RESOURCE_DEVELOPMENT"
-  | "INITIAL_ACCESS"
-  | "EXECUTION"
-  | "PERSISTENCE"
-  | "PRIVILEGE_ESCALATION"
-  | "DEFENSE_EVASION"
-  | "CREDENTIAL_ACCESS"
-  | "DISCOVERY"
-  | "LATERAL_MOVEMENT"
-  | "COLLECTION"
-  | "COMMAND_AND_CONTROL"
-  | "EXFILTRATION"
-  | "IMPACT";
+export type ProcessList = Array<Process>;
 export type MitreAttackPrimaryTechniquesItemEnum =
   | "TECHNIQUE_UNSPECIFIED"
   | "DATA_OBFUSCATION"
@@ -1333,6 +1332,22 @@ export type MitreAttackAdditionalTacticsItemEnum =
 export type MitreAttackAdditionalTacticsItemEnumList = Array<
   MitreAttackAdditionalTacticsItemEnum | (string & {})
 >;
+export type MitreAttackPrimaryTacticEnum =
+  | "TACTIC_UNSPECIFIED"
+  | "RECONNAISSANCE"
+  | "RESOURCE_DEVELOPMENT"
+  | "INITIAL_ACCESS"
+  | "EXECUTION"
+  | "PERSISTENCE"
+  | "PRIVILEGE_ESCALATION"
+  | "DEFENSE_EVASION"
+  | "CREDENTIAL_ACCESS"
+  | "DISCOVERY"
+  | "LATERAL_MOVEMENT"
+  | "COLLECTION"
+  | "COMMAND_AND_CONTROL"
+  | "EXFILTRATION"
+  | "IMPACT";
 export type MitreAttackAdditionalTechniquesItemEnum =
   | "TECHNIQUE_UNSPECIFIED"
   | "DATA_OBFUSCATION"
@@ -1478,248 +1493,233 @@ export type MitreAttackAdditionalTechniquesItemEnumList = Array<
   MitreAttackAdditionalTechniquesItemEnum | (string & {})
 >;
 export interface MitreAttack {
-  primaryTactic?: MitreAttackPrimaryTacticEnum | (string & {}) | undefined;
   primaryTechniques?: MitreAttackPrimaryTechniquesItemEnumList | undefined;
-  version?: string | undefined;
   additionalTactics?: MitreAttackAdditionalTacticsItemEnumList | undefined;
+  primaryTactic?: MitreAttackPrimaryTacticEnum | (string & {}) | undefined;
   additionalTechniques?: MitreAttackAdditionalTechniquesItemEnumList | undefined;
-}
-export interface Compliance {
-  standard?: string | undefined;
-  ids?: StringList | undefined;
   version?: string | undefined;
 }
-export type ComplianceList = Array<Compliance>;
-export interface BackupDisasterRecovery {
-  storagePool?: string | undefined;
-  backupCreateTime?: string | undefined;
-  appliance?: string | undefined;
-  applications?: StringList | undefined;
-  profile?: string | undefined;
-  backupType?: string | undefined;
-  backupTemplate?: string | undefined;
-  policyOptions?: StringList | undefined;
-  policies?: StringList | undefined;
-  host?: string | undefined;
-}
-export interface SecretEnvironmentVariable {
-  key?: string | undefined;
-}
-export interface SecretFilePath {
-  path?: string | undefined;
-}
-export type SecretStatusValidityEnum =
-  | "SECRET_VALIDITY_UNSPECIFIED"
-  | "SECRET_VALIDITY_UNSUPPORTED"
-  | "SECRET_VALIDITY_FAILED"
-  | "SECRET_VALIDITY_INVALID"
-  | "SECRET_VALIDITY_VALID";
-export interface SecretStatus {
-  lastUpdatedTime?: string | undefined;
-  validity?: SecretStatusValidityEnum | (string & {}) | undefined;
-}
-export interface Secret {
-  environmentVariable?: SecretEnvironmentVariable | undefined;
-  type?: string | undefined;
-  filePath?: SecretFilePath | undefined;
-  status?: SecretStatus | undefined;
-}
-export interface CloudLoggingEntry {
-  resourceContainer?: string | undefined;
-  insertId?: string | undefined;
-  timestamp?: string | undefined;
-  logId?: string | undefined;
-}
-export interface LogEntry {
-  cloudLoggingEntry?: CloudLoggingEntry | undefined;
-}
-export type LogEntryList = Array<LogEntry>;
-export interface TicketInfo {
-  assignee?: string | undefined;
-  updateTime?: string | undefined;
+export interface Reference {
   uri?: string | undefined;
-  status?: string | undefined;
+  source?: string | undefined;
+}
+export type ReferenceList = Array<Reference>;
+export interface Cwe {
   id?: string | undefined;
-  description?: string | undefined;
+  references?: ReferenceList | undefined;
 }
-export interface GoogleCloudSecuritycenterV1ExternalSystem {
-  caseCloseTime?: string | undefined;
-  status?: string | undefined;
-  assignees?: StringList | undefined;
-  externalUid?: string | undefined;
-  caseCreateTime?: string | undefined;
-  caseSla?: string | undefined;
-  casePriority?: string | undefined;
-  externalSystemUpdateTime?: string | undefined;
-  caseUri?: string | undefined;
+export type CweList = Array<Cwe>;
+export type RuntimeInfoEvidenceEnum =
+  | "RUNTIME_EVIDENCE_UNSPECIFIED"
+  | "VULNERABLE_PACKAGE_NOT_LOADED"
+  | "VULNERABLE_PACKAGE_LOADED"
+  | "VULNERABLE_CLASS_OR_SCRIPT_LOADED"
+  | "VULNERABLE_FUNCTION_EXECUTED";
+export type RuntimeInfoImpactEnum =
+  | "RUNTIME_IMPACT_UNSPECIFIED"
+  | "NO_IMPACT"
+  | "POTENTIAL_IMPACT"
+  | "ACTIVE_IMPACT";
+export interface RuntimeInfo {
+  firstObservedTime?: string | undefined;
+  evidence?: RuntimeInfoEvidenceEnum | (string & {}) | undefined;
+  lastObservedTime?: string | undefined;
+  impact?: RuntimeInfoImpactEnum | (string & {}) | undefined;
+}
+export interface Package {
+  cpeUri?: string | undefined;
+  packageType?: string | undefined;
+  packageVersion?: string | undefined;
+  packageName?: string | undefined;
+}
+export interface SecurityBulletin {
+  submissionTime?: string | undefined;
+  suggestedUpgradeVersion?: string | undefined;
+  bulletinId?: string | undefined;
+}
+export type Cvssv3ConfidentialityImpactEnum =
+  | "IMPACT_UNSPECIFIED"
+  | "IMPACT_HIGH"
+  | "IMPACT_LOW"
+  | "IMPACT_NONE";
+export type Cvssv3AvailabilityImpactEnum =
+  | "IMPACT_UNSPECIFIED"
+  | "IMPACT_HIGH"
+  | "IMPACT_LOW"
+  | "IMPACT_NONE";
+export type Cvssv3UserInteractionEnum =
+  | "USER_INTERACTION_UNSPECIFIED"
+  | "USER_INTERACTION_NONE"
+  | "USER_INTERACTION_REQUIRED";
+export type Cvssv3IntegrityImpactEnum =
+  | "IMPACT_UNSPECIFIED"
+  | "IMPACT_HIGH"
+  | "IMPACT_LOW"
+  | "IMPACT_NONE";
+export type Cvssv3PrivilegesRequiredEnum =
+  | "PRIVILEGES_REQUIRED_UNSPECIFIED"
+  | "PRIVILEGES_REQUIRED_NONE"
+  | "PRIVILEGES_REQUIRED_LOW"
+  | "PRIVILEGES_REQUIRED_HIGH";
+export type Cvssv3AttackVectorEnum =
+  | "ATTACK_VECTOR_UNSPECIFIED"
+  | "ATTACK_VECTOR_NETWORK"
+  | "ATTACK_VECTOR_ADJACENT"
+  | "ATTACK_VECTOR_LOCAL"
+  | "ATTACK_VECTOR_PHYSICAL";
+export type Cvssv3ScopeEnum = "SCOPE_UNSPECIFIED" | "SCOPE_UNCHANGED" | "SCOPE_CHANGED";
+export type Cvssv3AttackComplexityEnum =
+  | "ATTACK_COMPLEXITY_UNSPECIFIED"
+  | "ATTACK_COMPLEXITY_LOW"
+  | "ATTACK_COMPLEXITY_HIGH";
+export interface Cvssv3 {
+  confidentialityImpact?: Cvssv3ConfidentialityImpactEnum | (string & {}) | undefined;
+  availabilityImpact?: Cvssv3AvailabilityImpactEnum | (string & {}) | undefined;
+  userInteraction?: Cvssv3UserInteractionEnum | (string & {}) | undefined;
+  integrityImpact?: Cvssv3IntegrityImpactEnum | (string & {}) | undefined;
+  baseScore?: number | undefined;
+  privilegesRequired?: Cvssv3PrivilegesRequiredEnum | (string & {}) | undefined;
+  attackVector?: Cvssv3AttackVectorEnum | (string & {}) | undefined;
+  scope?: Cvssv3ScopeEnum | (string & {}) | undefined;
+  attackComplexity?: Cvssv3AttackComplexityEnum | (string & {}) | undefined;
+}
+export type CveExploitationActivityEnum =
+  | "EXPLOITATION_ACTIVITY_UNSPECIFIED"
+  | "WIDE"
+  | "CONFIRMED"
+  | "AVAILABLE"
+  | "ANTICIPATED"
+  | "NO_KNOWN";
+export type CveImpactEnum = "RISK_RATING_UNSPECIFIED" | "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
+export interface Cve {
+  firstExploitationDate?: string | undefined;
+  references?: ReferenceList | undefined;
+  observedInTheWild?: boolean | undefined;
+  zeroDay?: boolean | undefined;
+  id?: string | undefined;
+  cvssv3?: Cvssv3 | undefined;
+  exploitationActivity?: CveExploitationActivityEnum | (string & {}) | undefined;
+  upstreamFixAvailable?: boolean | undefined;
+  impact?: CveImpactEnum | (string & {}) | undefined;
+  exploitReleaseDate?: string | undefined;
+}
+export interface Vulnerability {
+  cwes?: CweList | undefined;
+  reachable?: boolean | undefined;
+  runtimeInfo?: RuntimeInfo | undefined;
+  offendingPackage?: Package | undefined;
+  providerRiskScore?: string | undefined;
+  fixedPackage?: Package | undefined;
+  securityBulletin?: SecurityBulletin | undefined;
+  cve?: Cve | undefined;
+}
+export type AttackExposureStateEnum = "STATE_UNSPECIFIED" | "CALCULATED" | "NOT_CALCULATED";
+export interface AttackExposure {
+  state?: AttackExposureStateEnum | (string & {}) | undefined;
+  attackExposureResult?: string | undefined;
+  exposedLowValueResourcesCount?: number | undefined;
+  latestCalculationTime?: string | undefined;
+  exposedMediumValueResourcesCount?: number | undefined;
+  score?: number | undefined;
+  exposedHighValueResourcesCount?: number | undefined;
+}
+export interface Contact {
+  email?: string | undefined;
+}
+export type ContactList = Array<Contact>;
+export interface ContactDetails {
+  contacts?: ContactList | undefined;
+}
+export type ContactDetailsMap = { [key: string]: ContactDetails | undefined };
+export interface Database {
+  version?: string | undefined;
   name?: string | undefined;
-  ticketInfo?: TicketInfo | undefined;
-}
-export type GoogleCloudSecuritycenterV1ExternalSystemMap = {
-  [key: string]: GoogleCloudSecuritycenterV1ExternalSystem | undefined;
-};
-export type ArtifactGuardPolicyTypeEnum =
-  | "ARTIFACT_GUARD_POLICY_TYPE_UNSPECIFIED"
-  | "VULNERABILITY";
-export interface ArtifactGuardPolicy {
-  failureReason?: string | undefined;
-  policyId?: string | undefined;
-  type?: ArtifactGuardPolicyTypeEnum | (string & {}) | undefined;
-}
-export type ArtifactGuardPolicyList = Array<ArtifactGuardPolicy>;
-export interface ArtifactGuardPolicies {
-  failingPolicies?: ArtifactGuardPolicyList | undefined;
-  resourceId?: string | undefined;
-}
-export interface Application {
-  fullUri?: string | undefined;
-  baseUri?: string | undefined;
-}
-export type AiModelDeploymentPlatformEnum =
-  | "DEPLOYMENT_PLATFORM_UNSPECIFIED"
-  | "VERTEX_AI"
-  | "GKE"
-  | "GCE"
-  | "FINE_TUNED_MODEL";
-export interface AiModel {
-  location?: string | undefined;
-  usageCategory?: string | undefined;
-  domain?: string | undefined;
-  displayName?: string | undefined;
-  publisher?: string | undefined;
-  name?: string | undefined;
-  deploymentPlatform?: AiModelDeploymentPlatformEnum | (string & {}) | undefined;
-  library?: string | undefined;
-}
-export type Network = OrgPolicy;
-export type NetworkList = Array<OrgPolicy>;
-export type FindingStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "INACTIVE";
-export type DetectorReferenceSeverityEnum =
-  | "SEVERITY_UNSPECIFIED"
-  | "CRITICAL"
-  | "HIGH"
-  | "MEDIUM"
-  | "LOW";
-export interface DetectorReference {
-  recommendation?: string | undefined;
-  explanation?: string | undefined;
-  detectorId?: string | undefined;
-  severity?: DetectorReferenceSeverityEnum | (string & {}) | undefined;
-  displayName?: string | undefined;
-}
-export type DetectorReferenceList = Array<DetectorReference>;
-export interface InvocationReference {
-  invocationId?: string | undefined;
-}
-export type InvocationReferenceList = Array<InvocationReference>;
-export interface AgentAnomaly {
-  confidenceScore?: number | undefined;
-  detectorReferences?: DetectorReferenceList | undefined;
-  invocationReferences?: InvocationReferenceList | undefined;
-}
-export interface ServiceAccountDelegationInfo {
-  principalSubject?: string | undefined;
-  principalEmail?: string | undefined;
-}
-export type ServiceAccountDelegationInfoList = Array<ServiceAccountDelegationInfo>;
-export interface Geolocation {
-  regionCode?: string | undefined;
-}
-export interface Access {
-  methodName?: string | undefined;
-  userAgent?: string | undefined;
-  serviceName?: string | undefined;
-  principalSubject?: string | undefined;
-  serviceAccountKeyName?: string | undefined;
-  serviceAccountDelegationInfo?: ServiceAccountDelegationInfoList | undefined;
   userName?: string | undefined;
-  userAgentFamily?: string | undefined;
-  principalEmail?: string | undefined;
-  callerIpGeo?: Geolocation | undefined;
-  callerIp?: string | undefined;
+  grantees?: StringList | undefined;
+  query?: string | undefined;
+  displayName?: string | undefined;
 }
-export type FindingMuteEnum = "MUTE_UNSPECIFIED" | "MUTED" | "UNMUTED" | "UNDEFINED";
 export interface Finding {
-  agentSessions?: AgentSessionList | undefined;
-  externalExposure?: ExternalExposure | undefined;
-  securityMarks?: SecurityMarks | undefined;
-  processes?: ProcessList | undefined;
-  iamDetails?: GoogleCloudSecuritycenterV1IamDetails | undefined;
-  muteInitiator?: string | undefined;
+  externalUri?: string | undefined;
   connections?: ConnectionList | undefined;
-  resourceName?: string | undefined;
+  eventTime?: string | undefined;
+  toxicCombination?: ToxicCombination | undefined;
+  canonicalName?: string | undefined;
+  category?: string | undefined;
+  externalSystems?: GoogleCloudSecuritycenterV1ExternalSystemMap | undefined;
+  groupMemberships?: GroupMembershipList | undefined;
+  parentDisplayName?: string | undefined;
+  sourceProperties?: DocumentMap | undefined;
+  iamDetails?: GoogleCloudSecuritycenterV1IamDetails | undefined;
+  cloudDlpDataProfile?: CloudDlpDataProfile | undefined;
+  complianceDetails?: ComplianceDetails | undefined;
+  dataRetentionDeletionEvents?: DataRetentionDeletionEventList | undefined;
   orgPolicies?: OrgPolicyList | undefined;
   notebook?: Notebook | undefined;
-  severity?: FindingSeverityEnum | (string & {}) | undefined;
-  groupMemberships?: GroupMembershipList | undefined;
-  dataAccessEvents?: DataAccessEventList | undefined;
-  muteUpdateTime?: string | undefined;
-  agentDataAccessEvents?: AgentDataAccessEventList | undefined;
-  chokepoint?: Chokepoint | undefined;
-  vulnerability?: Vulnerability | undefined;
-  externalUri?: string | undefined;
-  findingClass?: FindingFindingClassEnum | (string & {}) | undefined;
-  createTime?: string | undefined;
-  kernelRootkit?: KernelRootkit | undefined;
-  discoveredWorkload?: DiscoveredWorkload | undefined;
-  dataRetentionDeletionEvents?: DataRetentionDeletionEventList | undefined;
-  kubernetes?: Kubernetes | undefined;
-  cloudDlpDataProfile?: CloudDlpDataProfile | undefined;
-  parentDisplayName?: string | undefined;
-  securityPosture?: SecurityPosture | undefined;
   description?: string | undefined;
-  contacts?: ContactDetailsMap | undefined;
-  disk?: OrgPolicy | undefined;
-  agent?: Agent | undefined;
-  name?: string | undefined;
-  database?: Database | undefined;
-  cloudArmor?: CloudArmor | undefined;
-  cloudRun?: CloudRun | undefined;
-  indicator?: Indicator | undefined;
-  dataFlowEvents?: DataFlowEventList | undefined;
-  nextSteps?: string | undefined;
-  loadBalancers?: LoadBalancerList | undefined;
-  complianceDetails?: ComplianceDetails | undefined;
+  muteInitiator?: string | undefined;
+  agentDataAccessEvents?: AgentDataAccessEventList | undefined;
+  containers?: ContainerList | undefined;
+  ipRules?: IpRules | undefined;
+  secret?: Secret | undefined;
+  agentSessions?: AgentSessionList | undefined;
   job?: Job | undefined;
-  toxicCombination?: ToxicCombination | undefined;
-  iamBindings?: IamBindingList | undefined;
-  cloudDlpInspection?: CloudDlpInspection | undefined;
-  exfiltration?: Exfiltration | undefined;
+  findingClass?: FindingFindingClassEnum | (string & {}) | undefined;
   dataproc?: Dataproc | undefined;
   affectedResources?: AffectedResources | undefined;
-  files?: FileList | undefined;
-  muteInfo?: MuteInfo | undefined;
-  policyViolationSummary?: PolicyViolationSummary | undefined;
-  attackExposure?: AttackExposure | undefined;
-  eventTime?: string | undefined;
-  vertexAi?: VertexAi | undefined;
-  containers?: ContainerList | undefined;
-  parent?: string | undefined;
-  ipRules?: IpRules | undefined;
-  mitreAttack?: MitreAttack | undefined;
-  compliances?: ComplianceList | undefined;
-  backupDisasterRecovery?: BackupDisasterRecovery | undefined;
-  secret?: Secret | undefined;
-  logEntries?: LogEntryList | undefined;
-  externalSystems?: GoogleCloudSecuritycenterV1ExternalSystemMap | undefined;
-  artifactGuardPolicies?: ArtifactGuardPolicies | undefined;
-  application?: Application | undefined;
-  aiModel?: AiModel | undefined;
-  category?: string | undefined;
-  networks?: NetworkList | undefined;
-  moduleName?: string | undefined;
-  state?: FindingStateEnum | (string & {}) | undefined;
-  sourceProperties?: DocumentMap | undefined;
-  agentAnomaly?: AgentAnomaly | undefined;
+  discoveredWorkload?: DiscoveredWorkload | undefined;
+  name?: string | undefined;
+  cloudRun?: CloudRun | undefined;
+  nextSteps?: string | undefined;
+  exfiltration?: Exfiltration | undefined;
+  securityPosture?: SecurityPosture | undefined;
   access?: Access | undefined;
-  canonicalName?: string | undefined;
+  aiModel?: AiModel | undefined;
+  disk?: OrgPolicy | undefined;
+  networks?: NetworkList | undefined;
+  chokepoint?: Chokepoint | undefined;
+  parent?: string | undefined;
+  securityMarks?: SecurityMarks | undefined;
+  externalExposure?: ExternalExposure | undefined;
+  agent?: Agent | undefined;
+  dataFlowEvents?: DataFlowEventList | undefined;
+  state?: FindingStateEnum | (string & {}) | undefined;
+  agentAnomaly?: AgentAnomaly | undefined;
+  artifactGuardPolicies?: ArtifactGuardPolicies | undefined;
+  muteInfo?: MuteInfo | undefined;
   mute?: FindingMuteEnum | (string & {}) | undefined;
+  muteUpdateTime?: string | undefined;
+  kernelRootkit?: KernelRootkit | undefined;
+  logEntries?: LogEntryList | undefined;
+  severity?: FindingSeverityEnum | (string & {}) | undefined;
+  resourceName?: string | undefined;
+  dataAccessEvents?: DataAccessEventList | undefined;
+  vertexAi?: VertexAi | undefined;
+  kubernetes?: Kubernetes | undefined;
+  iamBindings?: IamBindingList | undefined;
+  application?: Application | undefined;
+  cloudDlpInspection?: CloudDlpInspection | undefined;
+  indicator?: Indicator | undefined;
+  policyViolationSummary?: PolicyViolationSummary | undefined;
+  cloudArmor?: CloudArmor | undefined;
+  files?: FileList | undefined;
+  createTime?: string | undefined;
+  loadBalancers?: LoadBalancerList | undefined;
+  backupDisasterRecovery?: BackupDisasterRecovery | undefined;
+  compliances?: ComplianceList | undefined;
+  processes?: ProcessList | undefined;
+  mitreAttack?: MitreAttack | undefined;
+  vulnerability?: Vulnerability | undefined;
+  moduleName?: string | undefined;
+  attackExposure?: AttackExposure | undefined;
+  contacts?: ContactDetailsMap | undefined;
+  database?: Database | undefined;
 }
 export interface CreateOrganizationsSourcesFindingsRequest extends Omit<Finding, "parent"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   findingId?: string | undefined;
+  parent: string;
 }
 export interface CreateProjectsBigQueryExportsRequest extends GoogleCloudSecuritycenterV1BigQueryExport {
   /** Selector specifying which fields to include in a partial response. */
@@ -1735,8 +1735,8 @@ export interface CreateProjectsEventThreatDetectionSettingsCustomModulesRequest 
 export interface CreateProjectsMuteConfigsRequest extends GoogleCloudSecuritycenterV1MuteConfig {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   muteConfigId?: string | undefined;
+  parent: string;
 }
 export interface CreateProjectsNotificationConfigsRequest extends NotificationConfig {
   /** Selector specifying which fields to include in a partial response. */
@@ -1875,12 +1875,12 @@ export type EffectiveEventThreatDetectionCustomModuleCloudProviderEnum =
   | "MICROSOFT_AZURE";
 export interface EffectiveEventThreatDetectionCustomModule {
   name?: string | undefined;
-  type?: string | undefined;
-  description?: string | undefined;
-  enablementState?: EffectiveEventThreatDetectionCustomModuleEnablementStateEnum | undefined;
-  cloudProvider?: EffectiveEventThreatDetectionCustomModuleCloudProviderEnum | undefined;
-  displayName?: string | undefined;
   config?: DocumentMap | undefined;
+  type?: string | undefined;
+  displayName?: string | undefined;
+  enablementState?: EffectiveEventThreatDetectionCustomModuleEnablementStateEnum | undefined;
+  description?: string | undefined;
+  cloudProvider?: EffectiveEventThreatDetectionCustomModuleCloudProviderEnum | undefined;
 }
 export interface GetFoldersLocationsMuteConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1917,15 +1917,15 @@ export type GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomMod
   | "AMAZON_WEB_SERVICES"
   | "MICROSOFT_AZURE";
 export interface GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule {
-  name?: string | undefined;
+  customConfig?: GoogleCloudSecuritycenterV1CustomConfig | undefined;
   enablementState?:
     | GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModuleEnablementStateEnum
     | undefined;
-  displayName?: string | undefined;
+  name?: string | undefined;
   cloudProvider?:
     | GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModuleCloudProviderEnum
     | undefined;
-  customConfig?: GoogleCloudSecuritycenterV1CustomConfig | undefined;
+  displayName?: string | undefined;
 }
 export interface GetPolicyOptions {
   requestedPolicyVersion?: number | undefined;
@@ -1955,14 +1955,14 @@ export interface AuditLogConfig {
 }
 export type AuditLogConfigList = Array<AuditLogConfig>;
 export interface AuditConfig {
-  service?: string | undefined;
   auditLogConfigs?: AuditLogConfigList | undefined;
+  service?: string | undefined;
 }
 export type AuditConfigList = Array<AuditConfig>;
 export interface Policy {
-  version?: number | undefined;
   bindings?: BindingList | undefined;
   auditConfigs?: AuditConfigList | undefined;
+  version?: number | undefined;
   etag?: string | undefined;
 }
 export interface GetOrganizationsBigQueryExportsRequest {
@@ -1980,14 +1980,14 @@ export type AssetDiscoveryConfigInclusionModeEnum =
   | "INCLUDE_ONLY"
   | "EXCLUDE";
 export interface AssetDiscoveryConfig {
-  folderIds?: StringList | undefined;
-  inclusionMode?: AssetDiscoveryConfigInclusionModeEnum | (string & {}) | undefined;
   projectIds?: StringList | undefined;
+  inclusionMode?: AssetDiscoveryConfigInclusionModeEnum | (string & {}) | undefined;
+  folderIds?: StringList | undefined;
 }
 export interface OrganizationSettings {
+  assetDiscoveryConfig?: AssetDiscoveryConfig | undefined;
   name?: string | undefined;
   enableAssetDiscovery?: boolean | undefined;
-  assetDiscoveryConfig?: AssetDiscoveryConfig | undefined;
 }
 export interface GetOrganizationsEventThreatDetectionSettingsCustomModulesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2047,8 +2047,8 @@ export type SimulationCloudProviderEnum =
 export type ResourceValueConfigMetadata = OrgPolicy;
 export type ResourceValueConfigMetadataList = Array<OrgPolicy>;
 export interface Simulation {
-  name?: string | undefined;
   cloudProvider?: SimulationCloudProviderEnum | undefined;
+  name?: string | undefined;
   createTime?: string | undefined;
   resourceValueConfigsMetadata?: ResourceValueConfigMetadataList | undefined;
 }
@@ -2064,12 +2064,12 @@ export type ValuedResourceResourceValueEnum =
   | "RESOURCE_VALUE_HIGH";
 export interface ValuedResource {
   resourceValue?: ValuedResourceResourceValueEnum | undefined;
-  resource?: string | undefined;
-  resourceValueConfigsUsed?: ResourceValueConfigMetadataList | undefined;
-  resourceType?: string | undefined;
-  displayName?: string | undefined;
   exposedScore?: number | undefined;
+  resource?: string | undefined;
+  displayName?: string | undefined;
+  resourceType?: string | undefined;
   name?: string | undefined;
+  resourceValueConfigsUsed?: ResourceValueConfigMetadataList | undefined;
 }
 export interface GetOrganizationsSourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2120,8 +2120,8 @@ export interface GroupAssetsRequest {
   groupBy?: string | undefined;
   filter?: string | undefined;
   compareDuration?: string | undefined;
-  pageSize?: number | undefined;
   pageToken?: string | undefined;
+  pageSize?: number | undefined;
   readTime?: string | undefined;
 }
 export interface GroupFoldersAssetsRequest extends GroupAssetsRequest {
@@ -2130,22 +2130,22 @@ export interface GroupFoldersAssetsRequest extends GroupAssetsRequest {
   parent: string;
 }
 export interface GroupResult {
-  count?: string | undefined;
   properties?: DocumentMap | undefined;
+  count?: string | undefined;
 }
 export type GroupResultList = Array<GroupResult>;
 export interface GroupAssetsResponse {
   totalSize?: number | undefined;
-  nextPageToken?: string | undefined;
-  groupByResults?: GroupResultList | undefined;
   readTime?: string | undefined;
+  groupByResults?: GroupResultList | undefined;
+  nextPageToken?: string | undefined;
 }
 export interface GroupFindingsRequest {
-  compareDuration?: string | undefined;
-  groupBy?: string | undefined;
-  pageSize?: number | undefined;
   readTime?: string | undefined;
   filter?: string | undefined;
+  compareDuration?: string | undefined;
+  pageSize?: number | undefined;
+  groupBy?: string | undefined;
   pageToken?: string | undefined;
 }
 export interface GroupFoldersSourcesFindingsRequest extends GroupFindingsRequest {
@@ -2154,10 +2154,10 @@ export interface GroupFoldersSourcesFindingsRequest extends GroupFindingsRequest
   parent: string;
 }
 export interface GroupFindingsResponse {
-  totalSize?: number | undefined;
+  readTime?: string | undefined;
   nextPageToken?: string | undefined;
   groupByResults?: GroupResultList | undefined;
-  readTime?: string | undefined;
+  totalSize?: number | undefined;
 }
 export interface GroupOrganizationsAssetsRequest extends GroupAssetsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2182,21 +2182,21 @@ export interface GroupProjectsSourcesFindingsRequest extends GroupFindingsReques
 export interface ListDescendantFoldersEventThreatDetectionSettingsCustomModulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
   parent: string;
+  pageToken?: string | undefined;
   pageSize?: number | undefined;
 }
 export type EventThreatDetectionCustomModuleList = Array<EventThreatDetectionCustomModule>;
 export interface ListDescendantEventThreatDetectionCustomModulesResponse {
-  nextPageToken?: string | undefined;
   eventThreatDetectionCustomModules?: EventThreatDetectionCustomModuleList | undefined;
+  nextPageToken?: string | undefined;
 }
 export interface ListDescendantFoldersSecurityHealthAnalyticsSettingsCustomModulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   pageToken?: string | undefined;
-  parent: string;
   pageSize?: number | undefined;
+  parent: string;
 }
 export type GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModuleList =
   Array<GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule>;
@@ -2209,102 +2209,102 @@ export interface ListDescendantSecurityHealthAnalyticsCustomModulesResponse {
 export interface ListDescendantOrganizationsEventThreatDetectionSettingsCustomModulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
-  pageSize?: number | undefined;
   pageToken?: string | undefined;
+  pageSize?: number | undefined;
+  parent: string;
 }
 export interface ListDescendantOrganizationsSecurityHealthAnalyticsSettingsCustomModulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageSize?: number | undefined;
   parent: string;
+  pageSize?: number | undefined;
   pageToken?: string | undefined;
 }
 export interface ListDescendantProjectsEventThreatDetectionSettingsCustomModulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
   pageSize?: number | undefined;
   parent: string;
+  pageToken?: string | undefined;
 }
 export interface ListDescendantProjectsSecurityHealthAnalyticsSettingsCustomModulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   parent: string;
-  pageSize?: number | undefined;
   pageToken?: string | undefined;
+  pageSize?: number | undefined;
 }
 export interface ListFoldersAssetsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
-  orderBy?: string | undefined;
+  fieldMask?: string | undefined;
   compareDuration?: string | undefined;
   readTime?: string | undefined;
-  pageSize?: number | undefined;
   filter?: string | undefined;
-  fieldMask?: string | undefined;
   parent: string;
+  pageToken?: string | undefined;
+  orderBy?: string | undefined;
+  pageSize?: number | undefined;
 }
-export type ListAssetsResultStateChangeEnum = "UNUSED" | "ADDED" | "REMOVED" | "ACTIVE";
 export interface Folder {
-  resourceFolder?: string | undefined;
   resourceFolderDisplayName?: string | undefined;
+  resourceFolder?: string | undefined;
 }
 export type FolderList = Array<Folder>;
 export interface SecurityCenterProperties {
-  resourceDisplayName?: string | undefined;
-  resourceOwners?: StringList | undefined;
-  resourceProject?: string | undefined;
   folders?: FolderList | undefined;
-  resourceType?: string | undefined;
   resourceParentDisplayName?: string | undefined;
-  resourceParent?: string | undefined;
-  resourceProjectDisplayName?: string | undefined;
+  resourceProject?: string | undefined;
+  resourceType?: string | undefined;
+  resourceDisplayName?: string | undefined;
   resourceName?: string | undefined;
+  resourceOwners?: StringList | undefined;
+  resourceProjectDisplayName?: string | undefined;
+  resourceParent?: string | undefined;
 }
 export interface IamPolicy {
   policyBlob?: string | undefined;
 }
 export interface Asset {
-  resourceProperties?: DocumentMap | undefined;
-  updateTime?: string | undefined;
   canonicalName?: string | undefined;
-  securityMarks?: SecurityMarks | undefined;
   createTime?: string | undefined;
   securityCenterProperties?: SecurityCenterProperties | undefined;
-  name?: string | undefined;
+  resourceProperties?: DocumentMap | undefined;
+  updateTime?: string | undefined;
   iamPolicy?: IamPolicy | undefined;
+  securityMarks?: SecurityMarks | undefined;
+  name?: string | undefined;
 }
+export type ListAssetsResultStateChangeEnum = "UNUSED" | "ADDED" | "REMOVED" | "ACTIVE";
 export interface ListAssetsResult {
-  stateChange?: ListAssetsResultStateChangeEnum | undefined;
   asset?: Asset | undefined;
+  stateChange?: ListAssetsResultStateChangeEnum | undefined;
 }
 export type ListAssetsResultList = Array<ListAssetsResult>;
 export interface ListAssetsResponse {
   listAssetsResults?: ListAssetsResultList | undefined;
-  totalSize?: number | undefined;
-  nextPageToken?: string | undefined;
   readTime?: string | undefined;
+  nextPageToken?: string | undefined;
+  totalSize?: number | undefined;
 }
 export interface ListFoldersBigQueryExportsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageSize?: number | undefined;
-  parent: string;
   pageToken?: string | undefined;
+  parent: string;
+  pageSize?: number | undefined;
 }
 export type GoogleCloudSecuritycenterV1BigQueryExportList =
   Array<GoogleCloudSecuritycenterV1BigQueryExport>;
 export interface ListBigQueryExportsResponse {
-  nextPageToken?: string | undefined;
   bigQueryExports?: GoogleCloudSecuritycenterV1BigQueryExportList | undefined;
+  nextPageToken?: string | undefined;
 }
 export interface ListFoldersEventThreatDetectionSettingsCustomModulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
   pageSize?: number | undefined;
+  pageToken?: string | undefined;
   parent: string;
 }
 export interface ListEventThreatDetectionCustomModulesResponse {
@@ -2315,16 +2315,16 @@ export interface ListFoldersEventThreatDetectionSettingsEffectiveCustomModulesRe
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   pageSize?: number | undefined;
-  pageToken?: string | undefined;
   parent: string;
+  pageToken?: string | undefined;
 }
 export type EffectiveEventThreatDetectionCustomModuleList =
   Array<EffectiveEventThreatDetectionCustomModule>;
 export interface ListEffectiveEventThreatDetectionCustomModulesResponse {
-  nextPageToken?: string | undefined;
   effectiveEventThreatDetectionCustomModules?:
     | EffectiveEventThreatDetectionCustomModuleList
     | undefined;
+  nextPageToken?: string | undefined;
 }
 export interface ListFoldersMuteConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2342,9 +2342,9 @@ export interface ListMuteConfigsResponse {
 export interface ListFoldersNotificationConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
-  pageToken?: string | undefined;
   pageSize?: number | undefined;
+  pageToken?: string | undefined;
+  parent: string;
 }
 export type NotificationConfigList = Array<NotificationConfig>;
 export interface ListNotificationConfigsResponse {
@@ -2354,22 +2354,22 @@ export interface ListNotificationConfigsResponse {
 export interface ListFoldersSecurityHealthAnalyticsSettingsCustomModulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
   pageSize?: number | undefined;
   parent: string;
+  pageToken?: string | undefined;
 }
 export interface ListSecurityHealthAnalyticsCustomModulesResponse {
+  nextPageToken?: string | undefined;
   securityHealthAnalyticsCustomModules?:
     | GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModuleList
     | undefined;
-  nextPageToken?: string | undefined;
 }
 export interface ListFoldersSecurityHealthAnalyticsSettingsEffectiveCustomModulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  pageToken?: string | undefined;
   pageSize?: number | undefined;
   parent: string;
-  pageToken?: string | undefined;
 }
 export type GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModuleList =
   Array<GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule>;
@@ -2394,14 +2394,14 @@ export interface ListSourcesResponse {
 export interface ListFoldersSourcesFindingsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageSize?: number | undefined;
-  orderBy?: string | undefined;
-  readTime?: string | undefined;
-  filter?: string | undefined;
   compareDuration?: string | undefined;
+  filter?: string | undefined;
+  readTime?: string | undefined;
+  orderBy?: string | undefined;
+  parent: string;
   fieldMask?: string | undefined;
   pageToken?: string | undefined;
-  parent: string;
+  pageSize?: number | undefined;
 }
 export type ListFindingsResultStateChangeEnum =
   | "UNUSED"
@@ -2409,26 +2409,22 @@ export type ListFindingsResultStateChangeEnum =
   | "UNCHANGED"
   | "ADDED"
   | "REMOVED";
-export interface AdcSharedTemplateRevision {
-  targetResource?: string | undefined;
+export interface AzureSubscription {
+  displayName?: string | undefined;
+  id?: string | undefined;
+}
+export type AzureTenant = AzureSubscription;
+export type AzureManagementGroup = Agent;
+export type AzureManagementGroupList = Array<Agent>;
+export interface AzureResourceGroup {
+  id?: string | undefined;
   name?: string | undefined;
 }
-export type ResourceCloudProviderEnum =
-  | "CLOUD_PROVIDER_UNSPECIFIED"
-  | "GOOGLE_CLOUD_PLATFORM"
-  | "AMAZON_WEB_SERVICES"
-  | "MICROSOFT_AZURE";
-export type GoogleCloudSecuritycenterV1ResourceApplicationAttributesContactInfo = Contact;
-export type GoogleCloudSecuritycenterV1ResourceApplicationAttributesContactInfoList =
-  Array<Contact>;
-export type GoogleCloudSecuritycenterV1ResourceApplicationAttributesEnvironmentTypeEnum =
-  | "ENVIRONMENT_TYPE_UNSPECIFIED"
-  | "PRODUCTION"
-  | "STAGING"
-  | "TEST"
-  | "DEVELOPMENT";
-export interface GoogleCloudSecuritycenterV1ResourceApplicationAttributesEnvironment {
-  type?: GoogleCloudSecuritycenterV1ResourceApplicationAttributesEnvironmentTypeEnum | undefined;
+export interface AzureMetadata {
+  subscription?: AzureSubscription | undefined;
+  tenant?: AzureSubscription | undefined;
+  managementGroups?: AzureManagementGroupList | undefined;
+  resourceGroup?: AzureResourceGroup | undefined;
 }
 export type GoogleCloudSecuritycenterV1ResourceApplicationAttributesCriticalityTypeEnum =
   | "CRITICALITY_TYPE_UNSPECIFIED"
@@ -2439,55 +2435,58 @@ export type GoogleCloudSecuritycenterV1ResourceApplicationAttributesCriticalityT
 export interface GoogleCloudSecuritycenterV1ResourceApplicationAttributesCriticality {
   type?: GoogleCloudSecuritycenterV1ResourceApplicationAttributesCriticalityTypeEnum | undefined;
 }
+export type GoogleCloudSecuritycenterV1ResourceApplicationAttributesEnvironmentTypeEnum =
+  | "ENVIRONMENT_TYPE_UNSPECIFIED"
+  | "PRODUCTION"
+  | "STAGING"
+  | "TEST"
+  | "DEVELOPMENT";
+export interface GoogleCloudSecuritycenterV1ResourceApplicationAttributesEnvironment {
+  type?: GoogleCloudSecuritycenterV1ResourceApplicationAttributesEnvironmentTypeEnum | undefined;
+}
+export type GoogleCloudSecuritycenterV1ResourceApplicationAttributesContactInfo = Contact;
+export type GoogleCloudSecuritycenterV1ResourceApplicationAttributesContactInfoList =
+  Array<Contact>;
 export interface GoogleCloudSecuritycenterV1ResourceApplicationAttributes {
-  developerOwners?:
-    | GoogleCloudSecuritycenterV1ResourceApplicationAttributesContactInfoList
-    | undefined;
+  criticality?: GoogleCloudSecuritycenterV1ResourceApplicationAttributesCriticality | undefined;
+  environment?: GoogleCloudSecuritycenterV1ResourceApplicationAttributesEnvironment | undefined;
   businessOwners?:
     | GoogleCloudSecuritycenterV1ResourceApplicationAttributesContactInfoList
     | undefined;
-  environment?: GoogleCloudSecuritycenterV1ResourceApplicationAttributesEnvironment | undefined;
-  criticality?: GoogleCloudSecuritycenterV1ResourceApplicationAttributesCriticality | undefined;
+  developerOwners?:
+    | GoogleCloudSecuritycenterV1ResourceApplicationAttributesContactInfoList
+    | undefined;
   operatorOwners?:
     | GoogleCloudSecuritycenterV1ResourceApplicationAttributesContactInfoList
     | undefined;
 }
 export interface AdcApplication {
   targetResource?: string | undefined;
+  name?: string | undefined;
   attributes?: GoogleCloudSecuritycenterV1ResourceApplicationAttributes | undefined;
-  name?: string | undefined;
 }
-export type AdcApplicationTemplateRevision = AdcSharedTemplateRevision;
-export interface AzureResourceGroup {
+export type ResourceCloudProviderEnum =
+  | "CLOUD_PROVIDER_UNSPECIFIED"
+  | "GOOGLE_CLOUD_PLATFORM"
+  | "AMAZON_WEB_SERVICES"
+  | "MICROSOFT_AZURE";
+export interface AwsAccount {
   name?: string | undefined;
   id?: string | undefined;
 }
-export type AzureTenant = Agent;
-export interface AzureManagementGroup {
-  id?: string | undefined;
-  displayName?: string | undefined;
-}
-export type AzureManagementGroupList = Array<AzureManagementGroup>;
-export type AzureSubscription = AzureManagementGroup;
-export interface AzureMetadata {
-  resourceGroup?: AzureResourceGroup | undefined;
-  tenant?: Agent | undefined;
-  managementGroups?: AzureManagementGroupList | undefined;
-  subscription?: AzureManagementGroup | undefined;
-}
-export interface AwsOrganizationalUnit {
-  id?: string | undefined;
-  name?: string | undefined;
-}
-export type AwsOrganizationalUnitList = Array<AwsOrganizationalUnit>;
 export interface AwsOrganization {
   id?: string | undefined;
 }
-export type AwsAccount = AwsOrganizationalUnit;
+export type AwsOrganizationalUnit = AwsAccount;
+export type AwsOrganizationalUnitList = Array<AwsAccount>;
 export interface AwsMetadata {
-  organizationalUnits?: AwsOrganizationalUnitList | undefined;
+  account?: AwsAccount | undefined;
   organization?: AwsOrganization | undefined;
-  account?: AwsOrganizationalUnit | undefined;
+  organizationalUnits?: AwsOrganizationalUnitList | undefined;
+}
+export interface AdcSharedTemplateRevision {
+  name?: string | undefined;
+  targetResource?: string | undefined;
 }
 export type ResourcePathNodeNodeTypeEnum =
   | "RESOURCE_PATH_NODE_TYPE_UNSPECIFIED"
@@ -2501,81 +2500,77 @@ export type ResourcePathNodeNodeTypeEnum =
   | "AZURE_SUBSCRIPTION"
   | "AZURE_RESOURCE_GROUP";
 export interface ResourcePathNode {
-  displayName?: string | undefined;
-  id?: string | undefined;
   nodeType?: ResourcePathNodeNodeTypeEnum | undefined;
+  id?: string | undefined;
+  displayName?: string | undefined;
 }
 export type ResourcePathNodeList = Array<ResourcePathNode>;
 export interface ResourcePath {
   nodes?: ResourcePathNodeList | undefined;
 }
+export type AdcApplicationTemplateRevision = AdcSharedTemplateRevision;
 export interface GoogleCloudSecuritycenterV1ResourceApplication {
-  name?: string | undefined;
   attributes?: GoogleCloudSecuritycenterV1ResourceApplicationAttributes | undefined;
+  name?: string | undefined;
 }
 export interface Resource {
-  parentDisplayName?: string | undefined;
-  adcSharedTemplate?: AdcSharedTemplateRevision | undefined;
-  location?: string | undefined;
-  cloudProvider?: ResourceCloudProviderEnum | undefined;
-  projectName?: string | undefined;
-  displayName?: string | undefined;
-  folders?: FolderList | undefined;
-  projectDisplayName?: string | undefined;
-  name?: string | undefined;
-  adcApplication?: AdcApplication | undefined;
-  adcApplicationTemplate?: AdcSharedTemplateRevision | undefined;
-  type?: string | undefined;
   service?: string | undefined;
-  organization?: string | undefined;
-  azureMetadata?: AzureMetadata | undefined;
-  awsMetadata?: AwsMetadata | undefined;
   parentName?: string | undefined;
-  resourcePath?: ResourcePath | undefined;
+  azureMetadata?: AzureMetadata | undefined;
+  projectName?: string | undefined;
+  organization?: string | undefined;
+  parentDisplayName?: string | undefined;
+  folders?: FolderList | undefined;
+  adcApplication?: AdcApplication | undefined;
   resourcePathString?: string | undefined;
+  cloudProvider?: ResourceCloudProviderEnum | undefined;
+  awsMetadata?: AwsMetadata | undefined;
+  type?: string | undefined;
+  location?: string | undefined;
+  displayName?: string | undefined;
+  adcSharedTemplate?: AdcSharedTemplateRevision | undefined;
+  name?: string | undefined;
+  projectDisplayName?: string | undefined;
+  resourcePath?: ResourcePath | undefined;
+  adcApplicationTemplate?: AdcSharedTemplateRevision | undefined;
   application?: GoogleCloudSecuritycenterV1ResourceApplication | undefined;
 }
 export interface ListFindingsResult {
+  finding?: Finding | undefined;
   stateChange?: ListFindingsResultStateChangeEnum | undefined;
   resource?: Resource | undefined;
-  finding?: Finding | undefined;
 }
 export type ListFindingsResultList = Array<ListFindingsResult>;
 export interface ListFindingsResponse {
-  readTime?: string | undefined;
-  nextPageToken?: string | undefined;
   listFindingsResults?: ListFindingsResultList | undefined;
+  readTime?: string | undefined;
   totalSize?: number | undefined;
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsAssetsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  orderBy?: string | undefined;
+  pageSize?: number | undefined;
+  filter?: string | undefined;
+  pageToken?: string | undefined;
+  readTime?: string | undefined;
+  compareDuration?: string | undefined;
   fieldMask?: string | undefined;
   parent: string;
-  readTime?: string | undefined;
-  pageSize?: number | undefined;
-  pageToken?: string | undefined;
-  filter?: string | undefined;
-  orderBy?: string | undefined;
-  compareDuration?: string | undefined;
 }
 export interface ListOrganizationsAttackPathsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   filter?: string | undefined;
-  parent: string;
   pageSize?: number | undefined;
   pageToken?: string | undefined;
+  parent: string;
 }
-export interface AttackPathEdge {
-  destination?: string | undefined;
-  source?: string | undefined;
-}
-export type AttackPathEdgeList = Array<AttackPathEdge>;
 export interface PathNodeAssociatedFinding {
+  name?: string | undefined;
   canonicalFinding?: string | undefined;
   findingCategory?: string | undefined;
-  name?: string | undefined;
 }
 export type PathNodeAssociatedFindingList = Array<PathNodeAssociatedFinding>;
 export type AttackStepNodeTypeEnum =
@@ -2585,26 +2580,31 @@ export type AttackStepNodeTypeEnum =
   | "NODE_TYPE_DEFENSE"
   | "NODE_TYPE_ATTACKER";
 export interface AttackStepNode {
+  description?: string | undefined;
+  uuid?: string | undefined;
+  labels?: StringMap | undefined;
   displayName?: string | undefined;
   type?: AttackStepNodeTypeEnum | undefined;
-  uuid?: string | undefined;
-  description?: string | undefined;
-  labels?: StringMap | undefined;
 }
 export type AttackStepNodeList = Array<AttackStepNode>;
 export interface AttackPathNode {
+  resource?: string | undefined;
+  displayName?: string | undefined;
   uuid?: string | undefined;
   associatedFindings?: PathNodeAssociatedFindingList | undefined;
-  displayName?: string | undefined;
-  resource?: string | undefined;
   resourceType?: string | undefined;
   attackSteps?: AttackStepNodeList | undefined;
 }
 export type AttackPathNodeList = Array<AttackPathNode>;
+export interface AttackPathEdge {
+  source?: string | undefined;
+  destination?: string | undefined;
+}
+export type AttackPathEdgeList = Array<AttackPathEdge>;
 export interface AttackPath {
+  pathNodes?: AttackPathNodeList | undefined;
   edges?: AttackPathEdgeList | undefined;
   name?: string | undefined;
-  pathNodes?: AttackPathNodeList | undefined;
 }
 export type AttackPathList = Array<AttackPath>;
 export interface ListAttackPathsResponse {
@@ -2614,9 +2614,9 @@ export interface ListAttackPathsResponse {
 export interface ListOrganizationsBigQueryExportsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  parent: string;
   pageToken?: string | undefined;
   pageSize?: number | undefined;
-  parent: string;
 }
 export interface ListOrganizationsEventThreatDetectionSettingsCustomModulesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2629,14 +2629,14 @@ export interface ListOrganizationsEventThreatDetectionSettingsEffectiveCustomMod
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   pageToken?: string | undefined;
-  parent: string;
   pageSize?: number | undefined;
+  parent: string;
 }
 export interface ListOrganizationsMuteConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   pageSize?: number | undefined;
+  parent: string;
   pageToken?: string | undefined;
 }
 export interface ListOrganizationsNotificationConfigsRequest {
@@ -2649,11 +2649,11 @@ export interface ListOrganizationsNotificationConfigsRequest {
 export interface ListOrganizationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
-  pageToken?: string | undefined;
-  returnPartialSuccess?: boolean | undefined;
-  pageSize?: number | undefined;
   filter?: string | undefined;
+  pageToken?: string | undefined;
+  pageSize?: number | undefined;
+  returnPartialSuccess?: boolean | undefined;
+  name: string;
 }
 export type OperationList = Array<Operation>;
 export interface ListOperationsResponse {
@@ -2669,138 +2669,138 @@ export interface ListOrganizationsResourceValueConfigsRequest {
   parent: string;
 }
 export interface ListResourceValueConfigsResponse {
-  resourceValueConfigs?: GoogleCloudSecuritycenterV1ResourceValueConfigList | undefined;
   nextPageToken?: string | undefined;
+  resourceValueConfigs?: GoogleCloudSecuritycenterV1ResourceValueConfigList | undefined;
 }
 export interface ListOrganizationsSecurityHealthAnalyticsSettingsCustomModulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  parent: string;
   pageToken?: string | undefined;
   pageSize?: number | undefined;
-  parent: string;
 }
 export interface ListOrganizationsSecurityHealthAnalyticsSettingsEffectiveCustomModulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   pageToken?: string | undefined;
   pageSize?: number | undefined;
+  parent: string;
 }
 export interface ListOrganizationsSimulationsAttackExposureResultsAttackPathsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
-  pageSize?: number | undefined;
-  parent: string;
   filter?: string | undefined;
+  pageSize?: number | undefined;
+  pageToken?: string | undefined;
+  parent: string;
 }
 export interface ListOrganizationsSimulationsAttackExposureResultsValuedResourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   pageSize?: number | undefined;
-  parent: string;
-  orderBy?: string | undefined;
-  pageToken?: string | undefined;
   filter?: string | undefined;
+  parent: string;
+  pageToken?: string | undefined;
+  orderBy?: string | undefined;
 }
 export type ValuedResourceList = Array<ValuedResource>;
 export interface ListValuedResourcesResponse {
-  totalSize?: number | undefined;
   nextPageToken?: string | undefined;
+  totalSize?: number | undefined;
   valuedResources?: ValuedResourceList | undefined;
 }
 export interface ListOrganizationsSimulationsAttackPathsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   filter?: string | undefined;
-  pageToken?: string | undefined;
   parent: string;
   pageSize?: number | undefined;
+  pageToken?: string | undefined;
 }
 export interface ListOrganizationsSimulationsValuedResourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   pageToken?: string | undefined;
   pageSize?: number | undefined;
-  filter?: string | undefined;
-  orderBy?: string | undefined;
   parent: string;
+  orderBy?: string | undefined;
+  filter?: string | undefined;
 }
 export interface ListOrganizationsSimulationsValuedResourcesAttackPathsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
-  parent: string;
-  pageSize?: number | undefined;
   filter?: string | undefined;
+  parent: string;
+  pageToken?: string | undefined;
+  pageSize?: number | undefined;
 }
 export interface ListOrganizationsSourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   pageSize?: number | undefined;
+  parent: string;
   pageToken?: string | undefined;
 }
 export interface ListOrganizationsSourcesFindingsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
-  compareDuration?: string | undefined;
-  parent: string;
-  orderBy?: string | undefined;
   fieldMask?: string | undefined;
+  compareDuration?: string | undefined;
+  pageToken?: string | undefined;
   pageSize?: number | undefined;
   filter?: string | undefined;
   readTime?: string | undefined;
+  orderBy?: string | undefined;
+  parent: string;
 }
 export interface ListOrganizationsValuedResourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageSize?: number | undefined;
   filter?: string | undefined;
-  orderBy?: string | undefined;
   parent: string;
+  pageSize?: number | undefined;
+  orderBy?: string | undefined;
   pageToken?: string | undefined;
 }
 export interface ListProjectsAssetsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  parent: string;
   readTime?: string | undefined;
-  filter?: string | undefined;
-  orderBy?: string | undefined;
   compareDuration?: string | undefined;
+  filter?: string | undefined;
+  pageToken?: string | undefined;
+  orderBy?: string | undefined;
   pageSize?: number | undefined;
   fieldMask?: string | undefined;
-  parent: string;
-  pageToken?: string | undefined;
 }
 export interface ListProjectsBigQueryExportsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  pageToken?: string | undefined;
   parent: string;
   pageSize?: number | undefined;
-  pageToken?: string | undefined;
 }
 export interface ListProjectsEventThreatDetectionSettingsCustomModulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  pageSize?: number | undefined;
   parent: string;
   pageToken?: string | undefined;
-  pageSize?: number | undefined;
 }
 export interface ListProjectsEventThreatDetectionSettingsEffectiveCustomModulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  pageSize?: number | undefined;
   parent: string;
   pageToken?: string | undefined;
-  pageSize?: number | undefined;
 }
 export interface ListProjectsMuteConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageSize?: number | undefined;
   pageToken?: string | undefined;
   parent: string;
+  pageSize?: number | undefined;
 }
 export interface ListProjectsNotificationConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2812,35 +2812,35 @@ export interface ListProjectsNotificationConfigsRequest {
 export interface ListProjectsSecurityHealthAnalyticsSettingsCustomModulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageSize?: number | undefined;
   pageToken?: string | undefined;
   parent: string;
+  pageSize?: number | undefined;
 }
 export interface ListProjectsSecurityHealthAnalyticsSettingsEffectiveCustomModulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
   pageSize?: number | undefined;
   parent: string;
+  pageToken?: string | undefined;
 }
 export interface ListProjectsSourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageSize?: number | undefined;
   pageToken?: string | undefined;
   parent: string;
+  pageSize?: number | undefined;
 }
 export interface ListProjectsSourcesFindingsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  fieldMask?: string | undefined;
-  readTime?: string | undefined;
-  parent: string;
   pageSize?: number | undefined;
   pageToken?: string | undefined;
   orderBy?: string | undefined;
-  compareDuration?: string | undefined;
+  fieldMask?: string | undefined;
+  parent: string;
   filter?: string | undefined;
+  compareDuration?: string | undefined;
+  readTime?: string | undefined;
 }
 export interface PatchFoldersBigQueryExportsRequest extends Omit<
   GoogleCloudSecuritycenterV1BigQueryExport,
@@ -2848,8 +2848,8 @@ export interface PatchFoldersBigQueryExportsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface PatchFoldersEventThreatDetectionSettingsCustomModulesRequest extends Omit<
   EventThreatDetectionCustomModule,
@@ -2857,8 +2857,8 @@ export interface PatchFoldersEventThreatDetectionSettingsCustomModulesRequest ex
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface PatchFoldersLocationsMuteConfigsRequest extends Omit<
   GoogleCloudSecuritycenterV1MuteConfig,
@@ -2875,14 +2875,14 @@ export interface PatchFoldersMuteConfigsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface PatchFoldersNotificationConfigsRequest extends Omit<NotificationConfig, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface PatchFoldersSecurityHealthAnalyticsSettingsCustomModulesRequest extends Omit<
   GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule,
@@ -2890,8 +2890,8 @@ export interface PatchFoldersSecurityHealthAnalyticsSettingsCustomModulesRequest
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface PatchFoldersSourcesFindingsRequest extends Omit<Finding, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -2923,8 +2923,8 @@ export interface PatchOrganizationsEventThreatDetectionSettingsCustomModulesRequ
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface PatchOrganizationsLocationsMuteConfigsRequest extends Omit<
   GoogleCloudSecuritycenterV1MuteConfig,
@@ -2941,8 +2941,8 @@ export interface PatchOrganizationsMuteConfigsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface PatchOrganizationsNotificationConfigsRequest extends Omit<
   NotificationConfig,
@@ -2968,20 +2968,20 @@ export interface PatchOrganizationsSecurityHealthAnalyticsSettingsCustomModulesR
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface PatchOrganizationsSourcesRequest extends Omit<Source, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface PatchOrganizationsSourcesFindingsRequest extends Omit<Finding, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface PatchOrganizationsSourcesFindingsExternalSystemsRequest extends Omit<
   GoogleCloudSecuritycenterV1ExternalSystem,
@@ -2989,8 +2989,8 @@ export interface PatchOrganizationsSourcesFindingsExternalSystemsRequest extends
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsBigQueryExportsRequest extends Omit<
   GoogleCloudSecuritycenterV1BigQueryExport,
@@ -2998,8 +2998,8 @@ export interface PatchProjectsBigQueryExportsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsEventThreatDetectionSettingsCustomModulesRequest extends Omit<
   EventThreatDetectionCustomModule,
@@ -3007,8 +3007,8 @@ export interface PatchProjectsEventThreatDetectionSettingsCustomModulesRequest e
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsMuteConfigsRequest extends Omit<
   GoogleCloudSecuritycenterV1MuteConfig,
@@ -3016,8 +3016,8 @@ export interface PatchProjectsLocationsMuteConfigsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface PatchProjectsMuteConfigsRequest extends Omit<
   GoogleCloudSecuritycenterV1MuteConfig,
@@ -3040,8 +3040,8 @@ export interface PatchProjectsSecurityHealthAnalyticsSettingsCustomModulesReques
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface PatchProjectsSourcesFindingsRequest extends Omit<Finding, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -3055,8 +3055,8 @@ export interface PatchProjectsSourcesFindingsExternalSystemsRequest extends Omit
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface RunAssetDiscoveryRequest {}
 export interface RunDiscoveryOrganizationsAssetsRequest {
@@ -3096,8 +3096,8 @@ export interface SetMuteProjectsSourcesFindingsRequest extends SetMuteRequest {
 }
 export type SetFindingStateRequestStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "INACTIVE";
 export interface SetFindingStateRequest {
-  state?: SetFindingStateRequestStateEnum | (string & {}) | undefined;
   startTime?: string | undefined;
+  state?: SetFindingStateRequestStateEnum | (string & {}) | undefined;
 }
 export interface SetStateFoldersSourcesFindingsRequest extends SetFindingStateRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3116,8 +3116,8 @@ export interface SetStateProjectsSourcesFindingsRequest extends SetFindingStateR
 }
 export interface SimulatedResource {
   iamPolicyData?: Policy | undefined;
-  resourceData?: DocumentMap | undefined;
   resourceType?: string | undefined;
+  resourceData?: DocumentMap | undefined;
 }
 export interface SimulateSecurityHealthAnalyticsCustomModuleRequest {
   resource?: SimulatedResource | undefined;
@@ -3129,9 +3129,9 @@ export interface SimulateFoldersSecurityHealthAnalyticsSettingsCustomModulesRequ
   parent: string;
 }
 export interface SimulatedResult {
+  noViolation?: Empty | undefined;
   finding?: Finding | undefined;
   error?: Status | undefined;
-  noViolation?: Empty | undefined;
 }
 export interface SimulateSecurityHealthAnalyticsCustomModuleResponse {
   result?: SimulatedResult | undefined;
@@ -3169,9 +3169,9 @@ export interface UpdateOrganizationSettingsOrganizationsRequest extends Omit<
 export interface UpdateSecurityMarksFoldersAssetsRequest extends Omit<SecurityMarks, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
-  startTime?: string | undefined;
   name: string;
+  startTime?: string | undefined;
+  updateMask?: string | undefined;
 }
 export interface UpdateSecurityMarksFoldersSourcesFindingsRequest extends Omit<
   SecurityMarks,
@@ -3179,15 +3179,15 @@ export interface UpdateSecurityMarksFoldersSourcesFindingsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
   startTime?: string | undefined;
 }
 export interface UpdateSecurityMarksOrganizationsAssetsRequest extends Omit<SecurityMarks, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  startTime?: string | undefined;
   updateMask?: string | undefined;
+  startTime?: string | undefined;
   name: string;
 }
 export interface UpdateSecurityMarksOrganizationsSourcesFindingsRequest extends Omit<
@@ -3196,16 +3196,16 @@ export interface UpdateSecurityMarksOrganizationsSourcesFindingsRequest extends 
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  name: string;
   startTime?: string | undefined;
   updateMask?: string | undefined;
-  name: string;
 }
 export interface UpdateSecurityMarksProjectsAssetsRequest extends Omit<SecurityMarks, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
-  startTime?: string | undefined;
   updateMask?: string | undefined;
+  startTime?: string | undefined;
+  name: string;
 }
 export interface UpdateSecurityMarksProjectsSourcesFindingsRequest extends Omit<
   SecurityMarks,
@@ -3227,14 +3227,14 @@ export interface ValidateCustomModuleFoldersEventThreatDetectionSettingsRequest 
   parent: string;
 }
 export interface Position {
-  lineNumber?: number | undefined;
   columnNumber?: number | undefined;
+  lineNumber?: number | undefined;
 }
 export interface CustomModuleValidationError {
-  start?: Position | undefined;
-  fieldPath?: string | undefined;
-  description?: string | undefined;
   end?: Position | undefined;
+  description?: string | undefined;
+  fieldPath?: string | undefined;
+  start?: Position | undefined;
 }
 export type CustomModuleValidationErrorList = Array<CustomModuleValidationError>;
 export interface CustomModuleValidationErrors {
@@ -5411,7 +5411,7 @@ export const groupFoldersAssets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5952, __c186, 0) as any as S.Schema<GroupFoldersAssetsRequest>,
-  output: __S(5986, __c187, 2) as any as S.Schema<GroupAssetsResponse>,
+  output: __S(6017, __c188, 1) as any as S.Schema<GroupAssetsResponse>,
   errors: [
     NotFound,
     Forbidden,
@@ -5442,7 +5442,7 @@ export const groupFoldersSourcesFindings: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6080, __c190, 0) as any as S.Schema<GroupFoldersSourcesFindingsRequest>,
-  output: __S(5986, __c187, 2) as any as S.Schema<GroupFindingsResponse>,
+  output: __S(6113, __c191, 1) as any as S.Schema<GroupFindingsResponse>,
   errors: [
     NotFound,
     Forbidden,
@@ -5473,7 +5473,7 @@ export const groupOrganizationsAssets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6144, __c192, 0) as any as S.Schema<GroupOrganizationsAssetsRequest>,
-  output: __S(5986, __c187, 2) as any as S.Schema<GroupAssetsResponse>,
+  output: __S(6017, __c188, 1) as any as S.Schema<GroupAssetsResponse>,
   errors: [
     NotFound,
     Forbidden,
@@ -5504,7 +5504,7 @@ export const groupOrganizationsSourcesFindings: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6176, __c193, 0) as any as S.Schema<GroupOrganizationsSourcesFindingsRequest>,
-  output: __S(5986, __c187, 2) as any as S.Schema<GroupFindingsResponse>,
+  output: __S(6113, __c191, 1) as any as S.Schema<GroupFindingsResponse>,
   errors: [
     NotFound,
     Forbidden,
@@ -5535,7 +5535,7 @@ export const groupProjectsAssets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6208, __c194, 0) as any as S.Schema<GroupProjectsAssetsRequest>,
-  output: __S(5986, __c187, 2) as any as S.Schema<GroupAssetsResponse>,
+  output: __S(6017, __c188, 1) as any as S.Schema<GroupAssetsResponse>,
   errors: [
     NotFound,
     Forbidden,
@@ -5566,7 +5566,7 @@ export const groupProjectsSourcesFindings: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6240, __c195, 0) as any as S.Schema<GroupProjectsSourcesFindingsRequest>,
-  output: __S(5986, __c187, 2) as any as S.Schema<GroupFindingsResponse>,
+  output: __S(6113, __c191, 1) as any as S.Schema<GroupFindingsResponse>,
   errors: [
     NotFound,
     Forbidden,
@@ -5601,9 +5601,9 @@ export const listDescendantFoldersEventThreatDetectionSettingsCustomModules: API
     0,
   ) as any as S.Schema<ListDescendantFoldersEventThreatDetectionSettingsCustomModulesRequest>,
   output: __S(
-    6305,
+    6304,
     __c197,
-    1,
+    0,
   ) as any as S.Schema<ListDescendantEventThreatDetectionCustomModulesResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
@@ -5628,14 +5628,14 @@ export const listDescendantFoldersSecurityHealthAnalyticsSettingsCustomModules: 
   ListDescendantSecurityHealthAnalyticsCustomModulesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    6336,
-    __c198,
-    0,
-  ) as any as S.Schema<ListDescendantFoldersSecurityHealthAnalyticsSettingsCustomModulesRequest>,
-  output: __S(
     6368,
     __c199,
     0,
+  ) as any as S.Schema<ListDescendantFoldersSecurityHealthAnalyticsSettingsCustomModulesRequest>,
+  output: __S(
+    6401,
+    __c200,
+    1,
   ) as any as S.Schema<ListDescendantSecurityHealthAnalyticsCustomModulesResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
@@ -5665,9 +5665,9 @@ export const listDescendantOrganizationsEventThreatDetectionSettingsCustomModule
     0,
   ) as any as S.Schema<ListDescendantOrganizationsEventThreatDetectionSettingsCustomModulesRequest>,
   output: __S(
-    6305,
+    6304,
     __c197,
-    1,
+    0,
   ) as any as S.Schema<ListDescendantEventThreatDetectionCustomModulesResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
@@ -5697,9 +5697,9 @@ export const listDescendantOrganizationsSecurityHealthAnalyticsSettingsCustomMod
     0,
   ) as any as S.Schema<ListDescendantOrganizationsSecurityHealthAnalyticsSettingsCustomModulesRequest>,
   output: __S(
-    6368,
-    __c199,
-    0,
+    6401,
+    __c200,
+    1,
   ) as any as S.Schema<ListDescendantSecurityHealthAnalyticsCustomModulesResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
@@ -5729,9 +5729,9 @@ export const listDescendantProjectsEventThreatDetectionSettingsCustomModules: AP
     0,
   ) as any as S.Schema<ListDescendantProjectsEventThreatDetectionSettingsCustomModulesRequest>,
   output: __S(
-    6305,
+    6304,
     __c197,
-    1,
+    0,
   ) as any as S.Schema<ListDescendantEventThreatDetectionCustomModulesResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
@@ -5761,9 +5761,9 @@ export const listDescendantProjectsSecurityHealthAnalyticsSettingsCustomModules:
     0,
   ) as any as S.Schema<ListDescendantProjectsSecurityHealthAnalyticsSettingsCustomModulesRequest>,
   output: __S(
-    6368,
-    __c199,
-    0,
+    6401,
+    __c200,
+    1,
   ) as any as S.Schema<ListDescendantSecurityHealthAnalyticsCustomModulesResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
@@ -5840,7 +5840,7 @@ export const listFoldersEventThreatDetectionSettingsCustomModules: API.Paginated
     __c211,
     0,
   ) as any as S.Schema<ListFoldersEventThreatDetectionSettingsCustomModulesRequest>,
-  output: __S(6305, __c197, 1) as any as S.Schema<ListEventThreatDetectionCustomModulesResponse>,
+  output: __S(6784, __c212, 0) as any as S.Schema<ListEventThreatDetectionCustomModulesResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5864,13 +5864,13 @@ export const listFoldersEventThreatDetectionSettingsEffectiveCustomModules: API.
   ListEffectiveEventThreatDetectionCustomModulesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    6784,
-    __c212,
+    6816,
+    __c213,
     0,
   ) as any as S.Schema<ListFoldersEventThreatDetectionSettingsEffectiveCustomModulesRequest>,
   output: __S(
-    6817,
-    __c213,
+    6849,
+    __c214,
     1,
   ) as any as S.Schema<ListEffectiveEventThreatDetectionCustomModulesResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
@@ -5895,8 +5895,8 @@ export const listFoldersMuteConfigs: API.PaginatedOperationMethod<
   GcpOpContext,
   ListMuteConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6848, __c214, 0) as any as S.Schema<ListFoldersMuteConfigsRequest>,
-  output: __S(6881, __c215, 1) as any as S.Schema<ListMuteConfigsResponse>,
+  input: __S(6880, __c215, 0) as any as S.Schema<ListFoldersMuteConfigsRequest>,
+  output: __S(6913, __c216, 1) as any as S.Schema<ListMuteConfigsResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5919,8 +5919,8 @@ export const listFoldersNotificationConfigs: API.PaginatedOperationMethod<
   GcpOpContext,
   ListNotificationConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6912, __c216, 0) as any as S.Schema<ListFoldersNotificationConfigsRequest>,
-  output: __S(6945, __c217, 1) as any as S.Schema<ListNotificationConfigsResponse>,
+  input: __S(6944, __c217, 0) as any as S.Schema<ListFoldersNotificationConfigsRequest>,
+  output: __S(6977, __c218, 1) as any as S.Schema<ListNotificationConfigsResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5944,11 +5944,11 @@ export const listFoldersSecurityHealthAnalyticsSettingsCustomModules: API.Pagina
   ListSecurityHealthAnalyticsCustomModulesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    6976,
-    __c218,
+    7008,
+    __c219,
     0,
   ) as any as S.Schema<ListFoldersSecurityHealthAnalyticsSettingsCustomModulesRequest>,
-  output: __S(7008, __c219, 0) as any as S.Schema<ListSecurityHealthAnalyticsCustomModulesResponse>,
+  output: __S(6401, __c200, 1) as any as S.Schema<ListSecurityHealthAnalyticsCustomModulesResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6128,7 +6128,7 @@ export const listOrganizationsEventThreatDetectionSettingsCustomModules: API.Pag
     __c8,
     0,
   ) as any as S.Schema<ListOrganizationsEventThreatDetectionSettingsCustomModulesRequest>,
-  output: __S(6305, __c197, 1) as any as S.Schema<ListEventThreatDetectionCustomModulesResponse>,
+  output: __S(6784, __c212, 0) as any as S.Schema<ListEventThreatDetectionCustomModulesResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6157,8 +6157,8 @@ export const listOrganizationsEventThreatDetectionSettingsEffectiveCustomModules
     0,
   ) as any as S.Schema<ListOrganizationsEventThreatDetectionSettingsEffectiveCustomModulesRequest>,
   output: __S(
-    6817,
-    __c213,
+    6849,
+    __c214,
     1,
   ) as any as S.Schema<ListEffectiveEventThreatDetectionCustomModulesResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
@@ -6184,7 +6184,7 @@ export const listOrganizationsMuteConfigs: API.PaginatedOperationMethod<
   ListMuteConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<ListOrganizationsMuteConfigsRequest>,
-  output: __S(6881, __c215, 1) as any as S.Schema<ListMuteConfigsResponse>,
+  output: __S(6913, __c216, 1) as any as S.Schema<ListMuteConfigsResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6208,7 +6208,7 @@ export const listOrganizationsNotificationConfigs: API.PaginatedOperationMethod<
   ListNotificationConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<ListOrganizationsNotificationConfigsRequest>,
-  output: __S(6945, __c217, 1) as any as S.Schema<ListNotificationConfigsResponse>,
+  output: __S(6977, __c218, 1) as any as S.Schema<ListNotificationConfigsResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6284,7 +6284,7 @@ export const listOrganizationsSecurityHealthAnalyticsSettingsCustomModules: API.
     __c16,
     0,
   ) as any as S.Schema<ListOrganizationsSecurityHealthAnalyticsSettingsCustomModulesRequest>,
-  output: __S(7008, __c219, 0) as any as S.Schema<ListSecurityHealthAnalyticsCustomModulesResponse>,
+  output: __S(6401, __c200, 1) as any as S.Schema<ListSecurityHealthAnalyticsCustomModulesResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6596,7 +6596,7 @@ export const listProjectsEventThreatDetectionSettingsCustomModules: API.Paginate
     __c31,
     0,
   ) as any as S.Schema<ListProjectsEventThreatDetectionSettingsCustomModulesRequest>,
-  output: __S(6305, __c197, 1) as any as S.Schema<ListEventThreatDetectionCustomModulesResponse>,
+  output: __S(6784, __c212, 0) as any as S.Schema<ListEventThreatDetectionCustomModulesResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6625,8 +6625,8 @@ export const listProjectsEventThreatDetectionSettingsEffectiveCustomModules: API
     0,
   ) as any as S.Schema<ListProjectsEventThreatDetectionSettingsEffectiveCustomModulesRequest>,
   output: __S(
-    6817,
-    __c213,
+    6849,
+    __c214,
     1,
   ) as any as S.Schema<ListEffectiveEventThreatDetectionCustomModulesResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
@@ -6652,7 +6652,7 @@ export const listProjectsMuteConfigs: API.PaginatedOperationMethod<
   ListMuteConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<ListProjectsMuteConfigsRequest>,
-  output: __S(6881, __c215, 1) as any as S.Schema<ListMuteConfigsResponse>,
+  output: __S(6913, __c216, 1) as any as S.Schema<ListMuteConfigsResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6676,7 +6676,7 @@ export const listProjectsNotificationConfigs: API.PaginatedOperationMethod<
   ListNotificationConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<ListProjectsNotificationConfigsRequest>,
-  output: __S(6945, __c217, 1) as any as S.Schema<ListNotificationConfigsResponse>,
+  output: __S(6977, __c218, 1) as any as S.Schema<ListNotificationConfigsResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6704,7 +6704,7 @@ export const listProjectsSecurityHealthAnalyticsSettingsCustomModules: API.Pagin
     __c35,
     0,
   ) as any as S.Schema<ListProjectsSecurityHealthAnalyticsSettingsCustomModulesRequest>,
-  output: __S(7008, __c219, 0) as any as S.Schema<ListSecurityHealthAnalyticsCustomModulesResponse>,
+  output: __S(6401, __c200, 1) as any as S.Schema<ListSecurityHealthAnalyticsCustomModulesResponse>,
   errors: [NotFound, Forbidden, SecurityCommandCenterLegacyDisabled, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8414,14 +8414,14 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          readTime: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           compareDuration: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          readTime: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           fieldMask: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8437,82 +8437,82 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          targetResource: S.optional(S.String),
-          name: S.optional(S.String),
+          displayName: S.optional(S.String),
+          id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AdcSharedTemplateRevision" });
+      ).annotate({ identifier: "AzureSubscription" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          developerOwners: S.optional(__S(3524, __c110, 4)),
-          businessOwners: S.optional(__S(3524, __c110, 4)),
-          environment: S.optional(__S(3461, __c108, 5)),
-          criticality: S.optional(__S(3461, __c108, 5)),
-          operatorOwners: S.optional(__S(3524, __c110, 4)),
-        }),
-      ).annotate({ identifier: "GoogleCloudSecuritycenterV1ResourceApplicationAttributes" });
+      return S.Array(__S(3517, __c109, 29));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          targetResource: S.optional(S.String),
-          attributes: S.optional(__S(97, __c3, 1)),
+          id: S.optional(S.String),
           name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AdcApplication" });
+      ).annotate({ identifier: "AzureResourceGroup" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          id: S.optional(S.String),
+          subscription: S.optional(__S(96, __c3, 0)),
+          tenant: S.optional(__S(96, __c3, 0)),
+          managementGroups: S.optional(__S(97, __c3, 1)),
+          resourceGroup: S.optional(__S(98, __c3, 2)),
         }),
-      ).annotate({ identifier: "AzureResourceGroup" });
+      ).annotate({ identifier: "AzureMetadata" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          displayName: S.optional(S.String),
+          criticality: S.optional(__S(3576, __c111, 24)),
+          environment: S.optional(__S(3576, __c111, 24)),
+          businessOwners: S.optional(__S(3600, __c112, 16)),
+          developerOwners: S.optional(__S(3600, __c112, 16)),
+          operatorOwners: S.optional(__S(3600, __c112, 16)),
         }),
-      ).annotate({ identifier: "AzureManagementGroup" });
+      ).annotate({ identifier: "GoogleCloudSecuritycenterV1ResourceApplicationAttributes" });
     case 5:
-      return S.Array(__S(100, __c3, 4));
+      return S.suspend(() =>
+        S.Struct({
+          targetResource: S.optional(S.String),
+          name: S.optional(S.String),
+          attributes: S.optional(__S(100, __c3, 4)),
+        }),
+      ).annotate({ identifier: "AdcApplication" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          resourceGroup: S.optional(__S(99, __c3, 3)),
-          tenant: S.optional(__S(3527, __c110, 7)),
-          managementGroups: S.optional(__S(101, __c3, 5)),
-          subscription: S.optional(__S(100, __c3, 4)),
-        }),
-      ).annotate({ identifier: "AzureMetadata" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
           name: S.optional(S.String),
+          id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AwsOrganizationalUnit" });
-    case 8:
-      return S.Array(__S(103, __c3, 7));
-    case 9:
+      ).annotate({ identifier: "AwsAccount" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "AwsOrganization" });
+    case 8:
+      return S.Array(__S(102, __c3, 6));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          account: S.optional(__S(102, __c3, 6)),
+          organization: S.optional(__S(103, __c3, 7)),
+          organizationalUnits: S.optional(__S(104, __c3, 8)),
+        }),
+      ).annotate({ identifier: "AwsMetadata" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          organizationalUnits: S.optional(__S(104, __c3, 8)),
-          organization: S.optional(__S(105, __c3, 9)),
-          account: S.optional(__S(103, __c3, 7)),
+          name: S.optional(S.String),
+          targetResource: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AwsMetadata" });
+      ).annotate({ identifier: "AdcSharedTemplateRevision" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          id: S.optional(S.String),
           nodeType: S.optional(S.String),
+          id: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourcePathNode" });
     case 12:
@@ -8526,41 +8526,41 @@ function __c3(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
+          attributes: S.optional(__S(100, __c3, 4)),
           name: S.optional(S.String),
-          attributes: S.optional(__S(97, __c3, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudSecuritycenterV1ResourceApplication" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          parentDisplayName: S.optional(S.String),
-          adcSharedTemplate: S.optional(__S(96, __c3, 0)),
-          location: S.optional(S.String),
-          cloudProvider: S.optional(S.String),
-          projectName: S.optional(S.String),
-          displayName: S.optional(S.String),
-          folders: S.optional(__S(6625, __c207, 1)),
-          projectDisplayName: S.optional(S.String),
-          name: S.optional(S.String),
-          adcApplication: S.optional(__S(98, __c3, 2)),
-          adcApplicationTemplate: S.optional(__S(96, __c3, 0)),
-          type: S.optional(S.String),
           service: S.optional(S.String),
-          organization: S.optional(S.String),
-          azureMetadata: S.optional(__S(102, __c3, 6)),
-          awsMetadata: S.optional(__S(106, __c3, 10)),
           parentName: S.optional(S.String),
-          resourcePath: S.optional(__S(109, __c3, 13)),
+          azureMetadata: S.optional(__S(99, __c3, 3)),
+          projectName: S.optional(S.String),
+          organization: S.optional(S.String),
+          parentDisplayName: S.optional(S.String),
+          folders: S.optional(__S(6625, __c207, 1)),
+          adcApplication: S.optional(__S(101, __c3, 5)),
           resourcePathString: S.optional(S.String),
+          cloudProvider: S.optional(S.String),
+          awsMetadata: S.optional(__S(105, __c3, 9)),
+          type: S.optional(S.String),
+          location: S.optional(S.String),
+          displayName: S.optional(S.String),
+          adcSharedTemplate: S.optional(__S(106, __c3, 10)),
+          name: S.optional(S.String),
+          projectDisplayName: S.optional(S.String),
+          resourcePath: S.optional(__S(109, __c3, 13)),
+          adcApplicationTemplate: S.optional(__S(106, __c3, 10)),
           application: S.optional(__S(110, __c3, 14)),
         }),
       ).annotate({ identifier: "Resource" });
     case 16:
       return S.suspend(() =>
         S.Struct({
+          finding: S.optional(__S(3604, __c112, 20)),
           stateChange: S.optional(S.String),
           resource: S.optional(__S(111, __c3, 15)),
-          finding: S.optional(__S(3604, __c112, 20)),
         }),
       ).annotate({ identifier: "ListFindingsResult" });
     case 17:
@@ -8568,10 +8568,10 @@ function __c3(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          readTime: S.optional(S.String),
-          nextPageToken: S.optional(S.String),
           listFindingsResults: S.optional(__S(113, __c3, 17)),
+          readTime: S.optional(S.String),
           totalSize: S.optional(S.Number),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListFindingsResponse" });
   }
@@ -8582,14 +8582,14 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          readTime: S.optional(S.String.pipe(T.Query())),
+          compareDuration: S.optional(S.String.pipe(T.Query())),
           fieldMask: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          readTime: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          compareDuration: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8607,9 +8607,9 @@ function __c5(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8625,53 +8625,53 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          destination: S.optional(S.String),
-          source: S.optional(S.String),
+          name: S.optional(S.String),
+          canonicalFinding: S.optional(S.String),
+          findingCategory: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AttackPathEdge" });
+      ).annotate({ identifier: "PathNodeAssociatedFinding" });
     case 1:
       return S.Array(__S(192, __c6, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          canonicalFinding: S.optional(S.String),
-          findingCategory: S.optional(S.String),
-          name: S.optional(S.String),
+          description: S.optional(S.String),
+          uuid: S.optional(S.String),
+          labels: S.optional(__S(5088, __c159, 0)),
+          displayName: S.optional(S.String),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PathNodeAssociatedFinding" });
+      ).annotate({ identifier: "AttackStepNode" });
     case 3:
       return S.Array(__S(194, __c6, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
+          resource: S.optional(S.String),
           displayName: S.optional(S.String),
-          type: S.optional(S.String),
           uuid: S.optional(S.String),
-          description: S.optional(S.String),
-          labels: S.optional(__S(5088, __c159, 0)),
+          associatedFindings: S.optional(__S(193, __c6, 1)),
+          resourceType: S.optional(S.String),
+          attackSteps: S.optional(__S(195, __c6, 3)),
         }),
-      ).annotate({ identifier: "AttackStepNode" });
+      ).annotate({ identifier: "AttackPathNode" });
     case 5:
       return S.Array(__S(196, __c6, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          uuid: S.optional(S.String),
-          associatedFindings: S.optional(__S(195, __c6, 3)),
-          displayName: S.optional(S.String),
-          resource: S.optional(S.String),
-          resourceType: S.optional(S.String),
-          attackSteps: S.optional(__S(197, __c6, 5)),
+          source: S.optional(S.String),
+          destination: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AttackPathNode" });
+      ).annotate({ identifier: "AttackPathEdge" });
     case 7:
       return S.Array(__S(198, __c6, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          edges: S.optional(__S(193, __c6, 1)),
+          pathNodes: S.optional(__S(197, __c6, 5)),
+          edges: S.optional(__S(199, __c6, 7)),
           name: S.optional(S.String),
-          pathNodes: S.optional(__S(199, __c6, 7)),
         }),
       ).annotate({ identifier: "AttackPath" });
     case 9:
@@ -8691,9 +8691,9 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8732,8 +8732,8 @@ function __c9(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8752,8 +8752,8 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8790,11 +8790,11 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8835,8 +8835,8 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resourceValueConfigs: S.optional(__S(5024, __c157, 0)),
           nextPageToken: S.optional(S.String),
+          resourceValueConfigs: S.optional(__S(5024, __c157, 0)),
         }),
       ).annotate({ identifier: "ListResourceValueConfigsResponse" });
   }
@@ -8849,8 +8849,8 @@ function __c14(j: number): any {
           __S(480, __c15, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             bigQueryExportId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8867,15 +8867,15 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          principal: S.optional(S.String),
-          name: S.optional(S.String),
-          deletionNotificationsEnabled: S.optional(S.Boolean),
-          dataset: S.optional(S.String),
-          description: S.optional(S.String),
           filter: S.optional(S.String),
+          dataset: S.optional(S.String),
           updateTime: S.optional(S.String),
+          principal: S.optional(S.String),
+          deletionNotificationsEnabled: S.optional(S.Boolean),
           mostRecentEditor: S.optional(S.String),
+          createTime: S.optional(S.String),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudSecuritycenterV1BigQueryExport" });
   }
@@ -8886,9 +8886,9 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8907,9 +8907,9 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8928,10 +8928,10 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8951,10 +8951,10 @@ function __c19(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8974,8 +8974,8 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          totalSize: S.optional(S.Number),
           nextPageToken: S.optional(S.String),
+          totalSize: S.optional(S.Number),
           valuedResources: S.optional(__S(640, __c20, 0)),
         }),
       ).annotate({ identifier: "ListValuedResourcesResponse" });
@@ -8988,9 +8988,9 @@ function __c21(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9009,9 +9009,9 @@ function __c22(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9028,10 +9028,10 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9048,8 +9048,8 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -9067,14 +9067,14 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          compareDuration: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           fieldMask: S.optional(S.String.pipe(T.Query())),
+          compareDuration: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           readTime: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9091,10 +9091,10 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -9131,16 +9131,16 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          lastEditor: S.optional(S.String),
           displayName: S.optional(S.String),
-          type: S.optional(S.String),
-          ancestorModule: S.optional(S.String),
-          config: S.optional(__S(5568, __c174, 0)),
-          enablementState: S.optional(S.String),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
           updateTime: S.optional(S.String),
           cloudProvider: S.optional(S.String),
-          description: S.optional(S.String),
+          ancestorModule: S.optional(S.String),
+          lastEditor: S.optional(S.String),
+          config: S.optional(__S(5568, __c174, 0)),
+          enablementState: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventThreatDetectionCustomModule" });
   }
@@ -9151,14 +9151,14 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           readTime: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           compareDuration: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           fieldMask: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9175,9 +9175,9 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9194,9 +9194,9 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9213,9 +9213,9 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9234,9 +9234,9 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9272,9 +9272,9 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9291,9 +9291,9 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9312,9 +9312,9 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9331,14 +9331,14 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          fieldMask: S.optional(S.String.pipe(T.Query())),
-          readTime: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          compareDuration: S.optional(S.String.pipe(T.Query())),
+          fieldMask: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          compareDuration: S.optional(S.String.pipe(T.Query())),
+          readTime: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9375,15 +9375,15 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          displayName: S.optional(S.String),
-          mostRecentEditor: S.optional(S.String),
-          filter: S.optional(S.String),
-          description: S.optional(S.String),
-          expiryTime: S.optional(S.String),
           type: S.optional(S.String),
-          name: S.optional(S.String),
+          description: S.optional(S.String),
+          mostRecentEditor: S.optional(S.String),
           createTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          expiryTime: S.optional(S.String),
+          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          filter: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudSecuritycenterV1MuteConfig" });
   }
@@ -9396,8 +9396,8 @@ function __c41(j: number): any {
           __S(480, __c15, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9417,8 +9417,8 @@ function __c42(j: number): any {
           __S(896, __c28, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9459,8 +9459,8 @@ function __c44(j: number): any {
           __S(1280, __c40, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9480,8 +9480,8 @@ function __c45(j: number): any {
           __S(1665, __c52, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9501,8 +9501,8 @@ function __c46(j: number): any {
           __S(2112, __c66, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9585,8 +9585,8 @@ function __c50(j: number): any {
           __S(896, __c28, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9608,8 +9608,8 @@ function __c51(j: number): any {
           __S(1665, __c52, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            configId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            configId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9632,12 +9632,12 @@ function __c52(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deletionNotificationsEnabled: S.optional(S.Boolean),
-          pubsubTopic: S.optional(S.String),
           streamingConfig: S.optional(__S(1664, __c52, 0)),
-          name: S.optional(S.String),
           serviceAccount: S.optional(S.String),
+          deletionNotificationsEnabled: S.optional(S.Boolean),
           description: S.optional(S.String),
+          name: S.optional(S.String),
+          pubsubTopic: S.optional(S.String),
         }),
       ).annotate({ identifier: "NotificationConfig" });
   }
@@ -9671,8 +9671,8 @@ function __c54(j: number): any {
           __S(1280, __c40, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9734,8 +9734,8 @@ function __c57(j: number): any {
           __S(2112, __c66, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9757,8 +9757,8 @@ function __c58(j: number): any {
           __S(3360, __c105, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9778,8 +9778,8 @@ function __c59(j: number): any {
           __S(3604, __c112, 20),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9799,8 +9799,8 @@ function __c60(j: number): any {
           __S(3425, __c107, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9820,8 +9820,8 @@ function __c61(j: number): any {
           __S(480, __c15, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9841,8 +9841,8 @@ function __c62(j: number): any {
           __S(896, __c28, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9881,10 +9881,10 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expression: S.optional(S.String),
           description: S.optional(S.String),
-          title: S.optional(S.String),
           location: S.optional(S.String),
+          expression: S.optional(S.String),
+          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
   }
@@ -9900,8 +9900,8 @@ function __c65(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          valueExpression: S.optional(__S(2048, __c64, 0)),
           name: S.optional(S.String),
+          valueExpression: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudSecuritycenterV1Property" });
     case 2:
@@ -9915,12 +9915,12 @@ function __c65(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          severity: S.optional(S.String),
           predicate: S.optional(__S(2048, __c64, 0)),
-          resourceSelector: S.optional(__S(2080, __c65, 0)),
-          customOutput: S.optional(__S(2083, __c65, 3)),
-          description: S.optional(S.String),
+          severity: S.optional(S.String),
           recommendation: S.optional(S.String),
+          resourceSelector: S.optional(__S(2080, __c65, 0)),
+          description: S.optional(S.String),
+          customOutput: S.optional(__S(2083, __c65, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudSecuritycenterV1CustomConfig" });
   }
@@ -9930,14 +9930,14 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cloudProvider: S.optional(S.String),
-          lastEditor: S.optional(S.String),
           customConfig: S.optional(__S(2084, __c65, 4)),
-          name: S.optional(S.String),
           ancestorModule: S.optional(S.String),
-          enablementState: S.optional(S.String),
-          displayName: S.optional(S.String),
           updateTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          cloudProvider: S.optional(S.String),
+          name: S.optional(S.String),
+          enablementState: S.optional(S.String),
+          lastEditor: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule" });
   }
@@ -9950,8 +9950,8 @@ function __c67(j: number): any {
           __S(1280, __c40, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10013,8 +10013,8 @@ function __c70(j: number): any {
           __S(2112, __c66, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10057,8 +10057,8 @@ function __c72(j: number): any {
           __S(3425, __c107, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -10173,8 +10173,8 @@ function __c78(j: number): any {
           __S(480, __c15, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             bigQueryExportId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10231,8 +10231,8 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
           startTime: S.optional(S.String),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetFindingStateRequest" });
   }
@@ -10305,8 +10305,8 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           iamPolicyData: S.optional(__S(4838, __c151, 6)),
-          resourceData: S.optional(__S(5568, __c174, 0)),
           resourceType: S.optional(S.String),
+          resourceData: S.optional(__S(5568, __c174, 0)),
         }),
       ).annotate({ identifier: "SimulatedResource" });
     case 1:
@@ -10319,9 +10319,9 @@ function __c85(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          noViolation: S.optional(__S(32, __c1, 0)),
           finding: S.optional(__S(3604, __c112, 20)),
           error: S.optional(__S(5633, __c176, 1)),
-          noViolation: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "SimulatedResult" });
     case 3:
@@ -10431,9 +10431,9 @@ function __c90(j: number): any {
           __S(3648, __c114, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            startTime: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            startTime: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -10475,8 +10475,8 @@ function __c92(j: number): any {
           __S(3648, __c114, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             startTime: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -10497,8 +10497,8 @@ function __c93(j: number): any {
           __S(3648, __c114, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            startTime: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            startTime: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10519,9 +10519,9 @@ function __c94(j: number): any {
           __S(3648, __c114, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             startTime: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10541,9 +10541,9 @@ function __c95(j: number): any {
           __S(3648, __c114, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-            startTime: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            startTime: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10609,17 +10609,17 @@ function __c98(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          lineNumber: S.optional(S.Number),
           columnNumber: S.optional(S.Number),
+          lineNumber: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Position" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          start: S.optional(__S(3137, __c98, 1)),
-          fieldPath: S.optional(S.String),
-          description: S.optional(S.String),
           end: S.optional(__S(3137, __c98, 1)),
+          description: S.optional(S.String),
+          fieldPath: S.optional(S.String),
+          start: S.optional(__S(3137, __c98, 1)),
         }),
       ).annotate({ identifier: "CustomModuleValidationError" });
     case 3:
@@ -10709,8 +10709,8 @@ function __c102(j: number): any {
           __S(1665, __c52, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            configId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            configId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -10770,9 +10770,9 @@ function __c105(j: number): any {
       return S.suspend(() =>
         S.Struct({
           canonicalName: S.optional(S.String),
-          displayName: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Source" });
   }
@@ -10785,8 +10785,8 @@ function __c106(j: number): any {
           __S(3604, __c112, 20),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             findingId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10803,28 +10803,28 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          assignee: S.optional(S.String),
-          updateTime: S.optional(S.String),
           uri: S.optional(S.String),
           status: S.optional(S.String),
-          id: S.optional(S.String),
+          updateTime: S.optional(S.String),
           description: S.optional(S.String),
+          id: S.optional(S.String),
+          assignee: S.optional(S.String),
         }),
       ).annotate({ identifier: "TicketInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          caseCloseTime: S.optional(S.String),
-          status: S.optional(S.String),
-          assignees: S.optional(__S(5056, __c158, 0)),
-          externalUid: S.optional(S.String),
-          caseCreateTime: S.optional(S.String),
           caseSla: S.optional(S.String),
-          casePriority: S.optional(S.String),
-          externalSystemUpdateTime: S.optional(S.String),
-          caseUri: S.optional(S.String),
-          name: S.optional(S.String),
           ticketInfo: S.optional(__S(3424, __c107, 0)),
+          casePriority: S.optional(S.String),
+          externalUid: S.optional(S.String),
+          caseCloseTime: S.optional(S.String),
+          caseCreateTime: S.optional(S.String),
+          assignees: S.optional(__S(5056, __c158, 0)),
+          caseUri: S.optional(S.String),
+          status: S.optional(S.String),
+          name: S.optional(S.String),
+          externalSystemUpdateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudSecuritycenterV1ExternalSystem" });
   }
@@ -10834,223 +10834,181 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sessionId: S.optional(S.String),
+          sourceIp: S.optional(S.String),
+          destinationPort: S.optional(S.Number),
+          sourcePort: S.optional(S.Number),
+          protocol: S.optional(S.String),
+          destinationIp: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AgentSession" });
+      ).annotate({ identifier: "Connection" });
     case 1:
       return S.Array(__S(3456, __c108, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          statusCode: S.optional(S.String),
-          path: S.optional(S.String),
+          attackExposureScore: S.optional(S.Number),
+          relatedFindings: S.optional(__S(5056, __c158, 0)),
         }),
-      ).annotate({ identifier: "HttpResponse" });
+      ).annotate({ identifier: "ToxicCombination" });
     case 3:
-      return S.Array(__S(3458, __c108, 2));
+      return S.Record(S.String, __S(3425, __c107, 1));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          loadBalancerFirewallPolicy: S.optional(S.String),
-          forwardingRule: S.optional(S.String),
-          networkEndpointGroupType: S.optional(S.String),
-          networkPathInsightsGenerationTime: S.optional(S.String),
-          firewallPolicyPriority: S.optional(S.Number),
-          internalBackendService: S.optional(S.String),
-          publicPort: S.optional(S.String),
-          networkEndpointGroup: S.optional(S.String),
-          loadBalancerType: S.optional(S.String),
-          firewallRuleType: S.optional(S.String),
-          exposedApplication: S.optional(S.String),
-          firewallServiceAccount: S.optional(S.String),
-          hostnameUri: S.optional(S.String),
-          privatePort: S.optional(S.String),
-          pscNetworkAttachment: S.optional(S.String),
-          backendBucket: S.optional(S.String),
-          firewallDirection: S.optional(S.String),
-          firewallTargetTags: S.optional(__S(5056, __c158, 0)),
-          exposedService: S.optional(S.String),
-          exposedEndpoint: S.optional(S.String),
-          instanceGroup: S.optional(S.String),
-          privateIpAddress: S.optional(S.String),
-          pscServiceAttachment: S.optional(S.String),
-          httpResponse: S.optional(__S(3459, __c108, 3)),
-          backendService: S.optional(S.String),
-          firewallSourceRanges: S.optional(__S(5056, __c158, 0)),
-          firewallPriority: S.optional(S.Number),
-          iapEnabled: S.optional(S.Boolean),
-          detector: S.optional(S.String),
-          publicIpAddress: S.optional(S.String),
-          serviceFirewallPolicy: S.optional(S.String),
-          firewallTargetType: S.optional(S.String),
-          networkIngressFirewallPolicy: S.optional(S.String),
-          firewallSecureTargetTags: S.optional(__S(5056, __c158, 0)),
+          groupType: S.optional(S.String),
+          groupId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ExternalExposure" });
+      ).annotate({ identifier: "GroupMembership" });
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FileOperation" });
+      return S.Array(__S(3460, __c108, 4));
     case 6:
-      return S.Array(__S(3461, __c108, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          relativePath: S.optional(S.String),
-          partitionUuid: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DiskPath" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          contents: S.optional(S.String),
-          operations: S.optional(__S(3462, __c108, 6)),
-          path: S.optional(S.String),
-          fileLoadState: S.optional(S.String),
-          hashedSize: S.optional(S.String),
-          sha256: S.optional(S.String),
-          size: S.optional(S.String),
-          diskPath: S.optional(__S(3463, __c108, 7)),
-          partiallyHashed: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "File" });
-    case 9:
-      return S.Array(__S(3464, __c108, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          val: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnvironmentVariable" });
-    case 11:
-      return S.Array(__S(3466, __c108, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          argumentsTruncated: S.optional(S.Boolean),
-          libraries: S.optional(__S(3465, __c108, 9)),
-          envVariables: S.optional(__S(3467, __c108, 11)),
-          args: S.optional(__S(5056, __c158, 0)),
-          parentPid: S.optional(S.String),
-          userId: S.optional(S.String),
-          binary: S.optional(__S(3464, __c108, 8)),
-          envVariablesTruncated: S.optional(S.Boolean),
-          pid: S.optional(S.String),
-          name: S.optional(S.String),
-          script: S.optional(__S(3464, __c108, 8)),
-        }),
-      ).annotate({ identifier: "Process" });
-    case 13:
-      return S.Array(__S(3468, __c108, 12));
-    case 14:
       return S.suspend(() =>
         S.Struct({
           role: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudSecuritycenterV1IamRolePermission" });
-    case 15:
-      return S.Array(__S(3470, __c108, 14));
-    case 16:
+    case 7:
+      return S.Array(__S(3462, __c108, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          iamRolePermissions: S.optional(__S(3471, __c108, 15)),
+          iamRolePermissions: S.optional(__S(3463, __c108, 7)),
         }),
       ).annotate({ identifier: "GoogleCloudSecuritycenterV1IamDetails" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          score: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SensitivityScore" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.String),
+          sensitivityScore: S.optional(__S(3465, __c108, 9)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InfoType" });
+    case 11:
+      return S.Array(__S(3466, __c108, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          parentType: S.optional(S.String),
+          infoTypes: S.optional(__S(3467, __c108, 11)),
+          dataProfile: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudDlpDataProfile" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          cloudControlName: S.optional(S.String),
+          version: S.optional(S.Number),
+          type: S.optional(S.String),
+          policyType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudControl" });
+    case 14:
+      return S.Array(S.String);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          controlName: S.optional(S.String),
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Control" });
+    case 16:
+      return S.Array(__S(3471, __c108, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          destinationIp: S.optional(S.String),
-          protocol: S.optional(S.String),
-          sourceIp: S.optional(S.String),
-          destinationPort: S.optional(S.Number),
-          sourcePort: S.optional(S.Number),
+          displayName: S.optional(S.String),
+          type: S.optional(S.String),
+          name: S.optional(S.String),
+          category: S.optional(__S(3470, __c108, 14)),
+          controls: S.optional(__S(3472, __c108, 16)),
         }),
-      ).annotate({ identifier: "Connection" });
+      ).annotate({ identifier: "Framework" });
     case 18:
       return S.Array(__S(3473, __c108, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          service: S.optional(S.String),
-          notebookUpdateTime: S.optional(S.String),
-          lastAuthor: S.optional(S.String),
-          name: S.optional(S.String),
+          cloudControlDeploymentNames: S.optional(__S(5056, __c158, 0)),
+          cloudControl: S.optional(__S(3469, __c108, 13)),
+          frameworks: S.optional(__S(3474, __c108, 18)),
         }),
-      ).annotate({ identifier: "Notebook" });
+      ).annotate({ identifier: "ComplianceDetails" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          groupId: S.optional(S.String),
-          groupType: S.optional(S.String),
+          dataObjectCount: S.optional(S.String),
+          eventDetectionTime: S.optional(S.String),
+          minRetentionAllowed: S.optional(S.String),
+          eventType: S.optional(S.String),
+          maxRetentionAllowed: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GroupMembership" });
+      ).annotate({ identifier: "DataRetentionDeletionEvent" });
     case 21:
       return S.Array(__S(3476, __c108, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          eventTime: S.optional(S.String),
-          principalEmail: S.optional(S.String),
-          eventId: S.optional(S.String),
-          operation: S.optional(S.String),
+          lastAuthor: S.optional(S.String),
+          notebookUpdateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          service: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DataAccessEvent" });
+      ).annotate({ identifier: "Notebook" });
     case 23:
-      return S.Array(__S(3478, __c108, 22));
-    case 24:
       return S.suspend(() =>
         S.Struct({
-          eventTime: S.optional(S.String),
-          principalSubject: S.optional(S.String),
-          operation: S.optional(S.String),
           eventId: S.optional(S.String),
+          principalSubject: S.optional(S.String),
+          eventTime: S.optional(S.String),
+          operation: S.optional(S.String),
         }),
       ).annotate({ identifier: "AgentDataAccessEvent" });
+    case 24:
+      return S.Array(__S(3479, __c108, 23));
     case 25:
-      return S.Array(__S(3480, __c108, 24));
-    case 26:
       return S.suspend(() =>
         S.Struct({
-          relatedFindings: S.optional(__S(5056, __c158, 0)),
+          name: S.optional(S.String),
+          value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Chokepoint" });
+      ).annotate({ identifier: "Label" });
+    case 26:
+      return S.Array(__S(3481, __c108, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
-          impact: S.optional(S.String),
-          firstObservedTime: S.optional(S.String),
-          evidence: S.optional(S.String),
-          lastObservedTime: S.optional(S.String),
+          uri: S.optional(S.String),
+          createTime: S.optional(S.String),
+          imageId: S.optional(S.String),
+          name: S.optional(S.String),
+          labels: S.optional(__S(3482, __c108, 26)),
         }),
-      ).annotate({ identifier: "RuntimeInfo" });
+      ).annotate({ identifier: "Container" });
     case 28:
-      return S.suspend(() =>
-        S.Struct({
-          suggestedUpgradeVersion: S.optional(S.String),
-          bulletinId: S.optional(S.String),
-          submissionTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SecurityBulletin" });
+      return S.Array(__S(3483, __c108, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(S.String),
-          uri: S.optional(S.String),
+          max: S.optional(S.String),
+          min: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Reference" });
+      ).annotate({ identifier: "PortRange" });
     case 30:
       return S.Array(__S(3485, __c108, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          references: S.optional(__S(3486, __c108, 30)),
-          id: S.optional(S.String),
+          portRanges: S.optional(__S(3486, __c108, 30)),
+          protocol: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Cwe" });
+      ).annotate({ identifier: "IpRule" });
   }
 }
 function __c109(j: number): any {
@@ -11060,230 +11018,111 @@ function __c109(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          baseScore: S.optional(S.Number),
-          integrityImpact: S.optional(S.String),
-          availabilityImpact: S.optional(S.String),
-          scope: S.optional(S.String),
-          userInteraction: S.optional(S.String),
-          attackComplexity: S.optional(S.String),
-          attackVector: S.optional(S.String),
-          privilegesRequired: S.optional(S.String),
-          confidentialityImpact: S.optional(S.String),
+          ipRules: S.optional(__S(3488, __c109, 0)),
         }),
-      ).annotate({ identifier: "Cvssv3" });
+      ).annotate({ identifier: "Allowed" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          zeroDay: S.optional(S.Boolean),
-          exploitReleaseDate: S.optional(S.String),
-          id: S.optional(S.String),
-          exploitationActivity: S.optional(S.String),
-          observedInTheWild: S.optional(S.Boolean),
-          references: S.optional(__S(3486, __c108, 30)),
-          impact: S.optional(S.String),
-          firstExploitationDate: S.optional(S.String),
-          upstreamFixAvailable: S.optional(S.Boolean),
-          cvssv3: S.optional(__S(3489, __c109, 1)),
+          allowed: S.optional(__S(3489, __c109, 1)),
+          exposedServices: S.optional(__S(5056, __c158, 0)),
+          sourceIpRanges: S.optional(__S(5056, __c158, 0)),
+          direction: S.optional(S.String),
+          denied: S.optional(__S(3489, __c109, 1)),
+          destinationIpRanges: S.optional(__S(5056, __c158, 0)),
         }),
-      ).annotate({ identifier: "Cve" });
+      ).annotate({ identifier: "IpRules" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cpeUri: S.optional(S.String),
-          packageType: S.optional(S.String),
-          packageName: S.optional(S.String),
-          packageVersion: S.optional(S.String),
+          validity: S.optional(S.String),
+          lastUpdatedTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Package" });
+      ).annotate({ identifier: "SecretStatus" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          runtimeInfo: S.optional(__S(3483, __c108, 27)),
-          securityBulletin: S.optional(__S(3484, __c108, 28)),
-          providerRiskScore: S.optional(S.String),
-          cwes: S.optional(__S(3488, __c109, 0)),
-          reachable: S.optional(S.Boolean),
-          cve: S.optional(__S(3490, __c109, 2)),
-          fixedPackage: S.optional(__S(3491, __c109, 3)),
-          offendingPackage: S.optional(__S(3491, __c109, 3)),
+          key: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Vulnerability" });
+      ).annotate({ identifier: "SecretEnvironmentVariable" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          unexpectedFtraceHandler: S.optional(S.Boolean),
-          unexpectedReadOnlyDataModification: S.optional(S.Boolean),
-          unexpectedProcessesInRunqueue: S.optional(S.Boolean),
-          unexpectedKernelCodePages: S.optional(S.Boolean),
-          unexpectedSystemCallHandler: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          unexpectedCodeModification: S.optional(S.Boolean),
-          unexpectedInterruptHandler: S.optional(S.Boolean),
-          unexpectedKprobeHandler: S.optional(S.Boolean),
+          path: S.optional(S.String),
         }),
-      ).annotate({ identifier: "KernelRootkit" });
+      ).annotate({ identifier: "SecretFilePath" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          workloadType: S.optional(S.String),
-          detectedRelevantPackages: S.optional(S.Boolean),
-          detectedRelevantKeywords: S.optional(S.Boolean),
-          confidence: S.optional(S.String),
-          detectedRelevantHardware: S.optional(S.Boolean),
+          status: S.optional(__S(3491, __c109, 3)),
+          type: S.optional(S.String),
+          environmentVariable: S.optional(__S(3492, __c109, 4)),
+          filePath: S.optional(__S(3493, __c109, 5)),
         }),
-      ).annotate({ identifier: "DiscoveredWorkload" });
+      ).annotate({ identifier: "Secret" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          maxRetentionAllowed: S.optional(S.String),
-          eventDetectionTime: S.optional(S.String),
-          minRetentionAllowed: S.optional(S.String),
-          eventType: S.optional(S.String),
-          dataObjectCount: S.optional(S.String),
+          sessionId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DataRetentionDeletionEvent" });
+      ).annotate({ identifier: "AgentSession" });
     case 8:
       return S.Array(__S(3495, __c109, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          ns: S.optional(S.String),
           name: S.optional(S.String),
+          state: S.optional(S.String),
+          errorCode: S.optional(S.Number),
+          location: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Role" });
+      ).annotate({ identifier: "Job" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          ns: S.optional(S.String),
-          name: S.optional(S.String),
-          kind: S.optional(S.String),
+          clusters: S.optional(__S(3617, __c113, 1)),
         }),
-      ).annotate({ identifier: "Subject" });
+      ).annotate({ identifier: "Dataproc" });
     case 11:
-      return S.Array(__S(3498, __c109, 10));
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AffectedResources" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          role: S.optional(__S(3497, __c109, 9)),
-          name: S.optional(S.String),
-          subjects: S.optional(__S(3499, __c109, 11)),
-          ns: S.optional(S.String),
+          workloadType: S.optional(S.String),
+          detectedRelevantHardware: S.optional(S.Boolean),
+          detectedRelevantKeywords: S.optional(S.Boolean),
+          confidence: S.optional(S.String),
+          detectedRelevantPackages: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleCloudSecuritycenterV1Binding" });
+      ).annotate({ identifier: "DiscoveredWorkload" });
     case 13:
-      return S.Array(__S(3500, __c109, 12));
+      return S.suspend(() =>
+        S.Struct({
+          revisions: S.optional(__S(5056, __c158, 0)),
+        }),
+      ).annotate({ identifier: "CloudRun" });
     case 14:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          value: S.optional(S.String),
+          components: S.optional(__S(5056, __c158, 0)),
         }),
-      ).annotate({ identifier: "Label" });
+      ).annotate({ identifier: "ExfilResource" });
     case 15:
       return S.Array(__S(3502, __c109, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          uri: S.optional(S.String),
-          labels: S.optional(__S(3503, __c109, 15)),
-          imageId: S.optional(S.String),
-          createTime: S.optional(S.String),
+          targets: S.optional(__S(3503, __c109, 15)),
+          sources: S.optional(__S(3503, __c109, 15)),
+          totalExfiltratedBytes: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Container" });
+      ).annotate({ identifier: "Exfiltration" });
     case 17:
-      return S.Array(__S(3504, __c109, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          labels: S.optional(__S(3503, __c109, 15)),
-          name: S.optional(S.String),
-          containers: S.optional(__S(3505, __c109, 17)),
-          ns: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Pod" });
-    case 19:
-      return S.Array(__S(3506, __c109, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          subresource: S.optional(S.String),
-          resource: S.optional(S.String),
-          name: S.optional(S.String),
-          ns: S.optional(S.String),
-          group: S.optional(S.String),
-          verb: S.optional(S.String),
-          version: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AccessReview" });
-    case 21:
-      return S.Array(__S(3508, __c109, 20));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          nodes: S.optional(__S(3617, __c113, 1)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NodePool" });
-    case 23:
-      return S.Array(__S(3510, __c109, 22));
-    case 24:
-      return S.Array(__S(3497, __c109, 9));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          containers: S.optional(__S(3505, __c109, 17)),
-          ns: S.optional(S.String),
-          name: S.optional(S.String),
-          group: S.optional(S.String),
-          kind: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Securitycenter_Object" });
-    case 26:
-      return S.Array(__S(3513, __c109, 25));
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          bindings: S.optional(__S(3501, __c109, 13)),
-          pods: S.optional(__S(3507, __c109, 19)),
-          nodes: S.optional(__S(3617, __c113, 1)),
-          clusters: S.optional(__S(3617, __c113, 1)),
-          accessReviews: S.optional(__S(3509, __c109, 21)),
-          nodePools: S.optional(__S(3511, __c109, 23)),
-          roles: S.optional(__S(3512, __c109, 24)),
-          objects: S.optional(__S(3514, __c109, 26)),
-        }),
-      ).annotate({ identifier: "Kubernetes" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          score: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SensitivityScore" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          sensitivityScore: S.optional(__S(3516, __c109, 28)),
-          version: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InfoType" });
-    case 30:
-      return S.Array(__S(3517, __c109, 29));
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          parentType: S.optional(S.String),
-          infoTypes: S.optional(__S(3518, __c109, 30)),
-          dataProfile: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CloudDlpDataProfile" });
-  }
-}
-function __c110(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           field: S.optional(S.String),
@@ -11291,382 +11130,539 @@ function __c110(j: number): any {
           detectedValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "PolicyDriftDetails" });
-    case 1:
-      return S.Array(__S(3520, __c110, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          postureDeploymentResource: S.optional(S.String),
-          changedPolicy: S.optional(S.String),
-          policyDriftDetails: S.optional(__S(3521, __c110, 1)),
-          postureDeployment: S.optional(S.String),
-          revisionId: S.optional(S.String),
-          name: S.optional(S.String),
-          policy: S.optional(S.String),
-          policySet: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SecurityPosture" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          email: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Contact" });
-    case 4:
-      return S.Array(__S(3523, __c110, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          contacts: S.optional(__S(3524, __c110, 4)),
-        }),
-      ).annotate({ identifier: "ContactDetails" });
-    case 6:
-      return S.Record(S.String, __S(3525, __c110, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.String),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Agent" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          userName: S.optional(S.String),
-          grantees: S.optional(__S(5056, __c158, 0)),
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          version: S.optional(S.String),
-          query: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Database" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          volumeBpsLong: S.optional(S.String),
-          volumePpsLong: S.optional(S.String),
-          volumeBps: S.optional(S.Number),
-          volumePps: S.optional(S.Number),
-          classification: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Attack" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          name: S.optional(S.String),
-          preview: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "SecurityPolicy" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          longTermDenied: S.optional(S.Number),
-          shortTermAllowed: S.optional(S.Number),
-          longTermAllowed: S.optional(S.Number),
-          ratio: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Requests" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          confidence: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AdaptiveProtection" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          attack: S.optional(__S(3529, __c110, 9)),
-          securityPolicy: S.optional(__S(3530, __c110, 10)),
-          duration: S.optional(S.String),
-          requests: S.optional(__S(3531, __c110, 11)),
-          threatVector: S.optional(S.String),
-          adaptiveProtection: S.optional(__S(3532, __c110, 12)),
-        }),
-      ).annotate({ identifier: "CloudArmor" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          revisions: S.optional(__S(5056, __c158, 0)),
-        }),
-      ).annotate({ identifier: "CloudRun" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          yaraRule: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "YaraRuleSignature" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          percentPagesMatched: S.optional(S.Number),
-          binary: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Detection" });
-    case 17:
-      return S.Array(__S(3536, __c110, 16));
     case 18:
-      return S.suspend(() =>
-        S.Struct({
-          binaryFamily: S.optional(S.String),
-          detections: S.optional(__S(3537, __c110, 17)),
-        }),
-      ).annotate({ identifier: "MemoryHashSignature" });
+      return S.Array(__S(3505, __c109, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          yaraRuleSignature: S.optional(__S(3535, __c110, 15)),
-          memoryHashSignature: S.optional(__S(3538, __c110, 18)),
-          signatureType: S.optional(S.String),
+          revisionId: S.optional(S.String),
+          postureDeployment: S.optional(S.String),
+          postureDeploymentResource: S.optional(S.String),
+          policySet: S.optional(S.String),
+          policy: S.optional(S.String),
+          changedPolicy: S.optional(S.String),
+          name: S.optional(S.String),
+          policyDriftDetails: S.optional(__S(3506, __c109, 18)),
         }),
-      ).annotate({ identifier: "ProcessSignature" });
+      ).annotate({ identifier: "SecurityPosture" });
     case 20:
-      return S.Array(__S(3539, __c110, 19));
+      return S.suspend(() =>
+        S.Struct({
+          regionCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Geolocation" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          domains: S.optional(__S(5056, __c158, 0)),
-          ipAddresses: S.optional(__S(5056, __c158, 0)),
-          uris: S.optional(__S(5056, __c158, 0)),
-          signatures: S.optional(__S(3540, __c110, 20)),
+          principalSubject: S.optional(S.String),
+          principalEmail: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Indicator" });
+      ).annotate({ identifier: "ServiceAccountDelegationInfo" });
     case 22:
+      return S.Array(__S(3509, __c109, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          userAgent: S.optional(S.String),
+          serviceAccountKeyName: S.optional(S.String),
+          callerIpGeo: S.optional(__S(3508, __c109, 20)),
+          methodName: S.optional(S.String),
+          serviceAccountDelegationInfo: S.optional(__S(3510, __c109, 22)),
+          serviceName: S.optional(S.String),
+          principalSubject: S.optional(S.String),
+          userAgentFamily: S.optional(S.String),
+          principalEmail: S.optional(S.String),
+          callerIp: S.optional(S.String),
+          userName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Access" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          location: S.optional(S.String),
+          library: S.optional(S.String),
+          deploymentPlatform: S.optional(S.String),
+          domain: S.optional(S.String),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          usageCategory: S.optional(S.String),
+          publisher: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AiModel" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          relatedFindings: S.optional(__S(5056, __c158, 0)),
+        }),
+      ).annotate({ identifier: "Chokepoint" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.optional(S.String),
+          statusCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HttpResponse" });
+    case 27:
+      return S.Array(__S(3514, __c109, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          exposedApplication: S.optional(S.String),
+          forwardingRule: S.optional(S.String),
+          publicIpAddress: S.optional(S.String),
+          exposedEndpoint: S.optional(S.String),
+          backendService: S.optional(S.String),
+          firewallTargetType: S.optional(S.String),
+          detector: S.optional(S.String),
+          privateIpAddress: S.optional(S.String),
+          instanceGroup: S.optional(S.String),
+          backendBucket: S.optional(S.String),
+          hostnameUri: S.optional(S.String),
+          firewallRuleType: S.optional(S.String),
+          pscServiceAttachment: S.optional(S.String),
+          networkEndpointGroup: S.optional(S.String),
+          httpResponse: S.optional(__S(3515, __c109, 27)),
+          firewallServiceAccount: S.optional(S.String),
+          firewallPolicyPriority: S.optional(S.Number),
+          iapEnabled: S.optional(S.Boolean),
+          networkPathInsightsGenerationTime: S.optional(S.String),
+          loadBalancerFirewallPolicy: S.optional(S.String),
+          firewallTargetTags: S.optional(__S(5056, __c158, 0)),
+          publicPort: S.optional(S.String),
+          internalBackendService: S.optional(S.String),
+          privatePort: S.optional(S.String),
+          loadBalancerType: S.optional(S.String),
+          firewallSourceRanges: S.optional(__S(5056, __c158, 0)),
+          firewallPriority: S.optional(S.Number),
+          firewallSecureTargetTags: S.optional(__S(5056, __c158, 0)),
+          pscNetworkAttachment: S.optional(S.String),
+          serviceFirewallPolicy: S.optional(S.String),
+          networkEndpointGroupType: S.optional(S.String),
+          firewallDirection: S.optional(S.String),
+          exposedService: S.optional(S.String),
+          networkIngressFirewallPolicy: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExternalExposure" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Agent" });
+    case 30:
       return S.suspend(() =>
         S.Struct({
           eventId: S.optional(S.String),
           eventTime: S.optional(S.String),
           operation: S.optional(S.String),
-          violatedLocation: S.optional(S.String),
           principalEmail: S.optional(S.String),
+          violatedLocation: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataFlowEvent" });
-    case 23:
-      return S.Array(__S(3542, __c110, 22));
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          cloudControlName: S.optional(S.String),
-          version: S.optional(S.Number),
-          policyType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CloudControl" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.String),
-          controlName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Control" });
-    case 26:
-      return S.Array(__S(3545, __c110, 25));
-    case 27:
-      return S.Array(S.String);
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          controls: S.optional(__S(3546, __c110, 26)),
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          category: S.optional(__S(3547, __c110, 27)),
-        }),
-      ).annotate({ identifier: "Framework" });
-    case 29:
-      return S.Array(__S(3548, __c110, 28));
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          cloudControlDeploymentNames: S.optional(__S(5056, __c158, 0)),
-          cloudControl: S.optional(__S(3544, __c110, 24)),
-          frameworks: S.optional(__S(3549, __c110, 29)),
-        }),
-      ).annotate({ identifier: "ComplianceDetails" });
     case 31:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.optional(S.String),
-          location: S.optional(S.String),
-          errorCode: S.optional(S.Number),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Job" });
+      return S.Array(__S(3518, __c109, 30));
   }
 }
-function __c111(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          relatedFindings: S.optional(__S(5056, __c158, 0)),
-          attackExposureScore: S.optional(S.Number),
+          severity: S.optional(S.String),
+          detectorId: S.optional(S.String),
+          recommendation: S.optional(S.String),
+          displayName: S.optional(S.String),
+          explanation: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ToxicCombination" });
+      ).annotate({ identifier: "DetectorReference" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          role: S.optional(S.String),
-          action: S.optional(S.String),
-          member: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IamBinding" });
+      return S.Array(__S(3520, __c110, 0));
     case 2:
-      return S.Array(__S(3553, __c111, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          inspectJob: S.optional(S.String),
-          infoType: S.optional(S.String),
-          fullScan: S.optional(S.Boolean),
-          infoTypeCount: S.optional(S.String),
+          invocationId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CloudDlpInspection" });
+      ).annotate({ identifier: "InvocationReference" });
+    case 3:
+      return S.Array(__S(3522, __c110, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          components: S.optional(__S(5056, __c158, 0)),
-          name: S.optional(S.String),
+          detectorReferences: S.optional(__S(3521, __c110, 1)),
+          invocationReferences: S.optional(__S(3523, __c110, 3)),
+          confidenceScore: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "ExfilResource" });
+      ).annotate({ identifier: "AgentAnomaly" });
     case 5:
-      return S.Array(__S(3556, __c111, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
-          targets: S.optional(__S(3557, __c111, 5)),
-          sources: S.optional(__S(3557, __c111, 5)),
-          totalExfiltratedBytes: S.optional(S.String),
+          type: S.optional(S.String),
+          failureReason: S.optional(S.String),
+          policyId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Exfiltration" });
+      ).annotate({ identifier: "ArtifactGuardPolicy" });
+    case 6:
+      return S.Array(__S(3525, __c110, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          clusters: S.optional(__S(3617, __c113, 1)),
+          failingPolicies: S.optional(__S(3526, __c110, 6)),
+          resourceId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Dataproc" });
+      ).annotate({ identifier: "ArtifactGuardPolicies" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AffectedResources" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          matchTime: S.optional(S.String),
           muteConfig: S.optional(S.String),
+          matchTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "DynamicMuteRecord" });
+    case 9:
+      return S.Array(__S(3528, __c110, 8));
     case 10:
-      return S.Array(__S(3561, __c111, 9));
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          applyTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StaticMute" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          applyTime: S.optional(S.String),
-          state: S.optional(S.String),
+          dynamicMuteRecords: S.optional(__S(3529, __c110, 9)),
+          staticMute: S.optional(__S(3530, __c110, 10)),
         }),
-      ).annotate({ identifier: "StaticMute" });
+      ).annotate({ identifier: "MuteInfo" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          dynamicMuteRecords: S.optional(__S(3562, __c111, 10)),
-          staticMute: S.optional(__S(3563, __c111, 11)),
+          unexpectedKprobeHandler: S.optional(S.Boolean),
+          unexpectedKernelCodePages: S.optional(S.Boolean),
+          unexpectedReadOnlyDataModification: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          unexpectedInterruptHandler: S.optional(S.Boolean),
+          unexpectedFtraceHandler: S.optional(S.Boolean),
+          unexpectedCodeModification: S.optional(S.Boolean),
+          unexpectedProcessesInRunqueue: S.optional(S.Boolean),
+          unexpectedSystemCallHandler: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "MuteInfo" });
+      ).annotate({ identifier: "KernelRootkit" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          outOfScopeResourcesCount: S.optional(S.String),
-          conformantResourcesCount: S.optional(S.String),
-          policyViolationsCount: S.optional(S.String),
-          evaluationErrorsCount: S.optional(S.String),
+          insertId: S.optional(S.String),
+          timestamp: S.optional(S.String),
+          logId: S.optional(S.String),
+          resourceContainer: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PolicyViolationSummary" });
+      ).annotate({ identifier: "CloudLoggingEntry" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          attackExposureResult: S.optional(S.String),
-          score: S.optional(S.Number),
-          state: S.optional(S.String),
-          exposedHighValueResourcesCount: S.optional(S.Number),
-          exposedMediumValueResourcesCount: S.optional(S.Number),
-          latestCalculationTime: S.optional(S.String),
-          exposedLowValueResourcesCount: S.optional(S.Number),
+          cloudLoggingEntry: S.optional(__S(3533, __c110, 13)),
         }),
-      ).annotate({ identifier: "AttackExposure" });
+      ).annotate({ identifier: "LogEntry" });
     case 15:
+      return S.Array(__S(3534, __c110, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          eventId: S.optional(S.String),
+          principalEmail: S.optional(S.String),
+          eventTime: S.optional(S.String),
+          operation: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DataAccessEvent" });
+    case 17:
+      return S.Array(__S(3536, __c110, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          name: S.optional(S.String),
           source: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Dataset" });
-    case 16:
-      return S.Array(__S(3567, __c111, 15));
-    case 17:
+    case 19:
+      return S.Array(__S(3538, __c110, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Pipeline" });
-    case 18:
-      return S.Array(__S(3569, __c111, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          datasets: S.optional(__S(3568, __c111, 16)),
-          pipelines: S.optional(__S(3570, __c111, 18)),
-        }),
-      ).annotate({ identifier: "VertexAi" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          min: S.optional(S.String),
-          max: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PortRange" });
     case 21:
-      return S.Array(__S(3572, __c111, 20));
+      return S.Array(__S(3540, __c110, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          portRanges: S.optional(__S(3573, __c111, 21)),
-          protocol: S.optional(S.String),
+          datasets: S.optional(__S(3539, __c110, 19)),
+          pipelines: S.optional(__S(3541, __c110, 21)),
         }),
-      ).annotate({ identifier: "IpRule" });
+      ).annotate({ identifier: "VertexAi" });
     case 23:
-      return S.Array(__S(3574, __c111, 22));
-    case 24:
       return S.suspend(() =>
         S.Struct({
-          ipRules: S.optional(__S(3575, __c111, 23)),
+          name: S.optional(S.String),
+          group: S.optional(S.String),
+          ns: S.optional(S.String),
+          kind: S.optional(S.String),
+          containers: S.optional(__S(3484, __c108, 28)),
         }),
-      ).annotate({ identifier: "Allowed" });
+      ).annotate({ identifier: "Securitycenter_Object" });
+    case 24:
+      return S.Array(__S(3543, __c110, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          direction: S.optional(S.String),
-          allowed: S.optional(__S(3576, __c111, 24)),
-          sourceIpRanges: S.optional(__S(5056, __c158, 0)),
-          denied: S.optional(__S(3576, __c111, 24)),
-          exposedServices: S.optional(__S(5056, __c158, 0)),
-          destinationIpRanges: S.optional(__S(5056, __c158, 0)),
+          kind: S.optional(S.String),
+          ns: S.optional(S.String),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IpRules" });
+      ).annotate({ identifier: "Role" });
+    case 26:
+      return S.Array(__S(3545, __c110, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          kind: S.optional(S.String),
+          ns: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Subject" });
+    case 28:
+      return S.Array(__S(3547, __c110, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.optional(__S(3545, __c110, 25)),
+          ns: S.optional(S.String),
+          name: S.optional(S.String),
+          subjects: S.optional(__S(3548, __c110, 28)),
+        }),
+      ).annotate({ identifier: "GoogleCloudSecuritycenterV1Binding" });
+    case 30:
+      return S.Array(__S(3549, __c110, 29));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          nodes: S.optional(__S(3617, __c113, 1)),
+        }),
+      ).annotate({ identifier: "NodePool" });
+  }
+}
+function __c111(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(3551, __c110, 31));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          subresource: S.optional(S.String),
+          verb: S.optional(S.String),
+          ns: S.optional(S.String),
+          version: S.optional(S.String),
+          group: S.optional(S.String),
+          resource: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AccessReview" });
+    case 2:
+      return S.Array(__S(3553, __c111, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          containers: S.optional(__S(3484, __c108, 28)),
+          labels: S.optional(__S(3482, __c108, 26)),
+          ns: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Pod" });
+    case 4:
+      return S.Array(__S(3555, __c111, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          nodes: S.optional(__S(3617, __c113, 1)),
+          objects: S.optional(__S(3544, __c110, 24)),
+          clusters: S.optional(__S(3617, __c113, 1)),
+          roles: S.optional(__S(3546, __c110, 26)),
+          bindings: S.optional(__S(3550, __c110, 30)),
+          nodePools: S.optional(__S(3552, __c111, 0)),
+          accessReviews: S.optional(__S(3554, __c111, 2)),
+          pods: S.optional(__S(3556, __c111, 4)),
+        }),
+      ).annotate({ identifier: "Kubernetes" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          role: S.optional(S.String),
+          member: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IamBinding" });
+    case 7:
+      return S.Array(__S(3558, __c111, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          baseUri: S.optional(S.String),
+          fullUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Application" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          inspectJob: S.optional(S.String),
+          fullScan: S.optional(S.Boolean),
+          infoTypeCount: S.optional(S.String),
+          infoType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudDlpInspection" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          yaraRule: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "YaraRuleSignature" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          binary: S.optional(S.String),
+          percentPagesMatched: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Detection" });
+    case 12:
+      return S.Array(__S(3563, __c111, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          detections: S.optional(__S(3564, __c111, 12)),
+          binaryFamily: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MemoryHashSignature" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          yaraRuleSignature: S.optional(__S(3562, __c111, 10)),
+          memoryHashSignature: S.optional(__S(3565, __c111, 13)),
+          signatureType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProcessSignature" });
+    case 15:
+      return S.Array(__S(3566, __c111, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          uris: S.optional(__S(5056, __c158, 0)),
+          domains: S.optional(__S(5056, __c158, 0)),
+          ipAddresses: S.optional(__S(5056, __c158, 0)),
+          signatures: S.optional(__S(3567, __c111, 15)),
+        }),
+      ).annotate({ identifier: "Indicator" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          evaluationErrorsCount: S.optional(S.String),
+          outOfScopeResourcesCount: S.optional(S.String),
+          policyViolationsCount: S.optional(S.String),
+          conformantResourcesCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PolicyViolationSummary" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          preview: S.optional(S.Boolean),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SecurityPolicy" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          ratio: S.optional(S.Number),
+          shortTermAllowed: S.optional(S.Number),
+          longTermDenied: S.optional(S.Number),
+          longTermAllowed: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Requests" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          volumeBpsLong: S.optional(S.String),
+          volumeBps: S.optional(S.Number),
+          volumePps: S.optional(S.Number),
+          volumePpsLong: S.optional(S.String),
+          classification: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Attack" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          confidence: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AdaptiveProtection" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          securityPolicy: S.optional(__S(3570, __c111, 18)),
+          threatVector: S.optional(S.String),
+          requests: S.optional(__S(3571, __c111, 19)),
+          attack: S.optional(__S(3572, __c111, 20)),
+          adaptiveProtection: S.optional(__S(3573, __c111, 21)),
+          duration: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudArmor" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          partitionUuid: S.optional(S.String),
+          relativePath: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DiskPath" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FileOperation" });
+    case 25:
+      return S.Array(__S(3576, __c111, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
-          primaryTactic: S.optional(S.String),
-          primaryTechniques: S.optional(__S(3547, __c110, 27)),
-          version: S.optional(S.String),
-          additionalTactics: S.optional(__S(3547, __c110, 27)),
-          additionalTechniques: S.optional(__S(3547, __c110, 27)),
+          hashedSize: S.optional(S.String),
+          partiallyHashed: S.optional(S.Boolean),
+          diskPath: S.optional(__S(3575, __c111, 23)),
+          contents: S.optional(S.String),
+          size: S.optional(S.String),
+          path: S.optional(S.String),
+          sha256: S.optional(S.String),
+          fileLoadState: S.optional(S.String),
+          operations: S.optional(__S(3577, __c111, 25)),
         }),
-      ).annotate({ identifier: "MitreAttack" });
+      ).annotate({ identifier: "File" });
     case 27:
+      return S.Array(__S(3578, __c111, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          backupTemplate: S.optional(S.String),
+          policies: S.optional(__S(5056, __c158, 0)),
+          policyOptions: S.optional(__S(5056, __c158, 0)),
+          storagePool: S.optional(S.String),
+          backupCreateTime: S.optional(S.String),
+          profile: S.optional(S.String),
+          host: S.optional(S.String),
+          applications: S.optional(__S(5056, __c158, 0)),
+          appliance: S.optional(S.String),
+          backupType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BackupDisasterRecovery" });
+    case 29:
       return S.suspend(() =>
         S.Struct({
           standard: S.optional(S.String),
@@ -11674,247 +11670,251 @@ function __c111(j: number): any {
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "Compliance" });
-    case 28:
-      return S.Array(__S(3579, __c111, 27));
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          storagePool: S.optional(S.String),
-          backupCreateTime: S.optional(S.String),
-          appliance: S.optional(S.String),
-          applications: S.optional(__S(5056, __c158, 0)),
-          profile: S.optional(S.String),
-          backupType: S.optional(S.String),
-          backupTemplate: S.optional(S.String),
-          policyOptions: S.optional(__S(5056, __c158, 0)),
-          policies: S.optional(__S(5056, __c158, 0)),
-          host: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BackupDisasterRecovery" });
     case 30:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SecretEnvironmentVariable" });
+      return S.Array(__S(3581, __c111, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String),
+          val: S.optional(S.String),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SecretFilePath" });
+      ).annotate({ identifier: "EnvironmentVariable" });
   }
 }
 function __c112(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          lastUpdatedTime: S.optional(S.String),
-          validity: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SecretStatus" });
+      return S.Array(__S(3583, __c111, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          environmentVariable: S.optional(__S(3582, __c111, 30)),
-          type: S.optional(S.String),
-          filePath: S.optional(__S(3583, __c111, 31)),
-          status: S.optional(__S(3584, __c112, 0)),
+          libraries: S.optional(__S(3579, __c111, 27)),
+          parentPid: S.optional(S.String),
+          binary: S.optional(__S(3578, __c111, 26)),
+          script: S.optional(__S(3578, __c111, 26)),
+          pid: S.optional(S.String),
+          argumentsTruncated: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          args: S.optional(__S(5056, __c158, 0)),
+          envVariables: S.optional(__S(3584, __c112, 0)),
+          userId: S.optional(S.String),
+          envVariablesTruncated: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "Secret" });
+      ).annotate({ identifier: "Process" });
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          resourceContainer: S.optional(S.String),
-          insertId: S.optional(S.String),
-          timestamp: S.optional(S.String),
-          logId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CloudLoggingEntry" });
+      return S.Array(__S(3585, __c112, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cloudLoggingEntry: S.optional(__S(3586, __c112, 2)),
+          primaryTechniques: S.optional(__S(3470, __c108, 14)),
+          additionalTactics: S.optional(__S(3470, __c108, 14)),
+          primaryTactic: S.optional(S.String),
+          additionalTechniques: S.optional(__S(3470, __c108, 14)),
+          version: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LogEntry" });
+      ).annotate({ identifier: "MitreAttack" });
     case 4:
-      return S.Array(__S(3587, __c112, 3));
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+          source: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Reference" });
     case 5:
-      return S.Record(S.String, __S(3425, __c107, 1));
+      return S.Array(__S(3588, __c112, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          failureReason: S.optional(S.String),
-          policyId: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String),
+          references: S.optional(__S(3589, __c112, 5)),
         }),
-      ).annotate({ identifier: "ArtifactGuardPolicy" });
+      ).annotate({ identifier: "Cwe" });
     case 7:
       return S.Array(__S(3590, __c112, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          failingPolicies: S.optional(__S(3591, __c112, 7)),
-          resourceId: S.optional(S.String),
+          firstObservedTime: S.optional(S.String),
+          evidence: S.optional(S.String),
+          lastObservedTime: S.optional(S.String),
+          impact: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ArtifactGuardPolicies" });
+      ).annotate({ identifier: "RuntimeInfo" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          fullUri: S.optional(S.String),
-          baseUri: S.optional(S.String),
+          cpeUri: S.optional(S.String),
+          packageType: S.optional(S.String),
+          packageVersion: S.optional(S.String),
+          packageName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Application" });
+      ).annotate({ identifier: "Package" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(S.String),
-          usageCategory: S.optional(S.String),
-          domain: S.optional(S.String),
-          displayName: S.optional(S.String),
-          publisher: S.optional(S.String),
-          name: S.optional(S.String),
-          deploymentPlatform: S.optional(S.String),
-          library: S.optional(S.String),
+          submissionTime: S.optional(S.String),
+          suggestedUpgradeVersion: S.optional(S.String),
+          bulletinId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AiModel" });
+      ).annotate({ identifier: "SecurityBulletin" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          recommendation: S.optional(S.String),
-          explanation: S.optional(S.String),
-          detectorId: S.optional(S.String),
-          severity: S.optional(S.String),
-          displayName: S.optional(S.String),
+          confidentialityImpact: S.optional(S.String),
+          availabilityImpact: S.optional(S.String),
+          userInteraction: S.optional(S.String),
+          integrityImpact: S.optional(S.String),
+          baseScore: S.optional(S.Number),
+          privilegesRequired: S.optional(S.String),
+          attackVector: S.optional(S.String),
+          scope: S.optional(S.String),
+          attackComplexity: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DetectorReference" });
+      ).annotate({ identifier: "Cvssv3" });
     case 12:
-      return S.Array(__S(3595, __c112, 11));
+      return S.suspend(() =>
+        S.Struct({
+          firstExploitationDate: S.optional(S.String),
+          references: S.optional(__S(3589, __c112, 5)),
+          observedInTheWild: S.optional(S.Boolean),
+          zeroDay: S.optional(S.Boolean),
+          id: S.optional(S.String),
+          cvssv3: S.optional(__S(3595, __c112, 11)),
+          exploitationActivity: S.optional(S.String),
+          upstreamFixAvailable: S.optional(S.Boolean),
+          impact: S.optional(S.String),
+          exploitReleaseDate: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Cve" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          invocationId: S.optional(S.String),
+          cwes: S.optional(__S(3591, __c112, 7)),
+          reachable: S.optional(S.Boolean),
+          runtimeInfo: S.optional(__S(3592, __c112, 8)),
+          offendingPackage: S.optional(__S(3593, __c112, 9)),
+          providerRiskScore: S.optional(S.String),
+          fixedPackage: S.optional(__S(3593, __c112, 9)),
+          securityBulletin: S.optional(__S(3594, __c112, 10)),
+          cve: S.optional(__S(3596, __c112, 12)),
         }),
-      ).annotate({ identifier: "InvocationReference" });
+      ).annotate({ identifier: "Vulnerability" });
     case 14:
-      return S.Array(__S(3597, __c112, 13));
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          attackExposureResult: S.optional(S.String),
+          exposedLowValueResourcesCount: S.optional(S.Number),
+          latestCalculationTime: S.optional(S.String),
+          exposedMediumValueResourcesCount: S.optional(S.Number),
+          score: S.optional(S.Number),
+          exposedHighValueResourcesCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AttackExposure" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          confidenceScore: S.optional(S.Number),
-          detectorReferences: S.optional(__S(3596, __c112, 12)),
-          invocationReferences: S.optional(__S(3598, __c112, 14)),
+          email: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AgentAnomaly" });
+      ).annotate({ identifier: "Contact" });
     case 16:
-      return S.suspend(() =>
-        S.Struct({
-          principalSubject: S.optional(S.String),
-          principalEmail: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ServiceAccountDelegationInfo" });
+      return S.Array(__S(3599, __c112, 15));
     case 17:
-      return S.Array(__S(3600, __c112, 16));
-    case 18:
       return S.suspend(() =>
         S.Struct({
-          regionCode: S.optional(S.String),
+          contacts: S.optional(__S(3600, __c112, 16)),
         }),
-      ).annotate({ identifier: "Geolocation" });
+      ).annotate({ identifier: "ContactDetails" });
+    case 18:
+      return S.Record(S.String, __S(3601, __c112, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          methodName: S.optional(S.String),
-          userAgent: S.optional(S.String),
-          serviceName: S.optional(S.String),
-          principalSubject: S.optional(S.String),
-          serviceAccountKeyName: S.optional(S.String),
-          serviceAccountDelegationInfo: S.optional(__S(3601, __c112, 17)),
+          version: S.optional(S.String),
+          name: S.optional(S.String),
           userName: S.optional(S.String),
-          userAgentFamily: S.optional(S.String),
-          principalEmail: S.optional(S.String),
-          callerIpGeo: S.optional(__S(3602, __c112, 18)),
-          callerIp: S.optional(S.String),
+          grantees: S.optional(__S(5056, __c158, 0)),
+          query: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Access" });
+      ).annotate({ identifier: "Database" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          agentSessions: S.optional(__S(3457, __c108, 1)),
-          externalExposure: S.optional(__S(3460, __c108, 4)),
-          securityMarks: S.optional(__S(3648, __c114, 0)),
-          processes: S.optional(__S(3469, __c108, 13)),
-          iamDetails: S.optional(__S(3472, __c108, 16)),
-          muteInitiator: S.optional(S.String),
-          connections: S.optional(__S(3474, __c108, 18)),
-          resourceName: S.optional(S.String),
-          orgPolicies: S.optional(__S(3617, __c113, 1)),
-          notebook: S.optional(__S(3475, __c108, 19)),
-          severity: S.optional(S.String),
-          groupMemberships: S.optional(__S(3477, __c108, 21)),
-          dataAccessEvents: S.optional(__S(3479, __c108, 23)),
-          muteUpdateTime: S.optional(S.String),
-          agentDataAccessEvents: S.optional(__S(3481, __c108, 25)),
-          chokepoint: S.optional(__S(3482, __c108, 26)),
-          vulnerability: S.optional(__S(3492, __c109, 4)),
           externalUri: S.optional(S.String),
-          findingClass: S.optional(S.String),
-          createTime: S.optional(S.String),
-          kernelRootkit: S.optional(__S(3493, __c109, 5)),
-          discoveredWorkload: S.optional(__S(3494, __c109, 6)),
-          dataRetentionDeletionEvents: S.optional(__S(3496, __c109, 8)),
-          kubernetes: S.optional(__S(3515, __c109, 27)),
-          cloudDlpDataProfile: S.optional(__S(3519, __c109, 31)),
-          parentDisplayName: S.optional(S.String),
-          securityPosture: S.optional(__S(3522, __c110, 2)),
-          description: S.optional(S.String),
-          contacts: S.optional(__S(3526, __c110, 6)),
-          disk: S.optional(__S(3616, __c113, 0)),
-          agent: S.optional(__S(3527, __c110, 7)),
-          name: S.optional(S.String),
-          database: S.optional(__S(3528, __c110, 8)),
-          cloudArmor: S.optional(__S(3533, __c110, 13)),
-          cloudRun: S.optional(__S(3534, __c110, 14)),
-          indicator: S.optional(__S(3541, __c110, 21)),
-          dataFlowEvents: S.optional(__S(3543, __c110, 23)),
-          nextSteps: S.optional(S.String),
-          loadBalancers: S.optional(__S(3617, __c113, 1)),
-          complianceDetails: S.optional(__S(3550, __c110, 30)),
-          job: S.optional(__S(3551, __c110, 31)),
-          toxicCombination: S.optional(__S(3552, __c111, 0)),
-          iamBindings: S.optional(__S(3554, __c111, 2)),
-          cloudDlpInspection: S.optional(__S(3555, __c111, 3)),
-          exfiltration: S.optional(__S(3558, __c111, 6)),
-          dataproc: S.optional(__S(3559, __c111, 7)),
-          affectedResources: S.optional(__S(3560, __c111, 8)),
-          files: S.optional(__S(3465, __c108, 9)),
-          muteInfo: S.optional(__S(3564, __c111, 12)),
-          policyViolationSummary: S.optional(__S(3565, __c111, 13)),
-          attackExposure: S.optional(__S(3566, __c111, 14)),
+          connections: S.optional(__S(3457, __c108, 1)),
           eventTime: S.optional(S.String),
-          vertexAi: S.optional(__S(3571, __c111, 19)),
-          containers: S.optional(__S(3505, __c109, 17)),
-          parent: S.optional(S.String),
-          ipRules: S.optional(__S(3577, __c111, 25)),
-          mitreAttack: S.optional(__S(3578, __c111, 26)),
-          compliances: S.optional(__S(3580, __c111, 28)),
-          backupDisasterRecovery: S.optional(__S(3581, __c111, 29)),
-          secret: S.optional(__S(3585, __c112, 1)),
-          logEntries: S.optional(__S(3588, __c112, 4)),
-          externalSystems: S.optional(__S(3589, __c112, 5)),
-          artifactGuardPolicies: S.optional(__S(3592, __c112, 8)),
-          application: S.optional(__S(3593, __c112, 9)),
-          aiModel: S.optional(__S(3594, __c112, 10)),
-          category: S.optional(S.String),
-          networks: S.optional(__S(3617, __c113, 1)),
-          moduleName: S.optional(S.String),
-          state: S.optional(S.String),
-          sourceProperties: S.optional(__S(5568, __c174, 0)),
-          agentAnomaly: S.optional(__S(3599, __c112, 15)),
-          access: S.optional(__S(3603, __c112, 19)),
+          toxicCombination: S.optional(__S(3458, __c108, 2)),
           canonicalName: S.optional(S.String),
+          category: S.optional(S.String),
+          externalSystems: S.optional(__S(3459, __c108, 3)),
+          groupMemberships: S.optional(__S(3461, __c108, 5)),
+          parentDisplayName: S.optional(S.String),
+          sourceProperties: S.optional(__S(5568, __c174, 0)),
+          iamDetails: S.optional(__S(3464, __c108, 8)),
+          cloudDlpDataProfile: S.optional(__S(3468, __c108, 12)),
+          complianceDetails: S.optional(__S(3475, __c108, 19)),
+          dataRetentionDeletionEvents: S.optional(__S(3477, __c108, 21)),
+          orgPolicies: S.optional(__S(3617, __c113, 1)),
+          notebook: S.optional(__S(3478, __c108, 22)),
+          description: S.optional(S.String),
+          muteInitiator: S.optional(S.String),
+          agentDataAccessEvents: S.optional(__S(3480, __c108, 24)),
+          containers: S.optional(__S(3484, __c108, 28)),
+          ipRules: S.optional(__S(3490, __c109, 2)),
+          secret: S.optional(__S(3494, __c109, 6)),
+          agentSessions: S.optional(__S(3496, __c109, 8)),
+          job: S.optional(__S(3497, __c109, 9)),
+          findingClass: S.optional(S.String),
+          dataproc: S.optional(__S(3498, __c109, 10)),
+          affectedResources: S.optional(__S(3499, __c109, 11)),
+          discoveredWorkload: S.optional(__S(3500, __c109, 12)),
+          name: S.optional(S.String),
+          cloudRun: S.optional(__S(3501, __c109, 13)),
+          nextSteps: S.optional(S.String),
+          exfiltration: S.optional(__S(3504, __c109, 16)),
+          securityPosture: S.optional(__S(3507, __c109, 19)),
+          access: S.optional(__S(3511, __c109, 23)),
+          aiModel: S.optional(__S(3512, __c109, 24)),
+          disk: S.optional(__S(3616, __c113, 0)),
+          networks: S.optional(__S(3617, __c113, 1)),
+          chokepoint: S.optional(__S(3513, __c109, 25)),
+          parent: S.optional(S.String),
+          securityMarks: S.optional(__S(3648, __c114, 0)),
+          externalExposure: S.optional(__S(3516, __c109, 28)),
+          agent: S.optional(__S(3517, __c109, 29)),
+          dataFlowEvents: S.optional(__S(3519, __c109, 31)),
+          state: S.optional(S.String),
+          agentAnomaly: S.optional(__S(3524, __c110, 4)),
+          artifactGuardPolicies: S.optional(__S(3527, __c110, 7)),
+          muteInfo: S.optional(__S(3531, __c110, 11)),
           mute: S.optional(S.String),
+          muteUpdateTime: S.optional(S.String),
+          kernelRootkit: S.optional(__S(3532, __c110, 12)),
+          logEntries: S.optional(__S(3535, __c110, 15)),
+          severity: S.optional(S.String),
+          resourceName: S.optional(S.String),
+          dataAccessEvents: S.optional(__S(3537, __c110, 17)),
+          vertexAi: S.optional(__S(3542, __c110, 22)),
+          kubernetes: S.optional(__S(3557, __c111, 5)),
+          iamBindings: S.optional(__S(3559, __c111, 7)),
+          application: S.optional(__S(3560, __c111, 8)),
+          cloudDlpInspection: S.optional(__S(3561, __c111, 9)),
+          indicator: S.optional(__S(3568, __c111, 16)),
+          policyViolationSummary: S.optional(__S(3569, __c111, 17)),
+          cloudArmor: S.optional(__S(3574, __c111, 22)),
+          files: S.optional(__S(3579, __c111, 27)),
+          createTime: S.optional(S.String),
+          loadBalancers: S.optional(__S(3617, __c113, 1)),
+          backupDisasterRecovery: S.optional(__S(3580, __c111, 28)),
+          compliances: S.optional(__S(3582, __c111, 30)),
+          processes: S.optional(__S(3586, __c112, 2)),
+          mitreAttack: S.optional(__S(3587, __c112, 3)),
+          vulnerability: S.optional(__S(3597, __c112, 13)),
+          moduleName: S.optional(S.String),
+          attackExposure: S.optional(__S(3598, __c112, 14)),
+          contacts: S.optional(__S(3602, __c112, 18)),
+          database: S.optional(__S(3603, __c112, 19)),
         }),
       ).annotate({ identifier: "Finding" });
   }
@@ -11936,9 +11936,9 @@ function __c114(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          canonicalName: S.optional(S.String),
-          marks: S.optional(__S(5088, __c159, 0)),
           name: S.optional(S.String),
+          marks: S.optional(__S(5088, __c159, 0)),
+          canonicalName: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecurityMarks" });
   }
@@ -11992,8 +11992,8 @@ function __c117(j: number): any {
           __S(1280, __c40, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             muteConfigId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12455,12 +12455,12 @@ function __c143(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          type: S.optional(S.String),
-          description: S.optional(S.String),
-          enablementState: S.optional(S.String),
-          cloudProvider: S.optional(S.String),
-          displayName: S.optional(S.String),
           config: S.optional(__S(5568, __c174, 0)),
+          type: S.optional(S.String),
+          displayName: S.optional(S.String),
+          enablementState: S.optional(S.String),
+          description: S.optional(S.String),
+          cloudProvider: S.optional(S.String),
         }),
       ).annotate({ identifier: "EffectiveEventThreatDetectionCustomModule" });
   }
@@ -12557,11 +12557,11 @@ function __c149(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          enablementState: S.optional(S.String),
-          displayName: S.optional(S.String),
-          cloudProvider: S.optional(S.String),
           customConfig: S.optional(__S(2084, __c65, 4)),
+          enablementState: S.optional(S.String),
+          name: S.optional(S.String),
+          cloudProvider: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule",
@@ -12624,8 +12624,8 @@ function __c151(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          service: S.optional(S.String),
           auditLogConfigs: S.optional(__S(4835, __c151, 3)),
+          service: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditConfig" });
     case 5:
@@ -12633,9 +12633,9 @@ function __c151(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.Number),
           bindings: S.optional(__S(4833, __c151, 1)),
           auditConfigs: S.optional(__S(4837, __c151, 5)),
+          version: S.optional(S.Number),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Policy" });
@@ -12680,17 +12680,17 @@ function __c154(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          folderIds: S.optional(__S(5056, __c158, 0)),
-          inclusionMode: S.optional(S.String),
           projectIds: S.optional(__S(5056, __c158, 0)),
+          inclusionMode: S.optional(S.String),
+          folderIds: S.optional(__S(5056, __c158, 0)),
         }),
       ).annotate({ identifier: "AssetDiscoveryConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          assetDiscoveryConfig: S.optional(__S(4928, __c154, 0)),
           name: S.optional(S.String),
           enableAssetDiscovery: S.optional(S.Boolean),
-          assetDiscoveryConfig: S.optional(__S(4928, __c154, 0)),
         }),
       ).annotate({ identifier: "OrganizationSettings" });
   }
@@ -12719,8 +12719,8 @@ function __c156(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourceValueConfig: S.optional(__S(5121, __c160, 1)),
           parent: S.optional(S.String),
+          resourceValueConfig: S.optional(__S(5121, __c160, 1)),
         }),
       ).annotate({ identifier: "CreateResourceValueConfigRequest" });
     case 1:
@@ -12778,24 +12778,24 @@ function __c160(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          highSensitivityMapping: S.optional(S.String),
           mediumSensitivityMapping: S.optional(S.String),
+          highSensitivityMapping: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudSecuritycenterV1SensitiveDataProtectionMapping" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          scope: S.optional(S.String),
           sensitiveDataProtectionMapping: S.optional(__S(5120, __c160, 0)),
-          tagValues: S.optional(__S(5056, __c158, 0)),
-          resourceType: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          cloudProvider: S.optional(S.String),
+          scope: S.optional(S.String),
           name: S.optional(S.String),
-          createTime: S.optional(S.String),
           description: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          resourceType: S.optional(S.String),
+          cloudProvider: S.optional(S.String),
           resourceValue: S.optional(S.String),
           resourceLabelsSelector: S.optional(__S(5088, __c159, 0)),
+          tagValues: S.optional(__S(5056, __c158, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudSecuritycenterV1ResourceValueConfig" });
   }
@@ -12960,8 +12960,8 @@ function __c169(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           cloudProvider: S.optional(S.String),
+          name: S.optional(S.String),
           createTime: S.optional(S.String),
           resourceValueConfigsMetadata: S.optional(__S(3617, __c113, 1)),
         }),
@@ -12991,12 +12991,12 @@ function __c171(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceValue: S.optional(S.String),
-          resource: S.optional(S.String),
-          resourceValueConfigsUsed: S.optional(__S(3617, __c113, 1)),
-          resourceType: S.optional(S.String),
-          displayName: S.optional(S.String),
           exposedScore: S.optional(S.Number),
+          resource: S.optional(S.String),
+          displayName: S.optional(S.String),
+          resourceType: S.optional(S.String),
           name: S.optional(S.String),
+          resourceValueConfigsUsed: S.optional(__S(3617, __c113, 1)),
         }),
       ).annotate({ identifier: "ValuedResource" });
   }
@@ -13026,8 +13026,8 @@ function __c173(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String),
           muteAnnotation: S.optional(S.String),
+          filter: S.optional(S.String),
           muteState: S.optional(S.String),
         }),
       ).annotate({ identifier: "BulkMuteFindingsRequest" });
@@ -13044,11 +13044,11 @@ function __c175(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          response: S.optional(__S(5568, __c174, 0)),
           error: S.optional(__S(5633, __c176, 1)),
-          name: S.optional(S.String),
           metadata: S.optional(__S(5568, __c174, 0)),
           done: S.optional(S.Boolean),
-          response: S.optional(__S(5568, __c174, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -13249,21 +13249,12 @@ function __c187(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
           properties: S.optional(__S(5568, __c174, 0)),
+          count: S.optional(S.String),
         }),
       ).annotate({ identifier: "GroupResult" });
     case 1:
       return S.Array(__S(5984, __c187, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          totalSize: S.optional(S.Number),
-          nextPageToken: S.optional(S.String),
-          groupByResults: S.optional(__S(5985, __c187, 1)),
-          readTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GroupAssetsResponse" });
   }
 }
 function __c188(j: number): any {
@@ -13274,11 +13265,20 @@ function __c188(j: number): any {
           groupBy: S.optional(S.String),
           filter: S.optional(S.String),
           compareDuration: S.optional(S.String),
-          pageSize: S.optional(S.Number),
           pageToken: S.optional(S.String),
+          pageSize: S.optional(S.Number),
           readTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GroupAssetsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          totalSize: S.optional(S.Number),
+          readTime: S.optional(S.String),
+          groupByResults: S.optional(__S(5985, __c187, 1)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GroupAssetsResponse" });
   }
 }
 function __c189(j: number): any {
@@ -13326,14 +13326,23 @@ function __c191(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          compareDuration: S.optional(S.String),
-          groupBy: S.optional(S.String),
-          pageSize: S.optional(S.Number),
           readTime: S.optional(S.String),
           filter: S.optional(S.String),
+          compareDuration: S.optional(S.String),
+          pageSize: S.optional(S.Number),
+          groupBy: S.optional(S.String),
           pageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GroupFindingsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          readTime: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
+          groupByResults: S.optional(__S(5985, __c187, 1)),
+          totalSize: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GroupFindingsResponse" });
   }
 }
 function __c192(j: number): any {
@@ -13422,8 +13431,8 @@ function __c196(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13440,12 +13449,10 @@ function __c196(j: number): any {
 function __c197(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(896, __c28, 0));
-    case 1:
       return S.suspend(() =>
         S.Struct({
+          eventThreatDetectionCustomModules: S.optional(__S(6336, __c198, 0)),
           nextPageToken: S.optional(S.String),
-          eventThreatDetectionCustomModules: S.optional(__S(6304, __c197, 0)),
         }),
       ).annotate({ identifier: "ListDescendantEventThreatDetectionCustomModulesResponse" });
   }
@@ -13453,12 +13460,18 @@ function __c197(j: number): any {
 function __c198(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(896, __c28, 0));
+  }
+}
+function __c199(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13471,9 +13484,11 @@ function __c198(j: number): any {
       });
   }
 }
-function __c199(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(2112, __c66, 0));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
@@ -13482,21 +13497,15 @@ function __c199(j: number): any {
       ).annotate({ identifier: "ListDescendantSecurityHealthAnalyticsCustomModulesResponse" });
   }
 }
-function __c200(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(2112, __c66, 0));
-  }
-}
 function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13515,8 +13524,8 @@ function __c202(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13537,9 +13546,9 @@ function __c203(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13579,8 +13588,8 @@ function __c205(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13599,14 +13608,14 @@ function __c206(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
+          fieldMask: S.optional(S.String.pipe(T.Query())),
           compareDuration: S.optional(S.String.pipe(T.Query())),
           readTime: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          fieldMask: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13622,8 +13631,8 @@ function __c207(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourceFolder: S.optional(S.String),
           resourceFolderDisplayName: S.optional(S.String),
+          resourceFolder: S.optional(S.String),
         }),
       ).annotate({ identifier: "Folder" });
     case 1:
@@ -13635,15 +13644,15 @@ function __c208(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourceDisplayName: S.optional(S.String),
-          resourceOwners: S.optional(__S(5056, __c158, 0)),
-          resourceProject: S.optional(S.String),
           folders: S.optional(__S(6625, __c207, 1)),
-          resourceType: S.optional(S.String),
           resourceParentDisplayName: S.optional(S.String),
-          resourceParent: S.optional(S.String),
-          resourceProjectDisplayName: S.optional(S.String),
+          resourceProject: S.optional(S.String),
+          resourceType: S.optional(S.String),
+          resourceDisplayName: S.optional(S.String),
           resourceName: S.optional(S.String),
+          resourceOwners: S.optional(__S(5056, __c158, 0)),
+          resourceProjectDisplayName: S.optional(S.String),
+          resourceParent: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecurityCenterProperties" });
     case 1:
@@ -13655,21 +13664,21 @@ function __c208(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resourceProperties: S.optional(__S(5568, __c174, 0)),
-          updateTime: S.optional(S.String),
           canonicalName: S.optional(S.String),
-          securityMarks: S.optional(__S(3648, __c114, 0)),
           createTime: S.optional(S.String),
           securityCenterProperties: S.optional(__S(6656, __c208, 0)),
-          name: S.optional(S.String),
+          resourceProperties: S.optional(__S(5568, __c174, 0)),
+          updateTime: S.optional(S.String),
           iamPolicy: S.optional(__S(6657, __c208, 1)),
+          securityMarks: S.optional(__S(3648, __c114, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Asset" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          stateChange: S.optional(S.String),
           asset: S.optional(__S(6658, __c208, 2)),
+          stateChange: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAssetsResult" });
     case 4:
@@ -13678,9 +13687,9 @@ function __c208(j: number): any {
       return S.suspend(() =>
         S.Struct({
           listAssetsResults: S.optional(__S(6660, __c208, 4)),
-          totalSize: S.optional(S.Number),
-          nextPageToken: S.optional(S.String),
           readTime: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
+          totalSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListAssetsResponse" });
   }
@@ -13691,9 +13700,9 @@ function __c209(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13711,8 +13720,8 @@ function __c210(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           bigQueryExports: S.optional(__S(6720, __c210, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListBigQueryExportsResponse" });
   }
@@ -13723,8 +13732,8 @@ function __c211(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13741,10 +13750,21 @@ function __c212(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
+          eventThreatDetectionCustomModules: S.optional(__S(6336, __c198, 0)),
+        }),
+      ).annotate({ identifier: "ListEventThreatDetectionCustomModulesResponse" });
+  }
+}
+function __c213(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13757,20 +13777,20 @@ function __c212(j: number): any {
       });
   }
 }
-function __c213(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(4576, __c143, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
+          effectiveEventThreatDetectionCustomModules: S.optional(__S(6848, __c214, 0)),
           nextPageToken: S.optional(S.String),
-          effectiveEventThreatDetectionCustomModules: S.optional(__S(6816, __c213, 0)),
         }),
       ).annotate({ identifier: "ListEffectiveEventThreatDetectionCustomModulesResponse" });
   }
 }
-function __c214(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13789,28 +13809,28 @@ function __c214(j: number): any {
       ).annotate({ identifier: "ListFoldersMuteConfigsRequest" });
   }
 }
-function __c215(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(1280, __c40, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          muteConfigs: S.optional(__S(6880, __c215, 0)),
+          muteConfigs: S.optional(__S(6912, __c216, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListMuteConfigsResponse" });
   }
 }
-function __c216(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13821,7 +13841,7 @@ function __c216(j: number): any {
       ).annotate({ identifier: "ListFoldersNotificationConfigsRequest" });
   }
 }
-function __c217(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(1665, __c52, 1));
@@ -13829,20 +13849,20 @@ function __c217(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          notificationConfigs: S.optional(__S(6944, __c217, 0)),
+          notificationConfigs: S.optional(__S(6976, __c218, 0)),
         }),
       ).annotate({ identifier: "ListNotificationConfigsResponse" });
   }
 }
-function __c218(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13853,26 +13873,15 @@ function __c218(j: number): any {
       ).annotate({ identifier: "ListFoldersSecurityHealthAnalyticsSettingsCustomModulesRequest" });
   }
 }
-function __c219(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          securityHealthAnalyticsCustomModules: S.optional(__S(6400, __c200, 0)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListSecurityHealthAnalyticsCustomModulesResponse" });
-  }
-}
 function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

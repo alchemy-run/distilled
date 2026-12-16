@@ -123,19 +123,19 @@ export interface SubordinateConfigChain {
 }
 /** Describes a subordinate CA's issuers. This is either a resource name to a known issuing CertificateAuthority, or a PEM issuer certificate chain. */
 export interface SubordinateConfig {
-  /** Required. Contains the PEM certificate chain for the issuers of this CertificateAuthority, but not pem certificate for this CA itself. */
-  pemIssuerChain?: SubordinateConfigChain | undefined;
   /** Required. This can refer to a CertificateAuthority that was used to create a subordinate CertificateAuthority. This field is used for information and usability purposes only. The resource name is in the format `projects/*\/locations/*\/caPools/*\/certificateAuthorities/*`. */
   certificateAuthority?: string | undefined;
+  /** Required. Contains the PEM certificate chain for the issuers of this CertificateAuthority, but not pem certificate for this CA itself. */
+  pemIssuerChain?: SubordinateConfigChain | undefined;
 }
 /** Request message for CertificateAuthorityService.ActivateCertificateAuthority. */
 export interface ActivateCertificateAuthorityRequest {
+  /** Required. Must include information about the issuer of 'pem_ca_certificate', and any further issuers until the self-signed CA. */
+  subordinateConfig?: SubordinateConfig | undefined;
   /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The signed CA certificate issued from FetchCertificateAuthorityCsrResponse.pem_csr. */
   pemCaCertificate?: string | undefined;
-  /** Required. Must include information about the issuer of 'pem_ca_certificate', and any further issuers until the self-signed CA. */
-  subordinateConfig?: SubordinateConfig | undefined;
 }
 export interface ActivateProjectsLocationsCaPoolsCertificateAuthoritiesRequest extends ActivateCertificateAuthorityRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -147,21 +147,21 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
@@ -179,12 +179,11 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-/** Describes an RSA key that may be used in a Certificate issued from a CaPool. */
-export interface RsaKeyType {
-  /** Optional. The maximum allowed RSA modulus size (inclusive), in bits. If this is not set, or if set to zero, the service will not enforce an explicit upper bound on RSA modulus sizes. */
-  maxModulusSize?: string | undefined;
-  /** Optional. The minimum allowed RSA modulus size (inclusive), in bits. If this is not set, or if set to zero, the service-level min RSA modulus size will continue to apply. */
-  minModulusSize?: string | undefined;
+export type CaPoolTierEnum = "TIER_UNSPECIFIED" | "ENTERPRISE" | "DEVOPS";
+/** The configuration used for encrypting data at rest. */
+export interface EncryptionSpec {
+  /** The resource name for a Cloud KMS key in the format `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*`. */
+  cloudKmsKey?: string | undefined;
 }
 export type EcKeyTypeSignatureAlgorithmEnum =
   | "EC_SIGNATURE_ALGORITHM_UNSPECIFIED"
@@ -196,50 +195,21 @@ export interface EcKeyType {
   /** Optional. A signature algorithm that must be used. If this is omitted, any EC-based signature algorithm will be allowed. */
   signatureAlgorithm?: EcKeyTypeSignatureAlgorithmEnum | (string & {}) | undefined;
 }
+/** Describes an RSA key that may be used in a Certificate issued from a CaPool. */
+export interface RsaKeyType {
+  /** Optional. The minimum allowed RSA modulus size (inclusive), in bits. If this is not set, or if set to zero, the service-level min RSA modulus size will continue to apply. */
+  minModulusSize?: string | undefined;
+  /** Optional. The maximum allowed RSA modulus size (inclusive), in bits. If this is not set, or if set to zero, the service will not enforce an explicit upper bound on RSA modulus sizes. */
+  maxModulusSize?: string | undefined;
+}
 /** Describes a "type" of key that may be used in a Certificate issued from a CaPool. Note that a single AllowedKeyType may refer to either a fully-qualified key algorithm, such as RSA 4096, or a family of key algorithms, such as any RSA key. */
 export interface AllowedKeyType {
-  /** Represents an allowed RSA key type. */
-  rsa?: RsaKeyType | undefined;
   /** Represents an allowed Elliptic Curve key type. */
   ellipticCurve?: EcKeyType | undefined;
+  /** Represents an allowed RSA key type. */
+  rsa?: RsaKeyType | undefined;
 }
 export type AllowedKeyTypeList = Array<AllowedKeyType>;
-/** KeyUsage.KeyUsageOptions corresponds to the key usage values described in https://tools.ietf.org/html/rfc5280#section-4.2.1.3. */
-export interface KeyUsageOptions {
-  /** The key may be used to decipher only. */
-  decipherOnly?: boolean | undefined;
-  /** The key may be used to encipher only. */
-  encipherOnly?: boolean | undefined;
-  /** The key may be used to encipher other keys. */
-  keyEncipherment?: boolean | undefined;
-  /** The key may be used for digital signatures. */
-  digitalSignature?: boolean | undefined;
-  /** The key may be used to sign certificates. */
-  certSign?: boolean | undefined;
-  /** The key may be used in a key agreement protocol. */
-  keyAgreement?: boolean | undefined;
-  /** The key may be used sign certificate revocation lists. */
-  crlSign?: boolean | undefined;
-  /** The key may be used for cryptographic commitments. Note that this may also be referred to as "non-repudiation". */
-  contentCommitment?: boolean | undefined;
-  /** The key may be used to encipher data. */
-  dataEncipherment?: boolean | undefined;
-}
-/** KeyUsage.ExtendedKeyUsageOptions has fields that correspond to certain common OIDs that could be specified as an extended key usage value. */
-export interface ExtendedKeyUsageOptions {
-  /** Corresponds to OID 1.3.6.1.5.5.7.3.9. Officially described as "Signing OCSP responses". */
-  ocspSigning?: boolean | undefined;
-  /** Corresponds to OID 1.3.6.1.5.5.7.3.2. Officially described as "TLS WWW client authentication", though regularly used for non-WWW TLS. */
-  clientAuth?: boolean | undefined;
-  /** Corresponds to OID 1.3.6.1.5.5.7.3.4. Officially described as "Email protection". */
-  emailProtection?: boolean | undefined;
-  /** Corresponds to OID 1.3.6.1.5.5.7.3.3. Officially described as "Signing of downloadable executable code client authentication". */
-  codeSigning?: boolean | undefined;
-  /** Corresponds to OID 1.3.6.1.5.5.7.3.1. Officially described as "TLS WWW server authentication", though regularly used for non-WWW TLS. */
-  serverAuth?: boolean | undefined;
-  /** Corresponds to OID 1.3.6.1.5.5.7.3.8. Officially described as "Binding the hash of an object to a time". */
-  timeStamping?: boolean | undefined;
-}
 export type IntegerList = Array<number>;
 /** An ObjectId specifies an object identifier (OID). These provide context and describe types in ASN.1 messages. */
 export interface ObjectId {
@@ -247,88 +217,6 @@ export interface ObjectId {
   objectIdPath?: IntegerList | undefined;
 }
 export type ObjectIdList = Array<ObjectId>;
-/** A KeyUsage describes key usage values that may appear in an X.509 certificate. */
-export interface KeyUsage {
-  /** Describes high-level ways in which a key may be used. */
-  baseKeyUsage?: KeyUsageOptions | undefined;
-  /** Detailed scenarios in which a key may be used. */
-  extendedKeyUsage?: ExtendedKeyUsageOptions | undefined;
-  /** Used to describe extended key usages that are not listed in the KeyUsage.ExtendedKeyUsageOptions message. */
-  unknownExtendedKeyUsages?: ObjectIdList | undefined;
-}
-/** Describes the X.509 basic constraints extension, per [RFC 5280 section 4.2.1.9](https://tools.ietf.org/html/rfc5280#section-4.2.1.9) */
-export interface CaOptions {
-  /** Optional. Refers to the path length constraint field in the X.509 extension. For a CA certificate, this value describes the depth of subordinate CA certificates that are allowed. If this value is less than 0, the request will fail. If this value is missing, the max path length will be omitted from the certificate. */
-  maxIssuerPathLength?: number | undefined;
-  /** Optional. Refers to the "CA" boolean field in the X.509 extension. When this value is missing, the basic constraints extension will be omitted from the certificate. */
-  isCa?: boolean | undefined;
-}
-/** Describes the X.509 name constraints extension, per https://tools.ietf.org/html/rfc5280#section-4.2.1.10 */
-export interface NameConstraints {
-  /** Contains the excluded email addresses. The value can be a particular email address, a hostname to indicate all email addresses on that host or a domain with a leading period (e.g. `.example.com`) to indicate all email addresses in that domain. */
-  excludedEmailAddresses?: StringList | undefined;
-  /** Indicates whether or not the name constraints are marked critical. */
-  critical?: boolean | undefined;
-  /** Contains excluded DNS names. Any DNS name that can be constructed by simply adding zero or more labels to the left-hand side of the name satisfies the name constraint. For example, `example.com`, `www.example.com`, `www.sub.example.com` would satisfy `example.com` while `example1.com` does not. */
-  excludedDnsNames?: StringList | undefined;
-  /** Contains permitted DNS names. Any DNS name that can be constructed by simply adding zero or more labels to the left-hand side of the name satisfies the name constraint. For example, `example.com`, `www.example.com`, `www.sub.example.com` would satisfy `example.com` while `example1.com` does not. */
-  permittedDnsNames?: StringList | undefined;
-  /** Contains the permitted email addresses. The value can be a particular email address, a hostname to indicate all email addresses on that host or a domain with a leading period (e.g. `.example.com`) to indicate all email addresses in that domain. */
-  permittedEmailAddresses?: StringList | undefined;
-  /** Contains the permitted IP ranges. For IPv4 addresses, the ranges are expressed using CIDR notation as specified in RFC 4632. For IPv6 addresses, the ranges are expressed in similar encoding as IPv4 addresses. */
-  permittedIpRanges?: StringList | undefined;
-  /** Contains the excluded URIs that apply to the host part of the name. The value can be a hostname or a domain with a leading period (like `.example.com`) */
-  excludedUris?: StringList | undefined;
-  /** Contains the excluded IP ranges. For IPv4 addresses, the ranges are expressed using CIDR notation as specified in RFC 4632. For IPv6 addresses, the ranges are expressed in similar encoding as IPv4 addresses. */
-  excludedIpRanges?: StringList | undefined;
-  /** Contains the permitted URIs that apply to the host part of the name. The value can be a hostname or a domain with a leading period (like `.example.com`) */
-  permittedUris?: StringList | undefined;
-}
-/** An X509Extension specifies an X.509 extension, which may be used in different parts of X.509 objects like certificates, CSRs, and CRLs. */
-export interface X509Extension {
-  /** Required. The value of this X.509 extension. */
-  value?: string | undefined;
-  /** Required. The OID for this X.509 extension. */
-  objectId?: ObjectId | undefined;
-  /** Optional. Indicates whether or not this extension is critical (i.e., if the client does not know how to handle this extension, the client should consider this to be an error). */
-  critical?: boolean | undefined;
-}
-export type X509ExtensionList = Array<X509Extension>;
-/** An X509Parameters is used to describe certain fields of an X.509 certificate, such as the key usage fields, fields specific to CA certificates, certificate policy extensions and custom extensions. */
-export interface X509Parameters {
-  /** Optional. Indicates the intended use for keys that correspond to a certificate. */
-  keyUsage?: KeyUsage | undefined;
-  /** Optional. Describes options in this X509Parameters that are relevant in a CA certificate. If not specified, a default basic constraints extension with `is_ca=false` will be added for leaf certificates. */
-  caOptions?: CaOptions | undefined;
-  /** Optional. Describes Online Certificate Status Protocol (OCSP) endpoint addresses that appear in the "Authority Information Access" extension in the certificate. */
-  aiaOcspServers?: StringList | undefined;
-  /** Optional. Describes the X.509 name constraints extension. */
-  nameConstraints?: NameConstraints | undefined;
-  /** Optional. Describes custom X.509 extensions. */
-  additionalExtensions?: X509ExtensionList | undefined;
-  /** Optional. Describes the X.509 certificate policy object identifiers, per https://tools.ietf.org/html/rfc5280#section-4.2.1.4. */
-  policyIds?: ObjectIdList | undefined;
-}
-/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
-export interface Expr {
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-}
-/** Describes constraints on a Certificate's Subject and SubjectAltNames. */
-export interface CertificateIdentityConstraints {
-  /** Required. If this is true, the Subject field may be copied from a certificate request into the signed certificate. Otherwise, the requested Subject will be discarded. */
-  allowSubjectPassthrough?: boolean | undefined;
-  /** Required. If this is true, the SubjectAltNames extension may be copied from a certificate request into the signed certificate. Otherwise, the requested SubjectAltNames will be discarded. */
-  allowSubjectAltNamesPassthrough?: boolean | undefined;
-  /** Optional. A CEL expression that may be used to validate the resolved X.509 Subject and/or Subject Alternative Name before a certificate is signed. To see the full allowed syntax and some examples, see https://cloud.google.com/certificate-authority-service/docs/using-cel */
-  celExpression?: Expr | undefined;
-}
 export type CertificateExtensionConstraintsKnownExtensionsItemEnum =
   | "KNOWN_CERTIFICATE_EXTENSION_UNSPECIFIED"
   | "BASE_KEY_USAGE"
@@ -342,10 +230,10 @@ export type CertificateExtensionConstraintsKnownExtensionsItemEnumList = Array<
 >;
 /** Describes a set of X.509 extensions that may be part of some certificate issuance controls. */
 export interface CertificateExtensionConstraints {
-  /** Optional. A set of named X.509 extensions. Will be combined with additional_extensions to determine the full set of X.509 extensions. */
-  knownExtensions?: CertificateExtensionConstraintsKnownExtensionsItemEnumList | undefined;
   /** Optional. A set of ObjectIds identifying custom X.509 extensions. Will be combined with known_extensions to determine the full set of X.509 extensions. */
   additionalExtensions?: ObjectIdList | undefined;
+  /** Optional. A set of named X.509 extensions. Will be combined with additional_extensions to determine the full set of X.509 extensions. */
+  knownExtensions?: CertificateExtensionConstraintsKnownExtensionsItemEnumList | undefined;
 }
 /** IssuanceModes specifies the allowed ways in which Certificates may be requested from this CaPool. */
 export interface IssuanceModes {
@@ -354,72 +242,180 @@ export interface IssuanceModes {
   /** Optional. When true, allows callers to create Certificates by specifying a CSR. */
   allowCsrBasedIssuance?: boolean | undefined;
 }
+/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
+export interface Expr {
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+}
+/** Describes constraints on a Certificate's Subject and SubjectAltNames. */
+export interface CertificateIdentityConstraints {
+  /** Required. If this is true, the SubjectAltNames extension may be copied from a certificate request into the signed certificate. Otherwise, the requested SubjectAltNames will be discarded. */
+  allowSubjectAltNamesPassthrough?: boolean | undefined;
+  /** Required. If this is true, the Subject field may be copied from a certificate request into the signed certificate. Otherwise, the requested Subject will be discarded. */
+  allowSubjectPassthrough?: boolean | undefined;
+  /** Optional. A CEL expression that may be used to validate the resolved X.509 Subject and/or Subject Alternative Name before a certificate is signed. To see the full allowed syntax and some examples, see https://cloud.google.com/certificate-authority-service/docs/using-cel */
+  celExpression?: Expr | undefined;
+}
+/** Describes the X.509 basic constraints extension, per [RFC 5280 section 4.2.1.9](https://tools.ietf.org/html/rfc5280#section-4.2.1.9) */
+export interface CaOptions {
+  /** Optional. Refers to the "CA" boolean field in the X.509 extension. When this value is missing, the basic constraints extension will be omitted from the certificate. */
+  isCa?: boolean | undefined;
+  /** Optional. Refers to the path length constraint field in the X.509 extension. For a CA certificate, this value describes the depth of subordinate CA certificates that are allowed. If this value is less than 0, the request will fail. If this value is missing, the max path length will be omitted from the certificate. */
+  maxIssuerPathLength?: number | undefined;
+}
+/** An X509Extension specifies an X.509 extension, which may be used in different parts of X.509 objects like certificates, CSRs, and CRLs. */
+export interface X509Extension {
+  /** Required. The value of this X.509 extension. */
+  value?: string | undefined;
+  /** Required. The OID for this X.509 extension. */
+  objectId?: ObjectId | undefined;
+  /** Optional. Indicates whether or not this extension is critical (i.e., if the client does not know how to handle this extension, the client should consider this to be an error). */
+  critical?: boolean | undefined;
+}
+export type X509ExtensionList = Array<X509Extension>;
+/** KeyUsage.ExtendedKeyUsageOptions has fields that correspond to certain common OIDs that could be specified as an extended key usage value. */
+export interface ExtendedKeyUsageOptions {
+  /** Corresponds to OID 1.3.6.1.5.5.7.3.3. Officially described as "Signing of downloadable executable code client authentication". */
+  codeSigning?: boolean | undefined;
+  /** Corresponds to OID 1.3.6.1.5.5.7.3.9. Officially described as "Signing OCSP responses". */
+  ocspSigning?: boolean | undefined;
+  /** Corresponds to OID 1.3.6.1.5.5.7.3.2. Officially described as "TLS WWW client authentication", though regularly used for non-WWW TLS. */
+  clientAuth?: boolean | undefined;
+  /** Corresponds to OID 1.3.6.1.5.5.7.3.4. Officially described as "Email protection". */
+  emailProtection?: boolean | undefined;
+  /** Corresponds to OID 1.3.6.1.5.5.7.3.8. Officially described as "Binding the hash of an object to a time". */
+  timeStamping?: boolean | undefined;
+  /** Corresponds to OID 1.3.6.1.5.5.7.3.1. Officially described as "TLS WWW server authentication", though regularly used for non-WWW TLS. */
+  serverAuth?: boolean | undefined;
+}
+/** KeyUsage.KeyUsageOptions corresponds to the key usage values described in https://tools.ietf.org/html/rfc5280#section-4.2.1.3. */
+export interface KeyUsageOptions {
+  /** The key may be used to encipher only. */
+  encipherOnly?: boolean | undefined;
+  /** The key may be used to encipher other keys. */
+  keyEncipherment?: boolean | undefined;
+  /** The key may be used for cryptographic commitments. Note that this may also be referred to as "non-repudiation". */
+  contentCommitment?: boolean | undefined;
+  /** The key may be used for digital signatures. */
+  digitalSignature?: boolean | undefined;
+  /** The key may be used to encipher data. */
+  dataEncipherment?: boolean | undefined;
+  /** The key may be used in a key agreement protocol. */
+  keyAgreement?: boolean | undefined;
+  /** The key may be used to sign certificates. */
+  certSign?: boolean | undefined;
+  /** The key may be used to decipher only. */
+  decipherOnly?: boolean | undefined;
+  /** The key may be used sign certificate revocation lists. */
+  crlSign?: boolean | undefined;
+}
+/** A KeyUsage describes key usage values that may appear in an X.509 certificate. */
+export interface KeyUsage {
+  /** Detailed scenarios in which a key may be used. */
+  extendedKeyUsage?: ExtendedKeyUsageOptions | undefined;
+  /** Used to describe extended key usages that are not listed in the KeyUsage.ExtendedKeyUsageOptions message. */
+  unknownExtendedKeyUsages?: ObjectIdList | undefined;
+  /** Describes high-level ways in which a key may be used. */
+  baseKeyUsage?: KeyUsageOptions | undefined;
+}
+/** Describes the X.509 name constraints extension, per https://tools.ietf.org/html/rfc5280#section-4.2.1.10 */
+export interface NameConstraints {
+  /** Contains the permitted URIs that apply to the host part of the name. The value can be a hostname or a domain with a leading period (like `.example.com`) */
+  permittedUris?: StringList | undefined;
+  /** Indicates whether or not the name constraints are marked critical. */
+  critical?: boolean | undefined;
+  /** Contains excluded DNS names. Any DNS name that can be constructed by simply adding zero or more labels to the left-hand side of the name satisfies the name constraint. For example, `example.com`, `www.example.com`, `www.sub.example.com` would satisfy `example.com` while `example1.com` does not. */
+  excludedDnsNames?: StringList | undefined;
+  /** Contains the excluded email addresses. The value can be a particular email address, a hostname to indicate all email addresses on that host or a domain with a leading period (e.g. `.example.com`) to indicate all email addresses in that domain. */
+  excludedEmailAddresses?: StringList | undefined;
+  /** Contains the permitted IP ranges. For IPv4 addresses, the ranges are expressed using CIDR notation as specified in RFC 4632. For IPv6 addresses, the ranges are expressed in similar encoding as IPv4 addresses. */
+  permittedIpRanges?: StringList | undefined;
+  /** Contains the excluded IP ranges. For IPv4 addresses, the ranges are expressed using CIDR notation as specified in RFC 4632. For IPv6 addresses, the ranges are expressed in similar encoding as IPv4 addresses. */
+  excludedIpRanges?: StringList | undefined;
+  /** Contains the excluded URIs that apply to the host part of the name. The value can be a hostname or a domain with a leading period (like `.example.com`) */
+  excludedUris?: StringList | undefined;
+  /** Contains permitted DNS names. Any DNS name that can be constructed by simply adding zero or more labels to the left-hand side of the name satisfies the name constraint. For example, `example.com`, `www.example.com`, `www.sub.example.com` would satisfy `example.com` while `example1.com` does not. */
+  permittedDnsNames?: StringList | undefined;
+  /** Contains the permitted email addresses. The value can be a particular email address, a hostname to indicate all email addresses on that host or a domain with a leading period (e.g. `.example.com`) to indicate all email addresses in that domain. */
+  permittedEmailAddresses?: StringList | undefined;
+}
+/** An X509Parameters is used to describe certain fields of an X.509 certificate, such as the key usage fields, fields specific to CA certificates, certificate policy extensions and custom extensions. */
+export interface X509Parameters {
+  /** Optional. Describes options in this X509Parameters that are relevant in a CA certificate. If not specified, a default basic constraints extension with `is_ca=false` will be added for leaf certificates. */
+  caOptions?: CaOptions | undefined;
+  /** Optional. Describes custom X.509 extensions. */
+  additionalExtensions?: X509ExtensionList | undefined;
+  /** Optional. Describes the X.509 certificate policy object identifiers, per https://tools.ietf.org/html/rfc5280#section-4.2.1.4. */
+  policyIds?: ObjectIdList | undefined;
+  /** Optional. Describes Online Certificate Status Protocol (OCSP) endpoint addresses that appear in the "Authority Information Access" extension in the certificate. */
+  aiaOcspServers?: StringList | undefined;
+  /** Optional. Indicates the intended use for keys that correspond to a certificate. */
+  keyUsage?: KeyUsage | undefined;
+  /** Optional. Describes the X.509 name constraints extension. */
+  nameConstraints?: NameConstraints | undefined;
+}
 /** Defines controls over all certificate issuance within a CaPool. */
 export interface IssuancePolicy {
   /** Optional. If any AllowedKeyType is specified, then the certificate request's public key must match one of the key types listed here. Otherwise, any key may be used. */
   allowedKeyTypes?: AllowedKeyTypeList | undefined;
-  /** Optional. The maximum lifetime allowed for issued Certificates. Note that if the issuing CertificateAuthority expires before a Certificate resource's requested maximum_lifetime, the effective lifetime will be explicitly truncated to match it. */
-  maximumLifetime?: string | undefined;
-  /** Optional. If set, all certificates issued from this CaPool will be backdated by this duration. The 'not_before_time' will be the issuance time minus this backdate_duration, and the 'not_after_time' will be adjusted to preserve the requested lifetime. The maximum duration that a certificate can be backdated with these options is 48 hours in the past. This option cannot be set if allow_requester_specified_not_before_time is set. */
-  backdateDuration?: string | undefined;
-  /** Optional. A set of X.509 values that will be applied to all certificates issued through this CaPool. If a certificate request includes conflicting values for the same properties, they will be overwritten by the values defined here. If a certificate request uses a CertificateTemplate that defines conflicting predefined_values for the same properties, the certificate issuance request will fail. */
-  baselineValues?: X509Parameters | undefined;
-  /** Optional. Describes constraints on identities that may appear in Certificates issued through this CaPool. If this is omitted, then this CaPool will not add restrictions on a certificate's identity. */
-  identityConstraints?: CertificateIdentityConstraints | undefined;
   /** Optional. Describes the set of X.509 extensions that may appear in a Certificate issued through this CaPool. If a certificate request sets extensions that don't appear in the passthrough_extensions, those extensions will be dropped. If a certificate request uses a CertificateTemplate with predefined_values that don't appear here, the certificate issuance request will fail. If this is omitted, then this CaPool will not add restrictions on a certificate's X.509 extensions. These constraints do not apply to X.509 extensions set in this CaPool's baseline_values. */
   passthroughExtensions?: CertificateExtensionConstraints | undefined;
+  /** Optional. If set, all certificates issued from this CaPool will be backdated by this duration. The 'not_before_time' will be the issuance time minus this backdate_duration, and the 'not_after_time' will be adjusted to preserve the requested lifetime. The maximum duration that a certificate can be backdated with these options is 48 hours in the past. This option cannot be set if allow_requester_specified_not_before_time is set. */
+  backdateDuration?: string | undefined;
   /** Optional. If set to true, allows requesters to specify the requested_not_before_time field when creating a Certificate. Certificates requested with this option enabled will have a 'not_before_time' equal to the value specified in the request. The 'not_after_time' will be adjusted to preserve the requested lifetime. The maximum time that a certificate can be backdated with these options is 48 hours in the past. This option cannot be set if backdate_duration is set. */
   allowRequesterSpecifiedNotBeforeTime?: boolean | undefined;
+  /** Optional. The maximum lifetime allowed for issued Certificates. Note that if the issuing CertificateAuthority expires before a Certificate resource's requested maximum_lifetime, the effective lifetime will be explicitly truncated to match it. */
+  maximumLifetime?: string | undefined;
   /** Optional. If specified, then only methods allowed in the IssuanceModes may be used to issue Certificates. */
   allowedIssuanceModes?: IssuanceModes | undefined;
+  /** Optional. Describes constraints on identities that may appear in Certificates issued through this CaPool. If this is omitted, then this CaPool will not add restrictions on a certificate's identity. */
+  identityConstraints?: CertificateIdentityConstraints | undefined;
+  /** Optional. A set of X.509 values that will be applied to all certificates issued through this CaPool. If a certificate request includes conflicting values for the same properties, they will be overwritten by the values defined here. If a certificate request uses a CertificateTemplate that defines conflicting predefined_values for the same properties, the certificate issuance request will fail. */
+  baselineValues?: X509Parameters | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
-export type CaPoolTierEnum = "TIER_UNSPECIFIED" | "ENTERPRISE" | "DEVOPS";
-/** The configuration used for encrypting data at rest. */
-export interface EncryptionSpec {
-  /** The resource name for a Cloud KMS key in the format `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*`. */
-  cloudKmsKey?: string | undefined;
-}
 export type PublishingOptionsEncodingFormatEnum = "ENCODING_FORMAT_UNSPECIFIED" | "PEM" | "DER";
 /** Options relating to the publication of each CertificateAuthority's CA certificate and CRLs and their inclusion as extensions in issued Certificates. The options set here apply to certificates issued by any CertificateAuthority in the CaPool. */
 export interface PublishingOptions {
-  /** Optional. Specifies the encoding format of each CertificateAuthority resource's CA certificate and CRLs. If this is omitted, CA certificates and CRLs will be published in PEM. */
-  encodingFormat?: PublishingOptionsEncodingFormatEnum | (string & {}) | undefined;
-  /** Optional. When true, publishes each CertificateAuthority's CA certificate and includes its URL in the "Authority Information Access" X.509 extension in all issued Certificates. If this is false, the CA certificate will not be published and the corresponding X.509 extension will not be written in issued certificates. */
-  publishCaCert?: boolean | undefined;
   /** Optional. When true, publishes each CertificateAuthority's CRL and includes its URL in the "CRL Distribution Points" X.509 extension in all issued Certificates. If this is false, CRLs will not be published and the corresponding X.509 extension will not be written in issued certificates. CRLs will expire 7 days from their creation. However, we will rebuild daily. CRLs are also rebuilt shortly after a certificate is revoked. */
   publishCrl?: boolean | undefined;
+  /** Optional. When true, publishes each CertificateAuthority's CA certificate and includes its URL in the "Authority Information Access" X.509 extension in all issued Certificates. If this is false, the CA certificate will not be published and the corresponding X.509 extension will not be written in issued certificates. */
+  publishCaCert?: boolean | undefined;
+  /** Optional. Specifies the encoding format of each CertificateAuthority resource's CA certificate and CRLs. If this is omitted, CA certificates and CRLs will be published in PEM. */
+  encodingFormat?: PublishingOptionsEncodingFormatEnum | (string & {}) | undefined;
 }
 /** A CaPool represents a group of CertificateAuthorities that form a trust anchor. A CaPool can be used to manage issuance policies for one or more CertificateAuthority resources and to rotate CA certificates in and out of the trust anchor. */
 export interface CaPool {
-  /** Optional. The IssuancePolicy to control how Certificates will be issued from this CaPool. */
-  issuancePolicy?: IssuancePolicy | undefined;
-  /** Identifier. The resource name for this CaPool in the format `projects/*\/locations/*\/caPools/*`. */
-  name?: string | undefined;
-  /** Optional. Labels with user-defined metadata. */
-  labels?: StringMap | undefined;
   /** Required. Immutable. The Tier of this CaPool. */
   tier?: CaPoolTierEnum | (string & {}) | undefined;
   /** Optional. When EncryptionSpec is provided, the Subject, SubjectAltNames, and the PEM-encoded certificate fields will be encrypted at rest. */
   encryptionSpec?: EncryptionSpec | undefined;
+  /** Optional. The IssuancePolicy to control how Certificates will be issued from this CaPool. */
+  issuancePolicy?: IssuancePolicy | undefined;
+  /** Optional. Labels with user-defined metadata. */
+  labels?: StringMap | undefined;
   /** Optional. The PublishingOptions to follow when issuing Certificates from any CertificateAuthority in this CaPool. */
   publishingOptions?: PublishingOptions | undefined;
+  /** Identifier. The resource name for this CaPool in the format `projects/*\/locations/*\/caPools/*`. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsCaPoolsRequest extends CaPool {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}` */
+  caPoolId?: string | undefined;
   /** Required. The resource name of the location associated with the CaPool, in the format `projects/*\/locations/*`. */
   parent: string;
   /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}` */
-  caPoolId?: string | undefined;
 }
-/** A KeyId identifies a specific public key, usually by hashing the public key. */
-export interface KeyId {
-  /** Optional. The value of this KeyId encoded in lowercase hexadecimal. This is most likely the 160 bit SHA-1 hash of the public key. */
-  keyId?: string | undefined;
-}
+export type CertificateAuthorityTypeEnum = "TYPE_UNSPECIFIED" | "SELF_SIGNED" | "SUBORDINATE";
 export type AttributeTypeAndValueTypeEnum =
   | "ATTRIBUTE_TYPE_UNSPECIFIED"
   | "COMMON_NAME"
@@ -450,55 +446,42 @@ export type RelativeDistinguishedNameList = Array<RelativeDistinguishedName>;
 export interface Subject {
   /** The street address of the subject. */
   streetAddress?: string | undefined;
-  /** The locality or city of the subject. */
-  locality?: string | undefined;
-  /** This field can be used in place of the named subject fields. */
-  rdnSequence?: RelativeDistinguishedNameList | undefined;
-  /** The province, territory, or regional state of the subject. */
-  province?: string | undefined;
-  /** The organizational_unit of the subject. */
-  organizationalUnit?: string | undefined;
-  /** The country code of the subject. */
-  countryCode?: string | undefined;
-  /** The organization of the subject. */
-  organization?: string | undefined;
   /** The "common name" of the subject. */
   commonName?: string | undefined;
   /** The postal code of the subject. */
   postalCode?: string | undefined;
+  /** The organization of the subject. */
+  organization?: string | undefined;
+  /** The province, territory, or regional state of the subject. */
+  province?: string | undefined;
+  /** The locality or city of the subject. */
+  locality?: string | undefined;
+  /** The country code of the subject. */
+  countryCode?: string | undefined;
+  /** This field can be used in place of the named subject fields. */
+  rdnSequence?: RelativeDistinguishedNameList | undefined;
+  /** The organizational_unit of the subject. */
+  organizationalUnit?: string | undefined;
 }
 /** SubjectAltNames corresponds to a more modern way of listing what the asserted identity is in a certificate (i.e., compared to the "common name" in the distinguished name). */
 export interface SubjectAltNames {
-  /** Contains only valid RFC 3986 URIs. */
-  uris?: StringList | undefined;
-  /** Contains additional subject alternative name values. For each custom_san, the `value` field must contain an ASN.1 encoded UTF8String. */
-  customSans?: X509ExtensionList | undefined;
   /** Contains only valid 32-bit IPv4 addresses or RFC 4291 IPv6 addresses. */
   ipAddresses?: StringList | undefined;
   /** Contains only valid RFC 2822 E-mail addresses. */
   emailAddresses?: StringList | undefined;
+  /** Contains only valid RFC 3986 URIs. */
+  uris?: StringList | undefined;
   /** Contains only valid, fully-qualified host names. */
   dnsNames?: StringList | undefined;
+  /** Contains additional subject alternative name values. For each custom_san, the `value` field must contain an ASN.1 encoded UTF8String. */
+  customSans?: X509ExtensionList | undefined;
 }
-/** These values describe fields in an issued X.509 certificate such as the distinguished name, subject alternative names, serial number, and lifetime. */
-export interface SubjectDescription {
-  /** Contains distinguished name fields such as the common name, location and / organization. */
+/** These values are used to create the distinguished name and subject alternative name fields in an X.509 certificate. */
+export interface SubjectConfig {
+  /** Optional. Contains distinguished name fields such as the common name, location and organization. */
   subject?: Subject | undefined;
-  /** The time after which the certificate is expired. Per RFC 5280, the validity period for a certificate is the period of time from not_before_time through not_after_time, inclusive. Corresponds to 'not_before_time' + 'lifetime' - 1 second. */
-  notAfterTime?: string | undefined;
-  /** For convenience, the actual lifetime of an issued certificate. */
-  lifetime?: string | undefined;
-  /** The time at which the certificate becomes valid. */
-  notBeforeTime?: string | undefined;
-  /** The serial number encoded in lowercase hexadecimal. */
-  hexSerialNumber?: string | undefined;
-  /** The subject alternative name fields. */
+  /** Optional. The subject alternative name fields. */
   subjectAltName?: SubjectAltNames | undefined;
-}
-/** A group of fingerprints for the x509 certificate. */
-export interface CertificateFingerprint {
-  /** The SHA 256 hash, encoded in hexadecimal, of the DER x509 certificate. */
-  sha256Hash?: string | undefined;
 }
 export type PublicKeyFormatEnum = "KEY_FORMAT_UNSPECIFIED" | "PEM";
 /** A PublicKey describes a public key. */
@@ -507,83 +490,6 @@ export interface PublicKey {
   key?: string | undefined;
   /** Required. The format of the public key. */
   format?: PublicKeyFormatEnum | (string & {}) | undefined;
-}
-/** A CertificateDescription describes an X.509 certificate or CSR that has been issued, as an alternative to using ASN.1 / X.509. */
-export interface CertificateDescription {
-  /** Provides a means of identifiying certificates that contain a particular public key, per https://tools.ietf.org/html/rfc5280#section-4.2.1.2. */
-  subjectKeyId?: KeyId | undefined;
-  /** Describes some of the technical X.509 fields in a certificate. */
-  x509Description?: X509Parameters | undefined;
-  /** Describes a list of locations to obtain CRL information, i.e. the DistributionPoint.fullName described by https://tools.ietf.org/html/rfc5280#section-4.2.1.13 */
-  crlDistributionPoints?: StringList | undefined;
-  /** The hash of the pre-signed certificate, which will be signed by the CA. Corresponds to the TBS Certificate in https://tools.ietf.org/html/rfc5280#section-4.1.2. The field will always be populated. */
-  tbsCertificateDigest?: string | undefined;
-  /** Identifies the subject_key_id of the parent certificate, per https://tools.ietf.org/html/rfc5280#section-4.2.1.1 */
-  authorityKeyId?: KeyId | undefined;
-  /** Describes lists of issuer CA certificate URLs that appear in the "Authority Information Access" extension in the certificate. */
-  aiaIssuingCertificateUrls?: StringList | undefined;
-  /** Describes some of the values in a certificate that are related to the subject and lifetime. */
-  subjectDescription?: SubjectDescription | undefined;
-  /** The hash of the x.509 certificate. */
-  certFingerprint?: CertificateFingerprint | undefined;
-  /** The public key that corresponds to an issued certificate. */
-  publicKey?: PublicKey | undefined;
-}
-export type CertificateDescriptionList = Array<CertificateDescription>;
-export type KeyVersionSpecAlgorithmEnum =
-  | "SIGN_HASH_ALGORITHM_UNSPECIFIED"
-  | "RSA_PSS_2048_SHA256"
-  | "RSA_PSS_3072_SHA256"
-  | "RSA_PSS_4096_SHA256"
-  | "RSA_PKCS1_2048_SHA256"
-  | "RSA_PKCS1_3072_SHA256"
-  | "RSA_PKCS1_4096_SHA256"
-  | "EC_P256_SHA256"
-  | "EC_P384_SHA384";
-export type KeyVersionSpecProtectionLevelEnum =
-  | "PROTECTION_LEVEL_UNSPECIFIED"
-  | "SOFTWARE"
-  | "HSM"
-  | "EXTERNAL"
-  | "EXTERNAL_VPC";
-/** A Cloud KMS key configuration that a CertificateAuthority will use. */
-export interface KeyVersionSpec {
-  /** The resource name for an existing Cloud KMS CryptoKeyVersion in the format `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*\/cryptoKeyVersions/*`. This option enables full flexibility in the key's capabilities and properties. */
-  cloudKmsKeyVersion?: string | undefined;
-  /** The algorithm to use for creating a managed Cloud KMS key for a for a simplified experience. All managed keys will be have their ProtectionLevel as `HSM`. */
-  algorithm?: KeyVersionSpecAlgorithmEnum | (string & {}) | undefined;
-  /** Output only. The protection level of the CA's KMS key. */
-  protectionLevel?: KeyVersionSpecProtectionLevelEnum | (string & {}) | undefined;
-}
-export type CertificateAuthorityStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ENABLED"
-  | "DISABLED"
-  | "STAGED"
-  | "AWAITING_USER_ACTIVATION"
-  | "DELETED";
-/** URLs where a CertificateAuthority will publish content. */
-export interface AccessUrls {
-  /** The URLs where this CertificateAuthority's CRLs are published. This will only be set for CAs that have been activated. */
-  crlAccessUrls?: StringList | undefined;
-  /** The URL where this CertificateAuthority's CA certificate is published. This will only be set for CAs that have been activated. */
-  caCertificateAccessUrl?: string | undefined;
-}
-/** User-defined URLs for accessing content published by this CertificateAuthority. */
-export interface UserDefinedAccessUrls {
-  /** Optional. A list of URLs where the issuer CA certificate may be downloaded, which appears in the "Authority Information Access" extension in the certificate. If specified, the default Cloud Storage URLs will be omitted. */
-  aiaIssuingCertificateUrls?: StringList | undefined;
-  /** Optional. A list of URLs where to obtain CRL information, i.e. the DistributionPoint.fullName described by https://tools.ietf.org/html/rfc5280#section-4.2.1.13. If specified, the default Cloud Storage URLs will be omitted. */
-  crlAccessUrls?: StringList | undefined;
-}
-export type CertificateAuthorityTierEnum = "TIER_UNSPECIFIED" | "ENTERPRISE" | "DEVOPS";
-export type CertificateAuthorityTypeEnum = "TYPE_UNSPECIFIED" | "SELF_SIGNED" | "SUBORDINATE";
-/** These values are used to create the distinguished name and subject alternative name fields in an X.509 certificate. */
-export interface SubjectConfig {
-  /** Optional. Contains distinguished name fields such as the common name, location and organization. */
-  subject?: Subject | undefined;
-  /** Optional. The subject alternative name fields. */
-  subjectAltName?: SubjectAltNames | undefined;
 }
 /** A KeyId identifies a specific public key, usually by hashing the public key. */
 export interface CertificateConfigKeyId {
@@ -596,64 +502,163 @@ export interface CertificateConfig {
   subjectConfig?: SubjectConfig | undefined;
   /** Optional. The public key that corresponds to this config. This is, for example, used when issuing Certificates, but not when creating a self-signed CertificateAuthority or CertificateAuthority CSR. */
   publicKey?: PublicKey | undefined;
-  /** Required. Describes how some of the technical X.509 fields in a certificate should be populated. */
-  x509Config?: X509Parameters | undefined;
   /** Optional. When specified this provides a custom SKI to be used in the certificate. This should only be used to maintain a SKI of an existing CA originally created outside CA service, which was not generated using method (1) described in RFC 5280 section 4.2.1.2. */
   subjectKeyId?: CertificateConfigKeyId | undefined;
+  /** Required. Describes how some of the technical X.509 fields in a certificate should be populated. */
+  x509Config?: X509Parameters | undefined;
+}
+export type CertificateAuthorityStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ENABLED"
+  | "DISABLED"
+  | "STAGED"
+  | "AWAITING_USER_ACTIVATION"
+  | "DELETED";
+/** These values describe fields in an issued X.509 certificate such as the distinguished name, subject alternative names, serial number, and lifetime. */
+export interface SubjectDescription {
+  /** The subject alternative name fields. */
+  subjectAltName?: SubjectAltNames | undefined;
+  /** The time at which the certificate becomes valid. */
+  notBeforeTime?: string | undefined;
+  /** The serial number encoded in lowercase hexadecimal. */
+  hexSerialNumber?: string | undefined;
+  /** For convenience, the actual lifetime of an issued certificate. */
+  lifetime?: string | undefined;
+  /** The time after which the certificate is expired. Per RFC 5280, the validity period for a certificate is the period of time from not_before_time through not_after_time, inclusive. Corresponds to 'not_before_time' + 'lifetime' - 1 second. */
+  notAfterTime?: string | undefined;
+  /** Contains distinguished name fields such as the common name, location and / organization. */
+  subject?: Subject | undefined;
+}
+/** A group of fingerprints for the x509 certificate. */
+export interface CertificateFingerprint {
+  /** The SHA 256 hash, encoded in hexadecimal, of the DER x509 certificate. */
+  sha256Hash?: string | undefined;
+}
+/** A KeyId identifies a specific public key, usually by hashing the public key. */
+export interface KeyId {
+  /** Optional. The value of this KeyId encoded in lowercase hexadecimal. This is most likely the 160 bit SHA-1 hash of the public key. */
+  keyId?: string | undefined;
+}
+/** A CertificateDescription describes an X.509 certificate or CSR that has been issued, as an alternative to using ASN.1 / X.509. */
+export interface CertificateDescription {
+  /** Describes some of the values in a certificate that are related to the subject and lifetime. */
+  subjectDescription?: SubjectDescription | undefined;
+  /** Describes some of the technical X.509 fields in a certificate. */
+  x509Description?: X509Parameters | undefined;
+  /** The hash of the pre-signed certificate, which will be signed by the CA. Corresponds to the TBS Certificate in https://tools.ietf.org/html/rfc5280#section-4.1.2. The field will always be populated. */
+  tbsCertificateDigest?: string | undefined;
+  /** Describes a list of locations to obtain CRL information, i.e. the DistributionPoint.fullName described by https://tools.ietf.org/html/rfc5280#section-4.2.1.13 */
+  crlDistributionPoints?: StringList | undefined;
+  /** The public key that corresponds to an issued certificate. */
+  publicKey?: PublicKey | undefined;
+  /** The hash of the x.509 certificate. */
+  certFingerprint?: CertificateFingerprint | undefined;
+  /** Provides a means of identifiying certificates that contain a particular public key, per https://tools.ietf.org/html/rfc5280#section-4.2.1.2. */
+  subjectKeyId?: KeyId | undefined;
+  /** Describes lists of issuer CA certificate URLs that appear in the "Authority Information Access" extension in the certificate. */
+  aiaIssuingCertificateUrls?: StringList | undefined;
+  /** Identifies the subject_key_id of the parent certificate, per https://tools.ietf.org/html/rfc5280#section-4.2.1.1 */
+  authorityKeyId?: KeyId | undefined;
+}
+export type CertificateDescriptionList = Array<CertificateDescription>;
+export type KeyVersionSpecProtectionLevelEnum =
+  | "PROTECTION_LEVEL_UNSPECIFIED"
+  | "SOFTWARE"
+  | "HSM"
+  | "EXTERNAL"
+  | "EXTERNAL_VPC";
+export type KeyVersionSpecAlgorithmEnum =
+  | "SIGN_HASH_ALGORITHM_UNSPECIFIED"
+  | "RSA_PSS_2048_SHA256"
+  | "RSA_PSS_3072_SHA256"
+  | "RSA_PSS_4096_SHA256"
+  | "RSA_PKCS1_2048_SHA256"
+  | "RSA_PKCS1_3072_SHA256"
+  | "RSA_PKCS1_4096_SHA256"
+  | "EC_P256_SHA256"
+  | "EC_P384_SHA384";
+/** A Cloud KMS key configuration that a CertificateAuthority will use. */
+export interface KeyVersionSpec {
+  /** Output only. The protection level of the CA's KMS key. */
+  protectionLevel?: KeyVersionSpecProtectionLevelEnum | (string & {}) | undefined;
+  /** The resource name for an existing Cloud KMS CryptoKeyVersion in the format `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*\/cryptoKeyVersions/*`. This option enables full flexibility in the key's capabilities and properties. */
+  cloudKmsKeyVersion?: string | undefined;
+  /** The algorithm to use for creating a managed Cloud KMS key for a for a simplified experience. All managed keys will be have their ProtectionLevel as `HSM`. */
+  algorithm?: KeyVersionSpecAlgorithmEnum | (string & {}) | undefined;
+}
+/** User-defined URLs for accessing content published by this CertificateAuthority. */
+export interface UserDefinedAccessUrls {
+  /** Optional. A list of URLs where to obtain CRL information, i.e. the DistributionPoint.fullName described by https://tools.ietf.org/html/rfc5280#section-4.2.1.13. If specified, the default Cloud Storage URLs will be omitted. */
+  crlAccessUrls?: StringList | undefined;
+  /** Optional. A list of URLs where the issuer CA certificate may be downloaded, which appears in the "Authority Information Access" extension in the certificate. If specified, the default Cloud Storage URLs will be omitted. */
+  aiaIssuingCertificateUrls?: StringList | undefined;
+}
+export type CertificateAuthorityTierEnum = "TIER_UNSPECIFIED" | "ENTERPRISE" | "DEVOPS";
+/** URLs where a CertificateAuthority will publish content. */
+export interface AccessUrls {
+  /** The URLs where this CertificateAuthority's CRLs are published. This will only be set for CAs that have been activated. */
+  crlAccessUrls?: StringList | undefined;
+  /** The URL where this CertificateAuthority's CA certificate is published. This will only be set for CAs that have been activated. */
+  caCertificateAccessUrl?: string | undefined;
 }
 /** A CertificateAuthority represents an individual Certificate Authority. A CertificateAuthority can be used to create Certificates. */
 export interface CertificateAuthority {
-  /** Output only. The time at which this CertificateAuthority will be permanently purged, if it is in the DELETED state. */
-  expireTime?: string | undefined;
-  /** Output only. A structured description of this CertificateAuthority's CA certificate and its issuers. Ordered as self-to-root. */
-  caCertificateDescriptions?: CertificateDescriptionList | undefined;
-  /** Required. Immutable. Used when issuing certificates for this CertificateAuthority. If this CertificateAuthority is a self-signed CertificateAuthority, this key is also used to sign the self-signed CA certificate. Otherwise, it is used to sign a CSR. */
-  keySpec?: KeyVersionSpec | undefined;
-  /** Output only. The State for this CertificateAuthority. */
-  state?: CertificateAuthorityStateEnum | (string & {}) | undefined;
-  /** Output only. URLs for accessing content published by this CA, such as the CA certificate and CRLs. */
-  accessUrls?: AccessUrls | undefined;
-  /** Optional. User-defined URLs for CA certificate and CRLs. The service does not publish content to these URLs. It is up to the user to mirror content to these URLs. */
-  userDefinedAccessUrls?: UserDefinedAccessUrls | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Output only. The CaPool.Tier of the CaPool that includes this CertificateAuthority. */
-  tier?: CertificateAuthorityTierEnum | (string & {}) | undefined;
-  /** Output only. The time at which this CertificateAuthority was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Required. Immutable. The Type of this CertificateAuthority. */
-  type?: CertificateAuthorityTypeEnum | (string & {}) | undefined;
-  /** Output only. The time at which this CertificateAuthority was created. */
-  createTime?: string | undefined;
-  /** Required. Immutable. The config used to create a self-signed X.509 certificate or CSR. */
-  config?: CertificateConfig | undefined;
   /** Output only. This CertificateAuthority's certificate chain, including the current CertificateAuthority's certificate. Ordered such that the root issuer is the final element (consistent with RFC 5246). For a self-signed CA, this will only list the current CertificateAuthority's certificate. */
   pemCaCertificates?: StringList | undefined;
-  /** Output only. The time at which this CertificateAuthority was soft deleted, if it is in the DELETED state. */
-  deleteTime?: string | undefined;
-  /** Immutable. The name of a Cloud Storage bucket where this CertificateAuthority will publish content, such as the CA certificate and CRLs. This must be a bucket name, without any prefixes (such as `gs://`) or suffixes (such as `.googleapis.com`). For example, to use a bucket named `my-bucket`, you would simply specify `my-bucket`. If not specified, a managed bucket will be created. */
-  gcsBucket?: string | undefined;
-  /** Required. Immutable. The desired lifetime of the CA certificate. Used to create the "not_before_time" and "not_after_time" fields inside an X.509 certificate. */
-  lifetime?: string | undefined;
   /** Optional. Labels with user-defined metadata. */
   labels?: StringMap | undefined;
-  /** Identifier. The resource name for this CertificateAuthority in the format `projects/*\/locations/*\/caPools/*\/certificateAuthorities/*`. */
-  name?: string | undefined;
+  /** Output only. The time at which this CertificateAuthority was soft deleted, if it is in the DELETED state. */
+  deleteTime?: string | undefined;
+  /** Required. Immutable. The Type of this CertificateAuthority. */
+  type?: CertificateAuthorityTypeEnum | (string & {}) | undefined;
+  /** Output only. The time at which this CertificateAuthority was last updated. */
+  updateTime?: string | undefined;
+  /** Required. Immutable. The config used to create a self-signed X.509 certificate or CSR. */
+  config?: CertificateConfig | undefined;
+  /** Immutable. The name of a Cloud Storage bucket where this CertificateAuthority will publish content, such as the CA certificate and CRLs. This must be a bucket name, without any prefixes (such as `gs://`) or suffixes (such as `.googleapis.com`). For example, to use a bucket named `my-bucket`, you would simply specify `my-bucket`. If not specified, a managed bucket will be created. */
+  gcsBucket?: string | undefined;
+  /** Output only. The State for this CertificateAuthority. */
+  state?: CertificateAuthorityStateEnum | (string & {}) | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
   /** Optional. If this is a subordinate CertificateAuthority, this field will be set with the subordinate configuration, which describes its issuers. This may be updated, but this CertificateAuthority must continue to validate. */
   subordinateConfig?: SubordinateConfig | undefined;
+  /** Output only. A structured description of this CertificateAuthority's CA certificate and its issuers. Ordered as self-to-root. */
+  caCertificateDescriptions?: CertificateDescriptionList | undefined;
+  /** Required. Immutable. The desired lifetime of the CA certificate. Used to create the "not_before_time" and "not_after_time" fields inside an X.509 certificate. */
+  lifetime?: string | undefined;
+  /** Required. Immutable. Used when issuing certificates for this CertificateAuthority. If this CertificateAuthority is a self-signed CertificateAuthority, this key is also used to sign the self-signed CA certificate. Otherwise, it is used to sign a CSR. */
+  keySpec?: KeyVersionSpec | undefined;
+  /** Optional. User-defined URLs for CA certificate and CRLs. The service does not publish content to these URLs. It is up to the user to mirror content to these URLs. */
+  userDefinedAccessUrls?: UserDefinedAccessUrls | undefined;
+  /** Identifier. The resource name for this CertificateAuthority in the format `projects/*\/locations/*\/caPools/*\/certificateAuthorities/*`. */
+  name?: string | undefined;
+  /** Output only. The time at which this CertificateAuthority will be permanently purged, if it is in the DELETED state. */
+  expireTime?: string | undefined;
+  /** Output only. The CaPool.Tier of the CaPool that includes this CertificateAuthority. */
+  tier?: CertificateAuthorityTierEnum | (string & {}) | undefined;
+  /** Output only. URLs for accessing content published by this CA, such as the CA certificate and CRLs. */
+  accessUrls?: AccessUrls | undefined;
+  /** Output only. The time at which this CertificateAuthority was created. */
+  createTime?: string | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
 }
 export interface CreateProjectsLocationsCaPoolsCertificateAuthoritiesRequest extends CertificateAuthority {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}` */
   certificateAuthorityId?: string | undefined;
   /** Required. The resource name of the CaPool associated with the CertificateAuthorities, in the format `projects/*\/locations/*\/caPools/*`. */
   parent: string;
-  /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
+export type CertificateSubjectModeEnum =
+  | "SUBJECT_REQUEST_MODE_UNSPECIFIED"
+  | "DEFAULT"
+  | "RDN_SEQUENCE"
+  | "REFLECTED_SPIFFE";
 export type RevocationDetailsRevocationStateEnum =
   | "REVOCATION_REASON_UNSPECIFIED"
   | "KEY_COMPROMISE"
@@ -671,120 +676,115 @@ export interface RevocationDetails {
   /** Indicates why a Certificate was revoked. */
   revocationState?: RevocationDetailsRevocationStateEnum | (string & {}) | undefined;
 }
-export type CertificateSubjectModeEnum =
-  | "SUBJECT_REQUEST_MODE_UNSPECIFIED"
-  | "DEFAULT"
-  | "RDN_SEQUENCE"
-  | "REFLECTED_SPIFFE";
 /** A Certificate corresponds to a signed X.509 certificate issued by a CertificateAuthority. */
 export interface Certificate {
-  /** Immutable. A description of the certificate and key that does not require X.509 or ASN.1. */
-  config?: CertificateConfig | undefined;
-  /** Output only. The pem-encoded, signed X.509 certificate. */
-  pemCertificate?: string | undefined;
-  /** Required. Immutable. The desired lifetime of a certificate. Used to create the "not_before_time" and "not_after_time" fields inside an X.509 certificate. Note that the lifetime may be truncated if it would extend past the life of any certificate authority in the issuing chain. */
-  lifetime?: string | undefined;
-  /** Optional. Labels with user-defined metadata. */
-  labels?: StringMap | undefined;
-  /** Output only. Details regarding the revocation of this Certificate. This Certificate is considered revoked if and only if this field is present. */
-  revocationDetails?: RevocationDetails | undefined;
   /** Output only. The resource name of the issuing CertificateAuthority in the format `projects/*\/locations/*\/caPools/*\/certificateAuthorities/*`. */
   issuerCertificateAuthority?: string | undefined;
-  /** Immutable. A pem-encoded X.509 certificate signing request (CSR). */
-  pemCsr?: string | undefined;
-  /** Output only. A structured description of the issued X.509 certificate. */
-  certificateDescription?: CertificateDescription | undefined;
   /** Output only. The time at which this Certificate was updated. */
   updateTime?: string | undefined;
-  /** Identifier. The resource name for this Certificate in the format `projects/*\/locations/*\/caPools/*\/certificates/*`. */
-  name?: string | undefined;
-  /** Output only. The time at which this Certificate was created. */
-  createTime?: string | undefined;
-  /** Optional. The requested not_before_time of this Certificate. This field may only be set if the CaPool.IssuancePolicy.allow_requester_specified_not_before_time field is set to true for the issuing CaPool. If this field is specified, the certificate will be issued with this 'not_before_time'. If this is not specified, the 'not_before_time' will be set to the issuance time or issuance time minus backdate_duration depending on the CaPool configuration. */
-  requestedNotBeforeTime?: string | undefined;
-  /** Immutable. The resource name for a CertificateTemplate used to issue this certificate, in the format `projects/*\/locations/*\/certificateTemplates/*`. If this is specified, the caller must have the necessary permission to use this template. If this is omitted, no template will be used. This template must be in the same location as the Certificate. */
-  certificateTemplate?: string | undefined;
-  /** Output only. The chain that may be used to verify the X.509 certificate. Expected to be in issuer-to-root order according to RFC 5246. */
-  pemCertificateChain?: StringList | undefined;
   /** Immutable. Specifies how the Certificate's identity fields are to be decided. If this is omitted, the `DEFAULT` subject mode will be used. */
   subjectMode?: CertificateSubjectModeEnum | (string & {}) | undefined;
+  /** Output only. The chain that may be used to verify the X.509 certificate. Expected to be in issuer-to-root order according to RFC 5246. */
+  pemCertificateChain?: StringList | undefined;
+  /** Immutable. The resource name for a CertificateTemplate used to issue this certificate, in the format `projects/*\/locations/*\/certificateTemplates/*`. If this is specified, the caller must have the necessary permission to use this template. If this is omitted, no template will be used. This template must be in the same location as the Certificate. */
+  certificateTemplate?: string | undefined;
+  /** Immutable. A pem-encoded X.509 certificate signing request (CSR). */
+  pemCsr?: string | undefined;
+  /** Output only. The time at which this Certificate was created. */
+  createTime?: string | undefined;
+  /** Immutable. A description of the certificate and key that does not require X.509 or ASN.1. */
+  config?: CertificateConfig | undefined;
+  /** Output only. A structured description of the issued X.509 certificate. */
+  certificateDescription?: CertificateDescription | undefined;
+  /** Optional. Labels with user-defined metadata. */
+  labels?: StringMap | undefined;
+  /** Required. Immutable. The desired lifetime of a certificate. Used to create the "not_before_time" and "not_after_time" fields inside an X.509 certificate. Note that the lifetime may be truncated if it would extend past the life of any certificate authority in the issuing chain. */
+  lifetime?: string | undefined;
+  /** Output only. Details regarding the revocation of this Certificate. This Certificate is considered revoked if and only if this field is present. */
+  revocationDetails?: RevocationDetails | undefined;
+  /** Optional. The requested not_before_time of this Certificate. This field may only be set if the CaPool.IssuancePolicy.allow_requester_specified_not_before_time field is set to true for the issuing CaPool. If this field is specified, the certificate will be issued with this 'not_before_time'. If this is not specified, the 'not_before_time' will be set to the issuance time or issuance time minus backdate_duration depending on the CaPool configuration. */
+  requestedNotBeforeTime?: string | undefined;
+  /** Output only. The pem-encoded, signed X.509 certificate. */
+  pemCertificate?: string | undefined;
+  /** Identifier. The resource name for this Certificate in the format `projects/*\/locations/*\/caPools/*\/certificates/*`. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsCaPoolsCertificatesRequest extends Certificate {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. The resource ID of the CertificateAuthority that should issue the certificate. This optional field will ignore the load-balancing scheme of the Pool and directly issue the certificate from the CA with the specified ID, contained in the same CaPool referenced by `parent`. Per-CA quota rules apply. If left empty, a CertificateAuthority will be chosen from the CaPool by the service. For example, to issue a Certificate from a Certificate Authority with resource name "projects/my-project/locations/us-central1/caPools/my-pool/certificateAuthorities/my-ca", you can set the parent to "projects/my-project/locations/us-central1/caPools/my-pool" and the issuing_certificate_authority_id to "my-ca". */
   issuingCertificateAuthorityId?: string | undefined;
+  /** Optional. If this is true, no Certificate resource will be persisted regardless of the CaPool's tier, and the returned Certificate will not contain the pem_certificate field. */
+  validateOnly?: boolean | undefined;
   /** Optional. It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`. This field is required when using a CertificateAuthority in the Enterprise CertificateAuthority.tier, but is optional and its value is ignored otherwise. */
   certificateId?: string | undefined;
   /** Required. The resource name of the CaPool associated with the Certificate, in the format `projects/*\/locations/*\/caPools/*`. */
   parent: string;
   /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. If this is true, no Certificate resource will be persisted regardless of the CaPool's tier, and the returned Certificate will not contain the pem_certificate field. */
-  validateOnly?: boolean | undefined;
 }
 /** A CertificateTemplate refers to a managed template for certificate issuance. */
 export interface CertificateTemplate {
-  /** Optional. A human-readable description of scenarios this template is intended for. */
-  description?: string | undefined;
+  /** Optional. Describes constraints on identities that may be appear in Certificates issued using this template. If this is omitted, then this template will not add restrictions on a certificate's identity. */
+  identityConstraints?: CertificateIdentityConstraints | undefined;
   /** Optional. Describes the set of X.509 extensions that may appear in a Certificate issued using this CertificateTemplate. If a certificate request sets extensions that don't appear in the passthrough_extensions, those extensions will be dropped. If the issuing CaPool's IssuancePolicy defines baseline_values that don't appear here, the certificate issuance request will fail. If this is omitted, then this template will not add restrictions on a certificate's X.509 extensions. These constraints do not apply to X.509 extensions set in this CertificateTemplate's predefined_values. */
   passthroughExtensions?: CertificateExtensionConstraints | undefined;
-  /** Identifier. The resource name for this CertificateTemplate in the format `projects/*\/locations/*\/certificateTemplates/*`. */
-  name?: string | undefined;
-  /** Optional. A set of X.509 values that will be applied to all issued certificates that use this template. If the certificate request includes conflicting values for the same properties, they will be overwritten by the values defined here. If the issuing CaPool's IssuancePolicy defines conflicting baseline_values for the same properties, the certificate issuance request will fail. */
-  predefinedValues?: X509Parameters | undefined;
   /** Output only. The time at which this CertificateTemplate was created. */
   createTime?: string | undefined;
   /** Output only. The time at which this CertificateTemplate was updated. */
   updateTime?: string | undefined;
-  /** Optional. Labels with user-defined metadata. */
-  labels?: StringMap | undefined;
-  /** Optional. Describes constraints on identities that may be appear in Certificates issued using this template. If this is omitted, then this template will not add restrictions on a certificate's identity. */
-  identityConstraints?: CertificateIdentityConstraints | undefined;
+  /** Identifier. The resource name for this CertificateTemplate in the format `projects/*\/locations/*\/certificateTemplates/*`. */
+  name?: string | undefined;
   /** Optional. The maximum lifetime allowed for issued Certificates that use this template. If the issuing CaPool resource's IssuancePolicy specifies a maximum_lifetime the minimum of the two durations will be the maximum lifetime for issued Certificates. Note that if the issuing CertificateAuthority expires before a Certificate's requested maximum_lifetime, the effective lifetime will be explicitly truncated to match it. */
   maximumLifetime?: string | undefined;
+  /** Optional. Labels with user-defined metadata. */
+  labels?: StringMap | undefined;
+  /** Optional. A set of X.509 values that will be applied to all issued certificates that use this template. If the certificate request includes conflicting values for the same properties, they will be overwritten by the values defined here. If the issuing CaPool's IssuancePolicy defines conflicting baseline_values for the same properties, the certificate issuance request will fail. */
+  predefinedValues?: X509Parameters | undefined;
+  /** Optional. A human-readable description of scenarios this template is intended for. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsCertificateTemplatesRequest extends CertificateTemplate {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The resource name of the location associated with the CertificateTemplate, in the format `projects/*\/locations/*`. */
+  parent: string;
   /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}` */
   certificateTemplateId?: string | undefined;
-  /** Required. The resource name of the location associated with the CertificateTemplate, in the format `projects/*\/locations/*`. */
-  parent: string;
 }
 export interface DeleteProjectsLocationsCaPoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. This field allows this pool to be deleted even if it's being depended on by another resource. However, doing so may result in unintended and unrecoverable effects on any dependent resources since the pool will no longer be able to issue certificates. */
-  ignoreDependentResources?: boolean | undefined;
-  /** Required. The resource name for this CaPool in the format `projects/*\/locations/*\/caPools/*`. */
-  name: string;
   /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The resource name for this CaPool in the format `projects/*\/locations/*\/caPools/*`. */
+  name: string;
+  /** Optional. This field allows this pool to be deleted even if it's being depended on by another resource. However, doing so may result in unintended and unrecoverable effects on any dependent resources since the pool will no longer be able to issue certificates. */
+  ignoreDependentResources?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsCaPoolsCertificateAuthoritiesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. This field allows the CA to be deleted even if the CA has active certs. Active certs include both unrevoked and unexpired certs. */
   ignoreActiveCertificates?: boolean | undefined;
-  /** Required. The resource name for this CertificateAuthority in the format `projects/*\/locations/*\/caPools/*\/certificateAuthorities/*`. */
-  name: string;
   /** Optional. This field allows this CA to be deleted even if it's being depended on by another resource. However, doing so may result in unintended and unrecoverable effects on any dependent resources since the CA will no longer be able to issue certificates. */
   ignoreDependentResources?: boolean | undefined;
   /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Optional. If this flag is set, the Certificate Authority will be deleted as soon as possible without a 30-day grace period where undeletion would have been allowed. If you proceed, there will be no way to recover this CA. */
   skipGracePeriod?: boolean | undefined;
+  /** Required. The resource name for this CertificateAuthority in the format `projects/*\/locations/*\/caPools/*\/certificateAuthorities/*`. */
+  name: string;
 }
 export interface DeleteProjectsLocationsCertificateTemplatesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The resource name for this CertificateTemplate in the format `projects/*\/locations/*\/certificateTemplates/*`. */
   name: string;
+  /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -794,10 +794,10 @@ export interface DeleteProjectsLocationsOperationsRequest {
 }
 /** Request message for CertificateAuthorityService.DisableCertificateAuthority. */
 export interface DisableCertificateAuthorityRequest {
-  /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. This field allows this CA to be disabled even if it's being depended on by another resource. However, doing so may result in unintended and unrecoverable effects on any dependent resources since the CA will no longer be able to issue certificates. */
   ignoreDependentResources?: boolean | undefined;
+  /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DisableProjectsLocationsCaPoolsCertificateAuthoritiesRequest extends DisableCertificateAuthorityRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -853,6 +853,16 @@ export interface GetIamPolicyProjectsLocationsCaPoolsRequest {
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
 }
+/** Associates `members`, or principals, with a `role`. */
+export interface Binding {
+  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
+  members?: StringList | undefined;
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
+}
+export type BindingList = Array<Binding>;
 export type AuditLogConfigLogTypeEnum =
   | "LOG_TYPE_UNSPECIFIED"
   | "ADMIN_READ"
@@ -874,26 +884,16 @@ export interface AuditConfig {
   auditLogConfigs?: AuditLogConfigList | undefined;
 }
 export type AuditConfigList = Array<AuditConfig>;
-/** Associates `members`, or principals, with a `role`. */
-export interface Binding {
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
-  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
-  members?: StringList | undefined;
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
-}
-export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** Specifies cloud audit logging configuration for this policy. */
-  auditConfigs?: AuditConfigList | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
+  /** Specifies cloud audit logging configuration for this policy. */
+  auditConfigs?: AuditConfigList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevocationListsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -919,16 +919,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
 }
 export interface GetProjectsLocationsCaPoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -961,34 +961,34 @@ export type RevokedCertificateRevocationReasonEnum =
   | "ATTRIBUTE_AUTHORITY_COMPROMISE";
 /** Describes a revoked Certificate. */
 export interface RevokedCertificate {
+  /** The resource name for the Certificate in the format `projects/*\/locations/*\/caPools/*\/certificates/*`. */
+  certificate?: string | undefined;
   /** The reason the Certificate was revoked. */
   revocationReason?: RevokedCertificateRevocationReasonEnum | (string & {}) | undefined;
   /** The serial number of the Certificate. */
   hexSerialNumber?: string | undefined;
-  /** The resource name for the Certificate in the format `projects/*\/locations/*\/caPools/*\/certificates/*`. */
-  certificate?: string | undefined;
 }
 export type RevokedCertificateList = Array<RevokedCertificate>;
 /** A CertificateRevocationList corresponds to a signed X.509 certificate Revocation List (CRL). A CRL contains the serial numbers of certificates that should no longer be trusted. */
 export interface CertificateRevocationList {
-  /** Output only. The State for this CertificateRevocationList. */
-  state?: CertificateRevocationListStateEnum | (string & {}) | undefined;
-  /** Output only. The time at which this CertificateRevocationList was updated. */
-  updateTime?: string | undefined;
-  /** Output only. The time at which this CertificateRevocationList was created. */
-  createTime?: string | undefined;
-  /** Output only. The revoked serial numbers that appear in pem_crl. */
-  revokedCertificates?: RevokedCertificateList | undefined;
-  /** Output only. The revision ID of this CertificateRevocationList. A new revision is committed whenever a new CRL is published. The format is an 8-character hexadecimal string. */
-  revisionId?: string | undefined;
   /** Output only. The PEM-encoded X.509 CRL. */
   pemCrl?: string | undefined;
   /** Optional. Labels with user-defined metadata. */
   labels?: StringMap | undefined;
-  /** Output only. The location where 'pem_crl' can be accessed. */
-  accessUrl?: string | undefined;
   /** Identifier. The resource name for this CertificateRevocationList in the format `projects/*\/locations/*\/caPools/*certificateAuthorities/*\/ certificateRevocationLists/*`. */
   name?: string | undefined;
+  /** Output only. The State for this CertificateRevocationList. */
+  state?: CertificateRevocationListStateEnum | (string & {}) | undefined;
+  /** Output only. The time at which this CertificateRevocationList was created. */
+  createTime?: string | undefined;
+  /** Output only. The revision ID of this CertificateRevocationList. A new revision is committed whenever a new CRL is published. The format is an 8-character hexadecimal string. */
+  revisionId?: string | undefined;
+  /** Output only. The time at which this CertificateRevocationList was updated. */
+  updateTime?: string | undefined;
+  /** Output only. The location where 'pem_crl' can be accessed. */
+  accessUrl?: string | undefined;
+  /** Output only. The revoked serial numbers that appear in pem_crl. */
+  revokedCertificates?: RevokedCertificateList | undefined;
   /** Output only. The CRL sequence number that appears in pem_crl. */
   sequenceNumber?: string | undefined;
 }
@@ -1015,14 +1015,14 @@ export interface ListProjectsLocationsRequest {
   fields?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -1037,36 +1037,36 @@ export interface ListProjectsLocationsCaPoolsRequest {
   fields?: string | undefined;
   /** Optional. Limit on the number of CaPools to include in the response. Further CaPools can subsequently be obtained by including the ListCaPoolsResponse.next_page_token in a subsequent request. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. Only include resources that match the filter in the response. */
+  filter?: string | undefined;
   /** Optional. Pagination token, returned earlier via ListCaPoolsResponse.next_page_token. */
   pageToken?: string | undefined;
   /** Optional. Specify how the results should be sorted. */
   orderBy?: string | undefined;
   /** Required. The resource name of the location associated with the CaPools, in the format `projects/*\/locations/*`. */
   parent: string;
-  /** Optional. Only include resources that match the filter in the response. */
-  filter?: string | undefined;
 }
 export type CaPoolList = Array<CaPool>;
 /** Response message for CertificateAuthorityService.ListCaPools. */
 export interface ListCaPoolsResponse {
+  /** A list of locations (e.g. "us-west1") that could not be reached. */
+  unreachable?: StringList | undefined;
   /** A token to retrieve next page of results. Pass this value in ListCertificateAuthoritiesRequest.page_token to retrieve the next page of results. */
   nextPageToken?: string | undefined;
   /** The list of CaPools. */
   caPools?: CaPoolList | undefined;
-  /** A list of locations (e.g. "us-west1") that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsCaPoolsCertificateAuthoritiesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. Pagination token, returned earlier via ListCertificateAuthoritiesResponse.next_page_token. */
   pageToken?: string | undefined;
+  /** Optional. Specify how the results should be sorted. */
+  orderBy?: string | undefined;
   /** Required. The resource name of the CaPool associated with the CertificateAuthorities, in the format `projects/*\/locations/*\/caPools/*`. */
   parent: string;
   /** Optional. Only include resources that match the filter in the response. */
   filter?: string | undefined;
-  /** Optional. Specify how the results should be sorted. */
-  orderBy?: string | undefined;
   /** Optional. Limit on the number of CertificateAuthorities to include in the response. Further CertificateAuthorities can subsequently be obtained by including the ListCertificateAuthoritiesResponse.next_page_token in a subsequent request. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
 }
@@ -1083,8 +1083,6 @@ export interface ListCertificateAuthoritiesResponse {
 export interface ListProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevocationListsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Limit on the number of CertificateRevocationLists to include in the response. Further CertificateRevocationLists can subsequently be obtained by including the ListCertificateRevocationListsResponse.next_page_token in a subsequent request. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. Specify how the results should be sorted. */
   orderBy?: string | undefined;
   /** Required. The resource name of the location associated with the CertificateRevocationLists, in the format `projects/*\/locations/*\/caPools/*\/certificateAuthorities/*`. */
@@ -1093,6 +1091,8 @@ export interface ListProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRe
   pageToken?: string | undefined;
   /** Optional. Only include resources that match the filter in the response. */
   filter?: string | undefined;
+  /** Optional. Limit on the number of CertificateRevocationLists to include in the response. Further CertificateRevocationLists can subsequently be obtained by including the ListCertificateRevocationListsResponse.next_page_token in a subsequent request. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 export type CertificateRevocationListList = Array<CertificateRevocationList>;
 /** Response message for CertificateAuthorityService.ListCertificateRevocationLists. */
@@ -1107,16 +1107,16 @@ export interface ListCertificateRevocationListsResponse {
 export interface ListProjectsLocationsCaPoolsCertificatesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Pagination token, returned earlier via ListCertificatesResponse.next_page_token. */
-  pageToken?: string | undefined;
-  /** Optional. Only include resources that match the filter in the response. For details on supported filters and syntax, see [Certificates Filtering documentation](https://cloud.google.com/certificate-authority-service/docs/sorting-filtering-certificates#filtering_support). */
-  filter?: string | undefined;
-  /** Optional. Limit on the number of Certificates to include in the response. Further Certificates can subsequently be obtained by including the ListCertificatesResponse.next_page_token in a subsequent request. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. Specify how the results should be sorted. For details on supported fields and syntax, see [Certificates Sorting documentation](https://cloud.google.com/certificate-authority-service/docs/sorting-filtering-certificates#sorting_support). */
-  orderBy?: string | undefined;
   /** Required. The resource name of the parent associated with the Certificates, in the format `projects/*\/locations/*\/caPools/*`. The parent resource name can be in one of two forms: 1. **Specific CA Pool:** To list certificates within a single CA Pool: `projects/*\/locations/*\/caPools/*` 2. **All CA Pools in a Location:** To list certificates across *all* CA Pools in a given project and location, use the wildcard character (`-`) in place of the CA Pool ID. Example: `projects/*\/locations/*\/caPools/-` */
   parent: string;
+  /** Optional. Specify how the results should be sorted. For details on supported fields and syntax, see [Certificates Sorting documentation](https://cloud.google.com/certificate-authority-service/docs/sorting-filtering-certificates#sorting_support). */
+  orderBy?: string | undefined;
+  /** Optional. Only include resources that match the filter in the response. For details on supported filters and syntax, see [Certificates Filtering documentation](https://cloud.google.com/certificate-authority-service/docs/sorting-filtering-certificates#filtering_support). */
+  filter?: string | undefined;
+  /** Optional. Pagination token, returned earlier via ListCertificatesResponse.next_page_token. */
+  pageToken?: string | undefined;
+  /** Optional. Limit on the number of Certificates to include in the response. Further Certificates can subsequently be obtained by including the ListCertificatesResponse.next_page_token in a subsequent request. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 export type CertificateList = Array<Certificate>;
 /** Response message for CertificateAuthorityService.ListCertificates. */
@@ -1131,60 +1131,60 @@ export interface ListCertificatesResponse {
 export interface ListProjectsLocationsCertificateTemplatesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Specify how the results should be sorted. */
-  orderBy?: string | undefined;
   /** Optional. Only include resources that match the filter in the response. */
   filter?: string | undefined;
-  /** Required. The resource name of the location associated with the CertificateTemplates, in the format `projects/*\/locations/*`. */
-  parent: string;
+  /** Optional. Specify how the results should be sorted. */
+  orderBy?: string | undefined;
   /** Optional. Pagination token, returned earlier via ListCertificateTemplatesResponse.next_page_token. */
   pageToken?: string | undefined;
+  /** Required. The resource name of the location associated with the CertificateTemplates, in the format `projects/*\/locations/*`. */
+  parent: string;
   /** Optional. Limit on the number of CertificateTemplates to include in the response. Further CertificateTemplates can subsequently be obtained by including the ListCertificateTemplatesResponse.next_page_token in a subsequent request. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
 }
 export type CertificateTemplateList = Array<CertificateTemplate>;
 /** Response message for CertificateAuthorityService.ListCertificateTemplates. */
 export interface ListCertificateTemplatesResponse {
-  /** A token to retrieve next page of results. Pass this value in ListCertificateTemplatesRequest.page_token to retrieve the next page of results. */
-  nextPageToken?: string | undefined;
   /** The list of CertificateTemplates. */
   certificateTemplates?: CertificateTemplateList | undefined;
   /** A list of locations (e.g. "us-west1") that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token to retrieve next page of results. Pass this value in ListCertificateTemplatesRequest.page_token to retrieve the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
 }
 export interface PatchProjectsLocationsCaPoolsRequest extends Omit<CaPool, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. A list of fields to be updated in this request. */
-  updateMask?: string | undefined;
-  /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Identifier. The resource name for this CaPool in the format `projects/*\/locations/*\/caPools/*`. */
   name: string;
+  /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Required. A list of fields to be updated in this request. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsCaPoolsCertificateAuthoritiesRequest extends Omit<
   CertificateAuthority,
@@ -1205,12 +1205,12 @@ export interface PatchProjectsLocationsCaPoolsCertificateAuthoritiesCertificateR
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Identifier. The resource name for this CertificateRevocationList in the format `projects/*\/locations/*\/caPools/*certificateAuthorities/*\/ certificateRevocationLists/*`. */
+  name: string;
   /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. A list of fields to be updated in this request. */
   updateMask?: string | undefined;
-  /** Identifier. The resource name for this CertificateRevocationList in the format `projects/*\/locations/*\/caPools/*certificateAuthorities/*\/ certificateRevocationLists/*`. */
-  name: string;
 }
 export interface PatchProjectsLocationsCaPoolsCertificatesRequest extends Omit<
   Certificate,
@@ -1220,10 +1220,10 @@ export interface PatchProjectsLocationsCaPoolsCertificatesRequest extends Omit<
   fields?: string | undefined;
   /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. A list of fields to be updated in this request. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name for this Certificate in the format `projects/*\/locations/*\/caPools/*\/certificates/*`. */
   name: string;
+  /** Required. A list of fields to be updated in this request. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsCertificateTemplatesRequest extends Omit<
   CertificateTemplate,
@@ -1231,10 +1231,10 @@ export interface PatchProjectsLocationsCertificateTemplatesRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. The resource name for this CertificateTemplate in the format `projects/*\/locations/*\/certificateTemplates/*`. */
-  name: string;
   /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Identifier. The resource name for this CertificateTemplate in the format `projects/*\/locations/*\/certificateTemplates/*`. */
+  name: string;
   /** Required. A list of fields to be updated in this request. */
   updateMask?: string | undefined;
 }
@@ -1250,10 +1250,10 @@ export type RevokeCertificateRequestReasonEnum =
   | "ATTRIBUTE_AUTHORITY_COMPROMISE";
 /** Request message for CertificateAuthorityService.RevokeCertificate. */
 export interface RevokeCertificateRequest {
-  /** Required. The RevocationReason for revoking this certificate. */
-  reason?: RevokeCertificateRequestReasonEnum | (string & {}) | undefined;
   /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The RevocationReason for revoking this certificate. */
+  reason?: RevokeCertificateRequestReasonEnum | (string & {}) | undefined;
 }
 export interface RevokeProjectsLocationsCaPoolsCertificatesRequest extends RevokeCertificateRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2362,9 +2362,9 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          ignoreDependentResources: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          ignoreDependentResources: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2382,10 +2382,10 @@ function __c1(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           ignoreActiveCertificates: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           ignoreDependentResources: S.optional(S.Boolean.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           skipGracePeriod: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2402,8 +2402,8 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2436,8 +2436,8 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String),
           ignoreDependentResources: S.optional(S.Boolean),
+          requestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DisableCertificateAuthorityRequest" });
     case 1:
@@ -2568,38 +2568,38 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          logType: S.optional(S.String),
-          exemptedMembers: S.optional(__S(560, __c35, 0)),
+          members: S.optional(__S(560, __c35, 0)),
+          condition: S.optional(__S(880, __c55, 0)),
+          role: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AuditLogConfig" });
+      ).annotate({ identifier: "Binding" });
     case 1:
       return S.Array(__S(160, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          service: S.optional(S.String),
-          auditLogConfigs: S.optional(__S(161, __c10, 1)),
+          logType: S.optional(S.String),
+          exemptedMembers: S.optional(__S(560, __c35, 0)),
         }),
-      ).annotate({ identifier: "AuditConfig" });
+      ).annotate({ identifier: "AuditLogConfig" });
     case 3:
       return S.Array(__S(162, __c10, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          role: S.optional(S.String),
-          members: S.optional(__S(560, __c35, 0)),
-          condition: S.optional(__S(880, __c55, 0)),
+          service: S.optional(S.String),
+          auditLogConfigs: S.optional(__S(163, __c10, 3)),
         }),
-      ).annotate({ identifier: "Binding" });
+      ).annotate({ identifier: "AuditConfig" });
     case 5:
       return S.Array(__S(164, __c10, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          auditConfigs: S.optional(__S(163, __c10, 3)),
-          bindings: S.optional(__S(165, __c10, 5)),
+          bindings: S.optional(__S(161, __c10, 1)),
           version: S.optional(S.Number),
           etag: S.optional(S.String),
+          auditConfigs: S.optional(__S(165, __c10, 5)),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -2665,11 +2665,11 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locationId: S.optional(S.String),
-          name: S.optional(S.String),
-          labels: S.optional(__S(848, __c53, 0)),
-          metadata: S.optional(__S(576, __c36, 0)),
           displayName: S.optional(S.String),
+          locationId: S.optional(S.String),
+          metadata: S.optional(__S(576, __c36, 0)),
+          labels: S.optional(__S(848, __c53, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -2733,9 +2733,9 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          certificate: S.optional(S.String),
           revocationReason: S.optional(S.String),
           hexSerialNumber: S.optional(S.String),
-          certificate: S.optional(S.String),
         }),
       ).annotate({ identifier: "RevokedCertificate" });
     case 1:
@@ -2743,15 +2743,15 @@ function __c18(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          revokedCertificates: S.optional(__S(289, __c18, 1)),
-          revisionId: S.optional(S.String),
           pemCrl: S.optional(S.String),
           labels: S.optional(__S(848, __c53, 0)),
-          accessUrl: S.optional(S.String),
           name: S.optional(S.String),
+          state: S.optional(S.String),
+          createTime: S.optional(S.String),
+          revisionId: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          accessUrl: S.optional(S.String),
+          revokedCertificates: S.optional(__S(289, __c18, 1)),
           sequenceNumber: S.optional(S.String),
         }),
       ).annotate({ identifier: "CertificateRevocationList" });
@@ -2815,10 +2815,10 @@ function __c22(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(560, __c35, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2845,10 +2845,10 @@ function __c23(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2862,9 +2862,9 @@ function __c23(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(560, __c35, 0)),
           nextPageToken: S.optional(S.String),
           caPools: S.optional(__S(369, __c23, 1)),
-          unreachable: S.optional(__S(560, __c35, 0)),
         }),
       ).annotate({ identifier: "ListCaPoolsResponse" });
   }
@@ -2876,9 +2876,9 @@ function __c24(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2906,11 +2906,11 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2940,11 +2940,11 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2971,10 +2971,10 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2989,9 +2989,9 @@ function __c27(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           certificateTemplates: S.optional(__S(433, __c27, 1)),
           unreachable: S.optional(__S(560, __c35, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCertificateTemplatesResponse" });
   }
@@ -3002,10 +3002,10 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3020,8 +3020,8 @@ function __c28(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(449, __c28, 1)),
           unreachable: S.optional(__S(560, __c35, 0)),
+          operations: S.optional(__S(449, __c28, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
@@ -3035,9 +3035,9 @@ function __c29(j: number): any {
           __S(840, __c52, 8),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3079,9 +3079,9 @@ function __c31(j: number): any {
           __S(290, __c18, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3105,8 +3105,8 @@ function __c32(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3126,8 +3126,8 @@ function __c33(j: number): any {
           __S(1008, __c63, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -3145,9 +3145,9 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          subordinateConfig: S.optional(__S(609, __c38, 1)),
           requestId: S.optional(S.String),
           pemCaCertificate: S.optional(S.String),
-          subordinateConfig: S.optional(__S(609, __c38, 1)),
         }),
       ).annotate({ identifier: "ActivateCertificateAuthorityRequest" });
     case 1:
@@ -3187,17 +3187,17 @@ function __c37(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
           message: S.optional(S.String),
+          code: S.optional(S.Number),
           details: S.optional(__S(592, __c37, 0)),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          response: S.optional(__S(576, __c36, 0)),
           error: S.optional(__S(593, __c37, 1)),
           name: S.optional(S.String),
-          response: S.optional(__S(576, __c36, 0)),
           done: S.optional(S.Boolean),
           metadata: S.optional(__S(576, __c36, 0)),
         }),
@@ -3215,8 +3215,8 @@ function __c38(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pemIssuerChain: S.optional(__S(608, __c38, 0)),
           certificateAuthority: S.optional(S.String),
+          pemIssuerChain: S.optional(__S(608, __c38, 0)),
         }),
       ).annotate({ identifier: "SubordinateConfig" });
   }
@@ -3226,8 +3226,8 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reason: S.optional(S.String),
           requestId: S.optional(S.String),
+          reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "RevokeCertificateRequest" });
     case 1:
@@ -3447,9 +3447,9 @@ function __c51(j: number): any {
           __S(840, __c52, 8),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            caPoolId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
-            caPoolId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3466,10 +3466,9 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxModulusSize: S.optional(S.String),
-          minModulusSize: S.optional(S.String),
+          cloudKmsKey: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RsaKeyType" });
+      ).annotate({ identifier: "EncryptionSpec" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -3479,55 +3478,56 @@ function __c52(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rsa: S.optional(__S(832, __c52, 0)),
+          minModulusSize: S.optional(S.String),
+          maxModulusSize: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RsaKeyType" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           ellipticCurve: S.optional(__S(833, __c52, 1)),
+          rsa: S.optional(__S(834, __c52, 2)),
         }),
       ).annotate({ identifier: "AllowedKeyType" });
-    case 3:
-      return S.Array(__S(834, __c52, 2));
     case 4:
+      return S.Array(__S(835, __c52, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           allowConfigBasedIssuance: S.optional(S.Boolean),
           allowCsrBasedIssuance: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IssuanceModes" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          allowedKeyTypes: S.optional(__S(835, __c52, 3)),
-          maximumLifetime: S.optional(S.String),
-          backdateDuration: S.optional(S.String),
-          baselineValues: S.optional(__S(874, __c54, 10)),
-          identityConstraints: S.optional(__S(896, __c56, 0)),
-          passthroughExtensions: S.optional(__S(898, __c56, 2)),
-          allowRequesterSpecifiedNotBeforeTime: S.optional(S.Boolean),
-          allowedIssuanceModes: S.optional(__S(836, __c52, 4)),
-        }),
-      ).annotate({ identifier: "IssuancePolicy" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          cloudKmsKey: S.optional(S.String),
+          allowedKeyTypes: S.optional(__S(836, __c52, 4)),
+          passthroughExtensions: S.optional(__S(897, __c56, 1)),
+          backdateDuration: S.optional(S.String),
+          allowRequesterSpecifiedNotBeforeTime: S.optional(S.Boolean),
+          maximumLifetime: S.optional(S.String),
+          allowedIssuanceModes: S.optional(__S(837, __c52, 5)),
+          identityConstraints: S.optional(__S(898, __c56, 2)),
+          baselineValues: S.optional(__S(874, __c54, 10)),
         }),
-      ).annotate({ identifier: "EncryptionSpec" });
+      ).annotate({ identifier: "IssuancePolicy" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          encodingFormat: S.optional(S.String),
-          publishCaCert: S.optional(S.Boolean),
           publishCrl: S.optional(S.Boolean),
+          publishCaCert: S.optional(S.Boolean),
+          encodingFormat: S.optional(S.String),
         }),
       ).annotate({ identifier: "PublishingOptions" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          issuancePolicy: S.optional(__S(837, __c52, 5)),
-          name: S.optional(S.String),
-          labels: S.optional(__S(848, __c53, 0)),
           tier: S.optional(S.String),
-          encryptionSpec: S.optional(__S(838, __c52, 6)),
+          encryptionSpec: S.optional(__S(832, __c52, 0)),
+          issuancePolicy: S.optional(__S(838, __c52, 6)),
+          labels: S.optional(__S(848, __c53, 0)),
           publishingOptions: S.optional(__S(839, __c52, 7)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "CaPool" });
   }
@@ -3541,88 +3541,88 @@ function __c53(j: number): any {
 function __c54(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          decipherOnly: S.optional(S.Boolean),
-          encipherOnly: S.optional(S.Boolean),
-          keyEncipherment: S.optional(S.Boolean),
-          digitalSignature: S.optional(S.Boolean),
-          certSign: S.optional(S.Boolean),
-          keyAgreement: S.optional(S.Boolean),
-          crlSign: S.optional(S.Boolean),
-          contentCommitment: S.optional(S.Boolean),
-          dataEncipherment: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "KeyUsageOptions" });
+      return S.Array(S.Number);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ocspSigning: S.optional(S.Boolean),
-          clientAuth: S.optional(S.Boolean),
-          emailProtection: S.optional(S.Boolean),
-          codeSigning: S.optional(S.Boolean),
-          serverAuth: S.optional(S.Boolean),
-          timeStamping: S.optional(S.Boolean),
+          objectIdPath: S.optional(__S(864, __c54, 0)),
         }),
-      ).annotate({ identifier: "ExtendedKeyUsageOptions" });
+      ).annotate({ identifier: "ObjectId" });
     case 2:
-      return S.Array(S.Number);
+      return S.Array(__S(865, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          objectIdPath: S.optional(__S(866, __c54, 2)),
-        }),
-      ).annotate({ identifier: "ObjectId" });
-    case 4:
-      return S.Array(__S(867, __c54, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          baseKeyUsage: S.optional(__S(864, __c54, 0)),
-          extendedKeyUsage: S.optional(__S(865, __c54, 1)),
-          unknownExtendedKeyUsages: S.optional(__S(868, __c54, 4)),
-        }),
-      ).annotate({ identifier: "KeyUsage" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          maxIssuerPathLength: S.optional(S.Number),
           isCa: S.optional(S.Boolean),
+          maxIssuerPathLength: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CaOptions" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          excludedEmailAddresses: S.optional(__S(560, __c35, 0)),
-          critical: S.optional(S.Boolean),
-          excludedDnsNames: S.optional(__S(560, __c35, 0)),
-          permittedDnsNames: S.optional(__S(560, __c35, 0)),
-          permittedEmailAddresses: S.optional(__S(560, __c35, 0)),
-          permittedIpRanges: S.optional(__S(560, __c35, 0)),
-          excludedUris: S.optional(__S(560, __c35, 0)),
-          excludedIpRanges: S.optional(__S(560, __c35, 0)),
-          permittedUris: S.optional(__S(560, __c35, 0)),
-        }),
-      ).annotate({ identifier: "NameConstraints" });
-    case 8:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.String),
-          objectId: S.optional(__S(867, __c54, 3)),
+          objectId: S.optional(__S(865, __c54, 1)),
           critical: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "X509Extension" });
+    case 5:
+      return S.Array(__S(868, __c54, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          codeSigning: S.optional(S.Boolean),
+          ocspSigning: S.optional(S.Boolean),
+          clientAuth: S.optional(S.Boolean),
+          emailProtection: S.optional(S.Boolean),
+          timeStamping: S.optional(S.Boolean),
+          serverAuth: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ExtendedKeyUsageOptions" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          encipherOnly: S.optional(S.Boolean),
+          keyEncipherment: S.optional(S.Boolean),
+          contentCommitment: S.optional(S.Boolean),
+          digitalSignature: S.optional(S.Boolean),
+          dataEncipherment: S.optional(S.Boolean),
+          keyAgreement: S.optional(S.Boolean),
+          certSign: S.optional(S.Boolean),
+          decipherOnly: S.optional(S.Boolean),
+          crlSign: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "KeyUsageOptions" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          extendedKeyUsage: S.optional(__S(870, __c54, 6)),
+          unknownExtendedKeyUsages: S.optional(__S(866, __c54, 2)),
+          baseKeyUsage: S.optional(__S(871, __c54, 7)),
+        }),
+      ).annotate({ identifier: "KeyUsage" });
     case 9:
-      return S.Array(__S(872, __c54, 8));
+      return S.suspend(() =>
+        S.Struct({
+          permittedUris: S.optional(__S(560, __c35, 0)),
+          critical: S.optional(S.Boolean),
+          excludedDnsNames: S.optional(__S(560, __c35, 0)),
+          excludedEmailAddresses: S.optional(__S(560, __c35, 0)),
+          permittedIpRanges: S.optional(__S(560, __c35, 0)),
+          excludedIpRanges: S.optional(__S(560, __c35, 0)),
+          excludedUris: S.optional(__S(560, __c35, 0)),
+          permittedDnsNames: S.optional(__S(560, __c35, 0)),
+          permittedEmailAddresses: S.optional(__S(560, __c35, 0)),
+        }),
+      ).annotate({ identifier: "NameConstraints" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          keyUsage: S.optional(__S(869, __c54, 5)),
-          caOptions: S.optional(__S(870, __c54, 6)),
+          caOptions: S.optional(__S(867, __c54, 3)),
+          additionalExtensions: S.optional(__S(869, __c54, 5)),
+          policyIds: S.optional(__S(866, __c54, 2)),
           aiaOcspServers: S.optional(__S(560, __c35, 0)),
-          nameConstraints: S.optional(__S(871, __c54, 7)),
-          additionalExtensions: S.optional(__S(873, __c54, 9)),
-          policyIds: S.optional(__S(868, __c54, 4)),
+          keyUsage: S.optional(__S(872, __c54, 8)),
+          nameConstraints: S.optional(__S(873, __c54, 9)),
         }),
       ).annotate({ identifier: "X509Parameters" });
   }
@@ -3632,10 +3632,10 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          description: S.optional(S.String),
-          expression: S.optional(S.String),
           location: S.optional(S.String),
+          title: S.optional(S.String),
+          expression: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
   }
@@ -3643,22 +3643,22 @@ function __c55(j: number): any {
 function __c56(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          allowSubjectPassthrough: S.optional(S.Boolean),
-          allowSubjectAltNamesPassthrough: S.optional(S.Boolean),
-          celExpression: S.optional(__S(880, __c55, 0)),
+          additionalExtensions: S.optional(__S(866, __c54, 2)),
+          knownExtensions: S.optional(__S(896, __c56, 0)),
         }),
-      ).annotate({ identifier: "CertificateIdentityConstraints" });
-    case 1:
-      return S.Array(S.String);
+      ).annotate({ identifier: "CertificateExtensionConstraints" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          knownExtensions: S.optional(__S(897, __c56, 1)),
-          additionalExtensions: S.optional(__S(868, __c54, 4)),
+          allowSubjectAltNamesPassthrough: S.optional(S.Boolean),
+          allowSubjectPassthrough: S.optional(S.Boolean),
+          celExpression: S.optional(__S(880, __c55, 0)),
         }),
-      ).annotate({ identifier: "CertificateExtensionConstraints" });
+      ).annotate({ identifier: "CertificateIdentityConstraints" });
   }
 }
 function __c57(j: number): any {
@@ -3669,9 +3669,9 @@ function __c57(j: number): any {
           __S(932, __c58, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             certificateAuthorityId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3686,52 +3686,52 @@ function __c57(j: number): any {
 function __c58(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(954, __c59, 10));
+      return S.Array(__S(956, __c59, 12));
     case 1:
       return S.suspend(() =>
         S.Struct({
+          protectionLevel: S.optional(S.String),
           cloudKmsKeyVersion: S.optional(S.String),
           algorithm: S.optional(S.String),
-          protectionLevel: S.optional(S.String),
         }),
       ).annotate({ identifier: "KeyVersionSpec" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           crlAccessUrls: S.optional(__S(560, __c35, 0)),
-          caCertificateAccessUrl: S.optional(S.String),
+          aiaIssuingCertificateUrls: S.optional(__S(560, __c35, 0)),
         }),
-      ).annotate({ identifier: "AccessUrls" });
+      ).annotate({ identifier: "UserDefinedAccessUrls" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          aiaIssuingCertificateUrls: S.optional(__S(560, __c35, 0)),
           crlAccessUrls: S.optional(__S(560, __c35, 0)),
+          caCertificateAccessUrl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UserDefinedAccessUrls" });
+      ).annotate({ identifier: "AccessUrls" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          expireTime: S.optional(S.String),
-          caCertificateDescriptions: S.optional(__S(928, __c58, 0)),
-          keySpec: S.optional(__S(929, __c58, 1)),
-          state: S.optional(S.String),
-          accessUrls: S.optional(__S(930, __c58, 2)),
-          userDefinedAccessUrls: S.optional(__S(931, __c58, 3)),
-          satisfiesPzs: S.optional(S.Boolean),
-          tier: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          satisfiesPzi: S.optional(S.Boolean),
-          type: S.optional(S.String),
-          createTime: S.optional(S.String),
-          config: S.optional(__S(956, __c59, 12)),
           pemCaCertificates: S.optional(__S(560, __c35, 0)),
-          deleteTime: S.optional(S.String),
-          gcsBucket: S.optional(S.String),
-          lifetime: S.optional(S.String),
           labels: S.optional(__S(848, __c53, 0)),
-          name: S.optional(S.String),
+          deleteTime: S.optional(S.String),
+          type: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          config: S.optional(__S(953, __c59, 9)),
+          gcsBucket: S.optional(S.String),
+          state: S.optional(S.String),
+          satisfiesPzi: S.optional(S.Boolean),
           subordinateConfig: S.optional(__S(609, __c38, 1)),
+          caCertificateDescriptions: S.optional(__S(928, __c58, 0)),
+          lifetime: S.optional(S.String),
+          keySpec: S.optional(__S(929, __c58, 1)),
+          userDefinedAccessUrls: S.optional(__S(930, __c58, 2)),
+          name: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          tier: S.optional(S.String),
+          accessUrls: S.optional(__S(931, __c58, 3)),
+          createTime: S.optional(S.String),
+          satisfiesPzs: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CertificateAuthority" });
   }
@@ -3741,105 +3741,105 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          keyId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "KeyId" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          objectId: S.optional(__S(867, __c54, 3)),
+          objectId: S.optional(__S(865, __c54, 1)),
           type: S.optional(S.String),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "AttributeTypeAndValue" });
+    case 1:
+      return S.Array(__S(944, __c59, 0));
     case 2:
-      return S.Array(__S(945, __c59, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(946, __c59, 2)),
+          attributes: S.optional(__S(945, __c59, 1)),
         }),
       ).annotate({ identifier: "RelativeDistinguishedName" });
+    case 3:
+      return S.Array(__S(946, __c59, 2));
     case 4:
-      return S.Array(__S(947, __c59, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           streetAddress: S.optional(S.String),
-          locality: S.optional(S.String),
-          rdnSequence: S.optional(__S(948, __c59, 4)),
-          province: S.optional(S.String),
-          organizationalUnit: S.optional(S.String),
-          countryCode: S.optional(S.String),
-          organization: S.optional(S.String),
           commonName: S.optional(S.String),
           postalCode: S.optional(S.String),
+          organization: S.optional(S.String),
+          province: S.optional(S.String),
+          locality: S.optional(S.String),
+          countryCode: S.optional(S.String),
+          rdnSequence: S.optional(__S(947, __c59, 3)),
+          organizationalUnit: S.optional(S.String),
         }),
       ).annotate({ identifier: "Subject" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          ipAddresses: S.optional(__S(560, __c35, 0)),
+          emailAddresses: S.optional(__S(560, __c35, 0)),
+          uris: S.optional(__S(560, __c35, 0)),
+          dnsNames: S.optional(__S(560, __c35, 0)),
+          customSans: S.optional(__S(869, __c54, 5)),
+        }),
+      ).annotate({ identifier: "SubjectAltNames" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          uris: S.optional(__S(560, __c35, 0)),
-          customSans: S.optional(__S(873, __c54, 9)),
-          ipAddresses: S.optional(__S(560, __c35, 0)),
-          emailAddresses: S.optional(__S(560, __c35, 0)),
-          dnsNames: S.optional(__S(560, __c35, 0)),
+          subject: S.optional(__S(948, __c59, 4)),
+          subjectAltName: S.optional(__S(949, __c59, 5)),
         }),
-      ).annotate({ identifier: "SubjectAltNames" });
+      ).annotate({ identifier: "SubjectConfig" });
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          subject: S.optional(__S(949, __c59, 5)),
-          notAfterTime: S.optional(S.String),
-          lifetime: S.optional(S.String),
-          notBeforeTime: S.optional(S.String),
-          hexSerialNumber: S.optional(S.String),
-          subjectAltName: S.optional(__S(950, __c59, 6)),
-        }),
-      ).annotate({ identifier: "SubjectDescription" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          sha256Hash: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CertificateFingerprint" });
-    case 9:
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.String),
           format: S.optional(S.String),
         }),
       ).annotate({ identifier: "PublicKey" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          keyId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CertificateConfigKeyId" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          subjectConfig: S.optional(__S(950, __c59, 6)),
+          publicKey: S.optional(__S(951, __c59, 7)),
+          subjectKeyId: S.optional(__S(952, __c59, 8)),
+          x509Config: S.optional(__S(874, __c54, 10)),
+        }),
+      ).annotate({ identifier: "CertificateConfig" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          subjectKeyId: S.optional(__S(944, __c59, 0)),
-          x509Description: S.optional(__S(874, __c54, 10)),
-          crlDistributionPoints: S.optional(__S(560, __c35, 0)),
-          tbsCertificateDigest: S.optional(S.String),
-          authorityKeyId: S.optional(__S(944, __c59, 0)),
-          aiaIssuingCertificateUrls: S.optional(__S(560, __c35, 0)),
-          subjectDescription: S.optional(__S(951, __c59, 7)),
-          certFingerprint: S.optional(__S(952, __c59, 8)),
-          publicKey: S.optional(__S(953, __c59, 9)),
+          subjectAltName: S.optional(__S(949, __c59, 5)),
+          notBeforeTime: S.optional(S.String),
+          hexSerialNumber: S.optional(S.String),
+          lifetime: S.optional(S.String),
+          notAfterTime: S.optional(S.String),
+          subject: S.optional(__S(948, __c59, 4)),
         }),
-      ).annotate({ identifier: "CertificateDescription" });
+      ).annotate({ identifier: "SubjectDescription" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          subject: S.optional(__S(949, __c59, 5)),
-          subjectAltName: S.optional(__S(950, __c59, 6)),
+          sha256Hash: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SubjectConfig" });
+      ).annotate({ identifier: "CertificateFingerprint" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          subjectConfig: S.optional(__S(955, __c59, 11)),
-          publicKey: S.optional(__S(953, __c59, 9)),
-          x509Config: S.optional(__S(874, __c54, 10)),
-          subjectKeyId: S.optional(__S(944, __c59, 0)),
+          subjectDescription: S.optional(__S(954, __c59, 10)),
+          x509Description: S.optional(__S(874, __c54, 10)),
+          tbsCertificateDigest: S.optional(S.String),
+          crlDistributionPoints: S.optional(__S(560, __c35, 0)),
+          publicKey: S.optional(__S(951, __c59, 7)),
+          certFingerprint: S.optional(__S(955, __c59, 11)),
+          subjectKeyId: S.optional(__S(952, __c59, 8)),
+          aiaIssuingCertificateUrls: S.optional(__S(560, __c35, 0)),
+          authorityKeyId: S.optional(__S(952, __c59, 8)),
         }),
-      ).annotate({ identifier: "CertificateConfig" });
+      ).annotate({ identifier: "CertificateDescription" });
   }
 }
 function __c60(j: number): any {
@@ -3851,10 +3851,10 @@ function __c60(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             issuingCertificateAuthorityId: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             certificateId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3878,21 +3878,21 @@ function __c61(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(956, __c59, 12)),
-          pemCertificate: S.optional(S.String),
-          lifetime: S.optional(S.String),
-          labels: S.optional(__S(848, __c53, 0)),
-          revocationDetails: S.optional(__S(976, __c61, 0)),
           issuerCertificateAuthority: S.optional(S.String),
-          pemCsr: S.optional(S.String),
-          certificateDescription: S.optional(__S(954, __c59, 10)),
           updateTime: S.optional(S.String),
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          requestedNotBeforeTime: S.optional(S.String),
-          certificateTemplate: S.optional(S.String),
-          pemCertificateChain: S.optional(__S(560, __c35, 0)),
           subjectMode: S.optional(S.String),
+          pemCertificateChain: S.optional(__S(560, __c35, 0)),
+          certificateTemplate: S.optional(S.String),
+          pemCsr: S.optional(S.String),
+          createTime: S.optional(S.String),
+          config: S.optional(__S(953, __c59, 9)),
+          certificateDescription: S.optional(__S(956, __c59, 12)),
+          labels: S.optional(__S(848, __c53, 0)),
+          lifetime: S.optional(S.String),
+          revocationDetails: S.optional(__S(976, __c61, 0)),
+          requestedNotBeforeTime: S.optional(S.String),
+          pemCertificate: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Certificate" });
   }
@@ -3905,9 +3905,9 @@ function __c62(j: number): any {
           __S(1008, __c63, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             certificateTemplateId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3924,15 +3924,15 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          passthroughExtensions: S.optional(__S(898, __c56, 2)),
-          name: S.optional(S.String),
-          predefinedValues: S.optional(__S(874, __c54, 10)),
+          identityConstraints: S.optional(__S(898, __c56, 2)),
+          passthroughExtensions: S.optional(__S(897, __c56, 1)),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          labels: S.optional(__S(848, __c53, 0)),
-          identityConstraints: S.optional(__S(896, __c56, 0)),
+          name: S.optional(S.String),
           maximumLifetime: S.optional(S.String),
+          labels: S.optional(__S(848, __c53, 0)),
+          predefinedValues: S.optional(__S(874, __c54, 10)),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "CertificateTemplate" });
   }
