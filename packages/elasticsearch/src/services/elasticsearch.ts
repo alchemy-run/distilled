@@ -30140,6 +30140,8 @@ export interface MlTypesAnomaly {
   is_interim: boolean;
   /** Identifier for the anomaly detection job. */
   job_id: string;
+  /** An indication of how strongly the anomaly is multi bucket or single bucket. The value is on a scale of -5.0 to +5.0, where -5.0 means the anomaly is purely single bucket and +5.0 means the anomaly is purely multi bucket. It is not the same as `anomaly_score_explanation.multi_bucket_impact`, which is an integer. This field is not present for population analysis results. */
+  multi_bucket_impact?: number | undefined;
   /** The field used to split the data. In particular, this property is used for analyzing the splits with respect to the history of all splits. It is used for finding unusual values in the population of all splits. */
   over_field_name?: string | undefined;
   /** The value of `over_field_name`. */
@@ -51063,7 +51065,7 @@ export const mlPutTrainedModelVocabulary: API.OperationMethod<
 }));
 
 export type MlResetJobError = ElasticsearchOpError;
-/** Reset an anomaly detection job All model state and results are deleted. The job is ready to start over as if it had just been created. It is not currently possible to reset multiple jobs using wildcards or a comma separated list. ## Required authorization * Cluster privileges: `manage_ml` */
+/** Reset an anomaly detection job All model state and results are deleted. The job is ready to start over as if it had just been created. The job must be closed. If it is open, the request returns a `409` conflict error. To close it, use the close anomaly detection jobs API. It is not currently possible to reset multiple jobs using wildcards or a comma separated list. ## Required authorization * Cluster privileges: `manage_ml` */
 export const mlResetJob: API.OperationMethod<
   MlResetJobRequest,
   TypesAcknowledgedResponseBase,
@@ -72424,6 +72426,7 @@ function __c544(j: number): any {
           initial_record_score: S.Number,
           is_interim: S.Boolean,
           job_id: S.String,
+          multi_bucket_impact: S.optional(S.Number),
           over_field_name: S.optional(S.String),
           over_field_value: S.optional(S.String),
           partition_field_name: S.optional(S.String),
