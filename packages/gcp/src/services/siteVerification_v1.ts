@@ -186,10 +186,10 @@ export type StringList = Array<string>;
 export interface SiteVerificationWebResourceResource {
   /** The address and type of a site that is verified or will be verified. */
   site?: SiteVerificationWebResourceResourceSite | undefined;
-  /** The string used to identify this site. This value should be used in the "id" portion of the REST URL for the Get, Update, and Delete operations. */
-  id?: string | undefined;
   /** The email addresses of all verified owners. */
   owners?: StringList | undefined;
+  /** The string used to identify this site. This value should be used in the "id" portion of the REST URL for the Get, Update, and Delete operations. */
+  id?: string | undefined;
 }
 export interface InsertWebResourceRequest extends SiteVerificationWebResourceResource {
   /** Selector specifying which fields to include in a partial response. */
@@ -511,8 +511,8 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           site: S.optional(__S(16, __c4, 0)),
-          id: S.optional(S.String),
           owners: S.optional(__S(24, __c6, 0)),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "SiteVerificationWebResourceResource" });
   }

@@ -2948,12 +2948,14 @@ export type OAuthGrantType =
   | "TOKEN_EXCHANGE"
   | (string & {});
 export type OAuthDefaultReturnUrl = string;
+export type OAuthEnableScopeDiscovery = boolean;
 export interface OAuthCredentialProvider {
   providerArn: string;
   scopes: string[];
   customParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   grantType?: OAuthGrantType | undefined;
   defaultReturnUrl?: string | undefined;
+  enableScopeDiscovery?: boolean | undefined;
 }
 export type HarnessGatewayOutboundAuth =
   | { awsIam: Record<string, never>; none?: undefined; oauth?: undefined }
@@ -4130,19 +4132,9 @@ export type AuthorizePaymentIntentError =
   | ValidationException
   | CommonErrors;
 /**
- * Authorize a payment intent with its stored payment connector.
+ * Authorizes a payment intent with its payment connector. For the `FUTURE` capture strategy, the funds are held and the payment intent moves to `AUTHORIZED`. For the `INSTANT` capture strategy, the funds are captured and the payment intent moves to `CAPTURED`.
  *
- * Completes provider authorization and transitions the intent to AUTHORIZED
- * (captureStrategy=FUTURE -- funds held) or CAPTURED (captureStrategy=INSTANT -- funds captured).
- * For Stripe this is a server-side verify of the browser-confirmed authorization; for
- * PayPal/Amazon Pay it is a mandatory server call that produces the authorization/charge-permission.
- *
- * The partnerCallbackResult varies by partner:
- * - Stripe: not required (confirmed client-side)
- * - PayPal: not required
- * - Amazon Pay: amazonCheckoutSessionId (required)
- *
- * Authentication: IAM or OAuth
+ * For Stripe, this operation verifies the authorization that the buyer confirmed in the browser. For PayPal and Amazon Pay, this operation creates the authorization with the payment provider.
  */
 export const authorizePaymentIntent: API.OperationMethod<
   AuthorizePaymentIntentRequest & RegionInput,
@@ -4282,13 +4274,9 @@ export type CancelPaymentIntentError =
   | ValidationException
   | CommonErrors;
 /**
- * Cancel a payment intent.
+ * Cancels a payment intent that hasn't been captured. You can cancel a payment intent in the `CREATED`, `INITIATED`, or `AUTHORIZED` status. A payment intent that the payment provider has authorized has its authorization released (voided). The payment intent moves to `CANCELLED`.
  *
- * Cancels an intent that has not been captured: a pre-authorization intent is abandoned
- * (CANCELLED), and an authorized (held) intent has its authorization released / voided.
- * Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be cancelled.
- *
- * Authentication: IAM or OAuth
+ * Supported for Stripe, PayPal, and Amazon Pay payment connectors. For the `SETUP` capture strategy, cancellation is supported for Stripe only.
  */
 export const cancelPaymentIntent: API.OperationMethod<
   CancelPaymentIntentRequest & RegionInput,
@@ -4323,19 +4311,11 @@ export type CapturePaymentIntentError =
   | ValidationException
   | CommonErrors;
 /**
- * Capture previously-authorized funds for a payment intent (FUTURE capture strategy).
+ * Captures funds for a payment intent. For the `FUTURE` capture strategy, this operation captures funds that were held at authorization. For the `SETUP` capture strategy, it charges the saved payment method off-session. You don't call this operation for the `INSTANT` capture strategy, which captures the funds at authorization.
  *
- * Settles funds held at Authorize using the intent's partnerAuthorizationReference.
- * Transitions the intent to CAPTURED (full/final) or PARTIALLY_CAPTURED. Not used for
- * INSTANT intents (already captured at Authorize). Supported for Stripe and PayPal.
+ * The payment intent moves to `CAPTURED` when the full amount is captured, or to `PARTIALLY_CAPTURED` when part of it is. Supported for Stripe, PayPal, and Amazon Pay payment connectors. Amazon Pay supports one capture per authorization.
  *
- * If the provider accepts the capture but has not settled it yet (e.g. PayPal capture status
- * PENDING), the capture is returned with status CAPTURE_PENDING, it is not counted in the intent's
- * capturedAmount, and the intent status is unchanged. Do not retry with a new clientToken: the
- * capture already exists at the provider. Any later CapturePaymentIntent call first refreshes
- * pending captures, and GetPaymentIntent lists them.
- *
- * Authentication: IAM or OAuth
+ * If the payment provider accepts the capture but hasn't settled it yet, for example a PayPal capture with the status `PENDING`, the capture is returned with the status `CAPTURE_PENDING`. A pending capture isn't counted in the payment intent's `capturedAmount`, and the payment intent status doesn't change. Don't retry with a new `clientToken`, because the capture already exists with the payment provider. Later `CapturePaymentIntent` calls refresh pending captures, and `GetPaymentIntent` lists them.
  */
 export const capturePaymentIntent: API.OperationMethod<
   CapturePaymentIntentRequest & RegionInput,
@@ -4442,9 +4422,7 @@ export type CreateBuyerApprovalUrlError =
   | ValidationException
   | CommonErrors;
 /**
- * Create an opaque URL for collecting buyer approval of the current PaymentIntent version.
- *
- * Authentication: IAM or OAuth
+ * Creates a URL that the buyer opens to approve the current version of a payment intent. The URL is opaque, and it must first be opened before the time in `expiresAt`.
  */
 export const createBuyerApprovalUrl: API.OperationMethod<
   CreateBuyerApprovalUrlRequest & RegionInput,
@@ -4562,13 +4540,9 @@ export type CreatePaymentIntentError =
   | ValidationException
   | CommonErrors;
 /**
- * Create a new payment intent.
+ * Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create and manage payment intents, which represent a buyer's intention to pay a merchant. `CreatePaymentIntent` creates a payment intent that records the checkout details, such as the line items, the total amount, and the return URL, and the payment connector that processes the payment.
  *
- * A payment intent represents a customer's intention to make a payment. It captures the
- * checkout details (line items, total amount, return URL) and serves as the entry point
- * for the traditional payment flow before a specific connector is selected.
- *
- * Authentication: IAM or OAuth
+ * Before the payment can proceed, the buyer approves the payment intent through the URL that `CreateBuyerApprovalUrl` returns.
  */
 export const createPaymentIntent: API.OperationMethod<
   CreatePaymentIntentRequest & RegionInput,
@@ -5413,11 +5387,7 @@ export type GetPaymentIntentError =
   | ValidationException
   | CommonErrors;
 /**
- * Get a payment intent by ID.
- *
- * Returns the full payment intent record from the database.
- *
- * Authentication: IAM or OAuth
+ * Gets a payment intent, including its checkout details, status, and captures.
  */
 export const getPaymentIntent: API.OperationMethod<
   GetPaymentIntentRequest & RegionInput,
@@ -5764,12 +5734,7 @@ export type InitiatePaymentIntentError =
   | ValidationException
   | CommonErrors;
 /**
- * Initiate the approved payment intent with its stored payment connector.
- *
- * Creates a partner-side payment session only after Buyer Approval is confirmed for the current
- * PaymentIntent version. The connector is selected at CreatePaymentIntent and loaded by the service.
- *
- * Authentication: IAM or OAuth
+ * Initiates a payment intent with its payment connector after the buyer approves it. This operation creates a payment session with the payment provider, and it succeeds only after buyer approval is confirmed for the current version of the payment intent. The payment connector is the one that you specified when you created the payment intent.
  */
 export const initiatePaymentIntent: API.OperationMethod<
   InitiatePaymentIntentRequest & RegionInput,
@@ -10464,6 +10429,7 @@ function __c82(j: number): any {
           customParameters: S.optional(__S(2240, __c70, 0)),
           grantType: S.optional(S.String),
           defaultReturnUrl: S.optional(S.String),
+          enableScopeDiscovery: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "OAuthCredentialProvider" });
     case 21:

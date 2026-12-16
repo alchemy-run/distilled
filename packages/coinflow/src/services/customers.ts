@@ -751,6 +751,7 @@ export type WebhookEventType =
   | "Sub-merchant RFI Sent"
   | "Sub-merchant RFI Submitted"
   | "Sub-merchant Bank Account Rejected"
+  | "Sub-merchant Requirements Changed"
   | "Withdraw Pending"
   | "Withdraw Success"
   | "Withdraw Failure"
@@ -796,7 +797,14 @@ export type WebhookEventType =
   | "Unknown Wire Payment Reconciled"
   | "Unknown Wire Payment Returned"
   | "Config Method Status Changed"
-  | "Config Fee Changed";
+  | "Config Fee Changed"
+  | "Invoice Issued"
+  | "Invoice Reopened"
+  | "Invoice Reissued"
+  | "Invoice Paid"
+  | "Invoice Payment Failed"
+  | "Invoice Voided"
+  | "Invoice Written Off";
 export type WebhookSettingsSubscriptionsList = Array<WebhookEventType>;
 export interface WebhookSettings {
   webhookUrls: WebhookSettingsWebhookUrlsList;
@@ -1297,6 +1305,7 @@ export interface CardSettings {
   saveCardDefault?: boolean | undefined;
   ignoreProcessorLimit?: boolean | undefined;
   nameMatchThreshold?: number | undefined;
+  individualNameMatchThreshold?: number | undefined;
   verificationSettings?: CardSettingsVerificationSettings | undefined;
   avsCheck: boolean;
   threeDsChallengePreference: ThreeDsChallengePreference;
@@ -1413,7 +1422,7 @@ export interface PixSettings {
   merchantEmailNotifications: boolean;
   refundFeeSettings?: RefundFeeSettings | undefined;
 }
-export type IbanProcessor = "merge" | "ivy" | "mock";
+export type IbanProcessor = "merge" | "ivy" | "conduit" | "mock";
 export interface IbanSettings {
   rebateBps?: number | undefined;
   rebateFixed?: Cents | undefined;
@@ -2101,6 +2110,8 @@ export interface ConduitSettings {
   /** UK domestic deposit details of the GBP virtual account. */
   sortCode?: string | undefined;
   accountNumber?: string | undefined;
+  /** Beneficiary name payers must use for Confirmation of Payee to match. */
+  accountHolderName?: string | undefined;
 }
 /** Outstanding requirements blocking PAY_WITH_PAYPAL. */
 export type PayPalVendorSettingsRequirementsList = Array<string>;
@@ -2542,6 +2553,8 @@ export interface PickIInteracExcludeKeyofIInteracVendorData {
   alias: string;
   token: Redacted.Redacted<string>;
   type: PickIInteracExcludeKeyofIInteracVendorDataType;
+  linkedAt?: string | undefined;
+  deletedAt?: string | undefined;
 }
 export type PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsInteracsList =
   Array<PickIInteracExcludeKeyofIInteracVendorData>;
@@ -3498,6 +3511,8 @@ function __c13(j: number): any {
           alias: S.String,
           token: S.String.pipe(T.SensitiveValue({})),
           type: S.String,
+          linkedAt: S.optional(S.String),
+          deletedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "PickIInteracExcludeKeyofIInteracVendorData" });
     case 10:

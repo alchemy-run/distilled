@@ -332,13 +332,13 @@ export type ActiveFeatureFlag =
   | "AGENT_BYOK_FIREWORKS"
   | "AGENT_FORKS_V2"
   | "AGENT_IAC_BACKBONE"
+  | "AUTOMATION_TEMPLATES"
   | "CLEARANCE"
   | "CLOUD_AGENT_BUILDER"
   | "CLOUD_AGENT_ROOTFS_SIZE"
   | "CONNECTOR_TUNNELS"
   | "CS_MCP_EXPRESS"
   | "MAGIC_CONFIG"
-  | "PREVIEW_DATABASE_ENGINES"
   | "PRIORITY_BOARDING"
   | "RAILQL"
   | "RAILWAY_AGENT_DASHBOARD"
@@ -379,7 +379,9 @@ export type ActivePlatformFlag =
   | "ENVIRONMENT_PATCH_ARCHIVE_PRODUCE"
   | "ENVIRONMENT_PATCH_ARCHIVE_READ"
   | "ENVIRONMENT_PATCH_ARCHIVE_READ_SIMULATE"
+  | "ENVIRONMENT_PATCH_PRUNE"
   | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
+  | "LIVENESS_DEFAULT_ON"
   | "LOGS_LONG_WINDOW_CHUNKING"
   | "MCP_OAUTH_AUDIENCE_ENFORCE"
   | "MCP_OAUTH_CIMD"
@@ -400,9 +402,14 @@ export type ActivePlatformFlag =
   | "RADAR_DNS_ANON_ENFORCEMENT"
   | "RADAR_HTTP_PATTERN_DETECTION"
   | "RADAR_SIGNUP_ENFORCE"
+  | "RAILQL_GET_LOGS_NUDGE"
   | "RAILQL_ROLLOUT"
+  | "RBS_FREE_PLAN_DEFAULT"
+  | "RBS_HOBBY_PLAN_DEFAULT"
+  | "RBS_PRO_PLAN_DEFAULT"
   | "RELAY_SPEND_RESERVATION_KILLSWITCH"
   | "RESTRICTED_SOURCE_REUSE_ENFORCE"
+  | "RESTRICTED_WORKSPACE_API_ENFORCE"
   | "RESTRICTION_ABUSE_QUEUE"
   | "SECRETS_SHADOW_COMPARE_SAMPLE"
   | "SECRET_SCANNING_EMAIL"
@@ -417,6 +424,7 @@ export type ActivePlatformFlag =
   | "STRIPE_METERS_NEW_ACCOUNTS"
   | "STRIPE_METERS_SHADOW_ENABLED"
   | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
+  | "SUSPICIOUS_ACTIVITY_LOCK_ENFORCE"
   | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
   | "UPDATED_VM_QUERIES"
   | "USAGE_SETTLED_DAY_CACHE"
@@ -777,7 +785,9 @@ export type PlatformFeatureFlag =
   | "ENVIRONMENT_PATCH_ARCHIVE_PRODUCE"
   | "ENVIRONMENT_PATCH_ARCHIVE_READ"
   | "ENVIRONMENT_PATCH_ARCHIVE_READ_SIMULATE"
+  | "ENVIRONMENT_PATCH_PRUNE"
   | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
+  | "LIVENESS_DEFAULT_ON"
   | "LOGS_LONG_WINDOW_CHUNKING"
   | "MCP_OAUTH_AUDIENCE_ENFORCE"
   | "MCP_OAUTH_CIMD"
@@ -798,9 +808,14 @@ export type PlatformFeatureFlag =
   | "RADAR_DNS_ANON_ENFORCEMENT"
   | "RADAR_HTTP_PATTERN_DETECTION"
   | "RADAR_SIGNUP_ENFORCE"
+  | "RAILQL_GET_LOGS_NUDGE"
   | "RAILQL_ROLLOUT"
+  | "RBS_FREE_PLAN_DEFAULT"
+  | "RBS_HOBBY_PLAN_DEFAULT"
+  | "RBS_PRO_PLAN_DEFAULT"
   | "RELAY_SPEND_RESERVATION_KILLSWITCH"
   | "RESTRICTED_SOURCE_REUSE_ENFORCE"
+  | "RESTRICTED_WORKSPACE_API_ENFORCE"
   | "RESTRICTION_ABUSE_QUEUE"
   | "SECRETS_SHADOW_COMPARE_SAMPLE"
   | "SECRET_SCANNING_EMAIL"
@@ -815,6 +830,7 @@ export type PlatformFeatureFlag =
   | "STRIPE_METERS_NEW_ACCOUNTS"
   | "STRIPE_METERS_SHADOW_ENABLED"
   | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
+  | "SUSPICIOUS_ACTIVITY_LOCK_ENFORCE"
   | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
   | "UPDATED_VM_QUERIES"
   | "USAGE_SETTLED_DAY_CACHE"
@@ -1304,6 +1320,7 @@ export interface CustomDomainCreateInput {
 export interface DatabasePasswordResetInput {
   readonly databaseType: string;
   readonly environmentId: string;
+  readonly readOnly?: boolean | null | undefined;
   readonly serviceId: string;
 }
 
@@ -1487,13 +1504,13 @@ export interface FeatureFlagToggleInput {
     | "AGENT_BYOK_FIREWORKS"
     | "AGENT_FORKS_V2"
     | "AGENT_IAC_BACKBONE"
+    | "AUTOMATION_TEMPLATES"
     | "CLEARANCE"
     | "CLOUD_AGENT_BUILDER"
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
     | "MAGIC_CONFIG"
-    | "PREVIEW_DATABASE_ENGINES"
     | "PRIORITY_BOARDING"
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
@@ -1857,6 +1874,7 @@ export interface SandboxCreateInput {
   readonly environmentId: string;
   readonly idleTimeoutMinutes?: number | null | undefined;
   readonly image?: string | null | undefined;
+  readonly name?: string | null | undefined;
   readonly networkIsolation?: "ISOLATED" | "PRIVATE" | null | undefined;
   readonly publicDomains?: ReadonlyArray<SandboxDomainInput> | null | undefined;
   readonly region?: string | null | undefined;
@@ -1870,6 +1888,16 @@ export interface SandboxCreateInput {
 export interface SandboxDomainInput {
   readonly port: number;
   readonly prefix?: string | null | undefined;
+}
+
+export interface SandboxForkInput {
+  readonly count?: number | null | undefined;
+  readonly environmentId: string;
+  readonly idempotencyKey?: string | null | undefined;
+  readonly idleTimeoutMinutes?: number | null | undefined;
+  readonly name?: string | null | undefined;
+  readonly resources?: SandboxResourcesInput | null | undefined;
+  readonly sandboxId: string;
 }
 
 export interface SandboxResourcesInput {
@@ -2718,6 +2746,12 @@ export interface CloudAgentGithubAccess {
   readonly repo: string | null;
 }
 
+/** The name of one output of a chat: a turn that put something out, named once by what it did. */
+export interface CloudAgentOutputName {
+  readonly name: string;
+  readonly turnKey: string;
+}
+
 export interface CloudAgentRepository {
   readonly path: string;
   readonly repo: string;
@@ -2728,6 +2762,7 @@ export interface CloudAgentSnapshot {
   readonly harness: string;
   readonly lastEventKind: string;
   readonly latestPrompt: string | null;
+  readonly name: string | null;
   readonly prompt: string | null;
   readonly sessionId: string;
   readonly sessionName: string | null;
@@ -4221,7 +4256,9 @@ export interface PlatformFeatureFlagStatus {
     | "ENVIRONMENT_PATCH_ARCHIVE_PRODUCE"
     | "ENVIRONMENT_PATCH_ARCHIVE_READ"
     | "ENVIRONMENT_PATCH_ARCHIVE_READ_SIMULATE"
+    | "ENVIRONMENT_PATCH_PRUNE"
     | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
+    | "LIVENESS_DEFAULT_ON"
     | "LOGS_LONG_WINDOW_CHUNKING"
     | "MCP_OAUTH_AUDIENCE_ENFORCE"
     | "MCP_OAUTH_CIMD"
@@ -4242,9 +4279,14 @@ export interface PlatformFeatureFlagStatus {
     | "RADAR_DNS_ANON_ENFORCEMENT"
     | "RADAR_HTTP_PATTERN_DETECTION"
     | "RADAR_SIGNUP_ENFORCE"
+    | "RAILQL_GET_LOGS_NUDGE"
     | "RAILQL_ROLLOUT"
+    | "RBS_FREE_PLAN_DEFAULT"
+    | "RBS_HOBBY_PLAN_DEFAULT"
+    | "RBS_PRO_PLAN_DEFAULT"
     | "RELAY_SPEND_RESERVATION_KILLSWITCH"
     | "RESTRICTED_SOURCE_REUSE_ENFORCE"
+    | "RESTRICTED_WORKSPACE_API_ENFORCE"
     | "RESTRICTION_ABUSE_QUEUE"
     | "SECRETS_SHADOW_COMPARE_SAMPLE"
     | "SECRET_SCANNING_EMAIL"
@@ -4259,6 +4301,7 @@ export interface PlatformFeatureFlagStatus {
     | "STRIPE_METERS_NEW_ACCOUNTS"
     | "STRIPE_METERS_SHADOW_ENABLED"
     | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
+    | "SUSPICIOUS_ACTIVITY_LOCK_ENFORCE"
     | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
     | "UPDATED_VM_QUERIES"
     | "USAGE_SETTLED_DAY_CACHE"
@@ -5344,6 +5387,7 @@ export interface Sandbox {
   readonly id: string;
   readonly idleTimeoutMinutes: number | null;
   readonly image: string | null;
+  readonly name: string | null;
   readonly networkIsolation: "ISOLATED" | "PRIVATE";
   readonly privateDomain: string | null;
   readonly region: string;
@@ -5708,13 +5752,13 @@ export interface TeamMember {
     | "AGENT_BYOK_FIREWORKS"
     | "AGENT_FORKS_V2"
     | "AGENT_IAC_BACKBONE"
+    | "AUTOMATION_TEMPLATES"
     | "CLEARANCE"
     | "CLOUD_AGENT_BUILDER"
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
     | "MAGIC_CONFIG"
-    | "PREVIEW_DATABASE_ENGINES"
     | "PRIORITY_BOARDING"
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
@@ -5960,13 +6004,13 @@ export interface User {
     | "AGENT_BYOK_FIREWORKS"
     | "AGENT_FORKS_V2"
     | "AGENT_IAC_BACKBONE"
+    | "AUTOMATION_TEMPLATES"
     | "CLEARANCE"
     | "CLOUD_AGENT_BUILDER"
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
     | "MAGIC_CONFIG"
-    | "PREVIEW_DATABASE_ENGINES"
     | "PRIORITY_BOARDING"
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
@@ -6018,7 +6062,9 @@ export interface User {
     | "ENVIRONMENT_PATCH_ARCHIVE_PRODUCE"
     | "ENVIRONMENT_PATCH_ARCHIVE_READ"
     | "ENVIRONMENT_PATCH_ARCHIVE_READ_SIMULATE"
+    | "ENVIRONMENT_PATCH_PRUNE"
     | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
+    | "LIVENESS_DEFAULT_ON"
     | "LOGS_LONG_WINDOW_CHUNKING"
     | "MCP_OAUTH_AUDIENCE_ENFORCE"
     | "MCP_OAUTH_CIMD"
@@ -6039,9 +6085,14 @@ export interface User {
     | "RADAR_DNS_ANON_ENFORCEMENT"
     | "RADAR_HTTP_PATTERN_DETECTION"
     | "RADAR_SIGNUP_ENFORCE"
+    | "RAILQL_GET_LOGS_NUDGE"
     | "RAILQL_ROLLOUT"
+    | "RBS_FREE_PLAN_DEFAULT"
+    | "RBS_HOBBY_PLAN_DEFAULT"
+    | "RBS_PRO_PLAN_DEFAULT"
     | "RELAY_SPEND_RESERVATION_KILLSWITCH"
     | "RESTRICTED_SOURCE_REUSE_ENFORCE"
+    | "RESTRICTED_WORKSPACE_API_ENFORCE"
     | "RESTRICTION_ABUSE_QUEUE"
     | "SECRETS_SHADOW_COMPARE_SAMPLE"
     | "SECRET_SCANNING_EMAIL"
@@ -6056,6 +6107,7 @@ export interface User {
     | "STRIPE_METERS_NEW_ACCOUNTS"
     | "STRIPE_METERS_SHADOW_ENABLED"
     | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
+    | "SUSPICIOUS_ACTIVITY_LOCK_ENFORCE"
     | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
     | "UPDATED_VM_QUERIES"
     | "USAGE_SETTLED_DAY_CACHE"
@@ -6367,13 +6419,13 @@ export interface WorkspaceMember {
     | "AGENT_BYOK_FIREWORKS"
     | "AGENT_FORKS_V2"
     | "AGENT_IAC_BACKBONE"
+    | "AUTOMATION_TEMPLATES"
     | "CLEARANCE"
     | "CLOUD_AGENT_BUILDER"
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
     | "MAGIC_CONFIG"
-    | "PREVIEW_DATABASE_ENGINES"
     | "PRIORITY_BOARDING"
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
@@ -6683,6 +6735,12 @@ export const CloudAgentGithubAccess: TypeMeta = {
   name: "CloudAgentGithubAccess",
   get fields() {
     return CloudAgentGithubAccessFields;
+  },
+};
+export const CloudAgentOutputName: TypeMeta = {
+  name: "CloudAgentOutputName",
+  get fields() {
+    return CloudAgentOutputNameFields;
   },
 };
 export const CloudAgentRepository: TypeMeta = {
@@ -9311,6 +9369,11 @@ const CloudAgentGithubAccessFields: TypeMeta["fields"] = {
   repo: scalarField("repo"),
 };
 
+const CloudAgentOutputNameFields: TypeMeta["fields"] = {
+  name: scalarField("name"),
+  turnKey: scalarField("turnKey"),
+};
+
 const CloudAgentRepositoryFields: TypeMeta["fields"] = {
   path: scalarField("path"),
   repo: scalarField("repo"),
@@ -9320,6 +9383,7 @@ const CloudAgentSnapshotFields: TypeMeta["fields"] = {
   harness: scalarField("harness"),
   lastEventKind: scalarField("lastEventKind"),
   latestPrompt: scalarField("latestPrompt"),
+  name: scalarField("name"),
   prompt: scalarField("prompt"),
   sessionId: scalarField("sessionId"),
   sessionName: scalarField("sessionName"),
@@ -11626,6 +11690,7 @@ const SandboxFields: TypeMeta["fields"] = {
   id: scalarField("id"),
   idleTimeoutMinutes: scalarField("idleTimeoutMinutes"),
   image: scalarField("image"),
+  name: scalarField("name"),
   networkIsolation: scalarField("networkIsolation"),
   privateDomain: scalarField("privateDomain"),
   region: scalarField("region"),
@@ -12739,6 +12804,7 @@ export const Railway = {
     readonly bucketId: string;
     readonly environmentId: string;
     readonly projectId: string;
+    readonly readOnly?: boolean | null | undefined;
   }): Query<
     ReadonlyArray<BucketS3CompatibleCredentials>,
     RailwayBucketCredentialsNotReady | RailwayNotFound | RailwayGlobalError
@@ -12748,7 +12814,7 @@ export const Railway = {
       "bucketS3Credentials",
       BucketS3CompatibleCredentials,
       args,
-      { bucketId: "String!", environmentId: "String!", projectId: "String!" },
+      { bucketId: "String!", environmentId: "String!", projectId: "String!", readOnly: "Boolean" },
       [RailwayBucketCredentialsNotReadySpec, RailwayNotFoundSpec, ...globalErrors],
     ),
   buildLogs: (args: {
@@ -12844,6 +12910,18 @@ export const Railway = {
       SandboxSession,
       args,
       { after: "String", before: "String", cloudAgentId: "ID!", first: "Int", last: "Int" },
+      globalErrors,
+    ),
+  cloudAgentOutputNames: (args: {
+    readonly cloudAgentId: string;
+    readonly sessionId: string;
+  }): Query<ReadonlyArray<CloudAgentOutputName>, RailwayGlobalError> =>
+    rootList(
+      "query",
+      "cloudAgentOutputNames",
+      CloudAgentOutputName,
+      args,
+      { cloudAgentId: "ID!", sessionId: "String!" },
       globalErrors,
     ),
   cloudAgents: (args: {
@@ -12948,13 +13026,14 @@ export const Railway = {
   databasePasswordRotationProgress: (args: {
     readonly environmentId: string;
     readonly serviceId: string;
+    readonly readOnly?: boolean | null | undefined;
   }): Query<DatabasePasswordRotationProgress | null, RailwayGlobalError> =>
     root(
       "query",
       "databasePasswordRotationProgress",
       DatabasePasswordRotationProgress,
       args,
-      { environmentId: "String!", serviceId: "String!" },
+      { environmentId: "String!", readOnly: "Boolean", serviceId: "String!" },
       globalErrors,
     ),
   deployment: (args: {
@@ -15021,6 +15100,7 @@ export const Railway = {
     readonly bucketId: string;
     readonly environmentId: string;
     readonly projectId: string;
+    readonly readOnly?: boolean | null | undefined;
     readonly redeployDependents?: boolean | null | undefined;
   }): Query<BucketS3CompatibleCredentials, RailwayNotFound | RailwayGlobalError> =>
     root(
@@ -15032,6 +15112,7 @@ export const Railway = {
         bucketId: "String!",
         environmentId: "String!",
         projectId: "String!",
+        readOnly: "Boolean",
         redeployDependents: "Boolean",
       },
       [RailwayNotFoundSpec, ...globalErrors],
@@ -15218,6 +15299,31 @@ export const Railway = {
       false,
       args,
       { cloudAgentId: "ID!", sessionId: "String" },
+      globalErrors,
+    ),
+  cloudAgentOutputName: (args: {
+    readonly ask: string;
+    readonly cloudAgentId: string;
+    readonly sessionId: string;
+    readonly turnKey: string;
+    readonly chatName?: string | null | undefined;
+    readonly plan?: ReadonlyArray<string> | null | undefined;
+    readonly reply?: string | null | undefined;
+  }): Query<string | null, RailwayGlobalError> =>
+    rootLeaf(
+      "mutation",
+      "cloudAgentOutputName",
+      false,
+      args,
+      {
+        ask: "String!",
+        chatName: "String",
+        cloudAgentId: "ID!",
+        plan: "[String!]",
+        reply: "String",
+        sessionId: "String!",
+        turnKey: "String!",
+      },
       globalErrors,
     ),
   cloudAgentScratchpadCreate: (args: {
@@ -16550,6 +16656,17 @@ export const Railway = {
       args,
       { command: "String!", environmentId: "String!", id: "String!", timeoutSec: "Int" },
       [RailwaySandboxNotFoundSpec, ...globalErrors],
+    ),
+  sandboxFork: (args: {
+    readonly input: SandboxForkInput;
+  }): Query<ReadonlyArray<Sandbox>, RailwayGlobalError> =>
+    rootList(
+      "mutation",
+      "sandboxFork",
+      Sandbox,
+      args,
+      { input: "SandboxForkInput!" },
+      globalErrors,
     ),
   sandboxHeartbeat: (args: {
     readonly environmentId: string;

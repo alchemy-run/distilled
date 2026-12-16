@@ -2415,14 +2415,18 @@ export interface CreateGroupsControllerRequest {
   /** An optional description of the Group. */
   description?: string | null | undefined;
 }
+/** The type of issuer, which identifies who operates it. `openai` is accepted only when OpenAI-issued auth is enabled for your team. */
+export type CreateIssuerTrustsControllerRequestType = "claude" | "openai";
 export interface CreateIssuerTrustsControllerRequest {
   /** The ID of the organization. */
   organization_id: string;
-  /** The type of issuer, which identifies who operates it. */
-  type: string;
+  /** The type of issuer, which identifies who operates it. `openai` is accepted only when OpenAI-issued auth is enabled for your team. */
+  type: CreateIssuerTrustsControllerRequestType | (string & {});
   /** The issuer URL. WorkOS fetches the issuer's OpenID configuration to confirm it before creating the trust. */
   issuer: string;
 }
+/** The type of issuer, which identifies who operates it. */
+export type IssuerTrustType = "claude" | "openai";
 export interface IssuerTrust {
   /** The Issuer Trust object. */
   object: string;
@@ -2431,7 +2435,7 @@ export interface IssuerTrust {
   /** The ID of the Organization that trusts the issuer. */
   organization_id: string;
   /** The type of issuer, which identifies who operates it. */
-  type: string;
+  type: IssuerTrustType;
   /** The issuer URL. ID-JAGs whose `iss` claim equals this URL are exchanged for access tokens scoped to the Organization. */
   issuer: string;
   /** Whether ID-JAGs from the issuer are accepted. A trust is created disabled. */
@@ -3606,7 +3610,7 @@ export interface DeleteAuthorizationResourcesControllerResponse {}
 export interface DeleteAuthorizedApplicationsControllerRequest {
   /** The ID of the user. */
   user_id: string;
-  /** The ID or client ID of the application. */
+  /** The ID of the authorized application, or the ID or client ID of the application. */
   application_id: string;
 }
 export interface DeleteAuthorizedApplicationsControllerResponse {}
@@ -6538,7 +6542,7 @@ export interface EventSchemaData {
   client_kind?: string | undefined;
   /** The ID of the protected resource that refused the client, or `null` when refused by the environment's trusted client list without a protected resource. */
   protected_resource_id?: string | null | undefined;
-  /** Where the client was refused: `authorize` for an authorization request, `authorization_code` for an authorization code exchange, and `jwt_bearer` or `claude_id_jag` for a token exchange. */
+  /** Where the client was refused: `authorize` for an authorization request, `authorization_code` for an authorization code exchange, and `jwt_bearer`, `claude_id_jag` or `openai_id_jag` for a token exchange. `claude_id_jag` is the exchange of an ID-JAG from a Claude issuer the organization trusts, and `openai_id_jag` of one from an OpenAI issuer. */
   point?: string | undefined;
   /** Which clients the protected resource admitted when it refused this one: `any`, `verified`, `specific`, or `verified_or_specific`. `any` appears only with the reason `disallowed`. */
   allowed_clients?: string | undefined;
@@ -10967,6 +10971,7 @@ export type ErrorBodyCode =
   | "name_already_in_use"
   | "no_pending_email_change"
   | "not_claude_issuer"
+  | "not_openai_issuer"
   | "oidc_options_required"
   | "one_time_code_expired"
   | "one_time_code_previously_used"
@@ -13229,7 +13234,7 @@ export const DeleteAuthorizationResourcesController: API.OperationMethod<
 }));
 
 export type DeleteAuthorizedApplicationsControllerError = NotFound | WorkosOpError;
-/** Delete an authorized application Delete an existing Authorized Connect Application. */
+/** Delete an authorized application Revoke an authorized Connect application for a user. Passing an authorized application ID (`authorized_connect_app_...`) revokes that authorization (along with any sibling authorizations sharing consent through the same OAuth resource template); passing an application ID or client ID revokes all authorizations for the user and application. */
 export const DeleteAuthorizedApplicationsController: API.OperationMethod<
   DeleteAuthorizedApplicationsControllerRequest,
   DeleteAuthorizedApplicationsControllerResponse,

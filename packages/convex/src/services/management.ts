@@ -1458,6 +1458,11 @@ export interface UpdateTeamMemberRoleRequest {
   customRoles?: UpdateTeamMemberRoleRequestCustomRolesList | null | undefined;
 }
 export interface UpdateTeamMemberRoleResponse {}
+export interface ValidateCustomDomainsRequest {
+  /** Deployment name */
+  deploymentName: string;
+}
+export interface ValidateCustomDomainsResponse {}
 export type CancelTeamMemberInviteError =
   | AccessTokenInvalid
   | OperationNotPermitted
@@ -2845,6 +2850,24 @@ export const updateTeamMemberRole: API.OperationMethod<
   span: "UpdateTeamMemberRole",
 }));
 
+export type ValidateCustomDomainsError = ConvexOpError;
+/** Validate custom domains Revalidate the DNS records of the deployment's custom domains that aren't verified yet. */
+export const validateCustomDomains: API.OperationMethod<
+  ValidateCustomDomainsRequest,
+  ValidateCustomDomainsResponse,
+  ValidateCustomDomainsError,
+  ConvexOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(256, __c64, 0) as any as S.Schema<ValidateCustomDomainsRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<ValidateCustomDomainsResponse>,
+  errors: [],
+  serviceErrors: ConvexServiceErrors,
+  protocol: ConvexProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ValidateCustomDomains",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
@@ -4080,6 +4103,22 @@ function __c63(j: number): any {
           T.Http({ method: "POST", uri: "/teams/{team_id}/update_team_member_role", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateTeamMemberRoleRequest" });
+  }
+}
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          deploymentName: S.String.pipe(T.Label("deployment_name")),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/deployments/{deployment_name}/validate_custom_domains",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ValidateCustomDomainsRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -82,50 +82,16 @@ export interface GetRestApisRequest {
   api: string;
 }
 export interface RestDescriptionEndpointsItem {
-  /** Whether this endpoint is deprecated */
-  deprecated?: boolean | undefined;
-  /** The URL of the endpoint target host */
-  endpointUrl?: string | undefined;
-  /** A string describing the host designated by the URL */
-  description?: string | undefined;
   /** The location of the endpoint */
   location?: string | undefined;
+  /** The URL of the endpoint target host */
+  endpointUrl?: string | undefined;
+  /** Whether this endpoint is deprecated */
+  deprecated?: boolean | undefined;
+  /** A string describing the host designated by the URL */
+  description?: string | undefined;
 }
 export type RestDescriptionEndpointsItemList = Array<RestDescriptionEndpointsItem>;
-export type StringList = Array<string>;
-export interface RestMethodMediaUploadProtocolsResumable {
-  /** The URI path to be used for upload. Should be used in conjunction with the basePath property at the api-level. */
-  path?: string | undefined;
-  /** True if this endpoint supports uploading multipart media. */
-  multipart?: boolean | undefined;
-}
-export interface RestMethodMediaUploadProtocolsSimple {
-  /** True if this endpoint supports upload multipart media. */
-  multipart?: boolean | undefined;
-  /** The URI path to be used for upload. Should be used in conjunction with the basePath property at the api-level. */
-  path?: string | undefined;
-}
-export interface RestMethodMediaUploadProtocols {
-  /** Supports the Resumable Media Upload protocol. */
-  resumable?: RestMethodMediaUploadProtocolsResumable | undefined;
-  /** Supports uploading as a single HTTP request. */
-  simple?: RestMethodMediaUploadProtocolsSimple | undefined;
-}
-export interface RestMethodMediaUpload {
-  /** Supported upload protocols. */
-  protocols?: RestMethodMediaUploadProtocols | undefined;
-  /** Maximum size of a media upload, such as "1MB", "2GB" or "3TB". */
-  maxSize?: string | undefined;
-  /** MIME Media Ranges for acceptable media uploads to this method. */
-  accept?: StringList | undefined;
-}
-export interface RestMethodRequest {
-  /** Schema ID for the request schema. */
-  $ref?: string | undefined;
-  /** parameter name. */
-  parameterName?: string | undefined;
-}
-export type BooleanList = Array<boolean>;
 export interface JsonSchemaVariantMapItem {
   type_value?: string | undefined;
   $ref?: string | undefined;
@@ -137,115 +103,140 @@ export interface JsonSchemaVariant {
   /** The map of discriminant value to schema to use for parsing.. */
   map?: JsonSchemaVariantMapItemList | undefined;
 }
+export type StringList = Array<string>;
 export interface JsonSchemaAnnotations {
   /** A list of methods for which this property is required on requests. */
   required?: StringList | undefined;
 }
+export type BooleanList = Array<boolean>;
 export interface JsonSchema {
+  /** In a variant data type, the value of one property is used to determine how to interpret the entire entity. Its value must exist in a map of descriminant values to schema names. */
+  variant?: JsonSchemaVariant | undefined;
+  /** A description of this object. */
+  description?: string | undefined;
+  /** The regular expression this parameter must conform to. Uses Java 6 regex format: http://docs.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html */
+  pattern?: string | undefined;
+  /** If this is a schema for an array, this property is the schema for each element in the array. */
+  items?: JsonSchema | undefined;
+  /** Additional information about this property. */
+  annotations?: JsonSchemaAnnotations | undefined;
+  /** Whether this parameter goes in the query or the path for REST requests. */
+  location?: string | undefined;
+  /** An additional regular expression or key that helps constrain the value. For more details see: http://tools.ietf.org/html/draft-zyp-json-schema-03#section-5.23 */
+  format?: string | undefined;
+  /** The descriptions for the enums. Each position maps to the corresponding value in the "enum" array. */
+  enumDescriptions?: StringList | undefined;
+  /** Whether the parameter is deprecated. */
+  deprecated?: boolean | undefined;
+  /** The minimum value of this parameter. */
+  minimum?: string | undefined;
+  /** Whether the parameter is required. */
+  required?: boolean | undefined;
   /** If this is a schema for an object, this property is the schema for any additional properties with dynamic keys on this object. */
   additionalProperties?: JsonSchema | undefined;
   /** The default value of this property (if one exists). */
   default?: string | undefined;
-  /** The regular expression this parameter must conform to. Uses Java 6 regex format: http://docs.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html */
-  pattern?: string | undefined;
-  /** The deprecation status for the enums. Each position maps to the corresponding value in the "enum" array. */
-  enumDeprecated?: BooleanList | undefined;
-  /** In a variant data type, the value of one property is used to determine how to interpret the entire entity. Its value must exist in a map of descriminant values to schema names. */
-  variant?: JsonSchemaVariant | undefined;
-  /** The minimum value of this parameter. */
-  minimum?: string | undefined;
   /** Whether this parameter may appear multiple times. */
   repeated?: boolean | undefined;
-  /** The maximum value of this parameter. */
-  maximum?: string | undefined;
+  /** A reference to another schema. The value of this property is the "id" of another schema. */
+  $ref?: string | undefined;
+  /** The value type for this schema. A list of values can be found here: http://tools.ietf.org/html/draft-zyp-json-schema-03#section-5.1 */
+  type?: string | undefined;
   /** The value is read-only, generated by the service. The value cannot be modified by the client. If the value is included in a POST, PUT, or PATCH request, it is ignored by the service. */
   readOnly?: boolean | undefined;
   /** Unique identifier for this schema. */
   id?: string | undefined;
-  /** Whether this parameter goes in the query or the path for REST requests. */
-  location?: string | undefined;
-  /** Values this parameter may take (if it is an enum). */
-  enum?: StringList | undefined;
-  /** Additional information about this property. */
-  annotations?: JsonSchemaAnnotations | undefined;
-  /** An additional regular expression or key that helps constrain the value. For more details see: http://tools.ietf.org/html/draft-zyp-json-schema-03#section-5.23 */
-  format?: string | undefined;
-  /** A reference to another schema. The value of this property is the "id" of another schema. */
-  $ref?: string | undefined;
-  /** Whether the parameter is required. */
-  required?: boolean | undefined;
-  /** Whether the parameter is deprecated. */
-  deprecated?: boolean | undefined;
-  /** The descriptions for the enums. Each position maps to the corresponding value in the "enum" array. */
-  enumDescriptions?: StringList | undefined;
-  /** A description of this object. */
-  description?: string | undefined;
-  /** If this is a schema for an array, this property is the schema for each element in the array. */
-  items?: JsonSchema | undefined;
-  /** The value type for this schema. A list of values can be found here: http://tools.ietf.org/html/draft-zyp-json-schema-03#section-5.1 */
-  type?: string | undefined;
+  /** The maximum value of this parameter. */
+  maximum?: string | undefined;
   /** If this is a schema for an object, list the schema for each property of this object. */
   properties?: JsonSchemaMap | undefined;
+  /** The deprecation status for the enums. Each position maps to the corresponding value in the "enum" array. */
+  enumDeprecated?: BooleanList | undefined;
+  /** Values this parameter may take (if it is an enum). */
+  enum?: StringList | undefined;
 }
 export type JsonSchemaMap = { [key: string]: JsonSchema | undefined };
+export interface RestDescriptionIcons {
+  /** The URL of the 32x32 icon. */
+  x32?: string | undefined;
+  /** The URL of the 16x16 icon. */
+  x16?: string | undefined;
+}
+export interface RestMethodRequest {
+  /** parameter name. */
+  parameterName?: string | undefined;
+  /** Schema ID for the request schema. */
+  $ref?: string | undefined;
+}
 export interface RestMethodResponse {
   /** Schema ID for the response schema. */
   $ref?: string | undefined;
 }
+export interface RestMethodMediaUploadProtocolsSimple {
+  /** The URI path to be used for upload. Should be used in conjunction with the basePath property at the api-level. */
+  path?: string | undefined;
+  /** True if this endpoint supports upload multipart media. */
+  multipart?: boolean | undefined;
+}
+export interface RestMethodMediaUploadProtocolsResumable {
+  /** The URI path to be used for upload. Should be used in conjunction with the basePath property at the api-level. */
+  path?: string | undefined;
+  /** True if this endpoint supports uploading multipart media. */
+  multipart?: boolean | undefined;
+}
+export interface RestMethodMediaUploadProtocols {
+  /** Supports uploading as a single HTTP request. */
+  simple?: RestMethodMediaUploadProtocolsSimple | undefined;
+  /** Supports the Resumable Media Upload protocol. */
+  resumable?: RestMethodMediaUploadProtocolsResumable | undefined;
+}
+export interface RestMethodMediaUpload {
+  /** Maximum size of a media upload, such as "1MB", "2GB" or "3TB". */
+  maxSize?: string | undefined;
+  /** Supported upload protocols. */
+  protocols?: RestMethodMediaUploadProtocols | undefined;
+  /** MIME Media Ranges for acceptable media uploads to this method. */
+  accept?: StringList | undefined;
+}
 export interface RestMethod {
-  /** Media upload parameters. */
-  mediaUpload?: RestMethodMediaUpload | undefined;
-  /** Ordered list of required parameters, serves as a hint to clients on how to structure their method signatures. The array is ordered such that the "most-significant" parameter appears first. */
-  parameterOrder?: StringList | undefined;
+  /** Description of this method. */
+  description?: string | undefined;
   /** OAuth 2.0 scopes applicable to this method. */
   scopes?: StringList | undefined;
-  /** The API Version of this method, as passed in via the `X-Goog-Api-Version` header or `$apiVersion` query parameter. */
-  apiVersion?: string | undefined;
-  /** The URI path of this REST method. Should be used in conjunction with the basePath property at the api-level. */
-  path?: string | undefined;
-  /** A unique ID for this method. This property can be used to match methods between different versions of Discovery. */
-  id?: string | undefined;
-  /** Whether this method supports subscriptions. */
-  supportsSubscription?: boolean | undefined;
-  /** The schema for the request. */
-  request?: RestMethodRequest | undefined;
+  /** HTTP method used by this method. */
+  httpMethod?: string | undefined;
   /** Details for all parameters in this method. */
   parameters?: JsonSchemaMap | undefined;
-  /** Whether this method supports media downloads. */
-  supportsMediaDownload?: boolean | undefined;
-  /** Whether this method supports media uploads. */
-  supportsMediaUpload?: boolean | undefined;
-  /** The schema for the response. */
-  response?: RestMethodResponse | undefined;
-  /** Indicates that downloads from this method should use the download service URL (i.e. "/download"). Only applies if the method supports media download. */
-  useMediaDownloadService?: boolean | undefined;
   /** The URI path of this REST method in (RFC 6570) format without level 2 features ({+var}). Supplementary to the path property. */
   flatPath?: string | undefined;
   /** Whether this method requires an ETag to be specified. The ETag is sent as an HTTP If-Match or If-None-Match header. */
   etagRequired?: boolean | undefined;
-  /** Description of this method. */
-  description?: string | undefined;
+  /** The URI path of this REST method. Should be used in conjunction with the basePath property at the api-level. */
+  path?: string | undefined;
+  /** The schema for the request. */
+  request?: RestMethodRequest | undefined;
+  /** Whether this method supports media uploads. */
+  supportsMediaUpload?: boolean | undefined;
+  /** Whether this method supports subscriptions. */
+  supportsSubscription?: boolean | undefined;
+  /** Indicates that downloads from this method should use the download service URL (i.e. "/download"). Only applies if the method supports media download. */
+  useMediaDownloadService?: boolean | undefined;
   /** Whether this method is deprecated. */
   deprecated?: boolean | undefined;
-  /** HTTP method used by this method. */
-  httpMethod?: string | undefined;
+  /** The API Version of this method, as passed in via the `X-Goog-Api-Version` header or `$apiVersion` query parameter. */
+  apiVersion?: string | undefined;
+  /** A unique ID for this method. This property can be used to match methods between different versions of Discovery. */
+  id?: string | undefined;
+  /** Ordered list of required parameters, serves as a hint to clients on how to structure their method signatures. The array is ordered such that the "most-significant" parameter appears first. */
+  parameterOrder?: StringList | undefined;
+  /** Whether this method supports media downloads. */
+  supportsMediaDownload?: boolean | undefined;
+  /** The schema for the response. */
+  response?: RestMethodResponse | undefined;
+  /** Media upload parameters. */
+  mediaUpload?: RestMethodMediaUpload | undefined;
 }
 export type RestMethodMap = { [key: string]: RestMethod | undefined };
-export interface RestResource {
-  /** Methods on this resource. */
-  methods?: RestMethodMap | undefined;
-  /** Sub-resources on this resource. */
-  resources?: RestResourceMap | undefined;
-  /** Whether this resource is deprecated. */
-  deprecated?: boolean | undefined;
-}
-export type RestResourceMap = { [key: string]: RestResource | undefined };
-export interface RestDescriptionIcons {
-  /** The URL of the 16x16 icon. */
-  x16?: string | undefined;
-  /** The URL of the 32x32 icon. */
-  x32?: string | undefined;
-}
 export interface RestDescriptionAuthOauth2ScopesValue {
   /** Description of scope. */
   description?: string | undefined;
@@ -261,103 +252,117 @@ export interface RestDescriptionAuth {
   /** OAuth 2.0 authentication information. */
   oauth2?: RestDescriptionAuthOauth2 | undefined;
 }
+export interface RestResource {
+  /** Whether this resource is deprecated. */
+  deprecated?: boolean | undefined;
+  /** Sub-resources on this resource. */
+  resources?: RestResourceMap | undefined;
+  /** Methods on this resource. */
+  methods?: RestMethodMap | undefined;
+}
+export type RestResourceMap = { [key: string]: RestResource | undefined };
 export interface RestDescription {
-  /** The root URL under which all API services live. */
-  rootUrl?: string | undefined;
-  /** The version of this API. */
-  revision?: string | undefined;
-  /** A list of location-based endpoint objects for this API. Each object contains the endpoint URL, location, description and deprecation status. */
-  endpoints?: RestDescriptionEndpointsItemList | undefined;
-  /** The package of the owner of this API. See ownerDomain. */
-  packagePath?: string | undefined;
-  /** [DEPRECATED] The base path for REST requests. */
-  basePath?: string | undefined;
-  /** The description of this API. */
-  description?: string | undefined;
   /** Indicates how the API name should be capitalized and split into various parts. Useful for generating pretty class names. */
   canonicalName?: string | undefined;
+  /** The path for REST batch requests. */
+  batchPath?: string | undefined;
+  /** The base path for all REST requests. */
+  servicePath?: string | undefined;
   /** The name of this API. */
   name?: string | undefined;
+  /** The name of the owner of this API. See ownerDomain. */
+  ownerName?: string | undefined;
+  /** A list of location-based endpoint objects for this API. Each object contains the endpoint URL, location, description and deprecation status. */
+  endpoints?: RestDescriptionEndpointsItemList | undefined;
+  /** A link to human readable documentation for the API. */
+  documentationLink?: string | undefined;
+  version_module?: boolean | undefined;
+  /** The ETag for this response. */
+  etag?: string | undefined;
+  /** The schemas for this API. */
+  schemas?: JsonSchemaMap | undefined;
+  /** The root URL under which all API services live. */
+  rootUrl?: string | undefined;
+  /** Links to 16x16 and 32x32 icons representing the API. */
+  icons?: RestDescriptionIcons | undefined;
   /** Enable exponential backoff for suitable methods in the generated clients. */
   exponentialBackoffDefault?: boolean | undefined;
   /** [DEPRECATED] The base URL for REST requests. */
   baseUrl?: string | undefined;
-  /** Labels for the status of this API, such as labs or deprecated. */
-  labels?: StringList | undefined;
-  /** The resources in this API. */
-  resources?: RestResourceMap | undefined;
-  /** The ETag for this response. */
-  etag?: string | undefined;
-  /** A link to human readable documentation for the API. */
-  documentationLink?: string | undefined;
-  /** The version of this API. */
-  version?: string | undefined;
-  /** A list of supported features for this API. */
-  features?: StringList | undefined;
-  /** The protocol described by this document. */
-  protocol?: string | undefined;
-  /** The name of the owner of this API. See ownerDomain. */
-  ownerName?: string | undefined;
-  /** The kind for this response. */
-  kind?: string | undefined;
-  version_module?: boolean | undefined;
-  /** The base path for all REST requests. */
-  servicePath?: string | undefined;
-  /** Indicate the version of the Discovery API used to generate this doc. */
-  discoveryVersion?: string | undefined;
-  /** Common parameters that apply across all apis. */
-  parameters?: JsonSchemaMap | undefined;
-  /** The schemas for this API. */
-  schemas?: JsonSchemaMap | undefined;
   /** The domain of the owner of this API. Together with the ownerName and a packagePath values, this can be used to generate a library for this API which would have a unique fully qualified name. */
   ownerDomain?: string | undefined;
-  /** The path for REST batch requests. */
-  batchPath?: string | undefined;
-  /** Links to 16x16 and 32x32 icons representing the API. */
-  icons?: RestDescriptionIcons | undefined;
-  /** API-level methods for this API. */
-  methods?: RestMethodMap | undefined;
-  /** The title of this API. */
-  title?: string | undefined;
-  /** Authentication information. */
-  auth?: RestDescriptionAuth | undefined;
+  /** The package of the owner of this API. See ownerDomain. */
+  packagePath?: string | undefined;
+  /** [DEPRECATED] The base path for REST requests. */
+  basePath?: string | undefined;
   /** The ID of this API. */
   id?: string | undefined;
+  /** The kind for this response. */
+  kind?: string | undefined;
+  /** The title of this API. */
+  title?: string | undefined;
+  /** The version of this API. */
+  revision?: string | undefined;
+  /** API-level methods for this API. */
+  methods?: RestMethodMap | undefined;
+  /** The version of this API. */
+  version?: string | undefined;
+  /** Authentication information. */
+  auth?: RestDescriptionAuth | undefined;
+  /** Indicate the version of the Discovery API used to generate this doc. */
+  discoveryVersion?: string | undefined;
+  /** The description of this API. */
+  description?: string | undefined;
+  /** The protocol described by this document. */
+  protocol?: string | undefined;
+  /** A list of supported features for this API. */
+  features?: StringList | undefined;
+  /** The resources in this API. */
+  resources?: RestResourceMap | undefined;
+  /** Common parameters that apply across all apis. */
+  parameters?: JsonSchemaMap | undefined;
+  /** Labels for the status of this API, such as labs or deprecated. */
+  labels?: StringList | undefined;
 }
 export interface ListApisRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Only include APIs with the given name. */
-  name?: string | undefined;
   /** Return only the preferred version of an API. */
   preferred?: boolean | undefined;
-}
-export type DirectoryListItemsItemIcons = RestDescriptionIcons;
-export interface DirectoryListItemsItem {
-  /** A link to the discovery document. */
-  discoveryLink?: string | undefined;
-  /** The version of the API. */
-  version?: string | undefined;
-  /** Links to 16x16 and 32x32 icons representing the API. */
-  icons?: RestDescriptionIcons | undefined;
-  /** The name of the API. */
+  /** Only include APIs with the given name. */
   name?: string | undefined;
-  /** A link to human readable documentation for the API. */
-  documentationLink?: string | undefined;
-  /** The description of this API. */
-  description?: string | undefined;
-  /** The title of this API. */
-  title?: string | undefined;
-  /** True if this version is the preferred version to use. */
-  preferred?: boolean | undefined;
+}
+export interface DirectoryListItemsItemIcons {
+  /** The URL of the 16x16 icon. */
+  x16?: string | undefined;
+  /** The URL of the 32x32 icon. */
+  x32?: string | undefined;
+}
+export interface DirectoryListItemsItem {
+  /** Links to 16x16 and 32x32 icons representing the API. */
+  icons?: DirectoryListItemsItemIcons | undefined;
   /** The id of this API. */
   id?: string | undefined;
-  /** The kind for this response. */
-  kind?: string | undefined;
+  /** True if this version is the preferred version to use. */
+  preferred?: boolean | undefined;
+  /** The name of the API. */
+  name?: string | undefined;
+  /** A link to the discovery document. */
+  discoveryLink?: string | undefined;
+  /** A link to human readable documentation for the API. */
+  documentationLink?: string | undefined;
   /** The URL for the discovery REST document. */
   discoveryRestUrl?: string | undefined;
+  /** The description of this API. */
+  description?: string | undefined;
   /** Labels for the status of this API, such as labs or deprecated. */
   labels?: StringList | undefined;
+  /** The kind for this response. */
+  kind?: string | undefined;
+  /** The title of this API. */
+  title?: string | undefined;
+  /** The version of the API. */
+  version?: string | undefined;
 }
 export type DirectoryListItemsItemList = Array<DirectoryListItemsItem>;
 export interface DirectoryList {
@@ -395,7 +400,7 @@ export const listApis: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<ListApisRequest>,
-  output: __S(67, __c2, 3) as any as S.Schema<DirectoryList>,
+  output: __S(68, __c2, 4) as any as S.Schema<DirectoryList>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -424,10 +429,10 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deprecated: S.optional(S.Boolean),
-          endpointUrl: S.optional(S.String),
-          description: S.optional(S.String),
           location: S.optional(S.String),
+          endpointUrl: S.optional(S.String),
+          deprecated: S.optional(S.Boolean),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "RestDescriptionEndpointsItem" });
     case 2:
@@ -435,119 +440,119 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String),
-          multipart: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "RestMethodMediaUploadProtocolsResumable" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          multipart: S.optional(S.Boolean),
-          path: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RestMethodMediaUploadProtocolsSimple" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          resumable: S.optional(__S(3, __c0, 3)),
-          simple: S.optional(__S(4, __c0, 4)),
-        }),
-      ).annotate({ identifier: "RestMethodMediaUploadProtocols" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          protocols: S.optional(__S(5, __c0, 5)),
-          maxSize: S.optional(S.String),
-          accept: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({ identifier: "RestMethodMediaUpload" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          $ref: S.optional(S.String),
-          parameterName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RestMethodRequest" });
-    case 8:
-      return S.Array(S.Boolean);
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
           type_value: S.optional(S.String),
           $ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "JsonSchemaVariantMapItem" });
-    case 10:
-      return S.Array(__S(9, __c0, 9));
-    case 11:
+    case 4:
+      return S.Array(__S(3, __c0, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           discriminant: S.optional(S.String),
-          map: S.optional(__S(10, __c0, 10)),
+          map: S.optional(__S(4, __c0, 4)),
         }),
       ).annotate({ identifier: "JsonSchemaVariant" });
-    case 12:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           required: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "JsonSchemaAnnotations" });
-    case 13:
+    case 7:
+      return S.Array(S.Boolean);
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          additionalProperties: S.optional(__S(13, __c0, 13)),
-          default: S.optional(S.String),
+          variant: S.optional(__S(5, __c0, 5)),
+          description: S.optional(S.String),
           pattern: S.optional(S.String),
-          enumDeprecated: S.optional(__S(8, __c0, 8)),
-          variant: S.optional(__S(11, __c0, 11)),
+          items: S.optional(__S(8, __c0, 8)),
+          annotations: S.optional(__S(6, __c0, 6)),
+          location: S.optional(S.String),
+          format: S.optional(S.String),
+          enumDescriptions: S.optional(__S(32, __c1, 0)),
+          deprecated: S.optional(S.Boolean),
           minimum: S.optional(S.String),
+          required: S.optional(S.Boolean),
+          additionalProperties: S.optional(__S(8, __c0, 8)),
+          default: S.optional(S.String),
           repeated: S.optional(S.Boolean),
-          maximum: S.optional(S.String),
+          $ref: S.optional(S.String),
+          type: S.optional(S.String),
           readOnly: S.optional(S.Boolean),
           id: S.optional(S.String),
-          location: S.optional(S.String),
+          maximum: S.optional(S.String),
+          properties: S.optional(S.suspend(() => __S(9, __c0, 9))),
+          enumDeprecated: S.optional(__S(7, __c0, 7)),
           enum: S.optional(__S(32, __c1, 0)),
-          annotations: S.optional(__S(12, __c0, 12)),
-          format: S.optional(S.String),
-          $ref: S.optional(S.String),
-          required: S.optional(S.Boolean),
-          deprecated: S.optional(S.Boolean),
-          enumDescriptions: S.optional(__S(32, __c1, 0)),
-          description: S.optional(S.String),
-          items: S.optional(__S(13, __c0, 13)),
-          type: S.optional(S.String),
-          properties: S.optional(S.suspend(() => __S(14, __c0, 14))),
         }),
       ).annotate({ identifier: "JsonSchema" });
-    case 14:
-      return S.Record(S.String, __S(13, __c0, 13));
-    case 15:
+    case 9:
+      return S.Record(S.String, __S(8, __c0, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          x32: S.optional(S.String),
+          x16: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RestDescriptionIcons" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          parameterName: S.optional(S.String),
+          $ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RestMethodRequest" });
+    case 12:
       return S.suspend(() =>
         S.Struct({
           $ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "RestMethodResponse" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.optional(S.String),
+          multipart: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "RestMethodMediaUploadProtocolsSimple" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          simple: S.optional(__S(13, __c0, 13)),
+          resumable: S.optional(__S(13, __c0, 13)),
+        }),
+      ).annotate({ identifier: "RestMethodMediaUploadProtocols" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          maxSize: S.optional(S.String),
+          protocols: S.optional(__S(14, __c0, 14)),
+          accept: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RestMethodMediaUpload" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          mediaUpload: S.optional(__S(6, __c0, 6)),
-          parameterOrder: S.optional(__S(32, __c1, 0)),
+          description: S.optional(S.String),
           scopes: S.optional(__S(32, __c1, 0)),
-          apiVersion: S.optional(S.String),
-          path: S.optional(S.String),
-          id: S.optional(S.String),
-          supportsSubscription: S.optional(S.Boolean),
-          request: S.optional(__S(7, __c0, 7)),
-          parameters: S.optional(__S(14, __c0, 14)),
-          supportsMediaDownload: S.optional(S.Boolean),
-          supportsMediaUpload: S.optional(S.Boolean),
-          response: S.optional(__S(15, __c0, 15)),
-          useMediaDownloadService: S.optional(S.Boolean),
+          httpMethod: S.optional(S.String),
+          parameters: S.optional(__S(9, __c0, 9)),
           flatPath: S.optional(S.String),
           etagRequired: S.optional(S.Boolean),
-          description: S.optional(S.String),
+          path: S.optional(S.String),
+          request: S.optional(__S(11, __c0, 11)),
+          supportsMediaUpload: S.optional(S.Boolean),
+          supportsSubscription: S.optional(S.Boolean),
+          useMediaDownloadService: S.optional(S.Boolean),
           deprecated: S.optional(S.Boolean),
-          httpMethod: S.optional(S.String),
+          apiVersion: S.optional(S.String),
+          id: S.optional(S.String),
+          parameterOrder: S.optional(__S(32, __c1, 0)),
+          supportsMediaDownload: S.optional(S.Boolean),
+          response: S.optional(__S(12, __c0, 12)),
+          mediaUpload: S.optional(__S(15, __c0, 15)),
         }),
       ).annotate({ identifier: "RestMethod" });
     case 17:
@@ -555,67 +560,67 @@ function __c0(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          methods: S.optional(__S(17, __c0, 17)),
-          resources: S.optional(S.suspend(() => __S(19, __c0, 19))),
-          deprecated: S.optional(S.Boolean),
+          description: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RestResource" });
+      ).annotate({ identifier: "RestDescriptionAuthOauth2ScopesValue" });
     case 19:
       return S.Record(S.String, __S(18, __c0, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
+          scopes: S.optional(__S(19, __c0, 19)),
         }),
-      ).annotate({ identifier: "RestDescriptionAuthOauth2ScopesValue" });
+      ).annotate({ identifier: "RestDescriptionAuthOauth2" });
     case 21:
-      return S.Record(S.String, __S(20, __c0, 20));
+      return S.suspend(() =>
+        S.Struct({
+          oauth2: S.optional(__S(20, __c0, 20)),
+        }),
+      ).annotate({ identifier: "RestDescriptionAuth" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          scopes: S.optional(__S(21, __c0, 21)),
+          deprecated: S.optional(S.Boolean),
+          resources: S.optional(S.suspend(() => __S(23, __c0, 23))),
+          methods: S.optional(__S(17, __c0, 17)),
         }),
-      ).annotate({ identifier: "RestDescriptionAuthOauth2" });
+      ).annotate({ identifier: "RestResource" });
     case 23:
-      return S.suspend(() =>
-        S.Struct({
-          oauth2: S.optional(__S(22, __c0, 22)),
-        }),
-      ).annotate({ identifier: "RestDescriptionAuth" });
+      return S.Record(S.String, __S(22, __c0, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          rootUrl: S.optional(S.String),
-          revision: S.optional(S.String),
-          endpoints: S.optional(__S(2, __c0, 2)),
-          packagePath: S.optional(S.String),
-          basePath: S.optional(S.String),
-          description: S.optional(S.String),
           canonicalName: S.optional(S.String),
+          batchPath: S.optional(S.String),
+          servicePath: S.optional(S.String),
           name: S.optional(S.String),
+          ownerName: S.optional(S.String),
+          endpoints: S.optional(__S(2, __c0, 2)),
+          documentationLink: S.optional(S.String),
+          version_module: S.optional(S.Boolean),
+          etag: S.optional(S.String),
+          schemas: S.optional(__S(9, __c0, 9)),
+          rootUrl: S.optional(S.String),
+          icons: S.optional(__S(10, __c0, 10)),
           exponentialBackoffDefault: S.optional(S.Boolean),
           baseUrl: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
-          resources: S.optional(__S(19, __c0, 19)),
-          etag: S.optional(S.String),
-          documentationLink: S.optional(S.String),
-          version: S.optional(S.String),
-          features: S.optional(__S(32, __c1, 0)),
-          protocol: S.optional(S.String),
-          ownerName: S.optional(S.String),
-          kind: S.optional(S.String),
-          version_module: S.optional(S.Boolean),
-          servicePath: S.optional(S.String),
-          discoveryVersion: S.optional(S.String),
-          parameters: S.optional(__S(14, __c0, 14)),
-          schemas: S.optional(__S(14, __c0, 14)),
           ownerDomain: S.optional(S.String),
-          batchPath: S.optional(S.String),
-          icons: S.optional(__S(33, __c1, 1)),
-          methods: S.optional(__S(17, __c0, 17)),
-          title: S.optional(S.String),
-          auth: S.optional(__S(23, __c0, 23)),
+          packagePath: S.optional(S.String),
+          basePath: S.optional(S.String),
           id: S.optional(S.String),
+          kind: S.optional(S.String),
+          title: S.optional(S.String),
+          revision: S.optional(S.String),
+          methods: S.optional(__S(17, __c0, 17)),
+          version: S.optional(S.String),
+          auth: S.optional(__S(21, __c0, 21)),
+          discoveryVersion: S.optional(S.String),
+          description: S.optional(S.String),
+          protocol: S.optional(S.String),
+          features: S.optional(__S(32, __c1, 0)),
+          resources: S.optional(__S(23, __c0, 23)),
+          parameters: S.optional(__S(9, __c0, 9)),
+          labels: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "RestDescription" });
   }
@@ -624,13 +629,6 @@ function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          x16: S.optional(S.String),
-          x32: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RestDescriptionIcons" });
   }
 }
 function __c2(j: number): any {
@@ -639,8 +637,8 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
           preferred: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -652,28 +650,35 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          discoveryLink: S.optional(S.String),
-          version: S.optional(S.String),
-          icons: S.optional(__S(33, __c1, 1)),
-          name: S.optional(S.String),
-          documentationLink: S.optional(S.String),
-          description: S.optional(S.String),
-          title: S.optional(S.String),
-          preferred: S.optional(S.Boolean),
+          x16: S.optional(S.String),
+          x32: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DirectoryListItemsItemIcons" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          icons: S.optional(__S(65, __c2, 1)),
           id: S.optional(S.String),
-          kind: S.optional(S.String),
+          preferred: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          discoveryLink: S.optional(S.String),
+          documentationLink: S.optional(S.String),
           discoveryRestUrl: S.optional(S.String),
+          description: S.optional(S.String),
           labels: S.optional(__S(32, __c1, 0)),
+          kind: S.optional(S.String),
+          title: S.optional(S.String),
+          version: S.optional(S.String),
         }),
       ).annotate({ identifier: "DirectoryListItemsItem" });
-    case 2:
-      return S.Array(__S(65, __c2, 1));
     case 3:
+      return S.Array(__S(66, __c2, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
           discoveryVersion: S.optional(S.String),
-          items: S.optional(__S(66, __c2, 2)),
+          items: S.optional(__S(67, __c2, 3)),
         }),
       ).annotate({ identifier: "DirectoryList" });
   }

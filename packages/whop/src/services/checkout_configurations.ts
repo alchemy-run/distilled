@@ -96,6 +96,7 @@ export interface CreateCheckoutConfigurationRequestCheckoutStyling {
     | null
     | undefined;
   button_color?: string | null | undefined;
+  /** One of `system`, `roboto`, `open_sans`. */
   font_family?: string | null | undefined;
 }
 /** Controls whether checkout charges the buyer immediately or saves payment details for later. Defaults to `payment`. */
@@ -262,7 +263,7 @@ export interface CreateCheckoutConfigurationRequestPaymentMethodConfiguration {
   /** Whether platform default payment methods are included. */
   include_platform_defaults?: boolean | undefined;
 }
-/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy. */
+/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode. In setup mode, `null` uses frictionless 3DS. Payment mode uses the variant policy. */
 export type CreateCheckoutConfigurationRequestThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
@@ -294,7 +295,7 @@ export interface CreateCheckoutConfigurationRequestVariantPaymentMethodConfigura
 }
 /** Sales method for the variant. */
 export type CreateCheckoutConfigurationRequestVariantReleaseMethod = "buy_now" | "waitlist";
-/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
+/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
 export type CreateCheckoutConfigurationRequestVariantThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
@@ -321,13 +322,13 @@ export interface CreateCheckoutConfigurationRequestVariant {
     | undefined;
   /** Three-letter ISO currency code for the variant's prices. */
   currency?: string | null | undefined;
-  /** Customer-visible variant description. */
+  /** Customer-visible variant description. Maximum 1000 characters. */
   description?: string | null | undefined;
   /** Access duration in days for expiration-based variants. */
   expiration_days?: number | null | undefined;
   /** Whether to create a new variant instead of reusing a matching one. */
   force_create_new_plan?: boolean | null | undefined;
-  /** Initial purchase price in the variant currency. */
+  /** Initial purchase price in the variant currency. Omit it for 0. */
   initial_price?: number | null | undefined;
   /** Custom key-value metadata stored on the variant. */
   metadata?: unknown | null | undefined;
@@ -346,11 +347,11 @@ export interface CreateCheckoutConfigurationRequestVariant {
     | (string & {})
     | null
     | undefined;
-  /** Recurring price charged each billing period. */
+  /** Recurring price charged each billing period. Omit it for 0. */
   renewal_price?: number | null | undefined;
-  /** Units available for purchase. */
+  /** Units available for purchase. Omit it for unlimited stock. */
   stock?: number | null | undefined;
-  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
+  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
   three_ds_level?:
     | CreateCheckoutConfigurationRequestVariantThreeDsLevel
     | (string & {})
@@ -389,7 +390,7 @@ export interface CreateCheckoutConfigurationRequest {
     | undefined;
   /** URL customers are sent to after checkout. */
   redirect_url?: string | null | undefined;
-  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy. */
+  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode. In setup mode, `null` uses frictionless 3DS. Payment mode uses the variant policy. */
   three_ds_level?:
     | CreateCheckoutConfigurationRequestThreeDsLevel
     | (string & {})
@@ -413,7 +414,7 @@ export type CreateCheckoutConfigurationResponseEffectivePaymentMethodConfigurati
 /** Payment methods explicitly enabled. */
 export type CreateCheckoutConfigurationResponseEffectivePaymentMethodConfigurationEnabledList =
   Array<string>;
-/** The configuration governing a checkout mounted from this configuration, resolved through every layer (its own overrides, the variant's, and the account's) -- the shape a session's `payment_method_configuration` carries. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults; `payment_method_configuration` stays this configuration's own editable override. */
+/** The configuration governing a checkout mounted from this configuration, resolved through every layer: its own overrides, the variant's and the account's. It has the shape a session's `payment_method_configuration` carries. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults. `payment_method_configuration` stays this configuration's own editable override. */
 export interface CreateCheckoutConfigurationResponseEffectivePaymentMethodConfiguration {
   /** Payment methods explicitly disabled. */
   disabled?:
@@ -443,7 +444,7 @@ export interface CreateCheckoutConfigurationResponsePaymentMethodConfiguration {
   /** Whether platform default payment methods are included. */
   include_platform_defaults?: boolean | undefined;
 }
-/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy. */
+/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode. In setup mode, `null` uses frictionless 3DS. Payment mode uses the variant policy. */
 export type CreateCheckoutConfigurationResponseThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
@@ -454,7 +455,7 @@ export type CreateCheckoutConfigurationResponseTrialEligibility = "once_per_vari
 export type CreateCheckoutConfigurationResponseVariantBillingType = "renewal" | "one_time";
 /** Sales method for the variant. */
 export type CreateCheckoutConfigurationResponseVariantReleaseMethod = "buy_now" | "waitlist";
-/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
+/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
 export type CreateCheckoutConfigurationResponseVariantThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
@@ -485,7 +486,7 @@ export interface CreateCheckoutConfigurationResponseVariant {
   release_method: CreateCheckoutConfigurationResponseVariantReleaseMethod;
   /** Recurring price charged each billing period. */
   renewal_price: number;
-  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
+  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
   three_ds_level: CreateCheckoutConfigurationResponseVariantThreeDsLevel | null;
   /** Free trial days before the first renewal charge. */
   trial_period_days: number | null;
@@ -499,9 +500,9 @@ export interface CreateCheckoutConfigurationResponse {
   affiliate_code?: string | null | undefined;
   /** When the checkout configuration was created, as an ISO 8601 timestamp. */
   created_at: string;
-  /** Currency used for setup-mode payment method availability; defaults to `usd` when omitted. */
+  /** Currency used for setup-mode payment method availability. Defaults to `usd` when omitted. */
   currency?: string | null | undefined;
-  /** The configuration governing a checkout mounted from this configuration, resolved through every layer (its own overrides, the variant's, and the account's) -- the shape a session's `payment_method_configuration` carries. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults; `payment_method_configuration` stays this configuration's own editable override. */
+  /** The configuration governing a checkout mounted from this configuration, resolved through every layer: its own overrides, the variant's and the account's. It has the shape a session's `payment_method_configuration` carries. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults. `payment_method_configuration` stays this configuration's own editable override. */
   effective_payment_method_configuration?:
     | CreateCheckoutConfigurationResponseEffectivePaymentMethodConfiguration
     | null
@@ -521,7 +522,7 @@ export interface CreateCheckoutConfigurationResponse {
   purchase_url?: string | null | undefined;
   /** URL customers are sent to after checkout, or `null` when no redirect is configured. */
   redirect_url?: string | null | undefined;
-  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy. */
+  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode. In setup mode, `null` uses frictionless 3DS. Payment mode uses the variant policy. */
   three_ds_level?: CreateCheckoutConfigurationResponseThreeDsLevel | null | undefined;
   /** Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history. */
   trial_eligibility: CreateCheckoutConfigurationResponseTrialEligibility;
@@ -550,7 +551,7 @@ export type GetCheckoutConfigurationResponseEffectivePaymentMethodConfigurationD
 /** Payment methods explicitly enabled. */
 export type GetCheckoutConfigurationResponseEffectivePaymentMethodConfigurationEnabledList =
   Array<string>;
-/** The configuration governing a checkout mounted from this configuration, resolved through every layer (its own overrides, the variant's, and the account's) -- the shape a session's `payment_method_configuration` carries. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults; `payment_method_configuration` stays this configuration's own editable override. */
+/** The configuration governing a checkout mounted from this configuration, resolved through every layer: its own overrides, the variant's and the account's. It has the shape a session's `payment_method_configuration` carries. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults. `payment_method_configuration` stays this configuration's own editable override. */
 export interface GetCheckoutConfigurationResponseEffectivePaymentMethodConfiguration {
   /** Payment methods explicitly disabled. */
   disabled?:
@@ -578,7 +579,7 @@ export interface GetCheckoutConfigurationResponsePaymentMethodConfiguration {
   /** Whether platform default payment methods are included. */
   include_platform_defaults?: boolean | undefined;
 }
-/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy. */
+/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode. In setup mode, `null` uses frictionless 3DS. Payment mode uses the variant policy. */
 export type GetCheckoutConfigurationResponseThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
@@ -589,7 +590,7 @@ export type GetCheckoutConfigurationResponseTrialEligibility = "once_per_variant
 export type GetCheckoutConfigurationResponseVariantBillingType = "renewal" | "one_time";
 /** Sales method for the variant. */
 export type GetCheckoutConfigurationResponseVariantReleaseMethod = "buy_now" | "waitlist";
-/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
+/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
 export type GetCheckoutConfigurationResponseVariantThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
@@ -620,7 +621,7 @@ export interface GetCheckoutConfigurationResponseVariant {
   release_method: GetCheckoutConfigurationResponseVariantReleaseMethod;
   /** Recurring price charged each billing period. */
   renewal_price: number;
-  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
+  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
   three_ds_level: GetCheckoutConfigurationResponseVariantThreeDsLevel | null;
   /** Free trial days before the first renewal charge. */
   trial_period_days: number | null;
@@ -634,9 +635,9 @@ export interface GetCheckoutConfigurationResponse {
   affiliate_code?: string | null | undefined;
   /** When the checkout configuration was created, as an ISO 8601 timestamp. */
   created_at: string;
-  /** Currency used for setup-mode payment method availability; defaults to `usd` when omitted. */
+  /** Currency used for setup-mode payment method availability. Defaults to `usd` when omitted. */
   currency?: string | null | undefined;
-  /** The configuration governing a checkout mounted from this configuration, resolved through every layer (its own overrides, the variant's, and the account's) -- the shape a session's `payment_method_configuration` carries. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults; `payment_method_configuration` stays this configuration's own editable override. */
+  /** The configuration governing a checkout mounted from this configuration, resolved through every layer: its own overrides, the variant's and the account's. It has the shape a session's `payment_method_configuration` carries. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults. `payment_method_configuration` stays this configuration's own editable override. */
   effective_payment_method_configuration?:
     | GetCheckoutConfigurationResponseEffectivePaymentMethodConfiguration
     | null
@@ -656,7 +657,7 @@ export interface GetCheckoutConfigurationResponse {
   purchase_url?: string | null | undefined;
   /** URL customers are sent to after checkout, or `null` when no redirect is configured. */
   redirect_url?: string | null | undefined;
-  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy. */
+  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode. In setup mode, `null` uses frictionless 3DS. Payment mode uses the variant policy. */
   three_ds_level?: GetCheckoutConfigurationResponseThreeDsLevel | null | undefined;
   /** Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history. */
   trial_eligibility: GetCheckoutConfigurationResponseTrialEligibility;
@@ -691,7 +692,7 @@ export type ListCheckoutConfigurationsResponseDataItemEffectivePaymentMethodConf
 /** Payment methods explicitly enabled. */
 export type ListCheckoutConfigurationsResponseDataItemEffectivePaymentMethodConfigurationEnabledList =
   Array<string>;
-/** The configuration governing a checkout mounted from this configuration, resolved through every layer (its own overrides, the variant's, and the account's) -- the shape a session's `payment_method_configuration` carries. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults; `payment_method_configuration` stays this configuration's own editable override. */
+/** The configuration governing a checkout mounted from this configuration, resolved through every layer: its own overrides, the variant's and the account's. It has the shape a session's `payment_method_configuration` carries. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults. `payment_method_configuration` stays this configuration's own editable override. */
 export interface ListCheckoutConfigurationsResponseDataItemEffectivePaymentMethodConfiguration {
   /** Payment methods explicitly disabled. */
   disabled?:
@@ -725,7 +726,7 @@ export interface ListCheckoutConfigurationsResponseDataItemPaymentMethodConfigur
   /** Whether platform default payment methods are included. */
   include_platform_defaults?: boolean | undefined;
 }
-/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy. */
+/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode. In setup mode, `null` uses frictionless 3DS. Payment mode uses the variant policy. */
 export type ListCheckoutConfigurationsResponseDataItemThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
@@ -738,7 +739,7 @@ export type ListCheckoutConfigurationsResponseDataItemTrialEligibility =
 export type ListCheckoutConfigurationsResponseDataItemVariantBillingType = "renewal" | "one_time";
 /** Sales method for the variant. */
 export type ListCheckoutConfigurationsResponseDataItemVariantReleaseMethod = "buy_now" | "waitlist";
-/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
+/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
 export type ListCheckoutConfigurationsResponseDataItemVariantThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
@@ -769,7 +770,7 @@ export interface ListCheckoutConfigurationsResponseDataItemVariant {
   release_method: ListCheckoutConfigurationsResponseDataItemVariantReleaseMethod;
   /** Recurring price charged each billing period. */
   renewal_price: number;
-  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
+  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
   three_ds_level: ListCheckoutConfigurationsResponseDataItemVariantThreeDsLevel | null;
   /** Free trial days before the first renewal charge. */
   trial_period_days: number | null;
@@ -783,9 +784,9 @@ export interface ListCheckoutConfigurationsResponseDataItem {
   affiliate_code?: string | null | undefined;
   /** When the checkout configuration was created, as an ISO 8601 timestamp. */
   created_at: string;
-  /** Currency used for setup-mode payment method availability; defaults to `usd` when omitted. */
+  /** Currency used for setup-mode payment method availability. Defaults to `usd` when omitted. */
   currency?: string | null | undefined;
-  /** The configuration governing a checkout mounted from this configuration, resolved through every layer (its own overrides, the variant's, and the account's) -- the shape a session's `payment_method_configuration` carries. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults; `payment_method_configuration` stays this configuration's own editable override. */
+  /** The configuration governing a checkout mounted from this configuration, resolved through every layer: its own overrides, the variant's and the account's. It has the shape a session's `payment_method_configuration` carries. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults. `payment_method_configuration` stays this configuration's own editable override. */
   effective_payment_method_configuration?:
     | ListCheckoutConfigurationsResponseDataItemEffectivePaymentMethodConfiguration
     | null
@@ -805,7 +806,7 @@ export interface ListCheckoutConfigurationsResponseDataItem {
   purchase_url?: string | null | undefined;
   /** URL customers are sent to after checkout, or `null` when no redirect is configured. */
   redirect_url?: string | null | undefined;
-  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy. */
+  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode. In setup mode, `null` uses frictionless 3DS. Payment mode uses the variant policy. */
   three_ds_level?: ListCheckoutConfigurationsResponseDataItemThreeDsLevel | null | undefined;
   /** Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history. */
   trial_eligibility: ListCheckoutConfigurationsResponseDataItemTrialEligibility;

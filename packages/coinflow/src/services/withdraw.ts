@@ -839,6 +839,7 @@ export type WebhookEventType =
   | "Sub-merchant RFI Sent"
   | "Sub-merchant RFI Submitted"
   | "Sub-merchant Bank Account Rejected"
+  | "Sub-merchant Requirements Changed"
   | "Withdraw Pending"
   | "Withdraw Success"
   | "Withdraw Failure"
@@ -884,7 +885,14 @@ export type WebhookEventType =
   | "Unknown Wire Payment Reconciled"
   | "Unknown Wire Payment Returned"
   | "Config Method Status Changed"
-  | "Config Fee Changed";
+  | "Config Fee Changed"
+  | "Invoice Issued"
+  | "Invoice Reopened"
+  | "Invoice Reissued"
+  | "Invoice Paid"
+  | "Invoice Payment Failed"
+  | "Invoice Voided"
+  | "Invoice Written Off";
 export type WebhookSettingsSubscriptionsList = Array<WebhookEventType>;
 export interface WebhookSettings {
   webhookUrls: WebhookSettingsWebhookUrlsList;
@@ -1385,6 +1393,7 @@ export interface CardSettings {
   saveCardDefault?: boolean | undefined;
   ignoreProcessorLimit?: boolean | undefined;
   nameMatchThreshold?: number | undefined;
+  individualNameMatchThreshold?: number | undefined;
   verificationSettings?: CardSettingsVerificationSettings | undefined;
   avsCheck: boolean;
   threeDsChallengePreference: ThreeDsChallengePreference;
@@ -1501,7 +1510,7 @@ export interface PixSettings {
   merchantEmailNotifications: boolean;
   refundFeeSettings?: RefundFeeSettings | undefined;
 }
-export type IbanProcessor = "merge" | "ivy" | "mock";
+export type IbanProcessor = "merge" | "ivy" | "conduit" | "mock";
 export interface IbanSettings {
   rebateBps?: number | undefined;
   rebateFixed?: Cents | undefined;
@@ -2189,6 +2198,8 @@ export interface ConduitSettings {
   /** UK domestic deposit details of the GBP virtual account. */
   sortCode?: string | undefined;
   accountNumber?: string | undefined;
+  /** Beneficiary name payers must use for Confirmation of Payee to match. */
+  accountHolderName?: string | undefined;
 }
 /** Outstanding requirements blocking PAY_WITH_PAYPAL. */
 export type PayPalVendorSettingsRequirementsList = Array<string>;
@@ -2719,6 +2730,8 @@ export interface PickIInteracExcludeKeyofIInteracVendorData {
   alias: string;
   token: Redacted.Redacted<string>;
   type: PickIInteracExcludeKeyofIInteracVendorDataType;
+  linkedAt?: string | undefined;
+  deletedAt?: string | undefined;
 }
 export type IWithdrawerMobileAccountType = "mobile";
 export type IWithdrawerMobileAccountRetiredTokensList = Array<string>;
@@ -3237,6 +3250,8 @@ export interface GetEvmMessageRequest {
   token?: PickWithdrawTokenMintOrDecimals | undefined;
   userLocation?: IUserLocation | undefined;
   authorizationType?: EvmWithdrawAuthorizationType | (string & {}) | undefined;
+  /** Set when the user's wallet will send the transaction `/withdraw/transaction` returns. A request for `transferWithAuthorization` may then get a `permit` message, so handle both. */
+  selfSent?: boolean | undefined;
   /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authWallet: string;
   /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
@@ -3288,6 +3303,8 @@ export interface LocalPayoutEstimate {
   minimumAmount: CurrencyCents;
   belowMinimum: boolean;
 }
+/** Why a payout is sent at a slower speed than the one requested. */
+export type WithdrawSpeedChangeReason = "account_not_rtp_eligible" | "amount_over_same_day_limit";
 /** Represents the fees and limits associated with a withdrawal quote. */
 export interface WithdrawQuoteFeesAndLimit {
   fee: CurrencyCents;
@@ -3299,6 +3316,8 @@ export interface WithdrawQuoteFeesAndLimit {
   customFee?: CustomFeePresentment | undefined;
   accountIneligible?: boolean | undefined;
   localEstimate?: LocalPayoutEstimate | undefined;
+  effectiveSpeed?: WithdrawSpeed | undefined;
+  speedChangeReason?: WithdrawSpeedChangeReason | undefined;
 }
 /** The result of a destination-amount ("reverse" / exact-out) withdraw quote. Given a target fiat payout (`exactAmountOut`), this reports how much of the input token the merchant needs to send so that -- after swap, gas, and withdraw fees -- the withdrawer nets at least the requested payout. */
 export interface WithdrawExactOutQuote {
@@ -3429,6 +3448,9 @@ export type GetWithdrawTransactionResponseTransactionsList = Array<string>;
 export interface GetWithdrawTransactionResponse {
   /** The transactions to be signed by the user and sent to the blockchain. Solana - Transactions are base58 encoded. You can reconstruct them by calling `Transaction.from(base58.decode(transaction))` Evm - Transactions are JSON stringified. You can reconstruct them by calling `JSON.parse(transaction)` */
   transactions: GetWithdrawTransactionResponseTransactionsList;
+  effectiveSpeed?: WithdrawSpeed | undefined;
+  requestedSpeed?: WithdrawSpeed | undefined;
+  speedChangeReason?: WithdrawSpeedChangeReason | undefined;
 }
 export interface GetWithdrawBalancesRequest {
   /** - Optional token address to fetch balance for a specific token */
@@ -3553,6 +3575,8 @@ export interface WithdrawalResponse {
   merchant: WithdrawalResponseMerchant;
   updatedAt: string;
   speed: WithdrawSpeed;
+  requestedSpeed?: WithdrawSpeed | undefined;
+  speedChangeReason?: WithdrawSpeedChangeReason | undefined;
   returnTransaction?: string | undefined;
   returnedAt?: string | undefined;
   returnAddress?: string | undefined;
@@ -4185,7 +4209,7 @@ export const deleteWithdrawerVenmo: API.OperationMethod<
 }));
 
 export type GetEvmMessageError = CoinflowOpError;
-/** Get Message (EVM USDC/SBC/EuroE only) Gets any messages to be signed by the user. Pass the signature as `evmTransferAuthorizationData.data` in the body of the `/api/withdraw/evm/transaction` endpoint. Set `authorizationType` to `transferWithAuthorization` to withdraw USDC with USDC's own EIP-3009 authorization instead of a Permit. The response then also has `transferAuthorization`: send it back unchanged as `evmTransferAuthorizationData.transferAuthorization`. You still get a Permit, without `transferAuthorization`, for any other token, on a chain where Coinflow hasn't enabled it yet, and while one of the wallet's Permit withdrawals may still land, so handle both responses. A 409 means one of the wallet's earlier authorizations may still land. Its message says when to try again, at most about 16 minutes later. This is only necessary for EVM chains. */
+/** Get Message (EVM USDC/SBC/EuroE only) Gets any messages to be signed by the user. Pass the signature as `evmTransferAuthorizationData.data` in the body of the `/api/withdraw/evm/transaction` endpoint. Set `authorizationType` to `transferWithAuthorization` to withdraw USDC with USDC's own EIP-3009 authorization instead of a Permit. The response then also has `transferAuthorization`: send it back unchanged as `evmTransferAuthorizationData.transferAuthorization`. You still get a Permit, without `transferAuthorization`, for any other token, on a chain where Coinflow hasn't enabled it yet, for a `selfSent` request when Coinflow hasn't enabled self-sent withdrawals for you yet, and while one of the wallet's Permit withdrawals may still land, so handle both responses. Set `selfSent` when the user's wallet will send the transaction that `/api/withdraw/transaction` returns. A 409 means one of the wallet's earlier authorizations may still land. Its message says when to try again, at most about 16 minutes later. This is only necessary for EVM chains. */
 export const getEvmMessage: API.OperationMethod<
   GetEvmMessageRequest,
   GetMessageResponse,
@@ -4425,7 +4449,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          withdrawer: __S(147, __c4, 19),
+          withdrawer: __S(146, __c4, 18),
           tokensRequiringWireRoutingNumber: S.optional(__S(1472, __c46, 0)),
         }),
       ).annotate({ identifier: "AddWithdrawMethodResponse" });
@@ -4646,15 +4670,6 @@ function __c4(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          isDeleted: S.optional(S.Boolean),
-          alias: S.String,
-          token: S.String.pipe(T.SensitiveValue({})),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PickIInteracExcludeKeyofIInteracVendorData" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
           alias: S.String,
           token: S.String.pipe(T.SensitiveValue({})),
           type: S.String,
@@ -4667,9 +4682,9 @@ function __c4(j: number): any {
           expYear: S.optional(S.String),
         }),
       ).annotate({ identifier: "IWithdrawerMobileAccount" });
+    case 17:
+      return S.Array(__S(144, __c4, 16));
     case 18:
-      return S.Array(__S(145, __c4, 17));
-    case 19:
       return S.suspend(() =>
         S.Struct({
           _id: S.String,
@@ -4699,8 +4714,8 @@ function __c4(j: number): any {
           venmos: __S(143, __c4, 15),
           paypal: S.optional(__S(142, __c4, 14)),
           paypals: __S(143, __c4, 15),
-          interac: S.optional(__S(144, __c4, 16)),
-          mobiles: __S(146, __c4, 18),
+          interac: S.optional(__S(142, __c4, 14)),
+          mobiles: __S(145, __c4, 17),
           p2cAvailable: S.Boolean,
           applePayAvailable: S.Boolean,
           bankCurrencyOptions: __S(160, __c5, 0),
@@ -4979,7 +4994,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          withdrawer: __S(147, __c4, 19),
+          withdrawer: __S(146, __c4, 18),
         }),
       ).annotate({ identifier: "WithdrawDeleteEftAccountResponse200" });
   }
@@ -5103,6 +5118,7 @@ function __c29(j: number): any {
           token: S.optional(__S(960, __c30, 0)),
           userLocation: S.optional(__S(961, __c30, 1)),
           authorizationType: S.optional(S.String),
+          selfSent: S.optional(S.Boolean),
           authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
           authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
         }).pipe(T.Http({ method: "POST", uri: "/withdraw/evm/message", code: 200 })),
@@ -5219,6 +5235,8 @@ function __c32(j: number): any {
           customFee: S.optional(__S(1024, __c32, 0)),
           accountIneligible: S.optional(S.Boolean),
           localEstimate: S.optional(__S(1025, __c32, 1)),
+          effectiveSpeed: S.optional(S.String),
+          speedChangeReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "WithdrawQuoteFeesAndLimit" });
   }
@@ -5320,6 +5338,9 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           transactions: __S(1472, __c46, 0),
+          effectiveSpeed: S.optional(S.String),
+          requestedSpeed: S.optional(S.String),
+          speedChangeReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetWithdrawTransactionResponse" });
   }
@@ -5489,6 +5510,8 @@ function __c40(j: number): any {
           merchant: __S(1285, __c40, 5),
           updatedAt: S.String,
           speed: S.String,
+          requestedSpeed: S.optional(S.String),
+          speedChangeReason: S.optional(S.String),
           returnTransaction: S.optional(S.String),
           returnedAt: S.optional(S.String),
           returnAddress: S.optional(S.String),

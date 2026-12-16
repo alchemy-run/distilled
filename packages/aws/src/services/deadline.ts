@@ -861,11 +861,13 @@ export interface IpAddresses {
 }
 export type HostName = string;
 export type InstanceType = string;
+export type AwsRegion = string;
 export interface HostPropertiesResponse {
   ipAddresses?: IpAddresses | undefined;
   hostName?: string | undefined;
   ec2InstanceArn?: string | undefined;
   ec2InstanceType?: string | undefined;
+  region?: string | undefined;
 }
 export interface BatchGetSessionItem {
   farmId: string;
@@ -1531,6 +1533,14 @@ export interface ServiceManagedEc2AutoScalingConfiguration {
   workerIdleDurationSeconds?: number | undefined;
   scaleOutWorkersPerMinute?: number | undefined;
 }
+export interface RegionConfiguration {
+  region: string;
+}
+export type AdditionalFleetRegions = RegionConfiguration[];
+export interface RegionSelectionConfiguration {
+  regions: RegionConfiguration[];
+}
+export type MultiRegionConfiguration = { regionSelection: RegionSelectionConfiguration };
 export interface ServiceManagedEc2FleetConfiguration {
   instanceCapabilities: ServiceManagedEc2InstanceCapabilities;
   instanceMarketOptions: ServiceManagedEc2InstanceMarketOptions;
@@ -1538,6 +1548,7 @@ export interface ServiceManagedEc2FleetConfiguration {
   storageProfileId?: string | undefined;
   persistentVolumeConfiguration?: PersistentVolumeConfiguration | undefined;
   autoScalingConfiguration?: ServiceManagedEc2AutoScalingConfiguration | undefined;
+  multiRegionConfiguration?: MultiRegionConfiguration | undefined;
 }
 export type FleetConfiguration =
   | { customerManaged: CustomerManagedFleetConfiguration; serviceManagedEc2?: undefined }
@@ -1638,9 +1649,19 @@ export type DefaultQueueBudgetAction =
   | "STOP_SCHEDULING_AND_COMPLETE_TASKS"
   | "STOP_SCHEDULING_AND_CANCEL_TASKS"
   | (string & {});
+export interface RegionalJobAttachmentSetting {
+  region: string;
+  s3BucketName: string;
+  rootPrefix: string;
+}
+export type RegionalJobAttachmentSettings = RegionalJobAttachmentSetting[];
+export interface MultiRegionJobAttachmentSettings {
+  regions: RegionalJobAttachmentSetting[];
+}
 export interface JobAttachmentSettings {
   s3BucketName: string;
   rootPrefix: string;
+  multiRegionSettings?: MultiRegionJobAttachmentSettings | undefined;
 }
 export type RequiredFileSystemLocationNames = string[];
 export type AllowedStorageProfileIds = string[];
@@ -2196,6 +2217,7 @@ export interface Statistics {
   runtimeInSeconds: Stats;
   aggregationStartTime?: Date | undefined;
   aggregationEndTime?: Date | undefined;
+  region?: string | undefined;
 }
 export type StatisticsList = Statistics[];
 export type SessionsStatisticsAggregationStatus =
@@ -3241,6 +3263,7 @@ export type UsageGroupByField =
   | "USAGE_TYPE"
   | "INSTANCE_TYPE"
   | "LICENSE_PRODUCT"
+  | "REGION"
   | (string & {});
 export type UsageGroupBy = UsageGroupByField[];
 export type UsageStatistic = "SUM" | "MIN" | "MAX" | "AVG" | (string & {});
@@ -3945,7 +3968,7 @@ export const batchGetJobEntity: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1764, __c55, 4) as any as S.Schema<BatchGetJobEntityRequest>,
-  output: __S(1778, __c55, 18) as any as S.Schema<BatchGetJobEntityResponse>,
+  output: __S(1779, __c55, 19) as any as S.Schema<BatchGetJobEntityResponse>,
   errors: [
     AccessDeniedException,
     InternalServerErrorException,
@@ -9155,7 +9178,7 @@ function __c28(j: number): any {
           roleArn: S.optional(S.String),
           minWorkerCount: S.optional(S.Number),
           maxWorkerCount: S.optional(S.Number),
-          configuration: S.optional(__S(2737, __c85, 17)),
+          configuration: S.optional(__S(2741, __c85, 21)),
           hostConfiguration: S.optional(__S(2688, __c84, 0)),
         }).pipe(
           T.all(
@@ -9285,14 +9308,14 @@ function __c33(j: number): any {
           displayName: S.optional(S.String),
           description: S.optional(SensitiveString),
           defaultBudgetAction: S.optional(S.String),
-          jobAttachmentSettings: S.optional(__S(1824, __c57, 0)),
+          jobAttachmentSettings: S.optional(__S(2979, __c93, 3)),
           roleArn: S.optional(S.String),
-          jobRunAsUser: S.optional(__S(1827, __c57, 3)),
+          jobRunAsUser: S.optional(__S(1826, __c57, 2)),
           requiredFileSystemLocationNamesToAdd: S.optional(__S(1632, __c51, 0)),
           requiredFileSystemLocationNamesToRemove: S.optional(__S(1632, __c51, 0)),
           allowedStorageProfileIdsToAdd: S.optional(__S(1632, __c51, 0)),
           allowedStorageProfileIdsToRemove: S.optional(__S(1632, __c51, 0)),
-          schedulingConfiguration: S.optional(__S(2980, __c93, 4)),
+          schedulingConfiguration: S.optional(__S(2984, __c93, 8)),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/2023-10-12/farms/{farmId}/queues/{queueId}" }),
@@ -9933,30 +9956,34 @@ function __c55(j: number): any {
         ),
       ).annotate({ identifier: "BatchGetJobEntityRequest" });
     case 5:
+      return S.suspend(() => S.Struct({ s3BucketName: S.String, rootPrefix: S.String })).annotate({
+        identifier: "JobDetailsJobAttachmentSettings",
+      });
+    case 6:
       return S.suspend(() =>
         S.Struct({ sourcePathFormat: S.String, sourcePath: S.String, destinationPath: S.String }),
       ).annotate({ identifier: "PathMappingRule" });
-    case 6:
-      return S.Array(__S(1765, __c55, 5));
     case 7:
+      return S.Array(__S(1766, __c55, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           jobId: S.String,
-          jobAttachmentSettings: S.optional(__S(1824, __c57, 0)),
-          jobRunAsUser: S.optional(__S(1827, __c57, 3)),
+          jobAttachmentSettings: S.optional(__S(1765, __c55, 5)),
+          jobRunAsUser: S.optional(__S(1826, __c57, 2)),
           logGroupName: S.String,
           queueRoleArn: S.optional(S.String),
           parameters: S.optional(__S(1698, __c53, 2)),
           schemaVersion: S.String,
           extensions: S.optional(__S(1632, __c51, 0)),
-          pathMappingRules: S.optional(__S(1766, __c55, 6)),
+          pathMappingRules: S.optional(__S(1767, __c55, 7)),
         }),
       ).annotate({ identifier: "JobDetailsEntity" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({ jobId: S.String, attachments: __S(1666, __c52, 2) }),
       ).annotate({ identifier: "JobAttachmentDetailsEntity" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           jobId: S.String,
@@ -9968,7 +9995,7 @@ function __c55(j: number): any {
           resolvedSymbolTable: S.optional(S.String),
         }),
       ).annotate({ identifier: "StepDetailsEntity" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           jobId: S.String,
@@ -9979,39 +10006,39 @@ function __c55(j: number): any {
           resolvedSymbolTable: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnvironmentDetailsEntity" });
-    case 11:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ jobDetails: __S(1767, __c55, 7) }),
-        /*@__PURE__*/ S.Struct({ jobAttachmentDetails: __S(1768, __c55, 8) }),
-        /*@__PURE__*/ S.Struct({ stepDetails: __S(1769, __c55, 9) }),
-        /*@__PURE__*/ S.Struct({ environmentDetails: __S(1770, __c55, 10) }),
-      ]);
     case 12:
-      return S.Array(__S(1771, __c55, 11));
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ jobDetails: __S(1768, __c55, 8) }),
+        /*@__PURE__*/ S.Struct({ jobAttachmentDetails: __S(1769, __c55, 9) }),
+        /*@__PURE__*/ S.Struct({ stepDetails: __S(1770, __c55, 10) }),
+        /*@__PURE__*/ S.Struct({ environmentDetails: __S(1771, __c55, 11) }),
+      ]);
     case 13:
+      return S.Array(__S(1772, __c55, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({ jobId: S.String, code: S.String, message: S.String }),
       ).annotate({ identifier: "JobDetailsError" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({ jobId: S.String, stepId: S.String, code: S.String, message: S.String }),
       ).annotate({ identifier: "StepDetailsError" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({ jobId: S.String, environmentId: S.String, code: S.String, message: S.String }),
       ).annotate({ identifier: "EnvironmentDetailsError" });
-    case 16:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ jobDetails: __S(1773, __c55, 13) }),
-        /*@__PURE__*/ S.Struct({ jobAttachmentDetails: __S(1773, __c55, 13) }),
-        /*@__PURE__*/ S.Struct({ stepDetails: __S(1774, __c55, 14) }),
-        /*@__PURE__*/ S.Struct({ environmentDetails: __S(1775, __c55, 15) }),
-      ]);
     case 17:
-      return S.Array(__S(1776, __c55, 16));
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ jobDetails: __S(1774, __c55, 14) }),
+        /*@__PURE__*/ S.Struct({ jobAttachmentDetails: __S(1774, __c55, 14) }),
+        /*@__PURE__*/ S.Struct({ stepDetails: __S(1775, __c55, 15) }),
+        /*@__PURE__*/ S.Struct({ environmentDetails: __S(1776, __c55, 16) }),
+      ]);
     case 18:
+      return S.Array(__S(1777, __c55, 17));
+    case 19:
       return S.suspend(() =>
-        S.Struct({ entities: __S(1772, __c55, 12), errors: __S(1777, __c55, 17) }),
+        S.Struct({ entities: __S(1773, __c55, 13), errors: __S(1778, __c55, 18) }),
       ).annotate({ identifier: "BatchGetJobEntityResponse" });
   }
 }
@@ -10026,22 +10053,18 @@ function __c56(j: number): any {
 function __c57(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ s3BucketName: S.String, rootPrefix: S.String })).annotate({
-        identifier: "JobDetailsJobAttachmentSettings",
-      });
-    case 1:
       return S.suspend(() => S.Struct({ user: S.String, group: S.String })).annotate({
         identifier: "PosixUser",
       });
-    case 2:
+    case 1:
       return S.suspend(() => S.Struct({ user: S.String, passwordArn: S.String })).annotate({
         identifier: "WindowsUser",
       });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          posix: S.optional(__S(1825, __c57, 1)),
-          windows: S.optional(__S(1826, __c57, 2)),
+          posix: S.optional(__S(1824, __c57, 0)),
+          windows: S.optional(__S(1825, __c57, 1)),
           runAs: S.String,
         }),
       ).annotate({ identifier: "JobRunAsUser" });
@@ -10139,6 +10162,7 @@ function __c61(j: number): any {
           hostName: S.optional(S.String),
           ec2InstanceArn: S.optional(S.String),
           ec2InstanceType: S.optional(S.String),
+          region: S.optional(S.String),
         }),
       ).annotate({ identifier: "HostPropertiesResponse" });
   }
@@ -10799,7 +10823,7 @@ function __c83(j: number): any {
           roleArn: S.String,
           minWorkerCount: S.optional(S.Number),
           maxWorkerCount: S.Number,
-          configuration: __S(2737, __c85, 17),
+          configuration: __S(2741, __c85, 21),
           tags: S.optional(__S(0, __c0, 0)),
           hostConfiguration: S.optional(__S(2688, __c84, 0)),
         }).pipe(
@@ -10930,6 +10954,18 @@ function __c85(j: number): any {
         }),
       ).annotate({ identifier: "PersistentVolumeConfiguration" });
     case 16:
+      return S.suspend(() => S.Struct({ region: S.String })).annotate({
+        identifier: "RegionConfiguration",
+      });
+    case 17:
+      return S.Array(__S(2736, __c85, 16));
+    case 18:
+      return S.suspend(() => S.Struct({ regions: __S(2737, __c85, 17) })).annotate({
+        identifier: "RegionSelectionConfiguration",
+      });
+    case 19:
+      return S.Union([/*@__PURE__*/ S.Struct({ regionSelection: __S(2738, __c85, 18) })]);
+    case 20:
       return S.suspend(() =>
         S.Struct({
           instanceCapabilities: __S(2732, __c85, 12),
@@ -10938,12 +10974,13 @@ function __c85(j: number): any {
           storageProfileId: S.optional(S.String),
           persistentVolumeConfiguration: S.optional(__S(2735, __c85, 15)),
           autoScalingConfiguration: S.optional(__S(2720, __c85, 0)),
+          multiRegionConfiguration: S.optional(__S(2739, __c85, 19)),
         }),
       ).annotate({ identifier: "ServiceManagedEc2FleetConfiguration" });
-    case 17:
+    case 21:
       return S.Union([
         /*@__PURE__*/ S.Struct({ customerManaged: __S(2725, __c85, 5) }),
-        /*@__PURE__*/ S.Struct({ serviceManagedEc2: __S(2736, __c85, 16) }),
+        /*@__PURE__*/ S.Struct({ serviceManagedEc2: __S(2740, __c85, 20) }),
       ]);
   }
 }
@@ -11107,13 +11144,13 @@ function __c92(j: number): any {
           displayName: S.String,
           description: S.optional(SensitiveString),
           defaultBudgetAction: S.optional(S.String),
-          jobAttachmentSettings: S.optional(__S(1824, __c57, 0)),
+          jobAttachmentSettings: S.optional(__S(2979, __c93, 3)),
           roleArn: S.optional(S.String),
-          jobRunAsUser: S.optional(__S(1827, __c57, 3)),
+          jobRunAsUser: S.optional(__S(1826, __c57, 2)),
           requiredFileSystemLocationNames: S.optional(__S(1632, __c51, 0)),
           allowedStorageProfileIds: S.optional(__S(1632, __c51, 0)),
           tags: S.optional(__S(0, __c0, 0)),
-          schedulingConfiguration: S.optional(__S(2980, __c93, 4)),
+          schedulingConfiguration: S.optional(__S(2984, __c93, 8)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/2023-10-12/farms/{farmId}/queues" }),
@@ -11134,14 +11171,32 @@ function __c92(j: number): any {
 function __c93(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({ region: S.String, s3BucketName: S.String, rootPrefix: S.String }),
+      ).annotate({ identifier: "RegionalJobAttachmentSetting" });
+    case 1:
+      return S.Array(__S(2976, __c93, 0));
+    case 2:
+      return S.suspend(() => S.Struct({ regions: __S(2977, __c93, 1) })).annotate({
+        identifier: "MultiRegionJobAttachmentSettings",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          s3BucketName: S.String,
+          rootPrefix: S.String,
+          multiRegionSettings: S.optional(__S(2978, __c93, 2)),
+        }),
+      ).annotate({ identifier: "JobAttachmentSettings" });
+    case 4:
       return S.suspend(() => S.Struct({ renderingTaskBuffer: S.optional(S.Number) })).annotate({
         identifier: "PriorityBalancedSchedulingConfiguration",
       });
-    case 1:
+    case 5:
       return S.Union([/*@__PURE__*/ S.Struct({ alwaysScheduleFirst: __S(5120, __c160, 0) })]);
-    case 2:
+    case 6:
       return S.Union([/*@__PURE__*/ S.Struct({ alwaysScheduleLast: __S(5120, __c160, 0) })]);
-    case 3:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           priorityWeight: S.optional(S.Number),
@@ -11149,15 +11204,15 @@ function __c93(j: number): any {
           submissionTimeWeight: S.optional(S.Number),
           renderingTaskWeight: S.optional(S.Number),
           renderingTaskBuffer: S.optional(S.Number),
-          maxPriorityOverride: S.optional(__S(2977, __c93, 1)),
-          minPriorityOverride: S.optional(__S(2978, __c93, 2)),
+          maxPriorityOverride: S.optional(__S(2981, __c93, 5)),
+          minPriorityOverride: S.optional(__S(2982, __c93, 6)),
         }),
       ).annotate({ identifier: "WeightedBalancedSchedulingConfiguration" });
-    case 4:
+    case 8:
       return S.Union([
         /*@__PURE__*/ S.Struct({ priorityFifo: __S(5120, __c160, 0) }),
-        /*@__PURE__*/ S.Struct({ priorityBalanced: __S(2976, __c93, 0) }),
-        /*@__PURE__*/ S.Struct({ weightedBalanced: __S(2979, __c93, 3) }),
+        /*@__PURE__*/ S.Struct({ priorityBalanced: __S(2980, __c93, 4) }),
+        /*@__PURE__*/ S.Struct({ weightedBalanced: __S(2983, __c93, 7) }),
       ]);
   }
 }
@@ -11825,7 +11880,7 @@ function __c122(j: number): any {
           workerCount: S.Number,
           minWorkerCount: S.Number,
           maxWorkerCount: S.Number,
-          configuration: __S(2737, __c85, 17),
+          configuration: __S(2741, __c85, 21),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           createdBy: S.String,
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
@@ -12046,12 +12101,12 @@ function __c129(j: number): any {
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedBy: S.optional(S.String),
           description: S.optional(SensitiveString),
-          jobAttachmentSettings: S.optional(__S(1824, __c57, 0)),
+          jobAttachmentSettings: S.optional(__S(2979, __c93, 3)),
           roleArn: S.optional(S.String),
           requiredFileSystemLocationNames: S.optional(__S(1632, __c51, 0)),
           allowedStorageProfileIds: S.optional(__S(1632, __c51, 0)),
-          jobRunAsUser: S.optional(__S(1827, __c57, 3)),
-          schedulingConfiguration: S.optional(__S(2980, __c93, 4)),
+          jobRunAsUser: S.optional(__S(1826, __c57, 2)),
+          schedulingConfiguration: S.optional(__S(2984, __c93, 8)),
         }),
       ).annotate({ identifier: "GetQueueResponse" });
   }
@@ -12306,6 +12361,7 @@ function __c137(j: number): any {
           runtimeInSeconds: __S(4385, __c137, 1),
           aggregationStartTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           aggregationEndTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
+          region: S.optional(S.String),
         }),
       ).annotate({ identifier: "Statistics" });
     case 3:
@@ -12781,7 +12837,7 @@ function __c153(j: number): any {
           workerCount: S.Number,
           minWorkerCount: S.Number,
           maxWorkerCount: S.Number,
-          configuration: __S(2737, __c85, 17),
+          configuration: __S(2741, __c85, 21),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           createdBy: S.String,
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),

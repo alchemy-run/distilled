@@ -2906,7 +2906,8 @@ export type ListCostAllocationTagBackfillHistoryError =
   | LimitExceededException
   | CommonErrors;
 /**
- * Retrieves a list of your historical cost allocation tag backfill requests.
+ * Retrieves a list of your historical cost allocation tag backfill requests, starting with the
+ * most recent request.
  */
 export const listCostAllocationTagBackfillHistory: API.PaginatedOperationMethod<
   ListCostAllocationTagBackfillHistoryRequest & RegionInput,
@@ -2937,8 +2938,8 @@ export type ListCostAllocationTagsError =
   | LimitExceededException
   | CommonErrors;
 /**
- * Get a list of cost allocation tags. All inputs in the API are optional and serve as
- * filters. By default, all cost allocation tags are returned.
+ * Lists cost allocation tags. All inputs in the API are optional and serve as filters. By
+ * default, the operation returns all cost allocation tags.
  */
 export const listCostAllocationTags: API.PaginatedOperationMethod<
   ListCostAllocationTagsRequest & RegionInput,
@@ -3154,9 +3155,7 @@ export type StartCostAllocationTagBackfillError =
   | LimitExceededException
   | CommonErrors;
 /**
- * Request a cost allocation tag backfill. This will backfill the activation status (either `active` or `inactive`) for all tag keys from `para:BackfillFrom` up to the time this request is made.
- *
- * You can request a backfill once every 24 hours.
+ * Backfills the activation status (either `active` or `inactive`) of all tag keys from `BackfillFrom` up to the time that you make this request, so that cost data for those months uses each tag key's current status. You can request a backfill once every 24 hours, and only when no other backfill is in progress. Otherwise, the request fails with a `BackfillLimitExceededException`.
  */
 export const startCostAllocationTagBackfill: API.OperationMethod<
   StartCostAllocationTagBackfillRequest & RegionInput,
@@ -3333,8 +3332,15 @@ export type UpdateCostAllocationTagsStatusError = LimitExceededException | Commo
 /**
  * Updates status for cost allocation tags in bulk, with maximum batch size of 20. If the tag
  * status that's updated is the same as the existing tag status, the request doesn't fail.
- * Instead, it doesn't have any effect on the tag status (for example, activating the active
- * tag).
+ * Instead, it doesn't change the tag status (for example, activating the active tag). If some
+ * tag keys in the request don't exist, the operation updates the other tag keys and returns an
+ * entry in `Errors` for each missing key.
+ *
+ * If none of the tag keys exist, the request fails with a
+ * `ValidationException`. Check that the tag keys exist, then try again. If the update would take your account over its quota of
+ * active cost allocation tag keys, the request fails with a `ValidationException`.
+ * In that case, the request doesn't change the status of any tag key. You can't include the
+ * same tag key more than once in a request.
  */
 export const updateCostAllocationTagsStatus: API.OperationMethod<
   UpdateCostAllocationTagsStatusRequest & RegionInput,
@@ -3359,9 +3365,10 @@ export type UpdateCostCategoryDefinitionError =
   | ServiceQuotaExceededException
   | CommonErrors;
 /**
- * Updates an existing cost category. Changes made to the cost category rules will be used to
- * categorize the current month's expenses and future expenses. This won't change categorization
- * for the previous months.
+ * Updates an existing cost category. Changes apply from `EffectiveStart`, or from
+ * the first day of the current month if you don't specify it. To apply changes to earlier
+ * months, set `EffectiveStart` to the first day of a month in the previous 12
+ * months.
  */
 export const updateCostCategoryDefinition: API.OperationMethod<
   UpdateCostCategoryDefinitionRequest & RegionInput,

@@ -115,13 +115,12 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type ConversionSourceStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "ARCHIVED" | "PENDING";
 /** Message representing the type of a conversion event. */
 export interface ConversionType {
-  /** Output only. Conversion event name, as it'll be reported by the client. */
-  name?: string | undefined;
   /** Output only. Option indicating if the type should be included in Merchant Center reporting. */
   report?: boolean | undefined;
+  /** Output only. Conversion event name, as it'll be reported by the client. */
+  name?: string | undefined;
 }
 export type ConversionTypeList = Array<ConversionType>;
 export type AttributionSettingsAttributionModelEnum =
@@ -135,51 +134,52 @@ export type AttributionSettingsAttributionModelEnum =
   | "CROSS_CHANNEL_TIME_DECAY";
 /** Represents attribution settings for conversion sources receiving pre-attribution data. */
 export interface AttributionSettings {
-  /** Immutable. Unordered list. List of different conversion types a conversion event can be classified as. A standard "purchase" type will be automatically created if this list is empty at creation time. */
-  conversionType?: ConversionTypeList | undefined;
   /** Required. Lookback window (in days) used for attribution in this source. Supported values are `7`, `30` & `40`. */
   attributionLookbackWindowDays?: number | undefined;
+  /** Immutable. Unordered list. List of different conversion types a conversion event can be classified as. A standard "purchase" type will be automatically created if this list is empty at creation time. */
+  conversionType?: ConversionTypeList | undefined;
   /** Required. Attribution model. */
   attributionModel?: AttributionSettingsAttributionModelEnum | (string & {}) | undefined;
 }
-/** "Merchant Center Destination" sources can be used to send conversion events from an online store using a Google tag directly to a Merchant Center account where the source is created. */
-export interface MerchantCenterDestination {
-  /** Required. Attribution settings used for the Merchant Center Destination. */
-  attributionSettings?: AttributionSettings | undefined;
-  /** Required. Merchant-specified display name for the destination. This is the name that identifies the conversion source within the Merchant Center UI. The maximum length is 64 characters. */
-  displayName?: string | undefined;
-  /** Required. Three-letter currency code (ISO 4217). The currency code defines in which currency the conversions sent to this destination will be reported in Merchant Center. */
-  currencyCode?: string | undefined;
-  /** Output only. Merchant Center Destination ID. */
-  destination?: string | undefined;
-}
 /** "Google Analytics Link" sources can be used to get conversion data from an existing Google Analytics property into the linked Merchant Center account. */
 export interface GoogleAnalyticsLink {
-  /** Required. Immutable. ID of the Google Analytics property the merchant is linked to. */
-  propertyId?: string | undefined;
-  /** Output only. Attribution settings for the linked Google Analytics property. */
-  attributionSettings?: AttributionSettings | undefined;
   /** Output only. Name of the Google Analytics property the merchant is linked to. */
   property?: string | undefined;
+  /** Output only. Attribution settings for the linked Google Analytics property. */
+  attributionSettings?: AttributionSettings | undefined;
+  /** Required. Immutable. ID of the Google Analytics property the merchant is linked to. */
+  propertyId?: string | undefined;
 }
 export type ConversionSourceControllerEnum =
   | "CONTROLLER_UNSPECIFIED"
   | "MERCHANT"
   | "YOUTUBE_AFFILIATES";
+/** "Merchant Center Destination" sources can be used to send conversion events from an online store using a Google tag directly to a Merchant Center account where the source is created. */
+export interface MerchantCenterDestination {
+  /** Required. Attribution settings used for the Merchant Center Destination. */
+  attributionSettings?: AttributionSettings | undefined;
+  /** Output only. Merchant Center Destination ID. */
+  destination?: string | undefined;
+  /** Required. Three-letter currency code (ISO 4217). The currency code defines in which currency the conversions sent to this destination will be reported in Merchant Center. */
+  currencyCode?: string | undefined;
+  /** Required. Merchant-specified display name for the destination. This is the name that identifies the conversion source within the Merchant Center UI. The maximum length is 64 characters. */
+  displayName?: string | undefined;
+}
+export type ConversionSourceStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "ARCHIVED" | "PENDING";
 /** Represents a conversion source owned by a Merchant account. A merchant account can have up to 200 conversion sources. For more information, see [Manage conversion sources](https://developers.google.com/merchant/api/guides/conversion-sources/overview). */
 export interface ConversionSource {
-  /** Output only. The time when an archived conversion source becomes permanently deleted and is no longer available to undelete. */
-  expireTime?: string | undefined;
-  /** Output only. Current state of this conversion source. Can't be edited through the API. */
-  state?: ConversionSourceStateEnum | (string & {}) | undefined;
-  /** Conversion Source of type "Merchant Center Tag Destination". */
-  merchantCenterDestination?: MerchantCenterDestination | undefined;
   /** Immutable. Conversion Source of type "Link to Google Analytics Property". */
   googleAnalyticsLink?: GoogleAnalyticsLink | undefined;
-  /** Output only. Identifier. Generated by the Content API upon creation of a new `ConversionSource`. Format: `[a-z]{4}:.+` The four characters before the colon represent the type of conversion source. Content after the colon represents the ID of the conversion source within that type. The ID of two different conversion sources might be the same across different types. The following type prefixes are supported: * `galk`: For GoogleAnalyticsLink sources. * `mcdn`: For MerchantCenterDestination sources. */
-  name?: string | undefined;
+  /** Output only. The time when an archived conversion source becomes permanently deleted and is no longer available to undelete. */
+  expireTime?: string | undefined;
   /** Output only. Controller of the conversion source. */
   controller?: ConversionSourceControllerEnum | (string & {}) | undefined;
+  /** Conversion Source of type "Merchant Center Tag Destination". */
+  merchantCenterDestination?: MerchantCenterDestination | undefined;
+  /** Output only. Current state of this conversion source. Can't be edited through the API. */
+  state?: ConversionSourceStateEnum | (string & {}) | undefined;
+  /** Output only. Identifier. Generated by the Content API upon creation of a new `ConversionSource`. Format: `[a-z]{4}:.+` The four characters before the colon represent the type of conversion source. Content after the colon represents the ID of the conversion source within that type. The ID of two different conversion sources might be the same across different types. The following type prefixes are supported: * `galk`: For GoogleAnalyticsLink sources. * `mcdn`: For MerchantCenterDestination sources. */
+  name?: string | undefined;
 }
 export interface CreateAccountsConversionSourcesRequest extends ConversionSource {
   /** Selector specifying which fields to include in a partial response. */
@@ -216,10 +216,10 @@ export interface ListAccountsConversionSourcesRequest {
 export type ConversionSourceList = Array<ConversionSource>;
 /** Response message for the ListConversionSources method. */
 export interface ListConversionSourcesResponse {
-  /** Token to be used to fetch the next results page. */
-  nextPageToken?: string | undefined;
   /** List of conversion sources. */
   conversionSources?: ConversionSourceList | undefined;
+  /** Token to be used to fetch the next results page. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchAccountsConversionSourcesRequest extends Omit<ConversionSource, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -395,8 +395,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           report: S.optional(S.Boolean),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConversionType" });
     case 1:
@@ -404,37 +404,37 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          conversionType: S.optional(__S(9, __c1, 1)),
           attributionLookbackWindowDays: S.optional(S.Number),
+          conversionType: S.optional(__S(9, __c1, 1)),
           attributionModel: S.optional(S.String),
         }),
       ).annotate({ identifier: "AttributionSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          property: S.optional(S.String),
           attributionSettings: S.optional(__S(10, __c1, 2)),
-          displayName: S.optional(S.String),
-          currencyCode: S.optional(S.String),
-          destination: S.optional(S.String),
+          propertyId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MerchantCenterDestination" });
+      ).annotate({ identifier: "GoogleAnalyticsLink" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          propertyId: S.optional(S.String),
           attributionSettings: S.optional(__S(10, __c1, 2)),
-          property: S.optional(S.String),
+          destination: S.optional(S.String),
+          currencyCode: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAnalyticsLink" });
+      ).annotate({ identifier: "MerchantCenterDestination" });
     case 5:
       return S.suspend(() =>
         S.Struct({
+          googleAnalyticsLink: S.optional(__S(11, __c1, 3)),
           expireTime: S.optional(S.String),
-          state: S.optional(S.String),
-          merchantCenterDestination: S.optional(__S(11, __c1, 3)),
-          googleAnalyticsLink: S.optional(__S(12, __c1, 4)),
-          name: S.optional(S.String),
           controller: S.optional(S.String),
+          merchantCenterDestination: S.optional(__S(12, __c1, 4)),
+          state: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConversionSource" });
   }
@@ -502,8 +502,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           conversionSources: S.optional(__S(41, __c5, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListConversionSourcesResponse" });
   }

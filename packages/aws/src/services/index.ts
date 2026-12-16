@@ -90,6 +90,8 @@ export * as CloudwatchEvents from "./cloudwatch-events.ts";
 export * as CloudwatchLogs from "./cloudwatch-logs.ts";
 export * as Cloudwatch from "./cloudwatch.ts";
 export * as Cloudwatchomni from "./cloudwatchomni.ts";
+export * as CodaAccess from "./coda-access.ts";
+export * as Coda from "./coda.ts";
 export * as Codeartifact from "./codeartifact.ts";
 export * as Codebuild from "./codebuild.ts";
 export * as Codecatalyst from "./codecatalyst.ts";

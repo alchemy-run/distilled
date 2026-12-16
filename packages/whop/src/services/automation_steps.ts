@@ -251,9 +251,11 @@ export interface ListAutomationStepsResponse {
 export interface PreviewAutomationStepRequest {
   /** Automation step ID, prefixed `atos_`. */
   id: string;
-  /** The member to preview the step for, prefixed `mber_`. */
-  member_id: string;
-  /** ID of the record the automation's trigger event was about for this member, such as a `pay_` payment. */
+  /** The account to preview for, prefixed `biz_`. Required without `member_id`. */
+  account_id?: string | undefined;
+  /** The member to preview the step for, prefixed `mber_`. Without one, the step previews with its code's `example`. */
+  member_id?: string | undefined;
+  /** ID of the record the automation's trigger event was about for this member, such as a `pay_` payment. Needs `member_id`. */
   trigger_resource_id?: string | null | undefined;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
@@ -547,7 +549,8 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          member_id: S.String,
+          account_id: S.optional(S.String),
+          member_id: S.optional(S.String),
           trigger_resource_id: S.optional(S.NullOr(S.String)),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),

@@ -123,53 +123,110 @@ export class ValidationException
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export type Locale = string;
-export type ListingId = string;
-export interface GetListingInput {
+export type OfferId = string;
+export interface BatchGetOfferRequestEntry {
   locale?: string | undefined;
-  listingId: string;
+  offerId: string;
 }
-export type ProductId = string;
-export type NonEmptyString = string;
+export type BatchGetOfferRequestEntryList = BatchGetOfferRequestEntry[];
+export interface BatchGetOfferInput {
+  requests: BatchGetOfferRequestEntry[];
+}
+export type Catalog = string;
+export type NullableString = string;
 export type SellerProfileId = string;
+export type NonEmptyString = string;
 export interface SellerInformation {
   sellerProfileId: string;
   displayName: string;
 }
+export type ProductId = string;
 export interface ProductInformation {
   productId: string;
   productName: string;
   manufacturer: SellerInformation;
 }
-export type OfferId = string;
-export type NullableString = string;
-export interface OfferInformation {
-  offerId: string;
-  offerName?: string | undefined;
+export type OfferSetId = string;
+export interface OfferSetInformation {
+  offerSetId: string;
   sellerOfRecord: SellerInformation;
 }
-export interface ListingAssociatedEntity {
-  product?: ProductInformation | undefined;
-  offer?: OfferInformation | undefined;
+export interface OfferAssociatedEntity {
+  product: ProductInformation;
+  offerSet?: OfferSetInformation | undefined;
 }
-export type ListingAssociatedEntityList = ListingAssociatedEntity[];
-export type ListingBadgeType =
-  | "AWS_FREE_TIER"
-  | "FREE_TRIAL"
-  | "DEPLOYED_ON_AWS"
-  | "QUICK_LAUNCH"
-  | "MULTI_PRODUCT"
+export type OfferAssociatedEntityList = OfferAssociatedEntity[];
+export type AgreementResourceId = string;
+export type PricingModelType = "USAGE" | "CONTRACT" | "BYOL" | "FREE" | (string & {});
+export interface PricingModel {
+  pricingModelType: PricingModelType;
+  displayName: string;
+}
+export type PurchaseOptionBadgeType =
+  | "PRIVATE_PRICING"
+  | "FUTURE_DATED"
+  | "REPLACEMENT_OFFER"
+  | "AUTO_RENEW"
+  | "AMENDMENT"
   | (string & {});
-export interface ListingBadge {
+export interface PurchaseOptionBadge {
   displayName: string;
-  badgeType: ListingBadgeType;
+  badgeType: PurchaseOptionBadgeType;
 }
-export type ListingBadgeList = ListingBadge[];
-export type Catalog = string;
-export interface Category {
-  categoryId: string;
-  displayName: string;
+export type PurchaseOptionBadgeList = PurchaseOptionBadge[];
+export type CountryCode = string;
+export type ResourceContentType = "EMAIL" | "PHONE_NUMBER" | "LINK" | "OTHER" | (string & {});
+export type SellerComplianceDocumentType =
+  | "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION"
+  | "IN_TAX_RESIDENCY_CERTIFICATE"
+  | "IN_FORM_41"
+  | (string & {});
+export interface SellerComplianceDocument {
+  contentType: ResourceContentType;
+  value: string;
+  displayName?: string | undefined;
+  documentType: SellerComplianceDocumentType;
 }
-export type CategoryList = Category[];
+export type SellerComplianceDocumentList = SellerComplianceDocument[];
+export type SellerComplianceDocumentMap = { [key: string]: SellerComplianceDocument[] | undefined };
+export interface GetOfferResult {
+  locale?: string | undefined;
+  offerId: string;
+  catalog: string;
+  offerName?: string | undefined;
+  expirationTime?: Date | undefined;
+  availableFromTime?: Date | undefined;
+  sellerOfRecord: SellerInformation;
+  associatedEntities: OfferAssociatedEntity[];
+  agreementProposalId: string;
+  replacementAgreementId?: string | undefined;
+  amendmentAgreementId?: string | undefined;
+  pricingModel: PricingModel;
+  badges: PurchaseOptionBadge[];
+  sellerComplianceDocuments?: { [key: string]: SellerComplianceDocument[] | undefined } | undefined;
+}
+export type BatchGetOfferResultList = GetOfferResult[];
+export type BatchGetErrorCode = "RESOURCE_NOT_FOUND" | "INTERNAL_SERVICE_ERROR" | (string & {});
+export interface BatchGetError {
+  identifier: string;
+  code: BatchGetErrorCode;
+  message: string;
+}
+export type BatchGetErrorList = BatchGetError[];
+export interface BatchGetOfferOutput {
+  offers: GetOfferResult[];
+  errors: BatchGetError[];
+}
+export interface BatchGetProductRequestEntry {
+  locale?: string | undefined;
+  productId: string;
+}
+export type BatchGetProductRequestEntryList = BatchGetProductRequestEntry[];
+export interface BatchGetProductInput {
+  requests: BatchGetProductRequestEntry[];
+}
+export type DeployedOnAwsStatus = "DEPLOYED" | "NOT_DEPLOYED" | "NOT_APPLICABLE" | (string & {});
+export type URL = string;
 export type FulfillmentOptionType =
   | "AMAZON_MACHINE_IMAGE"
   | "API"
@@ -193,28 +250,12 @@ export interface FulfillmentOptionSummary {
   displayName: string;
 }
 export type FulfillmentOptionSummaryList = FulfillmentOptionSummary[];
+export interface Category {
+  categoryId: string;
+  displayName: string;
+}
+export type CategoryList = Category[];
 export type HighlightList = string[];
-export type URL = string;
-export type PricingModelType = "USAGE" | "CONTRACT" | "BYOL" | "FREE" | (string & {});
-export interface PricingModel {
-  pricingModelType: PricingModelType;
-  displayName: string;
-}
-export type PricingModelList = PricingModel[];
-export type PricingUnitType =
-  | "USERS"
-  | "HOSTS"
-  | "BANDWIDTH"
-  | "DATA"
-  | "TIERS"
-  | "REQUESTS"
-  | "UNITS"
-  | (string & {});
-export interface PricingUnit {
-  pricingUnitType: PricingUnitType;
-  displayName: string;
-}
-export type PricingUnitList = PricingUnit[];
 export interface PromotionalEmbeddedImage {
   title: string;
   url: string;
@@ -232,7 +273,6 @@ export type PromotionalMedia =
   | { embeddedImage?: undefined; embeddedVideo: PromotionalEmbeddedVideo };
 export type PromotionalMediaList = PromotionalMedia[];
 export type ResourceType = "MANUFACTURER_SUPPORT" | "MANUFACTURER_INSTRUCTIONS" | (string & {});
-export type ResourceContentType = "EMAIL" | "PHONE_NUMBER" | "LINK" | "OTHER" | (string & {});
 export interface Resource {
   resourceType: ResourceType;
   contentType: ResourceContentType;
@@ -240,19 +280,6 @@ export interface Resource {
   displayName?: string | undefined;
 }
 export type ResourceList = Resource[];
-export type ReviewSourceId = "AWS_MARKETPLACE" | "G2" | "PEERSPOT" | (string & {});
-export type NonNegativeCount = number;
-export interface ReviewSourceSummary {
-  sourceName: string;
-  sourceId: ReviewSourceId;
-  sourceUrl?: string | undefined;
-  averageRating: string;
-  totalReviews: number;
-}
-export type ReviewSourceSummaryList = ReviewSourceSummary[];
-export interface ReviewSummary {
-  reviewSourceSummaries: ReviewSourceSummary[];
-}
 export type SellerEngagementType =
   | "REQUEST_FOR_PRIVATE_OFFER"
   | "REQUEST_FOR_DEMO"
@@ -267,6 +294,93 @@ export interface SellerEngagement {
   value: string;
 }
 export type SellerEngagementList = SellerEngagement[];
+export type ListingId = string;
+export type PurchaseIndicatorType =
+  | "NOT_AVAILABLE_FOR_SUBSCRIPTION"
+  | "AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION"
+  | (string & {});
+export interface PurchaseIndicator {
+  indicatorType: PurchaseIndicatorType;
+}
+export type PurchaseIndicatorList = PurchaseIndicator[];
+export interface GetProductResult {
+  locale?: string | undefined;
+  productId: string;
+  catalog: string;
+  productName: string;
+  manufacturer: SellerInformation;
+  deployedOnAws: DeployedOnAwsStatus;
+  shortDescription: string;
+  longDescription: string;
+  logoThumbnailUrl: string;
+  fulfillmentOptionSummaries: FulfillmentOptionSummary[];
+  categories: Category[];
+  highlights: string[];
+  promotionalMedia: PromotionalMedia[];
+  resources: Resource[];
+  sellerEngagements: SellerEngagement[];
+  listingId: string;
+  purchaseIndicators: PurchaseIndicator[];
+}
+export type BatchGetProductResultList = GetProductResult[];
+export interface BatchGetProductOutput {
+  products: GetProductResult[];
+  errors: BatchGetError[];
+}
+export interface GetListingInput {
+  locale?: string | undefined;
+  listingId: string;
+}
+export interface OfferInformation {
+  offerId: string;
+  offerName?: string | undefined;
+  sellerOfRecord: SellerInformation;
+}
+export interface ListingAssociatedEntity {
+  product?: ProductInformation | undefined;
+  offer?: OfferInformation | undefined;
+}
+export type ListingAssociatedEntityList = ListingAssociatedEntity[];
+export type ListingBadgeType =
+  | "AWS_FREE_TIER"
+  | "FREE_TRIAL"
+  | "DEPLOYED_ON_AWS"
+  | "QUICK_LAUNCH"
+  | "MULTI_PRODUCT"
+  | (string & {});
+export interface ListingBadge {
+  displayName: string;
+  badgeType: ListingBadgeType;
+}
+export type ListingBadgeList = ListingBadge[];
+export type PricingModelList = PricingModel[];
+export type PricingUnitType =
+  | "USERS"
+  | "HOSTS"
+  | "BANDWIDTH"
+  | "DATA"
+  | "TIERS"
+  | "REQUESTS"
+  | "UNITS"
+  | (string & {});
+export interface PricingUnit {
+  pricingUnitType: PricingUnitType;
+  displayName: string;
+}
+export type PricingUnitList = PricingUnit[];
+export type ReviewSourceId = "AWS_MARKETPLACE" | "G2" | "PEERSPOT" | (string & {});
+export type NonNegativeCount = number;
+export interface ReviewSourceSummary {
+  sourceName: string;
+  sourceId: ReviewSourceId;
+  sourceUrl?: string | undefined;
+  averageRating: string;
+  totalReviews: number;
+}
+export type ReviewSourceSummaryList = ReviewSourceSummary[];
+export interface ReviewSummary {
+  reviewSourceSummaries: ReviewSourceSummary[];
+}
 export interface UseCase {
   description: string;
   displayName: string;
@@ -276,14 +390,6 @@ export interface UseCaseEntry {
   useCase: UseCase;
 }
 export type UseCaseList = UseCaseEntry[];
-export type PurchaseIndicatorType =
-  | "NOT_AVAILABLE_FOR_SUBSCRIPTION"
-  | "AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION"
-  | (string & {});
-export interface PurchaseIndicator {
-  indicatorType: PurchaseIndicatorType;
-}
-export type PurchaseIndicatorList = PurchaseIndicator[];
 export interface GetListingOutput {
   locale?: string | undefined;
   associatedEntities: ListingAssociatedEntity[];
@@ -312,43 +418,6 @@ export interface GetOfferInput {
   locale?: string | undefined;
   offerId: string;
 }
-export type OfferSetId = string;
-export interface OfferSetInformation {
-  offerSetId: string;
-  sellerOfRecord: SellerInformation;
-}
-export interface OfferAssociatedEntity {
-  product: ProductInformation;
-  offerSet?: OfferSetInformation | undefined;
-}
-export type OfferAssociatedEntityList = OfferAssociatedEntity[];
-export type AgreementResourceId = string;
-export type PurchaseOptionBadgeType =
-  | "PRIVATE_PRICING"
-  | "FUTURE_DATED"
-  | "REPLACEMENT_OFFER"
-  | "AUTO_RENEW"
-  | "AMENDMENT"
-  | (string & {});
-export interface PurchaseOptionBadge {
-  displayName: string;
-  badgeType: PurchaseOptionBadgeType;
-}
-export type PurchaseOptionBadgeList = PurchaseOptionBadge[];
-export type CountryCode = string;
-export type SellerComplianceDocumentType =
-  | "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION"
-  | "IN_TAX_RESIDENCY_CERTIFICATE"
-  | "IN_FORM_41"
-  | (string & {});
-export interface SellerComplianceDocument {
-  contentType: ResourceContentType;
-  value: string;
-  displayName?: string | undefined;
-  documentType: SellerComplianceDocumentType;
-}
-export type SellerComplianceDocumentList = SellerComplianceDocument[];
-export type SellerComplianceDocumentMap = { [key: string]: SellerComplianceDocument[] | undefined };
 export interface GetOfferOutput {
   locale?: string | undefined;
   offerId: string;
@@ -408,6 +477,8 @@ export type TermType =
   | "ValidityTerm"
   | "VariablePaymentTerm"
   | "NetPaymentTerm"
+  | "DiscountPricingTerm"
+  | "CommitmentTerm"
   | (string & {});
 export interface ByolPricingTerm {
   id: string;
@@ -591,6 +662,12 @@ export interface NetPaymentTerm {
   type: TermType;
   paymentDuePeriod: string;
 }
+export interface CommitmentTerm {
+  id: string;
+  type: TermType;
+  currencyCode: string;
+  totalAmount: string;
+}
 export type OfferTerm =
   | {
       byolPricingTerm: ByolPricingTerm;
@@ -606,6 +683,7 @@ export type OfferTerm =
       validityTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       byolPricingTerm?: undefined;
@@ -621,6 +699,7 @@ export type OfferTerm =
       validityTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       byolPricingTerm?: undefined;
@@ -636,6 +715,7 @@ export type OfferTerm =
       validityTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       byolPricingTerm?: undefined;
@@ -651,6 +731,7 @@ export type OfferTerm =
       validityTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       byolPricingTerm?: undefined;
@@ -666,6 +747,7 @@ export type OfferTerm =
       validityTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       byolPricingTerm?: undefined;
@@ -681,6 +763,7 @@ export type OfferTerm =
       validityTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       byolPricingTerm?: undefined;
@@ -696,6 +779,7 @@ export type OfferTerm =
       validityTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       byolPricingTerm?: undefined;
@@ -711,6 +795,7 @@ export type OfferTerm =
       validityTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       byolPricingTerm?: undefined;
@@ -726,6 +811,7 @@ export type OfferTerm =
       validityTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       byolPricingTerm?: undefined;
@@ -741,6 +827,7 @@ export type OfferTerm =
       validityTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       byolPricingTerm?: undefined;
@@ -756,6 +843,7 @@ export type OfferTerm =
       validityTerm: ValidityTerm;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       byolPricingTerm?: undefined;
@@ -771,6 +859,7 @@ export type OfferTerm =
       validityTerm?: undefined;
       variablePaymentTerm: VariablePaymentTerm;
       netPaymentTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       byolPricingTerm?: undefined;
@@ -786,6 +875,23 @@ export type OfferTerm =
       validityTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm: NetPaymentTerm;
+      commitmentTerm?: undefined;
+    }
+  | {
+      byolPricingTerm?: undefined;
+      configurableUpfrontPricingTerm?: undefined;
+      fixedUpfrontPricingTerm?: undefined;
+      freeTrialPricingTerm?: undefined;
+      legalTerm?: undefined;
+      paymentScheduleTerm?: undefined;
+      recurringPaymentTerm?: undefined;
+      renewalTerm?: undefined;
+      supportTerm?: undefined;
+      usageBasedPricingTerm?: undefined;
+      validityTerm?: undefined;
+      variablePaymentTerm?: undefined;
+      netPaymentTerm?: undefined;
+      commitmentTerm: CommitmentTerm;
     };
 export type OfferTermsList = OfferTerm[];
 export interface GetOfferTermsOutput {
@@ -793,11 +899,68 @@ export interface GetOfferTermsOutput {
   offerTerms: OfferTerm[];
   nextToken?: string | undefined;
 }
+export type PrincipalOfferId = string;
+export interface GetPrincipalOfferInput {
+  locale?: string | undefined;
+  principalOfferId: string;
+}
+export interface GetPrincipalOfferOutput {
+  locale?: string | undefined;
+  principalOfferId: string;
+  catalog: string;
+  principalOfferName?: string | undefined;
+  availableFromTime?: Date | undefined;
+  expirationTime?: Date | undefined;
+  sellerOfRecord: SellerInformation;
+  agreementProposalId: string;
+  badges: PurchaseOptionBadge[];
+}
+export interface GetPrincipalOfferTermsInput {
+  locale?: string | undefined;
+  principalOfferId: string;
+  maxResults?: number | undefined;
+  nextToken?: string | undefined;
+}
+export interface DiscountProduct {
+  id: string;
+  productName: string;
+}
+export type ProductList = DiscountProduct[];
+export interface DiscountAppliesTo {
+  products: DiscountProduct[];
+}
+export interface DimensionDiscount {
+  dimensionKey: string;
+  displayName: string;
+  discountPercentage: string;
+}
+export type DimensionDiscountList = DimensionDiscount[];
+export type PriceProtection = "Enabled" | "Disabled" | (string & {});
+export interface DiscountRule {
+  appliesTo: DiscountAppliesTo;
+  dimensionDiscounts: DimensionDiscount[];
+  priceProtection: PriceProtection;
+}
+export type DiscountRuleList = DiscountRule[];
+export interface DiscountPricingTerm {
+  id: string;
+  type: TermType;
+  discounts: DiscountRule[];
+}
+export type PrincipalOfferTerm =
+  | { discountPricingTerm: DiscountPricingTerm; validityTerm?: undefined; legalTerm?: undefined }
+  | { discountPricingTerm?: undefined; validityTerm: ValidityTerm; legalTerm?: undefined }
+  | { discountPricingTerm?: undefined; validityTerm?: undefined; legalTerm: LegalTerm };
+export type PrincipalOfferTermsList = PrincipalOfferTerm[];
+export interface GetPrincipalOfferTermsOutput {
+  locale?: string | undefined;
+  terms: PrincipalOfferTerm[];
+  nextToken?: string | undefined;
+}
 export interface GetProductInput {
   locale?: string | undefined;
   productId: string;
 }
-export type DeployedOnAwsStatus = "DEPLOYED" | "NOT_DEPLOYED" | "NOT_APPLICABLE" | (string & {});
 export interface GetProductOutput {
   locale?: string | undefined;
   productId: string;
@@ -869,12 +1032,83 @@ export interface AwsSupportedService {
   description: string;
 }
 export type AwsSupportedServiceList = AwsSupportedService[];
+export type ApiType =
+  | "AGENT"
+  | "GUARDRAIL"
+  | "KNOWLEDGE_BASE"
+  | "MCP_SERVER"
+  | "OTHER"
+  | (string & {});
+export type ApiQuickLaunchStatus = "ENABLED" | "DISABLED" | (string & {});
+export type ApiEndpointType = "STATIC" | "DYNAMIC" | (string & {});
+export type ApiAuthorizationType = "API_KEY" | "OAUTH2" | "PAYMENT_TOKEN" | (string & {});
+export type ApiAuthorizationTypeList = ApiAuthorizationType[];
+export type ApiIntegrationProtocolType = "A2A" | "MCP" | (string & {});
+export interface ApiIntegrationProtocol {
+  integrationProtocolType: ApiIntegrationProtocolType;
+  usageInstructions: string;
+}
+export type ApiIntegrationProtocolList = ApiIntegrationProtocol[];
+export type ApiEndpointSchemaType = "OPEN_API" | "SMITHY_AST" | (string & {});
+export interface ApiEndpointSchema {
+  endpointSchemaType: ApiEndpointSchemaType;
+  schemaUrl: string;
+}
+export type ApiEndpointSchemaList = ApiEndpointSchema[];
+export interface ApiEndpointUrlParameter {
+  name: string;
+  description?: string | undefined;
+  defaultValue?: string | undefined;
+}
+export type ApiEndpointUrlParameterList = ApiEndpointUrlParameter[];
+export interface ApiEndpoint {
+  name?: string | undefined;
+  endpointType?: ApiEndpointType | undefined;
+  endpointUrl?: string | undefined;
+  description?: string | undefined;
+  authorizationTypes?: ApiAuthorizationType[] | undefined;
+  integrationProtocols?: ApiIntegrationProtocol[] | undefined;
+  schemas?: ApiEndpointSchema[] | undefined;
+  endpointUrlParameters?: ApiEndpointUrlParameter[] | undefined;
+  estimatedCostDescription?: string | undefined;
+}
+export type ApiEndpointList = ApiEndpoint[];
+export interface ApiRegistrationWithSellerConfiguration {
+  fulfillmentUrl: string;
+}
+export type ApiPaymentProtocol = "X402" | (string & {});
+export type ApiPaymentProtocolList = ApiPaymentProtocol[];
+export interface ApiJwksKeySource {
+  jwksUri: string;
+}
+export type KmsAliasArn = string;
+export type IamRoleArn = string;
+export interface ApiKmsKeySource {
+  aliasArn: string;
+  roleArn: string;
+}
+export type ApiPublicKeySource =
+  | { jwksKeySource: ApiJwksKeySource; kmsKeySource?: undefined }
+  | { jwksKeySource?: undefined; kmsKeySource: ApiKmsKeySource };
+export interface ApiAgenticCommerceConfiguration {
+  paymentProtocols: ApiPaymentProtocol[];
+  publicKeySource: ApiPublicKeySource;
+}
+export type ApiAccessConfiguration =
+  | { registrationWithSeller: ApiRegistrationWithSellerConfiguration; agenticCommerce?: undefined }
+  | { registrationWithSeller?: undefined; agenticCommerce: ApiAgenticCommerceConfiguration };
+export type ApiAccessConfigurationList = ApiAccessConfiguration[];
 export interface ApiFulfillmentOption {
   fulfillmentOptionId: string;
   fulfillmentOptionType: FulfillmentOptionType;
   fulfillmentOptionDisplayName: string;
   usageInstructions?: string | undefined;
   awsSupportedServices: AwsSupportedService[];
+  availableFromTime?: Date | undefined;
+  apiType?: ApiType | undefined;
+  quickLaunch?: ApiQuickLaunchStatus | undefined;
+  endpoints: ApiEndpoint[];
+  accessModels: ApiAccessConfiguration[];
 }
 export interface CloudFormationFulfillmentOption {
   fulfillmentOptionId: string;
@@ -1554,7 +1788,7 @@ export interface ListPurchaseOptionsInput {
   maxResults?: number | undefined;
   nextToken?: string | undefined;
 }
-export type PurchaseOptionType = "OFFER" | "OFFERSET" | (string & {});
+export type PurchaseOptionType = "OFFER" | "OFFERSET" | "PRINCIPAL_OFFER" | (string & {});
 export interface PurchaseOptionAssociatedEntity {
   product: ProductInformation;
   offer: OfferInformation;
@@ -1593,6 +1827,7 @@ export type SearchFilterType =
   | "SPECIALIZATION"
   | "SPECIALIZATION_CATEGORY"
   | "SELLER_ENGAGEMENT"
+  | "PAYMENT_PROTOCOL"
   | "TRUST_CENTER"
   | (string & {});
 export type SearchFilterValue = string;
@@ -1615,6 +1850,7 @@ export type SearchFacetType =
   | "SPECIALIZATION"
   | "SPECIALIZATION_CATEGORY"
   | "SELLER_ENGAGEMENT"
+  | "PAYMENT_PROTOCOL"
   | "TRUST_CENTER"
   | (string & {});
 export type FacetTypeList = SearchFacetType[];
@@ -1685,6 +1921,12 @@ export type UseCaseSummaryList = UseCaseSummaryEntry[];
 export interface UseCaseSummary {
   useCases: UseCaseSummaryEntry[];
 }
+export type PaymentProtocolType = "X402" | (string & {});
+export interface PaymentProtocol {
+  paymentProtocolType: PaymentProtocolType;
+  displayName: string;
+}
+export type PaymentProtocolList = PaymentProtocol[];
 export interface ListingSummary {
   listingId: string;
   listingName: string;
@@ -1703,6 +1945,7 @@ export interface ListingSummary {
   caseStudiesSummary?: CaseStudiesSummary | undefined;
   useCaseSummary?: UseCaseSummary | undefined;
   sellerEngagements?: SellerEngagement[] | undefined;
+  paymentProtocols?: PaymentProtocol[] | undefined;
 }
 export type ListingSummaryList = ListingSummary[];
 export interface SearchListingsOutput {
@@ -1716,6 +1959,68 @@ export type ValidationExceptionReason =
   | "MALFORMED_REQUEST_PARAMETERS"
   | "PAGINATION_LIMIT_EXCEEDED"
   | (string & {});
+export type BatchGetOfferError =
+  | AccessDeniedException
+  | InternalServerException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Retrieves multiple offers in one call. The operation returns partial results: the offers that were found are in `offers`, and failures for individual offer IDs are in `errors`. An empty `errors` list means that every requested offer was returned.
+ */
+export const batchGetOffer: API.OperationMethod<
+  BatchGetOfferInput & RegionInput,
+  BatchGetOfferOutput,
+  BatchGetOfferError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(482, __c15, 2) as any as S.Schema<BatchGetOfferInput>,
+  output: __S(484, __c15, 4) as any as S.Schema<BatchGetOfferOutput>,
+  errors: [],
+  serviceErrors: awsServiceErrorsWith(
+    AccessDeniedException,
+    InternalServerException,
+    ThrottlingException,
+    ValidationException,
+  ),
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "BatchGetOffer",
+  telemetry: TELEMETRY,
+  span: "BatchGetOffer",
+}));
+
+export type BatchGetProductError =
+  | AccessDeniedException
+  | InternalServerException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Retrieves multiple products in one call. The operation returns partial results: the products that were found are in `products`, and failures for individual product IDs are in `errors`. An empty `errors` list means that every requested product was returned.
+ */
+export const batchGetProduct: API.OperationMethod<
+  BatchGetProductInput & RegionInput,
+  BatchGetProductOutput,
+  BatchGetProductError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(738, __c23, 2) as any as S.Schema<BatchGetProductInput>,
+  output: __S(740, __c23, 4) as any as S.Schema<BatchGetProductOutput>,
+  errors: [],
+  serviceErrors: awsServiceErrorsWith(
+    AccessDeniedException,
+    InternalServerException,
+    ThrottlingException,
+    ValidationException,
+  ),
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "BatchGetProduct",
+  telemetry: TELEMETRY,
+  span: "BatchGetProduct",
+}));
+
 export type GetListingError =
   | ResourceNotFoundException
   | AccessDeniedException
@@ -1732,8 +2037,8 @@ export const getListing: API.OperationMethod<
   GetListingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<GetListingInput>,
-  output: __S(262, __c8, 6) as any as S.Schema<GetListingOutput>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetListingInput>,
+  output: __S(902, __c28, 6) as any as S.Schema<GetListingOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1764,8 +2069,8 @@ export const getOffer: API.OperationMethod<
   GetOfferError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<GetOfferInput>,
-  output: __S(550, __c17, 6) as any as S.Schema<GetOfferOutput>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetOfferInput>,
+  output: __S(677, __c21, 5) as any as S.Schema<GetOfferOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1796,8 +2101,8 @@ export const getOfferSet: API.OperationMethod<
   GetOfferSetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetOfferSetInput>,
-  output: __S(611, __c19, 3) as any as S.Schema<GetOfferSetOutput>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetOfferSetInput>,
+  output: __S(1027, __c32, 3) as any as S.Schema<GetOfferSetOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1829,8 +2134,8 @@ export const getOfferTerms: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   OfferTerm
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetOfferTermsInput>,
-  output: __S(682, __c21, 10) as any as S.Schema<GetOfferTermsOutput>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetOfferTermsInput>,
+  output: __S(39, __c1, 7) as any as S.Schema<GetOfferTermsOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1851,6 +2156,77 @@ export const getOfferTerms: API.PaginatedOperationMethod<
   span: "GetOfferTerms",
 })) as any;
 
+export type GetPrincipalOfferError =
+  | ResourceNotFoundException
+  | AccessDeniedException
+  | InternalServerException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Provides details about a principal offer, such as the seller of record, availability dates, and badges.
+ */
+export const getPrincipalOffer: API.OperationMethod<
+  GetPrincipalOfferInput & RegionInput,
+  GetPrincipalOfferOutput,
+  GetPrincipalOfferError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c4, 0) as any as S.Schema<GetPrincipalOfferInput>,
+  output: __S(129, __c4, 1) as any as S.Schema<GetPrincipalOfferOutput>,
+  errors: [ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
+    AccessDeniedException,
+    InternalServerException,
+    ThrottlingException,
+    ValidationException,
+  ),
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetPrincipalOffer",
+  telemetry: TELEMETRY,
+  span: "GetPrincipalOffer",
+}));
+
+export type GetPrincipalOfferTermsError =
+  | ResourceNotFoundException
+  | AccessDeniedException
+  | InternalServerException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Retrieves the terms attached to a principal offer, such as discount pricing terms, validity terms, and legal terms. The operation returns results in pages. Use `nextToken` to retrieve the next page.
+ */
+export const getPrincipalOfferTerms: API.PaginatedOperationMethod<
+  GetPrincipalOfferTermsInput & RegionInput,
+  GetPrincipalOfferTermsOutput,
+  GetPrincipalOfferTermsError,
+  Credentials | HttpClient.HttpClient,
+  PrincipalOfferTerm
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(160, __c5, 0) as any as S.Schema<GetPrincipalOfferTermsInput>,
+  output: __S(171, __c5, 11) as any as S.Schema<GetPrincipalOfferTermsOutput>,
+  errors: [ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
+    AccessDeniedException,
+    InternalServerException,
+    ThrottlingException,
+    ValidationException,
+  ),
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetPrincipalOfferTerms",
+  pagination: {
+    inputToken: "nextToken",
+    outputToken: "nextToken",
+    items: "terms",
+    pageSize: "maxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "GetPrincipalOfferTerms",
+})) as any;
+
 export type GetProductError =
   | ResourceNotFoundException
   | AccessDeniedException
@@ -1867,8 +2243,8 @@ export const getProduct: API.OperationMethod<
   GetProductError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<GetProductInput>,
-  output: __S(737, __c23, 1) as any as S.Schema<GetProductOutput>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetProductInput>,
+  output: __S(768, __c24, 0) as any as S.Schema<GetProductOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1900,8 +2276,8 @@ export const listFulfillmentOptions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   FulfillmentOption
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<ListFulfillmentOptionsInput>,
-  output: __S(32, __c1, 0) as any as S.Schema<ListFulfillmentOptionsOutput>,
+  input: __S(224, __c7, 0) as any as S.Schema<ListFulfillmentOptionsInput>,
+  output: __S(271, __c8, 15) as any as S.Schema<ListFulfillmentOptionsOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1941,8 +2317,8 @@ export const listListingAttributes: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ListingAttributeResults
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<ListListingAttributesInput>,
-  output: __S(80, __c2, 16) as any as S.Schema<ListListingAttributesOutput>,
+  input: __S(288, __c9, 0) as any as S.Schema<ListListingAttributesInput>,
+  output: __S(304, __c9, 16) as any as S.Schema<ListListingAttributesOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1970,7 +2346,7 @@ export type ListPurchaseOptionsError =
   | ValidationException
   | CommonErrors;
 /**
- * Retrieves the purchase options (offers and offer sets) available to you. You can filter results by product, seller, purchase option type, visibility scope, and availability status. The operation returns results in pages. Use `nextToken` to retrieve the next page.
+ * Retrieves the purchase options (offers, offer sets, and principal offers) available to you. You can filter results by product, seller, purchase option type, visibility scope, and availability status. The operation returns results in pages. Use `nextToken` to retrieve the next page.
  *
  * You must include at least one of the following filters in the request: a `PRODUCT_ID` filter to specify the product for which to retrieve purchase options, or a `VISIBILITY_SCOPE` filter to retrieve purchase options by visibility.
  */
@@ -1981,8 +2357,8 @@ export const listPurchaseOptions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PurchaseOptionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<ListPurchaseOptionsInput>,
-  output: __S(133, __c4, 5) as any as S.Schema<ListPurchaseOptionsOutput>,
+  input: __S(352, __c11, 0) as any as S.Schema<ListPurchaseOptionsInput>,
+  output: __S(357, __c11, 5) as any as S.Schema<ListPurchaseOptionsOutput>,
   errors: [],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -2018,8 +2394,8 @@ export const searchFacets: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<SearchFacetsInput>,
-  output: __S(196, __c6, 4) as any as S.Schema<SearchFacetsOutput>,
+  input: __S(416, __c13, 0) as any as S.Schema<SearchFacetsInput>,
+  output: __S(420, __c13, 4) as any as S.Schema<SearchFacetsOutput>,
   errors: [],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -2055,8 +2431,8 @@ export const searchListings: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ListingSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<SearchListingsInput>,
-  output: __S(237, __c7, 13) as any as S.Schema<SearchListingsOutput>,
+  input: __S(448, __c14, 0) as any as S.Schema<SearchListingsInput>,
+  output: __S(463, __c14, 15) as any as S.Schema<SearchListingsOutput>,
   errors: [],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -2079,958 +2455,6 @@ export const searchListings: API.PaginatedOperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          locale: S.optional(S.String),
-          productId: S.String,
-          maxResults: S.optional(S.Number),
-          nextToken: S.optional(S.String),
-        }).pipe(
-          T.all(
-            T.Http({ method: "POST", uri: "/2026-02-05/listFulfillmentOptions" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "ListFulfillmentOptionsInput" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          operatingSystemFamilyName: S.String,
-          operatingSystemName: S.String,
-          operatingSystemVersion: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AmazonMachineImageOperatingSystem" });
-    case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          protocol: S.String,
-          fromPort: S.Number,
-          toPort: S.Number,
-          cidrIpAddresses: __S(480, __c15, 0),
-        }),
-      ).annotate({ identifier: "AmazonMachineImageSecurityGroup" });
-    case 4:
-      return S.Array(__S(3, __c0, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({ instanceType: S.String, securityGroups: S.optional(__S(4, __c0, 4)) }),
-      ).annotate({ identifier: "AmazonMachineImageRecommendation" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({ volumeTypes: __S(480, __c15, 0), iops: S.optional(S.Number) }),
-      ).annotate({ identifier: "AmazonMachineImageEbsVolume" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          fulfillmentOptionId: S.String,
-          fulfillmentOptionName: S.String,
-          fulfillmentOptionVersion: S.optional(S.String),
-          fulfillmentOptionType: S.String,
-          fulfillmentOptionDisplayName: S.String,
-          operatingSystems: __S(2, __c0, 2),
-          recommendation: S.optional(__S(5, __c0, 5)),
-          releaseNotes: S.optional(S.String),
-          usageInstructions: S.optional(S.String),
-          availableFromTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          accessUrlTemplate: S.optional(S.String),
-          architecture: S.String,
-          amiAlias: S.optional(S.String),
-          ebsVolume: S.optional(__S(6, __c0, 6)),
-          shortDescription: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AmazonMachineImageFulfillmentOption" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({ supportedServiceType: S.String, displayName: S.String, description: S.String }),
-      ).annotate({ identifier: "AwsSupportedService" });
-    case 9:
-      return S.Array(__S(8, __c0, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          fulfillmentOptionId: S.String,
-          fulfillmentOptionType: S.String,
-          fulfillmentOptionDisplayName: S.String,
-          usageInstructions: S.optional(S.String),
-          awsSupportedServices: __S(9, __c0, 9),
-        }),
-      ).annotate({ identifier: "ApiFulfillmentOption" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          fulfillmentOptionId: S.String,
-          fulfillmentOptionName: S.String,
-          fulfillmentOptionType: S.String,
-          fulfillmentOptionDisplayName: S.String,
-          fulfillmentOptionVersion: S.optional(S.String),
-          releaseNotes: S.optional(S.String),
-          usageInstructions: S.optional(S.String),
-          availableFromTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          architectureDiagramUrl: S.optional(S.String),
-          deploymentTemplateUrl: S.optional(S.String),
-          shortDescription: S.optional(S.String),
-          longDescription: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CloudFormationFulfillmentOption" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({ operatingSystemFamilyName: S.String, operatingSystemName: S.String }),
-      ).annotate({ identifier: "ContainerOperatingSystem" });
-    case 13:
-      return S.Array(__S(12, __c0, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          fulfillmentOptionId: S.String,
-          fulfillmentOptionName: S.String,
-          fulfillmentOptionType: S.String,
-          fulfillmentOptionDisplayName: S.String,
-          fulfillmentOptionVersion: S.optional(S.String),
-          operatingSystems: S.optional(__S(13, __c0, 13)),
-          awsSupportedServices: S.optional(__S(9, __c0, 9)),
-          releaseNotes: S.optional(S.String),
-          usageInstructions: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ContainerFulfillmentOption" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          fulfillmentOptionId: S.String,
-          fulfillmentOptionName: S.String,
-          fulfillmentOptionType: S.String,
-          fulfillmentOptionDisplayName: S.String,
-          fulfillmentOptionVersion: S.optional(S.String),
-          operatingSystems: S.optional(__S(13, __c0, 13)),
-          releaseNotes: S.optional(S.String),
-          awsSupportedServices: S.optional(__S(9, __c0, 9)),
-          usageInstructions: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "HelmFulfillmentOption" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          fulfillmentOptionId: S.String,
-          fulfillmentOptionName: S.String,
-          fulfillmentOptionType: S.String,
-          fulfillmentOptionDisplayName: S.String,
-          fulfillmentOptionVersion: S.optional(S.String),
-          operatingSystems: S.optional(__S(13, __c0, 13)),
-          releaseNotes: S.optional(S.String),
-          usageInstructions: S.optional(S.String),
-          awsSupportedServices: S.optional(__S(9, __c0, 9)),
-        }),
-      ).annotate({ identifier: "EksAddOnFulfillmentOption" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          resourceArn: S.optional(S.String),
-          resourceType: S.String,
-          dataClassification: S.String,
-        }),
-      ).annotate({ identifier: "DataArtifact" });
-    case 18:
-      return S.Array(__S(17, __c0, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          fulfillmentOptionId: S.String,
-          fulfillmentOptionType: S.String,
-          fulfillmentOptionDisplayName: S.String,
-          dataArtifacts: S.optional(__S(18, __c0, 18)),
-        }),
-      ).annotate({ identifier: "DataExchangeFulfillmentOption" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          fulfillmentOptionId: S.String,
-          fulfillmentOptionType: S.String,
-          fulfillmentOptionDisplayName: S.String,
-        }),
-      ).annotate({ identifier: "ProfessionalServicesFulfillmentOption" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          templateName: S.String,
-          description: S.optional(S.String),
-          defaultStackName: S.String,
-          templateUrl: S.String,
-          iamPolicy: S.String,
-        }),
-      ).annotate({ identifier: "SaasCloudFormationDeploymentTemplate" });
-    case 22:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ cloudFormationDeploymentTemplate: __S(21, __c0, 21) }),
-      ]);
-    case 23:
-      return S.Array(__S(22, __c0, 22));
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          fulfillmentOptionId: S.String,
-          fulfillmentOptionType: S.String,
-          fulfillmentOptionDisplayName: S.String,
-          fulfillmentUrl: S.optional(S.String),
-          usageInstructions: S.optional(S.String),
-          availableFromTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          launchUrl: S.optional(S.String),
-          quickLaunch: S.String,
-          deploymentTemplates: __S(23, __c0, 23),
-        }),
-      ).annotate({ identifier: "SaasFulfillmentOption" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          recommendedBatchTransformInstanceType: S.String,
-          recommendedRealtimeInferenceInstanceType: S.optional(S.String),
-          recommendedTrainingInstanceType: S.String,
-        }),
-      ).annotate({ identifier: "SageMakerAlgorithmRecommendation" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          fulfillmentOptionId: S.String,
-          fulfillmentOptionType: S.String,
-          fulfillmentOptionDisplayName: S.String,
-          fulfillmentOptionVersion: S.optional(S.String),
-          releaseNotes: S.optional(S.String),
-          usageInstructions: S.optional(S.String),
-          recommendation: S.optional(__S(25, __c0, 25)),
-        }),
-      ).annotate({ identifier: "SageMakerAlgorithmFulfillmentOption" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          recommendedBatchTransformInstanceType: S.String,
-          recommendedRealtimeInferenceInstanceType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SageMakerModelRecommendation" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          fulfillmentOptionId: S.String,
-          fulfillmentOptionType: S.String,
-          fulfillmentOptionDisplayName: S.String,
-          fulfillmentOptionVersion: S.optional(S.String),
-          releaseNotes: S.optional(S.String),
-          usageInstructions: S.optional(S.String),
-          recommendation: S.optional(__S(27, __c0, 27)),
-          supportedContentTypes: S.optional(__S(480, __c15, 0)),
-          supportedResponseMimeTypes: S.optional(__S(480, __c15, 0)),
-        }),
-      ).annotate({ identifier: "SageMakerModelFulfillmentOption" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          fulfillmentOptionId: S.String,
-          fulfillmentOptionType: S.String,
-          fulfillmentOptionDisplayName: S.String,
-          usageInstructions: S.optional(S.String),
-          fulfillmentUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RtbModuleFulfillmentOption" });
-    case 30:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ amazonMachineImageFulfillmentOption: __S(7, __c0, 7) }),
-        /*@__PURE__*/ S.Struct({ apiFulfillmentOption: __S(10, __c0, 10) }),
-        /*@__PURE__*/ S.Struct({ cloudFormationFulfillmentOption: __S(11, __c0, 11) }),
-        /*@__PURE__*/ S.Struct({ containerFulfillmentOption: __S(14, __c0, 14) }),
-        /*@__PURE__*/ S.Struct({ helmFulfillmentOption: __S(15, __c0, 15) }),
-        /*@__PURE__*/ S.Struct({ eksAddOnFulfillmentOption: __S(16, __c0, 16) }),
-        /*@__PURE__*/ S.Struct({ ec2ImageBuilderComponentFulfillmentOption: __S(14, __c0, 14) }),
-        /*@__PURE__*/ S.Struct({ dataExchangeFulfillmentOption: __S(19, __c0, 19) }),
-        /*@__PURE__*/ S.Struct({ professionalServicesFulfillmentOption: __S(20, __c0, 20) }),
-        /*@__PURE__*/ S.Struct({ saasFulfillmentOption: __S(24, __c0, 24) }),
-        /*@__PURE__*/ S.Struct({ sageMakerAlgorithmFulfillmentOption: __S(26, __c0, 26) }),
-        /*@__PURE__*/ S.Struct({ sageMakerModelFulfillmentOption: __S(28, __c0, 28) }),
-        /*@__PURE__*/ S.Struct({ rtbModuleFulfillmentOption: __S(29, __c0, 29) }),
-        /*@__PURE__*/ S.Struct({ ecrPublicFulfillmentOption: __S(29, __c0, 29) }),
-        /*@__PURE__*/ S.Struct({ dataAsAServiceFulfillmentOption: __S(29, __c0, 29) }),
-        /*@__PURE__*/ S.Struct({ awsVpcSseConnectFulfillmentOption: __S(29, __c0, 29) }),
-      ]);
-    case 31:
-      return S.Array(__S(30, __c0, 30));
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          locale: S.optional(S.String),
-          fulfillmentOptions: __S(31, __c0, 31),
-          nextToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListFulfillmentOptionsOutput" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          locale: S.optional(S.String),
-          listingId: S.String,
-          attributeTypes: __S(704, __c22, 0),
-          maxResults: S.optional(S.Number),
-          nextToken: S.optional(S.String),
-        }).pipe(
-          T.all(
-            T.Http({ method: "POST", uri: "/2026-02-05/listListingAttributes" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "ListListingAttributesInput" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          startDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          completionDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-        }),
-      ).annotate({ identifier: "EngagementDates" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          contentType: S.String,
-          value: S.String,
-          displayName: S.optional(S.String),
-          resourceType: S.String,
-        }),
-      ).annotate({ identifier: "CaseStudyResource" });
-    case 3:
-      return S.Array(__S(66, __c2, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          caseStudyId: S.String,
-          caseStudyName: S.String,
-          shortDescription: S.String,
-          engagementDates: S.optional(__S(65, __c2, 1)),
-          challenge: S.optional(S.String),
-          resolution: S.optional(S.String),
-          implementationApproach: S.optional(S.String),
-          outcome: S.optional(S.String),
-          resources: S.optional(__S(67, __c2, 3)),
-        }),
-      ).annotate({ identifier: "CaseStudy" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({ specializationType: S.String, displayName: S.String }),
-      ).annotate({ identifier: "SpecializationTypeDetail" });
-    case 6:
-      return S.Array(__S(69, __c2, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          specializationId: S.String,
-          specializationName: S.String,
-          description: S.optional(S.String),
-          specializationTypes: __S(70, __c2, 6),
-          caseStudyIds: S.optional(__S(480, __c15, 0)),
-        }),
-      ).annotate({ identifier: "Specialization" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          specializationCategoryId: S.String,
-          specializationCategoryName: S.String,
-          parentSpecializationId: S.String,
-        }),
-      ).annotate({ identifier: "SpecializationCategory" });
-    case 9:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ specialization: __S(71, __c2, 7) }),
-        /*@__PURE__*/ S.Struct({ specializationCategory: __S(72, __c2, 8) }),
-      ]);
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          contentType: S.String,
-          value: S.String,
-          displayName: S.optional(S.String),
-          subjectArea: S.optional(S.String),
-          accessType: S.String,
-        }),
-      ).annotate({ identifier: "TrustCenterDocumentAttribute" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          description: S.optional(S.String),
-          domains: __S(704, __c22, 0),
-        }),
-      ).annotate({ identifier: "TrustCenterControl" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({ question: S.String, answer: S.String, subjectArea: S.optional(S.String) }),
-      ).annotate({ identifier: "TrustCenterFaqAttribute" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          title: S.String,
-          description: S.String,
-          publishedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-        }),
-      ).annotate({ identifier: "TrustCenterUpdateAttribute" });
-    case 14:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ caseStudy: __S(68, __c2, 4) }),
-        /*@__PURE__*/ S.Struct({ specializationDetail: __S(73, __c2, 9) }),
-        /*@__PURE__*/ S.Struct({ trustCenterSource: __S(96, __c3, 0) }),
-        /*@__PURE__*/ S.Struct({ trustCenterCertification: __S(97, __c3, 1) }),
-        /*@__PURE__*/ S.Struct({ trustCenterDocument: __S(74, __c2, 10) }),
-        /*@__PURE__*/ S.Struct({ trustCenterControl: __S(75, __c2, 11) }),
-        /*@__PURE__*/ S.Struct({ trustCenterFaq: __S(76, __c2, 12) }),
-        /*@__PURE__*/ S.Struct({ trustCenterUpdate: __S(77, __c2, 13) }),
-      ]);
-    case 15:
-      return S.Array(__S(78, __c2, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          locale: S.optional(S.String),
-          listingAttributes: __S(79, __c2, 15),
-          nextToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListListingAttributesOutput" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          contentType: S.String,
-          value: S.String,
-          displayName: S.optional(S.String),
-          provider: S.String,
-        }),
-      ).annotate({ identifier: "TrustCenterSource" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({ certificationType: S.String, displayName: S.String, logoUrl: S.String }),
-      ).annotate({ identifier: "TrustCenterCertificationAttribute" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          locale: S.optional(S.String),
-          filters: S.optional(__S(161, __c5, 1)),
-          maxResults: S.optional(S.Number),
-          nextToken: S.optional(S.String),
-        }).pipe(
-          T.all(
-            T.Http({ method: "POST", uri: "/2026-02-05/listPurchaseOptions" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "ListPurchaseOptionsInput" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          product: __S(352, __c11, 0),
-          offer: __S(416, __c13, 0),
-          offerSet: S.optional(__S(576, __c18, 0)),
-        }),
-      ).annotate({ identifier: "PurchaseOptionAssociatedEntity" });
-    case 2:
-      return S.Array(__S(129, __c4, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          purchaseOptionId: S.String,
-          catalog: S.String,
-          purchaseOptionType: S.String,
-          purchaseOptionName: S.optional(S.String),
-          availableFromTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          expirationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          sellerOfRecord: __S(384, __c12, 0),
-          badges: S.optional(__S(354, __c11, 2)),
-          associatedEntities: __S(130, __c4, 2),
-        }),
-      ).annotate({ identifier: "PurchaseOptionSummary" });
-    case 4:
-      return S.Array(__S(131, __c4, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          purchaseOptions: S.optional(__S(132, __c4, 4)),
-          nextToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListPurchaseOptionsOutput" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ filterType: S.String, filterValues: __S(480, __c15, 0) }),
-      ).annotate({ identifier: "PurchaseOptionFilter" });
-    case 1:
-      return S.Array(__S(160, __c5, 0));
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          locale: S.optional(S.String),
-          searchText: S.optional(S.String),
-          filters: S.optional(__S(161, __c5, 1)),
-          facetTypes: S.optional(__S(704, __c22, 0)),
-          nextToken: S.optional(S.String),
-        }).pipe(
-          T.all(
-            T.Http({ method: "POST", uri: "/2026-02-05/searchFacets" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "SearchFacetsInput" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.String,
-          displayName: S.String,
-          parent: S.optional(S.String),
-          count: S.Number,
-        }),
-      ).annotate({ identifier: "ListingFacet" });
-    case 2:
-      return S.Array(__S(193, __c6, 1));
-    case 3:
-      return S.Record(S.String, /*@__PURE__*/ __S(194, __c6, 2).pipe(S.optional));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          totalResults: S.Number,
-          listingFacets: __S(195, __c6, 3),
-          nextToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SearchFacetsOutput" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          locale: S.optional(S.String),
-          searchText: S.optional(S.String),
-          filters: S.optional(__S(161, __c5, 1)),
-          maxResults: S.optional(S.Number),
-          sortBy: S.optional(S.String),
-          sortOrder: S.optional(S.String),
-          nextToken: S.optional(S.String),
-        }).pipe(
-          T.all(
-            T.Http({ method: "POST", uri: "/2026-02-05/searchListings" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "SearchListingsInput" });
-    case 1:
-      return S.suspend(() => S.Struct({ product: S.optional(__S(352, __c11, 0)) })).annotate({
-        identifier: "ListingSummaryAssociatedEntity",
-      });
-    case 2:
-      return S.Array(__S(225, __c7, 1));
-    case 3:
-      return S.Array(__S(96, __c3, 0));
-    case 4:
-      return S.Array(__S(97, __c3, 1));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          sourceSummaries: __S(227, __c7, 3),
-          certificationSummaries: __S(228, __c7, 4),
-          totalCertificationCount: S.Number,
-        }),
-      ).annotate({ identifier: "TrustCenterSummary" });
-    case 6:
-      return S.suspend(() => S.Struct({ caseStudyCount: S.Number })).annotate({
-        identifier: "CaseStudiesSummary",
-      });
-    case 7:
-      return S.suspend(() => S.Struct({ displayName: S.String, value: S.String })).annotate({
-        identifier: "UseCaseInformation",
-      });
-    case 8:
-      return S.suspend(() => S.Struct({ useCase: __S(231, __c7, 7) })).annotate({
-        identifier: "UseCaseSummaryEntry",
-      });
-    case 9:
-      return S.Array(__S(232, __c7, 8));
-    case 10:
-      return S.suspend(() => S.Struct({ useCases: __S(233, __c7, 9) })).annotate({
-        identifier: "UseCaseSummary",
-      });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          listingId: S.String,
-          listingName: S.String,
-          publisher: __S(384, __c12, 0),
-          fulfillmentOptionSummaries: __S(515, __c16, 3),
-          catalog: S.String,
-          shortDescription: S.String,
-          logoThumbnailUrl: S.String,
-          categories: __S(513, __c16, 1),
-          badges: __S(354, __c11, 2),
-          reviewSummary: __S(293, __c9, 5),
-          pricingModels: __S(288, __c9, 0),
-          pricingUnits: __S(290, __c9, 2),
-          associatedEntities: __S(226, __c7, 2),
-          trustCenterSummary: S.optional(__S(229, __c7, 5)),
-          caseStudiesSummary: S.optional(__S(230, __c7, 6)),
-          useCaseSummary: S.optional(__S(234, __c7, 10)),
-          sellerEngagements: S.optional(__S(517, __c16, 5)),
-        }),
-      ).annotate({ identifier: "ListingSummary" });
-    case 12:
-      return S.Array(__S(235, __c7, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          totalResults: S.Number,
-          listingSummaries: __S(236, __c7, 12),
-          nextToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SearchListingsOutput" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ locale: S.optional(S.String), listingId: S.String }).pipe(
-          T.all(
-            T.Http({ method: "POST", uri: "/2026-02-05/getListing" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "GetListingInput" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          product: S.optional(__S(352, __c11, 0)),
-          offer: S.optional(__S(416, __c13, 0)),
-        }),
-      ).annotate({ identifier: "ListingAssociatedEntity" });
-    case 2:
-      return S.Array(__S(257, __c8, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({ description: S.String, displayName: S.String, value: S.String }),
-      ).annotate({ identifier: "UseCase" });
-    case 4:
-      return S.suspend(() => S.Struct({ useCase: __S(259, __c8, 3) })).annotate({
-        identifier: "UseCaseEntry",
-      });
-    case 5:
-      return S.Array(__S(260, __c8, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          locale: S.optional(S.String),
-          associatedEntities: __S(258, __c8, 2),
-          badges: __S(354, __c11, 2),
-          catalog: S.String,
-          categories: __S(513, __c16, 1),
-          fulfillmentOptionSummaries: __S(515, __c16, 3),
-          highlights: __S(480, __c15, 0),
-          integrationGuide: S.optional(S.String),
-          listingId: S.String,
-          listingName: S.String,
-          logoThumbnailUrl: S.String,
-          longDescription: S.String,
-          pricingModels: __S(288, __c9, 0),
-          pricingUnits: __S(290, __c9, 2),
-          promotionalMedia: __S(451, __c14, 3),
-          publisher: __S(384, __c12, 0),
-          resources: __S(453, __c14, 5),
-          reviewSummary: S.optional(__S(293, __c9, 5)),
-          sellerEngagements: __S(517, __c16, 5),
-          shortDescription: S.String,
-          useCases: __S(261, __c8, 5),
-          purchaseIndicators: __S(455, __c14, 7),
-        }),
-      ).annotate({ identifier: "GetListingOutput" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(320, __c10, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({ pricingUnitType: S.String, displayName: S.String }),
-      ).annotate({ identifier: "PricingUnit" });
-    case 2:
-      return S.Array(__S(289, __c9, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          sourceName: S.String,
-          sourceId: S.String,
-          sourceUrl: S.optional(S.String),
-          averageRating: S.String,
-          totalReviews: S.Number,
-        }),
-      ).annotate({ identifier: "ReviewSourceSummary" });
-    case 4:
-      return S.Array(__S(291, __c9, 3));
-    case 5:
-      return S.suspend(() => S.Struct({ reviewSourceSummaries: __S(292, __c9, 4) })).annotate({
-        identifier: "ReviewSummary",
-      });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ pricingModelType: S.String, displayName: S.String }),
-      ).annotate({ identifier: "PricingModel" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ productId: S.String, productName: S.String, manufacturer: __S(384, __c12, 0) }),
-      ).annotate({ identifier: "ProductInformation" });
-    case 1:
-      return S.suspend(() => S.Struct({ displayName: S.String, badgeType: S.String })).annotate({
-        identifier: "ListingBadge",
-      });
-    case 2:
-      return S.Array(__S(353, __c11, 1));
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ sellerProfileId: S.String, displayName: S.String }),
-      ).annotate({ identifier: "SellerInformation" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          offerId: S.String,
-          offerName: S.optional(S.String),
-          sellerOfRecord: __S(384, __c12, 0),
-        }),
-      ).annotate({ identifier: "OfferInformation" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ title: S.String, url: S.String, description: S.optional(S.String) }),
-      ).annotate({ identifier: "PromotionalEmbeddedImage" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          title: S.String,
-          url: S.String,
-          preview: S.String,
-          thumbnail: S.String,
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PromotionalEmbeddedVideo" });
-    case 2:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ embeddedImage: __S(448, __c14, 0) }),
-        /*@__PURE__*/ S.Struct({ embeddedVideo: __S(449, __c14, 1) }),
-      ]);
-    case 3:
-      return S.Array(__S(450, __c14, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          resourceType: S.String,
-          contentType: S.String,
-          value: S.String,
-          displayName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Resource" });
-    case 5:
-      return S.Array(__S(452, __c14, 4));
-    case 6:
-      return S.suspend(() => S.Struct({ indicatorType: S.String })).annotate({
-        identifier: "PurchaseIndicator",
-      });
-    case 7:
-      return S.Array(__S(454, __c14, 6));
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ categoryId: S.String, displayName: S.String })).annotate({
-        identifier: "Category",
-      });
-    case 1:
-      return S.Array(__S(512, __c16, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({ fulfillmentOptionType: S.String, displayName: S.String }),
-      ).annotate({ identifier: "FulfillmentOptionSummary" });
-    case 3:
-      return S.Array(__S(514, __c16, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({ engagementType: S.String, contentType: S.String, value: S.String }),
-      ).annotate({ identifier: "SellerEngagement" });
-    case 5:
-      return S.Array(__S(516, __c16, 4));
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ locale: S.optional(S.String), offerId: S.String }).pipe(
-          T.all(
-            T.Http({ method: "POST", uri: "/2026-02-05/getOffer" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "GetOfferInput" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({ product: __S(352, __c11, 0), offerSet: S.optional(__S(576, __c18, 0)) }),
-      ).annotate({ identifier: "OfferAssociatedEntity" });
-    case 2:
-      return S.Array(__S(545, __c17, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          contentType: S.String,
-          value: S.String,
-          displayName: S.optional(S.String),
-          documentType: S.String,
-        }),
-      ).annotate({ identifier: "SellerComplianceDocument" });
-    case 4:
-      return S.Array(__S(547, __c17, 3));
-    case 5:
-      return S.Record(S.String, /*@__PURE__*/ __S(548, __c17, 4).pipe(S.optional));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          locale: S.optional(S.String),
-          offerId: S.String,
-          catalog: S.String,
-          offerName: S.optional(S.String),
-          expirationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          availableFromTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          sellerOfRecord: __S(384, __c12, 0),
-          associatedEntities: __S(546, __c17, 2),
-          agreementProposalId: S.String,
-          replacementAgreementId: S.optional(S.String),
-          amendmentAgreementId: S.optional(S.String),
-          pricingModel: __S(320, __c10, 0),
-          badges: __S(354, __c11, 2),
-          sellerComplianceDocuments: S.optional(__S(549, __c17, 5)),
-        }),
-      ).annotate({ identifier: "GetOfferOutput" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ offerSetId: S.String, sellerOfRecord: __S(384, __c12, 0) }),
-      ).annotate({ identifier: "OfferSetInformation" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ locale: S.optional(S.String), offerSetId: S.String }).pipe(
-          T.all(
-            T.Http({ method: "POST", uri: "/2026-02-05/getOfferSet" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "GetOfferSetInput" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({ product: __S(352, __c11, 0), offer: __S(416, __c13, 0) }),
-      ).annotate({ identifier: "OfferSetAssociatedEntity" });
-    case 2:
-      return S.Array(__S(609, __c19, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          locale: S.optional(S.String),
-          offerSetId: S.String,
-          catalog: S.String,
-          offerSetName: S.optional(S.String),
-          availableFromTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          expirationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          buyerNotes: S.optional(S.String),
-          sellerOfRecord: __S(384, __c12, 0),
-          badges: __S(354, __c11, 2),
-          associatedEntities: __S(610, __c19, 2),
-        }),
-      ).annotate({ identifier: "GetOfferSetOutput" });
-  }
-}
-function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3067,44 +2491,44 @@ function __c20(j: number): any {
         S.Struct({ labelType: S.String, labelValue: S.String, displayName: S.optional(S.String) }),
       ).annotate({ identifier: "DimensionLabel" });
     case 5:
-      return S.Array(__S(644, __c20, 4));
+      return S.Array(__S(4, __c0, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({ region: S.String, displayName: S.String, price: S.String }),
       ).annotate({ identifier: "RegionalPrice" });
     case 7:
-      return S.Array(__S(646, __c20, 6));
+      return S.Array(__S(6, __c0, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           dimensionKey: S.String,
           displayName: S.String,
           description: S.optional(S.String),
-          dimensionLabels: S.optional(__S(645, __c20, 5)),
+          dimensionLabels: S.optional(__S(5, __c0, 5)),
           unit: S.String,
           price: S.String,
-          regionalPrices: __S(647, __c20, 7),
+          regionalPrices: __S(7, __c0, 7),
         }),
       ).annotate({ identifier: "RateCardItem" });
     case 9:
-      return S.Array(__S(648, __c20, 8));
+      return S.Array(__S(8, __c0, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          selector: __S(642, __c20, 2),
-          constraints: __S(643, __c20, 3),
-          rateCard: __S(649, __c20, 9),
+          selector: __S(2, __c0, 2),
+          constraints: __S(3, __c0, 3),
+          rateCard: __S(9, __c0, 9),
         }),
       ).annotate({ identifier: "ConfigurableUpfrontRateCardItem" });
     case 11:
-      return S.Array(__S(650, __c20, 10));
+      return S.Array(__S(10, __c0, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           type: S.String,
           currencyCode: S.String,
-          rateCards: S.optional(__S(651, __c20, 11)),
+          rateCards: S.optional(__S(11, __c0, 11)),
         }),
       ).annotate({ identifier: "ConfigurableUpfrontPricingTerm" });
     case 13:
@@ -3113,13 +2537,13 @@ function __c20(j: number): any {
           dimensionKey: S.String,
           displayName: S.String,
           description: S.optional(S.String),
-          dimensionLabels: S.optional(__S(645, __c20, 5)),
+          dimensionLabels: S.optional(__S(5, __c0, 5)),
           unit: S.String,
           maxQuantity: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GrantItem" });
     case 14:
-      return S.Array(__S(653, __c20, 13));
+      return S.Array(__S(13, __c0, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -3128,7 +2552,7 @@ function __c20(j: number): any {
           currencyCode: S.String,
           duration: S.optional(S.String),
           price: S.String,
-          grants: __S(654, __c20, 14),
+          grants: __S(14, __c0, 14),
         }),
       ).annotate({ identifier: "FixedUpfrontPricingTerm" });
     case 16:
@@ -3137,38 +2561,28 @@ function __c20(j: number): any {
           id: S.String,
           type: S.String,
           duration: S.optional(S.String),
-          grants: __S(654, __c20, 14),
+          grants: __S(14, __c0, 14),
         }),
       ).annotate({ identifier: "FreeTrialPricingTerm" });
     case 17:
-      return S.suspend(() =>
-        S.Struct({ type: S.String, url: S.String, version: S.optional(S.String) }),
-      ).annotate({ identifier: "DocumentItem" });
-    case 18:
-      return S.Array(__S(657, __c20, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({ id: S.String, type: S.String, documents: __S(658, __c20, 18) }),
-      ).annotate({ identifier: "LegalTerm" });
-    case 20:
       return S.suspend(() =>
         S.Struct({
           chargeDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           chargeAmount: S.String,
         }),
       ).annotate({ identifier: "ScheduleItem" });
-    case 21:
-      return S.Array(__S(660, __c20, 20));
-    case 22:
+    case 18:
+      return S.Array(__S(17, __c0, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           type: S.String,
           currencyCode: S.String,
-          schedule: __S(661, __c20, 21),
+          schedule: __S(18, __c0, 18),
         }),
       ).annotate({ identifier: "PaymentScheduleTerm" });
-    case 23:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -3178,20 +2592,20 @@ function __c20(j: number): any {
           price: S.String,
         }),
       ).annotate({ identifier: "RecurringPaymentTerm" });
-    case 24:
+    case 21:
       return S.suspend(() => S.Struct({ percentageValue: S.String })).annotate({
         identifier: "FixedPercentage",
       });
-    case 25:
+    case 22:
       return S.suspend(() =>
         S.Struct({ minimumValue: S.String, maximumValue: S.String, defaultValue: S.String }),
       ).annotate({ identifier: "PercentageRange" });
-    case 26:
+    case 23:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ fixedPercentage: __S(664, __c20, 24) }),
-        /*@__PURE__*/ S.Struct({ percentageRange: __S(665, __c20, 25) }),
+        /*@__PURE__*/ S.Struct({ fixedPercentage: __S(21, __c0, 21) }),
+        /*@__PURE__*/ S.Struct({ percentageRange: __S(22, __c0, 22) }),
       ]);
-    case 27:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           chargeDateOffset: S.String,
@@ -3199,23 +2613,17 @@ function __c20(j: number): any {
           dayOfMonth: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PaymentScheduleEntry" });
-    case 28:
-      return S.Array(__S(667, __c20, 27));
-    case 29:
-      return S.suspend(() => S.Struct({ schedule: __S(668, __c20, 28) })).annotate({
+    case 25:
+      return S.Array(__S(24, __c0, 24));
+    case 26:
+      return S.suspend(() => S.Struct({ schedule: __S(25, __c0, 25) })).annotate({
         identifier: "PaymentScheduleTermTemplate",
       });
-    case 30:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ paymentScheduleTermTemplate: __S(669, __c20, 29) }),
-      ]);
-    case 31:
-      return S.Array(__S(670, __c20, 30));
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
+    case 27:
+      return S.Union([/*@__PURE__*/ S.Struct({ paymentScheduleTermTemplate: __S(26, __c0, 26) })]);
+    case 28:
+      return S.Array(__S(27, __c0, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -3223,30 +2631,93 @@ function __c21(j: number): any {
           maxRenewals: S.optional(S.Number),
           lockoutPeriod: S.optional(S.String),
           adjustmentDeadline: S.optional(S.String),
-          priceIncrease: S.optional(__S(666, __c20, 26)),
-          termTemplates: S.optional(__S(671, __c20, 31)),
+          priceIncrease: S.optional(__S(23, __c0, 23)),
+          termTemplates: S.optional(__S(28, __c0, 28)),
         }),
       ).annotate({ identifier: "RenewalTerm" });
-    case 1:
+    case 30:
       return S.suspend(() =>
         S.Struct({ id: S.String, type: S.String, refundPolicy: S.String }),
       ).annotate({ identifier: "SupportTerm" });
-    case 2:
-      return S.suspend(() => S.Struct({ rateCard: __S(649, __c20, 9) })).annotate({
+    case 31:
+      return S.suspend(() => S.Struct({ rateCard: __S(9, __c0, 9) })).annotate({
         identifier: "UsageBasedRateCardItem",
       });
-    case 3:
-      return S.Array(__S(674, __c21, 2));
-    case 4:
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(31, __c0, 31));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           type: S.String,
           currencyCode: S.String,
-          rateCards: __S(675, __c21, 3),
+          rateCards: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "UsageBasedPricingTerm" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          type: S.String,
+          currencyCode: S.String,
+          maxTotalChargeAmount: S.String,
+          paymentRequestApprovalStrategies: __S(96, __c3, 0),
+        }),
+      ).annotate({ identifier: "VariablePaymentTerm" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ id: S.String, type: S.String, paymentDuePeriod: S.String }),
+      ).annotate({ identifier: "NetPaymentTerm" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({ id: S.String, type: S.String, currencyCode: S.String, totalAmount: S.String }),
+      ).annotate({ identifier: "CommitmentTerm" });
     case 5:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ byolPricingTerm: __S(1, __c0, 1) }),
+        /*@__PURE__*/ S.Struct({ configurableUpfrontPricingTerm: __S(12, __c0, 12) }),
+        /*@__PURE__*/ S.Struct({ fixedUpfrontPricingTerm: __S(15, __c0, 15) }),
+        /*@__PURE__*/ S.Struct({ freeTrialPricingTerm: __S(16, __c0, 16) }),
+        /*@__PURE__*/ S.Struct({ legalTerm: __S(66, __c2, 2) }),
+        /*@__PURE__*/ S.Struct({ paymentScheduleTerm: __S(19, __c0, 19) }),
+        /*@__PURE__*/ S.Struct({ recurringPaymentTerm: __S(20, __c0, 20) }),
+        /*@__PURE__*/ S.Struct({ renewalTerm: __S(29, __c0, 29) }),
+        /*@__PURE__*/ S.Struct({ supportTerm: __S(30, __c0, 30) }),
+        /*@__PURE__*/ S.Struct({ usageBasedPricingTerm: __S(33, __c1, 1) }),
+        /*@__PURE__*/ S.Struct({ validityTerm: __S(67, __c2, 3) }),
+        /*@__PURE__*/ S.Struct({ variablePaymentTerm: __S(34, __c1, 2) }),
+        /*@__PURE__*/ S.Struct({ netPaymentTerm: __S(35, __c1, 3) }),
+        /*@__PURE__*/ S.Struct({ commitmentTerm: __S(36, __c1, 4) }),
+      ]);
+    case 6:
+      return S.Array(__S(37, __c1, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.String),
+          offerTerms: __S(38, __c1, 6),
+          nextToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetOfferTermsOutput" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ type: S.String, url: S.String, version: S.optional(S.String) }),
+      ).annotate({ identifier: "DocumentItem" });
+    case 1:
+      return S.Array(__S(64, __c2, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ id: S.String, type: S.String, documents: __S(65, __c2, 1) }),
+      ).annotate({ identifier: "LegalTerm" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -3256,55 +2727,114 @@ function __c21(j: number): any {
           agreementStartDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "ValidityTerm" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          type: S.String,
-          currencyCode: S.String,
-          maxTotalChargeAmount: S.String,
-          paymentRequestApprovalStrategies: __S(704, __c22, 0),
-        }),
-      ).annotate({ identifier: "VariablePaymentTerm" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({ id: S.String, type: S.String, paymentDuePeriod: S.String }),
-      ).annotate({ identifier: "NetPaymentTerm" });
-    case 8:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ byolPricingTerm: __S(641, __c20, 1) }),
-        /*@__PURE__*/ S.Struct({ configurableUpfrontPricingTerm: __S(652, __c20, 12) }),
-        /*@__PURE__*/ S.Struct({ fixedUpfrontPricingTerm: __S(655, __c20, 15) }),
-        /*@__PURE__*/ S.Struct({ freeTrialPricingTerm: __S(656, __c20, 16) }),
-        /*@__PURE__*/ S.Struct({ legalTerm: __S(659, __c20, 19) }),
-        /*@__PURE__*/ S.Struct({ paymentScheduleTerm: __S(662, __c20, 22) }),
-        /*@__PURE__*/ S.Struct({ recurringPaymentTerm: __S(663, __c20, 23) }),
-        /*@__PURE__*/ S.Struct({ renewalTerm: __S(672, __c21, 0) }),
-        /*@__PURE__*/ S.Struct({ supportTerm: __S(673, __c21, 1) }),
-        /*@__PURE__*/ S.Struct({ usageBasedPricingTerm: __S(676, __c21, 4) }),
-        /*@__PURE__*/ S.Struct({ validityTerm: __S(677, __c21, 5) }),
-        /*@__PURE__*/ S.Struct({ variablePaymentTerm: __S(678, __c21, 6) }),
-        /*@__PURE__*/ S.Struct({ netPaymentTerm: __S(679, __c21, 7) }),
-      ]);
-    case 9:
-      return S.Array(__S(680, __c21, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          locale: S.optional(S.String),
-          offerTerms: __S(681, __c21, 9),
-          nextToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetOfferTermsOutput" });
   }
 }
-function __c22(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c23(j: number): any {
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ locale: S.optional(S.String), principalOfferId: S.String }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/2026-02-05/getPrincipalOffer" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "GetPrincipalOfferInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.String),
+          principalOfferId: S.String,
+          catalog: S.String,
+          principalOfferName: S.optional(S.String),
+          availableFromTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          expirationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          sellerOfRecord: __S(544, __c17, 0),
+          agreementProposalId: S.String,
+          badges: __S(609, __c19, 1),
+        }),
+      ).annotate({ identifier: "GetPrincipalOfferOutput" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.String),
+          principalOfferId: S.String,
+          maxResults: S.optional(S.Number),
+          nextToken: S.optional(S.String),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/2026-02-05/getPrincipalOfferTerms" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "GetPrincipalOfferTermsInput" });
+    case 1:
+      return S.suspend(() => S.Struct({ id: S.String, productName: S.String })).annotate({
+        identifier: "DiscountProduct",
+      });
+    case 2:
+      return S.Array(__S(161, __c5, 1));
+    case 3:
+      return S.suspend(() => S.Struct({ products: __S(162, __c5, 2) })).annotate({
+        identifier: "DiscountAppliesTo",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({ dimensionKey: S.String, displayName: S.String, discountPercentage: S.String }),
+      ).annotate({ identifier: "DimensionDiscount" });
+    case 5:
+      return S.Array(__S(164, __c5, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          appliesTo: __S(163, __c5, 3),
+          dimensionDiscounts: __S(165, __c5, 5),
+          priceProtection: S.String,
+        }),
+      ).annotate({ identifier: "DiscountRule" });
+    case 7:
+      return S.Array(__S(166, __c5, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({ id: S.String, type: S.String, discounts: __S(167, __c5, 7) }),
+      ).annotate({ identifier: "DiscountPricingTerm" });
+    case 9:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ discountPricingTerm: __S(168, __c5, 8) }),
+        /*@__PURE__*/ S.Struct({ validityTerm: __S(67, __c2, 3) }),
+        /*@__PURE__*/ S.Struct({ legalTerm: __S(66, __c2, 2) }),
+      ]);
+    case 10:
+      return S.Array(__S(169, __c5, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.String),
+          terms: __S(170, __c5, 10),
+          nextToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetPrincipalOfferTermsOutput" });
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3319,28 +2849,1134 @@ function __c23(j: number): any {
           ),
         ),
       ).annotate({ identifier: "GetProductInput" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.String),
+          productId: S.String,
+          maxResults: S.optional(S.Number),
+          nextToken: S.optional(S.String),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/2026-02-05/listFulfillmentOptions" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "ListFulfillmentOptionsInput" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          operatingSystemFamilyName: S.String,
+          operatingSystemName: S.String,
+          operatingSystemVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AmazonMachineImageOperatingSystem" });
+    case 2:
+      return S.Array(__S(225, __c7, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          protocol: S.String,
+          fromPort: S.Number,
+          toPort: S.Number,
+          cidrIpAddresses: __S(832, __c26, 0),
+        }),
+      ).annotate({ identifier: "AmazonMachineImageSecurityGroup" });
+    case 4:
+      return S.Array(__S(227, __c7, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({ instanceType: S.String, securityGroups: S.optional(__S(228, __c7, 4)) }),
+      ).annotate({ identifier: "AmazonMachineImageRecommendation" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({ volumeTypes: __S(832, __c26, 0), iops: S.optional(S.Number) }),
+      ).annotate({ identifier: "AmazonMachineImageEbsVolume" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          fulfillmentOptionId: S.String,
+          fulfillmentOptionName: S.String,
+          fulfillmentOptionVersion: S.optional(S.String),
+          fulfillmentOptionType: S.String,
+          fulfillmentOptionDisplayName: S.String,
+          operatingSystems: __S(226, __c7, 2),
+          recommendation: S.optional(__S(229, __c7, 5)),
+          releaseNotes: S.optional(S.String),
+          usageInstructions: S.optional(S.String),
+          availableFromTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          accessUrlTemplate: S.optional(S.String),
+          architecture: S.String,
+          amiAlias: S.optional(S.String),
+          ebsVolume: S.optional(__S(230, __c7, 6)),
+          shortDescription: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AmazonMachineImageFulfillmentOption" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({ supportedServiceType: S.String, displayName: S.String, description: S.String }),
+      ).annotate({ identifier: "AwsSupportedService" });
+    case 9:
+      return S.Array(__S(232, __c7, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({ integrationProtocolType: S.String, usageInstructions: S.String }),
+      ).annotate({ identifier: "ApiIntegrationProtocol" });
+    case 11:
+      return S.Array(__S(234, __c7, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({ endpointSchemaType: S.String, schemaUrl: S.String }),
+      ).annotate({ identifier: "ApiEndpointSchema" });
+    case 13:
+      return S.Array(__S(236, __c7, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          description: S.optional(S.String),
+          defaultValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ApiEndpointUrlParameter" });
+    case 15:
+      return S.Array(__S(238, __c7, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          endpointType: S.optional(S.String),
+          endpointUrl: S.optional(S.String),
+          description: S.optional(S.String),
+          authorizationTypes: S.optional(__S(96, __c3, 0)),
+          integrationProtocols: S.optional(__S(235, __c7, 11)),
+          schemas: S.optional(__S(237, __c7, 13)),
+          endpointUrlParameters: S.optional(__S(239, __c7, 15)),
+          estimatedCostDescription: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ApiEndpoint" });
+    case 17:
+      return S.Array(__S(240, __c7, 16));
+    case 18:
+      return S.suspend(() => S.Struct({ fulfillmentUrl: S.String })).annotate({
+        identifier: "ApiRegistrationWithSellerConfiguration",
+      });
+    case 19:
+      return S.suspend(() => S.Struct({ jwksUri: S.String })).annotate({
+        identifier: "ApiJwksKeySource",
+      });
+    case 20:
+      return S.suspend(() => S.Struct({ aliasArn: S.String, roleArn: S.String })).annotate({
+        identifier: "ApiKmsKeySource",
+      });
+    case 21:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ jwksKeySource: __S(243, __c7, 19) }),
+        /*@__PURE__*/ S.Struct({ kmsKeySource: __S(244, __c7, 20) }),
+      ]);
+    case 22:
+      return S.suspend(() =>
+        S.Struct({ paymentProtocols: __S(96, __c3, 0), publicKeySource: __S(245, __c7, 21) }),
+      ).annotate({ identifier: "ApiAgenticCommerceConfiguration" });
+    case 23:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ registrationWithSeller: __S(242, __c7, 18) }),
+        /*@__PURE__*/ S.Struct({ agenticCommerce: __S(246, __c7, 22) }),
+      ]);
+    case 24:
+      return S.Array(__S(247, __c7, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          fulfillmentOptionId: S.String,
+          fulfillmentOptionType: S.String,
+          fulfillmentOptionDisplayName: S.String,
+          usageInstructions: S.optional(S.String),
+          awsSupportedServices: __S(233, __c7, 9),
+          availableFromTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          apiType: S.optional(S.String),
+          quickLaunch: S.optional(S.String),
+          endpoints: __S(241, __c7, 17),
+          accessModels: __S(248, __c7, 24),
+        }),
+      ).annotate({ identifier: "ApiFulfillmentOption" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          fulfillmentOptionId: S.String,
+          fulfillmentOptionName: S.String,
+          fulfillmentOptionType: S.String,
+          fulfillmentOptionDisplayName: S.String,
+          fulfillmentOptionVersion: S.optional(S.String),
+          releaseNotes: S.optional(S.String),
+          usageInstructions: S.optional(S.String),
+          availableFromTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          architectureDiagramUrl: S.optional(S.String),
+          deploymentTemplateUrl: S.optional(S.String),
+          shortDescription: S.optional(S.String),
+          longDescription: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudFormationFulfillmentOption" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({ operatingSystemFamilyName: S.String, operatingSystemName: S.String }),
+      ).annotate({ identifier: "ContainerOperatingSystem" });
+    case 28:
+      return S.Array(__S(251, __c7, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          fulfillmentOptionId: S.String,
+          fulfillmentOptionName: S.String,
+          fulfillmentOptionType: S.String,
+          fulfillmentOptionDisplayName: S.String,
+          fulfillmentOptionVersion: S.optional(S.String),
+          operatingSystems: S.optional(__S(252, __c7, 28)),
+          awsSupportedServices: S.optional(__S(233, __c7, 9)),
+          releaseNotes: S.optional(S.String),
+          usageInstructions: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ContainerFulfillmentOption" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          fulfillmentOptionId: S.String,
+          fulfillmentOptionName: S.String,
+          fulfillmentOptionType: S.String,
+          fulfillmentOptionDisplayName: S.String,
+          fulfillmentOptionVersion: S.optional(S.String),
+          operatingSystems: S.optional(__S(252, __c7, 28)),
+          releaseNotes: S.optional(S.String),
+          awsSupportedServices: S.optional(__S(233, __c7, 9)),
+          usageInstructions: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HelmFulfillmentOption" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          fulfillmentOptionId: S.String,
+          fulfillmentOptionName: S.String,
+          fulfillmentOptionType: S.String,
+          fulfillmentOptionDisplayName: S.String,
+          fulfillmentOptionVersion: S.optional(S.String),
+          operatingSystems: S.optional(__S(252, __c7, 28)),
+          releaseNotes: S.optional(S.String),
+          usageInstructions: S.optional(S.String),
+          awsSupportedServices: S.optional(__S(233, __c7, 9)),
+        }),
+      ).annotate({ identifier: "EksAddOnFulfillmentOption" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          resourceArn: S.optional(S.String),
+          resourceType: S.String,
+          dataClassification: S.String,
+        }),
+      ).annotate({ identifier: "DataArtifact" });
+    case 1:
+      return S.Array(__S(256, __c8, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          fulfillmentOptionId: S.String,
+          fulfillmentOptionType: S.String,
+          fulfillmentOptionDisplayName: S.String,
+          dataArtifacts: S.optional(__S(257, __c8, 1)),
+        }),
+      ).annotate({ identifier: "DataExchangeFulfillmentOption" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          fulfillmentOptionId: S.String,
+          fulfillmentOptionType: S.String,
+          fulfillmentOptionDisplayName: S.String,
+        }),
+      ).annotate({ identifier: "ProfessionalServicesFulfillmentOption" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          templateName: S.String,
+          description: S.optional(S.String),
+          defaultStackName: S.String,
+          templateUrl: S.String,
+          iamPolicy: S.String,
+        }),
+      ).annotate({ identifier: "SaasCloudFormationDeploymentTemplate" });
+    case 5:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ cloudFormationDeploymentTemplate: __S(260, __c8, 4) }),
+      ]);
+    case 6:
+      return S.Array(__S(261, __c8, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          fulfillmentOptionId: S.String,
+          fulfillmentOptionType: S.String,
+          fulfillmentOptionDisplayName: S.String,
+          fulfillmentUrl: S.optional(S.String),
+          usageInstructions: S.optional(S.String),
+          availableFromTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          launchUrl: S.optional(S.String),
+          quickLaunch: S.String,
+          deploymentTemplates: __S(262, __c8, 6),
+        }),
+      ).annotate({ identifier: "SaasFulfillmentOption" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          recommendedBatchTransformInstanceType: S.String,
+          recommendedRealtimeInferenceInstanceType: S.optional(S.String),
+          recommendedTrainingInstanceType: S.String,
+        }),
+      ).annotate({ identifier: "SageMakerAlgorithmRecommendation" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          fulfillmentOptionId: S.String,
+          fulfillmentOptionType: S.String,
+          fulfillmentOptionDisplayName: S.String,
+          fulfillmentOptionVersion: S.optional(S.String),
+          releaseNotes: S.optional(S.String),
+          usageInstructions: S.optional(S.String),
+          recommendation: S.optional(__S(264, __c8, 8)),
+        }),
+      ).annotate({ identifier: "SageMakerAlgorithmFulfillmentOption" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          recommendedBatchTransformInstanceType: S.String,
+          recommendedRealtimeInferenceInstanceType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SageMakerModelRecommendation" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          fulfillmentOptionId: S.String,
+          fulfillmentOptionType: S.String,
+          fulfillmentOptionDisplayName: S.String,
+          fulfillmentOptionVersion: S.optional(S.String),
+          releaseNotes: S.optional(S.String),
+          usageInstructions: S.optional(S.String),
+          recommendation: S.optional(__S(266, __c8, 10)),
+          supportedContentTypes: S.optional(__S(832, __c26, 0)),
+          supportedResponseMimeTypes: S.optional(__S(832, __c26, 0)),
+        }),
+      ).annotate({ identifier: "SageMakerModelFulfillmentOption" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          fulfillmentOptionId: S.String,
+          fulfillmentOptionType: S.String,
+          fulfillmentOptionDisplayName: S.String,
+          usageInstructions: S.optional(S.String),
+          fulfillmentUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RtbModuleFulfillmentOption" });
+    case 13:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ amazonMachineImageFulfillmentOption: __S(231, __c7, 7) }),
+        /*@__PURE__*/ S.Struct({ apiFulfillmentOption: __S(249, __c7, 25) }),
+        /*@__PURE__*/ S.Struct({ cloudFormationFulfillmentOption: __S(250, __c7, 26) }),
+        /*@__PURE__*/ S.Struct({ containerFulfillmentOption: __S(253, __c7, 29) }),
+        /*@__PURE__*/ S.Struct({ helmFulfillmentOption: __S(254, __c7, 30) }),
+        /*@__PURE__*/ S.Struct({ eksAddOnFulfillmentOption: __S(255, __c7, 31) }),
+        /*@__PURE__*/ S.Struct({ ec2ImageBuilderComponentFulfillmentOption: __S(253, __c7, 29) }),
+        /*@__PURE__*/ S.Struct({ dataExchangeFulfillmentOption: __S(258, __c8, 2) }),
+        /*@__PURE__*/ S.Struct({ professionalServicesFulfillmentOption: __S(259, __c8, 3) }),
+        /*@__PURE__*/ S.Struct({ saasFulfillmentOption: __S(263, __c8, 7) }),
+        /*@__PURE__*/ S.Struct({ sageMakerAlgorithmFulfillmentOption: __S(265, __c8, 9) }),
+        /*@__PURE__*/ S.Struct({ sageMakerModelFulfillmentOption: __S(267, __c8, 11) }),
+        /*@__PURE__*/ S.Struct({ rtbModuleFulfillmentOption: __S(268, __c8, 12) }),
+        /*@__PURE__*/ S.Struct({ ecrPublicFulfillmentOption: __S(268, __c8, 12) }),
+        /*@__PURE__*/ S.Struct({ dataAsAServiceFulfillmentOption: __S(268, __c8, 12) }),
+        /*@__PURE__*/ S.Struct({ awsVpcSseConnectFulfillmentOption: __S(268, __c8, 12) }),
+      ]);
+    case 14:
+      return S.Array(__S(269, __c8, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.String),
+          fulfillmentOptions: __S(270, __c8, 14),
+          nextToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListFulfillmentOptionsOutput" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.String),
+          listingId: S.String,
+          attributeTypes: __S(96, __c3, 0),
+          maxResults: S.optional(S.Number),
+          nextToken: S.optional(S.String),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/2026-02-05/listListingAttributes" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "ListListingAttributesInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          startDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          completionDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }),
+      ).annotate({ identifier: "EngagementDates" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          contentType: S.String,
+          value: S.String,
+          displayName: S.optional(S.String),
+          resourceType: S.String,
+        }),
+      ).annotate({ identifier: "CaseStudyResource" });
+    case 3:
+      return S.Array(__S(290, __c9, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          caseStudyId: S.String,
+          caseStudyName: S.String,
+          shortDescription: S.String,
+          engagementDates: S.optional(__S(289, __c9, 1)),
+          challenge: S.optional(S.String),
+          resolution: S.optional(S.String),
+          implementationApproach: S.optional(S.String),
+          outcome: S.optional(S.String),
+          resources: S.optional(__S(291, __c9, 3)),
+        }),
+      ).annotate({ identifier: "CaseStudy" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({ specializationType: S.String, displayName: S.String }),
+      ).annotate({ identifier: "SpecializationTypeDetail" });
+    case 6:
+      return S.Array(__S(293, __c9, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          specializationId: S.String,
+          specializationName: S.String,
+          description: S.optional(S.String),
+          specializationTypes: __S(294, __c9, 6),
+          caseStudyIds: S.optional(__S(832, __c26, 0)),
+        }),
+      ).annotate({ identifier: "Specialization" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          specializationCategoryId: S.String,
+          specializationCategoryName: S.String,
+          parentSpecializationId: S.String,
+        }),
+      ).annotate({ identifier: "SpecializationCategory" });
+    case 9:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ specialization: __S(295, __c9, 7) }),
+        /*@__PURE__*/ S.Struct({ specializationCategory: __S(296, __c9, 8) }),
+      ]);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          contentType: S.String,
+          value: S.String,
+          displayName: S.optional(S.String),
+          subjectArea: S.optional(S.String),
+          accessType: S.String,
+        }),
+      ).annotate({ identifier: "TrustCenterDocumentAttribute" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({ name: S.String, description: S.optional(S.String), domains: __S(96, __c3, 0) }),
+      ).annotate({ identifier: "TrustCenterControl" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({ question: S.String, answer: S.String, subjectArea: S.optional(S.String) }),
+      ).annotate({ identifier: "TrustCenterFaqAttribute" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.String,
+          description: S.String,
+          publishedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+        }),
+      ).annotate({ identifier: "TrustCenterUpdateAttribute" });
+    case 14:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ caseStudy: __S(292, __c9, 4) }),
+        /*@__PURE__*/ S.Struct({ specializationDetail: __S(297, __c9, 9) }),
+        /*@__PURE__*/ S.Struct({ trustCenterSource: __S(320, __c10, 0) }),
+        /*@__PURE__*/ S.Struct({ trustCenterCertification: __S(321, __c10, 1) }),
+        /*@__PURE__*/ S.Struct({ trustCenterDocument: __S(298, __c9, 10) }),
+        /*@__PURE__*/ S.Struct({ trustCenterControl: __S(299, __c9, 11) }),
+        /*@__PURE__*/ S.Struct({ trustCenterFaq: __S(300, __c9, 12) }),
+        /*@__PURE__*/ S.Struct({ trustCenterUpdate: __S(301, __c9, 13) }),
+      ]);
+    case 15:
+      return S.Array(__S(302, __c9, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.String),
+          listingAttributes: __S(303, __c9, 15),
+          nextToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListListingAttributesOutput" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          contentType: S.String,
+          value: S.String,
+          displayName: S.optional(S.String),
+          provider: S.String,
+        }),
+      ).annotate({ identifier: "TrustCenterSource" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ certificationType: S.String, displayName: S.String, logoUrl: S.String }),
+      ).annotate({ identifier: "TrustCenterCertificationAttribute" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.String),
+          filters: S.optional(__S(385, __c12, 1)),
+          maxResults: S.optional(S.Number),
+          nextToken: S.optional(S.String),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/2026-02-05/listPurchaseOptions" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "ListPurchaseOptionsInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          product: __S(640, __c20, 0),
+          offer: __S(960, __c30, 0),
+          offerSet: S.optional(__S(704, __c22, 0)),
+        }),
+      ).annotate({ identifier: "PurchaseOptionAssociatedEntity" });
+    case 2:
+      return S.Array(__S(353, __c11, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          purchaseOptionId: S.String,
+          catalog: S.String,
+          purchaseOptionType: S.String,
+          purchaseOptionName: S.optional(S.String),
+          availableFromTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          expirationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          sellerOfRecord: __S(544, __c17, 0),
+          badges: S.optional(__S(609, __c19, 1)),
+          associatedEntities: __S(354, __c11, 2),
+        }),
+      ).annotate({ identifier: "PurchaseOptionSummary" });
+    case 4:
+      return S.Array(__S(355, __c11, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          purchaseOptions: S.optional(__S(356, __c11, 4)),
+          nextToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListPurchaseOptionsOutput" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ filterType: S.String, filterValues: __S(832, __c26, 0) }),
+      ).annotate({ identifier: "PurchaseOptionFilter" });
+    case 1:
+      return S.Array(__S(384, __c12, 0));
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.String),
+          searchText: S.optional(S.String),
+          filters: S.optional(__S(385, __c12, 1)),
+          facetTypes: S.optional(__S(96, __c3, 0)),
+          nextToken: S.optional(S.String),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/2026-02-05/searchFacets" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "SearchFacetsInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.String,
+          displayName: S.String,
+          parent: S.optional(S.String),
+          count: S.Number,
+        }),
+      ).annotate({ identifier: "ListingFacet" });
+    case 2:
+      return S.Array(__S(417, __c13, 1));
+    case 3:
+      return S.Record(S.String, /*@__PURE__*/ __S(418, __c13, 2).pipe(S.optional));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          totalResults: S.Number,
+          listingFacets: __S(419, __c13, 3),
+          nextToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchFacetsOutput" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.String),
+          searchText: S.optional(S.String),
+          filters: S.optional(__S(385, __c12, 1)),
+          maxResults: S.optional(S.Number),
+          sortBy: S.optional(S.String),
+          sortOrder: S.optional(S.String),
+          nextToken: S.optional(S.String),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/2026-02-05/searchListings" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "SearchListingsInput" });
+    case 1:
+      return S.suspend(() => S.Struct({ product: S.optional(__S(640, __c20, 0)) })).annotate({
+        identifier: "ListingSummaryAssociatedEntity",
+      });
+    case 2:
+      return S.Array(__S(449, __c14, 1));
+    case 3:
+      return S.Array(__S(320, __c10, 0));
+    case 4:
+      return S.Array(__S(321, __c10, 1));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          sourceSummaries: __S(451, __c14, 3),
+          certificationSummaries: __S(452, __c14, 4),
+          totalCertificationCount: S.Number,
+        }),
+      ).annotate({ identifier: "TrustCenterSummary" });
+    case 6:
+      return S.suspend(() => S.Struct({ caseStudyCount: S.Number })).annotate({
+        identifier: "CaseStudiesSummary",
+      });
+    case 7:
+      return S.suspend(() => S.Struct({ displayName: S.String, value: S.String })).annotate({
+        identifier: "UseCaseInformation",
+      });
+    case 8:
+      return S.suspend(() => S.Struct({ useCase: __S(455, __c14, 7) })).annotate({
+        identifier: "UseCaseSummaryEntry",
+      });
+    case 9:
+      return S.Array(__S(456, __c14, 8));
+    case 10:
+      return S.suspend(() => S.Struct({ useCases: __S(457, __c14, 9) })).annotate({
+        identifier: "UseCaseSummary",
+      });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({ paymentProtocolType: S.String, displayName: S.String }),
+      ).annotate({ identifier: "PaymentProtocol" });
+    case 12:
+      return S.Array(__S(459, __c14, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          listingId: S.String,
+          listingName: S.String,
+          publisher: __S(544, __c17, 0),
+          fulfillmentOptionSummaries: __S(865, __c27, 1),
+          catalog: S.String,
+          shortDescription: S.String,
+          logoThumbnailUrl: S.String,
+          categories: __S(867, __c27, 3),
+          badges: __S(609, __c19, 1),
+          reviewSummary: __S(933, __c29, 5),
+          pricingModels: __S(928, __c29, 0),
+          pricingUnits: __S(930, __c29, 2),
+          associatedEntities: __S(450, __c14, 2),
+          trustCenterSummary: S.optional(__S(453, __c14, 5)),
+          caseStudiesSummary: S.optional(__S(454, __c14, 6)),
+          useCaseSummary: S.optional(__S(458, __c14, 10)),
+          sellerEngagements: S.optional(__S(869, __c27, 5)),
+          paymentProtocols: S.optional(__S(460, __c14, 12)),
+        }),
+      ).annotate({ identifier: "ListingSummary" });
+    case 14:
+      return S.Array(__S(461, __c14, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          totalResults: S.Number,
+          listingSummaries: __S(462, __c14, 14),
+          nextToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchListingsOutput" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ locale: S.optional(S.String), offerId: S.String }),
+      ).annotate({ identifier: "BatchGetOfferRequestEntry" });
+    case 1:
+      return S.Array(__S(480, __c15, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ requests: __S(481, __c15, 1) }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/2026-02-05/batchGetOffer" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "BatchGetOfferInput" });
+    case 3:
+      return S.Array(__S(677, __c21, 5));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({ offers: __S(483, __c15, 3), errors: __S(513, __c16, 1) }),
+      ).annotate({ identifier: "BatchGetOfferOutput" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ identifier: S.String, code: S.String, message: S.String }),
+      ).annotate({ identifier: "BatchGetError" });
+    case 1:
+      return S.Array(__S(512, __c16, 0));
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ sellerProfileId: S.String, displayName: S.String }),
+      ).annotate({ identifier: "SellerInformation" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ pricingModelType: S.String, displayName: S.String }),
+      ).annotate({ identifier: "PricingModel" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ displayName: S.String, badgeType: S.String })).annotate({
+        identifier: "PurchaseOptionBadge",
+      });
+    case 1:
+      return S.Array(__S(608, __c19, 0));
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ productId: S.String, productName: S.String, manufacturer: __S(544, __c17, 0) }),
+      ).annotate({ identifier: "ProductInformation" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ product: __S(640, __c20, 0), offerSet: S.optional(__S(704, __c22, 0)) }),
+      ).annotate({ identifier: "OfferAssociatedEntity" });
+    case 1:
+      return S.Array(__S(672, __c21, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          contentType: S.String,
+          value: S.String,
+          displayName: S.optional(S.String),
+          documentType: S.String,
+        }),
+      ).annotate({ identifier: "SellerComplianceDocument" });
+    case 3:
+      return S.Array(__S(674, __c21, 2));
+    case 4:
+      return S.Record(S.String, /*@__PURE__*/ __S(675, __c21, 3).pipe(S.optional));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.String),
+          offerId: S.String,
+          catalog: S.String,
+          offerName: S.optional(S.String),
+          expirationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          availableFromTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          sellerOfRecord: __S(544, __c17, 0),
+          associatedEntities: __S(673, __c21, 1),
+          agreementProposalId: S.String,
+          replacementAgreementId: S.optional(S.String),
+          amendmentAgreementId: S.optional(S.String),
+          pricingModel: __S(576, __c18, 0),
+          badges: __S(609, __c19, 1),
+          sellerComplianceDocuments: S.optional(__S(676, __c21, 4)),
+        }),
+      ).annotate({ identifier: "GetOfferResult" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ offerSetId: S.String, sellerOfRecord: __S(544, __c17, 0) }),
+      ).annotate({ identifier: "OfferSetInformation" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ locale: S.optional(S.String), productId: S.String }),
+      ).annotate({ identifier: "BatchGetProductRequestEntry" });
+    case 1:
+      return S.Array(__S(736, __c23, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ requests: __S(737, __c23, 1) }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/2026-02-05/batchGetProduct" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "BatchGetProductInput" });
+    case 3:
+      return S.Array(__S(768, __c24, 0));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({ products: __S(739, __c23, 3), errors: __S(513, __c16, 1) }),
+      ).annotate({ identifier: "BatchGetProductOutput" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           locale: S.optional(S.String),
           productId: S.String,
           catalog: S.String,
           productName: S.String,
-          manufacturer: __S(384, __c12, 0),
+          manufacturer: __S(544, __c17, 0),
           deployedOnAws: S.String,
           shortDescription: S.String,
           longDescription: S.String,
           logoThumbnailUrl: S.String,
-          fulfillmentOptionSummaries: __S(515, __c16, 3),
-          categories: __S(513, __c16, 1),
-          highlights: __S(480, __c15, 0),
-          promotionalMedia: __S(451, __c14, 3),
-          resources: __S(453, __c14, 5),
-          sellerEngagements: __S(517, __c16, 5),
+          fulfillmentOptionSummaries: __S(865, __c27, 1),
+          categories: __S(867, __c27, 3),
+          highlights: __S(832, __c26, 0),
+          promotionalMedia: __S(803, __c25, 3),
+          resources: __S(805, __c25, 5),
+          sellerEngagements: __S(869, __c27, 5),
           listingId: S.String,
-          purchaseIndicators: __S(455, __c14, 7),
+          purchaseIndicators: __S(807, __c25, 7),
         }),
-      ).annotate({ identifier: "GetProductOutput" });
+      ).annotate({ identifier: "GetProductResult" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ title: S.String, url: S.String, description: S.optional(S.String) }),
+      ).annotate({ identifier: "PromotionalEmbeddedImage" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.String,
+          url: S.String,
+          preview: S.String,
+          thumbnail: S.String,
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PromotionalEmbeddedVideo" });
+    case 2:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ embeddedImage: __S(800, __c25, 0) }),
+        /*@__PURE__*/ S.Struct({ embeddedVideo: __S(801, __c25, 1) }),
+      ]);
+    case 3:
+      return S.Array(__S(802, __c25, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          resourceType: S.String,
+          contentType: S.String,
+          value: S.String,
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Resource" });
+    case 5:
+      return S.Array(__S(804, __c25, 4));
+    case 6:
+      return S.suspend(() => S.Struct({ indicatorType: S.String })).annotate({
+        identifier: "PurchaseIndicator",
+      });
+    case 7:
+      return S.Array(__S(806, __c25, 6));
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ fulfillmentOptionType: S.String, displayName: S.String }),
+      ).annotate({ identifier: "FulfillmentOptionSummary" });
+    case 1:
+      return S.Array(__S(864, __c27, 0));
+    case 2:
+      return S.suspend(() => S.Struct({ categoryId: S.String, displayName: S.String })).annotate({
+        identifier: "Category",
+      });
+    case 3:
+      return S.Array(__S(866, __c27, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({ engagementType: S.String, contentType: S.String, value: S.String }),
+      ).annotate({ identifier: "SellerEngagement" });
+    case 5:
+      return S.Array(__S(868, __c27, 4));
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ locale: S.optional(S.String), listingId: S.String }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/2026-02-05/getListing" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "GetListingInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          product: S.optional(__S(640, __c20, 0)),
+          offer: S.optional(__S(960, __c30, 0)),
+        }),
+      ).annotate({ identifier: "ListingAssociatedEntity" });
+    case 2:
+      return S.Array(__S(897, __c28, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ description: S.String, displayName: S.String, value: S.String }),
+      ).annotate({ identifier: "UseCase" });
+    case 4:
+      return S.suspend(() => S.Struct({ useCase: __S(899, __c28, 3) })).annotate({
+        identifier: "UseCaseEntry",
+      });
+    case 5:
+      return S.Array(__S(900, __c28, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.String),
+          associatedEntities: __S(898, __c28, 2),
+          badges: __S(609, __c19, 1),
+          catalog: S.String,
+          categories: __S(867, __c27, 3),
+          fulfillmentOptionSummaries: __S(865, __c27, 1),
+          highlights: __S(832, __c26, 0),
+          integrationGuide: S.optional(S.String),
+          listingId: S.String,
+          listingName: S.String,
+          logoThumbnailUrl: S.String,
+          longDescription: S.String,
+          pricingModels: __S(928, __c29, 0),
+          pricingUnits: __S(930, __c29, 2),
+          promotionalMedia: __S(803, __c25, 3),
+          publisher: __S(544, __c17, 0),
+          resources: __S(805, __c25, 5),
+          reviewSummary: S.optional(__S(933, __c29, 5)),
+          sellerEngagements: __S(869, __c27, 5),
+          shortDescription: S.String,
+          useCases: __S(901, __c28, 5),
+          purchaseIndicators: __S(807, __c25, 7),
+        }),
+      ).annotate({ identifier: "GetListingOutput" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(576, __c18, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ pricingUnitType: S.String, displayName: S.String }),
+      ).annotate({ identifier: "PricingUnit" });
+    case 2:
+      return S.Array(__S(929, __c29, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          sourceName: S.String,
+          sourceId: S.String,
+          sourceUrl: S.optional(S.String),
+          averageRating: S.String,
+          totalReviews: S.Number,
+        }),
+      ).annotate({ identifier: "ReviewSourceSummary" });
+    case 4:
+      return S.Array(__S(931, __c29, 3));
+    case 5:
+      return S.suspend(() => S.Struct({ reviewSourceSummaries: __S(932, __c29, 4) })).annotate({
+        identifier: "ReviewSummary",
+      });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          offerId: S.String,
+          offerName: S.optional(S.String),
+          sellerOfRecord: __S(544, __c17, 0),
+        }),
+      ).annotate({ identifier: "OfferInformation" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ locale: S.optional(S.String), offerId: S.String }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/2026-02-05/getOffer" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "GetOfferInput" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ locale: S.optional(S.String), offerSetId: S.String }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/2026-02-05/getOfferSet" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "GetOfferSetInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ product: __S(640, __c20, 0), offer: __S(960, __c30, 0) }),
+      ).annotate({ identifier: "OfferSetAssociatedEntity" });
+    case 2:
+      return S.Array(__S(1025, __c32, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.String),
+          offerSetId: S.String,
+          catalog: S.String,
+          offerSetName: S.optional(S.String),
+          availableFromTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          expirationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          buyerNotes: S.optional(S.String),
+          sellerOfRecord: __S(544, __c17, 0),
+          badges: __S(609, __c19, 1),
+          associatedEntities: __S(1026, __c32, 2),
+        }),
+      ).annotate({ identifier: "GetOfferSetOutput" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

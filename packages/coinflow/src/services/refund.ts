@@ -678,6 +678,7 @@ export type WebhookEventType =
   | "Sub-merchant RFI Sent"
   | "Sub-merchant RFI Submitted"
   | "Sub-merchant Bank Account Rejected"
+  | "Sub-merchant Requirements Changed"
   | "Withdraw Pending"
   | "Withdraw Success"
   | "Withdraw Failure"
@@ -723,7 +724,14 @@ export type WebhookEventType =
   | "Unknown Wire Payment Reconciled"
   | "Unknown Wire Payment Returned"
   | "Config Method Status Changed"
-  | "Config Fee Changed";
+  | "Config Fee Changed"
+  | "Invoice Issued"
+  | "Invoice Reopened"
+  | "Invoice Reissued"
+  | "Invoice Paid"
+  | "Invoice Payment Failed"
+  | "Invoice Voided"
+  | "Invoice Written Off";
 export type WebhookSettingsSubscriptionsList = Array<WebhookEventType>;
 export interface WebhookSettings {
   webhookUrls: WebhookSettingsWebhookUrlsList;
@@ -1224,6 +1232,7 @@ export interface CardSettings {
   saveCardDefault?: boolean | undefined;
   ignoreProcessorLimit?: boolean | undefined;
   nameMatchThreshold?: number | undefined;
+  individualNameMatchThreshold?: number | undefined;
   verificationSettings?: CardSettingsVerificationSettings | undefined;
   avsCheck: boolean;
   threeDsChallengePreference: ThreeDsChallengePreference;
@@ -1340,7 +1349,7 @@ export interface PixSettings {
   merchantEmailNotifications: boolean;
   refundFeeSettings?: RefundFeeSettings | undefined;
 }
-export type IbanProcessor = "merge" | "ivy" | "mock";
+export type IbanProcessor = "merge" | "ivy" | "conduit" | "mock";
 export interface IbanSettings {
   rebateBps?: number | undefined;
   rebateFixed?: Cents | undefined;
@@ -2028,6 +2037,8 @@ export interface ConduitSettings {
   /** UK domestic deposit details of the GBP virtual account. */
   sortCode?: string | undefined;
   accountNumber?: string | undefined;
+  /** Beneficiary name payers must use for Confirmation of Payee to match. */
+  accountHolderName?: string | undefined;
 }
 /** Outstanding requirements blocking PAY_WITH_PAYPAL. */
 export type PayPalVendorSettingsRequirementsList = Array<string>;
@@ -2978,6 +2989,7 @@ export interface SessionInfo {
   userAgent: string;
   endUserIp: string;
 }
+export type NameMatchFailedCheck = "fullName" | "firstName" | "lastName";
 export type PanType = "DPAN" | "PAN" | "NetworkToken";
 /** How the Smart BIN node treated the processor order for a payment's first attempt. Same vocabulary as the `arm` column on `smart_bin_first_attempts`. `randomized` = training shuffle; `preserveOrder` = cost order kept (holdout, no issuer, fail-open, or a ranking that separated nothing); `reordered` = the ranking produced tiers and the cascade follows them. */
 export type SmartBinArm = "randomized" | "preserveOrder" | "reordered";
@@ -3180,6 +3192,10 @@ export type CardPaymentStatus =
   | "CHARGEBACK_WON"
   | "VOIDED";
 export interface IPaymentStringCardInfo {
+  nameMatchFailedCheck?: NameMatchFailedCheck | undefined;
+  individualNameMatchThreshold?: number | undefined;
+  nameMatchLastNameScore?: number | undefined;
+  nameMatchFirstNameScore?: number | undefined;
   nameMatchThreshold?: number | undefined;
   nameMatchScore?: number | undefined;
   /** Network-assigned card account reference (PAR); stable across the FPAN and its wallet/network tokens. Not PCI data. */
@@ -3266,6 +3282,18 @@ export interface IPaymentStringPixInfo {
   processor: PixProcessor;
   status: PixPaymentStatus;
 }
+/** The Conduit deposit that paid an IBAN payment. */
+export interface ConduitDepositDetails {
+  rail: string;
+  senderName?: string | undefined;
+  senderSortCode?: string | undefined;
+  senderAccountLast4?: string | undefined;
+  /** The reference as the payer's bank sent it. */
+  rawReference?: string | undefined;
+  sent: CurrencyCents;
+  credited: CurrencyCents;
+  fee: CurrencyCents;
+}
 export interface FailedIbanAttempt {
   transactionId: string;
   processed: string;
@@ -3280,6 +3308,7 @@ export type IbanPaymentStatus =
   | "EXPIRED"
   | "REFUNDED";
 export interface IPaymentStringIbanInfo {
+  conduitDeposit?: ConduitDepositDetails | undefined;
   reference?: string | undefined;
   failedAttempts?: IPaymentStringIbanInfoFailedAttemptsList | undefined;
   accountHolder?: string | undefined;
@@ -4226,6 +4255,10 @@ export type IPaymentMongooseTypesObjectIdMerchant = string | IMerchantMongooseTy
 export type IPaymentMongooseTypesObjectIdCardInfoProcessorModifiersList =
   Array<ProcessorModifierKind>;
 export interface IPaymentMongooseTypesObjectIdCardInfo {
+  nameMatchFailedCheck?: NameMatchFailedCheck | undefined;
+  individualNameMatchThreshold?: number | undefined;
+  nameMatchLastNameScore?: number | undefined;
+  nameMatchFirstNameScore?: number | undefined;
   nameMatchThreshold?: number | undefined;
   nameMatchScore?: number | undefined;
   /** Network-assigned card account reference (PAR); stable across the FPAN and its wallet/network tokens. Not PCI data. */
@@ -4272,6 +4305,7 @@ export type IPaymentMongooseTypesObjectIdBankTransferInfo = IPaymentStringBankTr
 export type IPaymentMongooseTypesObjectIdPixInfo = IPaymentStringPixInfo;
 export type IPaymentMongooseTypesObjectIdIbanInfoFailedAttemptsList = Array<FailedIbanAttempt>;
 export interface IPaymentMongooseTypesObjectIdIbanInfo {
+  conduitDeposit?: ConduitDepositDetails | undefined;
   reference?: string | undefined;
   failedAttempts?: IPaymentMongooseTypesObjectIdIbanInfoFailedAttemptsList | undefined;
   accountHolder?: string | undefined;

@@ -1387,6 +1387,8 @@ export type ListOrganizationAdminAccountsError =
 /**
  * Returns information about the Detective administrator account for an
  * organization. Can only be called by the organization management account.
+ *
+ * ListOrganizationAdminAccounts is authorized on the `detective:ListOrganizationAdminAccount` identity-based action.
  */
 export const listOrganizationAdminAccounts: API.PaginatedOperationMethod<
   ListOrganizationAdminAccountsRequest & RegionInput,

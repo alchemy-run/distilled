@@ -1176,6 +1176,7 @@ export interface SessionConfiguration {
 export interface StreamingConfiguration {
   enableResponseStreaming?: boolean | undefined;
 }
+export type ListingFailureMode = "FAIL_FAST" | "SKIP_FAILED" | (string & {});
 export interface MCPGatewayConfiguration {
   supportedVersions?: string[] | undefined;
   instructions?: redacted.Redacted<string> | undefined;
@@ -1183,6 +1184,7 @@ export interface MCPGatewayConfiguration {
   sessionConfiguration?: SessionConfiguration | undefined;
   streamingConfiguration?: StreamingConfiguration | undefined;
   disableMcpListToolsPagination?: boolean | undefined;
+  listingFailureMode?: ListingFailureMode | undefined;
 }
 export type GatewayProtocolConfiguration = { mcp: MCPGatewayConfiguration };
 export type AuthorizerType =
@@ -1730,12 +1732,14 @@ export type OAuthGrantType =
   | "TOKEN_EXCHANGE"
   | (string & {});
 export type OAuthDefaultReturnUrl = string;
+export type OAuthEnableScopeDiscovery = boolean;
 export interface OAuthCredentialProvider {
   providerArn: string;
   scopes: string[];
   customParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   grantType?: OAuthGrantType | undefined;
   defaultReturnUrl?: string | undefined;
+  enableScopeDiscovery?: boolean | undefined;
 }
 export type ApiKeyCredentialProviderArn = string;
 export type ApiKeyCredentialParameterName = string;
@@ -17178,6 +17182,7 @@ function __c147(j: number): any {
           sessionConfiguration: S.optional(__S(4704, __c147, 0)),
           streamingConfiguration: S.optional(__S(4705, __c147, 1)),
           disableMcpListToolsPagination: S.optional(S.Boolean),
+          listingFailureMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "MCPGatewayConfiguration" });
     case 3:
@@ -17510,6 +17515,7 @@ function __c153(j: number): any {
           customParameters: S.optional(__S(4864, __c152, 0)),
           grantType: S.optional(S.String),
           defaultReturnUrl: S.optional(S.String),
+          enableScopeDiscovery: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "OAuthCredentialProvider" });
     case 1:

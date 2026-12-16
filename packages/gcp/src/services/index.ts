@@ -330,6 +330,7 @@ export * as vmmigration_v1 from "./vmmigration_v1.ts";
 export * as vmwareengine_v1 from "./vmwareengine_v1.ts";
 export * as vpcaccess_v1 from "./vpcaccess_v1.ts";
 export * as walletobjects_v1 from "./walletobjects_v1.ts";
+export * as weather_v1 from "./weather_v1.ts";
 export * as webcontentpublisher_v1 from "./webcontentpublisher_v1.ts";
 export * as webfonts_v1 from "./webfonts_v1.ts";
 export * as webrisk_v1 from "./webrisk_v1.ts";

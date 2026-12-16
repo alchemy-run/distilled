@@ -162,10 +162,14 @@ export interface BranchProtection {
   rules: BranchProtectionRulesList;
   [key: string]: unknown;
 }
+/** Optional: live (default) checks GitHub namespace authority now. display may answer from a roster up to 70 minutes old; never use a display capability to authorize a write. */
+export type GetRepoRequestCapabilities = "live" | "display";
 export interface GetRepoRequest {
   repoId: string;
   /** Require the repo's regional lifecycle state. A local repo is unaffected. A repo homed in another jurisdiction redirects with 421. This core reports 503 when it cannot route the read. Provisioning and failed states still return 200. */
   authoritative?: boolean | undefined;
+  /** Optional: live (default) checks GitHub namespace authority now. display may answer from a roster up to 70 minutes old; never use a display capability to authorize a write. */
+  capabilities?: GetRepoRequestCapabilities | (string & {}) | undefined;
   /** Optional: opaque commit token from this repo's create, to read at a snapshot that contains that write. The lifecycle state, the placements, and a provisioning failure are always read fresh. */
   commitToken?: string | undefined;
 }
@@ -313,6 +317,8 @@ export interface GrantRepoAccessOutputBody {
 }
 /** onboarded (default): the project's repos in Entire. all: also lists the GitHub owner's unmirrored repos that the caller can access on GitHub, after all published repos. Only a GitHub mirrors project has such repos. Ignored when name is set. */
 export type ListProjectReposRequestScope = "onboarded" | "all";
+/** Optional: live (default) checks GitHub namespace authority now. display may answer from a roster up to 70 minutes old; never use a display capability to authorize a write. */
+export type ListProjectReposRequestCapabilities = "live" | "display";
 export interface ListProjectReposRequest {
   projectId: string;
   /** Maximum entries to return; server may cap further. */
@@ -323,6 +329,8 @@ export interface ListProjectReposRequest {
   name?: string | undefined;
   /** onboarded (default): the project's repos in Entire. all: also lists the GitHub owner's unmirrored repos that the caller can access on GitHub, after all published repos. Only a GitHub mirrors project has such repos. Ignored when name is set. */
   scope?: ListProjectReposRequestScope | (string & {}) | undefined;
+  /** Optional: live (default) checks GitHub namespace authority now. display may answer from a roster up to 70 minutes old; never use a display capability to authorize a write. */
+  capabilities?: ListProjectReposRequestCapabilities | (string & {}) | undefined;
   /** Optional: opaque commit token from a create, to read a snapshot that contains that write. */
   commitToken?: string | undefined;
 }
@@ -486,6 +494,50 @@ export interface ListRepoPeopleRequest {
 }
 /** Outstanding (open and expired) invitations. Only grant managers on the scope's home core get them, on the first page of an unfiltered request. */
 export type ResourcePeopleOutputBodyInvitationsList = Array<ResourceInvitation>;
+/** The forge that hosts the source repository. Clients must tolerate providers added later. */
+export type CodeAccessProvider = "github";
+/** allowed when Entire serves reads of the repository to the account. none otherwise. Clients must tolerate states added later. */
+export type CodeReadAccessState = "allowed" | "none";
+export interface CodeReadAccess {
+  /** allowed when Entire serves reads of the repository to the account. none otherwise. Clients must tolerate states added later. */
+  state: CodeReadAccessState;
+  [key: string]: unknown;
+}
+/** account is a person's account on the forge. app is the forge application that Entire installs. Clients must tolerate kinds added later. */
+export type CodeWriteIdentityKind = "account" | "app";
+export interface CodeWriteIdentity {
+  /** The application's display name. Present only for kind app. */
+  display_name?: string | undefined;
+  /** account is a person's account on the forge. app is the forge application that Entire installs. Clients must tolerate kinds added later. */
+  kind: CodeWriteIdentityKind;
+  /** The account's login on the forge. Present only for kind account. */
+  login?: string | undefined;
+  [key: string]: unknown;
+}
+/** Why the forge refuses the push. Present only when state is blocked. Clients must tolerate reasons added later. */
+export type CodeWriteAccessBlockedReason =
+  | "no_linked_account"
+  | "insufficient_forge_permission"
+  | "no_forge_installation"
+  | "reauthorization_required";
+/** allowed when a push by the account reaches the forge. blocked when the account holds a write grant but the forge refuses its push. none when the account holds no write grant. Clients must tolerate states added later. */
+export type CodeWriteAccessState = "allowed" | "blocked" | "none";
+export interface CodeWriteAccess {
+  /** The identity the push runs as on the forge. Present only when state is allowed. */
+  as?: CodeWriteIdentity | undefined;
+  /** Why the forge refuses the push. Present only when state is blocked. Clients must tolerate reasons added later. */
+  blocked_reason?: CodeWriteAccessBlockedReason | undefined;
+  /** allowed when a push by the account reaches the forge. blocked when the account holds a write grant but the forge refuses its push. none when the account holds no write grant. Clients must tolerate states added later. */
+  state: CodeWriteAccessState;
+  [key: string]: unknown;
+}
+export interface CodeAccess {
+  /** The forge that hosts the source repository. Clients must tolerate providers added later. */
+  provider: CodeAccessProvider;
+  read: CodeReadAccess;
+  write: CodeWriteAccess;
+  [key: string]: unknown;
+}
 export type ResourcePersonDirectGrantRole =
   | "owner"
   | "admin"
@@ -537,6 +589,8 @@ export type ResourcePersonSourcesList = Array<ResourcePersonSource>;
 export interface ResourcePerson {
   accountId: string;
   avatarUrl?: string | undefined;
+  /** What the person can do with the repository's Git data. Present only on a repository whose source lives on another forge. */
+  code_access?: CodeAccess | undefined;
   directGrant: ResourcePersonDirectGrant;
   displayName?: string | undefined;
   handle?: string | undefined;
@@ -742,6 +796,8 @@ export interface RepoServiceAccountSource {
 export type RepoServiceAccountSourcesList = Array<RepoServiceAccountSource>;
 export interface RepoServiceAccount {
   account_id: string;
+  /** What the service account can do with the repository's Git data. Present only on a repository whose source lives on another forge. */
+  code_access?: CodeAccess | undefined;
   /** The grant on the repository itself. Absent when access is only inherited. */
   direct_grant?: RepoServiceAccountDirectGrant | undefined;
   name: string;
@@ -1024,8 +1080,8 @@ export const detachRepo: API.OperationMethod<
   DetachRepoError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<DetachRepoRequest>,
-  output: __S(147, __c18, 3) as any as S.Schema<DetachRepoResult>,
+  input: __S(152, __c19, 0) as any as S.Schema<DetachRepoRequest>,
+  output: __S(155, __c19, 3) as any as S.Schema<DetachRepoResult>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1042,8 +1098,8 @@ export const getBranchProtection: API.OperationMethod<
   GetBranchProtectionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<GetBranchProtectionRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<BranchProtection>,
+  input: __S(240, __c30, 0) as any as S.Schema<GetBranchProtectionRequest>,
+  output: __S(250, __c31, 2) as any as S.Schema<BranchProtection>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1056,8 +1112,8 @@ export type GetRepoError = EntireOpError;
 /** Get repository **Accepted credentials:** User token. */
 export const getRepo: API.OperationMethod<GetRepoRequest, Repo, GetRepoError, EntireOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(248, __c31, 0) as any as S.Schema<GetRepoRequest>,
-    output: __S(257, __c32, 1) as any as S.Schema<Repo>,
+    input: __S(256, __c32, 0) as any as S.Schema<GetRepoRequest>,
+    output: __S(265, __c33, 1) as any as S.Schema<Repo>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1074,8 +1130,8 @@ export const getRepoDetach: API.OperationMethod<
   GetRepoDetachError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<GetRepoDetachRequest>,
-  output: __S(273, __c34, 1) as any as S.Schema<RepoDetachState>,
+  input: __S(280, __c35, 0) as any as S.Schema<GetRepoDetachRequest>,
+  output: __S(281, __c35, 1) as any as S.Schema<RepoDetachState>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1092,8 +1148,8 @@ export const getRepoVisibility: API.OperationMethod<
   GetRepoVisibilityError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<GetRepoVisibilityRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<GetRepoVisibilityOutputBody>,
+  input: __S(288, __c36, 0) as any as S.Schema<GetRepoVisibilityRequest>,
+  output: __S(296, __c37, 0) as any as S.Schema<GetRepoVisibilityOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1110,8 +1166,8 @@ export const grantRepoAccess: API.OperationMethod<
   GrantRepoAccessError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<GrantRepoAccessRequest>,
-  output: __S(297, __c37, 1) as any as S.Schema<GrantRepoAccessOutputBody>,
+  input: __S(304, __c38, 0) as any as S.Schema<GrantRepoAccessRequest>,
+  output: __S(305, __c38, 1) as any as S.Schema<GrantRepoAccessOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1130,8 +1186,8 @@ export const listProjectRepos: API.PaginatedOperationMethod<
   Repo
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(304, __c38, 0) as any as S.Schema<ListProjectReposRequest>,
-    output: __S(306, __c38, 2) as any as S.Schema<ListProjectReposOutputBody>,
+    input: __S(312, __c39, 0) as any as S.Schema<ListProjectReposRequest>,
+    output: __S(314, __c39, 2) as any as S.Schema<ListProjectReposOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1158,8 +1214,8 @@ export const listRepoCollaborators: API.PaginatedOperationMethod<
   RepoCollaborator
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(312, __c39, 0) as any as S.Schema<ListRepoCollaboratorsRequest>,
-    output: __S(315, __c39, 3) as any as S.Schema<ListRepoCollaboratorsOutputBody>,
+    input: __S(320, __c40, 0) as any as S.Schema<ListRepoCollaboratorsRequest>,
+    output: __S(323, __c40, 3) as any as S.Schema<ListRepoCollaboratorsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1326,8 +1382,8 @@ export const listRepos: API.PaginatedOperationMethod<
   RepoIndexEntry
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c12, 0) as any as S.Schema<ListReposRequest>,
-    output: __S(99, __c12, 3) as any as S.Schema<ListReposOutputBody>,
+    input: __S(104, __c13, 0) as any as S.Schema<ListReposRequest>,
+    output: __S(107, __c13, 3) as any as S.Schema<ListReposOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1354,8 +1410,8 @@ export const listRepoServiceAccountCandidates: API.PaginatedOperationMethod<
   RepoServiceAccountCandidate
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(104, __c13, 0) as any as S.Schema<ListRepoServiceAccountCandidatesRequest>,
-    output: __S(107, __c13, 3) as any as S.Schema<ListRepoServiceAccountCandidatesOutputBody>,
+    input: __S(112, __c14, 0) as any as S.Schema<ListRepoServiceAccountCandidatesRequest>,
+    output: __S(115, __c14, 3) as any as S.Schema<ListRepoServiceAccountCandidatesOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1382,8 +1438,8 @@ export const listRepoServiceAccounts: API.PaginatedOperationMethod<
   RepoServiceAccount
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(112, __c14, 0) as any as S.Schema<ListRepoServiceAccountsRequest>,
-    output: __S(116, __c14, 4) as any as S.Schema<ListRepoServiceAccountsOutputBody>,
+    input: __S(120, __c15, 0) as any as S.Schema<ListRepoServiceAccountsRequest>,
+    output: __S(124, __c15, 4) as any as S.Schema<ListRepoServiceAccountsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1410,8 +1466,8 @@ export const listRepoTeams: API.PaginatedOperationMethod<
   TeamAccess
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(128, __c16, 0) as any as S.Schema<ListRepoTeamsRequest>,
-    output: __S(132, __c16, 4) as any as S.Schema<ListRepoTeamsOutputBody>,
+    input: __S(136, __c17, 0) as any as S.Schema<ListRepoTeamsRequest>,
+    output: __S(140, __c17, 4) as any as S.Schema<ListRepoTeamsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1436,8 +1492,8 @@ export const lookupRepoBySlug: API.OperationMethod<
   LookupRepoBySlugError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<LookupRepoBySlugRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<LookupBySlugOutputBody>,
+  input: __S(144, __c18, 0) as any as S.Schema<LookupRepoBySlugRequest>,
+  output: __S(145, __c18, 1) as any as S.Schema<LookupBySlugOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1454,8 +1510,8 @@ export const resolveRepoIDs: API.OperationMethod<
   ResolveRepoIDsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<ResolveRepoIDsRequest>,
-  output: __S(163, __c20, 3) as any as S.Schema<ResolveRepoIDsResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<ResolveRepoIDsRequest>,
+  output: __S(171, __c21, 3) as any as S.Schema<ResolveRepoIDsResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1472,8 +1528,8 @@ export const resolveRepos: API.OperationMethod<
   ResolveReposError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(170, __c21, 2) as any as S.Schema<ResolveReposRequest>,
-  output: __S(174, __c21, 6) as any as S.Schema<ResolveReposResponse>,
+  input: __S(178, __c22, 2) as any as S.Schema<ResolveReposRequest>,
+  output: __S(182, __c22, 6) as any as S.Schema<ResolveReposResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1490,7 +1546,7 @@ export const revokeRepoAccess: API.OperationMethod<
   RevokeRepoAccessError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<RevokeRepoAccessRequest>,
+  input: __S(184, __c23, 0) as any as S.Schema<RevokeRepoAccessRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<RevokeRepoAccessResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
@@ -1508,7 +1564,7 @@ export const revokeRepoAccessByProvider: API.OperationMethod<
   RevokeRepoAccessByProviderError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<RevokeRepoAccessByProviderRequest>,
+  input: __S(192, __c24, 0) as any as S.Schema<RevokeRepoAccessByProviderRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<RevokeRepoAccessByProviderResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
@@ -1526,7 +1582,7 @@ export const revokeRepoInvitation: API.OperationMethod<
   RevokeRepoInvitationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<RevokeRepoInvitationRequest>,
+  input: __S(200, __c25, 0) as any as S.Schema<RevokeRepoInvitationRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<RevokeRepoInvitationResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
@@ -1544,8 +1600,8 @@ export const setBranchProtection: API.OperationMethod<
   SetBranchProtectionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<SetBranchProtectionRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<BranchProtection>,
+  input: __S(208, __c26, 0) as any as S.Schema<SetBranchProtectionRequest>,
+  output: __S(250, __c31, 2) as any as S.Schema<BranchProtection>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1562,8 +1618,8 @@ export const setDefaultBranch: API.OperationMethod<
   SetDefaultBranchError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<SetDefaultBranchRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<SetDefaultBranchOutputBody>,
+  input: __S(216, __c27, 0) as any as S.Schema<SetDefaultBranchRequest>,
+  output: __S(217, __c27, 1) as any as S.Schema<SetDefaultBranchOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1580,8 +1636,8 @@ export const setRepoVisibility: API.OperationMethod<
   SetRepoVisibilityError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<SetRepoVisibilityRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<SetRepoVisibilityOutputBody>,
+  input: __S(224, __c28, 0) as any as S.Schema<SetRepoVisibilityRequest>,
+  output: __S(296, __c37, 0) as any as S.Schema<SetRepoVisibilityOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1598,8 +1654,8 @@ export const updateBranchProtection: API.OperationMethod<
   UpdateBranchProtectionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<UpdateBranchProtectionRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<BranchProtection>,
+  input: __S(232, __c29, 0) as any as S.Schema<UpdateBranchProtectionRequest>,
+  output: __S(250, __c31, 2) as any as S.Schema<BranchProtection>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1786,7 +1842,7 @@ function __c8(j: number): any {
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            items: __S(152, __c19, 0),
+            items: __S(160, __c20, 0),
             nextPageToken: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1854,7 +1910,8 @@ function __c10(j: number): any {
           S.Struct({
             accountId: S.String,
             avatarUrl: S.optional(S.String),
-            directGrant: __S(88, __c11, 0),
+            code_access: S.optional(__S(91, __c11, 3)),
+            directGrant: __S(96, __c12, 0),
             displayName: S.optional(S.String),
             handle: S.optional(S.String),
             joinedAt: S.optional(S.String),
@@ -1891,6 +1948,52 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
+            state: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CodeReadAccess" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            display_name: S.optional(S.String),
+            kind: S.String,
+            login: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CodeWriteIdentity" });
+    case 2:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            as: S.optional(__S(89, __c11, 1)),
+            blocked_reason: S.optional(S.String),
+            state: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CodeWriteAccess" });
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            provider: S.String,
+            read: __S(88, __c11, 0),
+            write: __S(90, __c11, 2),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CodeAccess" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
             role: S.String,
             source: S.String,
           }),
@@ -1899,7 +2002,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ResourcePersonDirectGrant" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1928,7 +2031,7 @@ function __c12(j: number): any {
           S.Struct({
             activityHotness: S.optional(S.Number),
             archived: S.optional(S.Boolean),
-            candidate: S.optional(__S(264, __c33, 0)),
+            candidate: S.optional(__S(272, __c34, 0)),
             cell: S.String,
             checkpointCount: S.optional(S.Number),
             clusterSlug: S.String,
@@ -1943,8 +2046,8 @@ function __c12(j: number): any {
             openPrCount: S.optional(S.Number),
             org: S.String,
             permission: S.optional(S.String),
-            placements: __S(266, __c33, 2),
-            primaries: S.optional(__S(268, __c33, 4)),
+            placements: __S(274, __c34, 2),
+            primaries: S.optional(__S(276, __c34, 4)),
             provider: S.String,
             pushedAt: S.optional(S.String),
             repoGroupId: S.String,
@@ -1955,7 +2058,7 @@ function __c12(j: number): any {
         ),
       ).annotate({ identifier: "RepoIndexEntry" });
     case 2:
-      return S.Array(__S(97, __c12, 1));
+      return S.Array(__S(105, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -1963,7 +2066,7 @@ function __c12(j: number): any {
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             candidatesIncomplete: S.Boolean,
             nextPageToken: S.optional(S.String),
-            repos: __S(98, __c12, 2),
+            repos: __S(106, __c13, 2),
             truncated: S.Boolean,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1971,7 +2074,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "ListReposOutputBody" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2001,13 +2104,13 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "RepoServiceAccountCandidate" });
     case 2:
-      return S.Array(__S(105, __c13, 1));
+      return S.Array(__S(113, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            items: __S(106, __c13, 2),
+            items: __S(114, __c14, 2),
             next_cursor: S.optional(S.String),
             total_count: S.Number,
           }),
@@ -2016,7 +2119,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ListRepoServiceAccountCandidatesOutputBody" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2038,7 +2141,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            permissions: __S(152, __c19, 0),
+            permissions: __S(160, __c20, 0),
             role: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -2049,23 +2152,24 @@ function __c14(j: number): any {
         S.StructWithRest(
           S.Struct({
             account_id: S.String,
-            direct_grant: S.optional(__S(113, __c14, 1)),
+            code_access: S.optional(__S(91, __c11, 3)),
+            direct_grant: S.optional(__S(121, __c15, 1)),
             name: S.String,
             role: S.String,
-            sources: __S(120, __c15, 0),
+            sources: __S(128, __c16, 0),
             system_managed: S.Boolean,
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "RepoServiceAccount" });
     case 3:
-      return S.Array(__S(114, __c14, 2));
+      return S.Array(__S(122, __c15, 2));
     case 4:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            items: __S(115, __c14, 3),
+            items: __S(123, __c15, 3),
             next_cursor: S.optional(S.String),
             total_count: S.Number,
           }),
@@ -2074,13 +2178,13 @@ function __c14(j: number): any {
       ).annotate({ identifier: "ListRepoServiceAccountsOutputBody" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(88, __c11, 0));
+      return S.Array(__S(96, __c12, 0));
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2107,23 +2211,23 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            direct_grant: S.optional(__S(129, __c16, 1)),
+            direct_grant: S.optional(__S(137, __c17, 1)),
             name: S.String,
             role: S.String,
-            sources: __S(120, __c15, 0),
+            sources: __S(128, __c16, 0),
             team_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "TeamAccess" });
     case 3:
-      return S.Array(__S(130, __c16, 2));
+      return S.Array(__S(138, __c17, 2));
     case 4:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            items: __S(131, __c16, 3),
+            items: __S(139, __c17, 3),
             next_cursor: S.optional(S.String),
             total_count: S.Number,
           }),
@@ -2132,7 +2236,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "ListRepoTeamsOutputBody" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2157,7 +2261,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "LookupBySlugOutputBody" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2181,7 +2285,7 @@ function __c18(j: number): any {
         ),
       ).annotate({ identifier: "DetachPrecondition" });
     case 2:
-      return S.Array(__S(145, __c18, 1));
+      return S.Array(__S(153, __c19, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -2191,9 +2295,9 @@ function __c18(j: number): any {
             eligible: S.Boolean,
             name: S.String,
             nativeName: S.optional(S.String),
-            notices: S.optional(__S(152, __c19, 0)),
-            preconditions: __S(146, __c18, 2),
-            releasedAddresses: S.optional(__S(152, __c19, 0)),
+            notices: S.optional(__S(160, __c20, 0)),
+            preconditions: __S(154, __c19, 2),
+            releasedAddresses: S.optional(__S(160, __c20, 0)),
             requestedBy: S.String,
             status: S.optional(S.String),
             statusUrl: S.optional(S.String),
@@ -2204,18 +2308,18 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DetachRepoResult" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          repoIds: __S(152, __c19, 0),
+          repoIds: __S(160, __c20, 0),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/repos/resolve-ids", code: 200 })),
       ).annotate({ identifier: "ResolveRepoIDsRequest" });
     case 1:
@@ -2232,20 +2336,20 @@ function __c20(j: number): any {
         ),
       ).annotate({ identifier: "RepoIDResolution" });
     case 2:
-      return S.Array(__S(161, __c20, 1));
+      return S.Array(__S(169, __c21, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            resolutions: __S(162, __c20, 2),
+            resolutions: __S(170, __c21, 2),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ResolveRepoIDsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2258,14 +2362,14 @@ function __c21(j: number): any {
         ),
       ).annotate({ identifier: "RepoReference" });
     case 1:
-      return S.Array(__S(168, __c21, 0));
+      return S.Array(__S(176, __c22, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           commitToken: S.optional(S.String),
           provider_access: S.optional(S.String),
           recheckDeniedPermissions: S.optional(S.Boolean),
-          repositories: __S(169, __c21, 1),
+          repositories: __S(177, __c22, 1),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/repos/resolve", code: 200 })),
       ).annotate({ identifier: "ResolveReposRequest" });
     case 3:
@@ -2282,14 +2386,14 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            candidate: S.optional(__S(264, __c33, 0)),
+            candidate: S.optional(__S(272, __c34, 0)),
             fullName: S.optional(S.String),
             gitCommand: S.optional(S.String),
-            movedTo: S.optional(__S(168, __c21, 0)),
-            placements: S.optional(__S(266, __c33, 2)),
-            primaries: S.optional(__S(268, __c33, 4)),
+            movedTo: S.optional(__S(176, __c22, 0)),
+            placements: S.optional(__S(274, __c34, 2)),
+            primaries: S.optional(__S(276, __c34, 4)),
             provider: S.String,
-            provider_repo: S.optional(__S(171, __c21, 3)),
+            provider_repo: S.optional(__S(179, __c22, 3)),
             repoGroupId: S.optional(S.String),
             repoId: S.optional(S.String),
             requestedFullName: S.String,
@@ -2299,20 +2403,20 @@ function __c21(j: number): any {
         ),
       ).annotate({ identifier: "RepoResolution" });
     case 5:
-      return S.Array(__S(172, __c21, 4));
+      return S.Array(__S(180, __c22, 4));
     case 6:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            resolutions: __S(173, __c21, 5),
+            resolutions: __S(181, __c22, 5),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ResolveReposResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2330,7 +2434,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "RevokeRepoAccessRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2348,7 +2452,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "RevokeRepoAccessByProviderRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2361,20 +2465,20 @@ function __c24(j: number): any {
       ).annotate({ identifier: "RevokeRepoInvitationRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           repoId: S.String.pipe(T.Label()),
-          rules: __S(241, __c30, 1),
+          rules: __S(249, __c31, 1),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/v1/repos/{repoId}/branch-protection", code: 200 }),
         ),
       ).annotate({ identifier: "SetBranchProtectionRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2398,7 +2502,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "SetDefaultBranchOutputBody" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2409,21 +2513,21 @@ function __c27(j: number): any {
       ).annotate({ identifier: "SetRepoVisibilityRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           repoId: S.String.pipe(T.Label()),
-          addRules: S.optional(__S(241, __c30, 1)),
-          removeRefs: S.optional(__S(152, __c19, 0)),
+          addRules: S.optional(__S(249, __c31, 1)),
+          removeRefs: S.optional(__S(160, __c20, 0)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/api/v1/repos/{repoId}/branch-protection", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateBranchProtectionRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2435,7 +2539,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetBranchProtectionRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2448,32 +2552,33 @@ function __c30(j: number): any {
         ),
       ).annotate({ identifier: "BranchRule" });
     case 1:
-      return S.Array(__S(240, __c30, 0));
+      return S.Array(__S(248, __c31, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            rules: __S(241, __c30, 1),
+            rules: __S(249, __c31, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "BranchProtection" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           repoId: S.String.pipe(T.Label()),
           authoritative: S.optional(S.Boolean.pipe(T.Query())),
+          capabilities: S.optional(S.String.pipe(T.Query())),
           commitToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/repos/{repoId}", code: 200 })),
       ).annotate({ identifier: "GetRepoRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2495,8 +2600,8 @@ function __c32(j: number): any {
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            candidate: S.optional(__S(264, __c33, 0)),
-            capabilities: __S(256, __c32, 0),
+            candidate: S.optional(__S(272, __c34, 0)),
+            capabilities: __S(264, __c33, 0),
             clusterHost: S.optional(S.String),
             clusterSlug: S.optional(S.String),
             detachedAt: S.optional(S.String),
@@ -2511,8 +2616,8 @@ function __c32(j: number): any {
             objectFormat: S.optional(S.String),
             owningProjectId: S.String,
             path: S.optional(S.String),
-            placements: S.optional(__S(266, __c33, 2)),
-            primaries: S.optional(__S(268, __c33, 4)),
+            placements: S.optional(__S(274, __c34, 2)),
+            primaries: S.optional(__S(276, __c34, 4)),
             project_url: S.optional(S.String),
             provider: S.String,
             provisionAttempts: S.optional(S.Number),
@@ -2526,7 +2631,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "Repo" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2556,7 +2661,7 @@ function __c33(j: number): any {
         ),
       ).annotate({ identifier: "RepoPlacement" });
     case 2:
-      return S.Array(__S(265, __c33, 1));
+      return S.Array(__S(273, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -2571,17 +2676,17 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            data_primary: __S(267, __c33, 3),
+            data_primary: __S(275, __c34, 3),
             git_data: S.String,
             processing: S.String,
-            processing_primary: S.optional(__S(267, __c33, 3)),
+            processing_primary: S.optional(__S(275, __c34, 3)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "RepoPrimaries" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2597,7 +2702,7 @@ function __c34(j: number): any {
             detachedAt: S.optional(S.String),
             frozen: S.Boolean,
             nativeName: S.optional(S.String),
-            releasedAddresses: __S(152, __c19, 0),
+            releasedAddresses: __S(160, __c20, 0),
             resumable: S.Boolean,
             status: S.String,
             step: S.optional(S.Number),
@@ -2608,7 +2713,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "RepoDetachState" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2618,7 +2723,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetRepoVisibilityRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2632,7 +2737,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetRepoVisibilityOutputBody" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2659,7 +2764,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GrantRepoAccessOutputBody" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2669,11 +2774,12 @@ function __c38(j: number): any {
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           scope: S.optional(S.String.pipe(T.Query())),
+          capabilities: S.optional(S.String.pipe(T.Query())),
           commitToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/projects/{projectId}/repos", code: 200 })),
       ).annotate({ identifier: "ListProjectReposRequest" });
     case 1:
-      return S.Array(__S(257, __c32, 1));
+      return S.Array(__S(265, __c33, 1));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
@@ -2681,15 +2787,15 @@ function __c38(j: number): any {
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             candidatesIncomplete: S.optional(S.Boolean),
             nextPageToken: S.optional(S.String),
-            repo: S.optional(__S(257, __c32, 1)),
-            repos: __S(305, __c38, 1),
+            repo: S.optional(__S(265, __c33, 1)),
+            repos: __S(313, __c39, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ListProjectReposOutputBody" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2712,13 +2818,13 @@ function __c39(j: number): any {
         ),
       ).annotate({ identifier: "RepoCollaborator" });
     case 2:
-      return S.Array(__S(313, __c39, 1));
+      return S.Array(__S(321, __c40, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            collaborators: __S(314, __c39, 2),
+            collaborators: __S(322, __c40, 2),
             nextPageToken: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],

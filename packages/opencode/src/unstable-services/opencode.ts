@@ -2114,6 +2114,22 @@ export interface JobTime {
   started: number;
   completed?: number | undefined;
 }
+/** Preview URLs or URIs produced while the job is running */
+export type JobProgressPreviewsList = Array<string>;
+export interface JobProgress {
+  /** Completed units of work (0..1 fraction when total is omitted, or progress/total when total is set) */
+  progress?: number | undefined;
+  /** Total units of work, matching MCP progress notifications when known */
+  total?: number | undefined;
+  /** Human-readable status label for the current step */
+  message?: string | undefined;
+  /** Coarse phase identifier such as rendering, refining, or finalizing */
+  phase?: string | undefined;
+  /** Estimated seconds remaining until completion */
+  etaSeconds?: number | undefined;
+  /** Preview URLs or URIs produced while the job is running */
+  previews?: JobProgressPreviewsList | undefined;
+}
 export interface JobShell {
   kind: JobShellKind;
   id: string;
@@ -2121,6 +2137,7 @@ export interface JobShell {
   status: JobStatus;
   title?: string | undefined;
   time: JobTime;
+  progress?: JobProgress | undefined;
   shellID: string;
   command: string;
 }
@@ -2132,6 +2149,7 @@ export interface JobSubagent {
   status: JobStatus;
   title?: string | undefined;
   time: JobTime;
+  progress?: JobProgress | undefined;
   childSessionID: string;
   agent: string;
   description: string;
@@ -2144,6 +2162,7 @@ export interface JobImage {
   status: JobStatus;
   title?: string | undefined;
   time: JobTime;
+  progress?: JobProgress | undefined;
   path: string;
   model: string;
 }
@@ -2155,6 +2174,7 @@ export interface JobVideo {
   status: JobStatus;
   title?: string | undefined;
   time: JobTime;
+  progress?: JobProgress | undefined;
   path: string;
 }
 export type JobCodeModeKind = "codemode";
@@ -2165,6 +2185,7 @@ export interface JobCodeMode {
   status: JobStatus;
   title?: string | undefined;
   time: JobTime;
+  progress?: JobProgress | undefined;
 }
 export type JobInfo = JobShell | JobSubagent | JobImage | JobVideo | JobCodeMode;
 export type ListExperimentalJobResponseDataList = Array<JobInfo>;
