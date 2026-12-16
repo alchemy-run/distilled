@@ -1951,7 +1951,7 @@ export interface EmailCreateMailboxResponse {
   passwordGenerated?: boolean | undefined;
   /** Same shape as /email/addForward's dnsChanges: mxRecordsRemoved and spf */
   dnsChanges?: unknown | undefined;
-  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.com; the username is the full address */
+  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.email; the username is the full address */
   clientSettings?: unknown | undefined;
   /** createMailbox only */
   orderId?: number | undefined;
@@ -2017,7 +2017,7 @@ export interface EmailGetMailboxesResponse {
   status?: string | undefined;
   mailboxes?: EmailGetMailboxesResponseMailboxesList | undefined;
   price?: CreateHostingResponseCost | undefined;
-  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.com; the username is the full address */
+  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.email; the username is the full address */
   clientSettings?: unknown | undefined;
 }
 export type EmailRenewMailboxRequestAgreeToTerms = "yes";
@@ -2087,7 +2087,7 @@ export interface EmailSetupMailboxResponse {
   passwordGenerated?: boolean | undefined;
   /** Same shape as /email/addForward's dnsChanges: mxRecordsRemoved and spf */
   dnsChanges?: unknown | undefined;
-  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.com; the username is the full address */
+  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.email; the username is the full address */
   clientSettings?: unknown | undefined;
   /** createMailbox only */
   orderId?: number | undefined;
@@ -2549,7 +2549,7 @@ export interface GetEmailMailboxesResponse {
   status?: string | undefined;
   mailboxes?: GetEmailMailboxesResponseMailboxesList | undefined;
   price?: CreateHostingResponseCost | undefined;
-  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.com; the username is the full address */
+  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.email; the username is the full address */
   clientSettings?: unknown | undefined;
 }
 export interface GetHostingRequest {
