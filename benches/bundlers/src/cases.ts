@@ -32,7 +32,7 @@ export const CASES: ReadonlyArray<Case> = [
   { bundler: esbuild, target: "workerd", fixture: "node", runs: true },
 ];
 
-/** The gRPC transport for Workers, through every bundler and through wrangler. */
+/** The gRPC transports for Workers, through every bundler and through wrangler. */
 export const SOCKETS_CASES: ReadonlyArray<Case> = [
   ...BUNDLERS.map((bundler): Case => ({
     bundler,

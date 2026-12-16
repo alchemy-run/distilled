@@ -50,8 +50,6 @@ interface Socket {
   close(): Promise<void>;
 }
 
-// A non-literal specifier keeps bundlers from resolving it for runtimes
-// other than workerd, which resolves its built-in modules at runtime.
 /** Run `f`, failing with what it throws as is. */
 const attempt = <A>(f: () => A): Effect.Effect<A, unknown> =>
   Effect.try({ try: f, catch: (cause) => cause });
@@ -60,14 +58,18 @@ const attempt = <A>(f: () => A): Effect.Effect<A, unknown> =>
 const attemptPromise = <A>(f: () => PromiseLike<A>): Effect.Effect<A, unknown> =>
   Effect.tryPromise({ try: () => f(), catch: (cause) => cause });
 
+// A non-literal specifier keeps bundlers from resolving it for runtimes
+// other than workerd, which resolves its built-in modules at runtime.
+// webpack would still turn `import(variable)` into an empty context that
+// always rejects, unless told to leave the import alone.
 const SOCKETS_MODULE = "cloudflare:sockets";
 let connectFn: Connect | undefined;
 const loadConnect: Effect.Effect<Connect, unknown> = /*@__PURE__*/ Effect.suspend(() =>
   connectFn !== undefined
     ? Effect.succeed(connectFn)
-    : attemptPromise(() => import(SOCKETS_MODULE) as Promise<{ connect: Connect }>).pipe(
-        Effect.map((module) => (connectFn = module.connect)),
-      ),
+    : attemptPromise(
+        () => import(/* webpackIgnore: true */ SOCKETS_MODULE) as Promise<{ connect: Connect }>,
+      ).pipe(Effect.map((module) => (connectFn = module.connect))),
 );
 
 /** Headers this transport sets itself. */

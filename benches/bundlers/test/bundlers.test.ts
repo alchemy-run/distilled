@@ -63,22 +63,22 @@ describe.each(CASES.map((c) => [caseId(c), c] as const))("%s", (_, c) => {
 });
 
 describe("the cloudflare:sockets import reaches the runtime", () => {
+  // One line per transport: HTTP/1.1, then HTTP/2.
+  const reached = [
+    "cloudflare:sockets connect: stub socket opened",
+    "cloudflare:sockets HTTP/2 connect: stub socket opened",
+  ];
+
   const reaches = async (c: Case) => {
     const result = await bundle(c);
-    expect(runProgram(result.main, consumer.home, socketHooks())).toEqual([
-      "cloudflare:sockets connect: stub socket opened",
-    ]);
+    expect(runProgram(result.main, consumer.home, socketHooks())).toEqual(reached);
   };
 
   it("unbundled", () => {
-    expect(runProgram(consumer.fixture("grpc-sockets"), consumer.home, socketHooks())).toEqual([
-      "cloudflare:sockets connect: stub socket opened",
-    ]);
+    expect(runProgram(consumer.fixture("grpc-sockets"), consumer.home, socketHooks())).toEqual(
+      reached,
+    );
   });
 
-  for (const c of SOCKETS_CASES) {
-    // webpack turns `import(variable)` into an empty context that always
-    // rejects ("Cannot find module"); see todo.md (gRPC client).
-    (c.bundler.name === "webpack" ? it.fails : it)(caseId(c), () => reaches(c));
-  }
+  for (const c of SOCKETS_CASES) it(caseId(c), () => reaches(c));
 });
