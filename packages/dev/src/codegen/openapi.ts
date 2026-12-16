@@ -2260,6 +2260,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
 
       // ---- Request body (json > form-urlencoded > multipart) ----
       let contentType: "form-urlencoded" | "multipart" | undefined;
+      let binaryBodyType: string | undefined;
       let bodySchema: any;
       let bodyRequired = false;
       if (version === "2.0") {
@@ -2280,6 +2281,13 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         } else if (content["multipart/form-data"]) {
           bodySchema = content["multipart/form-data"].schema;
           contentType = "multipart";
+        } else if (ctx.binaryTypes) {
+          for (const [type, media] of Object.entries<any>(content)) {
+            if (deref(ctx, media?.schema)?.format !== "binary") continue;
+            bodySchema = media.schema;
+            binaryBodyType = type.includes("*") ? "application/octet-stream" : type;
+            break;
+          }
         }
       }
       if (bodySchema !== undefined) {
@@ -2306,10 +2314,15 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
           // surface.
           const conv = convertSchema(ctx, bodySchema, `${opName}RequestBody`, 0, "in");
           if (conv.target !== PRELUDE.Document) {
+            const bodyDoc =
+              binaryBodyType === undefined
+                ? undefined
+                : trimDescription(deref(ctx, bodySchema)?.description);
             addMember("body", {
               target: conv.target,
               traits: {
                 "smithy.api#httpPayload": {},
+                ...(bodyDoc ? { "smithy.api#documentation": bodyDoc } : {}),
                 ...(bodyRequired ? { "smithy.api#required": {} } : {}),
                 ...(conv.nullable ? { [NULLABLE_TRAIT]: {} } : {}),
               },
@@ -2482,6 +2495,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         code: 200,
       };
       if (contentType === "multipart") httpTrait.contentType = "multipart";
+      if (binaryBodyType !== undefined) httpTrait.bodyMediaType = binaryBodyType;
       const server = serverName(op.servers ?? (pathItem as any).servers);
       if (server !== undefined) httpTrait.server = server;
       const traits: Record<string, any> = { "smithy.api#http": httpTrait };
