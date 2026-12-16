@@ -251,7 +251,7 @@ export interface AuthTokenScopesItemCase0 {
   /** When the scope was first added to the token. Sensitive-action recency (`fresh_user_scope`, `fresh_team_scope`) reads this, so a sign-in that renews an existing scope leaves it alone. */
   createdAt: number;
   expiresAt?: number | undefined;
-  /** When a sign-in last renewed this scope on the token, if one has since `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff. */
+  /** When a sign-in last renewed this scope on the token, if one has since `createdAt`. On a token minted from another credential, the sign-in time of the scope it derives from, which may predate `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff. */
   lastAuthenticatedAt?: number | undefined;
   origin?: AuthTokenScopesItemCase0Origin | undefined;
   sudo?: AuthTokenScopesItemCase0Sudo | undefined;
@@ -282,7 +282,7 @@ export interface AuthTokenScopesItemCase1 {
   /** When the scope was first added to the token. Sensitive-action recency (`fresh_user_scope`, `fresh_team_scope`) reads this, so a sign-in that renews an existing scope leaves it alone. */
   createdAt: number;
   expiresAt?: number | undefined;
-  /** When a sign-in last renewed this scope on the token, if one has since `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff. */
+  /** When a sign-in last renewed this scope on the token, if one has since `createdAt`. On a token minted from another credential, the sign-in time of the scope it derives from, which may predate `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff. */
   lastAuthenticatedAt?: number | undefined;
   origin?: AuthTokenScopesItemCase1Origin | undefined;
   teamId: string;

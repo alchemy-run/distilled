@@ -834,7 +834,7 @@ export interface Team {
   personalAccessTokensInvalidatedAt?: number | undefined;
   /** Whether the team is a platform team. */
   platform?: boolean | undefined;
-  /** The hostname that is current set as preview deployment suffix. */
+  /** The hostname that is currently set as the Custom Domain Suffix (formerly Preview Deployment Suffix). */
   previewDeploymentSuffix?: string | null | undefined;
   /** Is remote caching enabled for this team */
   remoteCaching?: TeamConnect | undefined;
@@ -1909,7 +1909,7 @@ export interface UpdateTeamRequest {
   emailDomain?: string | null | undefined;
   /** The name of the team. */
   name?: string | undefined;
-  /** Suffix that will be used for all preview deployments. */
+  /** Custom Domain Suffix (formerly Preview Deployment Suffix) that will be used for all preview deployments. */
   previewDeploymentSuffix?: string | null | undefined;
   /** Create a new invite code and replace the current one. */
   regenerateInviteCode?: boolean | undefined;

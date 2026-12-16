@@ -1495,7 +1495,7 @@ export interface CreateSandboxesV2Request {
   source?: CreateSandboxesV2RequestSource | undefined;
   /** Managed credentials to provision for the sandbox. */
   credentials?: CreateSandboxesV2RequestCredentials | undefined;
-  /** The target project slug or ID in which the sandbox will be assigned to. */
+  /** The target project slug or ID in which the sandbox will be assigned to. Required unless using a Vercel OIDC token scoped to a project. */
   projectId?: string | undefined;
   /** List of ports to expose from the sandbox. Each port will be accessible via a unique URL. Maximum of 15 ports can be exposed. */
   ports?: CreateSandboxesV2RequestPortsList | undefined;
@@ -1831,7 +1831,7 @@ export interface CreateSandboxesV3Request {
   source?: CreateSandboxesV3RequestSource | undefined;
   /** Managed credentials to provision for the sandbox. */
   credentials?: CreateSandboxesV2RequestCredentials | undefined;
-  /** The target project slug or ID in which the sandbox will be assigned to. */
+  /** The target project slug or ID in which the sandbox will be assigned to. Required unless using a Vercel OIDC token scoped to a project. */
   projectId?: string | undefined;
   /** List of ports to expose from the sandbox. Each port will be accessible via a unique URL. Maximum of 15 ports can be exposed. */
   ports?: CreateSandboxesV3RequestPortsList | undefined;
@@ -2170,7 +2170,7 @@ export interface CreateSandboxesV4Request {
   source?: CreateSandboxesV4RequestSource | undefined;
   /** Managed credentials to provision for the sandbox. */
   credentials?: CreateSandboxesV2RequestCredentials | undefined;
-  /** The target project slug or ID in which the sandbox will be assigned to. */
+  /** The target project slug or ID in which the sandbox will be assigned to. Required unless using a Vercel OIDC token scoped to a project. */
   projectId?: string | undefined;
   /** List of ports to expose from the sandbox. Each port will be accessible via a unique URL. Maximum of 15 ports can be exposed. */
   ports?: CreateSandboxesV4RequestPortsList | undefined;

@@ -539,7 +539,7 @@ export interface CreateProjectRequest {
   expiration?: CreateProjectRequestExpiration | undefined;
   /** Specifies whether preview deployments are disabled for this project. */
   previewDeploymentsDisabled?: boolean | null | undefined;
-  /** Custom domain suffix for preview deployments. Takes precedence over team-level suffix. Must be a domain owned by the team. */
+  /** Custom Domain Suffix (formerly Preview Deployment Suffix) for preview deployments of this project. Takes precedence over the team-level suffix. Must be a domain owned by the team. */
   previewDeploymentSuffix?: string | null | undefined;
   /** The build command for this project. When `null` is used this value will be automatically detected */
   buildCommand?: string | null | undefined;
@@ -13228,6 +13228,8 @@ export interface GetProjectsRequest {
   limit?: string | undefined;
   /** Search projects by the name field */
   search?: string | undefined;
+  /** Filter results by project IDs. Accepts up to 100 comma-separated IDs. Without `limit`, returns every requested project. */
+  ids?: string | undefined;
   /** Filter results by repo. Also used for project count */
   repo?: string | undefined;
   /** Filter results by Repository ID. */
@@ -26128,7 +26130,7 @@ export interface UpdateProjectRequest {
   outputDirectory?: string | null | undefined;
   /** Specifies whether preview deployments are disabled for this project. */
   previewDeploymentsDisabled?: boolean | null | undefined;
-  /** Custom domain suffix for preview deployments. Takes precedence over team-level suffix. Must be a domain owned by the team. */
+  /** Custom Domain Suffix (formerly Preview Deployment Suffix) for preview deployments of this project. Takes precedence over the team-level suffix. Must be a domain owned by the team. */
   previewDeploymentSuffix?: string | null | undefined;
   /** Specifies resource override configuration for the project */
   resourceConfig?: UpdateProjectRequestResourceConfig | undefined;
@@ -35470,6 +35472,7 @@ function __c15(j: number): any {
           gitForkProtection: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(S.String.pipe(T.Query())),
           repo: S.optional(S.String.pipe(T.Query())),
           repoId: S.optional(S.String.pipe(T.Query())),
           repoUrl: S.optional(S.String.pipe(T.Query())),
