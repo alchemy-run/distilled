@@ -372,6 +372,7 @@ export type ResourceType =
   | "AWS::XRay::TransactionSearchConfig"
   | "AWS::CloudWatchOmni"
   | "AWS::NetworkFirewall::Firewall"
+  | "AWS::Config::ConfigurationRecorder"
   | (string & {});
 export type TelemetryType = "Logs" | "Metrics" | "Traces" | "Insights" | (string & {});
 export type TelemetrySourceType =
@@ -386,10 +387,23 @@ export type TelemetrySourceType =
 export type TelemetrySourceTypes = TelemetrySourceType[];
 export type DestinationType = "cloud-watch-logs" | (string & {});
 export type RetentionPeriodInDays = number;
+export type VPCFlowLogTagFieldResourceType =
+  | "network-interface"
+  | "instance"
+  | "auto-scaling-group"
+  | (string & {});
+export type VPCFlowLogTagKey = string;
+export type VPCFlowLogTagKeys = string[];
+export interface VPCFlowLogTagFieldSpecification {
+  ResourceType: VPCFlowLogTagFieldResourceType;
+  TagKeys: string[];
+}
+export type VPCFlowLogTagFieldSpecifications = VPCFlowLogTagFieldSpecification[];
 export interface VPCFlowLogParameters {
   LogFormat?: string | undefined;
   TrafficType?: string | undefined;
   MaxAggregationInterval?: number | undefined;
+  TagFieldSpecifications?: VPCFlowLogTagFieldSpecification[] | undefined;
 }
 export type StringList = string[];
 export interface AdvancedFieldSelector {
@@ -475,6 +489,7 @@ export type LogType =
   | "FLOW_LOGS"
   | "ALERT_LOGS"
   | "TLS_LOGS"
+  | "AWS_CONFIG_CONFIGURATION_ITEM_LOGS"
   | (string & {});
 export type LogTypes = LogType[];
 export interface LogDeliveryParameters {
@@ -3518,7 +3533,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           RuleName: S.String,
-          Rule: __S(309, __c9, 21),
+          Rule: __S(311, __c9, 23),
           Tags: S.optional(__S(2304, __c72, 0)),
         }).pipe(
           T.all(
@@ -3543,13 +3558,20 @@ function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({ ResourceType: S.String, TagKeys: __S(2368, __c74, 0) }),
+      ).annotate({ identifier: "VPCFlowLogTagFieldSpecification" });
+    case 1:
+      return S.Array(__S(288, __c9, 0));
+    case 2:
+      return S.suspend(() =>
         S.Struct({
           LogFormat: S.optional(S.String),
           TrafficType: S.optional(S.String),
           MaxAggregationInterval: S.optional(S.Number),
+          TagFieldSpecifications: S.optional(__S(289, __c9, 1)),
         }),
       ).annotate({ identifier: "VPCFlowLogParameters" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           Field: S.String,
@@ -3561,109 +3583,109 @@ function __c9(j: number): any {
           NotEndsWith: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({ identifier: "AdvancedFieldSelector" });
-    case 2:
-      return S.Array(__S(289, __c9, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({ Name: S.optional(S.String), FieldSelectors: __S(290, __c9, 2) }),
-      ).annotate({ identifier: "AdvancedEventSelector" });
     case 4:
       return S.Array(__S(291, __c9, 3));
     case 5:
-      return S.suspend(() => S.Struct({ AdvancedEventSelectors: __S(292, __c9, 4) })).annotate({
-        identifier: "CloudtrailParameters",
-      });
-    case 6:
       return S.suspend(() =>
-        S.Struct({ OutputFormat: S.optional(S.String), FieldDelimiter: S.optional(S.String) }),
-      ).annotate({ identifier: "ELBLoadBalancerLoggingParameters" });
+        S.Struct({ Name: S.optional(S.String), FieldSelectors: __S(292, __c9, 4) }),
+      ).annotate({ identifier: "AdvancedEventSelector" });
+    case 6:
+      return S.Array(__S(293, __c9, 5));
     case 7:
-      return S.suspend(() => S.Struct({ Name: S.optional(S.String) })).annotate({
-        identifier: "SingleHeader",
+      return S.suspend(() => S.Struct({ AdvancedEventSelectors: __S(294, __c9, 6) })).annotate({
+        identifier: "CloudtrailParameters",
       });
     case 8:
       return S.suspend(() =>
+        S.Struct({ OutputFormat: S.optional(S.String), FieldDelimiter: S.optional(S.String) }),
+      ).annotate({ identifier: "ELBLoadBalancerLoggingParameters" });
+    case 9:
+      return S.suspend(() => S.Struct({ Name: S.optional(S.String) })).annotate({
+        identifier: "SingleHeader",
+      });
+    case 10:
+      return S.suspend(() =>
         S.Struct({
-          SingleHeader: S.optional(__S(295, __c9, 7)),
+          SingleHeader: S.optional(__S(297, __c9, 9)),
           UriPath: S.optional(S.String),
           QueryString: S.optional(S.String),
           Method: S.optional(S.String),
         }),
       ).annotate({ identifier: "FieldToMatch" });
-    case 9:
-      return S.Array(__S(296, __c9, 8));
-    case 10:
+    case 11:
+      return S.Array(__S(298, __c9, 10));
+    case 12:
       return S.suspend(() => S.Struct({ Action: S.optional(S.String) })).annotate({
         identifier: "ActionCondition",
       });
-    case 11:
+    case 13:
       return S.suspend(() => S.Struct({ LabelName: S.optional(S.String) })).annotate({
         identifier: "LabelNameCondition",
       });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          ActionCondition: S.optional(__S(298, __c9, 10)),
-          LabelNameCondition: S.optional(__S(299, __c9, 11)),
-        }),
-      ).annotate({ identifier: "Condition" });
-    case 13:
-      return S.Array(__S(300, __c9, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          Behavior: S.optional(S.String),
-          Requirement: S.optional(S.String),
-          Conditions: S.optional(__S(301, __c9, 13)),
+          ActionCondition: S.optional(__S(300, __c9, 12)),
+          LabelNameCondition: S.optional(__S(301, __c9, 13)),
         }),
-      ).annotate({ identifier: "Filter" });
+      ).annotate({ identifier: "Condition" });
     case 15:
       return S.Array(__S(302, __c9, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(303, __c9, 15)),
+          Behavior: S.optional(S.String),
+          Requirement: S.optional(S.String),
+          Conditions: S.optional(__S(303, __c9, 15)),
+        }),
+      ).annotate({ identifier: "Filter" });
+    case 17:
+      return S.Array(__S(304, __c9, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          Filters: S.optional(__S(305, __c9, 17)),
           DefaultBehavior: S.optional(S.String),
         }),
       ).annotate({ identifier: "LoggingFilter" });
-    case 17:
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          RedactedFields: S.optional(__S(297, __c9, 9)),
-          LoggingFilter: S.optional(__S(304, __c9, 16)),
+          RedactedFields: S.optional(__S(299, __c9, 11)),
+          LoggingFilter: S.optional(__S(306, __c9, 18)),
           LogType: S.optional(S.String),
         }),
       ).annotate({ identifier: "WAFLoggingParameters" });
-    case 18:
+    case 20:
       return S.suspend(() => S.Struct({ LogTypes: S.optional(__S(256, __c8, 0)) })).annotate({
         identifier: "LogDeliveryParameters",
       });
-    case 19:
+    case 21:
       return S.suspend(() => S.Struct({ EnhancedMonitoring: S.optional(S.String) })).annotate({
         identifier: "MskMonitoringParameters",
       });
-    case 20:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           DestinationType: S.optional(S.String),
           DestinationPattern: S.optional(S.String),
           RetentionInDays: S.optional(S.Number),
-          VPCFlowLogParameters: S.optional(__S(288, __c9, 0)),
-          CloudtrailParameters: S.optional(__S(293, __c9, 5)),
-          ELBLoadBalancerLoggingParameters: S.optional(__S(294, __c9, 6)),
-          WAFLoggingParameters: S.optional(__S(305, __c9, 17)),
-          LogDeliveryParameters: S.optional(__S(306, __c9, 18)),
-          MskMonitoringParameters: S.optional(__S(307, __c9, 19)),
+          VPCFlowLogParameters: S.optional(__S(290, __c9, 2)),
+          CloudtrailParameters: S.optional(__S(295, __c9, 7)),
+          ELBLoadBalancerLoggingParameters: S.optional(__S(296, __c9, 8)),
+          WAFLoggingParameters: S.optional(__S(307, __c9, 19)),
+          LogDeliveryParameters: S.optional(__S(308, __c9, 20)),
+          MskMonitoringParameters: S.optional(__S(309, __c9, 21)),
           KmsKeyArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "TelemetryDestinationConfiguration" });
-    case 21:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           ResourceType: S.optional(S.String),
           TelemetryType: S.String,
           TelemetrySourceTypes: S.optional(__S(256, __c8, 0)),
-          DestinationConfiguration: S.optional(__S(308, __c9, 20)),
+          DestinationConfiguration: S.optional(__S(310, __c9, 22)),
           Scope: S.optional(S.String),
           SelectionCriteria: S.optional(S.String),
           AllowFieldUpdates: S.optional(S.Boolean),
@@ -3679,7 +3701,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           RuleName: S.String,
-          Rule: __S(309, __c9, 21),
+          Rule: __S(311, __c9, 23),
           Tags: S.optional(__S(2304, __c72, 0)),
         }).pipe(
           T.all(
@@ -4229,7 +4251,7 @@ function __c35(j: number): any {
           RuleArn: S.optional(S.String),
           CreatedTimeStamp: S.optional(S.Number),
           LastUpdateTimeStamp: S.optional(S.Number),
-          TelemetryRule: S.optional(__S(309, __c9, 21)),
+          TelemetryRule: S.optional(__S(311, __c9, 23)),
           HomeRegion: S.optional(S.String),
           IsReplicated: S.optional(S.Boolean),
           RegionStatuses: S.optional(__S(961, __c30, 1)),
@@ -5144,7 +5166,7 @@ function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ RuleIdentifier: S.String, Rule: __S(309, __c9, 21) }).pipe(
+        S.Struct({ RuleIdentifier: S.String, Rule: __S(311, __c9, 23) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/UpdateTelemetryRule" }),
             svc,
@@ -5161,7 +5183,7 @@ function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ RuleIdentifier: S.String, Rule: __S(309, __c9, 21) }).pipe(
+        S.Struct({ RuleIdentifier: S.String, Rule: __S(311, __c9, 23) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/UpdateTelemetryRuleForOrganization" }),
             svc,
