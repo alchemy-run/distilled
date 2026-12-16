@@ -135,3 +135,104 @@ describe("errorDiscriminator", () => {
     ).toThrow(/not a free shape name/);
   });
 });
+
+describe("errorClassNames: pascal", () => {
+  const reasoned = (reason: string) => ({
+    type: "object",
+    properties: { reason: { type: "string", const: reason }, error: { type: "string" } },
+    required: ["reason", "error"],
+  });
+  const kebab = {
+    openapi: "3.1.0",
+    info: { title: "Apps", version: "1" },
+    paths: {
+      "/apps/{app}/routes": {
+        put: {
+          operationId: "putRoutes",
+          parameters: [{ name: "app", in: "path", required: true, schema: { type: "string" } }],
+          responses: {
+            "200": json({ type: "object", properties: { ok: { type: "boolean" } } }),
+            "403": json({
+              oneOf: [
+                { $ref: "#/components/schemas/ErrorForbidden" },
+                { $ref: "#/components/schemas/ErrorHostNotYours" },
+              ],
+            }),
+            "409": json({ $ref: "#/components/schemas/ErrorRouteTaken" }),
+            "400": json({
+              oneOf: [
+                { $ref: "#/components/schemas/ErrorConflict" },
+                { type: "object", properties: { message: { type: "string" } } },
+              ],
+            }),
+          },
+        },
+        delete: {
+          operationId: "deleteRoutes",
+          parameters: [{ name: "app", in: "path", required: true, schema: { type: "string" } }],
+          responses: {
+            "204": { description: "Gone" },
+            "409": json({ $ref: "#/components/schemas/ErrorRouteTaken" }),
+            "422": json({ $ref: "#/components/schemas/ErrorRouteTaken" }),
+          },
+        },
+      },
+    },
+    components: {
+      schemas: {
+        ErrorForbidden: reasoned("forbidden"),
+        ErrorHostNotYours: { ...reasoned("host-not-yours"), description: "Not the team's." },
+        ErrorRouteTaken: reasoned("route-taken"),
+        ErrorConflict: reasoned("conflict"),
+      },
+    },
+  };
+  const convertKebab = (options: object = {}) =>
+    convertOpenApiToSmithy(kebab, {
+      namespace: ns,
+      serviceName: "Apps",
+      errorDiscriminator: "reason",
+      errorClassNames: "pascal",
+      ...options,
+    });
+  const put = (model: ReturnType<typeof convertKebab>) =>
+    Object.values(model.shapes).find(
+      (s) => s.type === "operation" && s.traits?.["smithy.api#http"]?.method === "PUT",
+    );
+
+  test("a kebab-case value is a PascalCase class that still matches the value as sent", () => {
+    const model = convertKebab();
+    const shape = model.shapes[`${ns}#HostNotYours`];
+    expect(shape.traits["smithy.api#documentation"]).toBe("Not the team's.");
+    expect(shape.traits["smithy.api#httpError"]).toBe(403);
+    expect(shape.traits[ERROR_MATCHERS_TRAIT]).toEqual([
+      { status: 403, body: { "/reason": "host-not-yours" } },
+    ]);
+    expect(model.shapes[`${ns}#RouteTaken`].traits[ERROR_MATCHERS_TRAIT]).toEqual([
+      { status: 409, body: { "/reason": "route-taken" } },
+      { status: 422, body: { "/reason": "route-taken" } },
+    ]);
+  });
+
+  test("a value whose class is a status class gets no class of its own: its branch keeps the status's class", () => {
+    const model = convertKebab();
+    const targets = put(model).errors.map((e: { target: string }) => e.target);
+    // 400: a `conflict` value is not `Conflict`, the branch is the 400's `BadRequest`.
+    // 403: `forbidden` is the plain 403 `Forbidden`, beside the typed `HostNotYours`.
+    expect(targets).toEqual([
+      `${ns}#BadRequest`,
+      `${ns}#HostNotYours`,
+      `${ns}#Forbidden`,
+      `${ns}#RouteTaken`,
+    ]);
+    expect(model.shapes[`${ns}#Forbidden`].traits[ERROR_MATCHERS_TRAIT]).toEqual([{ status: 403 }]);
+    expect(model.shapes[`${ns}#BadRequest`].traits[ERROR_MATCHERS_TRAIT]).toEqual([
+      { status: 400 },
+    ]);
+    expect(model.shapes[`${ns}#Conflict`]).toBeUndefined();
+  });
+
+  test("the default still refuses a value that is not its own shape name", () => {
+    expect(() => convertKebab({ errorClassNames: undefined })).toThrow(/not a free shape name/);
+  });
+});
