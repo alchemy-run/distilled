@@ -230,21 +230,6 @@ export interface Secret {
   /** When the secret was last updated. */
   updated_at: string;
 }
-export interface ListSecretsRequest {
-  /** Maximum number of items to return, 1-200 (default 100). A value below 1 is treated as 1, and a value above 200 as 200. */
-  limit?: number | undefined;
-  /** Opaque continuation token returned as `next_cursor` by a previous request */
-  cursor?: string | undefined;
-}
-/** The secrets in this page. */
-export type SecretPageSecretsList = Array<Secret>;
-/** GET /secrets response envelope. */
-export interface SecretPage {
-  /** The opaque continuation token, or null on the last page. */
-  next_cursor?: string | null | undefined;
-  /** The secrets in this page. */
-  secrets: SecretPageSecretsList;
-}
 export type SecretSearchSort = "name" | "created_at" | "updated_at";
 export type SortOrder = "asc" | "desc";
 export interface SearchSecretsRequest {
@@ -350,6 +335,7 @@ export type ApiErrorCode =
   | "STALE_SECRETS_REVISION"
   | "SECRETS_TRANSITION_IN_PROGRESS"
   | "STALE_NETWORK_POLICY_REVISION"
+  | "STALE_PROCESS_EXIT_ACTION"
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"
@@ -508,8 +494,8 @@ export const deleteSecret: API.OperationMethod<
   DeleteSecretError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<DeleteSecretRequest>,
-  output: __S(17, __c4, 1) as any as S.Schema<DeleteSecretResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<DeleteSecretRequest>,
+  output: __S(13, __c3, 1) as any as S.Schema<DeleteSecretResponse>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -531,8 +517,8 @@ export const getSecret: API.OperationMethod<
   GetSecretError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetSecretRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<Secret>,
+  input: __S(16, __c4, 0) as any as S.Schema<GetSecretRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<Secret>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -540,40 +526,6 @@ export const getSecret: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "GetSecret",
 }));
-
-export type ListSecretsError =
-  | RateLimited
-  | Overloaded
-  | LimitExceeded
-  | DeleteLockTimeout
-  | DaytonaOpError;
-/** List project secrets */
-export const listSecrets: API.PaginatedOperationMethod<
-  ListSecretsRequest,
-  SecretPage,
-  ListSecretsError,
-  DaytonaOpContext,
-  Secret
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(32, __c8, 0) as any as S.Schema<ListSecretsRequest>,
-    output: __S(34, __c8, 2) as any as S.Schema<SecretPage>,
-    errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
-    serviceErrors: DaytonaServiceErrors,
-    protocol: DaytonaProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListSecrets",
-    pagination: {
-      mode: "cursor",
-      inputToken: "cursor",
-      outputToken: "next_cursor",
-      items: "secrets",
-      pageSize: "limit",
-    } as const,
-  }),
-  paginateCursor,
-) as any;
 
 export type SearchSecretsError =
   | RateLimited
@@ -592,8 +544,8 @@ export const searchSecrets: API.PaginatedOperationMethod<
   SecretSearchListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4, __c1, 0) as any as S.Schema<SearchSecretsRequest>,
-    output: __S(7, __c1, 3) as any as S.Schema<SecretSearchPage>,
+    input: __S(28, __c7, 0) as any as S.Schema<SearchSecretsRequest>,
+    output: __S(31, __c7, 3) as any as S.Schema<SecretSearchPage>,
     errors: [
       RateLimited,
       Overloaded,
@@ -632,8 +584,8 @@ export const setSecret: API.OperationMethod<
   SetSecretError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<SetSecretRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<Secret>,
+  input: __S(4, __c1, 0) as any as S.Schema<SetSecretRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<Secret>,
   errors: [SecretAlreadyExists, RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -655,8 +607,8 @@ export const updateSecret: API.OperationMethod<
   UpdateSecretError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<UpdateSecretRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<Secret>,
+  input: __S(8, __c2, 0) as any as S.Schema<UpdateSecretRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<Secret>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -693,6 +645,75 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String.pipe(T.Label()),
+          ifNoneMatch: S.optional(S.String.pipe(T.Header("If-None-Match"))),
+          allowed_domains: S.optional(__S(24, __c6, 0)),
+          description: S.optional(S.NullOr(S.String)),
+          value: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "PUT", uri: "/secrets/{name}", code: 200 })),
+      ).annotate({ identifier: "SetSecretRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          allowed_domains: S.optional(__S(24, __c6, 0)),
+          description: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }).pipe(T.Http({ method: "PATCH", uri: "/secrets/{name}", code: 200 })),
+      ).annotate({ identifier: "UpdateSecretRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/secrets/{name}", code: 200 })),
+      ).annotate({ identifier: "DeleteSecretRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteSecretResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/secrets/{name}", code: 200 })),
+      ).annotate({ identifier: "GetSecretRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_domains: __S(24, __c6, 0),
+          created_at: S.String,
+          description: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "Secret" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           q: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           name_prefix: S.optional(S.String.pipe(T.Query())),
@@ -719,105 +740,16 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "SecretSearchListItem" });
     case 2:
-      return S.Array(__S(5, __c1, 1));
+      return S.Array(__S(29, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           next_cursor: S.optional(S.NullOr(S.String)),
-          secrets: __S(6, __c1, 2),
+          secrets: __S(30, __c7, 2),
           total: S.Number,
           total_relation: S.String,
         }),
       ).annotate({ identifier: "SecretSearchPage" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-          ifNoneMatch: S.optional(S.String.pipe(T.Header("If-None-Match"))),
-          allowed_domains: S.optional(__S(24, __c6, 0)),
-          description: S.optional(S.NullOr(S.String)),
-          value: S.String.pipe(T.SensitiveValue({})),
-        }).pipe(T.Http({ method: "PUT", uri: "/secrets/{name}", code: 200 })),
-      ).annotate({ identifier: "SetSecretRequest" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-          allowed_domains: S.optional(__S(24, __c6, 0)),
-          description: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }).pipe(T.Http({ method: "PATCH", uri: "/secrets/{name}", code: 200 })),
-      ).annotate({ identifier: "UpdateSecretRequest" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/secrets/{name}", code: 200 })),
-      ).annotate({ identifier: "DeleteSecretRequest" });
-    case 1:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteSecretResponse" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/secrets/{name}", code: 200 })),
-      ).annotate({ identifier: "GetSecretRequest" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          allowed_domains: __S(24, __c6, 0),
-          created_at: S.String,
-          description: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "Secret" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/secrets", code: 200 })),
-      ).annotate({ identifier: "ListSecretsRequest" });
-    case 1:
-      return S.Array(__S(28, __c7, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          next_cursor: S.optional(S.NullOr(S.String)),
-          secrets: __S(33, __c8, 1),
-        }),
-      ).annotate({ identifier: "SecretPage" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

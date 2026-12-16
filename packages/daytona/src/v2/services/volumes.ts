@@ -372,21 +372,6 @@ export interface GetVolumeRequest {
   /** Resolve the path value strictly as an ID, without a name fallback. */
   id_only?: boolean | undefined;
 }
-export interface ListVolumesRequest {
-  /** Maximum number of items to return, 1-200 (default 100). A value below 1 is treated as 1, and a value above 200 as 200. */
-  limit?: number | undefined;
-  /** Opaque continuation token returned as `next_cursor` by a previous request */
-  cursor?: string | undefined;
-}
-/** The volumes in this page. */
-export type VolumePageVolumesList = Array<Volume>;
-/** Response envelope for `GET /volumes`. */
-export interface VolumePage {
-  /** The opaque continuation token, or null on the last page. */
-  next_cursor?: string | null | undefined;
-  /** The volumes in this page. */
-  volumes: VolumePageVolumesList;
-}
 export type SearchVolumesRequestTypeList = Array<VolumeType | (string & {})>;
 export type VolumeSearchStatus = "ready" | "deleting" | "error";
 export type SearchVolumesRequestStatusList = Array<VolumeSearchStatus | (string & {})>;
@@ -501,6 +486,7 @@ export type ApiErrorCode =
   | "STALE_SECRETS_REVISION"
   | "SECRETS_TRANSITION_IN_PROGRESS"
   | "STALE_NETWORK_POLICY_REVISION"
+  | "STALE_PROCESS_EXIT_ACTION"
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"
@@ -733,40 +719,6 @@ export const getVolume: API.OperationMethod<
   span: "GetVolume",
 }));
 
-export type ListVolumesError =
-  | RateLimited
-  | Overloaded
-  | LimitExceeded
-  | DeleteLockTimeout
-  | DaytonaOpError;
-/** List volumes */
-export const listVolumes: API.PaginatedOperationMethod<
-  ListVolumesRequest,
-  VolumePage,
-  ListVolumesError,
-  DaytonaOpContext,
-  Volume
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(48, __c6, 0) as any as S.Schema<ListVolumesRequest>,
-    output: __S(50, __c6, 2) as any as S.Schema<VolumePage>,
-    errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
-    serviceErrors: DaytonaServiceErrors,
-    protocol: DaytonaProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListVolumes",
-    pagination: {
-      mode: "cursor",
-      inputToken: "cursor",
-      outputToken: "next_cursor",
-      items: "volumes",
-      pageSize: "limit",
-    } as const,
-  }),
-  paginateCursor,
-) as any;
-
 export type SearchVolumesError =
   | RateLimited
   | Overloaded
@@ -784,8 +736,8 @@ export const searchVolumes: API.PaginatedOperationMethod<
   VolumeSearchListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(57, __c7, 1) as any as S.Schema<SearchVolumesRequest>,
-    output: __S(60, __c7, 4) as any as S.Schema<VolumeSearchPage>,
+    input: __S(49, __c6, 1) as any as S.Schema<SearchVolumesRequest>,
+    output: __S(52, __c6, 4) as any as S.Schema<VolumeSearchPage>,
     errors: [
       RateLimited,
       Overloaded,
@@ -931,26 +883,6 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/volumes", code: 200 })),
-      ).annotate({ identifier: "ListVolumesRequest" });
-    case 1:
-      return S.Array(__S(16, __c2, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          next_cursor: S.optional(S.NullOr(S.String)),
-          volumes: __S(49, __c6, 1),
-        }),
-      ).annotate({ identifier: "VolumePage" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
@@ -958,9 +890,9 @@ function __c7(j: number): any {
           q: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           name_prefix: S.optional(S.String.pipe(T.Query())),
-          type: S.optional(__S(56, __c7, 0).pipe(T.Query())),
-          status: S.optional(__S(56, __c7, 0).pipe(T.Query())),
-          origin: S.optional(__S(56, __c7, 0).pipe(T.Query())),
+          type: S.optional(__S(48, __c6, 0).pipe(T.Query())),
+          status: S.optional(__S(48, __c6, 0).pipe(T.Query())),
+          origin: S.optional(__S(48, __c6, 0).pipe(T.Query())),
           imported: S.optional(S.Boolean.pipe(T.Query())),
           created_start_at: S.optional(S.String.pipe(T.Query())),
           created_end_at: S.optional(S.String.pipe(T.Query())),
@@ -994,14 +926,14 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "VolumeSearchListItem" });
     case 3:
-      return S.Array(__S(58, __c7, 2));
+      return S.Array(__S(50, __c6, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           next_cursor: S.optional(S.NullOr(S.String)),
           total: S.Number,
           total_relation: S.String,
-          volumes: __S(59, __c7, 3),
+          volumes: __S(51, __c6, 3),
         }),
       ).annotate({ identifier: "VolumeSearchPage" });
   }
