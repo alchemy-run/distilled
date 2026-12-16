@@ -38,6 +38,7 @@ export interface CheckEndpointAccessRequest {
   creator_id?: string | undefined;
   incur_cost?: string | undefined;
   resource_group_id?: string | undefined;
+  billed_resource_group_id?: string | undefined;
   repo_id?: string | undefined;
 }
 export interface CheckEndpointAccessResponseNamespace {
@@ -63,6 +64,7 @@ export interface CheckNamespaceAccessRequest {
   creator_id?: string | undefined;
   incur_cost?: string | undefined;
   resource_group_id?: string | undefined;
+  billed_resource_group_id?: string | undefined;
   repo_id?: string | undefined;
 }
 export type CheckNamespaceAccessResponseNamespace = CheckEndpointAccessResponseNamespace;
@@ -122,6 +124,7 @@ function __c0(j: number): any {
           creator_id: S.optional(S.String.pipe(T.Query())),
           incur_cost: S.optional(S.String.pipe(T.Query())),
           resource_group_id: S.optional(S.String.pipe(T.Query())),
+          billed_resource_group_id: S.optional(S.String.pipe(T.Query())),
           repo_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -172,6 +175,7 @@ function __c2(j: number): any {
           creator_id: S.optional(S.String.pipe(T.Query())),
           incur_cost: S.optional(S.String.pipe(T.Query())),
           resource_group_id: S.optional(S.String.pipe(T.Query())),
+          billed_resource_group_id: S.optional(S.String.pipe(T.Query())),
           repo_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

@@ -40,7 +40,7 @@ export interface DuplicateXetFilesRequestTarget {
 }
 export interface DuplicateXetFilesRequestFilesItem {
   xetHash: string;
-  sha256: string;
+  sha256?: string | undefined;
   filename?: string | undefined;
 }
 export type DuplicateXetFilesRequestFilesList = Array<DuplicateXetFilesRequestFilesItem>;
@@ -53,8 +53,8 @@ export interface DuplicateXetFilesRequest {
 export interface DuplicateXetFilesResponseFailedItem {
   /** Xet content hash of the file that failed */
   xetHash: string;
-  /** sha256 of the file that failed */
-  sha256: string;
+  /** sha256 of the file that failed, if given */
+  sha256?: string | undefined;
   /** Error message */
   error: string;
 }
@@ -149,6 +149,7 @@ export type GetKernelResponseSupportedDriverFamiliesItem =
   | "webgpu";
 export type GetKernelResponseSupportedDriverFamiliesList =
   Array<GetKernelResponseSupportedDriverFamiliesItem>;
+export type GetKernelResponseHashAlgorithm = "sha1" | "sha256";
 export interface GetKernelResponse {
   _id: string;
   author: string;
@@ -166,6 +167,8 @@ export interface GetKernelResponse {
   files?: GetKernelResponseFilesList | undefined;
   supportedDriverFamilies?: GetKernelResponseSupportedDriverFamiliesList | undefined;
   trustedPublisher?: boolean | undefined;
+  hashAlgorithm?: GetKernelResponseHashAlgorithm | undefined;
+  storageVersion?: number | undefined;
 }
 export interface GetKernelRevisionRequest {
   namespace: string;
@@ -246,6 +249,7 @@ export type GetKernelRevisionResponseSupportedDriverFamiliesItem =
   | "webgpu";
 export type GetKernelRevisionResponseSupportedDriverFamiliesList =
   Array<GetKernelRevisionResponseSupportedDriverFamiliesItem>;
+export type GetKernelRevisionResponseHashAlgorithm = "sha1" | "sha256";
 export interface GetKernelRevisionResponse {
   _id: string;
   author: string;
@@ -263,6 +267,8 @@ export interface GetKernelRevisionResponse {
   files?: GetKernelRevisionResponseFilesList | undefined;
   supportedDriverFamilies?: GetKernelRevisionResponseSupportedDriverFamiliesList | undefined;
   trustedPublisher?: boolean | undefined;
+  hashAlgorithm?: GetKernelRevisionResponseHashAlgorithm | undefined;
+  storageVersion?: number | undefined;
 }
 export interface GetSecurityStatusRequest {
   namespace: string;
@@ -551,6 +557,8 @@ export type ListLikersRequestExpandList = Array<ListLikersRequestExpandItem | (s
 export interface ListLikersRequest {
   namespace: string;
   repo: string;
+  limit?: number | undefined;
+  cursor?: string | undefined;
   expand?: ListLikersRequestExpandList | undefined;
 }
 export interface ListLikersResponse {}
@@ -711,7 +719,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           xetHash: S.String,
-          sha256: S.String,
+          sha256: S.optional(S.String),
           filename: S.optional(S.String),
         }),
       ).annotate({ identifier: "DuplicateXetFilesRequestFilesItem" });
@@ -736,7 +744,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           xetHash: S.String,
-          sha256: S.String,
+          sha256: S.optional(S.String),
           error: S.String,
         }),
       ).annotate({ identifier: "DuplicateXetFilesResponseFailedItem" });
@@ -781,6 +789,8 @@ function __c3(j: number): any {
           files: S.optional(__S(65, __c4, 1)),
           supportedDriverFamilies: S.optional(__S(80, __c5, 0)),
           trustedPublisher: S.optional(S.Boolean),
+          hashAlgorithm: S.optional(S.String),
+          storageVersion: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetKernelResponse" });
   }
@@ -840,6 +850,8 @@ function __c6(j: number): any {
           files: S.optional(__S(65, __c4, 1)),
           supportedDriverFamilies: S.optional(__S(80, __c5, 0)),
           trustedPublisher: S.optional(S.Boolean),
+          hashAlgorithm: S.optional(S.String),
+          storageVersion: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetKernelRevisionResponse" });
   }
@@ -965,6 +977,8 @@ function __c9(j: number): any {
         S.Struct({
           namespace: S.String.pipe(T.Label()),
           repo: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(__S(80, __c5, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/kernels/{namespace}/{repo}/likers", code: 200 }),
