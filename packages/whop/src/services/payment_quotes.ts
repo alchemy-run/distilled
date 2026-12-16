@@ -258,7 +258,7 @@ export interface CreatePaymentQuoteRequestVariant {
   billing_type?: CreatePaymentQuoteRequestVariantBillingType | (string & {}) | null | undefined;
   /** Currency code for the variant prices. */
   currency: CreatePaymentQuoteRequestVariantCurrency | (string & {});
-  /** Variant description. */
+  /** Variant description. Maximum 1000 characters. */
   description?: string | null | undefined;
   /** Days until access expires. */
   expiration_days?: number | null | undefined;

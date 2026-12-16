@@ -451,7 +451,7 @@ export const publishAutomation: API.OperationMethod<
 }));
 
 export type TriggerAutomationError = BadRequest | Forbidden | Conflict | WhopOpError;
-/** Trigger Automation Enrolls members into an active automation at the first step of its published version: the members you name, or every member `GET /members` lists with the filters you pass, as they match now. Members already in the automation are skipped. Enrolling runs in the background, so this returns the automation right away and `active_enrollments_count` grows as members enroll. */
+/** Trigger Automation Enrolls members into an active automation at the first step of its published version. These are the members you name, or every member `GET /members` lists with the filters you pass, as they match now. A member already in the automation enrolls again. Enrolling runs in the background, so this returns the automation right away and `active_enrollments_count` grows as members enroll. */
 export const triggerAutomation: API.OperationMethod<
   TriggerAutomationRequest,
   Automation,

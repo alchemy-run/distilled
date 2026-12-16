@@ -607,7 +607,7 @@ export interface CreateDirectPaymentRequestVariant {
   billing_type?: CreateDirectPaymentRequestVariantBillingType | (string & {}) | null | undefined;
   /** Currency code for the variant prices. */
   currency: CreateDirectPaymentRequestVariantCurrency | (string & {});
-  /** Variant description. */
+  /** Variant description. Maximum 1000 characters. */
   description?: string | null | undefined;
   /** Days until access expires. */
   expiration_days?: number | null | undefined;
@@ -859,7 +859,7 @@ export interface CreateDirectPaymentRequestPlan {
   billing_period?: number | null | undefined;
   /** Currency code for the variant prices. */
   currency: CreateDirectPaymentRequestPlanCurrency | (string & {});
-  /** Variant description. */
+  /** Variant description. Maximum 1000 characters. */
   description?: string | null | undefined;
   /** Days until access expires. */
   expiration_days?: number | null | undefined;
@@ -1576,6 +1576,8 @@ export interface Payment {
   checkout_configuration_id: string | null;
   /** The scheme and host of the website where the buyer opened the checkout, such as `https://store.example.com`. Use it to tell apart payments from different websites on one account. Null when the website was not recorded, including for payments made without the buyer present. */
   checkout_origin: string | null;
+  /** The checkout session the buyer paid through, prefixed `chs_`. The `checkout_started` event for that session ends its `id` with this ID. Null when the payment did not come from a checkout session, such as a renewal. */
+  checkout_session_id: string | null;
   /** The checkout experience that produced this payment, such as `embedded_checkout` for a checkout on the account's own website or `off_session` for a subscription renewal. Null when the checkout was not recorded. */
   checkout_surface: PaymentCheckoutSurface | null;
   /** The credential a buyer's surface presents to poll this payment, set its return URL and resume it when the bank asked the customer to authenticate. Only on payments created from a confirmation token or waiting on that authentication, null when you read the payment as its buyer, and always null in list responses -- retrieve the payment for it. */
@@ -1614,7 +1616,7 @@ export interface Payment {
   member_id: string | null;
   /** The membership this payment is billed against, prefixed `mem_`. Null for one-off purchases, or without the member:basic:read permission unless you are the buyer. */
   membership_id: string | null;
-  /** Your own key-value data attached when the payment was created. Null when you read the payment as its buyer. */
+  /** Your own key-value data on the payment, as it is now. You set it when you create the payment and change it with Update Payment. Null when you read the payment as its buyer. */
   metadata: unknown | null;
   /** True for a paid payment with a shipping address, no shipment, and no full refund. Null without the shipment:basic:read permission. */
   missing_tracking: boolean | null;
@@ -1854,7 +1856,7 @@ export interface CreatePaymentRequestVariant {
   billing_type?: CreatePaymentRequestVariantBillingType | (string & {}) | null | undefined;
   /** Currency code for the variant prices. */
   currency: CreatePaymentRequestVariantCurrency | (string & {});
-  /** Variant description. */
+  /** Variant description. Maximum 1000 characters. */
   description?: string | null | undefined;
   /** Days until access expires. */
   expiration_days?: number | null | undefined;
@@ -2999,6 +3001,8 @@ export interface RetryPaymentRequest {
 }
 /** The payment's line items. Send every line already on the payment back by `id`. On a paid payment that isn't `card_present`, `variant_id` moves a line to another variant of the same product. The payment must have a `shipping_address`. Lines can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. The new variant must be one-time. It must have the same `initial_price`, `currency`, `application_fee_amount`, `tax_type` and `expiration_days` as the line's variant. When the payment has a promo code, the promo code must apply to both variants or to neither of them. The line keeps the amounts it was charged. The new variant gives up stock for the line's quantity, and the old variant gets that stock back. The membership's items move to the new variant too. A paid payment can't add or remove lines. A paid payment with a refund, a dispute or a shipment can't change its lines. A `card_present` payment taken in the US in USD adds lines with `variant` after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a `capture: false` payment, update before you capture it for the new `total`. Added lines can be kept by `id`, added with `variant`, or removed by leaving them out. Added lines aren't taxed. */
 export type UpdatePaymentRequestLineItemsList = Array<unknown>;
+/** Changes to the payment's own key-value data, merged key by key: a value sets the key and null removes it. Keys left out are unchanged. At most 50 keys, with keys up to 100 characters and text values up to 500. Keys Whop manages are refused. */
+export type UpdatePaymentRequestMetadataMap = { [key: string]: unknown | null | undefined };
 /** The complete new shipping address. It replaces the current address as a whole and is never merged with it. Send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only `city` leaves an address with nothing but a city. Pass null to remove the address, or omit `shipping_address` to leave it unchanged. It cannot change once a shipment exists for the payment. It can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. */
 export type UpdatePaymentRequestShippingAddress = CreatePaymentRequestShippingAddress;
 export interface UpdatePaymentRequest {
@@ -3006,6 +3010,8 @@ export interface UpdatePaymentRequest {
   id: string;
   /** The payment's line items. Send every line already on the payment back by `id`. On a paid payment that isn't `card_present`, `variant_id` moves a line to another variant of the same product. The payment must have a `shipping_address`. Lines can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. The new variant must be one-time. It must have the same `initial_price`, `currency`, `application_fee_amount`, `tax_type` and `expiration_days` as the line's variant. When the payment has a promo code, the promo code must apply to both variants or to neither of them. The line keeps the amounts it was charged. The new variant gives up stock for the line's quantity, and the old variant gets that stock back. The membership's items move to the new variant too. A paid payment can't add or remove lines. A paid payment with a refund, a dispute or a shipment can't change its lines. A `card_present` payment taken in the US in USD adds lines with `variant` after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a `capture: false` payment, update before you capture it for the new `total`. Added lines can be kept by `id`, added with `variant`, or removed by leaving them out. Added lines aren't taxed. */
   line_items?: UpdatePaymentRequestLineItemsList | undefined;
+  /** Changes to the payment's own key-value data, merged key by key: a value sets the key and null removes it. Keys left out are unchanged. At most 50 keys, with keys up to 100 characters and text values up to 500. Keys Whop manages are refused. */
+  metadata?: UpdatePaymentRequestMetadataMap | undefined;
   /** Where the buyer continues after completing an off-site step. An absolute https URL without credentials, at most 2,048 characters. Only for payments created with a `confirmation_token`, and only until the buyer has returned. Omit it to leave it unchanged. */
   return_url?: string | undefined;
   /** The complete new shipping address. It replaces the current address as a whole and is never merged with it. Send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only `city` leaves an address with nothing but a city. Pass null to remove the address, or omit `shipping_address` to leave it unchanged. It cannot change once a shipment exists for the payment. It can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. */
@@ -3301,14 +3307,14 @@ export const retryPayment: API.OperationMethod<
 }));
 
 export type UpdatePaymentError = BadRequest | Forbidden | NotFound | WhopOpError;
-/** Update Payment Updates a payment's `shipping_address`, `return_url` or `line_items`. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment. */
+/** Update Payment Updates a payment's `shipping_address`, `return_url`, `line_items` or `metadata`. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment. */
 export const updatePayment: API.OperationMethod<
   UpdatePaymentRequest,
   Payment,
   UpdatePaymentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<UpdatePaymentRequest>,
+  input: __S(321, __c10, 1) as any as S.Schema<UpdatePaymentRequest>,
   output: __S(661, __c20, 21) as any as S.Schema<Payment>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
@@ -3663,10 +3669,13 @@ function __c9(j: number): any {
 function __c10(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           line_items: S.optional(__S(705, __c22, 1)),
+          metadata: S.optional(__S(320, __c10, 0)),
           return_url: S.optional(S.String),
           shipping_address: S.optional(S.NullOr(__S(704, __c22, 0))),
         }).pipe(T.Http({ method: "PATCH", uri: "/payments/{id}", code: 200 })),
@@ -4124,6 +4133,7 @@ function __c20(j: number): any {
           capture_expires_at: S.NullOr(S.String),
           checkout_configuration_id: S.NullOr(S.String),
           checkout_origin: S.NullOr(S.String),
+          checkout_session_id: S.NullOr(S.String),
           checkout_surface: S.NullOr(S.String),
           client_secret: S.NullOr(S.String).pipe(T.SensitiveValue({})),
           created_at: S.String,

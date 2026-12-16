@@ -327,6 +327,8 @@ export interface Membership {
   split_pay_required_payments: number | null;
   /** Billing state of the membership. `active` and `trialing` memberships grant access. `past_due` is the grace period after a failed payment. `completed` one-time purchases keep access. `scheduled` memberships wait for their variant's start date, when the first charge runs and access starts. `canceled` and `expired` memberships do not grant access. */
   status: MembershipStatus;
+  /** Whether the buyer can pay now to add another term to this membership. To do this, create a checkout session for its variant and set `top_up_membership` to this membership. Only memberships on an expiring one-time variant are eligible. */
+  top_up_eligible: boolean;
   /** When the membership was last changed, as an ISO 8601 timestamp. Reflects the most recent change to the membership itself, so you can reconcile against webhook retries, replays, and backfills. */
   updated_at: string;
   /** The buyer, prefixed `user_`. `null` when the buyer is another business or the membership is unclaimed. */
@@ -1159,6 +1161,7 @@ function __c10(j: number): any {
           split_pay_current_payments: S.NullOr(S.Number),
           split_pay_required_payments: S.NullOr(S.Number),
           status: S.String,
+          top_up_eligible: S.Boolean,
           updated_at: S.String,
           user_id: S.NullOr(S.String),
           variant_id: S.String,
