@@ -5747,7 +5747,7 @@ export type TeamAdminIdsList = Array<number>;
 export type AdminPriorityLevelPrimaryAdminIdsList = Array<number>;
 /** The secondary admin ids for the team */
 export type AdminPriorityLevelSecondaryAdminIdsList = Array<number>;
-/** Admin priority levels for the team */
+/** Admin priority levels for the team. This field is only present when the team's distribution type is load balanced. */
 export interface AdminPriorityLevel {
   /** The primary admin ids for the team */
   primary_admin_ids?: AdminPriorityLevelPrimaryAdminIdsList | null | undefined;
@@ -5767,7 +5767,7 @@ export interface Team {
   admin_priority_level?: AdminPriorityLevel | null | undefined;
   /** The assignment limit for the team. This field is only present when the team's distribution type is load balanced. */
   assignment_limit?: number | null | undefined;
-  /** Describes how assignments are distributed among the team members */
+  /** Describes how assignments are distributed among the team members: `round_robin`, `load_balanced` or `manual`, or `null` when the team has no distribution method saved. */
   distribution_method?: string | null | undefined;
 }
 export interface GetTeamMetricsRequest {
