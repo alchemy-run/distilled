@@ -480,6 +480,20 @@ export interface GetManagedAppVirtualMachineV1Request {
   /** Virtual machine ID */
   virtualMachineId: string;
 }
+export interface ManagedAppsV1DataCenterDataCenterResource {
+  /** Data center ID */
+  id?: number | undefined;
+  /** Data center code */
+  code?: string | undefined;
+  /** Data center name */
+  name?: string | undefined;
+  /** Data center location city */
+  city?: string | undefined;
+  /** Data center location country (two letter code) */
+  location?: string | undefined;
+  /** Data center location continent */
+  continent?: string | undefined;
+}
 /** `initial` until the virtual machine is set up */
 export type ManagedAppsV1VirtualMachineVirtualMachineResourceState =
   | "initial"
@@ -545,6 +559,8 @@ export interface ManagedAppsV1VirtualMachineVirtualMachineResource {
   /** Virtual machine ID */
   id?: string | undefined;
   hostname?: string | undefined;
+  /** Data center the virtual machine runs in, `null` until it is set up */
+  data_center?: ManagedAppsV1DataCenterDataCenterResource | null | undefined;
   /** `initial` until the virtual machine is set up */
   state?: ManagedAppsV1VirtualMachineVirtualMachineResourceState | undefined;
   /** Whether an action is in progress on the virtual machine */
@@ -726,20 +742,6 @@ export type ManagedAppsV1CatalogCatalogApplicationCollection =
   Array<ManagedAppsV1CatalogCatalogApplicationResource>;
 export type ListManagedAppCatalogAppsV1Response = ManagedAppsV1CatalogCatalogApplicationCollection;
 export interface ListManagedAppDataCentersV1Request {}
-export interface ManagedAppsV1DataCenterDataCenterResource {
-  /** Data center ID */
-  id?: number | undefined;
-  /** Data center code */
-  code?: string | undefined;
-  /** Data center name */
-  name?: string | undefined;
-  /** Data center location city */
-  city?: string | undefined;
-  /** Data center location country (two letter code) */
-  location?: string | undefined;
-  /** Data center location continent */
-  continent?: string | undefined;
-}
 /** Array of [`ManagedApps.V1.DataCenter.DataCenterResource`](#model/managedappsv1datacenterdatacenterresource) */
 export type ManagedAppsV1DataCenterDataCenterCollection =
   Array<ManagedAppsV1DataCenterDataCenterResource>;
@@ -756,6 +758,36 @@ export interface ListManagedAppSSHKeysOnVirtualMachineV1Request {
   virtualMachineId: string;
 }
 export type ListManagedAppSSHKeysOnVirtualMachineV1Response = ManagedAppsV1SshKeySshKeyCollection;
+export type ListManagedAppVirtualMachineBackupsV1RequestType = "daily" | "weekly";
+export interface ListManagedAppVirtualMachineBackupsV1Request {
+  /** Virtual machine ID */
+  virtualMachineId: string;
+  /** Only backups of this type */
+  type?: ListManagedAppVirtualMachineBackupsV1RequestType | (string & {}) | undefined;
+}
+export type ManagedAppsV1BackupBackupResourceType = "daily" | "weekly";
+/** Only `completed` backups can be restored */
+export type ManagedAppsV1BackupBackupResourceState =
+  | "queued"
+  | "running"
+  | "completed"
+  | "failed"
+  | "cancelled";
+export interface ManagedAppsV1BackupBackupResource {
+  /** Backup ID */
+  id?: number | undefined;
+  type?: ManagedAppsV1BackupBackupResourceType | undefined;
+  /** Only `completed` backups can be restored */
+  state?: ManagedAppsV1BackupBackupResourceState | undefined;
+  /** Size of the backed up disk in bytes, once completed */
+  size?: number | null | undefined;
+  /** When the backup was queued */
+  created_at?: string | undefined;
+  completed_at?: string | null | undefined;
+}
+/** Array of [`ManagedApps.V1.Backup.BackupResource`](#model/managedappsv1backupbackupresource) */
+export type ManagedAppsV1BackupBackupCollection = Array<ManagedAppsV1BackupBackupResource>;
+export type ListManagedAppVirtualMachineBackupsV1Response = ManagedAppsV1BackupBackupCollection;
 export interface ListManagedAppVirtualMachinesV1Request {}
 /** Array of [`ManagedApps.V1.VirtualMachine.VirtualMachineResource`](#model/managedappsv1virtualmachinevirtualmachineresource) */
 export type ManagedAppsV1VirtualMachineVirtualMachineCollection =
@@ -789,6 +821,12 @@ export interface ManagedAppsSetupVirtualMachineV1Request {
 export interface ManagedAppsTakeVirtualMachineSnapshotV1Request {
   /** Virtual machine ID */
   virtualMachineId: string;
+}
+export interface RecreateManagedAppVirtualMachineInAnotherDataCenterV1Request {
+  /** Virtual machine ID */
+  virtualMachineId: string;
+  /** Data center to move the virtual machine to, from List data centers; not the one it is in */
+  data_center_id: number;
 }
 export interface RecreateManagedAppVirtualMachineWithApplicationV1Request {
   /** Virtual machine ID */
@@ -845,6 +883,12 @@ export interface RestartVPSProjectV1Request {
   virtualMachineId: number;
   /** Docker Compose project name using alphanumeric characters, dashes, and underscores only */
   projectName: string;
+}
+export interface RestoreManagedAppVirtualMachineBackupV1Request {
+  /** Virtual machine ID */
+  virtualMachineId: string;
+  /** Backup ID */
+  backupId: number;
 }
 export interface RestoreManagedAppVirtualMachineSnapshotV1Request {
   /** Virtual machine ID */
@@ -985,8 +1029,8 @@ export const addManagedAppFirewallRuleV1: API.OperationMethod<
   AddManagedAppFirewallRuleV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<AddManagedAppFirewallRuleV1Request>,
-  output: __S(242, __c30, 2) as any as S.Schema<ManagedAppsV1FirewallFirewallResource>,
+  input: __S(240, __c30, 0) as any as S.Schema<AddManagedAppFirewallRuleV1Request>,
+  output: __S(250, __c31, 2) as any as S.Schema<ManagedAppsV1FirewallFirewallResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1006,8 +1050,8 @@ export const addManagedAppSSHKeysToVirtualMachineV1: API.OperationMethod<
   AddManagedAppSSHKeysToVirtualMachineV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<AddManagedAppSSHKeysToVirtualMachineV1Request>,
-  output: __S(346, __c43, 2) as any as S.Schema<AddManagedAppSSHKeysToVirtualMachineV1Response>,
+  input: __S(336, __c42, 0) as any as S.Schema<AddManagedAppSSHKeysToVirtualMachineV1Request>,
+  output: __S(354, __c44, 2) as any as S.Schema<AddManagedAppSSHKeysToVirtualMachineV1Response>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1024,8 +1068,8 @@ export const createManagedAppFirewallV1: API.OperationMethod<
   CreateManagedAppFirewallV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<CreateManagedAppFirewallV1Request>,
-  output: __S(242, __c30, 2) as any as S.Schema<ManagedAppsV1FirewallFirewallResource>,
+  input: __S(440, __c55, 0) as any as S.Schema<CreateManagedAppFirewallV1Request>,
+  output: __S(250, __c31, 2) as any as S.Schema<ManagedAppsV1FirewallFirewallResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1042,8 +1086,8 @@ export const createVPSNewProjectV1: API.OperationMethod<
   CreateVPSNewProjectV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<CreateVPSNewProjectV1Request>,
-  output: __S(480, __c60, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(504, __c63, 0) as any as S.Schema<CreateVPSNewProjectV1Request>,
+  output: __S(512, __c64, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1061,8 +1105,8 @@ export const deactivateManagedAppFirewallOnVirtualMachineV1: API.OperationMethod
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    488,
-    __c61,
+    520,
+    __c65,
     0,
   ) as any as S.Schema<DeactivateManagedAppFirewallOnVirtualMachineV1Request>,
   output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
@@ -1082,7 +1126,7 @@ export const deleteManagedAppApplicationV1: API.OperationMethod<
   DeleteManagedAppApplicationV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c62, 0) as any as S.Schema<DeleteManagedAppApplicationV1Request>,
+  input: __S(528, __c66, 0) as any as S.Schema<DeleteManagedAppApplicationV1Request>,
   output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
@@ -1100,7 +1144,7 @@ export const deleteManagedAppVirtualMachineSnapshotV1: API.OperationMethod<
   DeleteManagedAppVirtualMachineSnapshotV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(504, __c63, 0) as any as S.Schema<DeleteManagedAppVirtualMachineSnapshotV1Request>,
+  input: __S(536, __c67, 0) as any as S.Schema<DeleteManagedAppVirtualMachineSnapshotV1Request>,
   output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
@@ -1119,7 +1163,7 @@ export const deleteVPSProjectV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<DeleteVPSProjectV1Request>,
-  output: __S(480, __c60, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  output: __S(512, __c64, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1155,7 +1199,7 @@ export const editManagedAppFirewallRuleV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<EditManagedAppFirewallRuleV1Request>,
-  output: __S(242, __c30, 2) as any as S.Schema<ManagedAppsV1FirewallFirewallResource>,
+  output: __S(250, __c31, 2) as any as S.Schema<ManagedAppsV1FirewallFirewallResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1306,7 +1350,7 @@ export const getManagedAppVirtualMachineV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c16, 0) as any as S.Schema<GetManagedAppVirtualMachineV1Request>,
-  output: __S(146, __c18, 2) as any as S.Schema<ManagedAppsV1VirtualMachineVirtualMachineResource>,
+  output: __S(154, __c19, 2) as any as S.Schema<ManagedAppsV1VirtualMachineVirtualMachineResource>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1323,8 +1367,8 @@ export const getVPSProjectContainersV1: API.OperationMethod<
   GetVPSProjectContainersV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<GetVPSProjectContainersV1Request>,
-  output: __S(153, __c19, 1) as any as S.Schema<GetVPSProjectContainersV1Response>,
+  input: __S(160, __c20, 0) as any as S.Schema<GetVPSProjectContainersV1Request>,
+  output: __S(161, __c20, 1) as any as S.Schema<GetVPSProjectContainersV1Response>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1341,8 +1385,8 @@ export const getVPSProjectContentsV1: API.OperationMethod<
   GetVPSProjectContentsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<GetVPSProjectContentsV1Request>,
-  output: __S(169, __c21, 1) as any as S.Schema<VPSV1DockerManagerContentResource>,
+  input: __S(176, __c22, 0) as any as S.Schema<GetVPSProjectContentsV1Request>,
+  output: __S(177, __c22, 1) as any as S.Schema<VPSV1DockerManagerContentResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1359,7 +1403,7 @@ export const getVPSProjectLogsV1: API.OperationMethod<
   GetVPSProjectLogsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<GetVPSProjectLogsV1Request>,
+  input: __S(184, __c23, 0) as any as S.Schema<GetVPSProjectLogsV1Request>,
   output: __S(68, __c8, 4) as any as S.Schema<GetVPSProjectLogsV1Response>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -1377,8 +1421,8 @@ export const listManagedAppActionsV1: API.OperationMethod<
   ListManagedAppActionsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<ListManagedAppActionsV1Request>,
-  output: __S(187, __c23, 3) as any as S.Schema<ListManagedAppActionsV1Response>,
+  input: __S(192, __c24, 0) as any as S.Schema<ListManagedAppActionsV1Request>,
+  output: __S(195, __c24, 3) as any as S.Schema<ListManagedAppActionsV1Response>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1395,8 +1439,8 @@ export const listManagedAppApplicationsV1: API.OperationMethod<
   ListManagedAppApplicationsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<ListManagedAppApplicationsV1Request>,
-  output: __S(193, __c24, 1) as any as S.Schema<ListManagedAppApplicationsV1Response>,
+  input: __S(200, __c25, 0) as any as S.Schema<ListManagedAppApplicationsV1Request>,
+  output: __S(201, __c25, 1) as any as S.Schema<ListManagedAppApplicationsV1Response>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1413,8 +1457,8 @@ export const listManagedAppCatalogAppsV1: API.OperationMethod<
   ListManagedAppCatalogAppsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<ListManagedAppCatalogAppsV1Request>,
-  output: __S(203, __c25, 3) as any as S.Schema<ListManagedAppCatalogAppsV1Response>,
+  input: __S(208, __c26, 0) as any as S.Schema<ListManagedAppCatalogAppsV1Request>,
+  output: __S(211, __c26, 3) as any as S.Schema<ListManagedAppCatalogAppsV1Response>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1424,15 +1468,15 @@ export const listManagedAppCatalogAppsV1: API.OperationMethod<
 }));
 
 export type ListManagedAppDataCentersV1Error = HostingerOpError;
-/** List data centers Retrieve the complete list of data centers a Managed apps virtual machine can be set up in, ordered by name. Use this endpoint to choose a location before setting up a virtual machine. */
+/** List data centers Retrieve the complete list of data centers a Managed apps virtual machine can be set up in or moved to, ordered by name. Use this endpoint to choose a location before setting up or moving a virtual machine. */
 export const listManagedAppDataCentersV1: API.OperationMethod<
   ListManagedAppDataCentersV1Request,
   ListManagedAppDataCentersV1Response,
   ListManagedAppDataCentersV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<ListManagedAppDataCentersV1Request>,
-  output: __S(211, __c26, 3) as any as S.Schema<ListManagedAppDataCentersV1Response>,
+  input: __S(216, __c27, 0) as any as S.Schema<ListManagedAppDataCentersV1Request>,
+  output: __S(218, __c27, 2) as any as S.Schema<ListManagedAppDataCentersV1Response>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1449,8 +1493,8 @@ export const listManagedAppFirewallsV1: API.OperationMethod<
   ListManagedAppFirewallsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<ListManagedAppFirewallsV1Request>,
-  output: __S(218, __c27, 2) as any as S.Schema<ListManagedAppFirewallsV1Response>,
+  input: __S(224, __c28, 0) as any as S.Schema<ListManagedAppFirewallsV1Request>,
+  output: __S(226, __c28, 2) as any as S.Schema<ListManagedAppFirewallsV1Response>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1467,14 +1511,35 @@ export const listManagedAppSSHKeysOnVirtualMachineV1: API.OperationMethod<
   ListManagedAppSSHKeysOnVirtualMachineV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<ListManagedAppSSHKeysOnVirtualMachineV1Request>,
-  output: __S(346, __c43, 2) as any as S.Schema<ListManagedAppSSHKeysOnVirtualMachineV1Response>,
+  input: __S(232, __c29, 0) as any as S.Schema<ListManagedAppSSHKeysOnVirtualMachineV1Request>,
+  output: __S(354, __c44, 2) as any as S.Schema<ListManagedAppSSHKeysOnVirtualMachineV1Response>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListManagedAppSSHKeysOnVirtualMachineV1",
+}));
+
+export type ListManagedAppVirtualMachineBackupsV1Error =
+  | NotFound
+  | UnprocessableEntity
+  | HostingerOpError;
+/** List virtual machine backups Retrieve the backups of a Managed apps virtual machine, newest first: queued, running and completed ones, and failed or cancelled ones for two days. Use the ID of a `completed` backup to restore it. */
+export const listManagedAppVirtualMachineBackupsV1: API.OperationMethod<
+  ListManagedAppVirtualMachineBackupsV1Request,
+  ListManagedAppVirtualMachineBackupsV1Response,
+  ListManagedAppVirtualMachineBackupsV1Error,
+  HostingerOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(256, __c32, 0) as any as S.Schema<ListManagedAppVirtualMachineBackupsV1Request>,
+  output: __S(259, __c32, 3) as any as S.Schema<ListManagedAppVirtualMachineBackupsV1Response>,
+  errors: [NotFound, UnprocessableEntity],
+  serviceErrors: HostingerServiceErrors,
+  protocol: HostingerProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListManagedAppVirtualMachineBackupsV1",
 }));
 
 export type ListManagedAppVirtualMachinesV1Error = HostingerOpError;
@@ -1485,8 +1550,8 @@ export const listManagedAppVirtualMachinesV1: API.OperationMethod<
   ListManagedAppVirtualMachinesV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<ListManagedAppVirtualMachinesV1Request>,
-  output: __S(250, __c31, 2) as any as S.Schema<ListManagedAppVirtualMachinesV1Response>,
+  input: __S(264, __c33, 0) as any as S.Schema<ListManagedAppVirtualMachinesV1Request>,
+  output: __S(266, __c33, 2) as any as S.Schema<ListManagedAppVirtualMachinesV1Response>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1503,7 +1568,7 @@ export const managedAppsPowerOnVirtualMachineV1: API.OperationMethod<
   ManagedAppsPowerOnVirtualMachineV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<ManagedAppsPowerOnVirtualMachineV1Request>,
+  input: __S(272, __c34, 0) as any as S.Schema<ManagedAppsPowerOnVirtualMachineV1Request>,
   output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
@@ -1524,7 +1589,7 @@ export const managedAppsSaveApplicationSettingsV1: API.OperationMethod<
   ManagedAppsSaveApplicationSettingsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<ManagedAppsSaveApplicationSettingsV1Request>,
+  input: __S(280, __c35, 0) as any as S.Schema<ManagedAppsSaveApplicationSettingsV1Request>,
   output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -1545,7 +1610,7 @@ export const managedAppsSetupVirtualMachineV1: API.OperationMethod<
   ManagedAppsSetupVirtualMachineV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<ManagedAppsSetupVirtualMachineV1Request>,
+  input: __S(288, __c36, 0) as any as S.Schema<ManagedAppsSetupVirtualMachineV1Request>,
   output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -1563,7 +1628,7 @@ export const managedAppsTakeVirtualMachineSnapshotV1: API.OperationMethod<
   ManagedAppsTakeVirtualMachineSnapshotV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<ManagedAppsTakeVirtualMachineSnapshotV1Request>,
+  input: __S(296, __c37, 0) as any as S.Schema<ManagedAppsTakeVirtualMachineSnapshotV1Request>,
   output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
@@ -1571,6 +1636,31 @@ export const managedAppsTakeVirtualMachineSnapshotV1: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ManagedAppsTakeVirtualMachineSnapshotV1",
+}));
+
+export type RecreateManagedAppVirtualMachineInAnotherDataCenterV1Error =
+  | NotFound
+  | UnprocessableEntity
+  | HostingerOpError;
+/** Recreate virtual machine in another data center Moves the virtual machine to another data center, for when it was set up in the wrong one. It is wiped and created again there: **its disk is erased, so the app's data and every file on it, the SSH keys, the root password and the snapshot are lost and cannot be restored.** The app is deployed again with its settings and compose file, without its data; **when the virtual machine is stopped or not answering, its app settings cannot be read and the app is removed instead.** The IP addresses change; the plan, hostname and temporary domain stay. Backups stay in the old data center: they cannot be restored after the move and are deleted after 9 days. A virtual machine can be moved once every 30 days (error 2064); a move that ends in `error` does not count. Its `state` must be `running`, `stopped` or `error`. Take the data center ID from List data centers; the data center it already runs in, shown by Get virtual machine, and a data center without free capacity are refused. Returns the move action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs as a second action after it, listed in the virtual machine's actions. */
+export const recreateManagedAppVirtualMachineInAnotherDataCenterV1: API.OperationMethod<
+  RecreateManagedAppVirtualMachineInAnotherDataCenterV1Request,
+  ManagedAppsV1ActionActionResource,
+  RecreateManagedAppVirtualMachineInAnotherDataCenterV1Error,
+  HostingerOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    304,
+    __c38,
+    0,
+  ) as any as S.Schema<RecreateManagedAppVirtualMachineInAnotherDataCenterV1Request>,
+  output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
+  errors: [NotFound, UnprocessableEntity],
+  serviceErrors: HostingerServiceErrors,
+  protocol: HostingerProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RecreateManagedAppVirtualMachineInAnotherDataCenterV1",
 }));
 
 export type RecreateManagedAppVirtualMachineWithApplicationV1Error =
@@ -1585,8 +1675,8 @@ export const recreateManagedAppVirtualMachineWithApplicationV1: API.OperationMet
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    288,
-    __c36,
+    312,
+    __c39,
     0,
   ) as any as S.Schema<RecreateManagedAppVirtualMachineWithApplicationV1Request>,
   output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
@@ -1606,8 +1696,8 @@ export const removeManagedAppFirewallRuleV1: API.OperationMethod<
   RemoveManagedAppFirewallRuleV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<RemoveManagedAppFirewallRuleV1Request>,
-  output: __S(242, __c30, 2) as any as S.Schema<ManagedAppsV1FirewallFirewallResource>,
+  input: __S(320, __c40, 0) as any as S.Schema<RemoveManagedAppFirewallRuleV1Request>,
+  output: __S(250, __c31, 2) as any as S.Schema<ManagedAppsV1FirewallFirewallResource>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1624,7 +1714,7 @@ export const removeManagedAppFirewallV1: API.OperationMethod<
   RemoveManagedAppFirewallV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<RemoveManagedAppFirewallV1Request>,
+  input: __S(328, __c41, 0) as any as S.Schema<RemoveManagedAppFirewallV1Request>,
   output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
@@ -1645,10 +1735,10 @@ export const removeManagedAppSSHKeysFromVirtualMachineV1: API.OperationMethod<
   RemoveManagedAppSSHKeysFromVirtualMachineV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<RemoveManagedAppSSHKeysFromVirtualMachineV1Request>,
+  input: __S(360, __c45, 0) as any as S.Schema<RemoveManagedAppSSHKeysFromVirtualMachineV1Request>,
   output: __S(
-    346,
-    __c43,
+    354,
+    __c44,
     2,
   ) as any as S.Schema<RemoveManagedAppSSHKeysFromVirtualMachineV1Response>,
   errors: [NotFound, UnprocessableEntity],
@@ -1667,8 +1757,8 @@ export const renameManagedAppFirewallV1: API.OperationMethod<
   RenameManagedAppFirewallV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<RenameManagedAppFirewallV1Request>,
-  output: __S(242, __c30, 2) as any as S.Schema<ManagedAppsV1FirewallFirewallResource>,
+  input: __S(368, __c46, 0) as any as S.Schema<RenameManagedAppFirewallV1Request>,
+  output: __S(250, __c31, 2) as any as S.Schema<ManagedAppsV1FirewallFirewallResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1685,7 +1775,7 @@ export const restartManagedAppApplicationV1: API.OperationMethod<
   RestartManagedAppApplicationV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<RestartManagedAppApplicationV1Request>,
+  input: __S(376, __c47, 0) as any as S.Schema<RestartManagedAppApplicationV1Request>,
   output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
@@ -1704,8 +1794,8 @@ export const restartManagedAppVirtualMachineWithoutShutdownV1: API.OperationMeth
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    360,
-    __c45,
+    384,
+    __c48,
     0,
   ) as any as S.Schema<RestartManagedAppVirtualMachineWithoutShutdownV1Request>,
   output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
@@ -1725,14 +1815,32 @@ export const restartVPSProjectV1: API.OperationMethod<
   RestartVPSProjectV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<RestartVPSProjectV1Request>,
-  output: __S(480, __c60, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(392, __c49, 0) as any as S.Schema<RestartVPSProjectV1Request>,
+  output: __S(512, __c64, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RestartVPSProjectV1",
+}));
+
+export type RestoreManagedAppVirtualMachineBackupV1Error = NotFound | HostingerOpError;
+/** Restore virtual machine backup Restore the disk of a Managed apps virtual machine to a backup. The disk goes back to the day the backup was taken: **every change made on the virtual machine since then is lost** and cannot be recovered. The snapshot of the virtual machine is deleted too, and the virtual machine restarts. Only `completed` backups can be restored; any other answers 404. The virtual machine must be running, stopped or in error, with no unfinished actions. Returns the restore action. Follow it with its ID until it reaches `success` or `error`. */
+export const restoreManagedAppVirtualMachineBackupV1: API.OperationMethod<
+  RestoreManagedAppVirtualMachineBackupV1Request,
+  ManagedAppsV1ActionActionResource,
+  RestoreManagedAppVirtualMachineBackupV1Error,
+  HostingerOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(400, __c50, 0) as any as S.Schema<RestoreManagedAppVirtualMachineBackupV1Request>,
+  output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
+  errors: [NotFound],
+  serviceErrors: HostingerServiceErrors,
+  protocol: HostingerProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RestoreManagedAppVirtualMachineBackupV1",
 }));
 
 export type RestoreManagedAppVirtualMachineSnapshotV1Error = NotFound | HostingerOpError;
@@ -1743,7 +1851,7 @@ export const restoreManagedAppVirtualMachineSnapshotV1: API.OperationMethod<
   RestoreManagedAppVirtualMachineSnapshotV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<RestoreManagedAppVirtualMachineSnapshotV1Request>,
+  input: __S(408, __c51, 0) as any as S.Schema<RestoreManagedAppVirtualMachineSnapshotV1Request>,
   output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
@@ -1764,8 +1872,8 @@ export const runManagedAppApplicationActionV1: API.OperationMethod<
   RunManagedAppApplicationActionV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(385, __c48, 1) as any as S.Schema<RunManagedAppApplicationActionV1Request>,
-  output: __S(386, __c48, 2) as any as S.Schema<RunManagedAppApplicationActionV1Response>,
+  input: __S(417, __c52, 1) as any as S.Schema<RunManagedAppApplicationActionV1Request>,
+  output: __S(418, __c52, 2) as any as S.Schema<RunManagedAppApplicationActionV1Response>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1785,7 +1893,7 @@ export const setManagedAppVirtualMachineRootPasswordV1: API.OperationMethod<
   SetManagedAppVirtualMachineRootPasswordV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<SetManagedAppVirtualMachineRootPasswordV1Request>,
+  input: __S(424, __c53, 0) as any as S.Schema<SetManagedAppVirtualMachineRootPasswordV1Request>,
   output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -1803,7 +1911,7 @@ export const startManagedAppApplicationV1: API.OperationMethod<
   StartManagedAppApplicationV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<StartManagedAppApplicationV1Request>,
+  input: __S(432, __c54, 0) as any as S.Schema<StartManagedAppApplicationV1Request>,
   output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
@@ -1821,8 +1929,8 @@ export const startVPSProjectV1: API.OperationMethod<
   StartVPSProjectV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<StartVPSProjectV1Request>,
-  output: __S(480, __c60, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(448, __c56, 0) as any as S.Schema<StartVPSProjectV1Request>,
+  output: __S(512, __c64, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1839,7 +1947,7 @@ export const stopManagedAppApplicationV1: API.OperationMethod<
   StopManagedAppApplicationV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<StopManagedAppApplicationV1Request>,
+  input: __S(456, __c57, 0) as any as S.Schema<StopManagedAppApplicationV1Request>,
   output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
@@ -1857,8 +1965,8 @@ export const stopVPSProjectV1: API.OperationMethod<
   StopVPSProjectV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<StopVPSProjectV1Request>,
-  output: __S(480, __c60, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(464, __c58, 0) as any as S.Schema<StopVPSProjectV1Request>,
+  output: __S(512, __c64, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1875,7 +1983,7 @@ export const syncManagedAppFirewallsV1: API.OperationMethod<
   SyncManagedAppFirewallsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<SyncManagedAppFirewallsV1Request>,
+  input: __S(472, __c59, 0) as any as S.Schema<SyncManagedAppFirewallsV1Request>,
   output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
@@ -1893,7 +2001,7 @@ export const updateManagedAppApplicationV1: API.OperationMethod<
   UpdateManagedAppApplicationV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<UpdateManagedAppApplicationV1Request>,
+  input: __S(480, __c60, 0) as any as S.Schema<UpdateManagedAppApplicationV1Request>,
   output: __S(120, __c15, 0) as any as S.Schema<ManagedAppsV1ActionActionResource>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
@@ -1911,8 +2019,8 @@ export const updateVPSProjectV1: API.OperationMethod<
   UpdateVPSProjectV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<UpdateVPSProjectV1Request>,
-  output: __S(480, __c60, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(488, __c61, 0) as any as S.Schema<UpdateVPSProjectV1Request>,
+  output: __S(512, __c64, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -1929,8 +2037,8 @@ export const vPSGetProjectListV1: API.OperationMethod<
   VPSGetProjectListV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<VPSGetProjectListV1Request>,
-  output: __S(467, __c58, 3) as any as S.Schema<VPSGetProjectListV1Response>,
+  input: __S(496, __c62, 0) as any as S.Schema<VPSGetProjectListV1Request>,
+  output: __S(499, __c62, 3) as any as S.Schema<VPSGetProjectListV1Response>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -2355,22 +2463,38 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.Number),
+          code: S.optional(S.String),
+          name: S.optional(S.String),
+          city: S.optional(S.String),
+          location: S.optional(S.String),
+          continent: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ManagedAppsV1DataCenterDataCenterResource" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fqdn: S.optional(S.String),
           is_primary: S.optional(S.Boolean),
           state: S.optional(S.String),
         }),
       ).annotate({ identifier: "ManagedAppsV1VirtualMachineDomainResource" });
     case 1:
-      return S.Array(__S(144, __c18, 0));
+      return S.Array(__S(152, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           hostname: S.optional(S.String),
+          data_center: S.optional(S.NullOr(__S(144, __c18, 0))),
           state: S.optional(S.String),
           action_lock: S.optional(S.String),
-          domains: S.optional(__S(145, __c18, 1)),
-          ip_addresses: S.optional(__S(336, __c42, 0)),
+          domains: S.optional(__S(153, __c19, 1)),
+          ip_addresses: S.optional(__S(344, __c43, 0)),
           cpu_count: S.optional(S.Number),
           memory_bytes: S.optional(S.Number),
           disk_bytes: S.optional(S.Number),
@@ -2381,7 +2505,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ManagedAppsV1VirtualMachineVirtualMachineResource" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2397,12 +2521,12 @@ function __c19(j: number): any {
         ),
       ).annotate({ identifier: "GetVPSProjectContainersV1Request" });
     case 1:
-      return S.suspend(() => __S(164, __c20, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(172, __c21, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetVPSProjectContainersV1Response",
       });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2419,7 +2543,7 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "VPSV1DockerManagerContainerPortResource" });
     case 1:
-      return S.Array(__S(160, __c20, 0));
+      return S.Array(__S(168, __c21, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2441,15 +2565,15 @@ function __c20(j: number): any {
           status: S.optional(S.String),
           state: S.optional(S.String),
           health: S.optional(S.String),
-          ports: S.optional(__S(161, __c20, 1)),
-          stats: S.optional(S.NullOr(__S(162, __c20, 2))),
+          ports: S.optional(__S(169, __c21, 1)),
+          stats: S.optional(S.NullOr(__S(170, __c21, 2))),
         }),
       ).annotate({ identifier: "VPSV1DockerManagerContainerResource" });
     case 4:
-      return S.Array(__S(163, __c20, 3));
+      return S.Array(__S(171, __c21, 3));
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2473,7 +2597,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "VPSV1DockerManagerContentResource" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2490,7 +2614,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetVPSProjectLogsV1Request" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2518,13 +2642,13 @@ function __c23(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(185, __c23, 1)),
-          meta: S.optional(__S(186, __c23, 2)),
+          data: S.optional(__S(193, __c24, 1)),
+          meta: S.optional(__S(194, __c24, 2)),
         }),
       ).annotate({ identifier: "ListManagedAppActionsV1Response" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2544,7 +2668,7 @@ function __c24(j: number): any {
       });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2575,14 +2699,14 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "ManagedAppsV1CatalogCatalogApplicationResource" });
     case 2:
-      return S.Array(__S(201, __c25, 1));
+      return S.Array(__S(209, __c26, 1));
     case 3:
-      return S.suspend(() => __S(202, __c25, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(210, __c26, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListManagedAppCatalogAppsV1Response",
       });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2591,25 +2715,14 @@ function __c26(j: number): any {
         ),
       ).annotate({ identifier: "ListManagedAppDataCentersV1Request" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.Number),
-          code: S.optional(S.String),
-          name: S.optional(S.String),
-          city: S.optional(S.String),
-          location: S.optional(S.String),
-          continent: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ManagedAppsV1DataCenterDataCenterResource" });
+      return S.Array(__S(144, __c18, 0));
     case 2:
-      return S.Array(__S(209, __c26, 1));
-    case 3:
-      return S.suspend(() => __S(210, __c26, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(217, __c27, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListManagedAppDataCentersV1Response",
       });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2624,14 +2737,14 @@ function __c27(j: number): any {
         ),
       ).annotate({ identifier: "ListManagedAppFirewallsV1Request" });
     case 1:
-      return S.Array(__S(242, __c30, 2));
+      return S.Array(__S(250, __c31, 2));
     case 2:
-      return S.suspend(() => __S(217, __c27, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(225, __c28, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListManagedAppFirewallsV1Response",
       });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2647,7 +2760,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "ListManagedAppSSHKeysOnVirtualMachineV1Request" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2668,7 +2781,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "AddManagedAppFirewallRuleV1Request" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2684,7 +2797,7 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "ManagedAppsV1FirewallFirewallRuleResource" });
     case 1:
-      return S.Array(__S(240, __c30, 0));
+      return S.Array(__S(248, __c31, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2693,14 +2806,48 @@ function __c30(j: number): any {
           is_enabled: S.optional(S.Boolean),
           is_synced: S.optional(S.Boolean),
           rules_count: S.optional(S.Number),
-          rules: S.optional(__S(241, __c30, 1)),
+          rules: S.optional(__S(249, __c31, 1)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "ManagedAppsV1FirewallFirewallResource" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          virtualMachineId: S.String.pipe(T.Label()),
+          type: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListManagedAppVirtualMachineBackupsV1Request" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.Number),
+          type: S.optional(S.String),
+          state: S.optional(S.String),
+          size: S.optional(S.NullOr(S.Number)),
+          created_at: S.optional(S.String),
+          completed_at: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ManagedAppsV1BackupBackupResource" });
+    case 2:
+      return S.Array(__S(257, __c32, 1));
+    case 3:
+      return S.suspend(() => __S(258, __c32, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListManagedAppVirtualMachineBackupsV1Response",
+      });
+  }
+}
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2709,14 +2856,14 @@ function __c31(j: number): any {
         ),
       ).annotate({ identifier: "ListManagedAppVirtualMachinesV1Request" });
     case 1:
-      return S.Array(__S(146, __c18, 2));
+      return S.Array(__S(154, __c19, 2));
     case 2:
-      return S.suspend(() => __S(249, __c31, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(265, __c33, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListManagedAppVirtualMachinesV1Response",
       });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2732,7 +2879,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "ManagedAppsPowerOnVirtualMachineV1Request" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2751,7 +2898,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "ManagedAppsSaveApplicationSettingsV1Request" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2770,7 +2917,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "ManagedAppsSetupVirtualMachineV1Request" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2786,7 +2933,24 @@ function __c35(j: number): any {
       ).annotate({ identifier: "ManagedAppsTakeVirtualMachineSnapshotV1Request" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          virtualMachineId: S.String.pipe(T.Label()),
+          data_center_id: S.Number,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/move",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RecreateManagedAppVirtualMachineInAnotherDataCenterV1Request" });
+  }
+}
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2804,7 +2968,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "RecreateManagedAppVirtualMachineWithApplicationV1Request" });
   }
 }
-function __c37(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2822,7 +2986,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "RemoveManagedAppFirewallRuleV1Request" });
   }
 }
-function __c38(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2839,13 +3003,53 @@ function __c38(j: number): any {
       ).annotate({ identifier: "RemoveManagedAppFirewallV1Request" });
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           virtualMachineId: S.String.pipe(T.Label()),
-          keys: __S(336, __c42, 0),
+          keys: __S(344, __c43, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AddManagedAppSSHKeysToVirtualMachineV1Request" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          comment: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ManagedAppsV1SshKeySshKeyResource" });
+    case 1:
+      return S.Array(__S(352, __c44, 0));
+    case 2:
+      return S.suspend(() => __S(353, __c44, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "AddManagedAppSSHKeysToVirtualMachineV1Response",
+      });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          virtualMachineId: S.String.pipe(T.Label()),
+          keys: __S(344, __c43, 0),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2856,7 +3060,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "RemoveManagedAppSSHKeysFromVirtualMachineV1Request" });
   }
 }
-function __c40(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2874,47 +3078,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "RenameManagedAppFirewallV1Request" });
   }
 }
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          virtualMachineId: S.String.pipe(T.Label()),
-          keys: __S(336, __c42, 0),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AddManagedAppSSHKeysToVirtualMachineV1Request" });
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          comment: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ManagedAppsV1SshKeySshKeyResource" });
-    case 1:
-      return S.Array(__S(344, __c43, 0));
-    case 2:
-      return S.suspend(() => __S(345, __c43, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "AddManagedAppSSHKeysToVirtualMachineV1Response",
-      });
-  }
-}
-function __c44(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2931,7 +3095,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "RestartManagedAppApplicationV1Request" });
   }
 }
-function __c45(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2947,7 +3111,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "RestartManagedAppVirtualMachineWithoutShutdownV1Request" });
   }
 }
-function __c46(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2964,7 +3128,24 @@ function __c46(j: number): any {
       ).annotate({ identifier: "RestartVPSProjectV1Request" });
   }
 }
-function __c47(j: number): any {
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          virtualMachineId: S.String.pipe(T.Label()),
+          backupId: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups/{backupId}/restore",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RestoreManagedAppVirtualMachineBackupV1Request" });
+  }
+}
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2980,7 +3161,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "RestoreManagedAppVirtualMachineSnapshotV1Request" });
   }
 }
-function __c48(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -2990,7 +3171,7 @@ function __c48(j: number): any {
           virtualMachineId: S.String.pipe(T.Label()),
           projectName: S.String.pipe(T.Label()),
           applicationAction: S.String.pipe(T.Label()),
-          params: S.optional(__S(384, __c48, 0)),
+          params: S.optional(__S(416, __c52, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3000,12 +3181,12 @@ function __c48(j: number): any {
         ),
       ).annotate({ identifier: "RunManagedAppApplicationActionV1Request" });
     case 2:
-      return S.suspend(() => __S(384, __c48, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(416, __c52, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "RunManagedAppApplicationActionV1Response",
       });
   }
 }
-function __c49(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3022,7 +3203,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "SetManagedAppVirtualMachineRootPasswordV1Request" });
   }
 }
-function __c50(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3039,58 +3220,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "StartManagedAppApplicationV1Request" });
   }
 }
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          virtualMachineId: S.Number.pipe(T.Label()),
-          projectName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/vps/v1/virtual-machines/{virtualMachineId}/docker/{projectName}/start",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "StartVPSProjectV1Request" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          virtualMachineId: S.String.pipe(T.Label()),
-          projectName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "StopManagedAppApplicationV1Request" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          virtualMachineId: S.Number.pipe(T.Label()),
-          projectName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/vps/v1/virtual-machines/{virtualMachineId}/docker/{projectName}/stop",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "StopVPSProjectV1Request" });
-  }
-}
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3107,7 +3237,58 @@ function __c54(j: number): any {
       ).annotate({ identifier: "CreateManagedAppFirewallV1Request" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          virtualMachineId: S.Number.pipe(T.Label()),
+          projectName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/vps/v1/virtual-machines/{virtualMachineId}/docker/{projectName}/start",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "StartVPSProjectV1Request" });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          virtualMachineId: S.String.pipe(T.Label()),
+          projectName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "StopManagedAppApplicationV1Request" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          virtualMachineId: S.Number.pipe(T.Label()),
+          projectName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/vps/v1/virtual-machines/{virtualMachineId}/docker/{projectName}/stop",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "StopVPSProjectV1Request" });
+  }
+}
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3123,7 +3304,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "SyncManagedAppFirewallsV1Request" });
   }
 }
-function __c56(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3140,7 +3321,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "UpdateManagedAppApplicationV1Request" });
   }
 }
-function __c57(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3157,7 +3338,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "UpdateVPSProjectV1Request" });
   }
 }
-function __c58(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3178,18 +3359,18 @@ function __c58(j: number): any {
           status: S.optional(S.String),
           state: S.optional(S.String),
           path: S.optional(S.String),
-          containers: S.optional(__S(164, __c20, 4)),
+          containers: S.optional(__S(172, __c21, 4)),
         }),
       ).annotate({ identifier: "VPSV1DockerManagerProjectResource" });
     case 2:
-      return S.Array(__S(465, __c58, 1));
+      return S.Array(__S(497, __c62, 1));
     case 3:
-      return S.suspend(() => __S(466, __c58, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(498, __c62, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "VPSGetProjectListV1Response",
       });
   }
 }
-function __c59(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3208,7 +3389,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "CreateVPSNewProjectV1Request" });
   }
 }
-function __c60(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3222,7 +3403,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "VPSV1ActionActionResource" });
   }
 }
-function __c61(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3239,7 +3420,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "DeactivateManagedAppFirewallOnVirtualMachineV1Request" });
   }
 }
-function __c62(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3256,7 +3437,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "DeleteManagedAppApplicationV1Request" });
   }
 }
-function __c63(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
