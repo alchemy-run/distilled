@@ -226,6 +226,8 @@ describe("server-streaming operations", () => {
 
   test("become data operations that keep .stream", () => {
     expect(code).toContain(`API.opStreaming((i: any): any => i === API.D ? ['`);
+    // The call of a server-streaming operation returns its stream.
+    expect(code).toContain(`API.callStreaming(getThing, i)`);
     const { getThing, listThings } = run(code);
     expect(typeof getThing.stream).toBe("function");
     expect(typeof listThings.pages).toBe("function");

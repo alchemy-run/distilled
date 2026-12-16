@@ -7,7 +7,6 @@ import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import { agentInstance, fromApiKey } from "../src/credentials.ts";
-import * as Retry from "../src/retry.ts";
 import { createResponse, streamResponse } from "../src/services/agent.ts";
 
 const RESPONSE_ID = "0123456789abcdef0123456789abcdef";
@@ -80,19 +79,17 @@ describe("SSE framing", () => {
     expect(sent[0]?.url).toBe(`https://ab12cd34ef.agent37.app/v1/responses/${RESPONSE_ID}/stream`);
   });
 
-  test("collects the whole stream on a plain call", async () => {
-    const output = await Effect.runPromise(
-      streamResponse({ id: RESPONSE_ID }).pipe(
-        Retry.none,
+  test("a plain call returns the same stream", async () => {
+    const frames = await Effect.runPromise(
+      Stream.runCollect(streamResponse({ id: RESPONSE_ID })).pipe(
         Effect.provide(respondWith([], sseBody, "text/event-stream")),
       ),
     );
-    expect(output.items.map((frame) => frame.event)).toEqual([
+    expect(frames.map((frame) => frame.event)).toEqual([
       "response.created",
       "response.output_text.delta",
       "response.output_text.delta",
       "response.completed",
-      "response.output_text.delta",
     ]);
   });
 

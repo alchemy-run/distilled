@@ -23,8 +23,10 @@ export const ADDITIONAL_PROPERTIES_TRAIT = "com.distilled.openapi#additionalProp
 export const DEFAULT_TRAIT = "smithy.api#default";
 
 /**
- * A server-streaming gRPC operation, whose output collects the stream as
- * `{ items }`; generated as `API.makeStreaming` (see the proto converter).
+ * A server-streaming operation (gRPC server streaming, or a REST body
+ * framed as NDJSON or SSE), whose output is `{ items }` with one message
+ * per item; generated as `API.makeStreaming`, whose call returns the stream
+ * (see the proto converter).
  */
 export const SERVER_STREAMING_TRAIT = "com.distilled.grpc#serverStreaming";
 
@@ -34,7 +36,8 @@ export const SERVER_STREAMING_TRAIT = "com.distilled.grpc#serverStreaming";
  * `{ "input": { "<member>": <value>, … }, "items": "<frame shape id>" }`.
  * The plain call keeps the operation's output; `.stream()` sets `input`
  * over the caller's and emits each frame as `items`. Generated as
- * `API.makeStreaming` with `streamInput` and `items` in its config.
+ * `API.makeStreaming` with `streamInput` and `items` in its config, typed
+ * `API.StreamableOperationMethod`.
  */
 export const STREAM_WHEN_TRAIT = "com.distilled.openapi#streamWhen";
 

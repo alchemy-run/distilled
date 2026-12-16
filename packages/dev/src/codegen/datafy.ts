@@ -850,7 +850,7 @@ export const datafyOperations = (
     edits.push([
       o.init.start,
       o.init.end,
-      `${marked ? "" : "/*@__PURE__*/ "}${fn}((i${any})${any} => i === API.D ? ${literal(opHolders[i]!)} : API.call(${o.name}, i))`,
+      `${marked ? "" : "/*@__PURE__*/ "}${fn}((i${any})${any} => i === API.D ? ${literal(opHolders[i]!)} : API.${o.streaming ? "callStreaming" : "call"}(${o.name}, i))`,
     ]);
   });
   // Module-level code that names a schema at import (error classes).

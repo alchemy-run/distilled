@@ -183,7 +183,8 @@ export interface ProtoConvertOptions {
   readonly skipStreaming?: boolean;
   /**
    * Keep server-streaming RPCs (a unary request, a stream of responses) as
-   * operations whose output collects the stream: `{ items: [response, ...] }`.
+   * streaming operations: output `{ items: [response, ...] }`, one item per
+   * message, and a call that returns the stream.
    * Client- and bidi-streaming RPCs are still skipped. Pairs with a protocol
    * that reads every frame (`@distilled.cloud/core/protocol-grpc`).
    */

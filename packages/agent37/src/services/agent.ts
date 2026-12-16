@@ -474,7 +474,7 @@ export const createDirectory: API.OperationMethod<
 
 export type CreateResponseError = Agent37AgentOpError;
 /** Send a message Run a turn through an agent template, stream or return its result, and continue the conversation. */
-export const createResponse: API.StreamingOperationMethod<
+export const createResponse: API.StreamableOperationMethod<
   CreateResponseRequest,
   AgentResponse,
   CreateResponseError,

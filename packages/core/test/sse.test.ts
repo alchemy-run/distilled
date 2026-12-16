@@ -1,0 +1,163 @@
+import * as Context from "effect/Context";
+import * as Effect from "effect/Effect";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
+import * as Layer from "effect/Layer";
+import * as Schema from "effect/Schema";
+import * as Stream from "effect/Stream";
+import { describe, expect, test } from "vitest";
+import * as API from "../src/api.ts";
+import { API_ERRORS } from "../src/errors.ts";
+import { restProtocol, type RestErrorInfo, type RestParseErrorInfo } from "../src/protocol-rest.ts";
+import * as S from "../src/schema.ts";
+import * as Sse from "../src/sse.ts";
+import * as T from "../src/trait.ts";
+
+class Creds extends Context.Service<Creds, { readonly host: string }>()("SseTest/Creds") {}
+
+class TestUnknownError extends Schema.TaggedError<TestUnknownError>()("TestUnknownError", {
+  info: Schema.Unknown,
+}) {}
+
+class TestParseError extends Schema.TaggedError<TestParseError>()("TestParseError", {
+  info: Schema.Unknown,
+}) {}
+
+const Protocol = restProtocol({
+  credentials: Effect.gen(function* () {
+    return yield* Creds;
+  }),
+  baseUrl: (creds: { readonly host: string }) => `https://${creds.host}`,
+  headers: () => ({}),
+  unknownError: (info: RestErrorInfo) => new TestUnknownError({ info }),
+  parseError: (info: RestParseErrorInfo) => new TestParseError({ info }),
+});
+
+const Frame = S.Struct({ type: S.String, n: S.optional(S.Number) });
+
+const events = (framing: unknown) =>
+  API.makeStreaming(() => ({
+    input: S.Struct({}).pipe(T.Http({ method: "GET", uri: "/events" })),
+    output: S.Struct({ items: S.Array(Frame) }),
+    errors: [],
+    serviceErrors: API_ERRORS,
+    protocol: Protocol,
+    framing,
+  }));
+
+const respond = (body: string, status = 200, contentType = "text/event-stream") =>
+  Layer.mergeAll(
+    Layer.succeed(
+      HttpClient.HttpClient,
+      HttpClient.make((request) =>
+        Effect.succeed(
+          HttpClientResponse.fromWeb(
+            request,
+            new Response(body, { status, headers: { "content-type": contentType } }),
+          ),
+        ),
+      ),
+    ),
+    Layer.succeed(Creds, { host: "api.test" }),
+  );
+
+const run = <A, E>(effect: Effect.Effect<A, E, any>, layer: Layer.Layer<any>) =>
+  Effect.runPromise(
+    Effect.result(effect.pipe(Effect.provide(layer))) as Effect.Effect<any, never, never>,
+  );
+
+const body = (...lines: string[]) => lines.join("\n") + "\n";
+
+describe("SSE framing", () => {
+  test("the call is the stream: one decoded frame per event", async () => {
+    const result = await run(
+      Stream.runCollect(events(Sse.sse)({})),
+      respond(
+        body(
+          "retry: 3000",
+          ": keep-alive",
+          "",
+          'data: {"type":"a","n":1}',
+          "",
+          "event: delta",
+          'data: {"type":"b",',
+          'data: "n":2}',
+          "",
+        ),
+      ),
+    );
+    expect(result.success).toEqual([
+      { type: "a", n: 1 },
+      { type: "b", n: 2 },
+    ]);
+  });
+
+  test("`yield* operation` returns a call that is the stream", async () => {
+    const op = events(Sse.sse);
+    const result = await run(
+      Effect.gen(function* () {
+        const call = yield* op;
+        return yield* Stream.runCollect(call({}));
+      }),
+      respond(body('data: {"type":"a"}', "")),
+    );
+    expect(result.success).toEqual([{ type: "a" }]);
+  });
+
+  test("ignore drops events and done ends the stream", async () => {
+    const result = await run(
+      Stream.runCollect(events(Sse.make({ ignore: ["ping"], done: "[DONE]" }))({})),
+      respond(
+        body(
+          "event: ping",
+          "data: {}",
+          "",
+          'data: {"type":"a"}',
+          "",
+          "data: [DONE]",
+          "",
+          'data: {"type":"after"}',
+          "",
+        ),
+      ),
+    );
+    expect(result.success).toEqual([{ type: "a" }]);
+  });
+
+  test("an error event fails the stream with the unknown error", async () => {
+    const result = await run(
+      Stream.runCollect(events(Sse.make({ error: ["failure"] }))({})),
+      respond(
+        body(
+          'data: {"type":"a"}',
+          "",
+          "event: failure",
+          'data: {"code":"overloaded","message":"try later"}',
+          "",
+        ),
+      ),
+    );
+    expect(result.failure._tag).toBe("TestUnknownError");
+    expect(result.failure.info).toMatchObject({
+      status: 200,
+      code: "overloaded",
+      message: "try later",
+    });
+  });
+
+  test("data that is not JSON fails with the parse error", async () => {
+    const result = await run(
+      Stream.runCollect(events(Sse.sse)({})),
+      respond(body("data: not json", "")),
+    );
+    expect(result.failure._tag).toBe("TestParseError");
+  });
+
+  test("a failed status fails before any event, as a plain call does", async () => {
+    const result = await run(
+      Stream.runCollect(events(Sse.sse)({})),
+      respond('{"message":"nope"}', 404, "application/json"),
+    );
+    expect(result.failure._tag).toBe("NotFound");
+  });
+});
