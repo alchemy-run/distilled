@@ -301,12 +301,12 @@ export interface Sort {
   Order?: string | undefined;
 }
 export interface RulePayloadItem {
-  FieldKey?: string | null | undefined;
-  Option?: string | null | undefined;
-  Value?: StringList | null | undefined;
-  Groups?: RulePayloadItemList | null | undefined;
-  RelateOption?: string | null | undefined;
-  ValueType?: string | null | undefined;
+  FieldKey?: string | undefined;
+  Option?: string | undefined;
+  Value?: StringList | undefined;
+  Groups?: RulePayloadItemList | undefined;
+  RelateOption?: string | undefined;
+  ValueType?: string | undefined;
 }
 export type RulePayloadItemList = Array<RulePayloadItem>;
 export interface RulePayload {
@@ -2842,12 +2842,12 @@ function __c11(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          FieldKey: S.optional(S.NullOr(S.String)),
-          Option: S.optional(S.NullOr(S.String)),
-          Value: S.optional(S.NullOr(__S(512, __c32, 0))),
-          Groups: S.optional(S.NullOr(S.suspend(() => __S(182, __c11, 6)))),
-          RelateOption: S.optional(S.NullOr(S.String)),
-          ValueType: S.optional(S.NullOr(S.String)),
+          FieldKey: S.optional(S.String),
+          Option: S.optional(S.String),
+          Value: S.optional(__S(512, __c32, 0)),
+          Groups: S.optional(S.suspend(() => __S(182, __c11, 6))),
+          RelateOption: S.optional(S.String),
+          ValueType: S.optional(S.String),
         }),
       ).annotate({ identifier: "RulePayloadItem" });
     case 6:

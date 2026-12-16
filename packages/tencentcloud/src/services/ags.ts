@@ -470,6 +470,19 @@ export interface SecurityContext {
   Privileged?: boolean | undefined;
   Capabilities?: Capabilities | undefined;
 }
+export interface LivenessProbeConfiguration {
+  HttpGet: HttpGetAction;
+  InitialDelaySeconds?: number | undefined;
+  TimeoutSeconds?: number | undefined;
+  PeriodSeconds?: number | undefined;
+  SuccessThreshold?: number | undefined;
+  FailureThreshold?: number | undefined;
+}
+export interface RestartConfiguration {
+  MaxRestarts?: number | undefined;
+  StableDurationSeconds?: number | undefined;
+  MaxIntervalSeconds?: number | undefined;
+}
 export interface CustomConfiguration {
   Image?: string | undefined;
   ImageRegistryType?: string | undefined;
@@ -481,6 +494,9 @@ export interface CustomConfiguration {
   Probe?: ProbeConfiguration | undefined;
   DNSConfig?: DNSConfig | undefined;
   SecurityContext?: SecurityContext | undefined;
+  LivenessProbe?: LivenessProbeConfiguration | undefined;
+  RestartPolicy?: string | undefined;
+  RestartConfig?: RestartConfiguration | undefined;
 }
 export interface Resolution {
   Width?: number | undefined;
@@ -1188,6 +1204,9 @@ export interface CustomConfigurationDetail {
   Probe?: ProbeConfiguration | undefined;
   DNSConfig?: DNSConfig | undefined;
   SecurityContext?: SecurityContext | undefined;
+  LivenessProbe?: LivenessProbeConfiguration | undefined;
+  RestartPolicy?: string | undefined;
+  RestartConfig?: RestartConfiguration | undefined;
 }
 export interface SandboxInstance {
   InstanceId?: string | undefined;
@@ -3172,7 +3191,7 @@ function __c7(j: number): any {
           RoleArn: S.optional(S.String),
           StorageMounts: S.optional(__S(168, __c10, 8)),
           CustomConfiguration: S.optional(__S(192, __c12, 0)),
-          ComputerConfiguration: S.optional(__S(156, __c9, 12)),
+          ComputerConfiguration: S.optional(__S(158, __c9, 14)),
           LogConfiguration: S.optional(__S(180, __c11, 4)),
           Persistent: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -3265,11 +3284,30 @@ function __c9(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          HttpGet: __S(147, __c9, 3),
+          InitialDelaySeconds: S.optional(S.Number),
+          TimeoutSeconds: S.optional(S.Number),
+          PeriodSeconds: S.optional(S.Number),
+          SuccessThreshold: S.optional(S.Number),
+          FailureThreshold: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "LivenessProbeConfiguration" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          MaxRestarts: S.optional(S.Number),
+          StableDurationSeconds: S.optional(S.Number),
+          MaxIntervalSeconds: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RestartConfiguration" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
           Width: S.optional(S.Number),
           Height: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Resolution" });
-    case 9:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           Type: S.optional(S.String),
@@ -3277,25 +3315,25 @@ function __c9(j: number): any {
           TimeoutSeconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "InitScript" });
-    case 10:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           ImageId: S.optional(S.String),
-          Resolution: S.optional(__S(152, __c9, 8)),
-          InitScript: S.optional(__S(153, __c9, 9)),
+          Resolution: S.optional(__S(154, __c9, 10)),
+          InitScript: S.optional(__S(155, __c9, 11)),
         }),
       ).annotate({ identifier: "WAAConfiguration" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           Version: S.optional(S.String),
         }),
       ).annotate({ identifier: "OSWorldConfiguration" });
-    case 12:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          WAAConfiguration: S.optional(__S(154, __c9, 10)),
-          OSWorldConfiguration: S.optional(__S(155, __c9, 11)),
+          WAAConfiguration: S.optional(__S(156, __c9, 12)),
+          OSWorldConfiguration: S.optional(__S(157, __c9, 13)),
         }),
       ).annotate({ identifier: "ComputerConfiguration" });
   }
@@ -3424,6 +3462,9 @@ function __c12(j: number): any {
           Probe: S.optional(__S(148, __c9, 4)),
           DNSConfig: S.optional(__S(149, __c9, 5)),
           SecurityContext: S.optional(__S(151, __c9, 7)),
+          LivenessProbe: S.optional(__S(152, __c9, 8)),
+          RestartPolicy: S.optional(S.String),
+          RestartConfig: S.optional(__S(153, __c9, 9)),
         }),
       ).annotate({ identifier: "CustomConfiguration" });
   }
@@ -4708,6 +4749,9 @@ function __c67(j: number): any {
           Probe: S.optional(__S(148, __c9, 4)),
           DNSConfig: S.optional(__S(149, __c9, 5)),
           SecurityContext: S.optional(__S(151, __c9, 7)),
+          LivenessProbe: S.optional(__S(152, __c9, 8)),
+          RestartPolicy: S.optional(S.String),
+          RestartConfig: S.optional(__S(153, __c9, 9)),
         }),
       ).annotate({ identifier: "CustomConfigurationDetail" });
   }
@@ -4740,7 +4784,7 @@ function __c68(j: number): any {
           UpdateTime: S.optional(S.String),
           MountOptions: S.optional(__S(1089, __c68, 1)),
           CustomConfiguration: S.optional(__S(1072, __c67, 0)),
-          ComputerConfiguration: S.optional(__S(156, __c9, 12)),
+          ComputerConfiguration: S.optional(__S(158, __c9, 14)),
           NetworkMode: S.optional(S.String),
           Metadata: S.optional(__S(129, __c8, 1)),
           AuthMode: S.optional(S.String),
@@ -4854,7 +4898,7 @@ function __c72(j: number): any {
           StorageMounts: S.optional(__S(168, __c10, 8)),
           CustomConfiguration: S.optional(__S(1072, __c67, 0)),
           LogConfiguration: S.optional(__S(180, __c11, 4)),
-          ComputerConfiguration: S.optional(__S(156, __c9, 12)),
+          ComputerConfiguration: S.optional(__S(158, __c9, 14)),
           StatusReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "SandboxTool" });
@@ -5324,7 +5368,7 @@ function __c94(j: number): any {
           Metadata: S.optional(__S(129, __c8, 1)),
           StorageMounts: S.optional(__S(168, __c10, 8)),
           StartMode: S.optional(S.String),
-          ComputerConfiguration: S.optional(__S(156, __c9, 12)),
+          ComputerConfiguration: S.optional(__S(158, __c9, 14)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ags", version: "2025-09-20", action: "StartSandboxInstance" }),
@@ -5533,7 +5577,7 @@ function __c104(j: number): any {
           NetworkConfiguration: S.optional(__S(177, __c11, 1)),
           Tags: S.optional(__S(1328, __c83, 0)),
           CustomConfiguration: S.optional(__S(192, __c12, 0)),
-          ComputerConfiguration: S.optional(__S(156, __c9, 12)),
+          ComputerConfiguration: S.optional(__S(158, __c9, 14)),
           StorageMounts: S.optional(__S(168, __c10, 8)),
           LogConfiguration: S.optional(__S(180, __c11, 4)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
