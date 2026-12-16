@@ -175,7 +175,12 @@ export interface CreateAllMembersResponse {
   visibleHistoryStartDateTime?: string | null | undefined;
 }
 export type ChannelLayoutType = "post" | "chat" | "unknownFutureValue";
-export type ChannelMembershipType = "standard" | "private" | "unknownFutureValue" | "shared";
+export type ChannelMembershipType =
+  | "standard"
+  | "private"
+  | "unknownFutureValue"
+  | "shared"
+  | "unTyped";
 export type MigrationMode = "inProgress" | "completed" | "unknownFutureValue";
 export interface ChannelSummary {
   /** Count of guests in a channel. */

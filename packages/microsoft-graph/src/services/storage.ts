@@ -10922,7 +10922,7 @@ export const updateContainers: API.OperationMethod<
 }));
 
 export type UpdateContainerTypeRegistrationsError = MicrosoftGraphOpError;
-/** Create fileStorageContainerTypeRegistration Create or replace a fileStorageContainerTypeRegistration object. This method registers a fileStorageContainerType in the tenant. For standard containers, billing must be valid for the registration to complete successfully. Settings can't be modified during registration. */
+/** Create fileStorageContainerTypeRegistration Create or replace a fileStorageContainerTypeRegistration object. This method registers a fileStorageContainerType in the tenant. For container type registration and application permission grant limits, see SharePoint Embedded limits. For standard containers, billing must be valid for the registration to complete successfully. Settings can't be modified during registration. */
 export const updateContainerTypeRegistrations: API.OperationMethod<
   UpdateContainerTypeRegistrationsRequest,
   UpdateContainerTypeRegistrationsResponse,
