@@ -10455,6 +10455,12 @@ export interface HostingV1PocketBaseSuperuserResource {
   /** The new password of that superuser, generated when the request had none. Hostinger does not store it and will not show it again, so save it right away. */
   superuser_password: Redacted.Redacted<string>;
 }
+export interface SetMailUpOrderDomainV1Request {
+  /** Order resource ID */
+  orderId: string;
+  /** Domain to attach to the order. Mailboxes of the order get addresses on this domain. */
+  domain: string;
+}
 export interface SetVPSHostnameV1Request {
   /** Virtual Machine ID */
   virtualMachineId: number;
@@ -10494,7 +10500,7 @@ export interface StartDomainDomainTransferV1Request {
 }
 /** Node.js version */
 export type StartHostingNodeJsBuildV1RequestNodeVersion = 18 | 20 | 22 | 24;
-/** Node.js application type */
+/** Node.js application type. Leave it out or send null for a static site: dependencies are installed, the build script runs if one is sent and the output directory is published as static files. A server application needs its type, otherwise it is not set up to run and is not restarted after the deployment; use `other` with `entry_file` when its framework is not listed. */
 export type StartHostingNodeJsBuildV1RequestAppType =
   | "create-react-app"
   | "gatsby"
@@ -10543,14 +10549,14 @@ export interface StartHostingNodeJsBuildV1Request {
   domain: string;
   /** Node.js version */
   node_version: StartHostingNodeJsBuildV1RequestNodeVersion | (number & {});
-  /** Node.js application type */
-  app_type: StartHostingNodeJsBuildV1RequestAppType | (string & {}) | null;
-  /** Application root directory (where package.json is located) relative to public_html */
-  root_directory: string | null;
-  /** Build output directory relative to the root directory */
-  output_directory: string | null;
-  /** Build script that will be ran to build the application */
-  build_script: string | null;
+  /** Node.js application type. Leave it out or send null for a static site: dependencies are installed, the build script runs if one is sent and the output directory is published as static files. A server application needs its type, otherwise it is not set up to run and is not restarted after the deployment; use `other` with `entry_file` when its framework is not listed. */
+  app_type?: StartHostingNodeJsBuildV1RequestAppType | (string & {}) | null | undefined;
+  /** Application root directory (where package.json is located), relative to the top level of the archive or repository. Leave it out or send null when package.json is at the top level. */
+  root_directory?: string | null | undefined;
+  /** Build output directory relative to the root directory. When it is left out and `build_script` is sent, the framework's usual directory is used: `.next` for Next.js, `.output` for Nuxt and Nitro, `dist` for NestJS, Astro, Vite, Vue, Svelte and Parcel, `build` for SvelteKit, React Router, React and Create React App, `public` for Gatsby. With an `entry_file`, only Next.js, Nuxt, Nitro, NestJS, Astro, SvelteKit and React Router get it, and only when `entry_file` is not already inside it. Send it for Angular and whenever the build writes somewhere else: otherwise the root directory itself is published, so a static site serves its source files and a server application can fail or stop responding. Leave it out or send null when there is no build step: a build with no `build_script` fails if it is sent. */
+  output_directory?: string | null | undefined;
+  /** Name of the package.json script that builds the application. Leave it out or send null when the application has no build step: dependencies are installed and no script is run. */
+  build_script?: string | null | undefined;
   /** The main entry point file for the application. It can be JavaScript (`.js`, `.mjs`, `.cjs`) or TypeScript (`.ts`, `.mts`, `.tsx`). A TypeScript entry file needs the `bun` runtime, because Node.js can't reliably run TypeScript. */
   entry_file?: string | null | undefined;
   /** Package manager */
@@ -11764,6 +11770,30 @@ export interface HostingV1DomainsDomainAccessResource {
   /** TXT record for verification */
   txt_to_verify?: string | undefined;
 }
+export interface VerifyMailMailDomainOwnershipV1Request {
+  /** Domain to verify ownership of. A subdomain is resolved to its registrable domain. */
+  domain: string;
+}
+export interface MailV1DomainsDomainOwnershipTxtRecordResource {
+  /** Record name (host) */
+  name?: string | undefined;
+  /** Record value */
+  value?: string | undefined;
+  /** Record TTL in seconds */
+  ttl?: number | undefined;
+}
+/** Nameservers that prove ownership when the domain is pointed to them, as an alternative to the TXT record. Empty when the domain is verified. */
+export type MailV1DomainsDomainOwnershipResourceNameserversList = Array<string>;
+export interface MailV1DomainsDomainOwnershipResource {
+  /** Registrable domain the ownership check applies to. DNS records must be added to this domain. */
+  domain?: string | undefined;
+  /** Whether the domain is in your account or its ownership has been proven */
+  is_verified?: boolean | undefined;
+  /** TXT record that proves ownership once added to the domain. Null when the domain is verified. */
+  txt_record?: MailV1DomainsDomainOwnershipTxtRecordResource | null | undefined;
+  /** Nameservers that prove ownership when the domain is pointed to them, as an alternative to the TXT record. Empty when the domain is verified. */
+  nameservers?: MailV1DomainsDomainOwnershipResourceNameserversList | undefined;
+}
 export interface VPSCreatePostInstallScriptV1Request {
   /** Name of the script */
   name: string;
@@ -11978,8 +12008,8 @@ export const activateHostingWordPressThemeV1: API.OperationMethod<
   ActivateHostingWordPressThemeV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18368, __c574, 0) as any as S.Schema<ActivateHostingWordPressThemeV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(18432, __c576, 0) as any as S.Schema<ActivateHostingWordPressThemeV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -11996,8 +12026,8 @@ export const activateVPSFirewallV1: API.OperationMethod<
   ActivateVPSFirewallV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18912, __c591, 0) as any as S.Schema<ActivateVPSFirewallV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(18976, __c593, 0) as any as S.Schema<ActivateVPSFirewallV1Request>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12014,8 +12044,8 @@ export const addDNSDNSRecordV1: API.OperationMethod<
   AddDNSDNSRecordV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19488, __c609, 0) as any as S.Schema<AddDNSDNSRecordV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(19552, __c611, 0) as any as S.Schema<AddDNSDNSRecordV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12032,8 +12062,8 @@ export const addDomainDomainsToFolderV1: API.OperationMethod<
   AddDomainDomainsToFolderV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20224, __c632, 0) as any as S.Schema<AddDomainDomainsToFolderV1Request>,
-  output: __S(20288, __c634, 0) as any as S.Schema<DomainsV1FolderFolderResource>,
+  input: __S(20288, __c634, 0) as any as S.Schema<AddDomainDomainsToFolderV1Request>,
+  output: __S(20352, __c636, 0) as any as S.Schema<DomainsV1FolderFolderResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12051,7 +12081,7 @@ export const addReachFormSubmitterTagsV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<AddReachFormSubmitterTagsV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12087,7 +12117,7 @@ export const agencyHostingBuildWebsiteNodeJSAssetsV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(832, __c26, 0) as any as S.Schema<AgencyHostingBuildWebsiteNodeJSAssetsV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12105,7 +12135,7 @@ export const agencyHostingChangeWebsiteDomainV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1184, __c37, 0) as any as S.Schema<AgencyHostingChangeWebsiteDomainV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12123,7 +12153,7 @@ export const agencyHostingChangeWordPressVersionV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1536, __c48, 0) as any as S.Schema<AgencyHostingChangeWordPressVersionV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12159,7 +12189,7 @@ export const agencyHostingImportWebsiteFromArchiveV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2304, __c72, 0) as any as S.Schema<AgencyHostingImportWebsiteFromArchiveV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12177,7 +12207,7 @@ export const agencyHostingLinkDomainToWebsiteV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2752, __c86, 0) as any as S.Schema<AgencyHostingLinkDomainToWebsiteV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12195,7 +12225,7 @@ export const agencyHostingReinstallWebsiteSSLV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3104, __c97, 0) as any as S.Schema<AgencyHostingReinstallWebsiteSSLV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12231,7 +12261,7 @@ export const assignReachContactsToATagV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4032, __c126, 0) as any as S.Schema<AssignReachContactsToATagV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12361,7 +12391,7 @@ export const cancelDomainPendingIRTPVerificationV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7360, __c230, 0) as any as S.Schema<CancelDomainPendingIRTPVerificationV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12533,7 +12563,7 @@ export const clearAgencyHostingWebsiteCacheV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11008, __c344, 0) as any as S.Schema<ClearAgencyHostingWebsiteCacheV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12551,7 +12581,7 @@ export const clearHostingNodeJsRuntimeLogsV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11392, __c356, 0) as any as S.Schema<ClearHostingNodeJsRuntimeLogsV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12569,7 +12599,7 @@ export const clearHostingWebsiteCacheV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11776, __c368, 0) as any as S.Schema<ClearHostingWebsiteCacheV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12605,7 +12635,7 @@ export const completeDomainDomainSetupV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12672, __c396, 0) as any as S.Schema<CompleteDomainDomainSetupV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12626,7 +12656,7 @@ export const connectReachAIWebsiteBuilderSiteV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13024, __c407, 0) as any as S.Schema<ConnectReachAIWebsiteBuilderSiteV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12662,7 +12692,7 @@ export const connectReachSendingDomainV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13728, __c429, 0) as any as S.Schema<ConnectReachSendingDomainV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12796,7 +12826,7 @@ export const createDomainDomainFolderV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16480, __c515, 0) as any as S.Schema<CreateDomainDomainFolderV1Request>,
-  output: __S(20288, __c634, 0) as any as S.Schema<DomainsV1FolderFolderResource>,
+  output: __S(20352, __c636, 0) as any as S.Schema<DomainsV1FolderFolderResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12831,8 +12861,8 @@ export const createDomainWHOISProfileV1: API.OperationMethod<
   CreateDomainWHOISProfileV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17248, __c539, 0) as any as S.Schema<CreateDomainWHOISProfileV1Request>,
-  output: __S(17280, __c540, 0) as any as S.Schema<DomainsV1WHOISProfileResource>,
+  input: __S(17216, __c538, 0) as any as S.Schema<CreateDomainWHOISProfileV1Request>,
+  output: __S(17248, __c539, 0) as any as S.Schema<DomainsV1WHOISProfileResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12849,8 +12879,8 @@ export const createEcommerceADiscountV1: API.OperationMethod<
   CreateEcommerceADiscountV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17600, __c550, 0) as any as S.Schema<CreateEcommerceADiscountV1Request>,
-  output: __S(17601, __c550, 1) as any as S.Schema<EcommerceV1DiscountDiscountResponseResource>,
+  input: __S(17664, __c552, 0) as any as S.Schema<CreateEcommerceADiscountV1Request>,
+  output: __S(17665, __c552, 1) as any as S.Schema<EcommerceV1DiscountDiscountResponseResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12871,8 +12901,8 @@ export const createEcommerceAnEcommerceWebhookV1: API.OperationMethod<
   CreateEcommerceAnEcommerceWebhookV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17664, __c552, 0) as any as S.Schema<CreateEcommerceAnEcommerceWebhookV1Request>,
-  output: __S(17728, __c554, 0) as any as S.Schema<CreateEcommerceAnEcommerceWebhookV1Response>,
+  input: __S(17728, __c554, 0) as any as S.Schema<CreateEcommerceAnEcommerceWebhookV1Request>,
+  output: __S(17792, __c556, 0) as any as S.Schema<CreateEcommerceAnEcommerceWebhookV1Response>,
   errors: [BadRequest, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12889,8 +12919,8 @@ export const createEcommerceAProductVariantV1: API.OperationMethod<
   CreateEcommerceAProductVariantV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17792, __c556, 0) as any as S.Schema<CreateEcommerceAProductVariantV1Request>,
-  output: __S(17793, __c556, 1) as any as S.Schema<EcommerceV1VariantVariantResponseResource>,
+  input: __S(17856, __c558, 0) as any as S.Schema<CreateEcommerceAProductVariantV1Request>,
+  output: __S(17857, __c558, 1) as any as S.Schema<EcommerceV1VariantVariantResponseResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12907,10 +12937,10 @@ export const createEcommerceASalesChannelV1: API.OperationMethod<
   CreateEcommerceASalesChannelV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17920, __c560, 0) as any as S.Schema<CreateEcommerceASalesChannelV1Request>,
+  input: __S(17984, __c562, 0) as any as S.Schema<CreateEcommerceASalesChannelV1Request>,
   output: __S(
-    17984,
-    __c562,
+    18048,
+    __c564,
     0,
   ) as any as S.Schema<EcommerceV1SalesChannelSalesChannelCreationResource>,
   errors: [UnprocessableEntity],
@@ -12934,8 +12964,8 @@ export const createEcommerceAShippingRateV1: API.OperationMethod<
   CreateEcommerceAShippingRateV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18016, __c563, 0) as any as S.Schema<CreateEcommerceAShippingRateV1Request>,
-  output: __S(18048, __c564, 0) as any as S.Schema<EcommerceV1ShippingRateRateCreationResource>,
+  input: __S(18080, __c565, 0) as any as S.Schema<CreateEcommerceAShippingRateV1Request>,
+  output: __S(18112, __c566, 0) as any as S.Schema<EcommerceV1ShippingRateRateCreationResource>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12956,8 +12986,8 @@ export const createEcommerceAShippingZoneV1: API.OperationMethod<
   CreateEcommerceAShippingZoneV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18112, __c566, 0) as any as S.Schema<CreateEcommerceAShippingZoneV1Request>,
-  output: __S(18178, __c568, 2) as any as S.Schema<EcommerceV1ShippingZoneZoneCreationResource>,
+  input: __S(18176, __c568, 0) as any as S.Schema<CreateEcommerceAShippingZoneV1Request>,
+  output: __S(18242, __c570, 2) as any as S.Schema<EcommerceV1ShippingZoneZoneCreationResource>,
   errors: [BadRequest, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12974,8 +13004,8 @@ export const createEcommerceATaxRegionV1: API.OperationMethod<
   CreateEcommerceATaxRegionV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18240, __c570, 0) as any as S.Schema<CreateEcommerceATaxRegionV1Request>,
-  output: __S(18304, __c572, 0) as any as S.Schema<EcommerceV1TaxTaxRegionCreationResource>,
+  input: __S(18304, __c572, 0) as any as S.Schema<CreateEcommerceATaxRegionV1Request>,
+  output: __S(18368, __c574, 0) as any as S.Schema<EcommerceV1TaxTaxRegionCreationResource>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -12992,8 +13022,8 @@ export const createEcommerceDigitalProductV1: API.OperationMethod<
   CreateEcommerceDigitalProductV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18432, __c576, 0) as any as S.Schema<CreateEcommerceDigitalProductV1Request>,
-  output: __S(18465, __c577, 1) as any as S.Schema<EcommerceV1ProductProductCreationResource>,
+  input: __S(18496, __c578, 0) as any as S.Schema<CreateEcommerceDigitalProductV1Request>,
+  output: __S(18529, __c579, 1) as any as S.Schema<EcommerceV1ProductProductCreationResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13010,10 +13040,10 @@ export const createEcommerceOrderDownloadsLinkV1: API.OperationMethod<
   CreateEcommerceOrderDownloadsLinkV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18496, __c578, 0) as any as S.Schema<CreateEcommerceOrderDownloadsLinkV1Request>,
+  input: __S(18560, __c580, 0) as any as S.Schema<CreateEcommerceOrderDownloadsLinkV1Request>,
   output: __S(
-    18498,
-    __c578,
+    18562,
+    __c580,
     2,
   ) as any as S.Schema<EcommerceV1OrderOrderDownloadsLinkResponseResource>,
   errors: [NotFound, Conflict],
@@ -13032,8 +13062,8 @@ export const createEcommercePhysicalProductV1: API.OperationMethod<
   CreateEcommercePhysicalProductV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18528, __c579, 0) as any as S.Schema<CreateEcommercePhysicalProductV1Request>,
-  output: __S(18465, __c577, 1) as any as S.Schema<EcommerceV1ProductProductCreationResource>,
+  input: __S(18592, __c581, 0) as any as S.Schema<CreateEcommercePhysicalProductV1Request>,
+  output: __S(18529, __c579, 1) as any as S.Schema<EcommerceV1ProductProductCreationResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13050,8 +13080,8 @@ export const createEcommerceStoreV1: API.OperationMethod<
   CreateEcommerceStoreV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18593, __c581, 1) as any as S.Schema<CreateEcommerceStoreV1Request>,
-  output: __S(18596, __c581, 4) as any as S.Schema<EcommerceV1StoreStoreCreationResource>,
+  input: __S(18657, __c583, 1) as any as S.Schema<CreateEcommerceStoreV1Request>,
+  output: __S(18660, __c583, 4) as any as S.Schema<EcommerceV1StoreStoreCreationResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13068,8 +13098,8 @@ export const createGPUExposedServiceV1: API.OperationMethod<
   CreateGPUExposedServiceV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18624, __c582, 0) as any as S.Schema<CreateGPUExposedServiceV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(18688, __c584, 0) as any as S.Schema<CreateGPUExposedServiceV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13086,8 +13116,8 @@ export const createGPUInstanceV1: API.OperationMethod<
   CreateGPUInstanceV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18656, __c583, 0) as any as S.Schema<CreateGPUInstanceV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(18720, __c585, 0) as any as S.Schema<CreateGPUInstanceV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13104,7 +13134,7 @@ export const createHorizonWebsiteV1: API.OperationMethod<
   CreateHorizonWebsiteV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18688, __c584, 0) as any as S.Schema<CreateHorizonWebsiteV1Request>,
+  input: __S(18752, __c586, 0) as any as S.Schema<CreateHorizonWebsiteV1Request>,
   output: __S(12160, __c380, 0) as any as S.Schema<HorizonsV1WebsitesCreatedWebsiteResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -13126,8 +13156,8 @@ export const createHostingAccountBackupV1: API.OperationMethod<
   CreateHostingAccountBackupV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18752, __c586, 0) as any as S.Schema<CreateHostingAccountBackupV1Request>,
-  output: __S(18784, __c587, 0) as any as S.Schema<HostingV1BackupsBackupRequestResource>,
+  input: __S(18816, __c588, 0) as any as S.Schema<CreateHostingAccountBackupV1Request>,
+  output: __S(18848, __c589, 0) as any as S.Schema<HostingV1BackupsBackupRequestResource>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13144,8 +13174,8 @@ export const createHostingAccountCronJobV1: API.OperationMethod<
   CreateHostingAccountCronJobV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18816, __c588, 0) as any as S.Schema<CreateHostingAccountCronJobV1Request>,
-  output: __S(18848, __c589, 0) as any as S.Schema<HostingV1CronJobsCronJobResource>,
+  input: __S(18880, __c590, 0) as any as S.Schema<CreateHostingAccountCronJobV1Request>,
+  output: __S(18912, __c591, 0) as any as S.Schema<HostingV1CronJobsCronJobResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13162,8 +13192,8 @@ export const createHostingAccountDatabaseV1: API.OperationMethod<
   CreateHostingAccountDatabaseV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18880, __c590, 0) as any as S.Schema<CreateHostingAccountDatabaseV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(18944, __c592, 0) as any as S.Schema<CreateHostingAccountDatabaseV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13180,8 +13210,8 @@ export const createHostingDatabaseRemoteConnectionV1: API.OperationMethod<
   CreateHostingDatabaseRemoteConnectionV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18976, __c593, 0) as any as S.Schema<CreateHostingDatabaseRemoteConnectionV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(19040, __c595, 0) as any as S.Schema<CreateHostingDatabaseRemoteConnectionV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13198,8 +13228,8 @@ export const createHostingLoginLinksV1: API.OperationMethod<
   CreateHostingLoginLinksV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19008, __c594, 0) as any as S.Schema<CreateHostingLoginLinksV1Request>,
-  output: __S(19009, __c594, 1) as any as S.Schema<WordPressV1LoginLoginLinksResource>,
+  input: __S(19072, __c596, 0) as any as S.Schema<CreateHostingLoginLinksV1Request>,
+  output: __S(19073, __c596, 1) as any as S.Schema<WordPressV1LoginLoginLinksResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13219,8 +13249,8 @@ export const createHostingPocketBaseBackendV1: API.OperationMethod<
   CreateHostingPocketBaseBackendV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19040, __c595, 0) as any as S.Schema<CreateHostingPocketBaseBackendV1Request>,
-  output: __S(19041, __c595, 1) as any as S.Schema<HostingV1PocketBaseBackendCreatedResource>,
+  input: __S(19104, __c597, 0) as any as S.Schema<CreateHostingPocketBaseBackendV1Request>,
+  output: __S(19105, __c597, 1) as any as S.Schema<HostingV1PocketBaseBackendCreatedResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13237,8 +13267,8 @@ export const createHostingWebsiteParkedDomainV1: API.OperationMethod<
   CreateHostingWebsiteParkedDomainV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19072, __c596, 0) as any as S.Schema<CreateHostingWebsiteParkedDomainV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(19136, __c598, 0) as any as S.Schema<CreateHostingWebsiteParkedDomainV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13255,8 +13285,8 @@ export const createHostingWebsiteRedirectV1: API.OperationMethod<
   CreateHostingWebsiteRedirectV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19104, __c597, 0) as any as S.Schema<CreateHostingWebsiteRedirectV1Request>,
-  output: __S(19136, __c598, 0) as any as S.Schema<HostingV1RedirectsRedirectResource>,
+  input: __S(19168, __c599, 0) as any as S.Schema<CreateHostingWebsiteRedirectV1Request>,
+  output: __S(19200, __c600, 0) as any as S.Schema<HostingV1RedirectsRedirectResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13273,8 +13303,8 @@ export const createHostingWebsiteSubdomainV1: API.OperationMethod<
   CreateHostingWebsiteSubdomainV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19168, __c599, 0) as any as S.Schema<CreateHostingWebsiteSubdomainV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(19232, __c601, 0) as any as S.Schema<CreateHostingWebsiteSubdomainV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13291,8 +13321,8 @@ export const createMailAliasV1: API.OperationMethod<
   CreateMailAliasV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19200, __c600, 0) as any as S.Schema<CreateMailAliasV1Request>,
-  output: __S(19232, __c601, 0) as any as S.Schema<MailV1AliasesAliasResource>,
+  input: __S(19264, __c602, 0) as any as S.Schema<CreateMailAliasV1Request>,
+  output: __S(19296, __c603, 0) as any as S.Schema<MailV1AliasesAliasResource>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13313,8 +13343,8 @@ export const createMailAPITokenV1: API.OperationMethod<
   CreateMailAPITokenV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19297, __c603, 1) as any as S.Schema<CreateMailAPITokenV1Request>,
-  output: __S(19298, __c603, 2) as any as S.Schema<MailV1ApiTokensApiTokenCreatedResource>,
+  input: __S(19361, __c605, 1) as any as S.Schema<CreateMailAPITokenV1Request>,
+  output: __S(19362, __c605, 2) as any as S.Schema<MailV1ApiTokensApiTokenCreatedResource>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13335,8 +13365,8 @@ export const createMailAutoreplyV1: API.OperationMethod<
   CreateMailAutoreplyV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19360, __c605, 0) as any as S.Schema<CreateMailAutoreplyV1Request>,
-  output: __S(19392, __c606, 0) as any as S.Schema<MailV1AutorepliesAutoreplyResource>,
+  input: __S(19424, __c607, 0) as any as S.Schema<CreateMailAutoreplyV1Request>,
+  output: __S(19456, __c608, 0) as any as S.Schema<MailV1AutorepliesAutoreplyResource>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13357,8 +13387,8 @@ export const createMailCatchAllV1: API.OperationMethod<
   CreateMailCatchAllV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19424, __c607, 0) as any as S.Schema<CreateMailCatchAllV1Request>,
-  output: __S(19456, __c608, 0) as any as S.Schema<MailV1CatchallsCatchallResource>,
+  input: __S(19488, __c609, 0) as any as S.Schema<CreateMailCatchAllV1Request>,
+  output: __S(19520, __c610, 0) as any as S.Schema<MailV1CatchallsCatchallResource>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13380,8 +13410,8 @@ export const createMailForwarderV1: API.OperationMethod<
   CreateMailForwarderV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19520, __c610, 0) as any as S.Schema<CreateMailForwarderV1Request>,
-  output: __S(19552, __c611, 0) as any as S.Schema<MailV1ForwardersForwarderResource>,
+  input: __S(19584, __c612, 0) as any as S.Schema<CreateMailForwarderV1Request>,
+  output: __S(19616, __c613, 0) as any as S.Schema<MailV1ForwardersForwarderResource>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13398,8 +13428,8 @@ export const createMailMailboxV1: API.OperationMethod<
   CreateMailMailboxV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19584, __c612, 0) as any as S.Schema<CreateMailMailboxV1Request>,
-  output: __S(19619, __c613, 3) as any as S.Schema<MailV1MailboxesMailboxResource>,
+  input: __S(19648, __c614, 0) as any as S.Schema<CreateMailMailboxV1Request>,
+  output: __S(19683, __c615, 3) as any as S.Schema<MailV1MailboxesMailboxResource>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13421,8 +13451,8 @@ export const createMailWebhookV1: API.OperationMethod<
   CreateMailWebhookV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19648, __c614, 0) as any as S.Schema<CreateMailWebhookV1Request>,
-  output: __S(19680, __c615, 0) as any as S.Schema<MailV1WebhooksWebhookCreatedResource>,
+  input: __S(19712, __c616, 0) as any as S.Schema<CreateMailWebhookV1Request>,
+  output: __S(19744, __c617, 0) as any as S.Schema<MailV1WebhooksWebhookCreatedResource>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13439,8 +13469,8 @@ export const createReachAContactFieldV1: API.OperationMethod<
   CreateReachAContactFieldV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19712, __c616, 0) as any as S.Schema<CreateReachAContactFieldV1Request>,
-  output: __S(19776, __c618, 0) as any as S.Schema<ReachV1ContactsFieldsContactFieldResource>,
+  input: __S(19776, __c618, 0) as any as S.Schema<CreateReachAContactFieldV1Request>,
+  output: __S(19840, __c620, 0) as any as S.Schema<ReachV1ContactsFieldsContactFieldResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13457,8 +13487,8 @@ export const createReachADraftCampaignV1: API.OperationMethod<
   CreateReachADraftCampaignV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19808, __c619, 0) as any as S.Schema<CreateReachADraftCampaignV1Request>,
-  output: __S(19873, __c621, 1) as any as S.Schema<ReachV1CampaignsCreatedCampaignResource>,
+  input: __S(19872, __c621, 0) as any as S.Schema<CreateReachADraftCampaignV1Request>,
+  output: __S(19937, __c623, 1) as any as S.Schema<ReachV1CampaignsCreatedCampaignResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13475,8 +13505,8 @@ export const createReachAnEmailTemplateV1: API.OperationMethod<
   CreateReachAnEmailTemplateV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19904, __c622, 0) as any as S.Schema<CreateReachAnEmailTemplateV1Request>,
-  output: __S(19936, __c623, 0) as any as S.Schema<ReachV1TemplatesTemplateResource>,
+  input: __S(19968, __c624, 0) as any as S.Schema<CreateReachAnEmailTemplateV1Request>,
+  output: __S(20000, __c625, 0) as any as S.Schema<ReachV1TemplatesTemplateResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13493,8 +13523,8 @@ export const createReachAProfileSegmentV1: API.OperationMethod<
   CreateReachAProfileSegmentV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19968, __c624, 0) as any as S.Schema<CreateReachAProfileSegmentV1Request>,
-  output: __S(20000, __c625, 0) as any as S.Schema<ReachV1ContactsSegmentsSegmentResource>,
+  input: __S(20032, __c626, 0) as any as S.Schema<CreateReachAProfileSegmentV1Request>,
+  output: __S(20064, __c627, 0) as any as S.Schema<ReachV1ContactsSegmentsSegmentResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13511,8 +13541,8 @@ export const createReachFormV1: API.OperationMethod<
   CreateReachFormV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20064, __c627, 0) as any as S.Schema<CreateReachFormV1Request>,
-  output: __S(20097, __c628, 1) as any as S.Schema<ReachV1FormsFormResource>,
+  input: __S(20128, __c629, 0) as any as S.Schema<CreateReachFormV1Request>,
+  output: __S(20161, __c630, 1) as any as S.Schema<ReachV1FormsFormResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13529,8 +13559,8 @@ export const createReachNewContactsV1: API.OperationMethod<
   CreateReachNewContactsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20128, __c629, 0) as any as S.Schema<CreateReachNewContactsV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(20192, __c631, 0) as any as S.Schema<CreateReachNewContactsV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13547,8 +13577,8 @@ export const createReachProfileV1: API.OperationMethod<
   CreateReachProfileV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20192, __c631, 0) as any as S.Schema<CreateReachProfileV1Request>,
-  output: __S(20193, __c631, 1) as any as S.Schema<ReachV1ProfilesCreatedProfileResource>,
+  input: __S(20256, __c633, 0) as any as S.Schema<CreateReachProfileV1Request>,
+  output: __S(20257, __c633, 1) as any as S.Schema<ReachV1ProfilesCreatedProfileResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13565,8 +13595,8 @@ export const createVPSFirewallRuleV1: API.OperationMethod<
   CreateVPSFirewallRuleV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20320, __c635, 0) as any as S.Schema<CreateVPSFirewallRuleV1Request>,
-  output: __S(20352, __c636, 0) as any as S.Schema<VPSV1FirewallFirewallRuleResource>,
+  input: __S(20384, __c637, 0) as any as S.Schema<CreateVPSFirewallRuleV1Request>,
+  output: __S(20416, __c638, 0) as any as S.Schema<VPSV1FirewallFirewallRuleResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13583,8 +13613,8 @@ export const createVPSNewFirewallV1: API.OperationMethod<
   CreateVPSNewFirewallV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20384, __c637, 0) as any as S.Schema<CreateVPSNewFirewallV1Request>,
-  output: __S(20417, __c638, 1) as any as S.Schema<VPSV1FirewallFirewallResource>,
+  input: __S(20448, __c639, 0) as any as S.Schema<CreateVPSNewFirewallV1Request>,
+  output: __S(20481, __c640, 1) as any as S.Schema<VPSV1FirewallFirewallResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13601,8 +13631,8 @@ export const createVPSPTRRecordV1: API.OperationMethod<
   CreateVPSPTRRecordV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20448, __c639, 0) as any as S.Schema<CreateVPSPTRRecordV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(20512, __c641, 0) as any as S.Schema<CreateVPSPTRRecordV1Request>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13619,8 +13649,8 @@ export const createVPSSnapshotV1: API.OperationMethod<
   CreateVPSSnapshotV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20480, __c640, 0) as any as S.Schema<CreateVPSSnapshotV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(20544, __c642, 0) as any as S.Schema<CreateVPSSnapshotV1Request>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13637,8 +13667,8 @@ export const deactivateHostingWordPressPluginV1: API.OperationMethod<
   DeactivateHostingWordPressPluginV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20512, __c641, 0) as any as S.Schema<DeactivateHostingWordPressPluginV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(20576, __c643, 0) as any as S.Schema<DeactivateHostingWordPressPluginV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13655,8 +13685,8 @@ export const deactivateVPSFirewallV1: API.OperationMethod<
   DeactivateVPSFirewallV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20544, __c642, 0) as any as S.Schema<DeactivateVPSFirewallV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(20608, __c644, 0) as any as S.Schema<DeactivateVPSFirewallV1Request>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13673,8 +13703,8 @@ export const deleteAgencyHostingWebsiteCronJobV1: API.OperationMethod<
   DeleteAgencyHostingWebsiteCronJobV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20576, __c643, 0) as any as S.Schema<DeleteAgencyHostingWebsiteCronJobV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(20640, __c645, 0) as any as S.Schema<DeleteAgencyHostingWebsiteCronJobV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13691,8 +13721,8 @@ export const deleteAgencyHostingWebsiteDatabaseUserV1: API.OperationMethod<
   DeleteAgencyHostingWebsiteDatabaseUserV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20608, __c644, 0) as any as S.Schema<DeleteAgencyHostingWebsiteDatabaseUserV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(20672, __c646, 0) as any as S.Schema<DeleteAgencyHostingWebsiteDatabaseUserV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13709,8 +13739,8 @@ export const deleteAgencyHostingWebsiteDatabaseV1: API.OperationMethod<
   DeleteAgencyHostingWebsiteDatabaseV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20640, __c645, 0) as any as S.Schema<DeleteAgencyHostingWebsiteDatabaseV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(20704, __c647, 0) as any as S.Schema<DeleteAgencyHostingWebsiteDatabaseV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13727,8 +13757,8 @@ export const deleteAgencyHostingWebsiteV1: API.OperationMethod<
   DeleteAgencyHostingWebsiteV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20672, __c646, 0) as any as S.Schema<DeleteAgencyHostingWebsiteV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(20736, __c648, 0) as any as S.Schema<DeleteAgencyHostingWebsiteV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13746,7 +13776,7 @@ export const deleteAiRouterAIRouterAPIKeyV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<DeleteAiRouterAIRouterAPIKeyV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13764,7 +13794,7 @@ export const deleteBillingPaymentMethodV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<DeleteBillingPaymentMethodV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13786,7 +13816,7 @@ export const deleteDNSDNSRecordsV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(162, __c5, 2) as any as S.Schema<DeleteDNSDNSRecordsV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13804,7 +13834,7 @@ export const deleteDomainDomainFolderV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<DeleteDomainDomainFolderV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13822,7 +13852,7 @@ export const deleteDomainDomainForwardingV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<DeleteDomainDomainForwardingV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13840,7 +13870,7 @@ export const deleteDomainWHOISProfileV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<DeleteDomainWHOISProfileV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13858,7 +13888,7 @@ export const deleteEcommerceAnEcommerceWebhookV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<DeleteEcommerceAnEcommerceWebhookV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13916,7 +13946,7 @@ export const deleteEcommerceAShippingRateV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<DeleteEcommerceAShippingRateV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13939,7 +13969,7 @@ export const deleteEcommerceAShippingZoneV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<DeleteEcommerceAShippingZoneV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13957,7 +13987,7 @@ export const deleteEcommerceATaxRegionV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<DeleteEcommerceATaxRegionV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -13993,7 +14023,7 @@ export const deleteGPUExposedServiceV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<DeleteGPUExposedServiceV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14011,7 +14041,7 @@ export const deleteGPUInstanceV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<DeleteGPUInstanceV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14029,7 +14059,7 @@ export const deleteHostingAccountCronJobV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<DeleteHostingAccountCronJobV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14047,7 +14077,7 @@ export const deleteHostingAccountDatabaseV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<DeleteHostingAccountDatabaseV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14065,7 +14095,7 @@ export const deleteHostingDatabaseRemoteConnectionV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<DeleteHostingDatabaseRemoteConnectionV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14083,7 +14113,7 @@ export const deleteHostingGitAutoDeploymentSettingsV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<DeleteHostingGitAutoDeploymentSettingsV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14104,7 +14134,7 @@ export const deleteHostingPocketBaseBackendV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<DeleteHostingPocketBaseBackendV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14122,7 +14152,7 @@ export const deleteHostingWebsiteParkedDomainV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<DeleteHostingWebsiteParkedDomainV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14140,7 +14170,7 @@ export const deleteHostingWebsiteRedirectV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<DeleteHostingWebsiteRedirectV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14176,7 +14206,7 @@ export const deleteHostingWebsiteV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<DeleteHostingWebsiteV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14215,7 +14245,7 @@ export const deleteMailAliasV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<DeleteMailAliasV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14233,7 +14263,7 @@ export const deleteMailAutoreplyV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<DeleteMailAutoreplyV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14251,7 +14281,7 @@ export const deleteMailCatchAllV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<DeleteMailCatchAllV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14269,7 +14299,7 @@ export const deleteMailForwarderV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<DeleteMailForwarderV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14287,7 +14317,7 @@ export const deleteMailMailboxV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<DeleteMailMailboxV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound, Conflict],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14305,7 +14335,7 @@ export const deleteMailWebhookV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1216, __c38, 0) as any as S.Schema<DeleteMailWebhookV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14323,7 +14353,7 @@ export const deleteReachAContactFieldV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<DeleteReachAContactFieldV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14341,7 +14371,7 @@ export const deleteReachAProfileContactV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<DeleteReachAProfileContactV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14359,7 +14389,7 @@ export const deleteReachAProfileSegmentV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<DeleteReachAProfileSegmentV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14377,7 +14407,7 @@ export const deleteReachATagV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<DeleteReachATagV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14395,7 +14425,7 @@ export const deleteReachFormV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<DeleteReachFormV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [Conflict],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14413,7 +14443,7 @@ export const deleteReachSendingDomainV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1408, __c44, 0) as any as S.Schema<DeleteReachSendingDomainV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14431,7 +14461,7 @@ export const deleteVPSFirewallRuleV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<DeleteVPSFirewallRuleV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14449,7 +14479,7 @@ export const deleteVPSFirewallV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1472, __c46, 0) as any as S.Schema<DeleteVPSFirewallV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14467,7 +14497,7 @@ export const deleteVPSPTRRecordV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1504, __c47, 0) as any as S.Schema<DeleteVPSPTRRecordV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14485,7 +14515,7 @@ export const deleteVPSSnapshotV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1568, __c49, 0) as any as S.Schema<DeleteVPSSnapshotV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14575,7 +14605,7 @@ export const disableDomainDomainLockV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1728, __c54, 0) as any as S.Schema<DisableDomainDomainLockV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14593,7 +14623,7 @@ export const disableDomainPrivacyProtectionV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1760, __c55, 0) as any as S.Schema<DisableDomainPrivacyProtectionV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14629,7 +14659,7 @@ export const disableHostingCDNV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1856, __c58, 0) as any as S.Schema<DisableHostingCDNV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14647,7 +14677,7 @@ export const disableHostingSSHAccessV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1888, __c59, 0) as any as S.Schema<DisableHostingSSHAccessV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14683,7 +14713,7 @@ export const disconnectReachAIWebsiteBuilderSiteV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2016, __c63, 0) as any as S.Schema<DisconnectReachAIWebsiteBuilderSiteV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14701,7 +14731,7 @@ export const disconnectReachEcommerceStoreV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2048, __c64, 0) as any as S.Schema<DisconnectReachEcommerceStoreV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14719,7 +14749,7 @@ export const disconnectReachWordPressSiteV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2080, __c65, 0) as any as S.Schema<DisconnectReachWordPressSiteV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14755,7 +14785,7 @@ export const domainsAcceptIncomingDomainMoveV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2145, __c67, 1) as any as S.Schema<DomainsAcceptIncomingDomainMoveV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14773,7 +14803,7 @@ export const domainsCancelOutgoingDomainMoveV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2176, __c68, 0) as any as S.Schema<DomainsCancelOutgoingDomainMoveV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14791,7 +14821,7 @@ export const domainsChangeWHOISProfileForDomainV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2208, __c69, 0) as any as S.Schema<DomainsChangeWHOISProfileForDomainV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14971,7 +15001,7 @@ export const domainsRejectIncomingDomainMoveV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2624, __c82, 0) as any as S.Schema<DomainsRejectIncomingDomainMoveV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -14989,7 +15019,7 @@ export const domainsStartOutgoingDomainMoveV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2656, __c83, 0) as any as S.Schema<DomainsStartOutgoingDomainMoveV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -15049,7 +15079,7 @@ export const domainsUnsetDefaultWHOISProfileV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2816, __c88, 0) as any as S.Schema<DomainsUnsetDefaultWHOISProfileV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -15067,7 +15097,7 @@ export const duplicateReachFormV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2848, __c89, 0) as any as S.Schema<DuplicateReachFormV1Request>,
-  output: __S(20097, __c628, 1) as any as S.Schema<ReachV1FormsFormResource>,
+  output: __S(20161, __c630, 1) as any as S.Schema<ReachV1FormsFormResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -15309,7 +15339,7 @@ export const enableDomainDomainLockV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3264, __c102, 0) as any as S.Schema<EnableDomainDomainLockV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -15327,7 +15357,7 @@ export const enableDomainPrivacyProtectionV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3296, __c103, 0) as any as S.Schema<EnableDomainPrivacyProtectionV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -15363,7 +15393,7 @@ export const enableHostingCDNV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3360, __c105, 0) as any as S.Schema<EnableHostingCDNV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -15381,7 +15411,7 @@ export const enableHostingSSHAccessV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3392, __c106, 0) as any as S.Schema<EnableHostingSSHAccessV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -15828,7 +15858,7 @@ export const getDomainWHOISProfileV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4576, __c143, 0) as any as S.Schema<GetDomainWHOISProfileV1Request>,
-  output: __S(17280, __c540, 0) as any as S.Schema<DomainsV1WHOISProfileResource>,
+  output: __S(17248, __c539, 0) as any as S.Schema<DomainsV1WHOISProfileResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -16916,7 +16946,7 @@ export const getReachProfileSegmentDetailsV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7424, __c232, 0) as any as S.Schema<GetReachProfileSegmentDetailsV1Request>,
-  output: __S(20000, __c625, 0) as any as S.Schema<ReachV1ContactsSegmentsSegmentResource>,
+  output: __S(20064, __c627, 0) as any as S.Schema<ReachV1ContactsSegmentsSegmentResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -17028,7 +17058,7 @@ export const getVPSActionDetailsV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7648, __c239, 0) as any as S.Schema<GetVPSActionDetailsV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -17082,7 +17112,7 @@ export const getVPSFirewallDetailsV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7840, __c245, 0) as any as S.Schema<GetVPSFirewallDetailsV1Request>,
-  output: __S(20417, __c638, 1) as any as S.Schema<VPSV1FirewallFirewallResource>,
+  output: __S(20481, __c640, 1) as any as S.Schema<VPSV1FirewallFirewallResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -17325,7 +17355,7 @@ export const hostingChangeDatabasePasswordV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8384, __c262, 0) as any as S.Schema<HostingChangeDatabasePasswordV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -17364,7 +17394,7 @@ export const hostingDetectWordPressInstallationsV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8448, __c264, 0) as any as S.Schema<HostingDetectWordPressInstallationsV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -17438,7 +17468,7 @@ export const hostingRepairDatabaseV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8576, __c268, 0) as any as S.Schema<HostingRepairDatabaseV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -17474,7 +17504,7 @@ export const importHostingWordPressWebsiteV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8672, __c271, 0) as any as S.Schema<ImportHostingWordPressWebsiteV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -17492,7 +17522,7 @@ export const installAgencyHostingWebsiteSSLV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8704, __c272, 0) as any as S.Schema<InstallAgencyHostingWebsiteSSLV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -17510,7 +17540,7 @@ export const installHostingSSLV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8736, __c273, 0) as any as S.Schema<InstallHostingSSLV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -17549,7 +17579,7 @@ export const installHostingWordPressThemeV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8800, __c275, 0) as any as S.Schema<InstallHostingWordPressThemeV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -17567,7 +17597,7 @@ export const installHostingWordPressV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8834, __c276, 2) as any as S.Schema<InstallHostingWordPressV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -17585,7 +17615,7 @@ export const installVPSMonarxV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8864, __c277, 0) as any as S.Schema<InstallVPSMonarxV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19333,7 +19363,7 @@ export const mailChangeMailboxPasswordV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12576, __c393, 0) as any as S.Schema<MailChangeMailboxPasswordV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19354,7 +19384,7 @@ export const mailUpdateForwarderKeepCopySettingV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12704, __c397, 0) as any as S.Schema<MailUpdateForwarderKeepCopySettingV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19455,7 +19485,7 @@ export const purgeHostingCDNCacheV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12864, __c402, 0) as any as S.Schema<PurgeHostingCDNCacheV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19473,7 +19503,7 @@ export const purgeHostingLiteSpeedCacheV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12896, __c403, 0) as any as S.Schema<PurgeHostingLiteSpeedCacheV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19513,7 +19543,7 @@ export const reachCreateContactsInBulkV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12962, __c405, 2) as any as S.Schema<ReachCreateContactsInBulkV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19549,7 +19579,7 @@ export const recreateVPSVirtualMachineV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13056, __c408, 0) as any as S.Schema<RecreateVPSVirtualMachineV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19567,7 +19597,7 @@ export const regenerateMailWebhookSecretV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13088, __c409, 0) as any as S.Schema<RegenerateMailWebhookSecretV1Request>,
-  output: __S(19680, __c615, 0) as any as S.Schema<MailV1WebhooksWebhookSecretResource>,
+  output: __S(19744, __c617, 0) as any as S.Schema<MailV1WebhooksWebhookSecretResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19585,7 +19615,7 @@ export const removeDomainDomainsFromFolderV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13120, __c410, 0) as any as S.Schema<RemoveDomainDomainsFromFolderV1Request>,
-  output: __S(20288, __c634, 0) as any as S.Schema<DomainsV1FolderFolderResource>,
+  output: __S(20352, __c636, 0) as any as S.Schema<DomainsV1FolderFolderResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19629,7 +19659,7 @@ export const removeReachAContactFromATagV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13184, __c412, 0) as any as S.Schema<RemoveReachAContactFromATagV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19647,7 +19677,7 @@ export const removeReachContactsFromATagV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13216, __c413, 0) as any as S.Schema<RemoveReachContactsFromATagV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19665,7 +19695,7 @@ export const removeReachFormSubmitterTagV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13248, __c414, 0) as any as S.Schema<RemoveReachFormSubmitterTagV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19719,7 +19749,7 @@ export const renameReachProfileV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13344, __c417, 0) as any as S.Schema<RenameReachProfileV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19761,7 +19791,7 @@ export const replaceAgencyHostingWebsitePHPExtensionsV1: API.OperationMethod<
     __c420,
     0,
   ) as any as S.Schema<ReplaceAgencyHostingWebsitePHPExtensionsV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19779,7 +19809,7 @@ export const replaceAgencyHostingWebsitePHPOptionsV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13472, __c421, 0) as any as S.Schema<ReplaceAgencyHostingWebsitePHPOptionsV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19803,7 +19833,7 @@ export const replaceHostingNodeJsEnvironmentVariablesV1: API.OperationMethod<
     __c422,
     2,
   ) as any as S.Schema<ReplaceHostingNodeJsEnvironmentVariablesV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19821,7 +19851,7 @@ export const replaceVPSAllFirewallRulesInGroupV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13538, __c423, 2) as any as S.Schema<ReplaceVPSAllFirewallRulesInGroupV1Request>,
-  output: __S(20417, __c638, 1) as any as S.Schema<VPSV1FirewallFirewallResource>,
+  output: __S(20481, __c640, 1) as any as S.Schema<VPSV1FirewallFirewallResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19872,7 +19902,7 @@ export const resendMailCatchAllConfirmationV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13600, __c425, 0) as any as S.Schema<ResendMailCatchAllConfirmationV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19894,7 +19924,7 @@ export const resendMailForwarderConfirmationV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13632, __c426, 0) as any as S.Schema<ResendMailForwarderConfirmationV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19912,7 +19942,7 @@ export const resetDNSDNSRecordsV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13664, __c427, 0) as any as S.Schema<ResetDNSDNSRecordsV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19930,7 +19960,7 @@ export const resetHostingPHPExtensionsV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13696, __c428, 0) as any as S.Schema<ResetHostingPHPExtensionsV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19948,7 +19978,7 @@ export const resetHostingWordPressSiteURLV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13760, __c430, 0) as any as S.Schema<ResetHostingWordPressSiteURLV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19966,7 +19996,7 @@ export const resetVPSHostnameV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13792, __c431, 0) as any as S.Schema<ResetVPSHostnameV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -19984,7 +20014,7 @@ export const restartHostingNodeJsApplicationV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13824, __c432, 0) as any as S.Schema<RestartHostingNodeJsApplicationV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20002,7 +20032,7 @@ export const restartVPSVirtualMachineV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13856, __c433, 0) as any as S.Schema<RestartVPSVirtualMachineV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20020,7 +20050,7 @@ export const restoreDNSDNSSnapshotV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13888, __c434, 0) as any as S.Schema<RestoreDNSDNSSnapshotV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20038,7 +20068,7 @@ export const restoreVPSBackupV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13920, __c435, 0) as any as S.Schema<RestoreVPSBackupV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20056,7 +20086,7 @@ export const restoreVPSSnapshotV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13952, __c436, 0) as any as S.Schema<RestoreVPSSnapshotV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20092,7 +20122,7 @@ export const revokeMailAPITokenV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14016, __c438, 0) as any as S.Schema<RevokeMailAPITokenV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20128,7 +20158,7 @@ export const rotateEcommerceAnEcommerceWebhookSecretV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14144, __c442, 0) as any as S.Schema<RotateEcommerceAnEcommerceWebhookSecretV1Request>,
-  output: __S(17728, __c554, 0) as any as S.Schema<EcommerceV1WebhookWebhookSecretResource>,
+  output: __S(17792, __c556, 0) as any as S.Schema<EcommerceV1WebhookWebhookSecretResource>,
   errors: [NotFound, Conflict],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20204,7 +20234,7 @@ export const sendReachCampaignV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14272, __c446, 0) as any as S.Schema<SendReachCampaignV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20264,7 +20294,7 @@ export const setBillingDefaultPaymentMethodV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14368, __c449, 0) as any as S.Schema<SetBillingDefaultPaymentMethodV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20282,7 +20312,7 @@ export const setDomainWHOISProfileAsDefaultV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14400, __c450, 0) as any as S.Schema<SetDomainWHOISProfileAsDefaultV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20306,7 +20336,7 @@ export const setEcommerceATaxRegionRateV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14432, __c451, 0) as any as S.Schema<SetEcommerceATaxRegionRateV1Request>,
-  output: __S(18304, __c572, 0) as any as S.Schema<EcommerceV1TaxTaxRegionResponseResource>,
+  output: __S(18368, __c574, 0) as any as S.Schema<EcommerceV1TaxTaxRegionResponseResource>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20360,7 +20390,7 @@ export const setHostingAIOptionStatusV1: API.OperationMethod<
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14624, __c457, 0) as any as S.Schema<SetHostingAIOptionStatusV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20390,6 +20420,28 @@ export const setHostingPocketBaseSuperuserV1: API.OperationMethod<
   span: "SetHostingPocketBaseSuperuserV1",
 }));
 
+export type SetMailUpOrderDomainV1Error =
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | HostingerOpError;
+/** Set up order domain Attach a domain to a mail order that is waiting for setup, which activates the order. A mail plan bought through the billing endpoints starts in the `pending_setup` status without a domain, and mailboxes cannot be created until this step is done. Find the order with the list orders endpoint (`GET /api/mail/v1/orders`) filtered by `status=pending_setup`; a newly purchased order can take a short while to appear. Once this call succeeds the order is `active` and mailboxes can be created with the create mailbox endpoint (`POST /api/mail/v1/orders/{orderId}/mailboxes`). The domain of an order cannot be changed through the API afterwards, so confirm the order and the domain with the user before calling this endpoint. The domain must be in your Hostinger account or have its ownership proven. A domain that is neither returns 422 with `ERR_DOMAIN_PENDING_VERIFICATION`: use the verify domain ownership endpoint (`POST /api/mail/v1/domains/verify-ownership`) to get the DNS records to add, then retry once the domain is verified. Returns 404 when the order does not exist or is not accessible to you, and 409 when the order already has a domain (`ERR_ORDER_SETUP_ALREADY_COMPLETED`) or the domain is already used by another active email service (`ERR_ORDER_EXISTS`). */
+export const setMailUpOrderDomainV1: API.OperationMethod<
+  SetMailUpOrderDomainV1Request,
+  CommonSuccessEmptyResource,
+  SetMailUpOrderDomainV1Error,
+  HostingerOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(14688, __c459, 0) as any as S.Schema<SetMailUpOrderDomainV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  errors: [NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: HostingerServiceErrors,
+  protocol: HostingerProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetMailUpOrderDomainV1",
+}));
+
 export type SetVPSHostnameV1Error = UnprocessableEntity | HostingerOpError;
 /** Set hostname Set hostname for a specified virtual machine. Changing hostname does not update PTR record automatically. If you want your virtual machine to be reachable by a hostname, you need to point your domain A/AAAA records to virtual machine IP as well. Use this endpoint to configure custom hostnames for VPS instances. */
 export const setVPSHostnameV1: API.OperationMethod<
@@ -20398,8 +20450,8 @@ export const setVPSHostnameV1: API.OperationMethod<
   SetVPSHostnameV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14688, __c459, 0) as any as S.Schema<SetVPSHostnameV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(14720, __c460, 0) as any as S.Schema<SetVPSHostnameV1Request>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20416,8 +20468,8 @@ export const setVPSNameserversV1: API.OperationMethod<
   SetVPSNameserversV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14720, __c460, 0) as any as S.Schema<SetVPSNameserversV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(14752, __c461, 0) as any as S.Schema<SetVPSNameserversV1Request>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20434,8 +20486,8 @@ export const setVPSPanelPasswordV1: API.OperationMethod<
   SetVPSPanelPasswordV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14752, __c461, 0) as any as S.Schema<SetVPSPanelPasswordV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(14784, __c462, 0) as any as S.Schema<SetVPSPanelPasswordV1Request>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20452,8 +20504,8 @@ export const setVPSRootPasswordV1: API.OperationMethod<
   SetVPSRootPasswordV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14784, __c462, 0) as any as S.Schema<SetVPSRootPasswordV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(14816, __c463, 0) as any as S.Schema<SetVPSRootPasswordV1Request>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20470,8 +20522,8 @@ export const startDomainDomainTransferV1: API.OperationMethod<
   StartDomainDomainTransferV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14816, __c463, 0) as any as S.Schema<StartDomainDomainTransferV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(14848, __c464, 0) as any as S.Schema<StartDomainDomainTransferV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20481,14 +20533,14 @@ export const startDomainDomainTransferV1: API.OperationMethod<
 }));
 
 export type StartHostingNodeJsBuildV1Error = UnprocessableEntity | HostingerOpError;
-/** Start Node.js build Start a Node.js build process using files already present on the website's file storage. WARNING: on success this overwrites the website's existing contents and cannot be undone -- verify this is intended before calling this endpoint. With `source_type` `archive`, `source_options.archive_path` must point to an existing archive file on the server (relative to the website document root). Use the `Generate Upload URL` endpoint to obtain credentials and upload the archive first. To auto-detect build settings from an archive before starting, first call the `Get Node.js Build Settings from Archive` endpoint. Send `source_options.message` with a short summary of what changed; it labels the deployment in the website's deployment history, which otherwise shows only the archive file name. With `source_type` `git`, `source_options` carries `owner`, `repository`, `branch` and `installation_uuid`. Take the installation from `List Git installations` and the owner and repository from `List Git installation repositories`; the branch is cloned at its current head. The installation must belong to the same customer as the website. The returned build `uuid` can be used to poll progress and retrieve logs via the `Get Node.js Build Logs` endpoint. */
+/** Start Node.js build Start a Node.js build process using files already present on the website's file storage. WARNING: on success this overwrites the website's existing contents and cannot be undone -- verify this is intended before calling this endpoint. With `source_type` `archive`, `source_options.archive_path` must point to an existing archive file on the server (relative to the website document root). Use the `Generate Upload URL` endpoint to obtain credentials and upload the archive first. To auto-detect build settings from an archive before starting, first call the `Get Node.js Build Settings from Archive` endpoint. Send `source_options.message` with a short summary of what changed; it labels the deployment in the website's deployment history, which otherwise shows only the archive file name. With `source_type` `git`, `source_options` carries `owner`, `repository`, `branch` and `installation_uuid`. Take the installation from `List Git installations` and the owner and repository from `List Git installation repositories`; the branch is cloned at its current head. The installation must belong to the same customer as the website. Of the request body fields only `node_version`, `source_type` and `source_options` are required. Leave out `app_type`, `root_directory`, `output_directory` or `build_script` when the application does not need it: a server with no build step, for example, sends `app_type` and `entry_file` but no `build_script` or `output_directory`. They are not filled in from the stored build settings, so send each one the application needs on every build. The returned build `uuid` can be used to poll progress and retrieve logs via the `Get Node.js Build Logs` endpoint. */
 export const startHostingNodeJsBuildV1: API.OperationMethod<
   StartHostingNodeJsBuildV1Request,
   HostingV1NodeJsBuildResource,
   StartHostingNodeJsBuildV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14849, __c464, 1) as any as S.Schema<StartHostingNodeJsBuildV1Request>,
+  input: __S(14945, __c467, 1) as any as S.Schema<StartHostingNodeJsBuildV1Request>,
   output: __S(6210, __c194, 2) as any as S.Schema<HostingV1NodeJsBuildResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -20510,7 +20562,7 @@ export const startHostingWebsiteSetupV1: API.OperationMethod<
   StartHostingWebsiteSetupV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14945, __c467, 1) as any as S.Schema<StartHostingWebsiteSetupV1Request>,
+  input: __S(14977, __c468, 1) as any as S.Schema<StartHostingWebsiteSetupV1Request>,
   output: __S(11200, __c350, 0) as any as S.Schema<HostingV1OnboardingsOnboardingResource>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -20528,8 +20580,8 @@ export const startVPSRecoveryModeV1: API.OperationMethod<
   StartVPSRecoveryModeV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14976, __c468, 0) as any as S.Schema<StartVPSRecoveryModeV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(15008, __c469, 0) as any as S.Schema<StartVPSRecoveryModeV1Request>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20546,8 +20598,8 @@ export const startVPSVirtualMachineV1: API.OperationMethod<
   StartVPSVirtualMachineV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15008, __c469, 0) as any as S.Schema<StartVPSVirtualMachineV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(15040, __c470, 0) as any as S.Schema<StartVPSVirtualMachineV1Request>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20564,8 +20616,8 @@ export const stopVPSRecoveryModeV1: API.OperationMethod<
   StopVPSRecoveryModeV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15040, __c470, 0) as any as S.Schema<StopVPSRecoveryModeV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(15072, __c471, 0) as any as S.Schema<StopVPSRecoveryModeV1Request>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20582,8 +20634,8 @@ export const stopVPSVirtualMachineV1: API.OperationMethod<
   StopVPSVirtualMachineV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15072, __c471, 0) as any as S.Schema<StopVPSVirtualMachineV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(15104, __c472, 0) as any as S.Schema<StopVPSVirtualMachineV1Request>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20600,8 +20652,8 @@ export const submitHostingHeadlessBuildReportV1: API.OperationMethod<
   SubmitHostingHeadlessBuildReportV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15108, __c472, 4) as any as S.Schema<SubmitHostingHeadlessBuildReportV1Request>,
-  output: __S(15109, __c472, 5) as any as S.Schema<HostingV1HeadlessAgentReportResource>,
+  input: __S(15140, __c473, 4) as any as S.Schema<SubmitHostingHeadlessBuildReportV1Request>,
+  output: __S(15141, __c473, 5) as any as S.Schema<HostingV1HeadlessAgentReportResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20618,8 +20670,8 @@ export const syncEcommerceProductsFromPrintfulV1: API.OperationMethod<
   SyncEcommerceProductsFromPrintfulV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15136, __c473, 0) as any as S.Schema<SyncEcommerceProductsFromPrintfulV1Request>,
-  output: __S(15137, __c473, 1) as any as S.Schema<EcommerceV1PrintfulPrintfulSyncResource>,
+  input: __S(15168, __c474, 0) as any as S.Schema<SyncEcommerceProductsFromPrintfulV1Request>,
+  output: __S(15169, __c474, 1) as any as S.Schema<EcommerceV1PrintfulPrintfulSyncResource>,
   errors: [BadRequest, Conflict],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20636,8 +20688,8 @@ export const syncVPSFirewallToAllAssignedVMsV1: API.OperationMethod<
   SyncVPSFirewallToAllAssignedVMsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15168, __c474, 0) as any as S.Schema<SyncVPSFirewallToAllAssignedVMsV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(15200, __c475, 0) as any as S.Schema<SyncVPSFirewallToAllAssignedVMsV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20654,8 +20706,8 @@ export const testMailWebhookV1: API.OperationMethod<
   TestMailWebhookV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15200, __c475, 0) as any as S.Schema<TestMailWebhookV1Request>,
-  output: __S(15201, __c475, 1) as any as S.Schema<MailV1WebhooksWebhookTestResultResource>,
+  input: __S(15232, __c476, 0) as any as S.Schema<TestMailWebhookV1Request>,
+  output: __S(15233, __c476, 1) as any as S.Schema<MailV1WebhooksWebhookTestResultResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20672,8 +20724,8 @@ export const toggleHostingCachelessModeV1: API.OperationMethod<
   ToggleHostingCachelessModeV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15232, __c476, 0) as any as S.Schema<ToggleHostingCachelessModeV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(15328, __c479, 0) as any as S.Schema<ToggleHostingCachelessModeV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20690,8 +20742,8 @@ export const toggleHostingHTTPSRedirectV1: API.OperationMethod<
   ToggleHostingHTTPSRedirectV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15328, __c479, 0) as any as S.Schema<ToggleHostingHTTPSRedirectV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(15360, __c480, 0) as any as S.Schema<ToggleHostingHTTPSRedirectV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20708,7 +20760,7 @@ export const toggleHostingMaintenanceModeV1: API.OperationMethod<
   ToggleHostingMaintenanceModeV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15360, __c480, 0) as any as S.Schema<ToggleHostingMaintenanceModeV1Request>,
+  input: __S(15392, __c481, 0) as any as S.Schema<ToggleHostingMaintenanceModeV1Request>,
   output: __S(16448, __c514, 0) as any as S.Schema<HostingV1JobsAcceptedJobResource>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -20729,7 +20781,7 @@ export const toggleHostingMemcachedObjectCacheV2: API.OperationMethod<
   ToggleHostingMemcachedObjectCacheV2Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15392, __c481, 0) as any as S.Schema<ToggleHostingMemcachedObjectCacheV2Request>,
+  input: __S(15424, __c482, 0) as any as S.Schema<ToggleHostingMemcachedObjectCacheV2Request>,
   output: __S(16448, __c514, 0) as any as S.Schema<HostingV1JobsAcceptedJobResource>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -20747,8 +20799,8 @@ export const toggleHostingWebsiteCacheV1: API.OperationMethod<
   ToggleHostingWebsiteCacheV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15424, __c482, 0) as any as S.Schema<ToggleHostingWebsiteCacheV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(15456, __c483, 0) as any as S.Schema<ToggleHostingWebsiteCacheV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20765,8 +20817,8 @@ export const uninstallAgencyHostingWebsiteSSLV1: API.OperationMethod<
   UninstallAgencyHostingWebsiteSSLV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15456, __c483, 0) as any as S.Schema<UninstallAgencyHostingWebsiteSSLV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(15488, __c484, 0) as any as S.Schema<UninstallAgencyHostingWebsiteSSLV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20783,8 +20835,8 @@ export const uninstallHostingSSLV1: API.OperationMethod<
   UninstallHostingSSLV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15488, __c484, 0) as any as S.Schema<UninstallHostingSSLV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(15520, __c485, 0) as any as S.Schema<UninstallHostingSSLV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20804,7 +20856,7 @@ export const uninstallHostingWordPressPluginsV2: API.OperationMethod<
   UninstallHostingWordPressPluginsV2Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15520, __c485, 0) as any as S.Schema<UninstallHostingWordPressPluginsV2Request>,
+  input: __S(15552, __c486, 0) as any as S.Schema<UninstallHostingWordPressPluginsV2Request>,
   output: __S(16448, __c514, 0) as any as S.Schema<HostingV1JobsAcceptedJobResource>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -20825,7 +20877,7 @@ export const uninstallHostingWordPressThemesV2: API.OperationMethod<
   UninstallHostingWordPressThemesV2Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15552, __c486, 0) as any as S.Schema<UninstallHostingWordPressThemesV2Request>,
+  input: __S(15584, __c487, 0) as any as S.Schema<UninstallHostingWordPressThemesV2Request>,
   output: __S(16448, __c514, 0) as any as S.Schema<HostingV1JobsAcceptedJobResource>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -20843,8 +20895,8 @@ export const uninstallVPSMonarxV1: API.OperationMethod<
   UninstallVPSMonarxV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15584, __c487, 0) as any as S.Schema<UninstallVPSMonarxV1Request>,
-  output: __S(18944, __c592, 0) as any as S.Schema<VPSV1ActionActionResource>,
+  input: __S(15616, __c488, 0) as any as S.Schema<UninstallVPSMonarxV1Request>,
+  output: __S(19008, __c594, 0) as any as S.Schema<VPSV1ActionActionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20861,8 +20913,8 @@ export const unlinkAgencyHostingDomainFromWebsiteV1: API.OperationMethod<
   UnlinkAgencyHostingDomainFromWebsiteV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15616, __c488, 0) as any as S.Schema<UnlinkAgencyHostingDomainFromWebsiteV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(15712, __c491, 0) as any as S.Schema<UnlinkAgencyHostingDomainFromWebsiteV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20879,8 +20931,8 @@ export const updateAgencyHostingWebsitePHPVersionV1: API.OperationMethod<
   UpdateAgencyHostingWebsitePHPVersionV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15712, __c491, 0) as any as S.Schema<UpdateAgencyHostingWebsitePHPVersionV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(15744, __c492, 0) as any as S.Schema<UpdateAgencyHostingWebsitePHPVersionV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20901,8 +20953,8 @@ export const updateDNSOneDNSRecordV1: API.OperationMethod<
   UpdateDNSOneDNSRecordV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15744, __c492, 0) as any as S.Schema<UpdateDNSOneDNSRecordV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(15776, __c493, 0) as any as S.Schema<UpdateDNSOneDNSRecordV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20919,8 +20971,8 @@ export const updateDomainDomainFolderV1: API.OperationMethod<
   UpdateDomainDomainFolderV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15776, __c493, 0) as any as S.Schema<UpdateDomainDomainFolderV1Request>,
-  output: __S(20288, __c634, 0) as any as S.Schema<DomainsV1FolderFolderResource>,
+  input: __S(15808, __c494, 0) as any as S.Schema<UpdateDomainDomainFolderV1Request>,
+  output: __S(20352, __c636, 0) as any as S.Schema<DomainsV1FolderFolderResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20937,7 +20989,7 @@ export const updateDomainDomainForwardingV1: API.OperationMethod<
   UpdateDomainDomainForwardingV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15808, __c494, 0) as any as S.Schema<UpdateDomainDomainForwardingV1Request>,
+  input: __S(15840, __c495, 0) as any as S.Schema<UpdateDomainDomainForwardingV1Request>,
   output: __S(16864, __c527, 0) as any as S.Schema<DomainsV1ForwardingForwardingResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -20955,8 +21007,8 @@ export const updateDomainDomainNameserversV1: API.OperationMethod<
   UpdateDomainDomainNameserversV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15840, __c495, 0) as any as S.Schema<UpdateDomainDomainNameserversV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(15872, __c496, 0) as any as S.Schema<UpdateDomainDomainNameserversV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -20978,7 +21030,7 @@ export const updateEcommerceAnEcommerceWebhookV1: API.OperationMethod<
   UpdateEcommerceAnEcommerceWebhookV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15872, __c496, 0) as any as S.Schema<UpdateEcommerceAnEcommerceWebhookV1Request>,
+  input: __S(15904, __c497, 0) as any as S.Schema<UpdateEcommerceAnEcommerceWebhookV1Request>,
   output: __S(4736, __c148, 0) as any as S.Schema<EcommerceV1WebhookWebhookResource>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -21001,10 +21053,10 @@ export const updateEcommerceAPaymentMethodV1: API.OperationMethod<
   UpdateEcommerceAPaymentMethodV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15904, __c497, 0) as any as S.Schema<UpdateEcommerceAPaymentMethodV1Request>,
+  input: __S(15936, __c498, 0) as any as S.Schema<UpdateEcommerceAPaymentMethodV1Request>,
   output: __S(
-    15908,
-    __c497,
+    15940,
+    __c498,
     4,
   ) as any as S.Schema<EcommerceV1PaymentProviderPaymentProviderUpdateResource>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
@@ -21023,8 +21075,8 @@ export const updateEcommerceAProductV1: API.OperationMethod<
   UpdateEcommerceAProductV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15939, __c498, 3) as any as S.Schema<UpdateEcommerceAProductV1Request>,
-  output: __S(15940, __c498, 4) as any as S.Schema<EcommerceV1ProductProductResponseResource>,
+  input: __S(15971, __c499, 3) as any as S.Schema<UpdateEcommerceAProductV1Request>,
+  output: __S(15972, __c499, 4) as any as S.Schema<EcommerceV1ProductProductResponseResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21047,8 +21099,8 @@ export const updateEcommerceAShippingRateV1: API.OperationMethod<
   UpdateEcommerceAShippingRateV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15968, __c499, 0) as any as S.Schema<UpdateEcommerceAShippingRateV1Request>,
-  output: __S(18048, __c564, 0) as any as S.Schema<EcommerceV1ShippingRateRateResponseResource>,
+  input: __S(16000, __c500, 0) as any as S.Schema<UpdateEcommerceAShippingRateV1Request>,
+  output: __S(18112, __c566, 0) as any as S.Schema<EcommerceV1ShippingRateRateResponseResource>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21071,8 +21123,8 @@ export const updateEcommerceAShippingZoneV1: API.OperationMethod<
   UpdateEcommerceAShippingZoneV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16000, __c500, 0) as any as S.Schema<UpdateEcommerceAShippingZoneV1Request>,
-  output: __S(18178, __c568, 2) as any as S.Schema<EcommerceV1ShippingZoneZoneResponseResource>,
+  input: __S(16096, __c503, 0) as any as S.Schema<UpdateEcommerceAShippingZoneV1Request>,
+  output: __S(18242, __c570, 2) as any as S.Schema<EcommerceV1ShippingZoneZoneResponseResource>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21094,8 +21146,8 @@ export const updateEcommerceATaxRegionV1: API.OperationMethod<
   UpdateEcommerceATaxRegionV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16096, __c503, 0) as any as S.Schema<UpdateEcommerceATaxRegionV1Request>,
-  output: __S(18304, __c572, 0) as any as S.Schema<EcommerceV1TaxTaxRegionResponseResource>,
+  input: __S(16128, __c504, 0) as any as S.Schema<UpdateEcommerceATaxRegionV1Request>,
+  output: __S(18368, __c574, 0) as any as S.Schema<EcommerceV1TaxTaxRegionResponseResource>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21117,7 +21169,7 @@ export const updateEcommerceOrderTrackingV1: API.OperationMethod<
   UpdateEcommerceOrderTrackingV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16130, __c504, 2) as any as S.Schema<UpdateEcommerceOrderTrackingV1Request>,
+  input: __S(16162, __c505, 2) as any as S.Schema<UpdateEcommerceOrderTrackingV1Request>,
   output: __S(4811, __c150, 11) as any as S.Schema<EcommerceV1OrderOrderDetailResponseResource>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -21135,8 +21187,8 @@ export const updateEcommerceProductVariantsInBatchV1: API.OperationMethod<
   UpdateEcommerceProductVariantsInBatchV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16162, __c505, 2) as any as S.Schema<UpdateEcommerceProductVariantsInBatchV1Request>,
-  output: __S(16163, __c505, 3) as any as S.Schema<EcommerceV1VariantVariantListResponseResource>,
+  input: __S(16194, __c506, 2) as any as S.Schema<UpdateEcommerceProductVariantsInBatchV1Request>,
+  output: __S(16195, __c506, 3) as any as S.Schema<EcommerceV1VariantVariantListResponseResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21156,7 +21208,7 @@ export const updateEcommerceQuickLinkSocialProfilesV1: API.OperationMethod<
   UpdateEcommerceQuickLinkSocialProfilesV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16192, __c506, 0) as any as S.Schema<UpdateEcommerceQuickLinkSocialProfilesV1Request>,
+  input: __S(16224, __c507, 0) as any as S.Schema<UpdateEcommerceQuickLinkSocialProfilesV1Request>,
   output: __S(4929, __c154, 1) as any as S.Schema<EcommerceV1StoreSocialProfilesResource>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -21174,10 +21226,10 @@ export const updateEcommerceSalesChannelV1: API.OperationMethod<
   UpdateEcommerceSalesChannelV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16224, __c507, 0) as any as S.Schema<UpdateEcommerceSalesChannelV1Request>,
+  input: __S(16256, __c508, 0) as any as S.Schema<UpdateEcommerceSalesChannelV1Request>,
   output: __S(
-    17984,
-    __c562,
+    18048,
+    __c564,
     0,
   ) as any as S.Schema<EcommerceV1SalesChannelSalesChannelUpdateResource>,
   errors: [UnprocessableEntity],
@@ -21200,7 +21252,7 @@ export const updateEcommerceStoreSettingsV1: API.OperationMethod<
   UpdateEcommerceStoreSettingsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16257, __c508, 1) as any as S.Schema<UpdateEcommerceStoreSettingsV1Request>,
+  input: __S(16289, __c509, 1) as any as S.Schema<UpdateEcommerceStoreSettingsV1Request>,
   output: __S(14594, __c456, 2) as any as S.Schema<EcommerceV1StoreStoreDetailsResource>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -21218,8 +21270,8 @@ export const updateEcommerceStoreV1: API.OperationMethod<
   UpdateEcommerceStoreV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16288, __c509, 0) as any as S.Schema<UpdateEcommerceStoreV1Request>,
-  output: __S(16289, __c509, 1) as any as S.Schema<EcommerceV1StoreStoreUpdateResource>,
+  input: __S(16320, __c510, 0) as any as S.Schema<UpdateEcommerceStoreV1Request>,
+  output: __S(16321, __c510, 1) as any as S.Schema<EcommerceV1StoreStoreUpdateResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21236,8 +21288,8 @@ export const updateHostingGitAutoDeploymentSettingsV1: API.OperationMethod<
   UpdateHostingGitAutoDeploymentSettingsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16320, __c510, 0) as any as S.Schema<UpdateHostingGitAutoDeploymentSettingsV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(16352, __c511, 0) as any as S.Schema<UpdateHostingGitAutoDeploymentSettingsV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21257,7 +21309,7 @@ export const updateHostingHostingerWordPressPluginV2: API.OperationMethod<
   UpdateHostingHostingerWordPressPluginV2Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16352, __c511, 0) as any as S.Schema<UpdateHostingHostingerWordPressPluginV2Request>,
+  input: __S(16384, __c512, 0) as any as S.Schema<UpdateHostingHostingerWordPressPluginV2Request>,
   output: __S(16448, __c514, 0) as any as S.Schema<HostingV1JobsAcceptedJobResource>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -21275,7 +21327,7 @@ export const updateHostingNodeJsBuildSettingsV1: API.OperationMethod<
   UpdateHostingNodeJsBuildSettingsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16384, __c512, 0) as any as S.Schema<UpdateHostingNodeJsBuildSettingsV1Request>,
+  input: __S(16512, __c516, 0) as any as S.Schema<UpdateHostingNodeJsBuildSettingsV1Request>,
   output: __S(6368, __c199, 0) as any as S.Schema<HostingV1NodeJsStoredBuildSettingsResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -21293,8 +21345,8 @@ export const updateHostingPHPExtensionsV1: API.OperationMethod<
   UpdateHostingPHPExtensionsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16512, __c516, 0) as any as S.Schema<UpdateHostingPHPExtensionsV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(16544, __c517, 0) as any as S.Schema<UpdateHostingPHPExtensionsV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21311,8 +21363,8 @@ export const updateHostingPHPOptionsV1: API.OperationMethod<
   UpdateHostingPHPOptionsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16545, __c517, 1) as any as S.Schema<UpdateHostingPHPOptionsV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(16577, __c518, 1) as any as S.Schema<UpdateHostingPHPOptionsV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21329,7 +21381,7 @@ export const updateHostingPHPVersionV2: API.OperationMethod<
   UpdateHostingPHPVersionV2Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16576, __c518, 0) as any as S.Schema<UpdateHostingPHPVersionV2Request>,
+  input: __S(16608, __c519, 0) as any as S.Schema<UpdateHostingPHPVersionV2Request>,
   output: __S(16448, __c514, 0) as any as S.Schema<HostingV1JobsAcceptedJobResource>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -21347,7 +21399,7 @@ export const updateHostingWordPressCoreV1: API.OperationMethod<
   UpdateHostingWordPressCoreV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16608, __c519, 0) as any as S.Schema<UpdateHostingWordPressCoreV1Request>,
+  input: __S(16640, __c520, 0) as any as S.Schema<UpdateHostingWordPressCoreV1Request>,
   output: __S(16448, __c514, 0) as any as S.Schema<HostingV1JobsAcceptedJobResource>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -21365,8 +21417,8 @@ export const updateHostingWordPressPluginsV1: API.OperationMethod<
   UpdateHostingWordPressPluginsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16640, __c520, 0) as any as S.Schema<UpdateHostingWordPressPluginsV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(16672, __c521, 0) as any as S.Schema<UpdateHostingWordPressPluginsV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21383,8 +21435,8 @@ export const updateHostingWordPressThemesV1: API.OperationMethod<
   UpdateHostingWordPressThemesV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16672, __c521, 0) as any as S.Schema<UpdateHostingWordPressThemesV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(16704, __c522, 0) as any as S.Schema<UpdateHostingWordPressThemesV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21401,8 +21453,8 @@ export const updateMailAutoreplyV1: API.OperationMethod<
   UpdateMailAutoreplyV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16704, __c522, 0) as any as S.Schema<UpdateMailAutoreplyV1Request>,
-  output: __S(19392, __c606, 0) as any as S.Schema<MailV1AutorepliesAutoreplyResource>,
+  input: __S(16736, __c523, 0) as any as S.Schema<UpdateMailAutoreplyV1Request>,
+  output: __S(19456, __c608, 0) as any as S.Schema<MailV1AutorepliesAutoreplyResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21423,7 +21475,7 @@ export const updateMailWebhookV1: API.OperationMethod<
   UpdateMailWebhookV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16736, __c523, 0) as any as S.Schema<UpdateMailWebhookV1Request>,
+  input: __S(16768, __c524, 0) as any as S.Schema<UpdateMailWebhookV1Request>,
   output: __S(7008, __c219, 0) as any as S.Schema<MailV1WebhooksWebhookResource>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -21441,8 +21493,8 @@ export const updateReachAContactFieldV1: API.OperationMethod<
   UpdateReachAContactFieldV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16770, __c524, 2) as any as S.Schema<UpdateReachAContactFieldV1Request>,
-  output: __S(19776, __c618, 0) as any as S.Schema<ReachV1ContactsFieldsContactFieldResource>,
+  input: __S(16802, __c525, 2) as any as S.Schema<UpdateReachAContactFieldV1Request>,
+  output: __S(19840, __c620, 0) as any as S.Schema<ReachV1ContactsFieldsContactFieldResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21459,8 +21511,8 @@ export const updateReachAContactV1: API.OperationMethod<
   UpdateReachAContactV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16800, __c525, 0) as any as S.Schema<UpdateReachAContactV1Request>,
-  output: __S(16801, __c525, 1) as any as S.Schema<ReachV1ContactsProfileContactUpdateResource>,
+  input: __S(16896, __c528, 0) as any as S.Schema<UpdateReachAContactV1Request>,
+  output: __S(16897, __c528, 1) as any as S.Schema<ReachV1ContactsProfileContactUpdateResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21477,8 +21529,8 @@ export const updateReachAProfileSegmentV1: API.OperationMethod<
   UpdateReachAProfileSegmentV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16896, __c528, 0) as any as S.Schema<UpdateReachAProfileSegmentV1Request>,
-  output: __S(20000, __c625, 0) as any as S.Schema<ReachV1ContactsSegmentsSegmentResource>,
+  input: __S(16928, __c529, 0) as any as S.Schema<UpdateReachAProfileSegmentV1Request>,
+  output: __S(20064, __c627, 0) as any as S.Schema<ReachV1ContactsSegmentsSegmentResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21495,8 +21547,8 @@ export const updateReachCampaignV1: API.OperationMethod<
   UpdateReachCampaignV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16928, __c529, 0) as any as S.Schema<UpdateReachCampaignV1Request>,
-  output: __S(19873, __c621, 1) as any as S.Schema<ReachV1CampaignsCreatedCampaignResource>,
+  input: __S(16960, __c530, 0) as any as S.Schema<UpdateReachCampaignV1Request>,
+  output: __S(19937, __c623, 1) as any as S.Schema<ReachV1CampaignsCreatedCampaignResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21513,8 +21565,8 @@ export const updateReachFormTemplateV1: API.OperationMethod<
   UpdateReachFormTemplateV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16960, __c530, 0) as any as S.Schema<UpdateReachFormTemplateV1Request>,
-  output: __S(16961, __c530, 1) as any as S.Schema<ReachV1FormsFormTemplateVersionResource>,
+  input: __S(16992, __c531, 0) as any as S.Schema<UpdateReachFormTemplateV1Request>,
+  output: __S(16993, __c531, 1) as any as S.Schema<ReachV1FormsFormTemplateVersionResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21531,8 +21583,8 @@ export const updateReachFormV1: API.OperationMethod<
   UpdateReachFormV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16992, __c531, 0) as any as S.Schema<UpdateReachFormV1Request>,
-  output: __S(20097, __c628, 1) as any as S.Schema<ReachV1FormsFormResource>,
+  input: __S(17024, __c532, 0) as any as S.Schema<UpdateReachFormV1Request>,
+  output: __S(20161, __c630, 1) as any as S.Schema<ReachV1FormsFormResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21549,7 +21601,7 @@ export const updateReachProfileSettingsV1: API.OperationMethod<
   UpdateReachProfileSettingsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17024, __c532, 0) as any as S.Schema<UpdateReachProfileSettingsV1Request>,
+  input: __S(17056, __c533, 0) as any as S.Schema<UpdateReachProfileSettingsV1Request>,
   output: __S(7488, __c234, 0) as any as S.Schema<ReachV1ProfilesSettingsSettingsResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -21567,7 +21619,7 @@ export const updateReachSendingDomainV1: API.OperationMethod<
   UpdateReachSendingDomainV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17056, __c533, 0) as any as S.Schema<UpdateReachSendingDomainV1Request>,
+  input: __S(17088, __c534, 0) as any as S.Schema<UpdateReachSendingDomainV1Request>,
   output: __S(7202, __c225, 2) as any as S.Schema<ReachV1ProfilesDomainsSendingDomainResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -21585,8 +21637,8 @@ export const updateVPSFirewallRuleV1: API.OperationMethod<
   UpdateVPSFirewallRuleV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17088, __c534, 0) as any as S.Schema<UpdateVPSFirewallRuleV1Request>,
-  output: __S(20352, __c636, 0) as any as S.Schema<VPSV1FirewallFirewallRuleResource>,
+  input: __S(17120, __c535, 0) as any as S.Schema<UpdateVPSFirewallRuleV1Request>,
+  output: __S(20416, __c638, 0) as any as S.Schema<VPSV1FirewallFirewallRuleResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21603,8 +21655,8 @@ export const validateDNSDNSRecordsV1: API.OperationMethod<
   ValidateDNSDNSRecordsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17124, __c535, 4) as any as S.Schema<ValidateDNSDNSRecordsV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(17156, __c536, 4) as any as S.Schema<ValidateDNSDNSRecordsV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21621,14 +21673,32 @@ export const verifyHostingDomainOwnershipV1: API.OperationMethod<
   VerifyHostingDomainOwnershipV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17152, __c536, 0) as any as S.Schema<VerifyHostingDomainOwnershipV1Request>,
-  output: __S(17153, __c536, 1) as any as S.Schema<HostingV1DomainsDomainAccessResource>,
+  input: __S(17184, __c537, 0) as any as S.Schema<VerifyHostingDomainOwnershipV1Request>,
+  output: __S(17185, __c537, 1) as any as S.Schema<HostingV1DomainsDomainAccessResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "VerifyHostingDomainOwnershipV1",
+}));
+
+export type VerifyMailMailDomainOwnershipV1Error = UnprocessableEntity | HostingerOpError;
+/** Verify mail domain ownership Check whether you own a domain before attaching it to a mail order, and get the DNS records that prove ownership when you do not own it yet. A domain registered in your Hostinger account, or one whose ownership was proven before, returns `is_verified: true` and needs nothing else. For any other domain the response has `is_verified: false` together with a TXT record and a list of nameservers: add the TXT record to the domain's DNS zone, or point the domain to the nameservers, then call this endpoint again. Each call re-checks the domain. DNS changes take time to propagate, so wait about a minute between calls. Once the domain is verified, attach it to the order with the set up order domain endpoint (`POST /api/mail/v1/orders/{orderId}/setup`). */
+export const verifyMailMailDomainOwnershipV1: API.OperationMethod<
+  VerifyMailMailDomainOwnershipV1Request,
+  MailV1DomainsDomainOwnershipResource,
+  VerifyMailMailDomainOwnershipV1Error,
+  HostingerOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(17280, __c540, 0) as any as S.Schema<VerifyMailMailDomainOwnershipV1Request>,
+  output: __S(17282, __c540, 2) as any as S.Schema<MailV1DomainsDomainOwnershipResource>,
+  errors: [UnprocessableEntity],
+  serviceErrors: HostingerServiceErrors,
+  protocol: HostingerProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "VerifyMailMailDomainOwnershipV1",
 }));
 
 export type VPSCreatePostInstallScriptV1Error = UnprocessableEntity | HostingerOpError;
@@ -21639,8 +21709,8 @@ export const vPSCreatePostInstallScriptV1: API.OperationMethod<
   VPSCreatePostInstallScriptV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17184, __c537, 0) as any as S.Schema<VPSCreatePostInstallScriptV1Request>,
-  output: __S(17216, __c538, 0) as any as S.Schema<VPSV1PostInstallScriptPostInstallScriptResource>,
+  input: __S(17312, __c541, 0) as any as S.Schema<VPSCreatePostInstallScriptV1Request>,
+  output: __S(17344, __c542, 0) as any as S.Schema<VPSV1PostInstallScriptPostInstallScriptResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21657,8 +21727,8 @@ export const vPSDeletePostInstallScriptV1: API.OperationMethod<
   VPSDeletePostInstallScriptV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17312, __c541, 0) as any as S.Schema<VPSDeletePostInstallScriptV1Request>,
-  output: __S(18400, __c575, 0) as any as S.Schema<CommonSuccessEmptyResource>,
+  input: __S(17376, __c543, 0) as any as S.Schema<VPSDeletePostInstallScriptV1Request>,
+  output: __S(18464, __c577, 0) as any as S.Schema<CommonSuccessEmptyResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21675,8 +21745,8 @@ export const vPSGetDataCenterListV1: API.OperationMethod<
   VPSGetDataCenterListV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17344, __c542, 0) as any as S.Schema<VPSGetDataCenterListV1Request>,
-  output: __S(17347, __c542, 3) as any as S.Schema<VPSGetDataCenterListV1Response>,
+  input: __S(17408, __c544, 0) as any as S.Schema<VPSGetDataCenterListV1Request>,
+  output: __S(17411, __c544, 3) as any as S.Schema<VPSGetDataCenterListV1Response>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21693,8 +21763,8 @@ export const vPSGetFirewallListV1: API.OperationMethod<
   VPSGetFirewallListV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17376, __c543, 0) as any as S.Schema<VPSGetFirewallListV1Request>,
-  output: __S(17378, __c543, 2) as any as S.Schema<VPSGetFirewallListV1Response>,
+  input: __S(17440, __c545, 0) as any as S.Schema<VPSGetFirewallListV1Request>,
+  output: __S(17442, __c545, 2) as any as S.Schema<VPSGetFirewallListV1Response>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21711,8 +21781,8 @@ export const vPSGetPostInstallScriptsV1: API.OperationMethod<
   VPSGetPostInstallScriptsV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17408, __c544, 0) as any as S.Schema<VPSGetPostInstallScriptsV1Request>,
-  output: __S(17410, __c544, 2) as any as S.Schema<VPSGetPostInstallScriptsV1Response>,
+  input: __S(17472, __c546, 0) as any as S.Schema<VPSGetPostInstallScriptsV1Request>,
+  output: __S(17474, __c546, 2) as any as S.Schema<VPSGetPostInstallScriptsV1Response>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21729,8 +21799,8 @@ export const vPSGetPostInstallScriptV1: API.OperationMethod<
   VPSGetPostInstallScriptV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17440, __c545, 0) as any as S.Schema<VPSGetPostInstallScriptV1Request>,
-  output: __S(17216, __c538, 0) as any as S.Schema<VPSV1PostInstallScriptPostInstallScriptResource>,
+  input: __S(17504, __c547, 0) as any as S.Schema<VPSGetPostInstallScriptV1Request>,
+  output: __S(17344, __c542, 0) as any as S.Schema<VPSV1PostInstallScriptPostInstallScriptResource>,
   errors: [],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21747,8 +21817,8 @@ export const vPSPurchaseNewVirtualMachineV1: API.OperationMethod<
   VPSPurchaseNewVirtualMachineV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17473, __c546, 1) as any as S.Schema<VPSPurchaseNewVirtualMachineV1Request>,
-  output: __S(17474, __c546, 2) as any as S.Schema<BillingV1OrderVirtualMachineOrderResource>,
+  input: __S(17537, __c548, 1) as any as S.Schema<VPSPurchaseNewVirtualMachineV1Request>,
+  output: __S(17538, __c548, 2) as any as S.Schema<BillingV1OrderVirtualMachineOrderResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21765,7 +21835,7 @@ export const vPSSetupPurchasedVirtualMachineV1: API.OperationMethod<
   VPSSetupPurchasedVirtualMachineV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17536, __c548, 0) as any as S.Schema<VPSSetupPurchasedVirtualMachineV1Request>,
+  input: __S(17600, __c550, 0) as any as S.Schema<VPSSetupPurchasedVirtualMachineV1Request>,
   output: __S(8098, __c253, 2) as any as S.Schema<VPSV1VirtualMachineVirtualMachineResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
@@ -21783,8 +21853,8 @@ export const vPSUpdatePostInstallScriptV1: API.OperationMethod<
   VPSUpdatePostInstallScriptV1Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17568, __c549, 0) as any as S.Schema<VPSUpdatePostInstallScriptV1Request>,
-  output: __S(17216, __c538, 0) as any as S.Schema<VPSV1PostInstallScriptPostInstallScriptResource>,
+  input: __S(17632, __c551, 0) as any as S.Schema<VPSUpdatePostInstallScriptV1Request>,
+  output: __S(17344, __c542, 0) as any as S.Schema<VPSV1PostInstallScriptPostInstallScriptResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
@@ -21832,7 +21902,7 @@ function __c2(j: number): any {
         S.Struct({
           profileUuid: S.String.pipe(T.Label()),
           formUuid: S.String.pipe(T.Label()),
-          tag_uuids: __S(20256, __c633, 0),
+          tag_uuids: __S(20320, __c635, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -22029,7 +22099,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           virtualMachineId: S.Number.pipe(T.Label()),
-          keys: __S(20256, __c633, 0),
+          keys: __S(20320, __c635, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -22930,7 +23000,7 @@ function __c69(j: number): any {
         S.Struct({
           new_whois_id: S.Number,
           domain: S.String,
-          change_for: __S(17760, __c555, 0),
+          change_for: __S(17824, __c557, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/api/domains/v1/whois/change", code: 200 })),
       ).annotate({ identifier: "DomainsChangeWHOISProfileForDomainV1Request" });
   }
@@ -22942,7 +23012,7 @@ function __c70(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/domains/v1/folders", code: 200 })),
       ).annotate({ identifier: "DomainsGetDomainFolderListV1Request" });
     case 1:
-      return S.Array(__S(20288, __c634, 0));
+      return S.Array(__S(20352, __c636, 0));
     case 2:
       return S.suspend(() => __S(2241, __c70, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "DomainsGetDomainFolderListV1Response",
@@ -23099,7 +23169,7 @@ function __c80(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/domains/v1/whois", code: 200 })),
       ).annotate({ identifier: "DomainsGetWHOISProfileListV1Request" });
     case 1:
-      return S.Array(__S(17280, __c540, 0));
+      return S.Array(__S(17248, __c539, 0));
     case 2:
       return S.suspend(() => __S(2561, __c80, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "DomainsGetWHOISProfileListV1Response",
@@ -23166,7 +23236,7 @@ function __c84(j: number): any {
 function __c85(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(20256, __c633, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(20320, __c635, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "DomainsSuggestDomainNamesFromADescriptionV1Response",
       });
   }
@@ -23240,7 +23310,7 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           store_id: S.String.pipe(T.Label()),
-          product_ids: __S(20256, __c633, 0),
+          product_ids: __S(20320, __c635, 0),
           type: S.String,
         }).pipe(
           T.Http({
@@ -23321,7 +23391,7 @@ function __c92(j: number): any {
       return S.suspend(() =>
         S.Struct({
           upload_url: S.optional(S.String),
-          fields: S.optional(__S(19840, __c620, 0)),
+          fields: S.optional(__S(19904, __c622, 0)),
           object_name: S.optional(S.String),
           max_bytes: S.optional(S.Number),
         }),
@@ -23514,7 +23584,7 @@ function __c100(j: number): any {
       return S.suspend(() =>
         S.Struct({
           websiteId: S.String.pipe(T.Label()),
-          message: __S(18721, __c585, 1),
+          message: __S(18785, __c587, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -23799,7 +23869,7 @@ function __c116(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          names: S.optional(__S(20256, __c633, 0)),
+          names: S.optional(__S(20320, __c635, 0)),
           expires_at: S.optional(S.String),
           created_at: S.optional(S.String),
         }),
@@ -23819,7 +23889,7 @@ function __c116(j: number): any {
           parent_fqdn: S.optional(S.NullOr(S.String)),
           ipv6: S.optional(S.NullOr(S.String)),
           created_at: S.optional(S.String),
-          nameservers: S.optional(__S(20256, __c633, 0)),
+          nameservers: S.optional(__S(20320, __c635, 0)),
           ssl_cert: S.optional(S.NullOr(__S(3713, __c116, 1))),
           custom_ssl_cert: S.optional(S.NullOr(__S(3714, __c116, 2))),
         }),
@@ -24091,7 +24161,7 @@ function __c121(j: number): any {
           is_outdated: S.Boolean,
           scanned_at: S.NullOr(S.String),
           categories: S.NullOr(__S(3873, __c121, 1)),
-          unassessed_categories: S.NullOr(__S(20256, __c633, 0)),
+          unassessed_categories: S.NullOr(__S(20320, __c635, 0)),
           results: S.NullOr(__S(3875, __c121, 3)),
         }),
       ).annotate({ identifier: "AgentReadinessV1ScansScanResource" });
@@ -24196,7 +24266,7 @@ function __c126(j: number): any {
         S.Struct({
           profileUuid: S.String.pipe(T.Label()),
           tagUuid: S.String.pipe(T.Label()),
-          contact_uuids: S.optional(__S(20256, __c633, 0)),
+          contact_uuids: S.optional(__S(20320, __c635, 0)),
           all_contacts: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -24231,7 +24301,7 @@ function __c128(j: number): any {
           name: S.optional(S.String),
           budget_daily: S.optional(S.NullOr(S.String)),
           budget_monthly: S.optional(S.NullOr(S.String)),
-          blocked_models: S.optional(__S(20256, __c633, 0)),
+          blocked_models: S.optional(__S(20320, __c635, 0)),
           expires_at: S.optional(S.NullOr(S.String)),
           is_default: S.optional(S.Boolean),
           is_strict_parameter_mode: S.optional(S.Boolean),
@@ -24276,14 +24346,14 @@ function __c130(j: number): any {
           name: S.optional(S.String),
           owned_by: S.optional(S.NullOr(S.String)),
           is_featured: S.optional(S.Boolean),
-          labels: S.optional(__S(20256, __c633, 0)),
+          labels: S.optional(__S(20320, __c635, 0)),
           pricing: S.optional(__S(4161, __c130, 1)),
           max_input_tokens: S.optional(S.NullOr(S.Number)),
           max_output_tokens: S.optional(S.NullOr(S.Number)),
           context_size: S.optional(S.Number),
           expiration_date: S.optional(S.NullOr(S.String)),
-          supported_parameters: S.optional(S.NullOr(__S(20256, __c633, 0))),
-          supported_endpoints: S.optional(__S(20256, __c633, 0)),
+          supported_parameters: S.optional(S.NullOr(__S(20320, __c635, 0))),
+          supported_endpoints: S.optional(__S(20320, __c635, 0)),
           created_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "AIRouterV1ModelModelResource" });
@@ -24440,7 +24510,7 @@ function __c135(j: number): any {
 function __c136(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(20256, __c633, 0));
+      return S.Array(__S(20320, __c635, 0));
   }
 }
 function __c137(j: number): any {
@@ -24651,7 +24721,7 @@ function __c146(j: number): any {
           occurred_at: S.String,
           store_id: S.String,
           sales_channel_id: S.optional(S.NullOr(S.String)),
-          sales_channel_ids: S.optional(__S(20256, __c633, 0)),
+          sales_channel_ids: S.optional(__S(20320, __c635, 0)),
           ordering_key: S.String,
           version: S.String,
           data: __S(4672, __c146, 0),
@@ -24681,7 +24751,7 @@ function __c148(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endpoint: __S(17696, __c553, 0),
+          endpoint: __S(17760, __c555, 0),
         }),
       ).annotate({ identifier: "EcommerceV1WebhookWebhookResource" });
   }
@@ -24708,7 +24778,7 @@ function __c150(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(S.NullOr(__S(19840, __c620, 0))),
+          attributes: S.optional(S.NullOr(__S(19904, __c622, 0))),
         }),
       ).annotate({ identifier: "EcommerceV1OrderOrderMetadataResource" });
     case 1:
@@ -25100,7 +25170,7 @@ function __c162(j: number): any {
           id: S.optional(S.Number),
           model_tag: S.optional(S.String),
           parameter_count: S.optional(S.Number),
-          capabilities: S.optional(__S(17760, __c555, 0)),
+          capabilities: S.optional(__S(17824, __c557, 0)),
           dark_image_id: S.optional(S.NullOr(S.String)),
           light_image_id: S.optional(S.NullOr(S.String)),
         }),
@@ -25346,7 +25416,7 @@ function __c172(j: number): any {
           is_template: S.optional(S.Boolean),
           is_in_progress: S.optional(S.Boolean),
           is_generating: S.optional(S.Boolean),
-          actions_in_progress: S.optional(__S(20256, __c633, 0)),
+          actions_in_progress: S.optional(__S(20320, __c635, 0)),
           has_ecommerce_store: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "HorizonsV1WebsitesWebsiteUrlResource" });
@@ -25863,7 +25933,7 @@ function __c197(j: number): any {
           entry_file: S.NullOr(S.String),
           package_manager: S.NullOr(S.String),
           runtime: S.optional(S.NullOr(S.String)),
-          available_scripts: __S(20256, __c633, 0),
+          available_scripts: __S(20320, __c635, 0),
         }),
       ).annotate({ identifier: "HostingV1NodeJsBuildSettingsResource" });
   }
@@ -25912,7 +25982,7 @@ function __c200(j: number): any {
           period: S.optional(S.String.pipe(T.Query())),
           from_line: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          levels: S.optional(__S(17760, __c555, 0).pipe(T.Query())),
+          levels: S.optional(__S(17824, __c557, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -26109,7 +26179,7 @@ function __c206(j: number): any {
           failure_reason: S.NullOr(S.String),
           retry_after_seconds: S.NullOr(S.Number),
           version: S.NullOr(S.String),
-          next_steps: __S(20256, __c633, 0),
+          next_steps: __S(20320, __c635, 0),
         }),
       ).annotate({ identifier: "HostingV1PocketBaseBackendResource" });
   }
@@ -26177,7 +26247,7 @@ function __c209(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          logs: __S(20256, __c633, 0),
+          logs: __S(20320, __c635, 0),
         }),
       ).annotate({ identifier: "HostingV1WebsitesErrorLogsResource" });
   }
@@ -26408,10 +26478,10 @@ function __c219(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          mailbox: S.optional(__S(19264, __c602, 0)),
+          mailbox: S.optional(__S(19328, __c604, 0)),
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
-          events: S.optional(__S(17760, __c555, 0)),
+          events: S.optional(__S(17824, __c557, 0)),
           status: S.optional(S.String),
           url: S.optional(S.String),
           created_at: S.optional(S.String),
@@ -26501,7 +26571,7 @@ function __c222(j: number): any {
           is_smart_send: S.optional(S.Boolean),
           is_all_contacts: S.optional(S.Boolean),
           delivery: S.optional(__S(7105, __c222, 1)),
-          segment_uuids: S.optional(__S(20256, __c633, 0)),
+          segment_uuids: S.optional(__S(20320, __c635, 0)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.NullOr(S.String)),
           sent_at: S.optional(S.NullOr(S.String)),
@@ -26606,8 +26676,8 @@ function __c226(j: number): any {
           label: S.optional(S.String),
           slug: S.optional(S.String),
           value: S.optional(S.NullOr(S.String)),
-          selected_option_uuids: S.optional(__S(20256, __c633, 0)),
-          options: S.optional(__S(19745, __c617, 1)),
+          selected_option_uuids: S.optional(__S(20320, __c635, 0)),
+          options: S.optional(__S(19809, __c619, 1)),
         }),
       ).annotate({ identifier: "ReachV1ContactsFieldsContactFieldValueResource" });
     case 2:
@@ -26830,12 +26900,12 @@ function __c234(j: number): any {
           font_family: S.optional(S.NullOr(S.String)),
           heading_font_family: S.optional(S.NullOr(S.String)),
           logo_url: S.optional(S.NullOr(S.String)),
-          social_links: S.optional(S.NullOr(__S(20256, __c633, 0))),
-          socials: S.optional(S.NullOr(__S(19840, __c620, 0))),
+          social_links: S.optional(S.NullOr(__S(20320, __c635, 0))),
+          socials: S.optional(S.NullOr(__S(19904, __c622, 0))),
           about: S.optional(S.NullOr(S.String)),
-          keywords: S.optional(S.NullOr(__S(20256, __c633, 0))),
-          topics: S.optional(S.NullOr(__S(20256, __c633, 0))),
-          selling_points: S.optional(S.NullOr(__S(20256, __c633, 0))),
+          keywords: S.optional(S.NullOr(__S(20320, __c635, 0))),
+          topics: S.optional(S.NullOr(__S(20320, __c635, 0))),
+          selling_points: S.optional(S.NullOr(__S(20320, __c635, 0))),
           sender_name: S.optional(S.NullOr(S.String)),
           sender_email: S.optional(S.NullOr(S.String)),
         }),
@@ -26951,7 +27021,7 @@ function __c237(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          records: S.optional(__S(20256, __c633, 0)),
+          records: S.optional(__S(20320, __c635, 0)),
         }),
       ).annotate({
         identifier: "ReachV1ProfilesDomainsDomainVerificationResourceVerificationsItem",
@@ -26981,13 +27051,13 @@ function __c238(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(20256, __c633, 0),
+          domains: __S(20320, __c635, 0),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/direct/verifications/active", code: 200 })),
       ).annotate({ identifier: "GetV2DomainVerificationsDIRECTRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          records: S.optional(__S(20256, __c633, 0)),
+          records: S.optional(__S(20320, __c635, 0)),
           last_verification_attempt: S.optional(S.String),
           next_verification_attempt: S.optional(S.String),
           verification_expiration: S.optional(S.String),
@@ -27016,7 +27086,7 @@ function __c238(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          records: S.optional(__S(20256, __c633, 0)),
+          records: S.optional(__S(20320, __c635, 0)),
         }),
       ).annotate({
         identifier:
@@ -27091,7 +27161,7 @@ function __c240(j: number): any {
         ),
       ).annotate({ identifier: "GetVPSActionsV1Request" });
     case 1:
-      return S.Array(__S(18944, __c592, 0));
+      return S.Array(__S(19008, __c594, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -27494,7 +27564,7 @@ function __c258(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nameserver: S.optional(S.String),
-          records: S.optional(S.NullOr(__S(20256, __c633, 0))),
+          records: S.optional(S.NullOr(__S(20320, __c635, 0))),
           ttl: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DNSV1PropagationNameserverAnswerResource" });
@@ -27516,7 +27586,7 @@ function __c258(j: number): any {
           location: S.optional(S.String),
           latitude: S.optional(S.Number),
           longitude: S.optional(S.Number),
-          records: S.optional(S.NullOr(__S(20256, __c633, 0))),
+          records: S.optional(S.NullOr(__S(20320, __c635, 0))),
           is_propagated: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "DNSV1PropagationVantagePointResource" });
@@ -27691,7 +27761,7 @@ function __c267(j: number): any {
           max_depth: S.optional(S.Number.pipe(T.Query())),
           max_items: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
-          file_types: S.optional(__S(17760, __c555, 0).pipe(T.Query())),
+          file_types: S.optional(__S(17824, __c557, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -27746,7 +27816,7 @@ function __c269(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String,
-          tlds: __S(20256, __c633, 0),
+          tlds: __S(20320, __c635, 0),
           with_alternatives: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/api/domains/v1/availability", code: 200 })),
       ).annotate({ identifier: "CheckDomainDomainAvailabilityV1Request" });
@@ -27798,7 +27868,7 @@ function __c270(j: number): any {
       return S.suspend(() =>
         S.Struct({
           database: __S(8641, __c270, 1),
-          env_var_keys: __S(20256, __c633, 0),
+          env_var_keys: __S(20320, __c635, 0),
         }),
       ).annotate({ identifier: "HostingV1DatabasesWebsiteDatabaseResource" });
   }
@@ -27863,7 +27933,7 @@ function __c274(j: number): any {
         S.Struct({
           username: S.String.pipe(T.Label()),
           software: S.String.pipe(T.Label()),
-          plugins: __S(20256, __c633, 0),
+          plugins: __S(20320, __c635, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -28001,8 +28071,8 @@ function __c279(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
           order_ids: S.optional(__S(8960, __c280, 0).pipe(T.Query())),
-          states: S.optional(__S(17760, __c555, 0).pipe(T.Query())),
-          website_types: S.optional(__S(17760, __c555, 0).pipe(T.Query())),
+          states: S.optional(__S(17824, __c557, 0).pipe(T.Query())),
+          website_types: S.optional(__S(17824, __c557, 0).pipe(T.Query())),
           domain: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/agency-hosting/v1/websites", code: 200 })),
       ).annotate({ identifier: "ListAgencyHostingAgencyPlanWebsitesV1Request" });
@@ -28181,7 +28251,7 @@ function __c288(j: number): any {
         S.Struct({
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
-          website_uuids: S.optional(__S(20256, __c633, 0).pipe(T.Query())),
+          website_uuids: S.optional(__S(20320, __c635, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/agency-hosting/v1/domains", code: 200 })),
       ).annotate({ identifier: "ListAgencyHostingDomainsV1Request" });
     case 1:
@@ -28241,7 +28311,7 @@ function __c289(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uid: S.optional(S.String),
-          domains: S.optional(__S(20256, __c633, 0)),
+          domains: S.optional(__S(20320, __c635, 0)),
           metrics: S.optional(__S(9251, __c289, 3)),
         }),
       ).annotate({ identifier: "AgencyHostingV1OrdersResourceUsageMetricsWebsiteResource" });
@@ -28352,7 +28422,7 @@ function __c292(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           default_value: S.optional(S.String),
-          allowed_values: S.optional(S.NullOr(__S(20256, __c633, 0))),
+          allowed_values: S.optional(S.NullOr(__S(20320, __c635, 0))),
           value: S.optional(S.String),
           type: S.optional(S.String),
         }),
@@ -28398,7 +28468,7 @@ function __c294(j: number): any {
       return S.suspend(() =>
         S.Struct({
           username: S.String.pipe(T.Label()),
-          software_ids: __S(20256, __c633, 0),
+          software_ids: __S(20320, __c635, 0),
           force: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -28524,7 +28594,7 @@ function __c298(j: number): any {
         ),
       ).annotate({ identifier: "ListEcommerceDiscountsV1Request" });
     case 1:
-      return S.Array(__S(17632, __c551, 0));
+      return S.Array(__S(17696, __c553, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -28619,7 +28689,7 @@ function __c301(j: number): any {
         ),
       ).annotate({ identifier: "ListEcommerceEcommerceWebhooksV1Request" });
     case 1:
-      return S.Array(__S(17696, __c553, 0));
+      return S.Array(__S(17760, __c555, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -28699,7 +28769,7 @@ function __c303(j: number): any {
           url: S.optional(S.NullOr(S.String)),
           image: S.optional(S.String),
           colors: S.optional(__S(9698, __c303, 2)),
-          sizes: S.optional(__S(20256, __c633, 0)),
+          sizes: S.optional(__S(20320, __c635, 0)),
         }),
       ).annotate({
         identifier: "EcommerceV1PrintfulPrintfulProductSuggestionListResourceProductsItem",
@@ -28720,10 +28790,10 @@ function __c304(j: number): any {
       return S.suspend(() =>
         S.Struct({
           store_id: S.String.pipe(T.Label()),
-          product_ids: S.optional(__S(20256, __c633, 0).pipe(T.Query())),
-          status: S.optional(__S(17760, __c555, 0).pipe(T.Query())),
+          product_ids: S.optional(__S(20320, __c635, 0).pipe(T.Query())),
+          status: S.optional(__S(17824, __c557, 0).pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
-          include: S.optional(__S(17760, __c555, 0).pipe(T.Query())),
+          include: S.optional(__S(17824, __c557, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/ecommerce/v1/stores/{store_id}/products", code: 200 }),
@@ -28743,7 +28813,7 @@ function __c304(j: number): any {
 function __c305(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(17828, __c557, 4));
+      return S.Array(__S(17892, __c559, 4));
   }
 }
 function __c306(j: number): any {
@@ -28853,7 +28923,7 @@ function __c309(j: number): any {
         ),
       ).annotate({ identifier: "ListEcommerceSalesChannelsV1Request" });
     case 1:
-      return S.Array(__S(17952, __c561, 0));
+      return S.Array(__S(18016, __c563, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -28913,7 +28983,7 @@ function __c312(j: number): any {
         ),
       ).annotate({ identifier: "ListEcommerceShippingZonesV1Request" });
     case 1:
-      return S.Array(__S(18145, __c567, 1));
+      return S.Array(__S(18209, __c569, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -28929,9 +28999,9 @@ function __c313(j: number): any {
       return S.suspend(() =>
         S.Struct({
           store_id: S.String.pipe(T.Label()),
-          status: S.optional(__S(17760, __c555, 0).pipe(T.Query())),
-          payment_status: S.optional(__S(17760, __c555, 0).pipe(T.Query())),
-          fulfillment_status: S.optional(__S(17760, __c555, 0).pipe(T.Query())),
+          status: S.optional(__S(17824, __c557, 0).pipe(T.Query())),
+          payment_status: S.optional(__S(17824, __c557, 0).pipe(T.Query())),
+          fulfillment_status: S.optional(__S(17824, __c557, 0).pipe(T.Query())),
           email: S.optional(S.String.pipe(T.Query())),
           display_id: S.optional(S.String.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
@@ -28990,7 +29060,7 @@ function __c314(j: number): any {
           is_installed: S.optional(S.Boolean),
           is_enabled: S.optional(S.Boolean),
           is_currency_supported: S.optional(S.Boolean),
-          supported_currencies: S.optional(__S(20256, __c633, 0)),
+          supported_currencies: S.optional(__S(20320, __c635, 0)),
         }),
       ).annotate({
         identifier: "EcommerceV1PaymentProviderPaymentProviderListResourceDataAvailableItem",
@@ -29029,7 +29099,7 @@ function __c315(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(18209, __c569, 1),
+          data: __S(18273, __c571, 1),
         }),
       ).annotate({ identifier: "EcommerceV1TaxTaxRegionCountryListResource" });
   }
@@ -29049,7 +29119,7 @@ function __c316(j: number): any {
         ),
       ).annotate({ identifier: "ListEcommerceTaxRegionsV1Request" });
     case 1:
-      return S.Array(__S(18274, __c571, 2));
+      return S.Array(__S(18338, __c573, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -29103,7 +29173,7 @@ function __c318(j: number): any {
         ),
       ).annotate({ identifier: "ListHostingAccountBackupRequestsV1Request" });
     case 1:
-      return S.Array(__S(18784, __c587, 0));
+      return S.Array(__S(18848, __c589, 0));
     case 2:
       return S.suspend(() => __S(10177, __c318, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListHostingAccountBackupRequestsV1Response",
@@ -29155,7 +29225,7 @@ function __c322(j: number): any {
       return S.suspend(() =>
         S.Struct({
           username: S.String.pipe(T.Label()),
-          types: S.optional(__S(17760, __c555, 0).pipe(T.Query())),
+          types: S.optional(__S(17824, __c557, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -29170,7 +29240,7 @@ function __c322(j: number): any {
           id: S.Number,
           snapshot_name: S.NullOr(S.String),
           domain: S.NullOr(S.String),
-          paths: S.NullOr(__S(20256, __c633, 0)),
+          paths: S.NullOr(__S(20320, __c635, 0)),
           database_name: S.NullOr(S.String),
           type: S.String,
           status: S.String,
@@ -29188,7 +29258,7 @@ function __c322(j: number): any {
           id: S.Number,
           snapshot_name: S.NullOr(S.String),
           domain: S.NullOr(S.String),
-          paths: S.NullOr(__S(20256, __c633, 0)),
+          paths: S.NullOr(__S(20320, __c635, 0)),
           database_name: S.NullOr(S.String),
           type: S.String,
           status: S.String,
@@ -29222,7 +29292,7 @@ function __c323(j: number): any {
         ),
       ).annotate({ identifier: "ListHostingAccountCronJobsV1Request" });
     case 1:
-      return S.Array(__S(18848, __c589, 0));
+      return S.Array(__S(18912, __c591, 0));
     case 2:
       return S.suspend(() => __S(10337, __c323, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListHostingAccountCronJobsV1Response",
@@ -29409,7 +29479,7 @@ function __c329(j: number): any {
       return S.suspend(() =>
         S.Struct({
           username: S.String.pipe(T.Label()),
-          types: S.optional(__S(17760, __c555, 0).pipe(T.Query())),
+          types: S.optional(__S(17824, __c557, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -29476,7 +29546,7 @@ function __c331(j: number): any {
           domain: S.String.pipe(T.Label()),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
-          states: S.optional(__S(17760, __c555, 0).pipe(T.Query())),
+          states: S.optional(__S(17824, __c557, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -29716,7 +29786,7 @@ function __c339(j: number): any {
           domain: S.String.pipe(T.Label()),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
-          states: S.optional(__S(17760, __c555, 0).pipe(T.Query())),
+          states: S.optional(__S(17824, __c557, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -29773,7 +29843,7 @@ function __c341(j: number): any {
         S.Struct({
           username: S.String.pipe(T.Label()),
           domain: S.String.pipe(T.Label()),
-          severities: S.optional(__S(17760, __c555, 0).pipe(T.Query())),
+          severities: S.optional(__S(17824, __c557, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -29817,7 +29887,7 @@ function __c342(j: number): any {
         S.Struct({
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
-          statuses: S.optional(__S(17760, __c555, 0).pipe(T.Query())),
+          statuses: S.optional(__S(17824, __c557, 0).pipe(T.Query())),
           order_ids: S.optional(__S(8960, __c280, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/hosting/v1/orders", code: 200 })),
       ).annotate({ identifier: "ListHostingOrdersV1Request" });
@@ -29857,8 +29927,8 @@ function __c343(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
           order_ids: S.optional(__S(8960, __c280, 0).pipe(T.Query())),
-          types: S.optional(__S(17760, __c555, 0).pipe(T.Query())),
-          website_domains: S.optional(__S(20256, __c633, 0).pipe(T.Query())),
+          types: S.optional(__S(17824, __c557, 0).pipe(T.Query())),
+          website_domains: S.optional(__S(20320, __c635, 0).pipe(T.Query())),
           is_in_effect: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/hosting/v1/service-notices", code: 200 })),
       ).annotate({ identifier: "ListHostingServiceNoticesV1Request" });
@@ -30043,7 +30113,7 @@ function __c348(j: number): any {
         ),
       ).annotate({ identifier: "ListHostingWebsiteRedirectsV1Request" });
     case 1:
-      return S.Array(__S(19136, __c598, 0));
+      return S.Array(__S(19200, __c600, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -30131,7 +30201,7 @@ function __c352(j: number): any {
           order_id: S.optional(S.Number.pipe(T.Query())),
           is_enabled: S.optional(S.Boolean.pipe(T.Query())),
           domain: S.optional(S.String.pipe(T.Query())),
-          website_types: S.optional(__S(17760, __c555, 0).pipe(T.Query())),
+          website_types: S.optional(__S(17824, __c557, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/hosting/v1/websites", code: 200 })),
       ).annotate({ identifier: "ListHostingWebsitesV1Request" });
     case 1:
@@ -30349,7 +30419,7 @@ function __c358(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/mail/v1/orders/{orderId}/aliases", code: 200 })),
       ).annotate({ identifier: "ListMailAliasesV1Request" });
     case 1:
-      return S.Array(__S(19232, __c601, 0));
+      return S.Array(__S(19296, __c603, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -30375,7 +30445,7 @@ function __c359(j: number): any {
           id: S.optional(S.String),
           order_id: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
-          scope: S.optional(__S(19329, __c604, 1)),
+          scope: S.optional(__S(19393, __c606, 1)),
           created_at: S.optional(S.String),
           last_used_at: S.optional(S.NullOr(S.String)),
           type: S.optional(S.String),
@@ -30405,7 +30475,7 @@ function __c360(j: number): any {
         ),
       ).annotate({ identifier: "ListMailAutorepliesV1Request" });
     case 1:
-      return S.Array(__S(19392, __c606, 0));
+      return S.Array(__S(19456, __c608, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -30428,7 +30498,7 @@ function __c361(j: number): any {
         ),
       ).annotate({ identifier: "ListMailCatchAllsV1Request" });
     case 1:
-      return S.Array(__S(19456, __c608, 0));
+      return S.Array(__S(19520, __c610, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -30451,7 +30521,7 @@ function __c362(j: number): any {
         ),
       ).annotate({ identifier: "ListMailForwardersV1Request" });
     case 1:
-      return S.Array(__S(19552, __c611, 0));
+      return S.Array(__S(19616, __c613, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -30582,7 +30652,7 @@ function __c366(j: number): any {
         ),
       ).annotate({ identifier: "ListMailMailboxesV1Request" });
     case 1:
-      return S.Array(__S(19619, __c613, 3));
+      return S.Array(__S(19683, __c615, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -30905,7 +30975,7 @@ function __c376(j: number): any {
         ),
       ).annotate({ identifier: "ListReachContactFieldsV1Request" });
     case 1:
-      return S.Array(__S(19776, __c618, 0));
+      return S.Array(__S(19840, __c620, 0));
     case 2:
       return S.suspend(() => __S(12033, __c376, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListReachContactFieldsV1Response",
@@ -30972,7 +31042,7 @@ function __c378(j: number): any {
         ),
       ).annotate({ identifier: "ListReachEmailTemplatesV1Request" });
     case 1:
-      return S.Array(__S(19936, __c623, 0));
+      return S.Array(__S(20000, __c625, 0));
     case 2:
       return S.suspend(() => __S(12097, __c378, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListReachEmailTemplatesV1Response",
@@ -31033,7 +31103,7 @@ function __c382(j: number): any {
         ),
       ).annotate({ identifier: "ListReachFormsV1Request" });
     case 1:
-      return S.Array(__S(20097, __c628, 1));
+      return S.Array(__S(20161, __c630, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -31289,7 +31359,7 @@ function __c391(j: number): any {
           description: S.optional(S.String),
           input_type: S.optional(S.String),
           example: S.optional(S.String),
-          enum_values: S.optional(__S(19840, __c620, 0)),
+          enum_values: S.optional(__S(19904, __c622, 0)),
         }),
       ).annotate({ identifier: "ReachV1ContactsSegmentsSegmentFilterOperatorResource" });
     case 2:
@@ -31309,7 +31379,7 @@ function __c391(j: number): any {
       return S.suspend(() =>
         S.Struct({
           attributes: S.optional(__S(12516, __c391, 4)),
-          logic_operators: S.optional(__S(19840, __c620, 0)),
+          logic_operators: S.optional(__S(19904, __c622, 0)),
         }),
       ).annotate({ identifier: "ReachV1ContactsSegmentsSegmentFilterAttributesResource" });
   }
@@ -31410,7 +31480,7 @@ function __c398(j: number): any {
         S.Struct({
           username: S.String.pipe(T.Label()),
           domain: S.String.pipe(T.Label()),
-          vulnerability_ids: __S(20256, __c633, 0),
+          vulnerability_ids: __S(20320, __c635, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -31425,7 +31495,7 @@ function __c398(j: number): any {
           pr_url: S.optional(S.String),
           pr_number: S.optional(S.Number),
           head_branch: S.optional(S.String),
-          patched_vulnerability_ids: S.optional(__S(20256, __c633, 0)),
+          patched_vulnerability_ids: S.optional(__S(20320, __c635, 0)),
         }),
       ).annotate({ identifier: "HostingV1NodeJsPatchResultResource" });
   }
@@ -31436,7 +31506,7 @@ function __c399(j: number): any {
       return S.suspend(() =>
         S.Struct({
           store_id: S.String.pipe(T.Label()),
-          product_ids: __S(20256, __c633, 0),
+          product_ids: __S(20320, __c635, 0),
           type: S.String,
         }).pipe(
           T.Http({
@@ -31466,10 +31536,10 @@ function __c399(j: number): any {
           title: S.optional(S.String),
           current_type: S.optional(S.String),
           outcome: S.optional(S.String),
-          blocked_reasons: S.optional(__S(17760, __c555, 0)),
+          blocked_reasons: S.optional(__S(17824, __c557, 0)),
           becomes_draft: S.optional(S.Boolean),
           removed_sales_channels: S.optional(__S(12770, __c399, 2)),
-          retained_unused_data: S.optional(__S(17760, __c555, 0)),
+          retained_unused_data: S.optional(__S(17824, __c557, 0)),
         }),
       ).annotate({ identifier: "EcommerceV1ProductProductTypeChangePreviewResourceProductsItem" });
     case 4:
@@ -31489,7 +31559,7 @@ function __c400(j: number): any {
       return S.suspend(() =>
         S.Struct({
           profileUuid: S.String.pipe(T.Label()),
-          conditions: __S(20033, __c626, 1),
+          conditions: __S(20097, __c628, 1),
           logic: S.String,
           page: S.optional(S.Number),
           per_page: S.optional(S.Number),
@@ -31598,7 +31668,7 @@ function __c405(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           surname: S.optional(S.NullOr(S.String)),
           phone: S.optional(S.NullOr(S.String)),
-          fields: S.optional(__S(20161, __c630, 1)),
+          fields: S.optional(__S(20225, __c632, 1)),
         }),
       ).annotate({ identifier: "ReachCreateContactsInBulkV1RequestContactsItem" });
     case 1:
@@ -31608,7 +31678,7 @@ function __c405(j: number): any {
         S.Struct({
           profileUuid: S.String.pipe(T.Label()),
           contacts: __S(12961, __c405, 1),
-          tag_uuids: S.optional(__S(20256, __c633, 0)),
+          tag_uuids: S.optional(__S(20320, __c635, 0)),
           note: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -31626,7 +31696,7 @@ function __c406(j: number): any {
       return S.suspend(() =>
         S.Struct({
           profileUuid: S.String.pipe(T.Label()),
-          names: __S(20256, __c633, 0),
+          names: __S(20320, __c635, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/reach/v1/profiles/{profileUuid}/tags", code: 200 }),
         ),
@@ -31660,7 +31730,7 @@ function __c408(j: number): any {
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           panel_password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           post_install_script_id: S.optional(S.Number),
-          ssh_keys: S.optional(__S(20256, __c633, 0)),
+          ssh_keys: S.optional(__S(20320, __c635, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -31693,7 +31763,7 @@ function __c410(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.Number.pipe(T.Label()),
-          domains: __S(20256, __c633, 0),
+          domains: __S(20320, __c635, 0),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -31762,7 +31832,7 @@ function __c413(j: number): any {
         S.Struct({
           profileUuid: S.String.pipe(T.Label()),
           tagUuid: S.String.pipe(T.Label()),
-          contact_uuids: S.optional(__S(20256, __c633, 0)),
+          contact_uuids: S.optional(__S(20320, __c635, 0)),
           all_contacts: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -31798,7 +31868,7 @@ function __c415(j: number): any {
       return S.suspend(() =>
         S.Struct({
           virtualMachineId: S.Number.pipe(T.Label()),
-          keys: __S(20256, __c633, 0),
+          keys: __S(20320, __c635, 0),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -31897,7 +31967,7 @@ function __c420(j: number): any {
       return S.suspend(() =>
         S.Struct({
           website_uid: S.String.pipe(T.Label()),
-          extensions: __S(20256, __c633, 0),
+          extensions: __S(20320, __c635, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -31914,7 +31984,7 @@ function __c421(j: number): any {
       return S.suspend(() =>
         S.Struct({
           website_uid: S.String.pipe(T.Label()),
-          options: __S(17857, __c558, 1),
+          options: __S(17921, __c560, 1),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -32046,7 +32116,7 @@ function __c427(j: number): any {
           domain: S.String.pipe(T.Label()),
           sync: S.optional(S.Boolean),
           reset_email_records: S.optional(S.Boolean),
-          whitelisted_record_types: S.optional(__S(20256, __c633, 0)),
+          whitelisted_record_types: S.optional(__S(20320, __c635, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/dns/v1/zones/{domain}/reset", code: 200 })),
       ).annotate({ identifier: "ResetDNSDNSRecordsV1Request" });
   }
@@ -32424,7 +32494,7 @@ function __c448(j: number): any {
           keyId: S.Number.pipe(T.Label()),
           budget_daily: S.optional(S.NullOr(S.Number)),
           budget_monthly: S.optional(S.NullOr(S.Number)),
-          blocked_models: S.optional(S.NullOr(__S(20256, __c633, 0))),
+          blocked_models: S.optional(S.NullOr(__S(20320, __c635, 0))),
           expires_at: S.optional(S.NullOr(S.String)),
           is_default: S.optional(S.Boolean),
           is_strict_parameter_mode: S.optional(S.Boolean),
@@ -32646,6 +32716,17 @@ function __c459(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          orderId: S.String.pipe(T.Label()),
+          domain: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/api/mail/v1/orders/{orderId}/setup", code: 200 })),
+      ).annotate({ identifier: "SetMailUpOrderDomainV1Request" });
+  }
+}
+function __c460(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           virtualMachineId: S.Number.pipe(T.Label()),
           hostname: S.String,
         }).pipe(
@@ -32658,7 +32739,7 @@ function __c459(j: number): any {
       ).annotate({ identifier: "SetVPSHostnameV1Request" });
   }
 }
-function __c460(j: number): any {
+function __c461(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32677,7 +32758,7 @@ function __c460(j: number): any {
       ).annotate({ identifier: "SetVPSNameserversV1Request" });
   }
 }
-function __c461(j: number): any {
+function __c462(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32694,7 +32775,7 @@ function __c461(j: number): any {
       ).annotate({ identifier: "SetVPSPanelPasswordV1Request" });
   }
 }
-function __c462(j: number): any {
+function __c463(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32711,7 +32792,7 @@ function __c462(j: number): any {
       ).annotate({ identifier: "SetVPSRootPasswordV1Request" });
   }
 }
-function __c463(j: number): any {
+function __c464(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32722,44 +32803,6 @@ function __c463(j: number): any {
           should_keep_ns: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/api/domains/v1/transfers", code: 200 })),
       ).annotate({ identifier: "StartDomainDomainTransferV1Request" });
-  }
-}
-function __c464(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          archive_path: S.optional(S.String),
-          message: S.optional(S.NullOr(S.String)),
-          owner: S.optional(S.String),
-          repository: S.optional(S.String),
-          branch: S.optional(S.String),
-          installation_uuid: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StartHostingNodeJsBuildV1RequestSourceOptions" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          username: S.String.pipe(T.Label()),
-          domain: S.String.pipe(T.Label()),
-          node_version: S.Number,
-          app_type: S.NullOr(S.String),
-          root_directory: S.NullOr(S.String),
-          output_directory: S.NullOr(S.String),
-          build_script: S.NullOr(S.String),
-          entry_file: S.optional(S.NullOr(S.String)),
-          package_manager: S.optional(S.NullOr(S.String)),
-          runtime: S.optional(S.NullOr(S.String)),
-          source_type: S.String,
-          source_options: S.NullOr(__S(14848, __c464, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/hosting/v1/accounts/{username}/websites/{domain}/nodejs/builds",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "StartHostingNodeJsBuildV1Request" });
   }
 }
 function __c465(j: number): any {
@@ -32799,6 +32842,44 @@ function __c467(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          archive_path: S.optional(S.String),
+          message: S.optional(S.NullOr(S.String)),
+          owner: S.optional(S.String),
+          repository: S.optional(S.String),
+          branch: S.optional(S.String),
+          installation_uuid: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StartHostingNodeJsBuildV1RequestSourceOptions" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          username: S.String.pipe(T.Label()),
+          domain: S.String.pipe(T.Label()),
+          node_version: S.Number,
+          app_type: S.optional(S.NullOr(S.String)),
+          root_directory: S.optional(S.NullOr(S.String)),
+          output_directory: S.optional(S.NullOr(S.String)),
+          build_script: S.optional(S.NullOr(S.String)),
+          entry_file: S.optional(S.NullOr(S.String)),
+          package_manager: S.optional(S.NullOr(S.String)),
+          runtime: S.optional(S.NullOr(S.String)),
+          source_type: S.String,
+          source_options: S.NullOr(__S(14944, __c467, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/hosting/v1/accounts/{username}/websites/{domain}/nodejs/builds",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "StartHostingNodeJsBuildV1Request" });
+  }
+}
+function __c468(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           language: S.optional(S.NullOr(S.String)),
           is_ai_builder: S.optional(S.NullOr(S.Boolean)),
           admin: __S(14112, __c441, 0),
@@ -32811,7 +32892,7 @@ function __c467(j: number): any {
           type: S.optional(S.NullOr(S.String)),
           domain: S.optional(S.NullOr(S.String)),
           datacenter_code: S.optional(S.NullOr(S.String)),
-          wordpress: S.optional(S.NullOr(__S(14944, __c467, 0))),
+          wordpress: S.optional(S.NullOr(__S(14976, __c468, 0))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -32822,7 +32903,7 @@ function __c467(j: number): any {
       ).annotate({ identifier: "StartHostingWebsiteSetupV1Request" });
   }
 }
-function __c468(j: number): any {
+function __c469(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32839,7 +32920,7 @@ function __c468(j: number): any {
       ).annotate({ identifier: "StartVPSRecoveryModeV1Request" });
   }
 }
-function __c469(j: number): any {
+function __c470(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32855,7 +32936,7 @@ function __c469(j: number): any {
       ).annotate({ identifier: "StartVPSVirtualMachineV1Request" });
   }
 }
-function __c470(j: number): any {
+function __c471(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32871,7 +32952,7 @@ function __c470(j: number): any {
       ).annotate({ identifier: "StopVPSRecoveryModeV1Request" });
   }
 }
-function __c471(j: number): any {
+function __c472(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32887,7 +32968,7 @@ function __c471(j: number): any {
       ).annotate({ identifier: "StopVPSVirtualMachineV1Request" });
   }
 }
-function __c472(j: number): any {
+function __c473(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32927,10 +33008,10 @@ function __c472(j: number): any {
         S.Struct({
           schema_version: S.String,
           generated_at: S.String,
-          consent: __S(15104, __c472, 0),
-          run: __S(15105, __c472, 1),
-          info: __S(15106, __c472, 2),
-          timing: __S(15107, __c472, 3),
+          consent: __S(15136, __c473, 0),
+          run: __S(15137, __c473, 1),
+          info: __S(15138, __c473, 2),
+          timing: __S(15139, __c473, 3),
           tokens: S.NullOr(S.Unknown),
           issues: __S(12608, __c394, 0),
           user_feedback: __S(12608, __c394, 0),
@@ -32952,7 +33033,7 @@ function __c472(j: number): any {
       ).annotate({ identifier: "HostingV1HeadlessAgentReportResource" });
   }
 }
-function __c473(j: number): any {
+function __c474(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32974,7 +33055,7 @@ function __c473(j: number): any {
       ).annotate({ identifier: "EcommerceV1PrintfulPrintfulSyncResource" });
   }
 }
-function __c474(j: number): any {
+function __c475(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32986,7 +33067,7 @@ function __c474(j: number): any {
       ).annotate({ identifier: "SyncVPSFirewallToAllAssignedVMsV1Request" });
   }
 }
-function __c475(j: number): any {
+function __c476(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33004,24 +33085,6 @@ function __c475(j: number): any {
           error: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "MailV1WebhooksWebhookTestResultResource" });
-  }
-}
-function __c476(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          username: S.String.pipe(T.Label()),
-          domain: S.String.pipe(T.Label()),
-          enabled: S.Boolean,
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/hosting/v1/accounts/{username}/websites/{domain}/cacheless-mode/toggle",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ToggleHostingCachelessModeV1Request" });
   }
 }
 function __c477(j: number): any {
@@ -33064,6 +33127,24 @@ function __c479(j: number): any {
         S.Struct({
           username: S.String.pipe(T.Label()),
           domain: S.String.pipe(T.Label()),
+          enabled: S.Boolean,
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/hosting/v1/accounts/{username}/websites/{domain}/cacheless-mode/toggle",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ToggleHostingCachelessModeV1Request" });
+  }
+}
+function __c480(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          username: S.String.pipe(T.Label()),
+          domain: S.String.pipe(T.Label()),
           is_enabled: S.Boolean,
         }).pipe(
           T.Http({
@@ -33075,7 +33156,7 @@ function __c479(j: number): any {
       ).annotate({ identifier: "ToggleHostingHTTPSRedirectV1Request" });
   }
 }
-function __c480(j: number): any {
+function __c481(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33093,7 +33174,7 @@ function __c480(j: number): any {
       ).annotate({ identifier: "ToggleHostingMaintenanceModeV1Request" });
   }
 }
-function __c481(j: number): any {
+function __c482(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33111,7 +33192,7 @@ function __c481(j: number): any {
       ).annotate({ identifier: "ToggleHostingMemcachedObjectCacheV2Request" });
   }
 }
-function __c482(j: number): any {
+function __c483(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33129,7 +33210,7 @@ function __c482(j: number): any {
       ).annotate({ identifier: "ToggleHostingWebsiteCacheV1Request" });
   }
 }
-function __c483(j: number): any {
+function __c484(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33146,7 +33227,7 @@ function __c483(j: number): any {
       ).annotate({ identifier: "UninstallAgencyHostingWebsiteSSLV1Request" });
   }
 }
-function __c484(j: number): any {
+function __c485(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33163,14 +33244,14 @@ function __c484(j: number): any {
       ).annotate({ identifier: "UninstallHostingSSLV1Request" });
   }
 }
-function __c485(j: number): any {
+function __c486(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           username: S.String.pipe(T.Label()),
           software: S.String.pipe(T.Label()),
-          plugins: __S(20256, __c633, 0),
+          plugins: __S(20320, __c635, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -33181,14 +33262,14 @@ function __c485(j: number): any {
       ).annotate({ identifier: "UninstallHostingWordPressPluginsV2Request" });
   }
 }
-function __c486(j: number): any {
+function __c487(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           username: S.String.pipe(T.Label()),
           software: S.String.pipe(T.Label()),
-          themes: __S(20256, __c633, 0),
+          themes: __S(20320, __c635, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -33199,7 +33280,7 @@ function __c486(j: number): any {
       ).annotate({ identifier: "UninstallHostingWordPressThemesV2Request" });
   }
 }
-function __c487(j: number): any {
+function __c488(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33215,23 +33296,6 @@ function __c487(j: number): any {
       ).annotate({ identifier: "UninstallVPSMonarxV1Request" });
   }
 }
-function __c488(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          website_uid: S.String.pipe(T.Label()),
-          domain: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/agency-hosting/v1/websites/{website_uid}/domains/{domain}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UnlinkAgencyHostingDomainFromWebsiteV1Request" });
-  }
-}
 function __c489(j: number): any {
   switch (j) {
     case 0:
@@ -33240,7 +33304,7 @@ function __c489(j: number): any {
           name: S.String,
           budget_daily: S.optional(S.NullOr(S.Number)),
           budget_monthly: S.optional(S.NullOr(S.Number)),
-          blocked_models: S.optional(S.NullOr(__S(20256, __c633, 0))),
+          blocked_models: S.optional(S.NullOr(__S(20320, __c635, 0))),
           expires_at: S.optional(S.NullOr(S.String)),
           is_strict_parameter_mode: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/api/ai-router/v1/keys", code: 200 })),
@@ -33256,7 +33320,7 @@ function __c490(j: number): any {
           name: S.optional(S.String),
           budget_daily: S.optional(S.NullOr(S.String)),
           budget_monthly: S.optional(S.NullOr(S.String)),
-          blocked_models: S.optional(__S(20256, __c633, 0)),
+          blocked_models: S.optional(__S(20320, __c635, 0)),
           expires_at: S.optional(S.NullOr(S.String)),
           is_default: S.optional(S.Boolean),
           is_strict_parameter_mode: S.optional(S.Boolean),
@@ -33273,6 +33337,23 @@ function __c491(j: number): any {
       return S.suspend(() =>
         S.Struct({
           website_uid: S.String.pipe(T.Label()),
+          domain: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/agency-hosting/v1/websites/{website_uid}/domains/{domain}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UnlinkAgencyHostingDomainFromWebsiteV1Request" });
+  }
+}
+function __c492(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          website_uid: S.String.pipe(T.Label()),
           version: S.String,
         }).pipe(
           T.Http({
@@ -33284,7 +33365,7 @@ function __c491(j: number): any {
       ).annotate({ identifier: "UpdateAgencyHostingWebsitePHPVersionV1Request" });
   }
 }
-function __c492(j: number): any {
+function __c493(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33299,7 +33380,7 @@ function __c492(j: number): any {
       ).annotate({ identifier: "UpdateDNSOneDNSRecordV1Request" });
   }
 }
-function __c493(j: number): any {
+function __c494(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33311,7 +33392,7 @@ function __c493(j: number): any {
       ).annotate({ identifier: "UpdateDomainDomainFolderV1Request" });
   }
 }
-function __c494(j: number): any {
+function __c495(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33323,7 +33404,7 @@ function __c494(j: number): any {
       ).annotate({ identifier: "UpdateDomainDomainForwardingV1Request" });
   }
 }
-function __c495(j: number): any {
+function __c496(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33343,7 +33424,7 @@ function __c495(j: number): any {
       ).annotate({ identifier: "UpdateDomainDomainNameserversV1Request" });
   }
 }
-function __c496(j: number): any {
+function __c497(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33351,8 +33432,8 @@ function __c496(j: number): any {
           store_id: S.String.pipe(T.Label()),
           endpoint_id: S.String.pipe(T.Label()),
           url: S.optional(S.String),
-          events: S.optional(__S(17760, __c555, 0)),
-          sales_channel_ids: S.optional(S.NullOr(__S(20256, __c633, 0))),
+          events: S.optional(__S(17824, __c557, 0)),
+          sales_channel_ids: S.optional(S.NullOr(__S(20320, __c635, 0))),
           enabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -33364,7 +33445,7 @@ function __c496(j: number): any {
       ).annotate({ identifier: "UpdateEcommerceAnEcommerceWebhookV1Request" });
   }
 }
-function __c497(j: number): any {
+function __c498(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33407,7 +33488,7 @@ function __c497(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          inactive_domains: S.optional(__S(20256, __c633, 0)),
+          inactive_domains: S.optional(__S(20320, __c635, 0)),
         }),
       ).annotate({
         identifier: "EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePay",
@@ -33415,20 +33496,20 @@ function __c497(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          payment_provider: S.optional(__S(15905, __c497, 1)),
+          payment_provider: S.optional(__S(15937, __c498, 1)),
           express_checkout_enabled: S.optional(S.NullOr(S.Boolean)),
-          apple_pay: S.optional(S.NullOr(__S(15906, __c497, 2))),
+          apple_pay: S.optional(S.NullOr(__S(15938, __c498, 2))),
         }),
       ).annotate({ identifier: "EcommerceV1PaymentProviderPaymentProviderUpdateResourceData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(15907, __c497, 3)),
+          data: S.optional(__S(15939, __c498, 3)),
         }),
       ).annotate({ identifier: "EcommerceV1PaymentProviderPaymentProviderUpdateResource" });
   }
 }
-function __c498(j: number): any {
+function __c499(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33437,12 +33518,12 @@ function __c498(j: number): any {
         }),
       ).annotate({ identifier: "UpdateEcommerceAProductV1RequestCollectionChangesAddItem" });
     case 1:
-      return S.Array(__S(15936, __c498, 0));
+      return S.Array(__S(15968, __c499, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          add: S.optional(__S(15937, __c498, 1)),
-          remove: S.optional(__S(15937, __c498, 1)),
+          add: S.optional(__S(15969, __c499, 1)),
+          remove: S.optional(__S(15969, __c499, 1)),
         }),
       ).annotate({ identifier: "UpdateEcommerceAProductV1RequestCollectionChanges" });
     case 3:
@@ -33453,8 +33534,8 @@ function __c498(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           status: S.optional(S.String),
-          seo_settings: S.optional(__S(18560, __c580, 0)),
-          collection_changes: S.optional(__S(15938, __c498, 2)),
+          seo_settings: S.optional(__S(18624, __c582, 0)),
+          collection_changes: S.optional(__S(15970, __c499, 2)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -33471,7 +33552,7 @@ function __c498(j: number): any {
       ).annotate({ identifier: "EcommerceV1ProductProductResponseResource" });
   }
 }
-function __c499(j: number): any {
+function __c500(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33495,25 +33576,6 @@ function __c499(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateEcommerceAShippingRateV1Request" });
-  }
-}
-function __c500(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          store_id: S.String.pipe(T.Label()),
-          zone_id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          countries: S.optional(__S(18177, __c568, 1)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateEcommerceAShippingZoneV1Request" });
   }
 }
 function __c501(j: number): any {
@@ -33554,9 +33616,28 @@ function __c503(j: number): any {
       return S.suspend(() =>
         S.Struct({
           store_id: S.String.pipe(T.Label()),
+          zone_id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          countries: S.optional(__S(18241, __c570, 1)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateEcommerceAShippingZoneV1Request" });
+  }
+}
+function __c504(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          store_id: S.String.pipe(T.Label()),
           tax_region_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          countries: __S(18337, __c573, 1),
+          countries: __S(18401, __c575, 1),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -33567,7 +33648,7 @@ function __c503(j: number): any {
       ).annotate({ identifier: "UpdateEcommerceATaxRegionV1Request" });
   }
 }
-function __c504(j: number): any {
+function __c505(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33577,13 +33658,13 @@ function __c504(j: number): any {
         }),
       ).annotate({ identifier: "UpdateEcommerceOrderTrackingV1RequestTrackingItem" });
     case 1:
-      return S.Array(__S(16128, __c504, 0));
+      return S.Array(__S(16160, __c505, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           store_id: S.String.pipe(T.Label()),
           order_id: S.String.pipe(T.Label()),
-          tracking: __S(16129, __c504, 1),
+          tracking: __S(16161, __c505, 1),
           fulfillment_id: S.optional(S.String),
           notify_customer: S.optional(S.Boolean),
         }).pipe(
@@ -33596,7 +33677,7 @@ function __c504(j: number): any {
       ).annotate({ identifier: "UpdateEcommerceOrderTrackingV1Request" });
   }
 }
-function __c505(j: number): any {
+function __c506(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33606,17 +33687,17 @@ function __c505(j: number): any {
           sku: S.optional(S.String),
           inventory_quantity: S.optional(S.Number),
           manage_inventory: S.optional(S.Boolean),
-          prices: S.optional(__S(17889, __c559, 1)),
+          prices: S.optional(__S(17953, __c561, 1)),
         }),
       ).annotate({ identifier: "UpdateEcommerceProductVariantsInBatchV1RequestVariantsItem" });
     case 1:
-      return S.Array(__S(16160, __c505, 0));
+      return S.Array(__S(16192, __c506, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           store_id: S.String.pipe(T.Label()),
           product_id: S.String.pipe(T.Label()),
-          variants: __S(16161, __c505, 1),
+          variants: __S(16193, __c506, 1),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -33633,7 +33714,7 @@ function __c505(j: number): any {
       ).annotate({ identifier: "EcommerceV1VariantVariantListResponseResource" });
   }
 }
-function __c506(j: number): any {
+function __c507(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33652,7 +33733,7 @@ function __c506(j: number): any {
       ).annotate({ identifier: "UpdateEcommerceQuickLinkSocialProfilesV1Request" });
   }
 }
-function __c507(j: number): any {
+function __c508(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33671,7 +33752,7 @@ function __c507(j: number): any {
       ).annotate({ identifier: "UpdateEcommerceSalesChannelV1Request" });
   }
 }
-function __c508(j: number): any {
+function __c509(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33690,7 +33771,7 @@ function __c508(j: number): any {
           company_name: S.optional(S.String),
           company_email: S.optional(S.String),
           language: S.optional(S.String),
-          company_address: S.optional(__S(16256, __c508, 0)),
+          company_address: S.optional(__S(16288, __c509, 0)),
           invoice_logo_url: S.optional(S.NullOr(S.String)),
           measurement_system: S.optional(S.String),
         }).pipe(
@@ -33703,7 +33784,7 @@ function __c508(j: number): any {
       ).annotate({ identifier: "UpdateEcommerceStoreSettingsV1Request" });
   }
 }
-function __c509(j: number): any {
+function __c510(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33720,7 +33801,7 @@ function __c509(j: number): any {
       ).annotate({ identifier: "EcommerceV1StoreStoreUpdateResource" });
   }
 }
-function __c510(j: number): any {
+function __c511(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33743,7 +33824,7 @@ function __c510(j: number): any {
       ).annotate({ identifier: "UpdateHostingGitAutoDeploymentSettingsV1Request" });
   }
 }
-function __c511(j: number): any {
+function __c512(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33759,31 +33840,6 @@ function __c511(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateHostingHostingerWordPressPluginV2Request" });
-  }
-}
-function __c512(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          username: S.String.pipe(T.Label()),
-          domain: S.String.pipe(T.Label()),
-          node_version: S.Number,
-          app_type: S.optional(S.NullOr(S.String)),
-          root_directory: S.optional(S.NullOr(S.String)),
-          output_directory: S.optional(S.NullOr(S.String)),
-          build_script: S.optional(S.NullOr(S.String)),
-          entry_file: S.optional(S.NullOr(S.String)),
-          package_manager: S.optional(S.NullOr(S.String)),
-          runtime: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/hosting/v1/accounts/{username}/websites/{domain}/nodejs/builds/settings",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateHostingNodeJsBuildSettingsV1Request" });
   }
 }
 function __c513(j: number): any {
@@ -33832,8 +33888,33 @@ function __c516(j: number): any {
         S.Struct({
           username: S.String.pipe(T.Label()),
           domain: S.String.pipe(T.Label()),
-          enable: S.optional(__S(20256, __c633, 0)),
-          disable: S.optional(__S(20256, __c633, 0)),
+          node_version: S.Number,
+          app_type: S.optional(S.NullOr(S.String)),
+          root_directory: S.optional(S.NullOr(S.String)),
+          output_directory: S.optional(S.NullOr(S.String)),
+          build_script: S.optional(S.NullOr(S.String)),
+          entry_file: S.optional(S.NullOr(S.String)),
+          package_manager: S.optional(S.NullOr(S.String)),
+          runtime: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/hosting/v1/accounts/{username}/websites/{domain}/nodejs/builds/settings",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateHostingNodeJsBuildSettingsV1Request" });
+  }
+}
+function __c517(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          username: S.String.pipe(T.Label()),
+          domain: S.String.pipe(T.Label()),
+          enable: S.optional(__S(20320, __c635, 0)),
+          disable: S.optional(__S(20320, __c635, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -33844,7 +33925,7 @@ function __c516(j: number): any {
       ).annotate({ identifier: "UpdateHostingPHPExtensionsV1Request" });
   }
 }
-function __c517(j: number): any {
+function __c518(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -33853,7 +33934,7 @@ function __c517(j: number): any {
         S.Struct({
           username: S.String.pipe(T.Label()),
           domain: S.String.pipe(T.Label()),
-          options: __S(16544, __c517, 0),
+          options: __S(16576, __c518, 0),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -33864,7 +33945,7 @@ function __c517(j: number): any {
       ).annotate({ identifier: "UpdateHostingPHPOptionsV1Request" });
   }
 }
-function __c518(j: number): any {
+function __c519(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33882,7 +33963,7 @@ function __c518(j: number): any {
       ).annotate({ identifier: "UpdateHostingPHPVersionV2Request" });
   }
 }
-function __c519(j: number): any {
+function __c520(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33901,14 +33982,14 @@ function __c519(j: number): any {
       ).annotate({ identifier: "UpdateHostingWordPressCoreV1Request" });
   }
 }
-function __c520(j: number): any {
+function __c521(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           username: S.String.pipe(T.Label()),
           software: S.String.pipe(T.Label()),
-          plugins: __S(20256, __c633, 0),
+          plugins: __S(20320, __c635, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -33919,14 +34000,14 @@ function __c520(j: number): any {
       ).annotate({ identifier: "UpdateHostingWordPressPluginsV1Request" });
   }
 }
-function __c521(j: number): any {
+function __c522(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           username: S.String.pipe(T.Label()),
           software: S.String.pipe(T.Label()),
-          themes: __S(20256, __c633, 0),
+          themes: __S(20320, __c635, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -33937,7 +34018,7 @@ function __c521(j: number): any {
       ).annotate({ identifier: "UpdateHostingWordPressThemesV1Request" });
   }
 }
-function __c522(j: number): any {
+function __c523(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33954,7 +34035,7 @@ function __c522(j: number): any {
       ).annotate({ identifier: "UpdateMailAutoreplyV1Request" });
   }
 }
-function __c523(j: number): any {
+function __c524(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33962,14 +34043,14 @@ function __c523(j: number): any {
           webhookId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
-          events: S.optional(__S(17760, __c555, 0)),
+          events: S.optional(__S(17824, __c557, 0)),
           status: S.optional(S.String),
           url: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/api/mail/v1/webhooks/{webhookId}", code: 200 })),
       ).annotate({ identifier: "UpdateMailWebhookV1Request" });
   }
 }
-function __c524(j: number): any {
+function __c525(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33979,14 +34060,14 @@ function __c524(j: number): any {
         }),
       ).annotate({ identifier: "UpdateReachAContactFieldV1RequestOptionsItem" });
     case 1:
-      return S.Array(__S(16768, __c524, 0));
+      return S.Array(__S(16800, __c525, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           profileUuid: S.String.pipe(T.Label()),
           fieldUuid: S.String.pipe(T.Label()),
           label: S.String,
-          options: S.optional(S.NullOr(__S(16769, __c524, 1))),
+          options: S.optional(S.NullOr(__S(16801, __c525, 1))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -33995,43 +34076,6 @@ function __c524(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateReachAContactFieldV1Request" });
-  }
-}
-function __c525(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          profileUuid: S.String.pipe(T.Label()),
-          contactUuid: S.String.pipe(T.Label()),
-          email: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          surname: S.optional(S.NullOr(S.String)),
-          phone: S.optional(S.NullOr(S.String)),
-          subscription_status: S.optional(S.NullOr(S.String)),
-          note: S.optional(S.NullOr(S.String)),
-          fields: S.optional(__S(20161, __c630, 1)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateReachAContactV1Request" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.optional(S.String),
-          name: S.optional(S.NullOr(S.String)),
-          surname: S.optional(S.NullOr(S.String)),
-          email: S.optional(S.String),
-          phone: S.optional(S.NullOr(S.String)),
-          subscription_status: S.optional(S.String),
-          subscribed_at: S.optional(S.NullOr(S.String)),
-          unsubscribed_at: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ReachV1ContactsProfileContactUpdateResource" });
   }
 }
 function __c526(j: number): any {
@@ -34066,9 +34110,46 @@ function __c528(j: number): any {
       return S.suspend(() =>
         S.Struct({
           profileUuid: S.String.pipe(T.Label()),
+          contactUuid: S.String.pipe(T.Label()),
+          email: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          surname: S.optional(S.NullOr(S.String)),
+          phone: S.optional(S.NullOr(S.String)),
+          subscription_status: S.optional(S.NullOr(S.String)),
+          note: S.optional(S.NullOr(S.String)),
+          fields: S.optional(__S(20225, __c632, 1)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateReachAContactV1Request" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          surname: S.optional(S.NullOr(S.String)),
+          email: S.optional(S.String),
+          phone: S.optional(S.NullOr(S.String)),
+          subscription_status: S.optional(S.String),
+          subscribed_at: S.optional(S.NullOr(S.String)),
+          unsubscribed_at: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ReachV1ContactsProfileContactUpdateResource" });
+  }
+}
+function __c529(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          profileUuid: S.String.pipe(T.Label()),
           segmentUuid: S.String.pipe(T.Label()),
           name: S.String,
-          conditions: S.optional(__S(20033, __c626, 1)),
+          conditions: S.optional(__S(20097, __c628, 1)),
           logic: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -34080,7 +34161,7 @@ function __c528(j: number): any {
       ).annotate({ identifier: "UpdateReachAProfileSegmentV1Request" });
   }
 }
-function __c529(j: number): any {
+function __c530(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34093,9 +34174,9 @@ function __c529(j: number): any {
           sender_email: S.optional(S.String),
           template_uuid: S.optional(S.String),
           all_contacts: S.optional(S.Boolean),
-          segment_uuids: S.optional(__S(20256, __c633, 0)),
-          excluded_segment_uuids: S.optional(__S(20256, __c633, 0)),
-          metadata: S.optional(S.NullOr(__S(19872, __c621, 0))),
+          segment_uuids: S.optional(__S(20320, __c635, 0)),
+          excluded_segment_uuids: S.optional(__S(20320, __c635, 0)),
+          metadata: S.optional(S.NullOr(__S(19936, __c623, 0))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -34106,7 +34187,7 @@ function __c529(j: number): any {
       ).annotate({ identifier: "UpdateReachCampaignV1Request" });
   }
 }
-function __c530(j: number): any {
+function __c531(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34134,7 +34215,7 @@ function __c530(j: number): any {
       ).annotate({ identifier: "ReachV1FormsFormTemplateVersionResource" });
   }
 }
-function __c531(j: number): any {
+function __c532(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34153,7 +34234,7 @@ function __c531(j: number): any {
       ).annotate({ identifier: "UpdateReachFormV1Request" });
   }
 }
-function __c532(j: number): any {
+function __c533(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34173,12 +34254,12 @@ function __c532(j: number): any {
           font_family: S.optional(S.NullOr(S.String)),
           heading_font_family: S.optional(S.NullOr(S.String)),
           logo_url: S.optional(S.NullOr(S.String)),
-          social_links: S.optional(__S(20256, __c633, 0)),
-          socials: S.optional(S.NullOr(__S(19840, __c620, 0))),
+          social_links: S.optional(__S(20320, __c635, 0)),
+          socials: S.optional(S.NullOr(__S(19904, __c622, 0))),
           about: S.optional(S.NullOr(S.String)),
-          keywords: S.optional(S.NullOr(__S(20256, __c633, 0))),
-          topics: S.optional(S.NullOr(__S(20256, __c633, 0))),
-          selling_points: S.optional(S.NullOr(__S(20256, __c633, 0))),
+          keywords: S.optional(S.NullOr(__S(20320, __c635, 0))),
+          topics: S.optional(S.NullOr(__S(20320, __c635, 0))),
+          selling_points: S.optional(S.NullOr(__S(20320, __c635, 0))),
           sender_name: S.optional(S.NullOr(S.String)),
           sender_email: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -34191,7 +34272,7 @@ function __c532(j: number): any {
       ).annotate({ identifier: "UpdateReachProfileSettingsV1Request" });
   }
 }
-function __c533(j: number): any {
+function __c534(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34208,7 +34289,7 @@ function __c533(j: number): any {
       ).annotate({ identifier: "UpdateReachSendingDomainV1Request" });
   }
 }
-function __c534(j: number): any {
+function __c535(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34229,7 +34310,7 @@ function __c534(j: number): any {
       ).annotate({ identifier: "UpdateVPSFirewallRuleV1Request" });
   }
 }
-function __c535(j: number): any {
+function __c536(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34238,29 +34319,29 @@ function __c535(j: number): any {
         }),
       ).annotate({ identifier: "ValidateDNSDNSRecordsV1RequestZoneItemRecordsItem" });
     case 1:
-      return S.Array(__S(17120, __c535, 0));
+      return S.Array(__S(17152, __c536, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          records: __S(17121, __c535, 1),
+          records: __S(17153, __c536, 1),
           ttl: S.optional(S.Number),
           type: S.String,
         }),
       ).annotate({ identifier: "ValidateDNSDNSRecordsV1RequestZoneItem" });
     case 3:
-      return S.Array(__S(17122, __c535, 2));
+      return S.Array(__S(17154, __c536, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
           overwrite: S.optional(S.Boolean),
-          zone: __S(17123, __c535, 3),
+          zone: __S(17155, __c536, 3),
         }).pipe(T.Http({ method: "POST", uri: "/api/dns/v1/zones/{domain}/validate", code: 200 })),
       ).annotate({ identifier: "ValidateDNSDNSRecordsV1Request" });
   }
 }
-function __c536(j: number): any {
+function __c537(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34280,32 +34361,7 @@ function __c536(j: number): any {
       ).annotate({ identifier: "HostingV1DomainsDomainAccessResource" });
   }
 }
-function __c537(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          content: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/api/vps/v1/post-install-scripts", code: 200 })),
-      ).annotate({ identifier: "VPSCreatePostInstallScriptV1Request" });
-  }
-}
 function __c538(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.Number),
-          name: S.optional(S.String),
-          content: S.optional(S.String),
-          created_at: S.optional(S.String),
-          updated_at: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VPSV1PostInstallScriptPostInstallScriptResource" });
-  }
-}
-function __c539(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34319,7 +34375,7 @@ function __c539(j: number): any {
       ).annotate({ identifier: "CreateDomainWHOISProfileV1Request" });
   }
 }
-function __c540(j: number): any {
+function __c539(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34337,7 +34393,61 @@ function __c540(j: number): any {
       ).annotate({ identifier: "DomainsV1WHOISProfileResource" });
   }
 }
+function __c540(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/api/mail/v1/domains/verify-ownership", code: 200 }),
+        ),
+      ).annotate({ identifier: "VerifyMailMailDomainOwnershipV1Request" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          value: S.optional(S.String),
+          ttl: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "MailV1DomainsDomainOwnershipTxtRecordResource" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.optional(S.String),
+          is_verified: S.optional(S.Boolean),
+          txt_record: S.optional(S.NullOr(__S(17281, __c540, 1))),
+          nameservers: S.optional(__S(20320, __c635, 0)),
+        }),
+      ).annotate({ identifier: "MailV1DomainsDomainOwnershipResource" });
+  }
+}
 function __c541(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          content: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/api/vps/v1/post-install-scripts", code: 200 })),
+      ).annotate({ identifier: "VPSCreatePostInstallScriptV1Request" });
+  }
+}
+function __c542(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.Number),
+          name: S.optional(S.String),
+          content: S.optional(S.String),
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VPSV1PostInstallScriptPostInstallScriptResource" });
+  }
+}
+function __c543(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34353,7 +34463,7 @@ function __c541(j: number): any {
       ).annotate({ identifier: "VPSDeletePostInstallScriptV1Request" });
   }
 }
-function __c542(j: number): any {
+function __c544(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34370,14 +34480,14 @@ function __c542(j: number): any {
         }),
       ).annotate({ identifier: "VPSV1DataCenterDataCenterResource" });
     case 2:
-      return S.Array(__S(17345, __c542, 1));
+      return S.Array(__S(17409, __c544, 1));
     case 3:
-      return S.suspend(() => __S(17346, __c542, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(17410, __c544, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "VPSGetDataCenterListV1Response",
       });
   }
 }
-function __c543(j: number): any {
+function __c545(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34386,17 +34496,17 @@ function __c543(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/vps/v1/firewall", code: 200 })),
       ).annotate({ identifier: "VPSGetFirewallListV1Request" });
     case 1:
-      return S.Array(__S(20417, __c638, 1));
+      return S.Array(__S(20481, __c640, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(17377, __c543, 1)),
+          data: S.optional(__S(17441, __c545, 1)),
           meta: S.optional(__S(5056, __c158, 0)),
         }),
       ).annotate({ identifier: "VPSGetFirewallListV1Response" });
   }
 }
-function __c544(j: number): any {
+function __c546(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34405,17 +34515,17 @@ function __c544(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/vps/v1/post-install-scripts", code: 200 })),
       ).annotate({ identifier: "VPSGetPostInstallScriptsV1Request" });
     case 1:
-      return S.Array(__S(17216, __c538, 0));
+      return S.Array(__S(17344, __c542, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(17409, __c544, 1)),
+          data: S.optional(__S(17473, __c546, 1)),
           meta: S.optional(__S(5056, __c158, 0)),
         }),
       ).annotate({ identifier: "VPSGetPostInstallScriptsV1Response" });
   }
 }
-function __c545(j: number): any {
+function __c547(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34431,7 +34541,7 @@ function __c545(j: number): any {
       ).annotate({ identifier: "VPSGetPostInstallScriptV1Request" });
   }
 }
-function __c546(j: number): any {
+function __c548(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34445,8 +34555,8 @@ function __c546(j: number): any {
           enable_backups: S.optional(S.Boolean),
           ns1: S.optional(S.String),
           ns2: S.optional(S.String),
-          public_key: S.optional(__S(17504, __c547, 0)),
-          ssh_keys: S.optional(__S(20256, __c633, 0)),
+          public_key: S.optional(__S(17568, __c549, 0)),
+          ssh_keys: S.optional(__S(20320, __c635, 0)),
         }),
       ).annotate({ identifier: "VPSV1VirtualMachineSetupRequest" });
     case 1:
@@ -34454,7 +34564,7 @@ function __c546(j: number): any {
         S.Struct({
           item_id: S.String,
           payment_method_id: S.optional(S.Number),
-          setup: __S(17472, __c546, 0),
+          setup: __S(17536, __c548, 0),
           coupons: S.optional(__S(12608, __c394, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/vps/v1/virtual-machines", code: 200 })),
       ).annotate({ identifier: "VPSPurchaseNewVirtualMachineV1Request" });
@@ -34467,7 +34577,7 @@ function __c546(j: number): any {
       ).annotate({ identifier: "BillingV1OrderVirtualMachineOrderResource" });
   }
 }
-function __c547(j: number): any {
+function __c549(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34478,7 +34588,7 @@ function __c547(j: number): any {
       ).annotate({ identifier: "VPSV1VirtualMachineSetupRequestPublicKey" });
   }
 }
-function __c548(j: number): any {
+function __c550(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34493,8 +34603,8 @@ function __c548(j: number): any {
           enable_backups: S.optional(S.Boolean),
           ns1: S.optional(S.String),
           ns2: S.optional(S.String),
-          public_key: S.optional(__S(17504, __c547, 0)),
-          ssh_keys: S.optional(__S(20256, __c633, 0)),
+          public_key: S.optional(__S(17568, __c549, 0)),
+          ssh_keys: S.optional(__S(20320, __c635, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -34505,7 +34615,7 @@ function __c548(j: number): any {
       ).annotate({ identifier: "VPSSetupPurchasedVirtualMachineV1Request" });
   }
 }
-function __c549(j: number): any {
+function __c551(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34523,7 +34633,7 @@ function __c549(j: number): any {
       ).annotate({ identifier: "VPSUpdatePostInstallScriptV1Request" });
   }
 }
-function __c550(j: number): any {
+function __c552(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34550,12 +34660,12 @@ function __c550(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(17632, __c551, 0)),
+          data: S.optional(__S(17696, __c553, 0)),
         }),
       ).annotate({ identifier: "EcommerceV1DiscountDiscountResponseResource" });
   }
 }
-function __c551(j: number): any {
+function __c553(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34575,15 +34685,15 @@ function __c551(j: number): any {
       ).annotate({ identifier: "EcommerceV1DiscountDiscountResource" });
   }
 }
-function __c552(j: number): any {
+function __c554(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           store_id: S.String.pipe(T.Label()),
           url: S.String,
-          events: __S(17760, __c555, 0),
-          sales_channel_ids: S.optional(__S(20256, __c633, 0)),
+          events: __S(17824, __c557, 0),
+          sales_channel_ids: S.optional(__S(20320, __c635, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -34594,7 +34704,7 @@ function __c552(j: number): any {
       ).annotate({ identifier: "CreateEcommerceAnEcommerceWebhookV1Request" });
   }
 }
-function __c553(j: number): any {
+function __c555(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34602,8 +34712,8 @@ function __c553(j: number): any {
           id: S.String,
           store_id: S.String,
           url: S.String,
-          events: __S(17760, __c555, 0),
-          sales_channel_ids: S.NullOr(__S(20256, __c633, 0)),
+          events: __S(17824, __c557, 0),
+          sales_channel_ids: S.NullOr(__S(20320, __c635, 0)),
           enabled: S.Boolean,
           disabled_reason: S.NullOr(S.String),
           disabled_at: S.NullOr(S.String),
@@ -34616,24 +34726,24 @@ function __c553(j: number): any {
       ).annotate({ identifier: "EcommerceV1WebhookWebhookEndpointResource" });
   }
 }
-function __c554(j: number): any {
+function __c556(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endpoint: __S(17696, __c553, 0),
+          endpoint: __S(17760, __c555, 0),
           secret: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "CreateEcommerceAnEcommerceWebhookV1Response" });
   }
 }
-function __c555(j: number): any {
+function __c557(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c556(j: number): any {
+function __c558(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34642,8 +34752,8 @@ function __c556(j: number): any {
           product_id: S.String.pipe(T.Label()),
           title: S.optional(S.String),
           sku: S.optional(S.String),
-          options: __S(17857, __c558, 1),
-          prices: S.optional(__S(17889, __c559, 1)),
+          options: __S(17921, __c560, 1),
+          prices: S.optional(__S(17953, __c561, 1)),
           inventory_quantity: S.optional(S.Number),
           manage_inventory: S.optional(S.Boolean),
         }).pipe(
@@ -34657,12 +34767,12 @@ function __c556(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(17828, __c557, 4)),
+          data: S.optional(__S(17892, __c559, 4)),
         }),
       ).annotate({ identifier: "EcommerceV1VariantVariantResponseResource" });
   }
 }
-function __c557(j: number): any {
+function __c559(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34672,7 +34782,7 @@ function __c557(j: number): any {
         }),
       ).annotate({ identifier: "EcommerceV1VariantVariantResourceOptionsItem" });
     case 1:
-      return S.Array(__S(17824, __c557, 0));
+      return S.Array(__S(17888, __c559, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -34682,22 +34792,22 @@ function __c557(j: number): any {
         }),
       ).annotate({ identifier: "EcommerceV1VariantVariantResourcePricesItem" });
     case 3:
-      return S.Array(__S(17826, __c557, 2));
+      return S.Array(__S(17890, __c559, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           title: S.optional(S.NullOr(S.String)),
           sku: S.optional(S.NullOr(S.String)),
-          options: S.optional(__S(17825, __c557, 1)),
-          prices: S.optional(__S(17827, __c557, 3)),
+          options: S.optional(__S(17889, __c559, 1)),
+          prices: S.optional(__S(17891, __c559, 3)),
           inventory_quantity: S.optional(S.Number),
           manage_inventory: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "EcommerceV1VariantVariantResource" });
   }
 }
-function __c558(j: number): any {
+function __c560(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34707,10 +34817,10 @@ function __c558(j: number): any {
         }),
       ).annotate({ identifier: "CreateEcommerceAProductVariantV1RequestOptionsItem" });
     case 1:
-      return S.Array(__S(17856, __c558, 0));
+      return S.Array(__S(17920, __c560, 0));
   }
 }
-function __c559(j: number): any {
+function __c561(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34721,10 +34831,10 @@ function __c559(j: number): any {
         }),
       ).annotate({ identifier: "CreateEcommerceAProductVariantV1RequestPricesItem" });
     case 1:
-      return S.Array(__S(17888, __c559, 0));
+      return S.Array(__S(17952, __c561, 0));
   }
 }
-function __c560(j: number): any {
+function __c562(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34743,7 +34853,7 @@ function __c560(j: number): any {
       ).annotate({ identifier: "CreateEcommerceASalesChannelV1Request" });
   }
 }
-function __c561(j: number): any {
+function __c563(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34759,17 +34869,17 @@ function __c561(j: number): any {
       ).annotate({ identifier: "EcommerceV1SalesChannelSalesChannelCreationResourceSalesChannel" });
   }
 }
-function __c562(j: number): any {
+function __c564(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sales_channel: S.optional(__S(17952, __c561, 0)),
+          sales_channel: S.optional(__S(18016, __c563, 0)),
         }),
       ).annotate({ identifier: "EcommerceV1SalesChannelSalesChannelCreationResource" });
   }
 }
-function __c563(j: number): any {
+function __c565(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34794,17 +34904,17 @@ function __c563(j: number): any {
       ).annotate({ identifier: "CreateEcommerceAShippingRateV1Request" });
   }
 }
-function __c564(j: number): any {
+function __c566(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(18080, __c565, 0)),
+          data: S.optional(__S(18144, __c567, 0)),
         }),
       ).annotate({ identifier: "EcommerceV1ShippingRateRateCreationResource" });
   }
 }
-function __c565(j: number): any {
+function __c567(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34822,14 +34932,14 @@ function __c565(j: number): any {
       ).annotate({ identifier: "EcommerceV1ShippingRateRateResource" });
   }
 }
-function __c566(j: number): any {
+function __c568(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           store_id: S.String.pipe(T.Label()),
           name: S.String,
-          countries: __S(18177, __c568, 1),
+          countries: __S(18241, __c570, 1),
           price: S.Number,
         }).pipe(
           T.Http({
@@ -34841,52 +34951,20 @@ function __c566(j: number): any {
       ).annotate({ identifier: "CreateEcommerceAShippingZoneV1Request" });
   }
 }
-function __c567(j: number): any {
+function __c569(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(18080, __c565, 0));
+      return S.Array(__S(18144, __c567, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.String),
           currency_code: S.optional(S.String),
-          countries: S.optional(__S(18209, __c569, 1)),
-          rates: S.optional(__S(18144, __c567, 0)),
+          countries: S.optional(__S(18273, __c571, 1)),
+          rates: S.optional(__S(18208, __c569, 0)),
         }),
       ).annotate({ identifier: "EcommerceV1ShippingZoneZoneResource" });
-  }
-}
-function __c568(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          country_code: S.String,
-          provinces: S.optional(__S(20256, __c633, 0)),
-        }),
-      ).annotate({ identifier: "EcommerceV1ShippingZoneZoneCountry" });
-    case 1:
-      return S.Array(__S(18176, __c568, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(18145, __c567, 1)),
-        }),
-      ).annotate({ identifier: "EcommerceV1ShippingZoneZoneCreationResource" });
-  }
-}
-function __c569(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          country_code: S.optional(S.String),
-          provinces: S.optional(__S(20256, __c633, 0)),
-        }),
-      ).annotate({ identifier: "EcommerceV1ShippingZoneZoneResourceCountriesItem" });
-    case 1:
-      return S.Array(__S(18208, __c569, 0));
   }
 }
 function __c570(j: number): any {
@@ -34894,9 +34972,41 @@ function __c570(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          country_code: S.String,
+          provinces: S.optional(__S(20320, __c635, 0)),
+        }),
+      ).annotate({ identifier: "EcommerceV1ShippingZoneZoneCountry" });
+    case 1:
+      return S.Array(__S(18240, __c570, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(18209, __c569, 1)),
+        }),
+      ).annotate({ identifier: "EcommerceV1ShippingZoneZoneCreationResource" });
+  }
+}
+function __c571(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          country_code: S.optional(S.String),
+          provinces: S.optional(__S(20320, __c635, 0)),
+        }),
+      ).annotate({ identifier: "EcommerceV1ShippingZoneZoneResourceCountriesItem" });
+    case 1:
+      return S.Array(__S(18272, __c571, 0));
+  }
+}
+function __c572(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           store_id: S.String.pipe(T.Label()),
           name: S.String,
-          countries: __S(18337, __c573, 1),
+          countries: __S(18401, __c575, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -34907,7 +35017,7 @@ function __c570(j: number): any {
       ).annotate({ identifier: "CreateEcommerceATaxRegionV1Request" });
   }
 }
-function __c571(j: number): any {
+function __c573(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34919,42 +35029,42 @@ function __c571(j: number): any {
         }),
       ).annotate({ identifier: "EcommerceV1TaxTaxRateResource" });
     case 1:
-      return S.Array(__S(18272, __c571, 0));
+      return S.Array(__S(18336, __c573, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.String),
-          countries: S.optional(__S(18209, __c569, 1)),
-          tax_rates: S.optional(__S(18273, __c571, 1)),
+          countries: S.optional(__S(18273, __c571, 1)),
+          tax_rates: S.optional(__S(18337, __c573, 1)),
         }),
       ).annotate({ identifier: "EcommerceV1TaxTaxRegionResource" });
   }
 }
-function __c572(j: number): any {
+function __c574(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(18274, __c571, 2)),
+          data: S.optional(__S(18338, __c573, 2)),
         }),
       ).annotate({ identifier: "EcommerceV1TaxTaxRegionCreationResource" });
   }
 }
-function __c573(j: number): any {
+function __c575(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           country_code: S.String,
-          provinces: __S(20256, __c633, 0),
+          provinces: __S(20320, __c635, 0),
         }),
       ).annotate({ identifier: "EcommerceV1TaxTaxRegionCountry" });
     case 1:
-      return S.Array(__S(18336, __c573, 0));
+      return S.Array(__S(18400, __c575, 0));
   }
 }
-function __c574(j: number): any {
+function __c576(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34972,7 +35082,7 @@ function __c574(j: number): any {
       ).annotate({ identifier: "ActivateHostingWordPressThemeV1Request" });
   }
 }
-function __c575(j: number): any {
+function __c577(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34982,7 +35092,7 @@ function __c575(j: number): any {
       ).annotate({ identifier: "CommonSuccessEmptyResource" });
   }
 }
-function __c576(j: number): any {
+function __c578(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35003,7 +35113,7 @@ function __c576(j: number): any {
       ).annotate({ identifier: "CreateEcommerceDigitalProductV1Request" });
   }
 }
-function __c577(j: number): any {
+function __c579(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35019,13 +35129,13 @@ function __c577(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          product: S.optional(__S(18464, __c577, 0)),
+          product: S.optional(__S(18528, __c579, 0)),
           admin_url: S.optional(S.String),
         }),
       ).annotate({ identifier: "EcommerceV1ProductProductCreationResource" });
   }
 }
-function __c578(j: number): any {
+function __c580(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35050,12 +35160,12 @@ function __c578(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(18497, __c578, 1)),
+          data: S.optional(__S(18561, __c580, 1)),
         }),
       ).annotate({ identifier: "EcommerceV1OrderOrderDownloadsLinkResponseResource" });
   }
 }
-function __c579(j: number): any {
+function __c581(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35065,7 +35175,7 @@ function __c579(j: number): any {
           price: S.Number,
           description: S.optional(S.NullOr(S.String)),
           currency: S.optional(S.NullOr(S.String)),
-          seo_settings: S.optional(__S(18560, __c580, 0)),
+          seo_settings: S.optional(__S(18624, __c582, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -35076,7 +35186,7 @@ function __c579(j: number): any {
       ).annotate({ identifier: "CreateEcommercePhysicalProductV1Request" });
   }
 }
-function __c580(j: number): any {
+function __c582(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35088,7 +35198,7 @@ function __c580(j: number): any {
       ).annotate({ identifier: "CreateEcommercePhysicalProductV1RequestSeoSettings" });
   }
 }
-function __c581(j: number): any {
+function __c583(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35105,7 +35215,7 @@ function __c581(j: number): any {
           company_email: S.optional(S.String),
           company_name: S.optional(S.String),
           language: S.optional(S.String),
-          sales_channel: S.optional(__S(18592, __c581, 0)),
+          sales_channel: S.optional(__S(18656, __c583, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/ecommerce/v1/stores", code: 200 })),
       ).annotate({ identifier: "CreateEcommerceStoreV1Request" });
     case 2:
@@ -35130,13 +35240,13 @@ function __c581(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          store: S.optional(__S(18594, __c581, 2)),
-          sales_channel: S.optional(__S(18595, __c581, 3)),
+          store: S.optional(__S(18658, __c583, 2)),
+          sales_channel: S.optional(__S(18659, __c583, 3)),
         }),
       ).annotate({ identifier: "EcommerceV1StoreStoreCreationResource" });
   }
 }
-function __c582(j: number): any {
+function __c584(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35156,7 +35266,7 @@ function __c582(j: number): any {
       ).annotate({ identifier: "CreateGPUExposedServiceV1Request" });
   }
 }
-function __c583(j: number): any {
+function __c585(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35164,22 +35274,22 @@ function __c583(j: number): any {
           pool_instance_id: S.Number,
           os_template_id: S.Number,
           name: S.String,
-          public_keys: S.optional(__S(20256, __c633, 0)),
+          public_keys: S.optional(__S(20320, __c635, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/gpu/v1/instances", code: 200 })),
       ).annotate({ identifier: "CreateGPUInstanceV1Request" });
   }
 }
-function __c584(j: number): any {
+function __c586(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          message: __S(18721, __c585, 1),
+          message: __S(18785, __c587, 1),
         }).pipe(T.Http({ method: "POST", uri: "/api/horizons/v1/websites", code: 200 })),
       ).annotate({ identifier: "CreateHorizonWebsiteV1Request" });
   }
 }
-function __c585(j: number): any {
+function __c587(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35189,10 +35299,10 @@ function __c585(j: number): any {
         }),
       ).annotate({ identifier: "CreateHorizonWebsiteV1RequestMessageItem" });
     case 1:
-      return S.Array(__S(18720, __c585, 0));
+      return S.Array(__S(18784, __c587, 0));
   }
 }
-function __c586(j: number): any {
+function __c588(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35204,7 +35314,7 @@ function __c586(j: number): any {
       ).annotate({ identifier: "CreateHostingAccountBackupV1Request" });
   }
 }
-function __c587(j: number): any {
+function __c589(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35221,7 +35331,7 @@ function __c587(j: number): any {
       ).annotate({ identifier: "HostingV1BackupsBackupRequestResource" });
   }
 }
-function __c588(j: number): any {
+function __c590(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35239,7 +35349,7 @@ function __c588(j: number): any {
       ).annotate({ identifier: "CreateHostingAccountCronJobV1Request" });
   }
 }
-function __c589(j: number): any {
+function __c591(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35252,7 +35362,7 @@ function __c589(j: number): any {
       ).annotate({ identifier: "HostingV1CronJobsCronJobResource" });
   }
 }
-function __c590(j: number): any {
+function __c592(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35272,7 +35382,7 @@ function __c590(j: number): any {
       ).annotate({ identifier: "CreateHostingAccountDatabaseV1Request" });
   }
 }
-function __c591(j: number): any {
+function __c593(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35289,7 +35399,7 @@ function __c591(j: number): any {
       ).annotate({ identifier: "ActivateVPSFirewallV1Request" });
   }
 }
-function __c592(j: number): any {
+function __c594(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35303,7 +35413,7 @@ function __c592(j: number): any {
       ).annotate({ identifier: "VPSV1ActionActionResource" });
   }
 }
-function __c593(j: number): any {
+function __c595(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35321,7 +35431,7 @@ function __c593(j: number): any {
       ).annotate({ identifier: "CreateHostingDatabaseRemoteConnectionV1Request" });
   }
 }
-function __c594(j: number): any {
+function __c596(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35346,7 +35456,7 @@ function __c594(j: number): any {
       ).annotate({ identifier: "WordPressV1LoginLoginLinksResource" });
   }
 }
-function __c595(j: number): any {
+function __c597(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35374,12 +35484,12 @@ function __c595(j: number): any {
           superuser_password: S.NullOr(S.String).pipe(T.SensitiveValue({})),
           state: S.NullOr(S.String),
           version: S.NullOr(S.String),
-          next_steps: __S(20256, __c633, 0),
+          next_steps: __S(20320, __c635, 0),
         }),
       ).annotate({ identifier: "HostingV1PocketBaseBackendCreatedResource" });
   }
 }
-function __c596(j: number): any {
+function __c598(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35397,7 +35507,7 @@ function __c596(j: number): any {
       ).annotate({ identifier: "CreateHostingWebsiteParkedDomainV1Request" });
   }
 }
-function __c597(j: number): any {
+function __c599(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35416,7 +35526,7 @@ function __c597(j: number): any {
       ).annotate({ identifier: "CreateHostingWebsiteRedirectV1Request" });
   }
 }
-function __c598(j: number): any {
+function __c600(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35427,7 +35537,7 @@ function __c598(j: number): any {
       ).annotate({ identifier: "HostingV1RedirectsRedirectResource" });
   }
 }
-function __c599(j: number): any {
+function __c601(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35447,7 +35557,7 @@ function __c599(j: number): any {
       ).annotate({ identifier: "CreateHostingWebsiteSubdomainV1Request" });
   }
 }
-function __c600(j: number): any {
+function __c602(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35460,14 +35570,14 @@ function __c600(j: number): any {
       ).annotate({ identifier: "CreateMailAliasV1Request" });
   }
 }
-function __c601(j: number): any {
+function __c603(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           address: S.optional(S.String),
-          mailbox: S.optional(__S(19264, __c602, 0)),
+          mailbox: S.optional(__S(19328, __c604, 0)),
           is_active: S.optional(S.Boolean),
           created_at: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.String),
@@ -35475,7 +35585,7 @@ function __c601(j: number): any {
       ).annotate({ identifier: "MailV1AliasesAliasResource" });
   }
 }
-function __c602(j: number): any {
+function __c604(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35486,13 +35596,13 @@ function __c602(j: number): any {
       ).annotate({ identifier: "MailV1AliasesAliasMailboxResource" });
   }
 }
-function __c603(j: number): any {
+function __c605(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           has_all_mailboxes: S.Boolean,
-          mailbox_ids: S.optional(__S(20256, __c633, 0)),
+          mailbox_ids: S.optional(__S(20320, __c635, 0)),
         }),
       ).annotate({ identifier: "CreateMailAPITokenV1RequestScope" });
     case 1:
@@ -35500,7 +35610,7 @@ function __c603(j: number): any {
         S.Struct({
           orderId: S.String.pipe(T.Label()),
           name: S.String,
-          scope: __S(19296, __c603, 0),
+          scope: __S(19360, __c605, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/mail/v1/orders/{orderId}/api-tokens", code: 200 }),
         ),
@@ -35511,27 +35621,27 @@ function __c603(j: number): any {
           id: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           name: S.optional(S.NullOr(S.String)),
-          scope: S.optional(__S(19329, __c604, 1)),
+          scope: S.optional(__S(19393, __c606, 1)),
           created_at: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "MailV1ApiTokensApiTokenCreatedResource" });
   }
 }
-function __c604(j: number): any {
+function __c606(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(19264, __c602, 0));
+      return S.Array(__S(19328, __c604, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           has_all_mailboxes: S.optional(S.Boolean),
-          mailboxes: S.optional(__S(19328, __c604, 0)),
+          mailboxes: S.optional(__S(19392, __c606, 0)),
         }),
       ).annotate({ identifier: "MailV1ApiTokensApiTokenScopeResource" });
   }
 }
-function __c605(j: number): any {
+function __c607(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35552,13 +35662,13 @@ function __c605(j: number): any {
       ).annotate({ identifier: "CreateMailAutoreplyV1Request" });
   }
 }
-function __c606(j: number): any {
+function __c608(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          mailbox: S.optional(__S(19264, __c602, 0)),
+          mailbox: S.optional(__S(19328, __c604, 0)),
           subject: S.optional(S.String),
           body: S.optional(S.String),
           display_name: S.optional(S.NullOr(S.String)),
@@ -35570,7 +35680,7 @@ function __c606(j: number): any {
       ).annotate({ identifier: "MailV1AutorepliesAutoreplyResource" });
   }
 }
-function __c607(j: number): any {
+function __c609(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35586,13 +35696,13 @@ function __c607(j: number): any {
       ).annotate({ identifier: "CreateMailCatchAllV1Request" });
   }
 }
-function __c608(j: number): any {
+function __c610(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          mailbox: S.optional(__S(19264, __c602, 0)),
+          mailbox: S.optional(__S(19328, __c604, 0)),
           domain: S.optional(S.String),
           is_active: S.optional(S.Boolean),
           is_confirmed: S.optional(S.Boolean),
@@ -35602,7 +35712,7 @@ function __c608(j: number): any {
       ).annotate({ identifier: "MailV1CatchallsCatchallResource" });
   }
 }
-function __c609(j: number): any {
+function __c611(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35616,7 +35726,7 @@ function __c609(j: number): any {
       ).annotate({ identifier: "AddDNSDNSRecordV1Request" });
   }
 }
-function __c610(j: number): any {
+function __c612(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35634,13 +35744,13 @@ function __c610(j: number): any {
       ).annotate({ identifier: "CreateMailForwarderV1Request" });
   }
 }
-function __c611(j: number): any {
+function __c613(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          mailbox: S.optional(__S(19264, __c602, 0)),
+          mailbox: S.optional(__S(19328, __c604, 0)),
           destination: S.optional(S.String),
           is_keep_copy_enabled: S.optional(S.Boolean),
           is_active: S.optional(S.Boolean),
@@ -35651,7 +35761,7 @@ function __c611(j: number): any {
       ).annotate({ identifier: "MailV1ForwardersForwarderResource" });
   }
 }
-function __c612(j: number): any {
+function __c614(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35665,7 +35775,7 @@ function __c612(j: number): any {
       ).annotate({ identifier: "CreateMailMailboxV1Request" });
   }
 }
-function __c613(j: number): any {
+function __c615(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35701,17 +35811,17 @@ function __c613(j: number): any {
           address: S.optional(S.String),
           status: S.optional(S.String),
           status_reason: S.optional(S.NullOr(S.String)),
-          protocols: S.optional(__S(19616, __c613, 0)),
-          counts: S.optional(__S(19617, __c613, 1)),
+          protocols: S.optional(__S(19680, __c615, 0)),
+          counts: S.optional(__S(19681, __c615, 1)),
           is_catchall: S.optional(S.Boolean),
-          usage: S.optional(__S(19618, __c613, 2)),
+          usage: S.optional(__S(19682, __c615, 2)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "MailV1MailboxesMailboxResource" });
   }
 }
-function __c614(j: number): any {
+function __c616(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35719,7 +35829,7 @@ function __c614(j: number): any {
           mailboxId: S.String.pipe(T.Label()),
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
-          events: __S(17760, __c555, 0),
+          events: __S(17824, __c557, 0),
           status: S.optional(S.String),
           url: S.String,
         }).pipe(
@@ -35728,16 +35838,16 @@ function __c614(j: number): any {
       ).annotate({ identifier: "CreateMailWebhookV1Request" });
   }
 }
-function __c615(j: number): any {
+function __c617(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          mailbox: S.optional(__S(19264, __c602, 0)),
+          mailbox: S.optional(__S(19328, __c604, 0)),
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
-          events: S.optional(__S(17760, __c555, 0)),
+          events: S.optional(__S(17824, __c557, 0)),
           status: S.optional(S.String),
           url: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -35747,7 +35857,7 @@ function __c615(j: number): any {
       ).annotate({ identifier: "MailV1WebhooksWebhookCreatedResource" });
   }
 }
-function __c616(j: number): any {
+function __c618(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35755,7 +35865,7 @@ function __c616(j: number): any {
           profileUuid: S.String.pipe(T.Label()),
           type: S.String,
           label: S.String,
-          options: S.optional(__S(20256, __c633, 0)),
+          options: S.optional(__S(20320, __c635, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -35766,7 +35876,7 @@ function __c616(j: number): any {
       ).annotate({ identifier: "CreateReachAContactFieldV1Request" });
   }
 }
-function __c617(j: number): any {
+function __c619(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35777,10 +35887,10 @@ function __c617(j: number): any {
         }),
       ).annotate({ identifier: "ReachV1ContactsFieldsContactFieldOptionResource" });
     case 1:
-      return S.Array(__S(19744, __c617, 0));
+      return S.Array(__S(19808, __c619, 0));
   }
 }
-function __c618(j: number): any {
+function __c620(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35789,13 +35899,13 @@ function __c618(j: number): any {
           type: S.optional(S.String),
           label: S.optional(S.String),
           slug: S.optional(S.String),
-          options: S.optional(__S(19745, __c617, 1)),
+          options: S.optional(__S(19809, __c619, 1)),
           created_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReachV1ContactsFieldsContactFieldResource" });
   }
 }
-function __c619(j: number): any {
+function __c621(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35806,7 +35916,7 @@ function __c619(j: number): any {
           title: S.optional(S.String),
           subject: S.optional(S.String),
           template_uuid: S.optional(S.String),
-          metadata: S.optional(S.NullOr(__S(19872, __c621, 0))),
+          metadata: S.optional(S.NullOr(__S(19936, __c623, 0))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -35817,13 +35927,13 @@ function __c619(j: number): any {
       ).annotate({ identifier: "CreateReachADraftCampaignV1Request" });
   }
 }
-function __c620(j: number): any {
+function __c622(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c621(j: number): any {
+function __c623(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35844,14 +35954,14 @@ function __c621(j: number): any {
           status: S.optional(S.String),
           type: S.optional(S.String),
           is_all_contacts: S.optional(S.Boolean),
-          metadata: S.optional(__S(19840, __c620, 0)),
+          metadata: S.optional(__S(19904, __c622, 0)),
           created_at: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ReachV1CampaignsCreatedCampaignResource" });
   }
 }
-function __c622(j: number): any {
+function __c624(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35869,7 +35979,7 @@ function __c622(j: number): any {
       ).annotate({ identifier: "CreateReachAnEmailTemplateV1Request" });
   }
 }
-function __c623(j: number): any {
+function __c625(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35882,14 +35992,14 @@ function __c623(j: number): any {
       ).annotate({ identifier: "ReachV1TemplatesTemplateResource" });
   }
 }
-function __c624(j: number): any {
+function __c626(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           profileUuid: S.String.pipe(T.Label()),
           name: S.String,
-          conditions: __S(20033, __c626, 1),
+          conditions: __S(20097, __c628, 1),
           logic: S.String,
         }).pipe(
           T.Http({
@@ -35901,7 +36011,7 @@ function __c624(j: number): any {
       ).annotate({ identifier: "CreateReachAProfileSegmentV1Request" });
   }
 }
-function __c625(j: number): any {
+function __c627(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35915,7 +36025,7 @@ function __c625(j: number): any {
       ).annotate({ identifier: "ReachV1ContactsSegmentsSegmentResource" });
   }
 }
-function __c626(j: number): any {
+function __c628(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35926,10 +36036,10 @@ function __c626(j: number): any {
         }),
       ).annotate({ identifier: "CreateReachAProfileSegmentV1RequestConditionsItem" });
     case 1:
-      return S.Array(__S(20032, __c626, 0));
+      return S.Array(__S(20096, __c628, 0));
   }
 }
-function __c627(j: number): any {
+function __c629(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35942,7 +36052,7 @@ function __c627(j: number): any {
       ).annotate({ identifier: "CreateReachFormV1Request" });
   }
 }
-function __c628(j: number): any {
+function __c630(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35959,15 +36069,15 @@ function __c628(j: number): any {
           status: S.optional(S.String),
           type: S.optional(S.String),
           variant: S.optional(S.NullOr(S.String)),
-          websites: S.optional(__S(20256, __c633, 0)),
-          template: S.optional(__S(20096, __c628, 0)),
+          websites: S.optional(__S(20320, __c635, 0)),
+          template: S.optional(__S(20160, __c630, 0)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ReachV1FormsFormResource" });
   }
 }
-function __c629(j: number): any {
+function __c631(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35978,8 +36088,8 @@ function __c629(j: number): any {
           surname: S.optional(S.NullOr(S.String)),
           phone: S.optional(S.NullOr(S.String)),
           note: S.optional(S.NullOr(S.String)),
-          tag_uuids: S.optional(__S(20256, __c633, 0)),
-          fields: S.optional(__S(20161, __c630, 1)),
+          tag_uuids: S.optional(__S(20320, __c635, 0)),
+          fields: S.optional(__S(20225, __c632, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -35990,21 +36100,21 @@ function __c629(j: number): any {
       ).annotate({ identifier: "CreateReachNewContactsV1Request" });
   }
 }
-function __c630(j: number): any {
+function __c632(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           uuid: S.String,
           value: S.optional(S.NullOr(S.String)),
-          selected_option_uuids: S.optional(__S(20256, __c633, 0)),
+          selected_option_uuids: S.optional(__S(20320, __c635, 0)),
         }),
       ).annotate({ identifier: "CreateReachNewContactsV1RequestFieldsItem" });
     case 1:
-      return S.Array(__S(20160, __c630, 0));
+      return S.Array(__S(20224, __c632, 0));
   }
 }
-function __c631(j: number): any {
+function __c633(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36024,26 +36134,26 @@ function __c631(j: number): any {
       ).annotate({ identifier: "ReachV1ProfilesCreatedProfileResource" });
   }
 }
-function __c632(j: number): any {
+function __c634(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           folderId: S.Number.pipe(T.Label()),
-          domains: __S(20256, __c633, 0),
+          domains: __S(20320, __c635, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/domains/v1/folders/{folderId}/domains", code: 200 }),
         ),
       ).annotate({ identifier: "AddDomainDomainsToFolderV1Request" });
   }
 }
-function __c633(j: number): any {
+function __c635(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c634(j: number): any {
+function __c636(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36058,7 +36168,7 @@ function __c634(j: number): any {
       ).annotate({ identifier: "DomainsV1FolderFolderResource" });
   }
 }
-function __c635(j: number): any {
+function __c637(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36074,7 +36184,7 @@ function __c635(j: number): any {
       ).annotate({ identifier: "CreateVPSFirewallRuleV1Request" });
   }
 }
-function __c636(j: number): any {
+function __c638(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36089,7 +36199,7 @@ function __c636(j: number): any {
       ).annotate({ identifier: "VPSV1FirewallFirewallRuleResource" });
   }
 }
-function __c637(j: number): any {
+function __c639(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36099,24 +36209,24 @@ function __c637(j: number): any {
       ).annotate({ identifier: "CreateVPSNewFirewallV1Request" });
   }
 }
-function __c638(j: number): any {
+function __c640(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(20352, __c636, 0));
+      return S.Array(__S(20416, __c638, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
           name: S.optional(S.String),
           is_synced: S.optional(S.Boolean),
-          rules: S.optional(__S(20416, __c638, 0)),
+          rules: S.optional(__S(20480, __c640, 0)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "VPSV1FirewallFirewallResource" });
   }
 }
-function __c639(j: number): any {
+function __c641(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36134,7 +36244,7 @@ function __c639(j: number): any {
       ).annotate({ identifier: "CreateVPSPTRRecordV1Request" });
   }
 }
-function __c640(j: number): any {
+function __c642(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36150,7 +36260,7 @@ function __c640(j: number): any {
       ).annotate({ identifier: "CreateVPSSnapshotV1Request" });
   }
 }
-function __c641(j: number): any {
+function __c643(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36168,7 +36278,7 @@ function __c641(j: number): any {
       ).annotate({ identifier: "DeactivateHostingWordPressPluginV1Request" });
   }
 }
-function __c642(j: number): any {
+function __c644(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36185,7 +36295,7 @@ function __c642(j: number): any {
       ).annotate({ identifier: "DeactivateVPSFirewallV1Request" });
   }
 }
-function __c643(j: number): any {
+function __c645(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36202,7 +36312,7 @@ function __c643(j: number): any {
       ).annotate({ identifier: "DeleteAgencyHostingWebsiteCronJobV1Request" });
   }
 }
-function __c644(j: number): any {
+function __c646(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36220,7 +36330,7 @@ function __c644(j: number): any {
       ).annotate({ identifier: "DeleteAgencyHostingWebsiteDatabaseUserV1Request" });
   }
 }
-function __c645(j: number): any {
+function __c647(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36237,7 +36347,7 @@ function __c645(j: number): any {
       ).annotate({ identifier: "DeleteAgencyHostingWebsiteDatabaseV1Request" });
   }
 }
-function __c646(j: number): any {
+function __c648(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
