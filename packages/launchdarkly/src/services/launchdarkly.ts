@@ -39,6 +39,7 @@ export class BadRequest
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => __S(32, __c1, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           S.String,
         ]),
       ),
@@ -49,7 +50,7 @@ export class BadRequest
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: InvalidRequestErrorRep | Error | string;
+  declare readonly body?: InvalidRequestErrorRep | Error | EvaluationRunExportError | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -85,6 +86,7 @@ export class Forbidden
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(32, __c1, 0)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           S.String,
         ]),
       ),
@@ -95,7 +97,7 @@ export class Forbidden
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: Error | ForbiddenErrorRep | string;
+  declare readonly body?: Error | ForbiddenErrorRep | EvaluationRunExportError | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -108,6 +110,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(32, __c1, 0)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           S.String,
         ]),
       ),
@@ -118,7 +121,7 @@ export class NotFound
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: Error | NotFoundErrorRep | string;
+  declare readonly body?: Error | NotFoundErrorRep | EvaluationRunExportError | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -8595,7 +8598,7 @@ export type PostMetricRequestTagsList = Array<string>;
 export type PostMetricRequestRandomizationUnitsList = Array<string>;
 /** An array of analysis units allowed for this metric. */
 export type PostMetricRequestAnalysisUnitsList = Array<string>;
-/** The method by which multiple unit event values are aggregated */
+/** How events are aggregated per unit. Required for ratio metrics; defaults to average for simple metrics. For either ratio term, set unitAggregationType and isNumeric to Count (sum, false), Count distinct (count_distinct, false; also requires unitAggregationField), Sum (sum, true), or Average (average, true). */
 export type PostMetricRequestUnitAggregationType = "average" | "sum" | "count_distinct";
 /** The context attribute / event property values or group member nodes. Numeric values must not exceed 14 decimal places. */
 export type EventFilterValuesList = Array<unknown>;
@@ -8616,11 +8619,11 @@ export interface EventFilter {
 export interface DenominatorPost {
   /** The warehouse event column for the denominator. Required. */
   eventName?: string | undefined;
-  /** Whether the denominator aggregates a numeric value */
+  /** Whether the denominator aggregates a numeric value. Required. */
   isNumeric?: boolean | undefined;
   /** Warehouse data source for the denominator events. Omit or use 'launchdarkly-hosted' for SDK-tracked events. */
   dataSource?: MetricDataSourceRefRep | undefined;
-  /** How individual unit values are aggregated. One of: average, sum, count_distinct */
+  /** How the denominator's events are aggregated per unit. One of: average, sum, count_distinct. Required. */
   unitAggregationType?: string | undefined;
   /** The warehouse column to use for counting distinct values. Required when the unitAggregationType is count_distinct. */
   unitAggregationField?: string | undefined;
@@ -8670,7 +8673,7 @@ export interface PostMetricRequest {
   analysisUnits?: PostMetricRequestAnalysisUnitsList | undefined;
   /** The ID of the member who maintains this metric */
   maintainerId?: string | undefined;
-  /** The method by which multiple unit event values are aggregated */
+  /** How events are aggregated per unit. Required for ratio metrics; defaults to average for simple metrics. For either ratio term, set unitAggregationType and isNumeric to Count (sum, false), Count distinct (count_distinct, false; also requires unitAggregationField), Sum (sum, true), or Average (average, true). */
   unitAggregationType?: PostMetricRequestUnitAggregationType | (string & {}) | undefined;
   /** The method for analyzing metric events */
   analysisType?: string | undefined;
@@ -8698,7 +8701,6 @@ export interface PostMetricRequest {
   unitAggregationField?: string | undefined;
   /** For numeric warehouse-native metrics, the column holding the numeric value. Overrides the value column mapped on the data source. */
   valueColumn?: string | undefined;
-  /** For ratio metrics, the denominator event configuration. Only supported for warehouse native custom metrics. */
   denominator?: DenominatorPost | undefined;
 }
 export interface PostMigrationSafetyIssuesRequest {
@@ -8850,6 +8852,18 @@ export interface PostWorkflowRequest {
   /** A list of the workflow stages */
   stages?: PostWorkflowRequestStagesList | undefined;
 }
+export type PublicExportEvaluationRunResultsRequestFormat = "csv" | "jsonl";
+export interface PublicExportEvaluationRunResultsRequest {
+  /** The project key */
+  projKey: string;
+  /** The evaluation ID */
+  evaluationId: string;
+  /** The evaluation run ID */
+  runId: string;
+  /** The export format: `csv` or `jsonl`. Defaults to `csv`. */
+  format?: PublicExportEvaluationRunResultsRequestFormat | (string & {}) | undefined;
+}
+export interface PublicExportEvaluationRunResultsResponse {}
 /** An array of flag references found on the branch */
 export type PutBranchRequestReferencesList = Array<ReferenceRep>;
 export interface PutBranchRequest {
@@ -9209,6 +9223,13 @@ export interface Error {
   message: string;
   code: string;
 }
+/** An error from the evaluation run results export. */
+export interface EvaluationRunExportError {
+  /** A machine-readable error code */
+  code: string;
+  /** A description of the error */
+  message: string;
+}
 export type StatusConflictErrorRep = InvalidRequestErrorRep;
 export type ForbiddenErrorRep = InvalidRequestErrorRep;
 export type NotFoundErrorRep = InvalidRequestErrorRep;
@@ -9221,8 +9242,8 @@ export const copyFeatureFlag: API.OperationMethod<
   CopyFeatureFlagError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8929, __c279, 1) as any as S.Schema<CopyFeatureFlagRequest>,
-  output: __S(9016, __c281, 24) as any as S.Schema<FeatureFlag>,
+  input: __S(8961, __c280, 1) as any as S.Schema<CopyFeatureFlagRequest>,
+  output: __S(9048, __c282, 24) as any as S.Schema<FeatureFlag>,
   errors: [BadRequest, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -9244,8 +9265,8 @@ export const createAnnouncementPublic: API.OperationMethod<
   CreateAnnouncementPublicError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9824, __c307, 0) as any as S.Schema<CreateAnnouncementPublicRequest>,
-  output: __S(9857, __c308, 1) as any as S.Schema<AnnouncementResponse>,
+  input: __S(9856, __c308, 0) as any as S.Schema<CreateAnnouncementPublicRequest>,
+  output: __S(9889, __c309, 1) as any as S.Schema<AnnouncementResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -9262,8 +9283,8 @@ export const createApprovalRequest: API.OperationMethod<
   CreateApprovalRequestError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10464, __c327, 0) as any as S.Schema<CreateApprovalRequestRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<ApprovalRequestResponse>,
+  input: __S(10496, __c328, 0) as any as S.Schema<CreateApprovalRequestRequest>,
+  output: __S(10528, __c329, 0) as any as S.Schema<ApprovalRequestResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -9284,8 +9305,8 @@ export const createApprovalRequestApply: API.OperationMethod<
   CreateApprovalRequestApplyError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11296, __c353, 0) as any as S.Schema<CreateApprovalRequestApplyRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<ApprovalRequestResponse>,
+  input: __S(11328, __c354, 0) as any as S.Schema<CreateApprovalRequestApplyRequest>,
+  output: __S(10528, __c329, 0) as any as S.Schema<ApprovalRequestResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -9306,8 +9327,8 @@ export const createApprovalRequestReview: API.OperationMethod<
   CreateApprovalRequestReviewError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11808, __c369, 0) as any as S.Schema<CreateApprovalRequestReviewRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<ApprovalRequestResponse>,
+  input: __S(11840, __c370, 0) as any as S.Schema<CreateApprovalRequestReviewRequest>,
+  output: __S(10528, __c329, 0) as any as S.Schema<ApprovalRequestResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -9657,7 +9678,7 @@ export const deleteAgentOptimization: API.OperationMethod<
   DeleteAgentOptimizationError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8224, __c257, 0) as any as S.Schema<DeleteAgentOptimizationRequest>,
+  input: __S(8256, __c258, 0) as any as S.Schema<DeleteAgentOptimizationRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteAgentOptimizationResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -9675,7 +9696,7 @@ export const deleteAgentSkill: API.OperationMethod<
   DeleteAgentSkillError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8256, __c258, 0) as any as S.Schema<DeleteAgentSkillRequest>,
+  input: __S(8288, __c259, 0) as any as S.Schema<DeleteAgentSkillRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteAgentSkillResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -9693,7 +9714,7 @@ export const deleteAIConfig: API.OperationMethod<
   DeleteAIConfigError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8288, __c259, 0) as any as S.Schema<DeleteAIConfigRequest>,
+  input: __S(8320, __c260, 0) as any as S.Schema<DeleteAIConfigRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteAIConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -9711,7 +9732,7 @@ export const deleteAIConfigVariation: API.OperationMethod<
   DeleteAIConfigVariationError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8320, __c260, 0) as any as S.Schema<DeleteAIConfigVariationRequest>,
+  input: __S(8352, __c261, 0) as any as S.Schema<DeleteAIConfigVariationRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteAIConfigVariationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -9729,7 +9750,7 @@ export const deleteAITool: API.OperationMethod<
   DeleteAIToolError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8352, __c261, 0) as any as S.Schema<DeleteAIToolRequest>,
+  input: __S(8384, __c262, 0) as any as S.Schema<DeleteAIToolRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteAIToolResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -9747,7 +9768,7 @@ export const deleteAnnouncementPublic: API.OperationMethod<
   DeleteAnnouncementPublicError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8384, __c262, 0) as any as S.Schema<DeleteAnnouncementPublicRequest>,
+  input: __S(8416, __c263, 0) as any as S.Schema<DeleteAnnouncementPublicRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteAnnouncementPublicResponse>,
   errors: [NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -9765,7 +9786,7 @@ export const deleteApprovalRequest: API.OperationMethod<
   DeleteApprovalRequestError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8416, __c263, 0) as any as S.Schema<DeleteApprovalRequestRequest>,
+  input: __S(8448, __c264, 0) as any as S.Schema<DeleteApprovalRequestRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteApprovalRequestResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -9783,7 +9804,7 @@ export const deleteApprovalRequestForFlag: API.OperationMethod<
   DeleteApprovalRequestForFlagError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8448, __c264, 0) as any as S.Schema<DeleteApprovalRequestForFlagRequest>,
+  input: __S(8480, __c265, 0) as any as S.Schema<DeleteApprovalRequestForFlagRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteApprovalRequestForFlagResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -9801,7 +9822,7 @@ export const deleteBranches: API.OperationMethod<
   DeleteBranchesError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8480, __c265, 0) as any as S.Schema<DeleteBranchesRequest>,
+  input: __S(8512, __c266, 0) as any as S.Schema<DeleteBranchesRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteBranchesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -9811,17 +9832,17 @@ export const deleteBranches: API.OperationMethod<
   span: "DeleteBranches",
 }));
 
-export type DeleteCustomRoleError = NotFound | LaunchDarklyOpError;
-/** Delete custom role Delete a custom role by key */
+export type DeleteCustomRoleError = NotFound | Conflict | LaunchDarklyOpError;
+/** Delete custom role Delete a custom role by key. Returns a 409 if the role is assigned to any members or teams. When access token checks are enabled for your account, also returns a 409 if any active access token references the role. */
 export const deleteCustomRole: API.OperationMethod<
   DeleteCustomRoleRequest,
   DeleteCustomRoleResponse,
   DeleteCustomRoleError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8512, __c266, 0) as any as S.Schema<DeleteCustomRoleRequest>,
+  input: __S(8544, __c267, 0) as any as S.Schema<DeleteCustomRoleRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteCustomRoleResponse>,
-  errors: [NotFound],
+  errors: [NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
   retry: Retry.Retry,
@@ -9837,7 +9858,7 @@ export const deleteDestination: API.OperationMethod<
   DeleteDestinationError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8544, __c267, 0) as any as S.Schema<DeleteDestinationRequest>,
+  input: __S(8576, __c268, 0) as any as S.Schema<DeleteDestinationRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteDestinationResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -9855,7 +9876,7 @@ export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8576, __c268, 0) as any as S.Schema<DeleteEnvironmentRequest>,
+  input: __S(8608, __c269, 0) as any as S.Schema<DeleteEnvironmentRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteEnvironmentResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -9873,7 +9894,7 @@ export const deleteFeatureFlag: API.OperationMethod<
   DeleteFeatureFlagError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8608, __c269, 0) as any as S.Schema<DeleteFeatureFlagRequest>,
+  input: __S(8640, __c270, 0) as any as S.Schema<DeleteFeatureFlagRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteFeatureFlagResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -9895,7 +9916,7 @@ export const deleteFlagConfigScheduledChanges: API.OperationMethod<
   DeleteFlagConfigScheduledChangesError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<DeleteFlagConfigScheduledChangesRequest>,
+  input: __S(8672, __c271, 0) as any as S.Schema<DeleteFlagConfigScheduledChangesRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteFlagConfigScheduledChangesResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -9913,7 +9934,7 @@ export const deleteFlagFollower: API.OperationMethod<
   DeleteFlagFollowerError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8672, __c271, 0) as any as S.Schema<DeleteFlagFollowerRequest>,
+  input: __S(8704, __c272, 0) as any as S.Schema<DeleteFlagFollowerRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteFlagFollowerResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -9931,7 +9952,7 @@ export const deleteMember: API.OperationMethod<
   DeleteMemberError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<DeleteMemberRequest>,
+  input: __S(8736, __c273, 0) as any as S.Schema<DeleteMemberRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteMemberResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -9949,7 +9970,7 @@ export const deleteMetric: API.OperationMethod<
   DeleteMetricError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8736, __c273, 0) as any as S.Schema<DeleteMetricRequest>,
+  input: __S(8768, __c274, 0) as any as S.Schema<DeleteMetricRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteMetricResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -9967,7 +9988,7 @@ export const deleteModelConfig: API.OperationMethod<
   DeleteModelConfigError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8768, __c274, 0) as any as S.Schema<DeleteModelConfigRequest>,
+  input: __S(8800, __c275, 0) as any as S.Schema<DeleteModelConfigRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteModelConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -9985,7 +10006,7 @@ export const deleteOAuthClient: API.OperationMethod<
   DeleteOAuthClientError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8800, __c275, 0) as any as S.Schema<DeleteOAuthClientRequest>,
+  input: __S(8832, __c276, 0) as any as S.Schema<DeleteOAuthClientRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteOAuthClientResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -10003,7 +10024,7 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8832, __c276, 0) as any as S.Schema<DeleteProjectRequest>,
+  input: __S(8864, __c277, 0) as any as S.Schema<DeleteProjectRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -10021,7 +10042,7 @@ export const deletePromptSnippet: API.OperationMethod<
   DeletePromptSnippetError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8864, __c277, 0) as any as S.Schema<DeletePromptSnippetRequest>,
+  input: __S(8896, __c278, 0) as any as S.Schema<DeletePromptSnippetRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeletePromptSnippetResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -10039,7 +10060,7 @@ export const deleteRelayAutoConfig: API.OperationMethod<
   DeleteRelayAutoConfigError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8896, __c278, 0) as any as S.Schema<DeleteRelayAutoConfigRequest>,
+  input: __S(8928, __c279, 0) as any as S.Schema<DeleteRelayAutoConfigRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteRelayAutoConfigResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -10057,7 +10078,7 @@ export const deleteRepository: API.OperationMethod<
   DeleteRepositoryError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9504, __c297, 0) as any as S.Schema<DeleteRepositoryRequest>,
+  input: __S(9536, __c298, 0) as any as S.Schema<DeleteRepositoryRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteRepositoryResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -10075,7 +10096,7 @@ export const deleteRestrictedModels: API.OperationMethod<
   DeleteRestrictedModelsError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9536, __c298, 0) as any as S.Schema<DeleteRestrictedModelsRequest>,
+  input: __S(9568, __c299, 0) as any as S.Schema<DeleteRestrictedModelsRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteRestrictedModelsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -10093,7 +10114,7 @@ export const deleteSegment: API.OperationMethod<
   DeleteSegmentError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9568, __c299, 0) as any as S.Schema<DeleteSegmentRequest>,
+  input: __S(9600, __c300, 0) as any as S.Schema<DeleteSegmentRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteSegmentResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -10116,7 +10137,7 @@ export const deleteSegmentScheduledChange: API.OperationMethod<
   DeleteSegmentScheduledChangeError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9600, __c300, 0) as any as S.Schema<DeleteSegmentScheduledChangeRequest>,
+  input: __S(9632, __c301, 0) as any as S.Schema<DeleteSegmentScheduledChangeRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteSegmentScheduledChangeResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -10134,7 +10155,7 @@ export const deleteSubscription: API.OperationMethod<
   DeleteSubscriptionError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9632, __c301, 0) as any as S.Schema<DeleteSubscriptionRequest>,
+  input: __S(9664, __c302, 0) as any as S.Schema<DeleteSubscriptionRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteSubscriptionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -10152,7 +10173,7 @@ export const deleteTeam: API.OperationMethod<
   DeleteTeamError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9664, __c302, 0) as any as S.Schema<DeleteTeamRequest>,
+  input: __S(9696, __c303, 0) as any as S.Schema<DeleteTeamRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteTeamResponse>,
   errors: [NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -10170,7 +10191,7 @@ export const deleteToken: API.OperationMethod<
   DeleteTokenError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9696, __c303, 0) as any as S.Schema<DeleteTokenRequest>,
+  input: __S(9728, __c304, 0) as any as S.Schema<DeleteTokenRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteTokenResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -10188,7 +10209,7 @@ export const deleteTriggerWorkflow: API.OperationMethod<
   DeleteTriggerWorkflowError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9728, __c304, 0) as any as S.Schema<DeleteTriggerWorkflowRequest>,
+  input: __S(9760, __c305, 0) as any as S.Schema<DeleteTriggerWorkflowRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteTriggerWorkflowResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -10206,7 +10227,7 @@ export const deleteView: API.OperationMethod<
   DeleteViewError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9760, __c305, 0) as any as S.Schema<DeleteViewRequest>,
+  input: __S(9792, __c306, 0) as any as S.Schema<DeleteViewRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteViewResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -10224,7 +10245,7 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9792, __c306, 0) as any as S.Schema<DeleteWebhookRequest>,
+  input: __S(9824, __c307, 0) as any as S.Schema<DeleteWebhookRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteWebhookResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -10242,7 +10263,7 @@ export const deleteWorkflow: API.OperationMethod<
   DeleteWorkflowError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9888, __c309, 0) as any as S.Schema<DeleteWorkflowRequest>,
+  input: __S(9920, __c310, 0) as any as S.Schema<DeleteWorkflowRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteWorkflowResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -10260,7 +10281,7 @@ export const deleteWorkflowTemplate: API.OperationMethod<
   DeleteWorkflowTemplateError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9920, __c310, 0) as any as S.Schema<DeleteWorkflowTemplateRequest>,
+  input: __S(9952, __c311, 0) as any as S.Schema<DeleteWorkflowTemplateRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteWorkflowTemplateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -10278,8 +10299,8 @@ export const evaluateContextInstance: API.OperationMethod<
   EvaluateContextInstanceError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9952, __c311, 0) as any as S.Schema<EvaluateContextInstanceRequest>,
-  output: __S(9956, __c311, 4) as any as S.Schema<ContextInstanceEvaluations>,
+  input: __S(9984, __c312, 0) as any as S.Schema<EvaluateContextInstanceRequest>,
+  output: __S(9988, __c312, 4) as any as S.Schema<ContextInstanceEvaluations>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10296,8 +10317,8 @@ export const getAdaptiveTrigger: API.OperationMethod<
   GetAdaptiveTriggerError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9984, __c312, 0) as any as S.Schema<GetAdaptiveTriggerRequest>,
-  output: __S(10019, __c313, 3) as any as S.Schema<AdaptiveTrigger>,
+  input: __S(10016, __c313, 0) as any as S.Schema<GetAdaptiveTriggerRequest>,
+  output: __S(10051, __c314, 3) as any as S.Schema<AdaptiveTrigger>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10314,8 +10335,8 @@ export const getAgentOptimization: API.OperationMethod<
   GetAgentOptimizationError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10048, __c314, 0) as any as S.Schema<GetAgentOptimizationRequest>,
-  output: __S(10084, __c315, 4) as any as S.Schema<AgentOptimization>,
+  input: __S(10080, __c315, 0) as any as S.Schema<GetAgentOptimizationRequest>,
+  output: __S(10116, __c316, 4) as any as S.Schema<AgentOptimization>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10332,8 +10353,8 @@ export const getAgentSkill: API.OperationMethod<
   GetAgentSkillError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10112, __c316, 0) as any as S.Schema<GetAgentSkillRequest>,
-  output: __S(10144, __c317, 0) as any as S.Schema<AgentSkill>,
+  input: __S(10144, __c317, 0) as any as S.Schema<GetAgentSkillRequest>,
+  output: __S(10176, __c318, 0) as any as S.Schema<AgentSkill>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10350,8 +10371,8 @@ export const getAIConfig: API.OperationMethod<
   GetAIConfigError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10208, __c319, 0) as any as S.Schema<GetAIConfigRequest>,
-  output: __S(10242, __c320, 2) as any as S.Schema<AIConfig>,
+  input: __S(10240, __c320, 0) as any as S.Schema<GetAIConfigRequest>,
+  output: __S(10274, __c321, 2) as any as S.Schema<AIConfig>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10368,8 +10389,8 @@ export const getAIConfigMetrics: API.OperationMethod<
   GetAIConfigMetricsError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10336, __c323, 0) as any as S.Schema<GetAIConfigMetricsRequest>,
-  output: __S(10370, __c324, 2) as any as S.Schema<Metrics>,
+  input: __S(10368, __c324, 0) as any as S.Schema<GetAIConfigMetricsRequest>,
+  output: __S(10402, __c325, 2) as any as S.Schema<Metrics>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10390,8 +10411,8 @@ export const getAIConfigMetricsByVariation: API.OperationMethod<
   GetAIConfigMetricsByVariationError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10400, __c325, 0) as any as S.Schema<GetAIConfigMetricsByVariationRequest>,
-  output: __S(10403, __c325, 3) as any as S.Schema<GetAIConfigMetricsByVariationResponse>,
+  input: __S(10432, __c326, 0) as any as S.Schema<GetAIConfigMetricsByVariationRequest>,
+  output: __S(10435, __c326, 3) as any as S.Schema<GetAIConfigMetricsByVariationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10408,8 +10429,8 @@ export const getAIConfigQuickStats: API.OperationMethod<
   GetAIConfigQuickStatsError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10432, __c326, 0) as any as S.Schema<GetAIConfigQuickStatsRequest>,
-  output: __S(10433, __c326, 1) as any as S.Schema<QuickStats>,
+  input: __S(10464, __c327, 0) as any as S.Schema<GetAIConfigQuickStatsRequest>,
+  output: __S(10465, __c327, 1) as any as S.Schema<QuickStats>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10426,8 +10447,8 @@ export const getAIConfigs: API.OperationMethod<
   GetAIConfigsError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10656, __c333, 0) as any as S.Schema<GetAIConfigsRequest>,
-  output: __S(10658, __c333, 2) as any as S.Schema<AIConfigs>,
+  input: __S(10688, __c334, 0) as any as S.Schema<GetAIConfigsRequest>,
+  output: __S(10690, __c334, 2) as any as S.Schema<AIConfigs>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10444,8 +10465,8 @@ export const getAIConfigTargeting: API.OperationMethod<
   GetAIConfigTargetingError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10720, __c335, 0) as any as S.Schema<GetAIConfigTargetingRequest>,
-  output: __S(10771, __c336, 19) as any as S.Schema<AIConfigTargeting>,
+  input: __S(10752, __c336, 0) as any as S.Schema<GetAIConfigTargetingRequest>,
+  output: __S(10803, __c337, 19) as any as S.Schema<AIConfigTargeting>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10462,8 +10483,8 @@ export const getAIConfigVariation: API.OperationMethod<
   GetAIConfigVariationError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10784, __c337, 0) as any as S.Schema<GetAIConfigVariationRequest>,
-  output: __S(10785, __c337, 1) as any as S.Schema<AIConfigVariationsResponse>,
+  input: __S(10816, __c338, 0) as any as S.Schema<GetAIConfigVariationRequest>,
+  output: __S(10817, __c338, 1) as any as S.Schema<AIConfigVariationsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10480,8 +10501,8 @@ export const getAITool: API.OperationMethod<
   GetAIToolError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10816, __c338, 0) as any as S.Schema<GetAIToolRequest>,
-  output: __S(10848, __c339, 0) as any as S.Schema<AITool>,
+  input: __S(10848, __c339, 0) as any as S.Schema<GetAIToolRequest>,
+  output: __S(10880, __c340, 0) as any as S.Schema<AITool>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10498,8 +10519,8 @@ export const getAllHoldouts: API.OperationMethod<
   GetAllHoldoutsError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10880, __c340, 0) as any as S.Schema<GetAllHoldoutsRequest>,
-  output: __S(10883, __c340, 3) as any as S.Schema<HoldoutsCollectionRep>,
+  input: __S(10912, __c341, 0) as any as S.Schema<GetAllHoldoutsRequest>,
+  output: __S(10915, __c341, 3) as any as S.Schema<HoldoutsCollectionRep>,
   errors: [BadRequest, Forbidden],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10516,8 +10537,8 @@ export const getAllWebhooks: API.OperationMethod<
   GetAllWebhooksError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10944, __c342, 0) as any as S.Schema<GetAllWebhooksRequest>,
-  output: __S(10946, __c342, 2) as any as S.Schema<Webhooks>,
+  input: __S(10976, __c343, 0) as any as S.Schema<GetAllWebhooksRequest>,
+  output: __S(10978, __c343, 2) as any as S.Schema<Webhooks>,
   errors: [Forbidden],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10534,8 +10555,8 @@ export const getAnnouncementsPublic: API.OperationMethod<
   GetAnnouncementsPublicError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10976, __c343, 0) as any as S.Schema<GetAnnouncementsPublicRequest>,
-  output: __S(10978, __c343, 2) as any as S.Schema<GetAnnouncementsPublic200Response>,
+  input: __S(11008, __c344, 0) as any as S.Schema<GetAnnouncementsPublicRequest>,
+  output: __S(11010, __c344, 2) as any as S.Schema<GetAnnouncementsPublic200Response>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10552,8 +10573,8 @@ export const getApprovalForFlag: API.OperationMethod<
   GetApprovalForFlagError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11008, __c344, 0) as any as S.Schema<GetApprovalForFlagRequest>,
-  output: __S(11040, __c345, 0) as any as S.Schema<FlagConfigApprovalRequestResponse>,
+  input: __S(11040, __c345, 0) as any as S.Schema<GetApprovalForFlagRequest>,
+  output: __S(11072, __c346, 0) as any as S.Schema<FlagConfigApprovalRequestResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10570,8 +10591,8 @@ export const getApprovalRequest: API.OperationMethod<
   GetApprovalRequestError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11072, __c346, 0) as any as S.Schema<GetApprovalRequestRequest>,
-  output: __S(11108, __c347, 4) as any as S.Schema<ExpandableApprovalRequestResponse>,
+  input: __S(11104, __c347, 0) as any as S.Schema<GetApprovalRequestRequest>,
+  output: __S(11140, __c348, 4) as any as S.Schema<ExpandableApprovalRequestResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10588,8 +10609,8 @@ export const getApprovalRequests: API.OperationMethod<
   GetApprovalRequestsError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11264, __c352, 0) as any as S.Schema<GetApprovalRequestsRequest>,
-  output: __S(11266, __c352, 2) as any as S.Schema<ExpandableApprovalRequestsResponse>,
+  input: __S(11296, __c353, 0) as any as S.Schema<GetApprovalRequestsRequest>,
+  output: __S(11298, __c353, 2) as any as S.Schema<ExpandableApprovalRequestsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10606,8 +10627,8 @@ export const getApprovalsForFlag: API.OperationMethod<
   GetApprovalsForFlagError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11328, __c354, 0) as any as S.Schema<GetApprovalsForFlagRequest>,
-  output: __S(11330, __c354, 2) as any as S.Schema<FlagConfigApprovalRequestsResponse>,
+  input: __S(11360, __c355, 0) as any as S.Schema<GetApprovalsForFlagRequest>,
+  output: __S(11362, __c355, 2) as any as S.Schema<FlagConfigApprovalRequestsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10624,8 +10645,8 @@ export const getAuditLogEntries: API.OperationMethod<
   GetAuditLogEntriesError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11360, __c355, 0) as any as S.Schema<GetAuditLogEntriesRequest>,
-  output: __S(11392, __c356, 0) as any as S.Schema<AuditLogEntryListingRepCollection>,
+  input: __S(11392, __c356, 0) as any as S.Schema<GetAuditLogEntriesRequest>,
+  output: __S(11424, __c357, 0) as any as S.Schema<AuditLogEntryListingRepCollection>,
   errors: [BadRequest, Forbidden],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10642,8 +10663,8 @@ export const getAuditLogEntry: API.OperationMethod<
   GetAuditLogEntryError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11456, __c358, 0) as any as S.Schema<GetAuditLogEntryRequest>,
-  output: __S(11457, __c358, 1) as any as S.Schema<AuditLogEntryRep>,
+  input: __S(11488, __c359, 0) as any as S.Schema<GetAuditLogEntryRequest>,
+  output: __S(11489, __c359, 1) as any as S.Schema<AuditLogEntryRep>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10660,8 +10681,8 @@ export const getBigSegmentExport: API.OperationMethod<
   GetBigSegmentExportError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11488, __c359, 0) as any as S.Schema<GetBigSegmentExportRequest>,
-  output: __S(11490, __c359, 2) as any as S.Schema<Export>,
+  input: __S(11520, __c360, 0) as any as S.Schema<GetBigSegmentExportRequest>,
+  output: __S(11522, __c360, 2) as any as S.Schema<Export>,
   errors: [BadRequest, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10678,8 +10699,8 @@ export const getBigSegmentImport: API.OperationMethod<
   GetBigSegmentImportError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11520, __c360, 0) as any as S.Schema<GetBigSegmentImportRequest>,
-  output: __S(11523, __c360, 3) as any as S.Schema<Import>,
+  input: __S(11552, __c361, 0) as any as S.Schema<GetBigSegmentImportRequest>,
+  output: __S(11555, __c361, 3) as any as S.Schema<Import>,
   errors: [BadRequest, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10696,8 +10717,8 @@ export const getBranch: API.OperationMethod<
   GetBranchError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11552, __c361, 0) as any as S.Schema<GetBranchRequest>,
-  output: __S(11584, __c362, 0) as any as S.Schema<BranchRep>,
+  input: __S(11584, __c362, 0) as any as S.Schema<GetBranchRequest>,
+  output: __S(11616, __c363, 0) as any as S.Schema<BranchRep>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10714,8 +10735,8 @@ export const getBranches: API.OperationMethod<
   GetBranchesError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11648, __c364, 0) as any as S.Schema<GetBranchesRequest>,
-  output: __S(11649, __c364, 1) as any as S.Schema<BranchCollectionRep>,
+  input: __S(11680, __c365, 0) as any as S.Schema<GetBranchesRequest>,
+  output: __S(11681, __c365, 1) as any as S.Schema<BranchCollectionRep>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10732,8 +10753,8 @@ export const getCallerIdentity: API.OperationMethod<
   GetCallerIdentityError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11712, __c366, 0) as any as S.Schema<GetCallerIdentityRequest>,
-  output: __S(11713, __c366, 1) as any as S.Schema<CallerIdentityRep>,
+  input: __S(11744, __c367, 0) as any as S.Schema<GetCallerIdentityRequest>,
+  output: __S(11745, __c367, 1) as any as S.Schema<CallerIdentityRep>,
   errors: [],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10750,8 +10771,8 @@ export const getContextAttributeNames: API.OperationMethod<
   GetContextAttributeNamesError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11744, __c367, 0) as any as S.Schema<GetContextAttributeNamesRequest>,
-  output: __S(11749, __c367, 5) as any as S.Schema<ContextAttributeNamesCollection>,
+  input: __S(11776, __c368, 0) as any as S.Schema<GetContextAttributeNamesRequest>,
+  output: __S(11781, __c368, 5) as any as S.Schema<ContextAttributeNamesCollection>,
   errors: [BadRequest, Forbidden],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10768,8 +10789,8 @@ export const getContextAttributeValues: API.OperationMethod<
   GetContextAttributeValuesError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11776, __c368, 0) as any as S.Schema<GetContextAttributeValuesRequest>,
-  output: __S(11781, __c368, 5) as any as S.Schema<ContextAttributeValuesCollection>,
+  input: __S(11808, __c369, 0) as any as S.Schema<GetContextAttributeValuesRequest>,
+  output: __S(11813, __c369, 5) as any as S.Schema<ContextAttributeValuesCollection>,
   errors: [BadRequest, Forbidden],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10789,8 +10810,8 @@ export const getContextInstanceSegmentsMembershipByEnv: API.OperationMethod<
   GetContextInstanceSegmentsMembershipByEnvError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11840, __c370, 0) as any as S.Schema<GetContextInstanceSegmentsMembershipByEnvRequest>,
-  output: __S(11843, __c370, 3) as any as S.Schema<ContextInstanceSegmentMemberships>,
+  input: __S(11872, __c371, 0) as any as S.Schema<GetContextInstanceSegmentsMembershipByEnvRequest>,
+  output: __S(11875, __c371, 3) as any as S.Schema<ContextInstanceSegmentMemberships>,
   errors: [BadRequest, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10807,8 +10828,8 @@ export const getContextKindsByProjectKey: API.OperationMethod<
   GetContextKindsByProjectKeyError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11872, __c371, 0) as any as S.Schema<GetContextKindsByProjectKeyRequest>,
-  output: __S(11877, __c371, 5) as any as S.Schema<ContextKindsCollectionRep>,
+  input: __S(11904, __c372, 0) as any as S.Schema<GetContextKindsByProjectKeyRequest>,
+  output: __S(11909, __c372, 5) as any as S.Schema<ContextKindsCollectionRep>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10825,8 +10846,8 @@ export const getContexts: API.OperationMethod<
   GetContextsError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11904, __c372, 0) as any as S.Schema<GetContextsRequest>,
-  output: __S(11938, __c373, 2) as any as S.Schema<Contexts>,
+  input: __S(11936, __c373, 0) as any as S.Schema<GetContextsRequest>,
+  output: __S(11970, __c374, 2) as any as S.Schema<Contexts>,
   errors: [BadRequest, Forbidden],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10843,8 +10864,8 @@ export const getCustomRole: API.OperationMethod<
   GetCustomRoleError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11968, __c374, 0) as any as S.Schema<GetCustomRoleRequest>,
-  output: __S(12001, __c375, 1) as any as S.Schema<CustomRole>,
+  input: __S(12000, __c375, 0) as any as S.Schema<GetCustomRoleRequest>,
+  output: __S(12033, __c376, 1) as any as S.Schema<CustomRole>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10861,8 +10882,8 @@ export const getCustomRoles: API.OperationMethod<
   GetCustomRolesError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12032, __c376, 0) as any as S.Schema<GetCustomRolesRequest>,
-  output: __S(12034, __c376, 2) as any as S.Schema<CustomRoles>,
+  input: __S(12064, __c377, 0) as any as S.Schema<GetCustomRolesRequest>,
+  output: __S(12066, __c377, 2) as any as S.Schema<CustomRoles>,
   errors: [Forbidden],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10879,8 +10900,8 @@ export const getCustomWorkflow: API.OperationMethod<
   GetCustomWorkflowError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12064, __c377, 0) as any as S.Schema<GetCustomWorkflowRequest>,
-  output: __S(12103, __c378, 7) as any as S.Schema<CustomWorkflowOutput>,
+  input: __S(12096, __c378, 0) as any as S.Schema<GetCustomWorkflowRequest>,
+  output: __S(12135, __c379, 7) as any as S.Schema<CustomWorkflowOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10897,8 +10918,8 @@ export const getDestination: API.OperationMethod<
   GetDestinationError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12128, __c379, 0) as any as S.Schema<GetDestinationRequest>,
-  output: __S(12161, __c380, 1) as any as S.Schema<Destination>,
+  input: __S(12160, __c380, 0) as any as S.Schema<GetDestinationRequest>,
+  output: __S(12193, __c381, 1) as any as S.Schema<Destination>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10915,8 +10936,8 @@ export const getDestinations: API.OperationMethod<
   GetDestinationsError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12192, __c381, 0) as any as S.Schema<GetDestinationsRequest>,
-  output: __S(12194, __c381, 2) as any as S.Schema<Destinations>,
+  input: __S(12224, __c382, 0) as any as S.Schema<GetDestinationsRequest>,
+  output: __S(12226, __c382, 2) as any as S.Schema<Destinations>,
   errors: [Forbidden],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10933,7 +10954,7 @@ export const getEnvironment: API.OperationMethod<
   GetEnvironmentError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12224, __c382, 0) as any as S.Schema<GetEnvironmentRequest>,
+  input: __S(12256, __c383, 0) as any as S.Schema<GetEnvironmentRequest>,
   output: __S(3649, __c114, 1) as any as S.Schema<Environment>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -10951,8 +10972,8 @@ export const getEnvironmentsByProject: API.OperationMethod<
   GetEnvironmentsByProjectError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12256, __c383, 0) as any as S.Schema<GetEnvironmentsByProjectRequest>,
-  output: __S(11232, __c351, 0) as any as S.Schema<Environments>,
+  input: __S(12288, __c384, 0) as any as S.Schema<GetEnvironmentsByProjectRequest>,
+  output: __S(11264, __c352, 0) as any as S.Schema<Environments>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -11136,7 +11157,7 @@ export const getFeatureFlag: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<GetFeatureFlagRequest>,
-  output: __S(9016, __c281, 24) as any as S.Schema<FeatureFlag>,
+  output: __S(9048, __c282, 24) as any as S.Schema<FeatureFlag>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -11575,7 +11596,7 @@ export const getProject: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1888, __c59, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(11168, __c349, 0) as any as S.Schema<Project>,
+  output: __S(11200, __c350, 0) as any as S.Schema<Project>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -11737,7 +11758,7 @@ export const getSegment: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2400, __c75, 0) as any as S.Schema<GetSegmentRequest>,
-  output: __S(11205, __c350, 5) as any as S.Schema<UserSegment>,
+  output: __S(11237, __c351, 5) as any as S.Schema<UserSegment>,
   errors: [NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -12509,7 +12530,7 @@ export const patchAdaptiveTrigger: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4384, __c137, 0) as any as S.Schema<PatchAdaptiveTriggerRequest>,
-  output: __S(10019, __c313, 3) as any as S.Schema<AdaptiveTrigger>,
+  output: __S(10051, __c314, 3) as any as S.Schema<AdaptiveTrigger>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -12532,7 +12553,7 @@ export const patchAgentOptimization: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4416, __c138, 0) as any as S.Schema<PatchAgentOptimizationRequest>,
-  output: __S(10084, __c315, 4) as any as S.Schema<AgentOptimization>,
+  output: __S(10116, __c316, 4) as any as S.Schema<AgentOptimization>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -12577,7 +12598,7 @@ export const patchAgentSkill: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4480, __c140, 0) as any as S.Schema<PatchAgentSkillRequest>,
-  output: __S(10144, __c317, 0) as any as S.Schema<AgentSkill>,
+  output: __S(10176, __c318, 0) as any as S.Schema<AgentSkill>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -12595,7 +12616,7 @@ export const patchAIConfig: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4544, __c142, 0) as any as S.Schema<PatchAIConfigRequest>,
-  output: __S(10242, __c320, 2) as any as S.Schema<AIConfig>,
+  output: __S(10274, __c321, 2) as any as S.Schema<AIConfig>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -12613,7 +12634,7 @@ export const patchAIConfigTargeting: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4576, __c143, 0) as any as S.Schema<PatchAIConfigTargetingRequest>,
-  output: __S(10771, __c336, 19) as any as S.Schema<AIConfigTargeting>,
+  output: __S(10803, __c337, 19) as any as S.Schema<AIConfigTargeting>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -12631,7 +12652,7 @@ export const patchAIConfigVariation: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4704, __c147, 0) as any as S.Schema<PatchAIConfigVariationRequest>,
-  output: __S(10282, __c321, 10) as any as S.Schema<AIConfigVariation>,
+  output: __S(10314, __c322, 10) as any as S.Schema<AIConfigVariation>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -12649,7 +12670,7 @@ export const patchAITool: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4736, __c148, 0) as any as S.Schema<PatchAIToolRequest>,
-  output: __S(10848, __c339, 0) as any as S.Schema<AITool>,
+  output: __S(10880, __c340, 0) as any as S.Schema<AITool>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -12667,7 +12688,7 @@ export const patchCustomRole: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4768, __c149, 0) as any as S.Schema<PatchCustomRoleRequest>,
-  output: __S(12001, __c375, 1) as any as S.Schema<CustomRole>,
+  output: __S(12033, __c376, 1) as any as S.Schema<CustomRole>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -12809,7 +12830,7 @@ export const patchFeatureFlag: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5120, __c160, 0) as any as S.Schema<PatchFeatureFlagRequest>,
-  output: __S(9016, __c281, 24) as any as S.Schema<FeatureFlag>,
+  output: __S(9048, __c282, 24) as any as S.Schema<FeatureFlag>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -12883,7 +12904,7 @@ export const patchHoldout: API.OperationMethod<
 }));
 
 export type PatchMetricError = BadRequest | NotFound | Conflict | LaunchDarklyOpError;
-/** Update metric Patch a metric by key. Updating a metric uses a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates). */
+/** Update metric Patch a metric by key. Updating a metric uses a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates). A ratio patch returns 400 if it leaves required aggregation settings missing, sets the numerator to numeric Count distinct, or configures `average` with `isNumeric: false` on a ratio term. */
 export const patchMetric: API.OperationMethod<
   PatchMetricRequest,
   MetricRep,
@@ -13037,7 +13058,7 @@ export const postAdaptiveTrigger: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5696, __c178, 0) as any as S.Schema<PostAdaptiveTriggerRequest>,
-  output: __S(10019, __c313, 3) as any as S.Schema<AdaptiveTrigger>,
+  output: __S(10051, __c314, 3) as any as S.Schema<AdaptiveTrigger>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13055,7 +13076,7 @@ export const postAgentOptimization: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5728, __c179, 0) as any as S.Schema<PostAgentOptimizationRequest>,
-  output: __S(10084, __c315, 4) as any as S.Schema<AgentOptimization>,
+  output: __S(10116, __c316, 4) as any as S.Schema<AgentOptimization>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13100,7 +13121,7 @@ export const postAgentSkill: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5792, __c181, 0) as any as S.Schema<PostAgentSkillRequest>,
-  output: __S(10144, __c317, 0) as any as S.Schema<AgentSkill>,
+  output: __S(10176, __c318, 0) as any as S.Schema<AgentSkill>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13118,7 +13139,7 @@ export const postAIConfig: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5825, __c182, 1) as any as S.Schema<PostAIConfigRequest>,
-  output: __S(10242, __c320, 2) as any as S.Schema<AIConfig>,
+  output: __S(10274, __c321, 2) as any as S.Schema<AIConfig>,
   errors: [BadRequest, Forbidden],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13136,7 +13157,7 @@ export const postAIConfigVariation: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5856, __c183, 0) as any as S.Schema<PostAIConfigVariationRequest>,
-  output: __S(10282, __c321, 10) as any as S.Schema<AIConfigVariation>,
+  output: __S(10314, __c322, 10) as any as S.Schema<AIConfigVariation>,
   errors: [BadRequest, Forbidden],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13154,7 +13175,7 @@ export const postAITool: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5888, __c184, 0) as any as S.Schema<PostAIToolRequest>,
-  output: __S(10848, __c339, 0) as any as S.Schema<AITool>,
+  output: __S(10880, __c340, 0) as any as S.Schema<AITool>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13176,7 +13197,7 @@ export const postApprovalRequestApplyForFlag: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5920, __c185, 0) as any as S.Schema<PostApprovalRequestApplyForFlagRequest>,
-  output: __S(11040, __c345, 0) as any as S.Schema<FlagConfigApprovalRequestResponse>,
+  output: __S(11072, __c346, 0) as any as S.Schema<FlagConfigApprovalRequestResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13194,7 +13215,7 @@ export const postApprovalRequestForFlag: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5952, __c186, 0) as any as S.Schema<PostApprovalRequestForFlagRequest>,
-  output: __S(11040, __c345, 0) as any as S.Schema<FlagConfigApprovalRequestResponse>,
+  output: __S(11072, __c346, 0) as any as S.Schema<FlagConfigApprovalRequestResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13216,7 +13237,7 @@ export const postApprovalRequestReviewForFlag: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5984, __c187, 0) as any as S.Schema<PostApprovalRequestReviewForFlagRequest>,
-  output: __S(11040, __c345, 0) as any as S.Schema<FlagConfigApprovalRequestResponse>,
+  output: __S(11072, __c346, 0) as any as S.Schema<FlagConfigApprovalRequestResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13234,7 +13255,7 @@ export const postAuditLogEntries: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6080, __c190, 0) as any as S.Schema<PostAuditLogEntriesRequest>,
-  output: __S(11392, __c356, 0) as any as S.Schema<AuditLogEntryListingRepCollection>,
+  output: __S(11424, __c357, 0) as any as S.Schema<AuditLogEntryListingRepCollection>,
   errors: [BadRequest, Forbidden],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13274,7 +13295,7 @@ export const postCompleteWarehouseDestinationSetup: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6144, __c192, 0) as any as S.Schema<PostCompleteWarehouseDestinationSetupRequest>,
-  output: __S(12161, __c380, 1) as any as S.Schema<Destination>,
+  output: __S(12193, __c381, 1) as any as S.Schema<Destination>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13292,7 +13313,7 @@ export const postCustomRole: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6176, __c193, 0) as any as S.Schema<PostCustomRoleRequest>,
-  output: __S(12001, __c375, 1) as any as S.Schema<CustomRole>,
+  output: __S(12033, __c376, 1) as any as S.Schema<CustomRole>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13395,7 +13416,7 @@ export const postFeatureFlag: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6339, __c198, 3) as any as S.Schema<PostFeatureFlagRequest>,
-  output: __S(9016, __c281, 24) as any as S.Schema<FeatureFlag>,
+  output: __S(9048, __c282, 24) as any as S.Schema<FeatureFlag>,
   errors: [BadRequest, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13440,7 +13461,7 @@ export const postFlagCopyConfigApprovalRequest: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6464, __c202, 0) as any as S.Schema<PostFlagCopyConfigApprovalRequestRequest>,
-  output: __S(11040, __c345, 0) as any as S.Schema<FlagConfigApprovalRequestResponse>,
+  output: __S(11072, __c346, 0) as any as S.Schema<FlagConfigApprovalRequestResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13702,13 +13723,35 @@ export const postWorkflow: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7040, __c220, 0) as any as S.Schema<PostWorkflowRequest>,
-  output: __S(12103, __c378, 7) as any as S.Schema<CustomWorkflowOutput>,
+  output: __S(12135, __c379, 7) as any as S.Schema<CustomWorkflowOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PostWorkflow",
+}));
+
+export type PublicExportEvaluationRunResultsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | LaunchDarklyOpError;
+/** Export evaluation run results Download every result row of an offline evaluation run as CSV or JSONL. Each row has the dataset input, expected output, variables, metadata, the generated output, latency, token usage, and the score, verdict, and reason for each criterion. CSV has one `<criterion>.verdict`, `<criterion>.score`, and `<criterion>.reason` column per criterion, and prefixes a cell that a spreadsheet would run as a formula with a `'` character. JSONL has one object per row, with its criteria in a `criteria` list. The response is a file download. The `Content-Disposition` header names the file after the evaluation and the run, for example `My evaluation run 1b2c3d4e-0000-4000-8000-000000000000.csv`. A run with many rows is streamed, so a failure partway through ends the connection. */
+export const publicExportEvaluationRunResults: API.OperationMethod<
+  PublicExportEvaluationRunResultsRequest,
+  PublicExportEvaluationRunResultsResponse,
+  PublicExportEvaluationRunResultsError,
+  LaunchDarklyOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7072, __c221, 0) as any as S.Schema<PublicExportEvaluationRunResultsRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<PublicExportEvaluationRunResultsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: LaunchDarklyServiceErrors,
+  protocol: LaunchDarklyProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PublicExportEvaluationRunResults",
 }));
 
 export type PutBranchError = BadRequest | Forbidden | NotFound | Conflict | LaunchDarklyOpError;
@@ -13719,7 +13762,7 @@ export const putBranch: API.OperationMethod<
   PutBranchError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<PutBranchRequest>,
+  input: __S(7104, __c222, 0) as any as S.Schema<PutBranchRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<PutBranchResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -13742,7 +13785,7 @@ export const putContextFlagSetting: API.OperationMethod<
   PutContextFlagSettingError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<PutContextFlagSettingRequest>,
+  input: __S(7136, __c223, 0) as any as S.Schema<PutContextFlagSettingRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<PutContextFlagSettingResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -13760,8 +13803,8 @@ export const putContextKind: API.OperationMethod<
   PutContextKindError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c223, 0) as any as S.Schema<PutContextKindRequest>,
-  output: __S(7137, __c223, 1) as any as S.Schema<UpsertResponseRep>,
+  input: __S(7168, __c224, 0) as any as S.Schema<PutContextKindRequest>,
+  output: __S(7169, __c224, 1) as any as S.Schema<UpsertResponseRep>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13782,7 +13825,7 @@ export const putExperimentationSettings: API.OperationMethod<
   PutExperimentationSettingsError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7170, __c224, 2) as any as S.Schema<PutExperimentationSettingsRequest>,
+  input: __S(7202, __c225, 2) as any as S.Schema<PutExperimentationSettingsRequest>,
   output: __S(194, __c6, 2) as any as S.Schema<RandomizationSettingsRep>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -13805,7 +13848,7 @@ export const putFlagDefaultsByProject: API.OperationMethod<
   PutFlagDefaultsByProjectError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<PutFlagDefaultsByProjectRequest>,
+  input: __S(7232, __c226, 0) as any as S.Schema<PutFlagDefaultsByProjectRequest>,
   output: __S(5378, __c168, 2) as any as S.Schema<UpsertPayloadRep>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -13823,7 +13866,7 @@ export const putFlagFollower: API.OperationMethod<
   PutFlagFollowerError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7232, __c226, 0) as any as S.Schema<PutFlagFollowerRequest>,
+  input: __S(7328, __c229, 0) as any as S.Schema<PutFlagFollowerRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<PutFlagFollowerResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -13846,7 +13889,7 @@ export const resetEnvironmentMobileKey: API.OperationMethod<
   ResetEnvironmentMobileKeyError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7328, __c229, 0) as any as S.Schema<ResetEnvironmentMobileKeyRequest>,
+  input: __S(7360, __c230, 0) as any as S.Schema<ResetEnvironmentMobileKeyRequest>,
   output: __S(3649, __c114, 1) as any as S.Schema<Environment>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -13869,7 +13912,7 @@ export const resetEnvironmentSDKKey: API.OperationMethod<
   ResetEnvironmentSDKKeyError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<ResetEnvironmentSDKKeyRequest>,
+  input: __S(7392, __c231, 0) as any as S.Schema<ResetEnvironmentSDKKeyRequest>,
   output: __S(3649, __c114, 1) as any as S.Schema<Environment>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -13887,7 +13930,7 @@ export const resetRelayAutoConfig: API.OperationMethod<
   ResetRelayAutoConfigError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<ResetRelayAutoConfigRequest>,
+  input: __S(7424, __c232, 0) as any as S.Schema<ResetRelayAutoConfigRequest>,
   output: __S(2048, __c64, 0) as any as S.Schema<RelayAutoConfigRep>,
   errors: [Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -13905,8 +13948,8 @@ export const searchContexts: API.OperationMethod<
   SearchContextsError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7424, __c232, 0) as any as S.Schema<SearchContextsRequest>,
-  output: __S(11938, __c373, 2) as any as S.Schema<Contexts>,
+  input: __S(7456, __c233, 0) as any as S.Schema<SearchContextsRequest>,
+  output: __S(11970, __c374, 2) as any as S.Schema<Contexts>,
   errors: [BadRequest, Forbidden],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13923,8 +13966,8 @@ export const unlinkResource: API.OperationMethod<
   UnlinkResourceError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7456, __c233, 0) as any as S.Schema<UnlinkResourceRequest>,
-  output: __S(7457, __c233, 1) as any as S.Schema<UnlinkResourceSuccessResponse>,
+  input: __S(7488, __c234, 0) as any as S.Schema<UnlinkResourceRequest>,
+  output: __S(7489, __c234, 1) as any as S.Schema<UnlinkResourceSuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13946,8 +13989,8 @@ export const updateAnnouncementPublic: API.OperationMethod<
   UpdateAnnouncementPublicError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7488, __c234, 0) as any as S.Schema<UpdateAnnouncementPublicRequest>,
-  output: __S(9857, __c308, 1) as any as S.Schema<AnnouncementResponse>,
+  input: __S(7520, __c235, 0) as any as S.Schema<UpdateAnnouncementPublicRequest>,
+  output: __S(9889, __c309, 1) as any as S.Schema<AnnouncementResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -13964,7 +14007,7 @@ export const updateBigSegmentContextTargets: API.OperationMethod<
   UpdateBigSegmentContextTargetsError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7520, __c235, 0) as any as S.Schema<UpdateBigSegmentContextTargetsRequest>,
+  input: __S(7552, __c236, 0) as any as S.Schema<UpdateBigSegmentContextTargetsRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<UpdateBigSegmentContextTargetsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -13982,7 +14025,7 @@ export const updateBigSegmentTargets: API.OperationMethod<
   UpdateBigSegmentTargetsError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7584, __c237, 0) as any as S.Schema<UpdateBigSegmentTargetsRequest>,
+  input: __S(7616, __c238, 0) as any as S.Schema<UpdateBigSegmentTargetsRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<UpdateBigSegmentTargetsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -14000,8 +14043,8 @@ export const updateDestination: API.OperationMethod<
   UpdateDestinationError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<UpdateDestinationRequest>,
-  output: __S(12161, __c380, 1) as any as S.Schema<Destination>,
+  input: __S(7648, __c239, 0) as any as S.Schema<UpdateDestinationRequest>,
+  output: __S(12193, __c381, 1) as any as S.Schema<Destination>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -14023,8 +14066,8 @@ export const updateDestinationById: API.OperationMethod<
   UpdateDestinationByIdError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7648, __c239, 0) as any as S.Schema<UpdateDestinationByIdRequest>,
-  output: __S(12161, __c380, 1) as any as S.Schema<Destination>,
+  input: __S(7808, __c244, 0) as any as S.Schema<UpdateDestinationByIdRequest>,
+  output: __S(12193, __c381, 1) as any as S.Schema<Destination>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -14041,7 +14084,7 @@ export const updateLayer: API.OperationMethod<
   UpdateLayerError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7808, __c244, 0) as any as S.Schema<UpdateLayerRequest>,
+  input: __S(7840, __c245, 0) as any as S.Schema<UpdateLayerRequest>,
   output: __S(1764, __c55, 4) as any as S.Schema<LayerRep>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -14059,7 +14102,7 @@ export const updateMember: API.OperationMethod<
   UpdateMemberError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7840, __c245, 0) as any as S.Schema<UpdateMemberRequest>,
+  input: __S(7872, __c246, 0) as any as S.Schema<UpdateMemberRequest>,
   output: __S(2276, __c71, 4) as any as S.Schema<Member>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -14077,8 +14120,8 @@ export const updateMembers: API.OperationMethod<
   UpdateMembersError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7872, __c246, 0) as any as S.Schema<UpdateMembersRequest>,
-  output: __S(7875, __c246, 3) as any as S.Schema<BulkEditMembersRep>,
+  input: __S(7904, __c247, 0) as any as S.Schema<UpdateMembersRequest>,
+  output: __S(7907, __c247, 3) as any as S.Schema<BulkEditMembersRep>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -14095,7 +14138,7 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7904, __c247, 0) as any as S.Schema<UpdateProjectRequest>,
+  input: __S(7936, __c248, 0) as any as S.Schema<UpdateProjectRequest>,
   output: __S(3616, __c113, 0) as any as S.Schema<ProjectRep>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -14113,8 +14156,8 @@ export const updateSegment: API.OperationMethod<
   UpdateSegmentError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7936, __c248, 0) as any as S.Schema<UpdateSegmentRequest>,
-  output: __S(11205, __c350, 5) as any as S.Schema<UserSegment>,
+  input: __S(7968, __c249, 0) as any as S.Schema<UpdateSegmentRequest>,
+  output: __S(11237, __c351, 5) as any as S.Schema<UserSegment>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -14136,8 +14179,8 @@ export const updateSegmentBySegmentKey: API.OperationMethod<
   UpdateSegmentBySegmentKeyError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7968, __c249, 0) as any as S.Schema<UpdateSegmentBySegmentKeyRequest>,
-  output: __S(11205, __c350, 5) as any as S.Schema<UserSegment>,
+  input: __S(8000, __c250, 0) as any as S.Schema<UpdateSegmentBySegmentKeyRequest>,
+  output: __S(11237, __c351, 5) as any as S.Schema<UserSegment>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -14159,7 +14202,7 @@ export const updateSegmentScheduledChange: API.OperationMethod<
   UpdateSegmentScheduledChangeError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8000, __c250, 0) as any as S.Schema<UpdateSegmentScheduledChangeRequest>,
+  input: __S(8032, __c251, 0) as any as S.Schema<UpdateSegmentScheduledChangeRequest>,
   output: __S(4192, __c131, 0) as any as S.Schema<SegmentScheduledChange>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -14182,7 +14225,7 @@ export const updateSubscription: API.OperationMethod<
   UpdateSubscriptionError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8032, __c251, 0) as any as S.Schema<UpdateSubscriptionRequest>,
+  input: __S(8064, __c252, 0) as any as S.Schema<UpdateSubscriptionRequest>,
   output: __S(4643, __c145, 3) as any as S.Schema<Integration>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -14200,7 +14243,7 @@ export const updateTeam: API.OperationMethod<
   UpdateTeamError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8064, __c252, 0) as any as S.Schema<UpdateTeamRequest>,
+  input: __S(8096, __c253, 0) as any as S.Schema<UpdateTeamRequest>,
   output: __S(5281, __c165, 1) as any as S.Schema<Team>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -14224,7 +14267,7 @@ export const updateToken: API.OperationMethod<
   UpdateTokenError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8096, __c253, 0) as any as S.Schema<UpdateTokenRequest>,
+  input: __S(8160, __c255, 0) as any as S.Schema<UpdateTokenRequest>,
   output: __S(6048, __c189, 0) as any as S.Schema<Token>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -14242,7 +14285,7 @@ export const updateView: API.OperationMethod<
   UpdateViewError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8160, __c255, 0) as any as S.Schema<UpdateViewRequest>,
+  input: __S(8192, __c256, 0) as any as S.Schema<UpdateViewRequest>,
   output: __S(6877, __c214, 29) as any as S.Schema<View>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -14260,7 +14303,7 @@ export const updateWebhook: API.OperationMethod<
   UpdateWebhookError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8192, __c256, 0) as any as S.Schema<UpdateWebhookRequest>,
+  input: __S(8224, __c257, 0) as any as S.Schema<UpdateWebhookRequest>,
   output: __S(7296, __c228, 0) as any as S.Schema<Webhook>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
@@ -14374,7 +14417,7 @@ function __c6(j: number): any {
           _projectKey: S.optional(S.String),
           randomizationUnits: S.optional(__S(193, __c6, 1)),
           _creationDate: S.optional(S.Number),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
         }),
       ).annotate({ identifier: "RandomizationSettingsRep" });
   }
@@ -14408,7 +14451,7 @@ function __c8(j: number): any {
         S.Struct({
           items: __S(288, __c9, 0),
           total_count: S.optional(S.Number),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
         }),
       ).annotate({ identifier: "ExperimentCollectionRep" });
   }
@@ -14460,7 +14503,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(418, __c13, 2),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
         }),
       ).annotate({ identifier: "ExpiringTargetGetResponse" });
   }
@@ -14536,7 +14579,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(546, __c17, 2),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
         }),
       ).annotate({ identifier: "ExpiringUserTargetGetResponse" });
   }
@@ -14605,7 +14648,7 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           items: __S(609, __c19, 1),
         }),
       ).annotate({ identifier: "ExtinctionCollectionRep" });
@@ -14683,12 +14726,12 @@ function __c23(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/flags/{projectKey}", code: 200 })),
       ).annotate({ identifier: "GetFeatureFlagsRequest" });
     case 1:
-      return S.Array(__S(9016, __c281, 24));
+      return S.Array(__S(9048, __c282, 24));
     case 2:
       return S.suspend(() =>
         S.Struct({
           items: __S(737, __c23, 1),
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           totalCount: S.optional(S.Number),
           totalCountWithDifferences: S.optional(S.Number),
         }),
@@ -14725,9 +14768,9 @@ function __c25(j: number): any {
           _maintainerServiceTokenId: S.optional(S.String),
           _version: S.Number,
           executionDate: S.Number,
-          instructions: __S(9312, __c291, 0),
+          instructions: __S(9344, __c292, 0),
           conflicts: S.optional(S.Unknown),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
         }),
       ).annotate({ identifier: "FeatureFlagScheduledChange" });
   }
@@ -14758,7 +14801,7 @@ function __c27(j: number): any {
           name: S.String,
           lastRequested: S.optional(S.String),
           default: S.optional(S.Unknown),
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "FlagStatusRep" });
   }
@@ -14794,7 +14837,7 @@ function __c28(j: number): any {
         S.Struct({
           environments: __S(898, __c28, 2),
           key: S.String,
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "FeatureFlagStatusAcrossEnvironments" });
   }
@@ -14819,7 +14862,7 @@ function __c29(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           items: S.optional(__S(929, __c29, 1)),
         }),
       ).annotate({ identifier: "FeatureFlagStatuses" });
@@ -14847,7 +14890,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(961, __c30, 1),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
         }),
       ).annotate({ identifier: "FeatureFlagScheduledChanges" });
   }
@@ -14876,11 +14919,11 @@ function __c31(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           key: S.optional(S.String),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
           temporary: S.optional(S.Boolean),
-          defaultClientSideAvailability: S.optional(__S(9120, __c285, 0)),
+          defaultClientSideAvailability: S.optional(__S(9152, __c286, 0)),
           booleanDefaults: S.optional(__S(993, __c31, 1)),
         }),
       ).annotate({ identifier: "FlagDefaultsRep" });
@@ -14905,7 +14948,7 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           items: __S(5184, __c162, 0),
         }),
       ).annotate({ identifier: "FlagFollowersGetRep" });
@@ -14938,7 +14981,7 @@ function __c33(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           items: S.optional(__S(1058, __c33, 2)),
         }),
       ).annotate({ identifier: "FlagFollowersByProjEnvGetRep" });
@@ -15033,7 +15076,7 @@ function __c35(j: number): any {
           randomizationUnit: S.optional(S.String),
           reallocationFrequencyMillis: S.optional(S.Number),
           covariateId: S.optional(S.String),
-          attributes: S.optional(__S(9248, __c289, 0)),
+          attributes: S.optional(__S(9280, __c290, 0)),
         }),
       ).annotate({ identifier: "IterationInput" });
     case 8:
@@ -15047,7 +15090,7 @@ function __c35(j: number): any {
           key: S.String,
           iteration: __S(1127, __c35, 7),
           holdoutId: S.optional(S.String),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
           methodology: S.optional(S.String),
           analysisConfig: S.optional(__S(1152, __c36, 0)),
           dataSource: S.optional(S.String),
@@ -15080,10 +15123,10 @@ function __c36(j: number): any {
         S.Struct({
           targetingRule: S.optional(S.String),
           targetingRuleDescription: S.optional(S.String),
-          targetingRuleClauses: S.optional(__S(9056, __c283, 0)),
+          targetingRuleClauses: S.optional(__S(9088, __c284, 0)),
           flagConfigVersion: S.optional(S.Number),
           notInExperimentVariationId: S.optional(S.String),
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "FlagRep" });
     case 2:
@@ -15100,10 +15143,10 @@ function __c36(j: number): any {
           analysisType: S.optional(S.String),
           eventKey: S.optional(S.String),
           analysisUnit: S.optional(S.String),
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           nameInGroup: S.optional(S.String),
-          randomizationUnits: S.optional(__S(9248, __c289, 0)),
-          analysisUnits: S.optional(__S(9248, __c289, 0)),
+          randomizationUnits: S.optional(__S(9280, __c290, 0)),
+          analysisUnits: S.optional(__S(9280, __c290, 0)),
         }),
       ).annotate({ identifier: "MetricInGroupRep" });
     case 4:
@@ -15117,7 +15160,7 @@ function __c36(j: number): any {
           kind: S.String,
           isNumeric: S.optional(S.Boolean),
           eventKey: S.optional(S.String),
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           isGroup: S.Boolean,
           metrics: S.optional(__S(1156, __c36, 4)),
           analysisType: S.optional(S.String),
@@ -15136,7 +15179,7 @@ function __c36(j: number): any {
           analysisType: S.optional(S.String),
           eventKey: S.optional(S.String),
           analysisUnit: S.optional(S.String),
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "MetricV2Rep" });
     case 7:
@@ -15145,7 +15188,7 @@ function __c36(j: number): any {
           key: S.String,
           name: S.String,
           kind: S.String,
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           metrics: S.optional(__S(1156, __c36, 4)),
         }),
       ).annotate({ identifier: "DependentMetricGroupRepWithMetrics" });
@@ -15221,7 +15264,7 @@ function __c36(j: number): any {
           primarySingleMetric: S.optional(__S(1158, __c36, 6)),
           primaryFunnel: S.optional(__S(1159, __c36, 7)),
           randomizationUnit: S.optional(S.String),
-          attributes: S.optional(__S(9248, __c289, 0)),
+          attributes: S.optional(__S(9280, __c290, 0)),
           treatments: S.optional(__S(1163, __c36, 11)),
           secondaryMetrics: S.optional(__S(1164, __c36, 12)),
           metrics: S.optional(__S(1165, __c36, 13)),
@@ -15254,12 +15297,12 @@ function __c36(j: number): any {
           dataSource: S.optional(S.String),
           assignmentSourceType: S.optional(S.String),
           archivedDate: S.optional(S.Number),
-          tags: S.optional(__S(9248, __c289, 0)),
-          _links: __S(9024, __c282, 0),
+          tags: S.optional(__S(9280, __c290, 0)),
+          _links: __S(9056, __c283, 0),
           holdoutId: S.optional(S.String),
           currentIteration: S.optional(__S(1169, __c36, 17)),
           type: S.optional(S.String),
-          _access: S.optional(__S(9219, __c288, 3)),
+          _access: S.optional(__S(9251, __c289, 3)),
           draftIteration: S.optional(__S(1169, __c36, 17)),
           previousIterations: S.optional(__S(1170, __c36, 18)),
           analysisConfig: S.optional(__S(1152, __c36, 0)),
@@ -15271,7 +15314,7 @@ function __c36(j: number): any {
 function __c37(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(9248, __c289, 0));
+      return S.Record(S.String, __S(9280, __c290, 0));
   }
 }
 function __c38(j: number): any {
@@ -15319,7 +15362,7 @@ function __c40(j: number): any {
           createdAt: S.Number,
           updatedAt: S.Number,
           baseExperiment: __S(1172, __c36, 20),
-          experiments: S.optional(__S(10913, __c341, 1)),
+          experiments: S.optional(__S(10945, __c342, 1)),
         }),
       ).annotate({ identifier: "HoldoutRep" });
   }
@@ -15333,8 +15376,8 @@ function __c41(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          addresses: __S(9248, __c289, 0),
-          outboundAddresses: __S(9248, __c289, 0),
+          addresses: __S(9280, __c290, 0),
+          outboundAddresses: __S(9280, __c290, 0),
         }),
       ).annotate({ identifier: "IpList" });
   }
@@ -15355,7 +15398,7 @@ function __c42(j: number): any {
         S.Struct({
           items: __S(1345, __c42, 1),
           totalCount: S.Number,
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "LayerCollectionRep" });
   }
@@ -15373,7 +15416,7 @@ function __c43(j: number): any {
           sort: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          expand: S.optional(__S(9088, __c284, 0).pipe(T.Query())),
+          expand: S.optional(__S(9120, __c285, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -15413,7 +15456,7 @@ function __c44(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(10688, __c334, 0)),
+          _links: S.optional(__S(10720, __c335, 0)),
           items: __S(1410, __c44, 2),
           totalCount: S.Number,
         }),
@@ -15448,7 +15491,7 @@ function __c46(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(10688, __c334, 0)),
+          _links: S.optional(__S(10720, __c335, 0)),
           items: __S(1472, __c46, 0),
           totalCount: S.Number,
         }),
@@ -15506,7 +15549,7 @@ function __c50(j: number): any {
           environmentKey: S.String,
           creationDate: S.Number,
           archivedDate: S.optional(S.Number),
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "DependentExperimentRep" });
     case 1:
@@ -15517,7 +15560,7 @@ function __c50(j: number): any {
           key: S.String,
           name: S.String,
           kind: S.String,
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "DependentMetricGroupRep" });
     case 3:
@@ -15533,7 +15576,7 @@ function __c50(j: number): any {
           environmentName: S.String,
           status: S.String,
           creationDate: S.Number,
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "DependentReleasePhaseRep" });
     case 5:
@@ -15550,33 +15593,33 @@ function __c50(j: number): any {
           name: S.String,
           kind: S.String,
           _attachedFlagCount: S.optional(S.Number),
-          _links: __S(9024, __c282, 0),
-          _site: S.optional(__S(9184, __c287, 0)),
-          _access: S.optional(__S(9219, __c288, 3)),
-          tags: __S(9248, __c289, 0),
+          _links: __S(9056, __c283, 0),
+          _site: S.optional(__S(9216, __c288, 0)),
+          _access: S.optional(__S(9251, __c289, 3)),
+          tags: __S(9280, __c290, 0),
           _creationDate: S.Number,
-          lastModified: S.optional(__S(9344, __c292, 0)),
+          lastModified: S.optional(__S(9376, __c293, 0)),
           maintainerId: S.optional(S.String),
-          _maintainer: S.optional(__S(9152, __c286, 0)),
+          _maintainer: S.optional(__S(9184, __c287, 0)),
           description: S.optional(S.String),
           category: S.optional(S.String),
           isNumeric: S.optional(S.Boolean),
           successCriteria: S.optional(S.String),
           unit: S.optional(S.String),
           eventKey: S.optional(S.String),
-          randomizationUnits: S.optional(__S(9248, __c289, 0)),
-          analysisUnits: S.optional(__S(9248, __c289, 0)),
-          filters: S.optional(__S(9345, __c292, 1)),
+          randomizationUnits: S.optional(__S(9280, __c290, 0)),
+          analysisUnits: S.optional(__S(9280, __c290, 0)),
+          filters: S.optional(__S(9377, __c293, 1)),
           unitAggregationType: S.optional(S.String),
           analysisType: S.optional(S.String),
           percentileValue: S.optional(S.Number),
-          eventDefault: S.optional(__S(9346, __c292, 2)),
-          dataSource: __S(9347, __c292, 3),
+          eventDefault: S.optional(__S(9378, __c293, 2)),
+          dataSource: __S(9379, __c293, 3),
           lastSeen: S.optional(S.Number),
           archived: S.optional(S.Boolean),
           archivedAt: S.optional(S.Number),
           selector: S.optional(S.String),
-          urls: S.optional(__S(9312, __c291, 0)),
+          urls: S.optional(__S(9344, __c292, 0)),
           windowStartOffset: S.optional(S.Number),
           windowEndOffset: S.optional(S.Number),
           winsorLowerPercentile: S.optional(S.Number),
@@ -15585,13 +15628,13 @@ function __c50(j: number): any {
           traceQuery: S.optional(S.String),
           traceValueLocation: S.optional(S.String),
           unitAggregationField: S.optional(S.String),
-          denominator: S.optional(__S(9348, __c292, 4)),
+          denominator: S.optional(__S(9380, __c293, 4)),
           experiments: S.optional(__S(1601, __c50, 1)),
           metricGroups: S.optional(__S(1603, __c50, 3)),
           lastUsedInExperiment: S.optional(__S(1600, __c50, 0)),
           lastUsedInGuardedRollout: S.optional(__S(1604, __c50, 4)),
           isActive: S.optional(S.Boolean),
-          _attachedFeatures: S.optional(__S(11137, __c348, 1)),
+          _attachedFeatures: S.optional(__S(11169, __c349, 1)),
         }),
       ).annotate({ identifier: "MetricRep" });
   }
@@ -15610,12 +15653,12 @@ function __c51(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/metrics/{projectKey}", code: 200 })),
       ).annotate({ identifier: "GetMetricsRequest" });
     case 1:
-      return S.Array(__S(8960, __c280, 0));
+      return S.Array(__S(8992, __c281, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           items: S.optional(__S(1633, __c51, 1)),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           totalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MetricCollectionRep" });
@@ -15644,7 +15687,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _access: S.optional(__S(9219, __c288, 3)),
+          _access: S.optional(__S(9251, __c289, 3)),
           _maintainer: S.optional(S.Unknown),
           name: S.String,
           key: S.String,
@@ -15654,7 +15697,7 @@ function __c53(j: number): any {
           global: S.Boolean,
           params: S.optional(S.Unknown),
           customParams: S.optional(S.Unknown),
-          tags: __S(9248, __c289, 0),
+          tags: __S(9280, __c290, 0),
           version: S.Number,
           costPerInputToken: S.optional(S.Number),
           costPerOutputToken: S.optional(S.Number),
@@ -15732,7 +15775,7 @@ function __c57(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           items: __S(1825, __c57, 1),
         }),
       ).annotate({ identifier: "ClientCollection" });
@@ -15770,11 +15813,11 @@ function __c60(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/projects", code: 200 })),
       ).annotate({ identifier: "GetProjectsRequest" });
     case 1:
-      return S.Array(__S(11168, __c349, 0));
+      return S.Array(__S(11200, __c350, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           items: __S(1921, __c60, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -15804,14 +15847,14 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          _access: S.optional(__S(9219, __c288, 3)),
+          _access: S.optional(__S(9251, __c289, 3)),
           _links: S.optional(__S(6912, __c216, 0)),
           _site: S.optional(__S(6880, __c215, 0)),
           _maintainer: S.optional(S.Unknown),
           name: S.String,
           description: S.optional(S.String),
           text: S.String,
-          tags: __S(9248, __c289, 0),
+          tags: __S(9280, __c290, 0),
           version: S.Number,
           createdAt: S.Number,
         }),
@@ -15836,8 +15879,8 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _id: S.String,
-          _creator: S.optional(__S(9152, __c286, 0)),
-          _access: S.optional(__S(9219, __c288, 3)),
+          _creator: S.optional(__S(9184, __c287, 0)),
+          _access: S.optional(__S(9251, __c289, 3)),
           name: S.String,
           policy: __S(4673, __c146, 1),
           fullKey: S.optional(S.String),
@@ -15882,7 +15925,7 @@ function __c66(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           items: __S(2113, __c66, 1),
         }),
       ).annotate({ identifier: "RepositoryCollectionRep" });
@@ -15901,9 +15944,9 @@ function __c67(j: number): any {
           defaultBranch: S.String,
           enabled: S.Boolean,
           version: S.Number,
-          branches: S.optional(__S(11680, __c365, 0)),
-          _links: __S(9280, __c290, 0),
-          _access: S.optional(__S(9219, __c288, 3)),
+          branches: S.optional(__S(11712, __c366, 0)),
+          _links: __S(9312, __c291, 0),
+          _access: S.optional(__S(9251, __c289, 3)),
         }),
       ).annotate({ identifier: "RepositoryRep" });
   }
@@ -15928,8 +15971,8 @@ function __c69(j: number): any {
           firstName: S.optional(S.String),
           lastName: S.optional(S.String),
           role: S.optional(S.String),
-          customRoles: S.optional(__S(9248, __c289, 0)),
-          teamKeys: S.optional(__S(9248, __c289, 0)),
+          customRoles: S.optional(__S(9280, __c290, 0)),
+          teamKeys: S.optional(__S(9280, __c290, 0)),
           roleAttributes: S.optional(__S(1184, __c37, 0)),
         }),
       ).annotate({ identifier: "NewMemberForm" });
@@ -15951,7 +15994,7 @@ function __c70(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(2240, __c70, 0),
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           totalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Members" });
@@ -15971,7 +16014,7 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           actionSet: S.optional(S.String),
-          actions: S.optional(__S(9248, __c289, 0)),
+          actions: S.optional(__S(9280, __c290, 0)),
           resource: S.String,
         }),
       ).annotate({ identifier: "MemberPermissionGrantSummaryRep" });
@@ -15980,7 +16023,7 @@ function __c71(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           _id: S.String,
           firstName: S.optional(S.String),
           lastName: S.optional(S.String),
@@ -15989,16 +16032,16 @@ function __c71(j: number): any {
           _pendingInvite: S.Boolean,
           _verified: S.Boolean,
           _pendingEmail: S.optional(S.String),
-          customRoles: __S(9248, __c289, 0),
+          customRoles: __S(9280, __c290, 0),
           mfa: S.String,
-          excludedDashboards: S.optional(__S(9248, __c289, 0)),
+          excludedDashboards: S.optional(__S(9280, __c290, 0)),
           _lastSeen: S.Number,
           _lastSeenMetadata: S.optional(__S(2272, __c71, 0)),
-          _integrationMetadata: S.optional(__S(10529, __c329, 1)),
+          _integrationMetadata: S.optional(__S(10561, __c330, 1)),
           teams: S.optional(__S(2273, __c71, 1)),
           permissionGrants: S.optional(__S(2275, __c71, 3)),
           creationDate: S.Number,
-          oauthProviders: S.optional(__S(9248, __c289, 0)),
+          oauthProviders: S.optional(__S(9280, __c290, 0)),
           hasPassword: S.optional(S.Boolean),
           version: S.optional(S.Number),
           roleAttributes: S.optional(__S(1184, __c37, 0)),
@@ -16014,9 +16057,9 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customRoleKeys: __S(9248, __c289, 0),
+          customRoleKeys: __S(9280, __c290, 0),
           key: S.String,
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           name: S.String,
         }),
       ).annotate({ identifier: "MemberTeamSummaryRep" });
@@ -16031,7 +16074,7 @@ function __c73(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: __S(9024, __c282, 0),
+          links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "RootResponse" });
   }
@@ -16045,12 +16088,12 @@ function __c74(j: number): any {
         ),
       ).annotate({ identifier: "GetRootStatisticRequest" });
     case 1:
-      return S.Array(__S(9184, __c287, 0));
+      return S.Array(__S(9216, __c288, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           projects: S.optional(__S(2369, __c74, 1)),
-          self: S.optional(__S(9184, __c287, 0)),
+          self: S.optional(__S(9216, __c288, 0)),
         }),
       ).annotate({ identifier: "StatisticsRoot" });
   }
@@ -16143,12 +16186,12 @@ function __c79(j: number): any {
         ),
       ).annotate({ identifier: "GetSegmentsRequest" });
     case 1:
-      return S.Array(__S(11205, __c350, 5));
+      return S.Array(__S(11237, __c351, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
           items: __S(2529, __c79, 1),
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           totalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UserSegments" });
@@ -16194,7 +16237,7 @@ function __c81(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           items: __S(2593, __c81, 1),
         }),
       ).annotate({ identifier: "SegmentScheduledChanges" });
@@ -16222,7 +16265,7 @@ function __c82(j: number): any {
           version: S.Number,
           hunkCount: S.Number,
           fileCount: S.Number,
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           latestCommitTime: S.optional(S.Number),
         }),
       ).annotate({ identifier: "StatisticRep" });
@@ -16234,7 +16277,7 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           flags: __S(2627, __c82, 3),
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "StatisticCollectionRep" });
   }
@@ -16258,7 +16301,7 @@ function __c84(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          teamKeys: __S(9248, __c289, 0),
+          teamKeys: __S(9280, __c290, 0),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/members/{id}/teams", code: 200 })),
       ).annotate({ identifier: "CreateMemberTeamRequest" });
   }
@@ -16276,7 +16319,7 @@ function __c85(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           items: S.optional(__S(2721, __c85, 1)),
           key: S.optional(S.String),
         }),
@@ -16288,7 +16331,7 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(__S(9248, __c289, 0).pipe(T.Query())),
+          kind: S.optional(__S(9280, __c290, 0).pipe(T.Query())),
           pre: S.optional(S.String.pipe(T.Query())),
           archived: S.optional(S.Boolean.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -16299,8 +16342,8 @@ function __c86(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(9248, __c289, 0),
-          _links: __S(9024, __c282, 0),
+          items: __S(9280, __c290, 0),
+          _links: __S(9056, __c283, 0),
           totalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TagsCollection" });
@@ -16359,7 +16402,7 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(2881, __c90, 1),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           totalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Teams" });
@@ -16391,7 +16434,7 @@ function __c92(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: S.optional(__S(2945, __c92, 1)),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           totalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Tokens" });
@@ -16438,7 +16481,7 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: S.optional(__S(3009, __c94, 1)),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
         }),
       ).annotate({ identifier: "TriggerWorkflowCollectionRep" });
   }
@@ -16460,7 +16503,7 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           name: S.String,
           description: S.optional(S.String),
           _accountId: S.String,
@@ -16502,7 +16545,7 @@ function __c98(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          expand: S.optional(__S(9088, __c284, 0).pipe(T.Query())),
+          expand: S.optional(__S(9120, __c285, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -16523,7 +16566,7 @@ function __c99(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          expand: S.optional(__S(9088, __c284, 0).pipe(T.Query())),
+          expand: S.optional(__S(9120, __c285, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/projects/{projectKey}/views", code: 200 })),
       ).annotate({ identifier: "GetViewsRequest" });
   }
@@ -16559,13 +16602,13 @@ function __c101(j: number): any {
         ),
       ).annotate({ identifier: "GetWorkflowsRequest" });
     case 1:
-      return S.Array(__S(12103, __c378, 7));
+      return S.Array(__S(12135, __c379, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
           items: __S(3233, __c101, 1),
           totalCount: S.Number,
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "CustomWorkflowsListingOutput" });
   }
@@ -16652,11 +16695,11 @@ function __c105(j: number): any {
         ),
       ).annotate({ identifier: "ListAdaptiveTriggersRequest" });
     case 1:
-      return S.Array(__S(10019, __c313, 3));
+      return S.Array(__S(10051, __c314, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(10688, __c334, 0)),
+          _links: S.optional(__S(10720, __c335, 0)),
           items: __S(3361, __c105, 1),
           totalCount: S.Number,
         }),
@@ -16689,7 +16732,7 @@ function __c107(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(10688, __c334, 0)),
+          _links: S.optional(__S(10720, __c335, 0)),
           items: __S(3424, __c107, 0),
           totalCount: S.optional(S.Number),
         }),
@@ -16701,7 +16744,7 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _access: S.optional(__S(9219, __c288, 3)),
+          _access: S.optional(__S(9251, __c289, 3)),
           _links: S.optional(__S(6912, __c216, 0)),
           id: S.String,
           runId: S.String,
@@ -16711,15 +16754,15 @@ function __c108(j: number): any {
           activity: S.String,
           iteration: S.Number,
           instructions: S.String,
-          parameters: S.optional(__S(9280, __c290, 0)),
+          parameters: S.optional(__S(9312, __c291, 0)),
           userInput: S.String,
           completionResponse: S.optional(S.String),
-          variation: S.optional(__S(9280, __c290, 0)),
-          scores: S.optional(__S(9280, __c290, 0)),
-          generationTokens: S.optional(__S(9280, __c290, 0)),
-          evaluationTokens: S.optional(__S(9280, __c290, 0)),
+          variation: S.optional(__S(9312, __c291, 0)),
+          scores: S.optional(__S(9312, __c291, 0)),
+          generationTokens: S.optional(__S(9312, __c291, 0)),
+          evaluationTokens: S.optional(__S(9312, __c291, 0)),
           generationLatency: S.optional(S.Number),
-          evaluationLatencies: S.optional(__S(9280, __c290, 0)),
+          evaluationLatencies: S.optional(__S(9312, __c291, 0)),
           completedAt: S.optional(S.Number),
           createdVariationKey: S.optional(S.String),
           createdAt: S.Number,
@@ -16759,7 +16802,7 @@ function __c110(j: number): any {
           defaultTrackEvents: S.optional(S.Boolean),
           confirmChanges: S.optional(S.Boolean),
           requireComments: S.optional(S.Boolean),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
           source: S.optional(__S(3552, __c111, 0)),
           critical: S.optional(S.Boolean),
         }),
@@ -16780,7 +16823,7 @@ function __c110(j: number): any {
           key: S.String,
           includeInSnippetByDefault: S.optional(S.Boolean),
           defaultClientSideAvailability: S.optional(__S(3584, __c112, 0)),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
           environments: S.optional(__S(3521, __c110, 1)),
           namingConvention: S.optional(__S(3522, __c110, 2)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/projects", code: 200 })),
@@ -16814,14 +16857,14 @@ function __c113(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           _id: S.String,
           key: S.String,
           includeInSnippetByDefault: S.Boolean,
-          defaultClientSideAvailability: S.optional(__S(9120, __c285, 0)),
+          defaultClientSideAvailability: S.optional(__S(9152, __c286, 0)),
           name: S.String,
-          _access: S.optional(__S(9219, __c288, 3)),
-          tags: __S(9248, __c289, 0),
+          _access: S.optional(__S(9251, __c289, 3)),
+          tags: __S(9280, __c290, 0),
           defaultReleasePipelineKey: S.optional(S.String),
           environments: __S(3680, __c115, 0),
         }),
@@ -16831,11 +16874,11 @@ function __c113(j: number): any {
 function __c114(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(10560, __c330, 0));
+      return S.Record(S.String, __S(10592, __c331, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           _id: S.String,
           key: S.String,
           name: S.String,
@@ -16844,12 +16887,12 @@ function __c114(j: number): any {
           color: S.String,
           defaultTtl: S.Number,
           secureMode: S.Boolean,
-          _access: S.optional(__S(9219, __c288, 3)),
+          _access: S.optional(__S(9251, __c289, 3)),
           defaultTrackEvents: S.Boolean,
           requireComments: S.Boolean,
           confirmChanges: S.Boolean,
-          tags: __S(9248, __c289, 0),
-          approvalSettings: S.optional(__S(10560, __c330, 0)),
+          tags: __S(9280, __c290, 0),
+          approvalSettings: S.optional(__S(10592, __c331, 0)),
           resourceApprovalSettings: S.optional(__S(3648, __c114, 0)),
           critical: S.Boolean,
         }),
@@ -16897,7 +16940,7 @@ function __c116(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(10688, __c334, 0)),
+          _links: S.optional(__S(10720, __c335, 0)),
           items: __S(3714, __c116, 2),
           totalCount: S.optional(S.Number),
         }),
@@ -16922,11 +16965,11 @@ function __c117(j: number): any {
         ),
       ).annotate({ identifier: "ListAgentOptimizationsRequest" });
     case 1:
-      return S.Array(__S(10084, __c315, 4));
+      return S.Array(__S(10116, __c316, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(10688, __c334, 0)),
+          _links: S.optional(__S(10720, __c335, 0)),
           items: __S(3745, __c117, 1),
           totalCount: S.Number,
         }),
@@ -16970,7 +17013,7 @@ function __c119(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(10688, __c334, 0)),
+          _links: S.optional(__S(10720, __c335, 0)),
           resourceKey: S.String,
           resourceType: S.String,
           items: __S(3809, __c119, 1),
@@ -17002,11 +17045,11 @@ function __c120(j: number): any {
 function __c121(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(10144, __c317, 0));
+      return S.Array(__S(10176, __c318, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(10688, __c334, 0)),
+          _links: S.optional(__S(10720, __c335, 0)),
           items: __S(3872, __c121, 0),
           totalCount: S.Number,
         }),
@@ -17075,7 +17118,7 @@ function __c123(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(10688, __c334, 0)),
+          _links: S.optional(__S(10720, __c335, 0)),
           resourceKey: S.String,
           resourceType: S.String,
           items: __S(3938, __c123, 2),
@@ -17105,11 +17148,11 @@ function __c124(j: number): any {
 function __c125(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(10848, __c339, 0));
+      return S.Array(__S(10880, __c340, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(10688, __c334, 0)),
+          _links: S.optional(__S(10720, __c335, 0)),
           items: __S(4000, __c125, 0),
           totalCount: S.Number,
         }),
@@ -17194,7 +17237,7 @@ function __c130(j: number): any {
           segmentKey: S.String.pipe(T.Label()),
           executionDate: S.Number,
           comment: S.optional(S.String),
-          instructions: __S(9312, __c291, 0),
+          instructions: __S(9344, __c292, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -17210,7 +17253,7 @@ function __c131(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           status: S.String,
           _id: S.String,
           _creationDate: S.Number,
@@ -17218,7 +17261,7 @@ function __c131(j: number): any {
           _maintainerServiceTokenId: S.optional(S.String),
           executionDate: S.Number,
           comment: S.optional(S.String),
-          instructions: __S(9312, __c291, 0),
+          instructions: __S(9344, __c292, 0),
         }),
       ).annotate({ identifier: "SegmentScheduledChange" });
   }
@@ -17243,7 +17286,7 @@ function __c132(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(10688, __c334, 0)),
+          _links: S.optional(__S(10720, __c335, 0)),
           items: __S(4128, __c129, 0),
           totalCount: S.Number,
         }),
@@ -17295,7 +17338,7 @@ function __c135(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(10688, __c334, 0)),
+          _links: S.optional(__S(10720, __c335, 0)),
           items: __S(4320, __c135, 0),
           totalCount: S.Number,
         }),
@@ -17330,7 +17373,7 @@ function __c137(j: number): any {
           environmentKey: S.String.pipe(T.Label()),
           triggerID: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          task: S.optional(__S(10018, __c313, 2)),
+          task: S.optional(__S(10050, __c314, 2)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -17349,13 +17392,13 @@ function __c138(j: number): any {
           projectKey: S.String.pipe(T.Label()),
           optimizationKey: S.String.pipe(T.Label()),
           maxAttempts: S.optional(S.Number),
-          modelChoices: S.optional(__S(9248, __c289, 0)),
+          modelChoices: S.optional(__S(9280, __c290, 0)),
           judgeModel: S.optional(S.String),
-          variableChoices: S.optional(__S(9312, __c291, 0)),
-          acceptanceStatements: S.optional(__S(10081, __c315, 1)),
-          judges: S.optional(__S(10083, __c315, 3)),
-          userInputOptions: S.optional(__S(9248, __c289, 0)),
-          groundTruthResponses: S.optional(__S(9248, __c289, 0)),
+          variableChoices: S.optional(__S(9344, __c292, 0)),
+          acceptanceStatements: S.optional(__S(10113, __c316, 1)),
+          judges: S.optional(__S(10115, __c316, 3)),
+          userInputOptions: S.optional(__S(9280, __c290, 0)),
+          groundTruthResponses: S.optional(__S(9280, __c290, 0)),
           metricKey: S.optional(S.String),
           tokenLimit: S.optional(S.Number),
           variationKey: S.optional(S.String),
@@ -17384,12 +17427,12 @@ function __c139(j: number): any {
           status: S.optional(S.String),
           activity: S.optional(S.String),
           completionResponse: S.optional(S.String),
-          variation: S.optional(__S(9280, __c290, 0)),
-          scores: S.optional(__S(9280, __c290, 0)),
-          generationTokens: S.optional(__S(9280, __c290, 0)),
-          evaluationTokens: S.optional(__S(9280, __c290, 0)),
+          variation: S.optional(__S(9312, __c291, 0)),
+          scores: S.optional(__S(9312, __c291, 0)),
+          generationTokens: S.optional(__S(9312, __c291, 0)),
+          evaluationTokens: S.optional(__S(9312, __c291, 0)),
           generationLatency: S.optional(S.Number),
-          evaluationLatencies: S.optional(__S(9280, __c290, 0)),
+          evaluationLatencies: S.optional(__S(9312, __c291, 0)),
           createdVariationKey: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -17413,7 +17456,7 @@ function __c140(j: number): any {
           markdown: S.optional(S.String),
           maintainerId: S.optional(S.String),
           maintainerTeamKey: S.optional(S.String),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
           tools: S.optional(__S(4512, __c141, 0)),
         }).pipe(
           T.Http({
@@ -17428,7 +17471,7 @@ function __c140(j: number): any {
 function __c141(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(10592, __c331, 0));
+      return S.Array(__S(10624, __c332, 0));
   }
 }
 function __c142(j: number): any {
@@ -17443,7 +17486,7 @@ function __c142(j: number): any {
           maintainerId: S.optional(S.String),
           maintainerTeamKey: S.optional(S.String),
           name: S.optional(S.String),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
           evaluationMetricKey: S.optional(S.String),
           isInverted: S.optional(S.Boolean),
           defaultThreshold: S.optional(S.Number),
@@ -17467,7 +17510,7 @@ function __c143(j: number): any {
           configKey: S.String.pipe(T.Label()),
           comment: S.optional(S.String),
           environmentKey: S.String,
-          instructions: __S(9312, __c291, 0),
+          instructions: __S(9344, __c292, 0),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -17487,8 +17530,8 @@ function __c144(j: number): any {
           name: S.String,
           statements: S.optional(__S(4673, __c146, 1)),
           on: S.optional(S.Boolean),
-          tags: S.optional(__S(9248, __c289, 0)),
-          config: __S(9280, __c290, 0),
+          tags: S.optional(__S(9280, __c290, 0)),
+          config: __S(9312, __c291, 0),
           url: S.optional(S.String),
           apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
@@ -17522,15 +17565,15 @@ function __c145(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           _id: S.optional(S.String),
           kind: S.optional(S.String),
           name: S.optional(S.String),
-          config: S.optional(__S(9280, __c290, 0)),
+          config: S.optional(__S(9312, __c291, 0)),
           statements: S.optional(__S(4673, __c146, 1)),
           on: S.optional(S.Boolean),
-          tags: S.optional(__S(9248, __c289, 0)),
-          _access: S.optional(__S(9219, __c288, 3)),
+          tags: S.optional(__S(9280, __c290, 0)),
+          _access: S.optional(__S(9251, __c289, 3)),
           _status: S.optional(__S(4642, __c145, 2)),
           url: S.optional(S.String),
           apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -17543,10 +17586,10 @@ function __c146(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(9248, __c289, 0)),
-          notResources: S.optional(__S(9248, __c289, 0)),
-          actions: S.optional(__S(9248, __c289, 0)),
-          notActions: S.optional(__S(9248, __c289, 0)),
+          resources: S.optional(__S(9280, __c290, 0)),
+          notResources: S.optional(__S(9280, __c290, 0)),
+          actions: S.optional(__S(9280, __c290, 0)),
+          notActions: S.optional(__S(9280, __c290, 0)),
           effect: S.String,
         }),
       ).annotate({ identifier: "StatementPost" });
@@ -17562,22 +17605,22 @@ function __c147(j: number): any {
           projectKey: S.String.pipe(T.Label()),
           configKey: S.String.pipe(T.Label()),
           variationKey: S.String.pipe(T.Label()),
-          classifiers: S.optional(__S(10274, __c321, 2)),
+          classifiers: S.optional(__S(10306, __c322, 2)),
           comment: S.optional(S.String),
           description: S.optional(S.String),
           instructions: S.optional(S.String),
-          messages: S.optional(__S(10276, __c321, 4)),
+          messages: S.optional(__S(10308, __c322, 4)),
           model: S.optional(S.Unknown),
           modelConfigKey: S.optional(S.String),
           modelConfigVersion: S.optional(S.Number),
           name: S.optional(S.String),
-          outputFormat: S.optional(__S(9280, __c290, 0)),
+          outputFormat: S.optional(__S(9312, __c291, 0)),
           published: S.optional(S.Boolean),
           state: S.optional(S.String),
-          tools: S.optional(__S(10177, __c318, 1)),
-          toolKeys: S.optional(__S(9248, __c289, 0)),
-          skills: S.optional(__S(10177, __c318, 1)),
-          judgeConfiguration: S.optional(__S(10281, __c321, 9)),
+          tools: S.optional(__S(10209, __c319, 1)),
+          toolKeys: S.optional(__S(9280, __c290, 0)),
+          skills: S.optional(__S(10209, __c319, 1)),
+          judgeConfiguration: S.optional(__S(10313, __c322, 9)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -17600,7 +17643,7 @@ function __c148(j: number): any {
           description: S.optional(S.String),
           schema: S.optional(S.Unknown),
           customParameters: S.optional(S.Unknown),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -17664,7 +17707,7 @@ function __c152(j: number): any {
           environmentKey: S.String.pipe(T.Label()),
           experimentKey: S.String.pipe(T.Label()),
           comment: S.optional(S.String),
-          instructions: __S(9312, __c291, 0),
+          instructions: __S(9344, __c292, 0),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -17684,7 +17727,7 @@ function __c153(j: number): any {
           featureFlagKey: S.String.pipe(T.Label()),
           environmentKey: S.String.pipe(T.Label()),
           comment: S.optional(S.String),
-          instructions: __S(9312, __c291, 0),
+          instructions: __S(9344, __c292, 0),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -17701,7 +17744,7 @@ function __c154(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(418, __c13, 2),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           totalInstructions: S.optional(S.Number),
           successfulInstructions: S.optional(S.Number),
           failedInstructions: S.optional(S.Number),
@@ -17765,7 +17808,7 @@ function __c157(j: number): any {
           featureFlagKey: S.String.pipe(T.Label()),
           environmentKey: S.String.pipe(T.Label()),
           comment: S.optional(S.String),
-          instructions: __S(9312, __c291, 0),
+          instructions: __S(9344, __c292, 0),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -17782,7 +17825,7 @@ function __c158(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(546, __c17, 2),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           totalInstructions: S.optional(S.Number),
           successfulInstructions: S.optional(S.Number),
           failedInstructions: S.optional(S.Number),
@@ -17850,8 +17893,8 @@ function __c161(j: number): any {
       return S.suspend(() =>
         S.Struct({
           actionSet: S.optional(S.String),
-          actions: S.optional(__S(9248, __c289, 0)),
-          memberIDs: S.optional(__S(9248, __c289, 0)),
+          actions: S.optional(__S(9280, __c290, 0)),
+          memberIDs: S.optional(__S(9280, __c290, 0)),
         }),
       ).annotate({ identifier: "PermissionGrantInput" });
     case 1:
@@ -17860,10 +17903,10 @@ function __c161(j: number): any {
       return S.suspend(() =>
         S.Struct({
           expand: S.optional(S.String.pipe(T.Query())),
-          customRoleKeys: S.optional(__S(9248, __c289, 0)),
+          customRoleKeys: S.optional(__S(9280, __c290, 0)),
           description: S.optional(S.String),
           key: S.String,
-          memberIDs: S.optional(__S(9248, __c289, 0)),
+          memberIDs: S.optional(__S(9280, __c290, 0)),
           name: S.String,
           permissionGrants: S.optional(__S(5153, __c161, 1)),
           roleAttributes: S.optional(__S(1184, __c37, 0)),
@@ -17874,7 +17917,7 @@ function __c161(j: number): any {
 function __c162(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9152, __c286, 0));
+      return S.Array(__S(9184, __c287, 0));
   }
 }
 function __c163(j: number): any {
@@ -17884,7 +17927,7 @@ function __c163(j: number): any {
         S.Struct({
           totalCount: S.optional(S.Number),
           items: S.optional(__S(5184, __c162, 0)),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
         }),
       ).annotate({ identifier: "TeamMaintainers" });
   }
@@ -17895,7 +17938,7 @@ function __c164(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _id: S.String,
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           key: S.String,
           name: S.String,
         }),
@@ -17925,7 +17968,7 @@ function __c164(j: number): any {
         S.Struct({
           totalCount: S.optional(S.Number),
           items: S.optional(__S(5252, __c164, 4)),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
         }),
       ).annotate({ identifier: "TeamCustomRoles" });
   }
@@ -17944,9 +17987,9 @@ function __c165(j: number): any {
           description: S.optional(S.String),
           key: S.optional(S.String),
           name: S.optional(S.String),
-          _access: S.optional(__S(9219, __c288, 3)),
+          _access: S.optional(__S(9251, __c289, 3)),
           _creationDate: S.optional(S.Number),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           _lastModified: S.optional(S.Number),
           _version: S.optional(S.Number),
           _idpSynced: S.optional(S.Boolean),
@@ -17970,7 +18013,7 @@ function __c166(j: number): any {
           id: S.String.pipe(T.Label()),
           ignoreConflicts: S.optional(S.Boolean.pipe(T.Query())),
           comment: S.optional(S.String),
-          instructions: __S(9312, __c291, 0),
+          instructions: __S(9344, __c292, 0),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -18021,8 +18064,8 @@ function __c168(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(9024, __c282, 0)),
-          tags: __S(9248, __c289, 0),
+          _links: S.optional(__S(9056, __c283, 0)),
+          tags: __S(9280, __c290, 0),
           temporary: S.Boolean,
           booleanDefaults: __S(5376, __c168, 0),
           defaultClientSideAvailability: __S(5377, __c168, 1),
@@ -18039,7 +18082,7 @@ function __c169(j: number): any {
           environmentKey: S.String.pipe(T.Label()),
           holdoutKey: S.String.pipe(T.Label()),
           comment: S.optional(S.String),
-          instructions: __S(9312, __c291, 0),
+          instructions: __S(9344, __c292, 0),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -18079,7 +18122,7 @@ function __c171(j: number): any {
           costPerCachedInputToken: S.optional(S.Number),
           params: S.optional(S.Unknown),
           customParams: S.optional(S.Unknown),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
           maintainerId: S.optional(S.String),
           maintainerTeamKey: S.optional(S.String),
         }).pipe(
@@ -18115,7 +18158,7 @@ function __c173(j: number): any {
           text: S.optional(S.String),
           maintainerId: S.optional(S.String),
           maintainerTeamKey: S.optional(S.String),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -18163,7 +18206,7 @@ function __c176(j: number): any {
           environmentKey: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           comment: S.optional(S.String),
-          instructions: S.optional(__S(9312, __c291, 0)),
+          instructions: S.optional(__S(9344, __c292, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -18218,8 +18261,8 @@ function __c178(j: number): any {
           name: S.String,
           resourceKind: S.String,
           resourceKey: S.String,
-          triggerSource: __S(10016, __c313, 0),
-          task: __S(10018, __c313, 2),
+          triggerSource: __S(10048, __c314, 0),
+          task: __S(10050, __c314, 2),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18239,13 +18282,13 @@ function __c179(j: number): any {
           key: S.String,
           aiConfigKey: S.String,
           maxAttempts: S.Number,
-          modelChoices: S.optional(__S(9248, __c289, 0)),
+          modelChoices: S.optional(__S(9280, __c290, 0)),
           judgeModel: S.String,
-          variableChoices: S.optional(__S(9312, __c291, 0)),
-          acceptanceStatements: S.optional(__S(10081, __c315, 1)),
-          judges: S.optional(__S(10083, __c315, 3)),
-          userInputOptions: S.optional(__S(9248, __c289, 0)),
-          groundTruthResponses: S.optional(__S(9248, __c289, 0)),
+          variableChoices: S.optional(__S(9344, __c292, 0)),
+          acceptanceStatements: S.optional(__S(10113, __c316, 1)),
+          judges: S.optional(__S(10115, __c316, 3)),
+          userInputOptions: S.optional(__S(9280, __c290, 0)),
+          groundTruthResponses: S.optional(__S(9280, __c290, 0)),
           metricKey: S.optional(S.String),
           tokenLimit: S.optional(S.Number),
           variationKey: S.optional(S.String),
@@ -18275,7 +18318,7 @@ function __c180(j: number): any {
           iteration: S.Number,
           instructions: S.String,
           userInput: S.String,
-          parameters: S.optional(__S(9280, __c290, 0)),
+          parameters: S.optional(__S(9312, __c291, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18298,7 +18341,7 @@ function __c181(j: number): any {
           markdown: S.String,
           maintainerId: S.optional(S.String),
           maintainerTeamKey: S.optional(S.String),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
           tools: S.optional(__S(4512, __c141, 0)),
         }).pipe(
           T.Http({
@@ -18315,21 +18358,21 @@ function __c182(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          classifiers: S.optional(__S(10274, __c321, 2)),
+          classifiers: S.optional(__S(10306, __c322, 2)),
           comment: S.optional(S.String),
           description: S.optional(S.String),
           instructions: S.optional(S.String),
           key: S.String,
-          messages: S.optional(__S(10276, __c321, 4)),
+          messages: S.optional(__S(10308, __c322, 4)),
           model: S.optional(S.Unknown),
           name: S.String,
           modelConfigKey: S.optional(S.String),
           modelConfigVersion: S.optional(S.Number),
-          outputFormat: S.optional(__S(9280, __c290, 0)),
-          tools: S.optional(__S(10177, __c318, 1)),
-          toolKeys: S.optional(__S(9248, __c289, 0)),
-          skills: S.optional(__S(10177, __c318, 1)),
-          judgeConfiguration: S.optional(__S(10281, __c321, 9)),
+          outputFormat: S.optional(__S(9312, __c291, 0)),
+          tools: S.optional(__S(10209, __c319, 1)),
+          toolKeys: S.optional(__S(9280, __c290, 0)),
+          skills: S.optional(__S(10209, __c319, 1)),
+          judgeConfiguration: S.optional(__S(10313, __c322, 9)),
         }),
       ).annotate({ identifier: "AIConfigVariationPost" });
     case 1:
@@ -18342,8 +18385,8 @@ function __c182(j: number): any {
           maintainerTeamKey: S.optional(S.String),
           mode: S.optional(S.String),
           name: S.String,
-          tags: S.optional(__S(9248, __c289, 0)),
-          viewKeys: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
+          viewKeys: S.optional(__S(9280, __c290, 0)),
           defaultVariation: S.optional(__S(5824, __c182, 0)),
           evaluationMetricKey: S.optional(S.String),
           isInverted: S.optional(S.Boolean),
@@ -18361,21 +18404,21 @@ function __c183(j: number): any {
         S.Struct({
           projectKey: S.String.pipe(T.Label()),
           configKey: S.String.pipe(T.Label()),
-          classifiers: S.optional(__S(10274, __c321, 2)),
+          classifiers: S.optional(__S(10306, __c322, 2)),
           comment: S.optional(S.String),
           description: S.optional(S.String),
           instructions: S.optional(S.String),
           key: S.String,
-          messages: S.optional(__S(10276, __c321, 4)),
+          messages: S.optional(__S(10308, __c322, 4)),
           model: S.optional(S.Unknown),
           name: S.String,
           modelConfigKey: S.optional(S.String),
           modelConfigVersion: S.optional(S.Number),
-          outputFormat: S.optional(__S(9280, __c290, 0)),
-          tools: S.optional(__S(10177, __c318, 1)),
-          toolKeys: S.optional(__S(9248, __c289, 0)),
-          skills: S.optional(__S(10177, __c318, 1)),
-          judgeConfiguration: S.optional(__S(10281, __c321, 9)),
+          outputFormat: S.optional(__S(9312, __c291, 0)),
+          tools: S.optional(__S(10209, __c319, 1)),
+          toolKeys: S.optional(__S(9280, __c290, 0)),
+          skills: S.optional(__S(10209, __c319, 1)),
+          judgeConfiguration: S.optional(__S(10313, __c322, 9)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18398,7 +18441,7 @@ function __c184(j: number): any {
           description: S.optional(S.String),
           schema: S.Unknown,
           customParameters: S.optional(S.Unknown),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v2/projects/{projectKey}/ai-tools", code: 200 }),
         ),
@@ -18435,12 +18478,12 @@ function __c186(j: number): any {
           environmentKey: S.String.pipe(T.Label()),
           comment: S.optional(S.String),
           description: S.String,
-          instructions: __S(9312, __c291, 0),
-          notifyMemberIds: S.optional(__S(9248, __c289, 0)),
-          notifyTeamKeys: S.optional(__S(9248, __c289, 0)),
+          instructions: __S(9344, __c292, 0),
+          notifyMemberIds: S.optional(__S(9280, __c290, 0)),
+          notifyTeamKeys: S.optional(__S(9280, __c290, 0)),
           executionDate: S.optional(S.Number),
           operatingOnId: S.optional(S.String),
-          integrationConfig: S.optional(__S(9280, __c290, 0)),
+          integrationConfig: S.optional(__S(9312, __c291, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18480,7 +18523,7 @@ function __c188(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           role: S.optional(S.String),
-          customRoleIds: S.optional(__S(9248, __c289, 0)),
+          customRoleIds: S.optional(__S(9280, __c290, 0)),
           inlineRole: S.optional(__S(4673, __c146, 1)),
           serviceToken: S.optional(S.Boolean),
           defaultApiVersion: S.optional(S.Number),
@@ -18498,17 +18541,17 @@ function __c189(j: number): any {
           _id: S.String,
           ownerId: S.String,
           memberId: S.String,
-          _member: S.optional(__S(9152, __c286, 0)),
+          _member: S.optional(__S(9184, __c287, 0)),
           name: S.optional(S.String),
           description: S.optional(S.String),
           creationDate: S.Number,
           lastModified: S.Number,
-          customRoleIds: S.optional(__S(9248, __c289, 0)),
+          customRoleIds: S.optional(__S(9280, __c290, 0)),
           inlineRole: S.optional(__S(4673, __c146, 1)),
           role: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           serviceToken: S.optional(S.Boolean),
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           defaultApiVersion: S.optional(S.Number),
           lastUsed: S.optional(S.Number),
           expiry: S.optional(S.Number),
@@ -18649,7 +18692,7 @@ function __c196(j: number): any {
           defaultTrackEvents: S.optional(S.Boolean),
           confirmChanges: S.optional(S.Boolean),
           requireComments: S.optional(S.Boolean),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
           source: S.optional(__S(3552, __c111, 0)),
           critical: S.optional(S.Boolean),
         }).pipe(
@@ -18704,11 +18747,11 @@ function __c198(j: number): any {
           description: S.optional(S.String),
           includeInSnippet: S.optional(S.Boolean),
           clientSideAvailability: S.optional(__S(3584, __c112, 0)),
-          variations: S.optional(__S(9473, __c296, 1)),
+          variations: S.optional(__S(9505, __c297, 1)),
           temporary: S.optional(S.Boolean),
-          tags: S.optional(__S(9248, __c289, 0)),
-          customProperties: S.optional(__S(9475, __c296, 3)),
-          defaults: S.optional(__S(9408, __c294, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
+          customProperties: S.optional(__S(9507, __c297, 3)),
+          defaults: S.optional(__S(9440, __c295, 0)),
           purpose: S.optional(S.String),
           migrationSettings: S.optional(__S(6336, __c198, 0)),
           maintainerId: S.optional(S.String),
@@ -18730,7 +18773,7 @@ function __c199(j: number): any {
           ignoreConflicts: S.optional(S.Boolean.pipe(T.Query())),
           comment: S.optional(S.String),
           executionDate: S.Number,
-          instructions: __S(9312, __c291, 0),
+          instructions: __S(9344, __c292, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18750,7 +18793,7 @@ function __c200(j: number): any {
           featureFlagKey: S.String.pipe(T.Label()),
           environmentKey: S.String.pipe(T.Label()),
           comment: S.optional(S.String),
-          instructions: S.optional(__S(9312, __c291, 0)),
+          instructions: S.optional(__S(9344, __c292, 0)),
           integrationKey: S.String,
         }).pipe(
           T.Http({
@@ -18768,7 +18811,7 @@ function __c201(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.Number),
-          jsonBody: S.optional(__S(9280, __c290, 0)),
+          jsonBody: S.optional(__S(9312, __c291, 0)),
         }),
       ).annotate({ identifier: "RecentTriggerBody" });
     case 1:
@@ -18780,17 +18823,17 @@ function __c201(j: number): any {
           _version: S.optional(S.Number),
           _creationDate: S.optional(S.Number),
           _maintainerId: S.optional(S.String),
-          _maintainer: S.optional(__S(9152, __c286, 0)),
+          _maintainer: S.optional(__S(9184, __c287, 0)),
           enabled: S.optional(S.Boolean),
           _status: S.optional(S.String),
           _lastFailedAt: S.optional(S.Number),
           _integrationKey: S.optional(S.String),
-          instructions: S.optional(__S(9312, __c291, 0)),
+          instructions: S.optional(__S(9344, __c292, 0)),
           _lastTriggeredAt: S.optional(S.Number),
           _recentTriggerBodies: S.optional(__S(6433, __c201, 1)),
           _triggerCount: S.optional(S.Number),
           triggerURL: S.optional(S.String),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
         }),
       ).annotate({ identifier: "TriggerWorkflowRep" });
   }
@@ -18805,11 +18848,11 @@ function __c202(j: number): any {
           environmentKey: S.String.pipe(T.Label()),
           comment: S.optional(S.String),
           description: S.String,
-          notifyMemberIds: S.optional(__S(9248, __c289, 0)),
-          notifyTeamKeys: S.optional(__S(9248, __c289, 0)),
-          source: __S(10592, __c331, 0),
-          includedActions: S.optional(__S(9088, __c284, 0)),
-          excludedActions: S.optional(__S(9088, __c284, 0)),
+          notifyMemberIds: S.optional(__S(9280, __c290, 0)),
+          notifyTeamKeys: S.optional(__S(9280, __c290, 0)),
+          source: __S(10624, __c332, 0),
+          includedActions: S.optional(__S(9120, __c285, 0)),
+          excludedActions: S.optional(__S(9120, __c285, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18867,7 +18910,7 @@ function __c205(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Effect: S.optional(S.String),
-          Action: S.optional(__S(9248, __c289, 0)),
+          Action: S.optional(__S(9280, __c290, 0)),
           Principal: S.optional(S.Unknown),
           Condition: S.optional(S.Unknown),
         }),
@@ -18962,7 +19005,7 @@ function __c208(j: number): any {
           key: S.optional(S.String),
           description: S.optional(S.String),
           randomizationunit: S.optional(S.String),
-          attributes: S.optional(__S(9248, __c289, 0)),
+          attributes: S.optional(__S(9280, __c290, 0)),
           holdoutamount: S.optional(S.String),
           primarymetrickey: S.optional(S.String),
           metrics: S.optional(__S(1217, __c38, 1)),
@@ -18997,7 +19040,7 @@ function __c209(j: number): any {
           type: S.String,
           attribute: S.optional(S.String),
           op: S.String,
-          values: __S(9056, __c283, 0),
+          values: __S(9088, __c284, 0),
           contextKind: S.optional(S.String),
           negate: S.Boolean,
         }),
@@ -19007,7 +19050,7 @@ function __c209(j: number): any {
         S.Struct({
           eventName: S.optional(S.String),
           isNumeric: S.optional(S.Boolean),
-          dataSource: S.optional(__S(9347, __c292, 3)),
+          dataSource: S.optional(__S(9379, __c293, 3)),
           unitAggregationType: S.optional(S.String),
           unitAggregationField: S.optional(S.String),
           valueColumn: S.optional(S.String),
@@ -19033,15 +19076,15 @@ function __c209(j: number): any {
           unit: S.optional(S.String),
           eventKey: S.optional(S.String),
           successCriteria: S.optional(S.String),
-          tags: S.optional(__S(9248, __c289, 0)),
-          randomizationUnits: S.optional(__S(9248, __c289, 0)),
-          analysisUnits: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
+          randomizationUnits: S.optional(__S(9280, __c290, 0)),
+          analysisUnits: S.optional(__S(9280, __c290, 0)),
           maintainerId: S.optional(S.String),
           unitAggregationType: S.optional(S.String),
           analysisType: S.optional(S.String),
           percentileValue: S.optional(S.Number),
-          eventDefault: S.optional(__S(9346, __c292, 2)),
-          dataSource: S.optional(__S(9347, __c292, 3)),
+          eventDefault: S.optional(__S(9378, __c293, 2)),
+          dataSource: S.optional(__S(9379, __c293, 3)),
           filters: S.optional(__S(6690, __c209, 2)),
           windowStartOffset: S.optional(S.Number),
           windowEndOffset: S.optional(S.Number),
@@ -19065,7 +19108,7 @@ function __c210(j: number): any {
           projectKey: S.String.pipe(T.Label()),
           flagKey: S.String.pipe(T.Label()),
           environmentKey: S.String.pipe(T.Label()),
-          instructions: __S(9312, __c291, 0),
+          instructions: __S(9344, __c292, 0),
           comment: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -19079,7 +19122,7 @@ function __c210(j: number): any {
       return S.suspend(() =>
         S.Struct({
           causingRuleId: S.optional(S.String),
-          affectedRuleIds: S.optional(__S(9248, __c289, 0)),
+          affectedRuleIds: S.optional(__S(9280, __c290, 0)),
           issue: S.optional(S.String),
           oldSystemAffected: S.optional(S.Boolean),
         }),
@@ -19107,7 +19150,7 @@ function __c211(j: number): any {
           provider: S.optional(S.String),
           params: S.optional(S.Unknown),
           customParams: S.optional(S.Unknown),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
           costPerInputToken: S.optional(S.Number),
           costPerOutputToken: S.optional(S.Number),
           costPerCachedInputToken: S.optional(S.Number),
@@ -19133,7 +19176,7 @@ function __c212(j: number): any {
           text: S.String,
           maintainerId: S.optional(S.String),
           maintainerTeamKey: S.optional(S.String),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -19155,7 +19198,7 @@ function __c213(j: number): any {
           description: S.optional(S.String),
           maintainerId: S.optional(S.String),
           maintainerTeamKey: S.optional(S.String),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/projects/{projectKey}/views", code: 200 })),
       ).annotate({ identifier: "CreateViewRequest" });
   }
@@ -19263,7 +19306,7 @@ function __c214(j: number): any {
         S.Struct({
           key: S.String,
           kind: S.String,
-          _member: S.optional(__S(9152, __c286, 0)),
+          _member: S.optional(__S(9184, __c287, 0)),
           _team: S.optional(__S(2304, __c72, 0)),
         }),
       ).annotate({ identifier: "ExpandedFlagMaintainer" });
@@ -19276,7 +19319,7 @@ function __c214(j: number): any {
           creationDate: S.optional(S.Number),
           _version: S.optional(S.Number),
           archived: S.optional(S.Boolean),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
           temporary: S.optional(S.Boolean),
           includeInSnippet: S.optional(S.Boolean),
           maintainer: S.optional(__S(6862, __c214, 14)),
@@ -19303,7 +19346,7 @@ function __c214(j: number): any {
           creationDate: S.optional(S.Number),
           lastModifiedDate: S.optional(S.Number),
           deleted: S.optional(S.Boolean),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
           unbounded: S.optional(S.Boolean),
           version: S.optional(S.Number),
           generation: S.optional(S.Number),
@@ -19352,7 +19395,7 @@ function __c214(j: number): any {
         S.Struct({
           key: S.optional(S.String),
           name: S.optional(S.String),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
           description: S.optional(S.String),
           version: S.optional(S.Number),
           createdAt: S.optional(S.Number),
@@ -19387,7 +19430,7 @@ function __c214(j: number): any {
     case 29:
       return S.suspend(() =>
         S.Struct({
-          _access: S.optional(__S(9219, __c288, 3)),
+          _access: S.optional(__S(9251, __c289, 3)),
           _links: S.optional(__S(6912, __c216, 0)),
           id: S.String,
           accountId: S.String,
@@ -19399,7 +19442,7 @@ function __c214(j: number): any {
           _affectsSdkPayload: S.Boolean,
           generateSdkKeys: S.optional(S.Boolean),
           version: S.Number,
-          tags: __S(9248, __c289, 0),
+          tags: __S(9280, __c290, 0),
           createdAt: S.Number,
           updatedAt: S.Number,
           deletedAt: S.optional(S.Number),
@@ -19473,7 +19516,7 @@ function __c219(j: number): any {
       return S.suspend(() =>
         S.Struct({
           projectKey: S.String.pipe(T.Label()),
-          keys: __S(9248, __c289, 0),
+          keys: __S(9280, __c290, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -19495,7 +19538,7 @@ function __c219(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          successes: __S(9248, __c289, 0),
+          successes: __S(9280, __c290, 0),
           errors: __S(7010, __c219, 2),
         }),
       ).annotate({ identifier: "RestrictedModelsResponse" });
@@ -19530,13 +19573,32 @@ function __c221(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          projKey: S.String.pipe(T.Label()),
+          evaluationId: S.String.pipe(T.Label()),
+          runId: S.String.pipe(T.Label()),
+          format: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v2/projects/{projKey}/evaluations/{evaluationId}/runs/{runId}/export",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PublicExportEvaluationRunResultsRequest" });
+  }
+}
+function __c222(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           repo: S.String.pipe(T.Label()),
           branch: S.String.pipe(T.Label()),
           name: S.String,
           head: S.String,
           updateSequenceId: S.optional(S.Number),
           syncTime: S.Number,
-          references: S.optional(__S(11619, __c363, 3)),
+          references: S.optional(__S(11651, __c364, 3)),
           commitTime: S.optional(S.Number),
         }).pipe(
           T.Http({
@@ -19548,7 +19610,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "PutBranchRequest" });
   }
 }
-function __c222(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19570,7 +19632,7 @@ function __c222(j: number): any {
       ).annotate({ identifier: "PutContextFlagSettingRequest" });
   }
 }
-function __c223(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19594,12 +19656,12 @@ function __c223(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
         }),
       ).annotate({ identifier: "UpsertResponseRep" });
   }
 }
-function __c224(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19610,12 +19672,12 @@ function __c224(j: number): any {
         }),
       ).annotate({ identifier: "RandomizationUnitInput" });
     case 1:
-      return S.Array(__S(7168, __c224, 0));
+      return S.Array(__S(7200, __c225, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           projectKey: S.String.pipe(T.Label()),
-          randomizationUnits: __S(7169, __c224, 1),
+          randomizationUnits: __S(7201, __c225, 1),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -19626,13 +19688,13 @@ function __c224(j: number): any {
       ).annotate({ identifier: "PutExperimentationSettingsRequest" });
   }
 }
-function __c225(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           projectKey: S.String.pipe(T.Label()),
-          tags: __S(9248, __c289, 0),
+          tags: __S(9280, __c290, 0),
           temporary: S.Boolean,
           booleanDefaults: __S(5376, __c168, 0),
           defaultClientSideAvailability: __S(5377, __c168, 1),
@@ -19642,7 +19704,43 @@ function __c225(j: number): any {
       ).annotate({ identifier: "PutFlagDefaultsByProjectRequest" });
   }
 }
-function __c226(j: number): any {
+function __c227(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          url: S.String,
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          bearerToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          statements: S.optional(__S(4673, __c146, 1)),
+          sign: S.Boolean,
+          on: S.Boolean,
+          tags: S.optional(__S(9280, __c290, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/api/v2/webhooks", code: 200 })),
+      ).annotate({ identifier: "CreateWebhookRequest" });
+  }
+}
+function __c228(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          _links: __S(9056, __c283, 0),
+          _id: S.String,
+          name: S.optional(S.String),
+          url: S.String,
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          hasBearerToken: S.optional(S.Boolean),
+          statements: S.optional(__S(4673, __c146, 1)),
+          on: S.Boolean,
+          tags: __S(9280, __c290, 0),
+          _access: S.optional(__S(9251, __c289, 3)),
+        }),
+      ).annotate({ identifier: "Webhook" });
+  }
+}
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19661,43 +19759,7 @@ function __c226(j: number): any {
       ).annotate({ identifier: "PutFlagFollowerRequest" });
   }
 }
-function __c227(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          url: S.String,
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          bearerToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          statements: S.optional(__S(4673, __c146, 1)),
-          sign: S.Boolean,
-          on: S.Boolean,
-          tags: S.optional(__S(9248, __c289, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/api/v2/webhooks", code: 200 })),
-      ).annotate({ identifier: "CreateWebhookRequest" });
-  }
-}
-function __c228(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          _links: __S(9024, __c282, 0),
-          _id: S.String,
-          name: S.optional(S.String),
-          url: S.String,
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          hasBearerToken: S.optional(S.Boolean),
-          statements: S.optional(__S(4673, __c146, 1)),
-          on: S.Boolean,
-          tags: __S(9248, __c289, 0),
-          _access: S.optional(__S(9219, __c288, 3)),
-        }),
-      ).annotate({ identifier: "Webhook" });
-  }
-}
-function __c229(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19714,7 +19776,7 @@ function __c229(j: number): any {
       ).annotate({ identifier: "ResetEnvironmentMobileKeyRequest" });
   }
 }
-function __c230(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19732,7 +19794,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "ResetEnvironmentSDKKeyRequest" });
   }
 }
-function __c231(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19749,7 +19811,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "ResetRelayAutoConfigRequest" });
   }
 }
-function __c232(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19771,7 +19833,7 @@ function __c232(j: number): any {
       ).annotate({ identifier: "SearchContextsRequest" });
   }
 }
-function __c233(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19798,7 +19860,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "UnlinkResourceSuccessResponse" });
   }
 }
-function __c234(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19811,7 +19873,7 @@ function __c234(j: number): any {
       ).annotate({ identifier: "UpdateAnnouncementPublicRequest" });
   }
 }
-function __c235(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19819,8 +19881,8 @@ function __c235(j: number): any {
           projectKey: S.String.pipe(T.Label()),
           environmentKey: S.String.pipe(T.Label()),
           segmentKey: S.String.pipe(T.Label()),
-          included: S.optional(__S(7552, __c236, 0)),
-          excluded: S.optional(__S(7552, __c236, 0)),
+          included: S.optional(__S(7584, __c237, 0)),
+          excluded: S.optional(__S(7584, __c237, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -19831,18 +19893,18 @@ function __c235(j: number): any {
       ).annotate({ identifier: "UpdateBigSegmentContextTargetsRequest" });
   }
 }
-function __c236(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          add: S.optional(__S(9248, __c289, 0)),
-          remove: S.optional(__S(9248, __c289, 0)),
+          add: S.optional(__S(9280, __c290, 0)),
+          remove: S.optional(__S(9280, __c290, 0)),
         }),
       ).annotate({ identifier: "SegmentUserList" });
   }
 }
-function __c237(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19850,8 +19912,8 @@ function __c237(j: number): any {
           projectKey: S.String.pipe(T.Label()),
           environmentKey: S.String.pipe(T.Label()),
           segmentKey: S.String.pipe(T.Label()),
-          included: S.optional(__S(7552, __c236, 0)),
-          excluded: S.optional(__S(7552, __c236, 0)),
+          included: S.optional(__S(7584, __c237, 0)),
+          excluded: S.optional(__S(7584, __c237, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -19862,7 +19924,7 @@ function __c237(j: number): any {
       ).annotate({ identifier: "UpdateBigSegmentTargetsRequest" });
   }
 }
-function __c238(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19881,25 +19943,6 @@ function __c238(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateDestinationRequest" });
-  }
-}
-function __c239(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectKey: S.String.pipe(T.Label()),
-          environmentKey: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          body: __S(4801, __c150, 1).pipe(T.HttpBody()),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/v2/destinations/{projectKey}/{environmentKey}/{id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateDestinationByIdRequest" });
   }
 }
 function __c240(j: number): any {
@@ -19930,7 +19973,7 @@ function __c241(j: number): any {
           _creationDate: S.Number,
           _ownerId: S.String,
           _maintainerId: S.String,
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           description: S.optional(S.String),
           stages: S.optional(__S(7783, __c243, 7)),
         }),
@@ -19948,9 +19991,9 @@ function __c242(j: number): any {
           waitDurationUnit: S.optional(S.String),
           executeNow: S.optional(S.Boolean),
           description: S.optional(S.String),
-          notifyMemberIds: S.optional(__S(9248, __c289, 0)),
-          notifyTeamKeys: S.optional(__S(9248, __c289, 0)),
-          integrationConfig: S.optional(__S(9280, __c290, 0)),
+          notifyMemberIds: S.optional(__S(9280, __c290, 0)),
+          notifyTeamKeys: S.optional(__S(9280, __c290, 0)),
+          integrationConfig: S.optional(__S(9312, __c291, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConditionInput" });
@@ -20008,11 +20051,11 @@ function __c243(j: number): any {
           waitDuration: S.optional(S.Number),
           waitDurationUnit: S.optional(S.String),
           description: S.String,
-          notifyMemberIds: __S(9248, __c289, 0),
+          notifyMemberIds: __S(9280, __c290, 0),
           allReviews: __S(7778, __c243, 2),
           reviewStatus: S.String,
           appliedDate: S.optional(S.Number),
-          creationConfig: S.optional(__S(9280, __c290, 0)),
+          creationConfig: S.optional(__S(9312, __c291, 0)),
         }),
       ).annotate({ identifier: "ConditionOutput" });
     case 4:
@@ -20021,7 +20064,7 @@ function __c243(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
-          instructions: __S(9312, __c291, 0),
+          instructions: __S(9344, __c292, 0),
         }),
       ).annotate({ identifier: "ActionOutput" });
     case 6:
@@ -20044,10 +20087,29 @@ function __c244(j: number): any {
       return S.suspend(() =>
         S.Struct({
           projectKey: S.String.pipe(T.Label()),
+          environmentKey: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          body: __S(4801, __c150, 1).pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/v2/destinations/{projectKey}/{environmentKey}/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateDestinationByIdRequest" });
+  }
+}
+function __c245(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectKey: S.String.pipe(T.Label()),
           layerKey: S.String.pipe(T.Label()),
           comment: S.optional(S.String),
           environmentKey: S.optional(S.String),
-          instructions: __S(9312, __c291, 0),
+          instructions: __S(9344, __c292, 0),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -20058,7 +20120,7 @@ function __c244(j: number): any {
       ).annotate({ identifier: "UpdateLayerRequest" });
   }
 }
-function __c245(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20069,29 +20131,29 @@ function __c245(j: number): any {
       ).annotate({ identifier: "UpdateMemberRequest" });
   }
 }
-function __c246(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           comment: S.optional(S.String),
-          instructions: __S(9312, __c291, 0),
+          instructions: __S(9344, __c292, 0),
         }).pipe(T.Http({ method: "PATCH", uri: "/api/v2/members", code: 200 })),
       ).annotate({ identifier: "UpdateMembersRequest" });
     case 1:
       return S.Record(S.String, S.String);
     case 2:
-      return S.Array(__S(7873, __c246, 1));
+      return S.Array(__S(7905, __c247, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          members: S.optional(__S(9248, __c289, 0)),
-          errors: S.optional(__S(7874, __c246, 2)),
+          members: S.optional(__S(9280, __c290, 0)),
+          errors: S.optional(__S(7906, __c247, 2)),
         }),
       ).annotate({ identifier: "BulkEditMembersRep" });
   }
 }
-function __c247(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20102,7 +20164,7 @@ function __c247(j: number): any {
       ).annotate({ identifier: "UpdateProjectRequest" });
   }
 }
-function __c248(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20112,7 +20174,7 @@ function __c248(j: number): any {
           name: S.String,
           key: S.String,
           description: S.optional(S.String),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
           unbounded: S.optional(S.Boolean),
           unboundedContextKind: S.optional(S.String),
         }).pipe(
@@ -20125,7 +20187,7 @@ function __c248(j: number): any {
       ).annotate({ identifier: "UpdateSegmentRequest" });
   }
 }
-function __c249(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20146,7 +20208,7 @@ function __c249(j: number): any {
       ).annotate({ identifier: "UpdateSegmentBySegmentKeyRequest" });
   }
 }
-function __c250(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20167,7 +20229,7 @@ function __c250(j: number): any {
       ).annotate({ identifier: "UpdateSegmentScheduledChangeRequest" });
   }
 }
-function __c251(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20181,7 +20243,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "UpdateSubscriptionRequest" });
   }
 }
-function __c252(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20189,20 +20251,9 @@ function __c252(j: number): any {
           teamKey: S.String.pipe(T.Label()),
           expand: S.optional(S.String.pipe(T.Query())),
           comment: S.optional(S.String),
-          instructions: __S(9312, __c291, 0),
+          instructions: __S(9344, __c292, 0),
         }).pipe(T.Http({ method: "PATCH", uri: "/api/v2/teams/{teamKey}", code: 200 })),
       ).annotate({ identifier: "UpdateTeamRequest" });
-  }
-}
-function __c253(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          body: __S(4801, __c150, 1).pipe(T.HttpBody()),
-        }).pipe(T.Http({ method: "PATCH", uri: "/api/v2/tokens/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateTokenRequest" });
   }
 }
 function __c254(j: number): any {
@@ -20228,13 +20279,24 @@ function __c255(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(T.Label()),
+          body: __S(4801, __c150, 1).pipe(T.HttpBody()),
+        }).pipe(T.Http({ method: "PATCH", uri: "/api/v2/tokens/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateTokenRequest" });
+  }
+}
+function __c256(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           projectKey: S.String.pipe(T.Label()),
           viewKey: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           description: S.optional(S.String),
           maintainerId: S.optional(S.String),
           maintainerTeamKey: S.optional(S.String),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -20245,7 +20307,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "UpdateViewRequest" });
   }
 }
-function __c256(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20256,7 +20318,7 @@ function __c256(j: number): any {
       ).annotate({ identifier: "UpdateWebhookRequest" });
   }
 }
-function __c257(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20273,7 +20335,7 @@ function __c257(j: number): any {
       ).annotate({ identifier: "DeleteAgentOptimizationRequest" });
   }
 }
-function __c258(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20290,7 +20352,7 @@ function __c258(j: number): any {
       ).annotate({ identifier: "DeleteAgentSkillRequest" });
   }
 }
-function __c259(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20307,7 +20369,7 @@ function __c259(j: number): any {
       ).annotate({ identifier: "DeleteAIConfigRequest" });
   }
 }
-function __c260(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20325,7 +20387,7 @@ function __c260(j: number): any {
       ).annotate({ identifier: "DeleteAIConfigVariationRequest" });
   }
 }
-function __c261(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20342,7 +20404,7 @@ function __c261(j: number): any {
       ).annotate({ identifier: "DeleteAIToolRequest" });
   }
 }
-function __c262(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20354,7 +20416,7 @@ function __c262(j: number): any {
       ).annotate({ identifier: "DeleteAnnouncementPublicRequest" });
   }
 }
-function __c263(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20364,7 +20426,7 @@ function __c263(j: number): any {
       ).annotate({ identifier: "DeleteApprovalRequestRequest" });
   }
 }
-function __c264(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20383,13 +20445,13 @@ function __c264(j: number): any {
       ).annotate({ identifier: "DeleteApprovalRequestForFlagRequest" });
   }
 }
-function __c265(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           repo: S.String.pipe(T.Label()),
-          body: __S(9248, __c289, 0).pipe(T.HttpBody()),
+          body: __S(9280, __c290, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -20400,7 +20462,7 @@ function __c265(j: number): any {
       ).annotate({ identifier: "DeleteBranchesRequest" });
   }
 }
-function __c266(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20410,7 +20472,7 @@ function __c266(j: number): any {
       ).annotate({ identifier: "DeleteCustomRoleRequest" });
   }
 }
-function __c267(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20428,7 +20490,7 @@ function __c267(j: number): any {
       ).annotate({ identifier: "DeleteDestinationRequest" });
   }
 }
-function __c268(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20445,7 +20507,7 @@ function __c268(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentRequest" });
   }
 }
-function __c269(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20462,7 +20524,7 @@ function __c269(j: number): any {
       ).annotate({ identifier: "DeleteFeatureFlagRequest" });
   }
 }
-function __c270(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20481,7 +20543,7 @@ function __c270(j: number): any {
       ).annotate({ identifier: "DeleteFlagConfigScheduledChangesRequest" });
   }
 }
-function __c271(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20500,7 +20562,7 @@ function __c271(j: number): any {
       ).annotate({ identifier: "DeleteFlagFollowerRequest" });
   }
 }
-function __c272(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20510,7 +20572,7 @@ function __c272(j: number): any {
       ).annotate({ identifier: "DeleteMemberRequest" });
   }
 }
-function __c273(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20523,7 +20585,7 @@ function __c273(j: number): any {
       ).annotate({ identifier: "DeleteMetricRequest" });
   }
 }
-function __c274(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20540,7 +20602,7 @@ function __c274(j: number): any {
       ).annotate({ identifier: "DeleteModelConfigRequest" });
   }
 }
-function __c275(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20550,7 +20612,7 @@ function __c275(j: number): any {
       ).annotate({ identifier: "DeleteOAuthClientRequest" });
   }
 }
-function __c276(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20560,7 +20622,7 @@ function __c276(j: number): any {
       ).annotate({ identifier: "DeleteProjectRequest" });
   }
 }
-function __c277(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20577,7 +20639,7 @@ function __c277(j: number): any {
       ).annotate({ identifier: "DeletePromptSnippetRequest" });
   }
 }
-function __c278(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20589,7 +20651,7 @@ function __c278(j: number): any {
       ).annotate({ identifier: "DeleteRelayAutoConfigRequest" });
   }
 }
-function __c279(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20603,11 +20665,11 @@ function __c279(j: number): any {
         S.Struct({
           projectKey: S.String.pipe(T.Label()),
           featureFlagKey: S.String.pipe(T.Label()),
-          source: __S(8928, __c279, 0),
-          target: __S(8928, __c279, 0),
+          source: __S(8960, __c280, 0),
+          target: __S(8960, __c280, 0),
           comment: S.optional(S.String),
-          includedActions: S.optional(__S(9088, __c284, 0)),
-          excludedActions: S.optional(__S(9088, __c284, 0)),
+          includedActions: S.optional(__S(9120, __c285, 0)),
+          excludedActions: S.optional(__S(9120, __c285, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -20618,7 +20680,7 @@ function __c279(j: number): any {
       ).annotate({ identifier: "CopyFeatureFlagRequest" });
   }
 }
-function __c280(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20634,33 +20696,33 @@ function __c280(j: number): any {
           name: S.String,
           kind: S.String,
           _attachedFlagCount: S.optional(S.Number),
-          _links: __S(9024, __c282, 0),
-          _site: S.optional(__S(9184, __c287, 0)),
-          _access: S.optional(__S(9219, __c288, 3)),
-          tags: __S(9248, __c289, 0),
+          _links: __S(9056, __c283, 0),
+          _site: S.optional(__S(9216, __c288, 0)),
+          _access: S.optional(__S(9251, __c289, 3)),
+          tags: __S(9280, __c290, 0),
           _creationDate: S.Number,
-          lastModified: S.optional(__S(9344, __c292, 0)),
+          lastModified: S.optional(__S(9376, __c293, 0)),
           maintainerId: S.optional(S.String),
-          _maintainer: S.optional(__S(9152, __c286, 0)),
+          _maintainer: S.optional(__S(9184, __c287, 0)),
           description: S.optional(S.String),
           category: S.optional(S.String),
           isNumeric: S.optional(S.Boolean),
           successCriteria: S.optional(S.String),
           unit: S.optional(S.String),
           eventKey: S.optional(S.String),
-          randomizationUnits: S.optional(__S(9248, __c289, 0)),
-          analysisUnits: S.optional(__S(9248, __c289, 0)),
-          filters: S.optional(__S(9345, __c292, 1)),
+          randomizationUnits: S.optional(__S(9280, __c290, 0)),
+          analysisUnits: S.optional(__S(9280, __c290, 0)),
+          filters: S.optional(__S(9377, __c293, 1)),
           unitAggregationType: S.optional(S.String),
           analysisType: S.optional(S.String),
           percentileValue: S.optional(S.Number),
-          eventDefault: S.optional(__S(9346, __c292, 2)),
-          dataSource: __S(9347, __c292, 3),
+          eventDefault: S.optional(__S(9378, __c293, 2)),
+          dataSource: __S(9379, __c293, 3),
           lastSeen: S.optional(S.Number),
           archived: S.optional(S.Boolean),
           archivedAt: S.optional(S.Number),
           selector: S.optional(S.String),
-          urls: S.optional(__S(9312, __c291, 0)),
+          urls: S.optional(__S(9344, __c292, 0)),
           windowStartOffset: S.optional(S.Number),
           windowEndOffset: S.optional(S.Number),
           winsorLowerPercentile: S.optional(S.Number),
@@ -20669,37 +20731,37 @@ function __c280(j: number): any {
           traceQuery: S.optional(S.String),
           traceValueLocation: S.optional(S.String),
           unitAggregationField: S.optional(S.String),
-          denominator: S.optional(__S(9348, __c292, 4)),
+          denominator: S.optional(__S(9380, __c293, 4)),
         }),
       ).annotate({ identifier: "MetricListingRep" });
   }
 }
-function __c281(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
           name: S.String,
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
         }),
       ).annotate({ identifier: "MaintainerTeam" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           metricKey: S.optional(S.String),
-          _metric: S.optional(__S(8960, __c280, 0)),
-          environments: S.optional(__S(9248, __c289, 0)),
-          _environmentSettings: S.optional(__S(9379, __c293, 3)),
+          _metric: S.optional(__S(8992, __c281, 0)),
+          environments: S.optional(__S(9280, __c290, 0)),
+          _environmentSettings: S.optional(__S(9411, __c294, 3)),
         }),
       ).annotate({ identifier: "LegacyExperimentRep" });
     case 2:
-      return S.Array(__S(8993, __c281, 1));
+      return S.Array(__S(9025, __c282, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           baselineIdx: S.Number,
-          items: __S(8994, __c281, 2),
+          items: __S(9026, __c282, 2),
         }),
       ).annotate({ identifier: "ExperimentInfoRep" });
     case 4:
@@ -20720,13 +20782,13 @@ function __c281(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          values: __S(9248, __c289, 0),
+          values: __S(9280, __c290, 0),
           variation: S.Number,
           contextKind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Target" });
     case 7:
-      return S.Array(__S(8998, __c281, 6));
+      return S.Array(__S(9030, __c282, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -20736,7 +20798,7 @@ function __c281(j: number): any {
         }),
       ).annotate({ identifier: "WeightedVariation" });
     case 9:
-      return S.Array(__S(9000, __c281, 8));
+      return S.Array(__S(9032, __c282, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -20747,8 +20809,8 @@ function __c281(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          variations: __S(9001, __c281, 9),
-          experimentAllocation: S.optional(__S(9002, __c281, 10)),
+          variations: __S(9033, __c282, 9),
+          experimentAllocation: S.optional(__S(9034, __c282, 10)),
           seed: S.optional(S.Number),
           bucketBy: S.optional(S.String),
           contextKind: S.optional(S.String),
@@ -20760,20 +20822,20 @@ function __c281(j: number): any {
           _id: S.optional(S.String),
           disabled: S.optional(S.Boolean),
           variation: S.optional(S.Number),
-          rollout: S.optional(__S(9003, __c281, 11)),
-          clauses: __S(9441, __c295, 1),
+          rollout: S.optional(__S(9035, __c282, 11)),
+          clauses: __S(9473, __c296, 1),
           trackEvents: S.Boolean,
           description: S.optional(S.String),
           ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "Rule" });
     case 13:
-      return S.Array(__S(9004, __c281, 12));
+      return S.Array(__S(9036, __c282, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           variation: S.optional(S.Number),
-          rollout: S.optional(__S(9003, __c281, 11)),
+          rollout: S.optional(__S(9035, __c282, 11)),
         }),
       ).annotate({ identifier: "VariationOrRolloutRep" });
     case 15:
@@ -20784,7 +20846,7 @@ function __c281(j: number): any {
         }),
       ).annotate({ identifier: "Prerequisite" });
     case 16:
-      return S.Array(__S(9007, __c281, 15));
+      return S.Array(__S(9039, __c282, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -20799,18 +20861,18 @@ function __c281(j: number): any {
         }),
       ).annotate({ identifier: "VariationSummary" });
     case 18:
-      return S.Record(S.String, __S(9009, __c281, 17));
+      return S.Record(S.String, __S(9041, __c282, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          variations: __S(9010, __c281, 18),
+          variations: __S(9042, __c282, 18),
           prerequisites: S.Number,
         }),
       ).annotate({ identifier: "FlagSummary" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          contextKinds: S.optional(__S(9248, __c289, 0)),
+          contextKinds: S.optional(__S(9280, __c290, 0)),
         }),
       ).annotate({ identifier: "FlagConfigEvaluation" });
     case 21:
@@ -20828,25 +20890,25 @@ function __c281(j: number): any {
           sel: S.String,
           lastModified: S.Number,
           version: S.Number,
-          targets: S.optional(__S(8999, __c281, 7)),
-          contextTargets: S.optional(__S(8999, __c281, 7)),
-          rules: S.optional(__S(9005, __c281, 13)),
-          fallthrough: S.optional(__S(9006, __c281, 14)),
+          targets: S.optional(__S(9031, __c282, 7)),
+          contextTargets: S.optional(__S(9031, __c282, 7)),
+          rules: S.optional(__S(9037, __c282, 13)),
+          fallthrough: S.optional(__S(9038, __c282, 14)),
           offVariation: S.optional(S.Number),
-          prerequisites: S.optional(__S(9008, __c281, 16)),
-          _site: __S(9184, __c287, 0),
-          _access: S.optional(__S(9219, __c288, 3)),
+          prerequisites: S.optional(__S(9040, __c282, 16)),
+          _site: __S(9216, __c288, 0),
+          _access: S.optional(__S(9251, __c289, 3)),
           _environmentName: S.String,
           trackEvents: S.Boolean,
           trackEventsFallthrough: S.Boolean,
           _debugEventsUntilDate: S.optional(S.Number),
-          _summary: S.optional(__S(9011, __c281, 19)),
-          evaluation: S.optional(__S(9012, __c281, 20)),
-          migrationSettings: S.optional(__S(9013, __c281, 21)),
+          _summary: S.optional(__S(9043, __c282, 19)),
+          evaluation: S.optional(__S(9044, __c282, 20)),
+          migrationSettings: S.optional(__S(9045, __c282, 21)),
         }),
       ).annotate({ identifier: "FeatureFlagConfig" });
     case 23:
-      return S.Record(S.String, __S(9014, __c281, 22));
+      return S.Record(S.String, __S(9046, __c282, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
@@ -20857,50 +20919,50 @@ function __c281(j: number): any {
           _version: S.Number,
           creationDate: S.Number,
           includeInSnippet: S.optional(S.Boolean),
-          clientSideAvailability: S.optional(__S(9120, __c285, 0)),
-          variations: __S(9473, __c296, 1),
+          clientSideAvailability: S.optional(__S(9152, __c286, 0)),
+          variations: __S(9505, __c297, 1),
           temporary: S.Boolean,
-          tags: __S(9248, __c289, 0),
-          _links: __S(9024, __c282, 0),
+          tags: __S(9280, __c290, 0),
+          _links: __S(9056, __c283, 0),
           maintainerId: S.optional(S.String),
-          _maintainer: S.optional(__S(9152, __c286, 0)),
+          _maintainer: S.optional(__S(9184, __c287, 0)),
           maintainerTeamKey: S.optional(S.String),
-          _maintainerTeam: S.optional(__S(8992, __c281, 0)),
-          goalIds: S.optional(__S(9248, __c289, 0)),
-          experiments: __S(8995, __c281, 3),
-          customProperties: __S(9475, __c296, 3),
+          _maintainerTeam: S.optional(__S(9024, __c282, 0)),
+          goalIds: S.optional(__S(9280, __c290, 0)),
+          experiments: __S(9027, __c282, 3),
+          customProperties: __S(9507, __c297, 3),
           archived: S.Boolean,
           archivedDate: S.optional(S.Number),
           deprecated: S.optional(S.Boolean),
           deprecatedDate: S.optional(S.Number),
-          defaults: S.optional(__S(9408, __c294, 0)),
+          defaults: S.optional(__S(9440, __c295, 0)),
           _purpose: S.optional(S.String),
-          migrationSettings: S.optional(__S(8996, __c281, 4)),
-          stale: S.optional(__S(8997, __c281, 5)),
-          environments: S.optional(__S(9015, __c281, 23)),
+          migrationSettings: S.optional(__S(9028, __c282, 4)),
+          stale: S.optional(__S(9029, __c282, 5)),
+          environments: S.optional(__S(9047, __c282, 23)),
         }),
       ).annotate({ identifier: "FeatureFlag" });
-  }
-}
-function __c282(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, __S(9184, __c287, 0));
   }
 }
 function __c283(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Record(S.String, __S(9216, __c288, 0));
   }
 }
 function __c284(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Array(S.Unknown);
   }
 }
 function __c285(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20911,12 +20973,12 @@ function __c285(j: number): any {
       ).annotate({ identifier: "ClientSideAvailability" });
   }
 }
-function __c286(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           _id: S.String,
           firstName: S.optional(S.String),
           lastName: S.optional(S.String),
@@ -20926,7 +20988,7 @@ function __c286(j: number): any {
       ).annotate({ identifier: "MemberSummary" });
   }
 }
-function __c287(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20937,15 +20999,15 @@ function __c287(j: number): any {
       ).annotate({ identifier: "Link" });
   }
 }
-function __c288(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(9248, __c289, 0)),
-          notResources: S.optional(__S(9248, __c289, 0)),
-          actions: S.optional(__S(9248, __c289, 0)),
-          notActions: S.optional(__S(9248, __c289, 0)),
+          resources: S.optional(__S(9280, __c290, 0)),
+          notResources: S.optional(__S(9280, __c290, 0)),
+          actions: S.optional(__S(9280, __c290, 0)),
+          notActions: S.optional(__S(9280, __c290, 0)),
           effect: S.String,
           role_name: S.optional(S.String),
         }),
@@ -20954,39 +21016,39 @@ function __c288(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.String,
-          reason: __S(9216, __c288, 0),
+          reason: __S(9248, __c289, 0),
         }),
       ).annotate({ identifier: "AccessDenied" });
     case 2:
-      return S.Array(__S(9217, __c288, 1));
+      return S.Array(__S(9249, __c289, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          denied: __S(9218, __c288, 2),
-          allowed: __S(9218, __c288, 2),
+          denied: __S(9250, __c289, 2),
+          allowed: __S(9250, __c289, 2),
         }),
       ).annotate({ identifier: "Access" });
-  }
-}
-function __c289(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c290(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.Array(S.String);
   }
 }
 function __c291(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9280, __c290, 0));
+      return S.Record(S.String, S.Unknown);
   }
 }
 function __c292(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(9312, __c291, 0));
+  }
+}
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21000,7 +21062,7 @@ function __c292(j: number): any {
           type: S.String,
           attribute: S.optional(S.String),
           op: S.String,
-          values: __S(9056, __c283, 0),
+          values: __S(9088, __c284, 0),
           contextKind: S.optional(S.String),
           negate: S.Boolean,
         }),
@@ -21029,8 +21091,8 @@ function __c292(j: number): any {
           unitAggregationType: S.optional(S.String),
           unitAggregationField: S.optional(S.String),
           valueColumn: S.optional(S.String),
-          dataSource: S.optional(__S(9347, __c292, 3)),
-          filters: S.optional(__S(9345, __c292, 1)),
+          dataSource: S.optional(__S(9379, __c293, 3)),
+          filters: S.optional(__S(9377, __c293, 1)),
           windowStartOffset: S.optional(S.Number),
           windowEndOffset: S.optional(S.Number),
           winsorLowerPercentile: S.optional(S.Number),
@@ -21040,7 +21102,7 @@ function __c292(j: number): any {
       ).annotate({ identifier: "MetricDenominatorRep" });
   }
 }
-function __c293(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21050,20 +21112,20 @@ function __c293(j: number): any {
         }),
       ).annotate({ identifier: "ExperimentEnabledPeriodRep" });
     case 1:
-      return S.Array(__S(9376, __c293, 0));
+      return S.Array(__S(9408, __c294, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           startDate: S.optional(S.Number),
           stopDate: S.optional(S.Number),
-          enabledPeriods: S.optional(__S(9377, __c293, 1)),
+          enabledPeriods: S.optional(__S(9409, __c294, 1)),
         }),
       ).annotate({ identifier: "ExperimentEnvironmentSettingRep" });
     case 3:
-      return S.Record(S.String, __S(9378, __c293, 2));
+      return S.Record(S.String, __S(9410, __c294, 2));
   }
 }
-function __c294(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21074,7 +21136,7 @@ function __c294(j: number): any {
       ).annotate({ identifier: "Defaults" });
   }
 }
-function __c295(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21082,16 +21144,16 @@ function __c295(j: number): any {
           _id: S.optional(S.String),
           attribute: S.String,
           op: S.String,
-          values: __S(9056, __c283, 0),
+          values: __S(9088, __c284, 0),
           contextKind: S.optional(S.String),
           negate: S.Boolean,
         }),
       ).annotate({ identifier: "Clause" });
     case 1:
-      return S.Array(__S(9440, __c295, 0));
+      return S.Array(__S(9472, __c296, 0));
   }
 }
-function __c296(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21104,19 +21166,19 @@ function __c296(j: number): any {
         }),
       ).annotate({ identifier: "Variation" });
     case 1:
-      return S.Array(__S(9472, __c296, 0));
+      return S.Array(__S(9504, __c297, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          value: __S(9248, __c289, 0),
+          value: __S(9280, __c290, 0),
         }),
       ).annotate({ identifier: "CustomProperty" });
     case 3:
-      return S.Record(S.String, __S(9474, __c296, 2));
+      return S.Record(S.String, __S(9506, __c297, 2));
   }
 }
-function __c297(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21128,13 +21190,13 @@ function __c297(j: number): any {
       ).annotate({ identifier: "DeleteRepositoryRequest" });
   }
 }
-function __c298(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           projectKey: S.String.pipe(T.Label()),
-          keys: __S(9248, __c289, 0),
+          keys: __S(9280, __c290, 0),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -21145,7 +21207,7 @@ function __c298(j: number): any {
       ).annotate({ identifier: "DeleteRestrictedModelsRequest" });
   }
 }
-function __c299(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21163,7 +21225,7 @@ function __c299(j: number): any {
       ).annotate({ identifier: "DeleteSegmentRequest" });
   }
 }
-function __c300(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21182,7 +21244,7 @@ function __c300(j: number): any {
       ).annotate({ identifier: "DeleteSegmentScheduledChangeRequest" });
   }
 }
-function __c301(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21199,7 +21261,7 @@ function __c301(j: number): any {
       ).annotate({ identifier: "DeleteSubscriptionRequest" });
   }
 }
-function __c302(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21209,7 +21271,7 @@ function __c302(j: number): any {
       ).annotate({ identifier: "DeleteTeamRequest" });
   }
 }
-function __c303(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21219,7 +21281,7 @@ function __c303(j: number): any {
       ).annotate({ identifier: "DeleteTokenRequest" });
   }
 }
-function __c304(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21238,7 +21300,7 @@ function __c304(j: number): any {
       ).annotate({ identifier: "DeleteTriggerWorkflowRequest" });
   }
 }
-function __c305(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21255,7 +21317,7 @@ function __c305(j: number): any {
       ).annotate({ identifier: "DeleteViewRequest" });
   }
 }
-function __c306(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21265,7 +21327,7 @@ function __c306(j: number): any {
       ).annotate({ identifier: "DeleteWebhookRequest" });
   }
 }
-function __c307(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21280,12 +21342,12 @@ function __c307(j: number): any {
       ).annotate({ identifier: "CreateAnnouncementPublicRequest" });
   }
 }
-function __c308(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: __S(9184, __c287, 0),
+          parent: __S(9216, __c288, 0),
         }),
       ).annotate({ identifier: "AnnouncementResponseLinks" });
     case 1:
@@ -21299,13 +21361,13 @@ function __c308(j: number): any {
           endTime: S.optional(S.Number),
           severity: S.String,
           _status: S.String,
-          _access: S.optional(__S(9219, __c288, 3)),
-          _links: __S(9856, __c308, 0),
+          _access: S.optional(__S(9251, __c289, 3)),
+          _links: __S(9888, __c309, 0),
         }),
       ).annotate({ identifier: "AnnouncementResponse" });
   }
 }
-function __c309(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21324,7 +21386,7 @@ function __c309(j: number): any {
       ).annotate({ identifier: "DeleteWorkflowRequest" });
   }
 }
-function __c310(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21334,7 +21396,7 @@ function __c310(j: number): any {
       ).annotate({ identifier: "DeleteWorkflowTemplateRequest" });
   }
 }
-function __c311(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21345,7 +21407,7 @@ function __c311(j: number): any {
           offset: S.optional(S.Number.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          body: __S(9280, __c290, 0).pipe(T.HttpBody()),
+          body: __S(9312, __c291, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -21371,23 +21433,23 @@ function __c311(j: number): any {
           name: S.String,
           key: S.String,
           _value: S.Unknown,
-          reason: S.optional(__S(9953, __c311, 1)),
-          _links: __S(9024, __c282, 0),
+          reason: S.optional(__S(9985, __c312, 1)),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "ContextInstanceEvaluation" });
     case 3:
-      return S.Array(__S(9954, __c311, 2));
+      return S.Array(__S(9986, __c312, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          items: __S(9955, __c311, 3),
+          items: __S(9987, __c312, 3),
           totalCount: S.optional(S.Number),
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "ContextInstanceEvaluations" });
   }
 }
-function __c312(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21405,7 +21467,7 @@ function __c312(j: number): any {
       ).annotate({ identifier: "GetAdaptiveTriggerRequest" });
   }
 }
-function __c313(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21419,7 +21481,7 @@ function __c313(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          instructions: __S(10017, __c313, 1),
+          instructions: __S(10049, __c314, 1),
         }),
       ).annotate({ identifier: "AdaptiveTriggerTask" });
     case 3:
@@ -21430,15 +21492,15 @@ function __c313(j: number): any {
           resourceKind: S.String,
           resourceKey: S.String,
           enabled: S.Boolean,
-          triggerSource: __S(10016, __c313, 0),
-          task: __S(10018, __c313, 2),
+          triggerSource: __S(10048, __c314, 0),
+          task: __S(10050, __c314, 2),
           createdAt: S.Number,
           updatedAt: S.Number,
         }),
       ).annotate({ identifier: "AdaptiveTrigger" });
   }
 }
-function __c314(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21455,7 +21517,7 @@ function __c314(j: number): any {
       ).annotate({ identifier: "GetAgentOptimizationRequest" });
   }
 }
-function __c315(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21465,7 +21527,7 @@ function __c315(j: number): any {
         }),
       ).annotate({ identifier: "AgentOptimizationAcceptanceStatement" });
     case 1:
-      return S.Array(__S(10080, __c315, 0));
+      return S.Array(__S(10112, __c316, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21474,23 +21536,23 @@ function __c315(j: number): any {
         }),
       ).annotate({ identifier: "AgentOptimizationJudge" });
     case 3:
-      return S.Array(__S(10082, __c315, 2));
+      return S.Array(__S(10114, __c316, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          _access: S.optional(__S(9219, __c288, 3)),
+          _access: S.optional(__S(9251, __c289, 3)),
           _links: S.optional(__S(6912, __c216, 0)),
           id: S.String,
           key: S.String,
           aiConfigKey: S.String,
           maxAttempts: S.Number,
-          modelChoices: __S(9248, __c289, 0),
+          modelChoices: __S(9280, __c290, 0),
           judgeModel: S.String,
-          variableChoices: __S(9312, __c291, 0),
-          acceptanceStatements: __S(10081, __c315, 1),
-          judges: __S(10083, __c315, 3),
-          userInputOptions: __S(9248, __c289, 0),
-          groundTruthResponses: __S(9248, __c289, 0),
+          variableChoices: __S(9344, __c292, 0),
+          acceptanceStatements: __S(10113, __c316, 1),
+          judges: __S(10115, __c316, 3),
+          userInputOptions: __S(9280, __c290, 0),
+          groundTruthResponses: __S(9280, __c290, 0),
           metricKey: S.optional(S.String),
           tokenLimit: S.optional(S.Number),
           variationKey: S.optional(S.String),
@@ -21504,7 +21566,7 @@ function __c315(j: number): any {
       ).annotate({ identifier: "AgentOptimization" });
   }
 }
-function __c316(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21521,27 +21583,27 @@ function __c316(j: number): any {
       ).annotate({ identifier: "GetAgentSkillRequest" });
   }
 }
-function __c317(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          _access: S.optional(__S(9219, __c288, 3)),
+          _access: S.optional(__S(9251, __c289, 3)),
           _links: S.optional(__S(6912, __c216, 0)),
           _maintainer: S.optional(S.Unknown),
           name: S.String,
           description: S.optional(S.String),
           markdown: S.String,
-          tags: __S(9248, __c289, 0),
+          tags: __S(9280, __c290, 0),
           version: S.Number,
-          tools: S.optional(__S(10177, __c318, 1)),
+          tools: S.optional(__S(10209, __c319, 1)),
           createdAt: S.Number,
         }),
       ).annotate({ identifier: "AgentSkill" });
   }
 }
-function __c318(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21551,10 +21613,10 @@ function __c318(j: number): any {
         }),
       ).annotate({ identifier: "PinnedSkillToolRef" });
     case 1:
-      return S.Array(__S(10176, __c318, 0));
+      return S.Array(__S(10208, __c319, 0));
   }
 }
-function __c319(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21571,7 +21633,7 @@ function __c319(j: number): any {
       ).annotate({ identifier: "GetAIConfigRequest" });
   }
 }
-function __c320(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21581,11 +21643,11 @@ function __c320(j: number): any {
         }),
       ).annotate({ identifier: "AIConfigDependency" });
     case 1:
-      return S.Array(__S(10240, __c320, 0));
+      return S.Array(__S(10272, __c321, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _access: S.optional(__S(9219, __c288, 3)),
+          _access: S.optional(__S(9251, __c289, 3)),
           _links: S.optional(__S(6912, __c216, 0)),
           _site: S.optional(__S(6880, __c215, 0)),
           description: S.String,
@@ -21593,21 +21655,21 @@ function __c320(j: number): any {
           _maintainer: S.optional(S.Unknown),
           mode: S.optional(S.String),
           name: S.String,
-          tags: __S(9248, __c289, 0),
+          tags: __S(9280, __c290, 0),
           version: S.Number,
-          variations: __S(10304, __c322, 0),
+          variations: __S(10336, __c323, 0),
           createdAt: S.Number,
           updatedAt: S.Number,
           evaluationMetricKey: S.optional(S.String),
-          evaluationMetricKeys: S.optional(__S(9248, __c289, 0)),
+          evaluationMetricKeys: S.optional(__S(9280, __c290, 0)),
           isInverted: S.optional(S.Boolean),
           defaultThreshold: S.optional(S.Number),
-          dependencies: S.optional(__S(10241, __c320, 1)),
+          dependencies: S.optional(__S(10273, __c321, 1)),
         }),
       ).annotate({ identifier: "AIConfig" });
   }
 }
-function __c321(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21625,7 +21687,7 @@ function __c321(j: number): any {
         }),
       ).annotate({ identifier: "Classifier" });
     case 2:
-      return S.Array(__S(10273, __c321, 1));
+      return S.Array(__S(10305, __c322, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -21634,17 +21696,17 @@ function __c321(j: number): any {
         }),
       ).annotate({ identifier: "Message" });
     case 4:
-      return S.Array(__S(10275, __c321, 3));
+      return S.Array(__S(10307, __c322, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
           version: S.Number,
-          customParameters: S.optional(__S(9280, __c290, 0)),
+          customParameters: S.optional(__S(9312, __c291, 0)),
         }),
       ).annotate({ identifier: "VariationTool" });
     case 6:
-      return S.Array(__S(10277, __c321, 5));
+      return S.Array(__S(10309, __c322, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -21653,50 +21715,50 @@ function __c321(j: number): any {
         }),
       ).annotate({ identifier: "JudgeAttachment" });
     case 8:
-      return S.Array(__S(10279, __c321, 7));
+      return S.Array(__S(10311, __c322, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          judges: S.optional(__S(10280, __c321, 8)),
+          judges: S.optional(__S(10312, __c322, 8)),
         }),
       ).annotate({ identifier: "JudgeConfiguration" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(10272, __c321, 0)),
+          _links: S.optional(__S(10304, __c322, 0)),
           color: S.optional(S.String),
-          classifiers: S.optional(__S(10274, __c321, 2)),
+          classifiers: S.optional(__S(10306, __c322, 2)),
           comment: S.optional(S.String),
           description: S.optional(S.String),
           instructions: S.optional(S.String),
           key: S.String,
           _id: S.String,
-          messages: S.optional(__S(10276, __c321, 4)),
+          messages: S.optional(__S(10308, __c322, 4)),
           model: S.Unknown,
           modelConfigKey: S.optional(S.String),
           modelConfigVersion: S.optional(S.Number),
           name: S.String,
-          outputFormat: S.optional(__S(9280, __c290, 0)),
+          outputFormat: S.optional(__S(9312, __c291, 0)),
           createdAt: S.Number,
           version: S.Number,
           state: S.optional(S.String),
           _archivedAt: S.optional(S.Number),
           _publishedAt: S.optional(S.Number),
-          tools: S.optional(__S(10278, __c321, 6)),
-          skills: S.optional(__S(10177, __c318, 1)),
-          judgeConfiguration: S.optional(__S(10281, __c321, 9)),
-          judgingConfigKeys: S.optional(__S(9248, __c289, 0)),
+          tools: S.optional(__S(10310, __c322, 6)),
+          skills: S.optional(__S(10209, __c319, 1)),
+          judgeConfiguration: S.optional(__S(10313, __c322, 9)),
+          judgingConfigKeys: S.optional(__S(9280, __c290, 0)),
         }),
       ).annotate({ identifier: "AIConfigVariation" });
   }
 }
-function __c322(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(10282, __c321, 10));
+      return S.Array(__S(10314, __c322, 10));
   }
 }
-function __c323(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21719,7 +21781,7 @@ function __c323(j: number): any {
       ).annotate({ identifier: "GetAIConfigMetricsRequest" });
   }
 }
-function __c324(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21730,7 +21792,7 @@ function __c324(j: number): any {
         }),
       ).annotate({ identifier: "JudgeScore" });
     case 1:
-      return S.Array(__S(10368, __c324, 0));
+      return S.Array(__S(10400, __c325, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21750,12 +21812,12 @@ function __c324(j: number): any {
           judgeAccuracy: S.optional(S.Number),
           judgeRelevance: S.optional(S.Number),
           judgeToxicity: S.optional(S.Number),
-          judgeScores: S.optional(__S(10369, __c324, 1)),
+          judgeScores: S.optional(__S(10401, __c325, 1)),
         }),
       ).annotate({ identifier: "Metrics" });
   }
 }
-function __c325(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21780,18 +21842,18 @@ function __c325(j: number): any {
       return S.suspend(() =>
         S.Struct({
           variationKey: S.optional(S.String),
-          metrics: S.optional(__S(10370, __c324, 2)),
+          metrics: S.optional(__S(10402, __c325, 2)),
         }),
       ).annotate({ identifier: "MetricByVariation" });
     case 2:
-      return S.Array(__S(10401, __c325, 1));
+      return S.Array(__S(10433, __c326, 1));
     case 3:
-      return S.suspend(() => __S(10402, __c325, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(10434, __c326, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetAIConfigMetricsByVariationResponse",
       });
   }
 }
-function __c326(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21817,7 +21879,7 @@ function __c326(j: number): any {
       ).annotate({ identifier: "QuickStats" });
   }
 }
-function __c327(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21825,15 +21887,15 @@ function __c327(j: number): any {
           resourceId: S.String,
           comment: S.optional(S.String),
           description: S.String,
-          instructions: __S(9312, __c291, 0),
-          notifyMemberIds: S.optional(__S(9248, __c289, 0)),
-          notifyTeamKeys: S.optional(__S(9248, __c289, 0)),
-          integrationConfig: S.optional(__S(9280, __c290, 0)),
+          instructions: __S(9344, __c292, 0),
+          notifyMemberIds: S.optional(__S(9280, __c290, 0)),
+          notifyTeamKeys: S.optional(__S(9280, __c290, 0)),
+          integrationConfig: S.optional(__S(9312, __c291, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/approval-requests", code: 200 })),
       ).annotate({ identifier: "CreateApprovalRequestRequest" });
   }
 }
-function __c328(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21845,28 +21907,28 @@ function __c328(j: number): any {
           requestorId: S.optional(S.String),
           description: S.optional(S.String),
           reviewStatus: S.String,
-          allReviews: __S(10625, __c332, 1),
-          notifyMemberIds: __S(9248, __c289, 0),
-          notifyTeamKeys: S.optional(__S(9248, __c289, 0)),
+          allReviews: __S(10657, __c333, 1),
+          notifyMemberIds: __S(9280, __c290, 0),
+          notifyTeamKeys: S.optional(__S(9280, __c290, 0)),
           appliedDate: S.optional(S.Number),
           appliedByMemberId: S.optional(S.String),
           appliedByServiceTokenId: S.optional(S.String),
           status: S.String,
-          instructions: __S(9312, __c291, 0),
-          conflicts: __S(10627, __c332, 3),
-          _links: __S(9280, __c290, 0),
+          instructions: __S(9344, __c292, 0),
+          conflicts: __S(10659, __c333, 3),
+          _links: __S(9312, __c291, 0),
           executionDate: S.optional(S.Number),
           operatingOnId: S.optional(S.String),
-          integrationMetadata: S.optional(__S(10529, __c329, 1)),
-          source: S.optional(__S(10592, __c331, 0)),
-          customWorkflowMetadata: S.optional(__S(10629, __c332, 5)),
+          integrationMetadata: S.optional(__S(10561, __c330, 1)),
+          source: S.optional(__S(10624, __c332, 0)),
+          customWorkflowMetadata: S.optional(__S(10661, __c333, 5)),
           resourceId: S.optional(S.String),
-          approvalSettings: S.optional(__S(10560, __c330, 0)),
+          approvalSettings: S.optional(__S(10592, __c331, 0)),
         }),
       ).annotate({ identifier: "ApprovalRequestResponse" });
   }
 }
-function __c329(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21879,14 +21941,14 @@ function __c329(j: number): any {
       return S.suspend(() =>
         S.Struct({
           externalId: S.String,
-          externalStatus: __S(10528, __c329, 0),
+          externalStatus: __S(10560, __c330, 0),
           externalUrl: S.String,
           lastChecked: S.Number,
         }),
       ).annotate({ identifier: "IntegrationMetadata" });
   }
 }
-function __c330(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21898,14 +21960,14 @@ function __c330(j: number): any {
           canApplyDeclinedChanges: S.Boolean,
           autoApplyApprovedChanges: S.optional(S.Boolean),
           serviceKind: S.String,
-          serviceConfig: __S(9280, __c290, 0),
-          requiredApprovalTags: __S(9248, __c289, 0),
+          serviceConfig: __S(9312, __c291, 0),
+          requiredApprovalTags: __S(9280, __c290, 0),
           serviceKindConfigurationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApprovalSettings" });
   }
 }
-function __c331(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21916,7 +21978,7 @@ function __c331(j: number): any {
       ).annotate({ identifier: "CopiedFromEnv" });
   }
 }
-function __c332(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21930,16 +21992,16 @@ function __c332(j: number): any {
         }),
       ).annotate({ identifier: "ReviewResponse" });
     case 1:
-      return S.Array(__S(10624, __c332, 0));
+      return S.Array(__S(10656, __c333, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          instruction: S.optional(__S(9280, __c290, 0)),
+          instruction: S.optional(__S(9312, __c291, 0)),
           reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "Conflict2" });
     case 3:
-      return S.Array(__S(10626, __c332, 2));
+      return S.Array(__S(10658, __c333, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -21951,12 +22013,12 @@ function __c332(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          stage: S.optional(__S(10628, __c332, 4)),
+          stage: S.optional(__S(10660, __c333, 4)),
         }),
       ).annotate({ identifier: "CustomWorkflowMeta" });
   }
 }
-function __c333(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21971,32 +22033,32 @@ function __c333(j: number): any {
         ),
       ).annotate({ identifier: "GetAIConfigsRequest" });
     case 1:
-      return S.Array(__S(10242, __c320, 2));
+      return S.Array(__S(10274, __c321, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(10688, __c334, 0)),
-          items: __S(10657, __c333, 1),
+          _links: S.optional(__S(10720, __c335, 0)),
+          items: __S(10689, __c334, 1),
           totalCount: S.Number,
         }),
       ).annotate({ identifier: "AIConfigs" });
   }
 }
-function __c334(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          first: S.optional(__S(9184, __c287, 0)),
-          last: S.optional(__S(9184, __c287, 0)),
-          next: S.optional(__S(9184, __c287, 0)),
-          prev: S.optional(__S(9184, __c287, 0)),
-          self: __S(9184, __c287, 0),
+          first: S.optional(__S(9216, __c288, 0)),
+          last: S.optional(__S(9216, __c288, 0)),
+          next: S.optional(__S(9216, __c288, 0)),
+          prev: S.optional(__S(9216, __c288, 0)),
+          self: __S(9216, __c288, 0),
         }),
       ).annotate({ identifier: "PaginatedLinks" });
   }
 }
-function __c335(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22013,18 +22075,18 @@ function __c335(j: number): any {
       ).annotate({ identifier: "GetAIConfigTargetingRequest" });
   }
 }
-function __c336(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           contextKind: S.String,
-          values: __S(9248, __c289, 0),
+          values: __S(9280, __c290, 0),
           variation: S.Number,
         }),
       ).annotate({ identifier: "AIConfigTargetingEnvironmentTarget" });
     case 1:
-      return S.Array(__S(10752, __c336, 0));
+      return S.Array(__S(10784, __c337, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22044,22 +22106,22 @@ function __c336(j: number): any {
         }),
       ).annotate({ identifier: "AIConfigTargetingEnvironmentFallthroughRolloutVariation" });
     case 4:
-      return S.Array(__S(10755, __c336, 3));
+      return S.Array(__S(10787, __c337, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           bucketBy: S.optional(S.String),
           contextKind: S.String,
-          experimentAllocation: S.optional(__S(10754, __c336, 2)),
+          experimentAllocation: S.optional(__S(10786, __c337, 2)),
           seed: S.optional(S.Number),
-          variations: __S(10756, __c336, 4),
+          variations: __S(10788, __c337, 4),
         }),
       ).annotate({ identifier: "AIConfigTargetingEnvironmentFallthroughRollout" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           variation: S.optional(S.Number),
-          rollout: S.optional(__S(10757, __c336, 5)),
+          rollout: S.optional(__S(10789, __c337, 5)),
         }),
       ).annotate({ identifier: "AIConfigTargetingEnvironmentFallthrough" });
     case 7:
@@ -22070,35 +22132,35 @@ function __c336(j: number): any {
           id: S.String,
           negate: S.Boolean,
           op: S.String,
-          values: __S(9056, __c283, 0),
+          values: __S(9088, __c284, 0),
         }),
       ).annotate({ identifier: "AIConfigTargetingEnvironmentRuleClause" });
     case 8:
-      return S.Array(__S(10759, __c336, 7));
+      return S.Array(__S(10791, __c337, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           _id: S.String,
           disabled: S.optional(S.Boolean),
           description: S.optional(S.String),
-          clauses: __S(10760, __c336, 8),
+          clauses: __S(10792, __c337, 8),
           variation: S.optional(S.Number),
-          rollout: S.optional(__S(10757, __c336, 5)),
+          rollout: S.optional(__S(10789, __c337, 5)),
           trackEvents: S.Boolean,
         }),
       ).annotate({ identifier: "AIConfigTargetingEnvironmentRule" });
     case 10:
-      return S.Array(__S(10761, __c336, 9));
+      return S.Array(__S(10793, __c337, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          contextTargets: __S(10753, __c336, 1),
+          contextTargets: __S(10785, __c337, 1),
           enabled: S.Boolean,
-          fallthrough: __S(10758, __c336, 6),
+          fallthrough: __S(10790, __c337, 6),
           lastModified: S.Number,
           offVariation: S.optional(S.Number),
-          rules: __S(10762, __c336, 10),
-          targets: __S(10753, __c336, 1),
+          rules: __S(10794, __c337, 10),
+          targets: __S(10785, __c337, 1),
           trackEvents: S.Boolean,
           trackEventsFallthrough: S.Boolean,
           _environmentName: S.String,
@@ -22106,7 +22168,7 @@ function __c336(j: number): any {
         }),
       ).annotate({ identifier: "AIConfigTargetingEnvironment" });
     case 12:
-      return S.Record(S.String, __S(10763, __c336, 11));
+      return S.Record(S.String, __S(10795, __c337, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -22124,33 +22186,33 @@ function __c336(j: number): any {
           name: S.String,
           kind: S.String,
           _attachedFlagCount: S.optional(S.Number),
-          _links: __S(9024, __c282, 0),
-          _site: S.optional(__S(9184, __c287, 0)),
-          _access: S.optional(__S(9219, __c288, 3)),
-          tags: __S(9248, __c289, 0),
+          _links: __S(9056, __c283, 0),
+          _site: S.optional(__S(9216, __c288, 0)),
+          _access: S.optional(__S(9251, __c289, 3)),
+          tags: __S(9280, __c290, 0),
           _creationDate: S.Number,
-          lastModified: S.optional(__S(9344, __c292, 0)),
+          lastModified: S.optional(__S(9376, __c293, 0)),
           maintainerId: S.optional(S.String),
-          _maintainer: S.optional(__S(9152, __c286, 0)),
+          _maintainer: S.optional(__S(9184, __c287, 0)),
           description: S.optional(S.String),
           category: S.optional(S.String),
           isNumeric: S.optional(S.Boolean),
           successCriteria: S.optional(S.String),
           unit: S.optional(S.String),
           eventKey: S.optional(S.String),
-          randomizationUnits: S.optional(__S(9248, __c289, 0)),
-          analysisUnits: S.optional(__S(9248, __c289, 0)),
-          filters: S.optional(__S(9345, __c292, 1)),
+          randomizationUnits: S.optional(__S(9280, __c290, 0)),
+          analysisUnits: S.optional(__S(9280, __c290, 0)),
+          filters: S.optional(__S(9377, __c293, 1)),
           unitAggregationType: S.optional(S.String),
           analysisType: S.optional(S.String),
           percentileValue: S.optional(S.Number),
-          eventDefault: S.optional(__S(9346, __c292, 2)),
-          dataSource: __S(9347, __c292, 3),
+          eventDefault: S.optional(__S(9378, __c293, 2)),
+          dataSource: __S(9379, __c293, 3),
           lastSeen: S.optional(S.Number),
           archived: S.optional(S.Boolean),
           archivedAt: S.optional(S.Number),
           selector: S.optional(S.String),
-          urls: S.optional(__S(9312, __c291, 0)),
+          urls: S.optional(__S(9344, __c292, 0)),
           windowStartOffset: S.optional(S.Number),
           windowEndOffset: S.optional(S.Number),
           winsorLowerPercentile: S.optional(S.Number),
@@ -22159,25 +22221,25 @@ function __c336(j: number): any {
           traceQuery: S.optional(S.String),
           traceValueLocation: S.optional(S.String),
           unitAggregationField: S.optional(S.String),
-          denominator: S.optional(__S(9348, __c292, 4)),
+          denominator: S.optional(__S(9380, __c293, 4)),
         }),
       ).annotate({ identifier: "AiConfigsMetricListingRep" });
     case 14:
       return S.suspend(() =>
         S.Struct({
           metricKey: S.optional(S.String),
-          _metric: S.optional(__S(10765, __c336, 13)),
-          environments: S.optional(__S(9248, __c289, 0)),
-          _environmentSettings: S.optional(__S(9379, __c293, 3)),
+          _metric: S.optional(__S(10797, __c337, 13)),
+          environments: S.optional(__S(9280, __c290, 0)),
+          _environmentSettings: S.optional(__S(9411, __c294, 3)),
         }),
       ).annotate({ identifier: "AiConfigsLegacyExperimentRep" });
     case 15:
-      return S.Array(__S(10766, __c336, 14));
+      return S.Array(__S(10798, __c337, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
           baselineIdx: S.Number,
-          items: __S(10767, __c336, 15),
+          items: __S(10799, __c337, 15),
         }),
       ).annotate({ identifier: "AiConfigsExperimentInfoRep" });
     case 17:
@@ -22190,24 +22252,24 @@ function __c336(j: number): any {
         }),
       ).annotate({ identifier: "AIConfigTargetingVariation" });
     case 18:
-      return S.Array(__S(10769, __c336, 17));
+      return S.Array(__S(10801, __c337, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.Number,
-          defaults: S.optional(__S(9408, __c294, 0)),
-          environments: __S(10764, __c336, 12),
-          experiments: __S(10768, __c336, 16),
+          defaults: S.optional(__S(9440, __c295, 0)),
+          environments: __S(10796, __c337, 12),
+          experiments: __S(10800, __c337, 16),
           key: S.String,
           name: S.String,
-          tags: __S(9248, __c289, 0),
-          variations: __S(10770, __c336, 18),
+          tags: __S(9280, __c290, 0),
+          variations: __S(10802, __c337, 18),
           _version: S.Number,
         }),
       ).annotate({ identifier: "AIConfigTargeting" });
   }
 }
-function __c337(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22226,13 +22288,13 @@ function __c337(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(10304, __c322, 0),
+          items: __S(10336, __c323, 0),
           totalCount: S.Number,
         }),
       ).annotate({ identifier: "AIConfigVariationsResponse" });
   }
 }
-function __c338(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22249,27 +22311,27 @@ function __c338(j: number): any {
       ).annotate({ identifier: "GetAIToolRequest" });
   }
 }
-function __c339(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          _access: S.optional(__S(9219, __c288, 3)),
+          _access: S.optional(__S(9251, __c289, 3)),
           _links: S.optional(__S(6912, __c216, 0)),
           _site: S.optional(__S(6880, __c215, 0)),
           _maintainer: S.optional(S.Unknown),
           description: S.optional(S.String),
           schema: S.Unknown,
           customParameters: S.optional(S.Unknown),
-          tags: S.optional(__S(9248, __c289, 0)),
+          tags: S.optional(__S(9280, __c290, 0)),
           version: S.Number,
           createdAt: S.Number,
         }),
       ).annotate({ identifier: "AITool" });
   }
 }
-function __c340(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22295,22 +22357,22 @@ function __c340(j: number): any {
           status: S.optional(S.String),
           createdAt: S.optional(S.Number),
           updatedAt: S.optional(S.Number),
-          experiments: S.optional(__S(10913, __c341, 1)),
+          experiments: S.optional(__S(10945, __c342, 1)),
         }),
       ).annotate({ identifier: "SimpleHoldoutRep" });
     case 2:
-      return S.Array(__S(10881, __c340, 1));
+      return S.Array(__S(10913, __c341, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(10882, __c340, 2)),
-          _links: S.optional(__S(9024, __c282, 0)),
+          items: S.optional(__S(10914, __c341, 2)),
+          _links: S.optional(__S(9056, __c283, 0)),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "HoldoutsCollectionRep" });
   }
 }
-function __c341(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22321,10 +22383,10 @@ function __c341(j: number): any {
         }),
       ).annotate({ identifier: "RelatedExperimentRep" });
     case 1:
-      return S.Array(__S(10912, __c341, 0));
+      return S.Array(__S(10944, __c342, 0));
   }
 }
-function __c342(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22335,13 +22397,13 @@ function __c342(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
-          items: __S(10945, __c342, 1),
+          _links: __S(9056, __c283, 0),
+          items: __S(10977, __c343, 1),
         }),
       ).annotate({ identifier: "Webhooks" });
   }
 }
-function __c343(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22352,17 +22414,17 @@ function __c343(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/announcements", code: 200 })),
       ).annotate({ identifier: "GetAnnouncementsPublicRequest" });
     case 1:
-      return S.Array(__S(9857, __c308, 1));
+      return S.Array(__S(9889, __c309, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(10977, __c343, 1),
-          _links: __S(10688, __c334, 0),
+          items: __S(11009, __c344, 1),
+          _links: __S(10720, __c335, 0),
         }),
       ).annotate({ identifier: "GetAnnouncementsPublic200Response" });
   }
 }
-function __c344(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22381,7 +22443,7 @@ function __c344(j: number): any {
       ).annotate({ identifier: "GetApprovalForFlagRequest" });
   }
 }
-function __c345(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22393,26 +22455,26 @@ function __c345(j: number): any {
           requestorId: S.optional(S.String),
           description: S.optional(S.String),
           reviewStatus: S.String,
-          allReviews: __S(10625, __c332, 1),
-          notifyMemberIds: __S(9248, __c289, 0),
-          notifyTeamKeys: S.optional(__S(9248, __c289, 0)),
+          allReviews: __S(10657, __c333, 1),
+          notifyMemberIds: __S(9280, __c290, 0),
+          notifyTeamKeys: S.optional(__S(9280, __c290, 0)),
           appliedDate: S.optional(S.Number),
           appliedByMemberId: S.optional(S.String),
           appliedByServiceTokenId: S.optional(S.String),
           status: S.String,
-          instructions: __S(9312, __c291, 0),
-          conflicts: __S(10627, __c332, 3),
-          _links: __S(9280, __c290, 0),
+          instructions: __S(9344, __c292, 0),
+          conflicts: __S(10659, __c333, 3),
+          _links: __S(9312, __c291, 0),
           executionDate: S.optional(S.Number),
           operatingOnId: S.optional(S.String),
-          integrationMetadata: S.optional(__S(10529, __c329, 1)),
-          source: S.optional(__S(10592, __c331, 0)),
-          customWorkflowMetadata: S.optional(__S(10629, __c332, 5)),
+          integrationMetadata: S.optional(__S(10561, __c330, 1)),
+          source: S.optional(__S(10624, __c332, 0)),
+          customWorkflowMetadata: S.optional(__S(10661, __c333, 5)),
         }),
       ).annotate({ identifier: "FlagConfigApprovalRequestResponse" });
   }
 }
-function __c346(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22423,7 +22485,7 @@ function __c346(j: number): any {
       ).annotate({ identifier: "GetApprovalRequestRequest" });
   }
 }
-function __c347(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22442,17 +22504,17 @@ function __c347(j: number): any {
           _version: S.Number,
           creationDate: S.Number,
           includeInSnippet: S.optional(S.Boolean),
-          clientSideAvailability: S.optional(__S(9120, __c285, 0)),
-          variations: __S(9473, __c296, 1),
+          clientSideAvailability: S.optional(__S(9152, __c286, 0)),
+          variations: __S(9505, __c297, 1),
           temporary: S.Boolean,
-          tags: __S(9248, __c289, 0),
-          _links: __S(9024, __c282, 0),
+          tags: __S(9280, __c290, 0),
+          _links: __S(9056, __c283, 0),
           maintainerId: S.optional(S.String),
-          _maintainer: S.optional(__S(9152, __c286, 0)),
-          customProperties: __S(9475, __c296, 3),
+          _maintainer: S.optional(__S(9184, __c287, 0)),
+          customProperties: __S(9507, __c297, 3),
           archived: S.Boolean,
           archivedDate: S.optional(S.Number),
-          defaults: S.optional(__S(9408, __c294, 0)),
+          defaults: S.optional(__S(9440, __c295, 0)),
         }),
       ).annotate({ identifier: "ExpandedFlagRep" });
     case 2:
@@ -22460,17 +22522,17 @@ function __c347(j: number): any {
         S.Struct({
           key: S.String,
           name: S.String,
-          _access: S.optional(__S(9219, __c288, 3)),
+          _access: S.optional(__S(9251, __c289, 3)),
         }),
       ).annotate({ identifier: "ExpandedExperimentRep" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
-          aiConfig: S.optional(__S(11104, __c347, 0)),
-          experiment: S.optional(__S(11106, __c347, 2)),
-          flag: S.optional(__S(11105, __c347, 1)),
-          segment: S.optional(__S(11205, __c350, 5)),
+          aiConfig: S.optional(__S(11136, __c348, 0)),
+          experiment: S.optional(__S(11138, __c348, 2)),
+          flag: S.optional(__S(11137, __c348, 1)),
+          segment: S.optional(__S(11237, __c351, 5)),
         }),
       ).annotate({ identifier: "ExpandedResourceRep" });
     case 4:
@@ -22483,44 +22545,29 @@ function __c347(j: number): any {
           requestorId: S.optional(S.String),
           description: S.optional(S.String),
           reviewStatus: S.String,
-          allReviews: __S(10625, __c332, 1),
-          notifyMemberIds: __S(9248, __c289, 0),
-          notifyTeamKeys: S.optional(__S(9248, __c289, 0)),
+          allReviews: __S(10657, __c333, 1),
+          notifyMemberIds: __S(9280, __c290, 0),
+          notifyTeamKeys: S.optional(__S(9280, __c290, 0)),
           appliedDate: S.optional(S.Number),
           appliedByMemberId: S.optional(S.String),
           appliedByServiceTokenId: S.optional(S.String),
           status: S.String,
-          instructions: __S(9312, __c291, 0),
-          conflicts: __S(10627, __c332, 3),
-          _links: __S(9280, __c290, 0),
+          instructions: __S(9344, __c292, 0),
+          conflicts: __S(10659, __c333, 3),
+          _links: __S(9312, __c291, 0),
           executionDate: S.optional(S.Number),
           operatingOnId: S.optional(S.String),
-          integrationMetadata: S.optional(__S(10529, __c329, 1)),
-          source: S.optional(__S(10592, __c331, 0)),
-          customWorkflowMetadata: S.optional(__S(10629, __c332, 5)),
+          integrationMetadata: S.optional(__S(10561, __c330, 1)),
+          source: S.optional(__S(10624, __c332, 0)),
+          customWorkflowMetadata: S.optional(__S(10661, __c333, 5)),
           resourceId: S.optional(S.String),
-          approvalSettings: S.optional(__S(10560, __c330, 0)),
-          project: S.optional(__S(11168, __c349, 0)),
+          approvalSettings: S.optional(__S(10592, __c331, 0)),
+          project: S.optional(__S(11200, __c350, 0)),
           environments: S.optional(__S(3680, __c115, 0)),
-          flag: S.optional(__S(11105, __c347, 1)),
-          resource: S.optional(__S(11107, __c347, 3)),
+          flag: S.optional(__S(11137, __c348, 1)),
+          resource: S.optional(__S(11139, __c348, 3)),
         }),
       ).annotate({ identifier: "ExpandableApprovalRequestResponse" });
-  }
-}
-function __c348(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          key: S.String,
-          _links: S.optional(__S(9024, __c282, 0)),
-          _site: S.optional(__S(9184, __c287, 0)),
-        }),
-      ).annotate({ identifier: "FlagListingRep" });
-    case 1:
-      return S.Array(__S(11136, __c348, 0));
   }
 }
 function __c349(j: number): any {
@@ -22528,18 +22575,14 @@ function __c349(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
-          _id: S.String,
-          key: S.String,
-          includeInSnippetByDefault: S.Boolean,
-          defaultClientSideAvailability: S.optional(__S(9120, __c285, 0)),
           name: S.String,
-          _access: S.optional(__S(9219, __c288, 3)),
-          tags: __S(9248, __c289, 0),
-          defaultReleasePipelineKey: S.optional(S.String),
-          environments: S.optional(__S(11232, __c351, 0)),
+          key: S.String,
+          _links: S.optional(__S(9056, __c283, 0)),
+          _site: S.optional(__S(9216, __c288, 0)),
         }),
-      ).annotate({ identifier: "Project" });
+      ).annotate({ identifier: "FlagListingRep" });
+    case 1:
+      return S.Array(__S(11168, __c349, 0));
   }
 }
 function __c350(j: number): any {
@@ -22547,17 +22590,36 @@ function __c350(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(9248, __c289, 0)),
+          _links: __S(9056, __c283, 0),
+          _id: S.String,
+          key: S.String,
+          includeInSnippetByDefault: S.Boolean,
+          defaultClientSideAvailability: S.optional(__S(9152, __c286, 0)),
+          name: S.String,
+          _access: S.optional(__S(9251, __c289, 3)),
+          tags: __S(9280, __c290, 0),
+          defaultReleasePipelineKey: S.optional(S.String),
+          environments: S.optional(__S(11264, __c352, 0)),
+        }),
+      ).annotate({ identifier: "Project" });
+  }
+}
+function __c351(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(9280, __c290, 0)),
           contextKind: S.optional(S.String),
         }),
       ).annotate({ identifier: "SegmentTarget" });
     case 1:
-      return S.Array(__S(11200, __c350, 0));
+      return S.Array(__S(11232, __c351, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           _id: S.optional(S.String),
-          clauses: __S(9441, __c295, 1),
+          clauses: __S(9473, __c296, 1),
           weight: S.optional(S.Number),
           rolloutContextKind: S.optional(S.String),
           bucketBy: S.optional(S.String),
@@ -22565,7 +22627,7 @@ function __c350(j: number): any {
         }),
       ).annotate({ identifier: "UserSegmentRule" });
     case 3:
-      return S.Array(__S(11202, __c350, 2));
+      return S.Array(__S(11234, __c351, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -22583,24 +22645,24 @@ function __c350(j: number): any {
         S.Struct({
           name: S.String,
           description: S.optional(S.String),
-          tags: __S(9248, __c289, 0),
+          tags: __S(9280, __c290, 0),
           creationDate: S.Number,
           lastModifiedDate: S.Number,
           key: S.String,
-          included: S.optional(__S(9248, __c289, 0)),
-          excluded: S.optional(__S(9248, __c289, 0)),
-          includedContexts: S.optional(__S(11201, __c350, 1)),
-          excludedContexts: S.optional(__S(11201, __c350, 1)),
-          _links: __S(9024, __c282, 0),
-          rules: __S(11203, __c350, 3),
+          included: S.optional(__S(9280, __c290, 0)),
+          excluded: S.optional(__S(9280, __c290, 0)),
+          includedContexts: S.optional(__S(11233, __c351, 1)),
+          excludedContexts: S.optional(__S(11233, __c351, 1)),
+          _links: __S(9056, __c283, 0),
+          rules: __S(11235, __c351, 3),
           version: S.Number,
           deleted: S.Boolean,
-          _access: S.optional(__S(9219, __c288, 3)),
-          _flags: S.optional(__S(11137, __c348, 1)),
+          _access: S.optional(__S(9251, __c289, 3)),
+          _flags: S.optional(__S(11169, __c349, 1)),
           unbounded: S.optional(S.Boolean),
           unboundedContextKind: S.optional(S.String),
           generation: S.Number,
-          _unboundedMetadata: S.optional(__S(11204, __c350, 4)),
+          _unboundedMetadata: S.optional(__S(11236, __c351, 4)),
           _external: S.optional(S.String),
           _externalLink: S.optional(S.String),
           _importInProgress: S.optional(S.Boolean),
@@ -22608,19 +22670,19 @@ function __c350(j: number): any {
       ).annotate({ identifier: "UserSegment" });
   }
 }
-function __c351(j: number): any {
+function __c352(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           totalCount: S.optional(S.Number),
           items: __S(3680, __c115, 0),
         }),
       ).annotate({ identifier: "Environments" });
   }
 }
-function __c352(j: number): any {
+function __c353(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22632,18 +22694,18 @@ function __c352(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/approval-requests", code: 200 })),
       ).annotate({ identifier: "GetApprovalRequestsRequest" });
     case 1:
-      return S.Array(__S(11108, __c347, 4));
+      return S.Array(__S(11140, __c348, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(11265, __c352, 1),
+          items: __S(11297, __c353, 1),
           totalCount: S.Number,
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "ExpandableApprovalRequestsResponse" });
   }
 }
-function __c353(j: number): any {
+function __c354(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22654,7 +22716,7 @@ function __c353(j: number): any {
       ).annotate({ identifier: "CreateApprovalRequestApplyRequest" });
   }
 }
-function __c354(j: number): any {
+function __c355(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22671,17 +22733,17 @@ function __c354(j: number): any {
         ),
       ).annotate({ identifier: "GetApprovalsForFlagRequest" });
     case 1:
-      return S.Array(__S(11040, __c345, 0));
+      return S.Array(__S(11072, __c346, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(11329, __c354, 1),
-          _links: __S(9024, __c282, 0),
+          items: __S(11361, __c355, 1),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "FlagConfigApprovalRequestsResponse" });
   }
 }
-function __c355(j: number): any {
+function __c356(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22697,18 +22759,18 @@ function __c355(j: number): any {
       ).annotate({ identifier: "GetAuditLogEntriesRequest" });
   }
 }
-function __c356(j: number): any {
+function __c357(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          items: __S(11434, __c357, 10),
-          _links: __S(9024, __c282, 0),
+          items: __S(11466, __c358, 10),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "AuditLogEntryListingRepCollection" });
   }
 }
-function __c357(j: number): any {
+function __c358(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22718,7 +22780,7 @@ function __c357(j: number): any {
         }),
       ).annotate({ identifier: "ResourceAccess" });
     case 1:
-      return S.Array(__S(11424, __c357, 0));
+      return S.Array(__S(11456, __c358, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22728,7 +22790,7 @@ function __c357(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           name: S.optional(S.String),
           avatarUrl: S.optional(S.String),
         }),
@@ -22736,7 +22798,7 @@ function __c357(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           _id: S.optional(S.String),
           email: S.optional(S.String),
           firstName: S.optional(S.String),
@@ -22746,7 +22808,7 @@ function __c357(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           _id: S.optional(S.String),
           name: S.optional(S.String),
           ending: S.optional(S.String),
@@ -22756,7 +22818,7 @@ function __c357(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           _id: S.optional(S.String),
           isScim: S.optional(S.Boolean),
           name: S.optional(S.String),
@@ -22768,15 +22830,15 @@ function __c357(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           name: S.optional(S.String),
-          resources: S.optional(__S(9248, __c289, 0)),
+          resources: S.optional(__S(9280, __c290, 0)),
         }),
       ).annotate({ identifier: "TargetResourceRep" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           name: S.optional(S.String),
           resource: S.optional(S.String),
         }),
@@ -22784,34 +22846,34 @@ function __c357(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           _id: S.String,
           _accountId: S.String,
           date: S.Number,
-          accesses: __S(11425, __c357, 1),
+          accesses: __S(11457, __c358, 1),
           kind: S.String,
           name: S.String,
           description: S.String,
           shortDescription: S.String,
           comment: S.optional(S.String),
-          relatedFlag: S.optional(__S(11426, __c357, 2)),
-          relatedExperiment: S.optional(__S(11426, __c357, 2)),
-          relatedAIConfig: S.optional(__S(11426, __c357, 2)),
-          subject: S.optional(__S(11427, __c357, 3)),
-          member: S.optional(__S(11428, __c357, 4)),
-          token: S.optional(__S(11429, __c357, 5)),
-          app: S.optional(__S(11430, __c357, 6)),
+          relatedFlag: S.optional(__S(11458, __c358, 2)),
+          relatedExperiment: S.optional(__S(11458, __c358, 2)),
+          relatedAIConfig: S.optional(__S(11458, __c358, 2)),
+          subject: S.optional(__S(11459, __c358, 3)),
+          member: S.optional(__S(11460, __c358, 4)),
+          token: S.optional(__S(11461, __c358, 5)),
+          app: S.optional(__S(11462, __c358, 6)),
           titleVerb: S.optional(S.String),
           title: S.optional(S.String),
-          target: S.optional(__S(11431, __c357, 7)),
-          parent: S.optional(__S(11432, __c357, 8)),
+          target: S.optional(__S(11463, __c358, 7)),
+          parent: S.optional(__S(11464, __c358, 8)),
         }),
       ).annotate({ identifier: "AuditLogEntryListingRep" });
     case 10:
-      return S.Array(__S(11433, __c357, 9));
+      return S.Array(__S(11465, __c358, 9));
   }
 }
-function __c358(j: number): any {
+function __c359(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22822,38 +22884,38 @@ function __c358(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           _id: S.String,
           _accountId: S.String,
           date: S.Number,
-          accesses: __S(11425, __c357, 1),
+          accesses: __S(11457, __c358, 1),
           kind: S.String,
           name: S.String,
           description: S.String,
           shortDescription: S.String,
           comment: S.optional(S.String),
-          relatedFlag: S.optional(__S(11426, __c357, 2)),
-          relatedExperiment: S.optional(__S(11426, __c357, 2)),
-          relatedAIConfig: S.optional(__S(11426, __c357, 2)),
-          subject: S.optional(__S(11427, __c357, 3)),
-          member: S.optional(__S(11428, __c357, 4)),
-          token: S.optional(__S(11429, __c357, 5)),
-          app: S.optional(__S(11430, __c357, 6)),
+          relatedFlag: S.optional(__S(11458, __c358, 2)),
+          relatedExperiment: S.optional(__S(11458, __c358, 2)),
+          relatedAIConfig: S.optional(__S(11458, __c358, 2)),
+          subject: S.optional(__S(11459, __c358, 3)),
+          member: S.optional(__S(11460, __c358, 4)),
+          token: S.optional(__S(11461, __c358, 5)),
+          app: S.optional(__S(11462, __c358, 6)),
           titleVerb: S.optional(S.String),
           title: S.optional(S.String),
-          target: S.optional(__S(11431, __c357, 7)),
-          parent: S.optional(__S(11432, __c357, 8)),
+          target: S.optional(__S(11463, __c358, 7)),
+          parent: S.optional(__S(11464, __c358, 8)),
           delta: S.optional(S.Unknown),
           triggerBody: S.optional(S.Unknown),
           merge: S.optional(S.Unknown),
           previousVersion: S.optional(S.Unknown),
           currentVersion: S.optional(S.Unknown),
-          subentries: S.optional(__S(11434, __c357, 10)),
+          subentries: S.optional(__S(11466, __c358, 10)),
         }),
       ).annotate({ identifier: "AuditLogEntryRep" });
   }
 }
-function __c359(j: number): any {
+function __c360(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22886,13 +22948,13 @@ function __c359(j: number): any {
           status: S.String,
           sizeBytes: S.Number,
           size: S.String,
-          initiator: __S(11489, __c359, 1),
-          _links: __S(9024, __c282, 0),
+          initiator: __S(11521, __c360, 1),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "Export" });
   }
 }
-function __c360(j: number): any {
+function __c361(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22917,7 +22979,7 @@ function __c360(j: number): any {
         }),
       ).annotate({ identifier: "FileRep" });
     case 2:
-      return S.Array(__S(11521, __c360, 1));
+      return S.Array(__S(11553, __c361, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -22926,13 +22988,13 @@ function __c360(j: number): any {
           creationTime: S.Number,
           mode: S.String,
           status: S.String,
-          files: S.optional(__S(11522, __c360, 2)),
-          _links: __S(9024, __c282, 0),
+          files: S.optional(__S(11554, __c361, 2)),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "Import" });
   }
 }
-function __c361(j: number): any {
+function __c362(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22951,7 +23013,7 @@ function __c361(j: number): any {
       ).annotate({ identifier: "GetBranchRequest" });
   }
 }
-function __c362(j: number): any {
+function __c363(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22960,13 +23022,13 @@ function __c362(j: number): any {
           head: S.String,
           updateSequenceId: S.optional(S.Number),
           syncTime: S.Number,
-          references: S.optional(__S(11619, __c363, 3)),
-          _links: __S(9280, __c290, 0),
+          references: S.optional(__S(11651, __c364, 3)),
+          _links: __S(9312, __c291, 0),
         }),
       ).annotate({ identifier: "BranchRep" });
   }
 }
-function __c363(j: number): any {
+function __c364(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22975,24 +23037,24 @@ function __c363(j: number): any {
           lines: S.optional(S.String),
           projKey: S.optional(S.String),
           flagKey: S.optional(S.String),
-          aliases: S.optional(__S(9248, __c289, 0)),
+          aliases: S.optional(__S(9280, __c290, 0)),
         }),
       ).annotate({ identifier: "HunkRep" });
     case 1:
-      return S.Array(__S(11616, __c363, 0));
+      return S.Array(__S(11648, __c364, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           path: S.String,
           hint: S.optional(S.String),
-          hunks: __S(11617, __c363, 1),
+          hunks: __S(11649, __c364, 1),
         }),
       ).annotate({ identifier: "ReferenceRep" });
     case 3:
-      return S.Array(__S(11618, __c363, 2));
+      return S.Array(__S(11650, __c364, 2));
   }
 }
-function __c364(j: number): any {
+function __c365(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23009,19 +23071,19 @@ function __c364(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _links: __S(9024, __c282, 0),
-          items: __S(11680, __c365, 0),
+          _links: __S(9056, __c283, 0),
+          items: __S(11712, __c366, 0),
         }),
       ).annotate({ identifier: "BranchCollectionRep" });
   }
 }
-function __c365(j: number): any {
+function __c366(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(11584, __c362, 0));
+      return S.Array(__S(11616, __c363, 0));
   }
 }
-function __c366(j: number): any {
+function __c367(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23039,18 +23101,18 @@ function __c366(j: number): any {
           tokenKind: S.optional(S.String),
           clientId: S.optional(S.String),
           clientName: S.optional(S.String),
-          audience: S.optional(__S(9248, __c289, 0)),
+          audience: S.optional(__S(9280, __c290, 0)),
           expiresAt: S.optional(S.Number),
           tokenName: S.optional(S.String),
           tokenId: S.optional(S.String),
           memberId: S.optional(S.String),
           serviceToken: S.optional(S.Boolean),
-          scopes: S.optional(__S(9248, __c289, 0)),
+          scopes: S.optional(__S(9280, __c290, 0)),
         }),
       ).annotate({ identifier: "CallerIdentityRep" });
   }
 }
-function __c367(j: number): any {
+function __c368(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23076,25 +23138,25 @@ function __c367(j: number): any {
         }),
       ).annotate({ identifier: "ContextAttributeName" });
     case 2:
-      return S.Array(__S(11745, __c367, 1));
+      return S.Array(__S(11777, __c368, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
-          names: __S(11746, __c367, 2),
+          names: __S(11778, __c368, 2),
         }),
       ).annotate({ identifier: "ContextAttributeNames" });
     case 4:
-      return S.Array(__S(11747, __c367, 3));
+      return S.Array(__S(11779, __c368, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          items: __S(11748, __c367, 4),
+          items: __S(11780, __c368, 4),
         }),
       ).annotate({ identifier: "ContextAttributeNamesCollection" });
   }
 }
-function __c368(j: number): any {
+function __c369(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23120,25 +23182,25 @@ function __c368(j: number): any {
         }),
       ).annotate({ identifier: "ContextAttributeValue" });
     case 2:
-      return S.Array(__S(11777, __c368, 1));
+      return S.Array(__S(11809, __c369, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
-          values: __S(11778, __c368, 2),
+          values: __S(11810, __c369, 2),
         }),
       ).annotate({ identifier: "ContextAttributeValues" });
     case 4:
-      return S.Array(__S(11779, __c368, 3));
+      return S.Array(__S(11811, __c369, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          items: __S(11780, __c368, 4),
+          items: __S(11812, __c369, 4),
         }),
       ).annotate({ identifier: "ContextAttributeValuesCollection" });
   }
 }
-function __c369(j: number): any {
+function __c370(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23152,14 +23214,14 @@ function __c369(j: number): any {
       ).annotate({ identifier: "CreateApprovalRequestReviewRequest" });
   }
 }
-function __c370(j: number): any {
+function __c371(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           projectKey: S.String.pipe(T.Label()),
           environmentKey: S.String.pipe(T.Label()),
-          body: __S(9280, __c290, 0).pipe(T.HttpBody()),
+          body: __S(9312, __c291, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -23179,21 +23241,21 @@ function __c370(j: number): any {
           isMember: S.Boolean,
           isIndividuallyTargeted: S.Boolean,
           isRuleTargeted: S.Boolean,
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "ContextInstanceSegmentMembership" });
     case 2:
-      return S.Array(__S(11841, __c370, 1));
+      return S.Array(__S(11873, __c371, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(11842, __c370, 2),
-          _links: __S(9024, __c282, 0),
+          items: __S(11874, __c371, 2),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "ContextInstanceSegmentMemberships" });
   }
 }
-function __c371(j: number): any {
+function __c372(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23212,7 +23274,7 @@ function __c371(j: number): any {
         }),
       ).annotate({ identifier: "ContextKindEnvironmentObservation" });
     case 2:
-      return S.Array(__S(11873, __c371, 1));
+      return S.Array(__S(11905, __c372, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -23223,25 +23285,25 @@ function __c371(j: number): any {
           creationDate: S.Number,
           lastModified: S.Number,
           lastSeen: S.optional(S.Number),
-          environmentObservations: S.optional(__S(11874, __c371, 2)),
+          environmentObservations: S.optional(__S(11906, __c372, 2)),
           createdFrom: S.String,
           hideInTargeting: S.optional(S.Boolean),
           archived: S.optional(S.Boolean),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
         }),
       ).annotate({ identifier: "ContextKindRep" });
     case 4:
-      return S.Array(__S(11875, __c371, 3));
+      return S.Array(__S(11907, __c372, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          items: __S(11876, __c371, 4),
-          _links: __S(9024, __c282, 0),
+          items: __S(11908, __c372, 4),
+          _links: __S(9056, __c283, 0),
         }),
       ).annotate({ identifier: "ContextKindsCollectionRep" });
   }
 }
-function __c372(j: number): any {
+function __c373(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23265,7 +23327,7 @@ function __c372(j: number): any {
       ).annotate({ identifier: "GetContextsRequest" });
   }
 }
-function __c373(j: number): any {
+function __c374(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23273,26 +23335,26 @@ function __c373(j: number): any {
           lastSeen: S.optional(S.String),
           applicationId: S.optional(S.String),
           context: S.Unknown,
-          _links: S.optional(__S(9024, __c282, 0)),
-          _access: S.optional(__S(9219, __c288, 3)),
+          _links: S.optional(__S(9056, __c283, 0)),
+          _access: S.optional(__S(9251, __c289, 3)),
           associatedContexts: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ContextRecord" });
     case 1:
-      return S.Array(__S(11936, __c373, 0));
+      return S.Array(__S(11968, __c374, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           totalCount: S.optional(S.Number),
           _environmentId: S.String,
           continuationToken: S.optional(S.String),
-          items: __S(11937, __c373, 1),
+          items: __S(11969, __c374, 1),
         }),
       ).annotate({ identifier: "Contexts" });
   }
 }
-function __c374(j: number): any {
+function __c375(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23302,7 +23364,7 @@ function __c374(j: number): any {
       ).annotate({ identifier: "GetCustomRoleRequest" });
   }
 }
-function __c375(j: number): any {
+function __c376(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23315,22 +23377,22 @@ function __c375(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _id: S.String,
-          _links: __S(9024, __c282, 0),
-          _access: S.optional(__S(9219, __c288, 3)),
+          _links: __S(9056, __c283, 0),
+          _access: S.optional(__S(9251, __c289, 3)),
           description: S.optional(S.String),
           key: S.String,
           name: S.String,
           policy: __S(4673, __c146, 1),
           basePermissions: S.optional(S.String),
           resourceCategory: S.optional(S.String),
-          assignedTo: S.optional(__S(12000, __c375, 0)),
+          assignedTo: S.optional(__S(12032, __c376, 0)),
           _presetBundleVersion: S.optional(S.Number),
           _presetStatements: S.optional(__S(4673, __c146, 1)),
         }),
       ).annotate({ identifier: "CustomRole" });
   }
 }
-function __c376(j: number): any {
+function __c377(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23340,18 +23402,18 @@ function __c376(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/roles", code: 200 })),
       ).annotate({ identifier: "GetCustomRolesRequest" });
     case 1:
-      return S.Array(__S(12001, __c375, 1));
+      return S.Array(__S(12033, __c376, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(9024, __c282, 0)),
-          items: __S(12033, __c376, 1),
+          _links: S.optional(__S(9056, __c283, 0)),
+          items: __S(12065, __c377, 1),
           totalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CustomRoles" });
   }
 }
-function __c377(j: number): any {
+function __c378(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23370,7 +23432,7 @@ function __c377(j: number): any {
       ).annotate({ identifier: "GetCustomWorkflowRequest" });
   }
 }
-function __c378(j: number): any {
+function __c379(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23380,7 +23442,7 @@ function __c378(j: number): any {
         }),
       ).annotate({ identifier: "ConflictOutput" });
     case 1:
-      return S.Array(__S(12096, __c378, 0));
+      return S.Array(__S(12128, __c379, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23394,7 +23456,7 @@ function __c378(j: number): any {
         S.Struct({
           value: S.optional(S.Unknown),
           booleanVariationValue: S.optional(S.Boolean),
-          ruleClause: S.optional(__S(12098, __c378, 2)),
+          ruleClause: S.optional(__S(12130, __c379, 2)),
         }),
       ).annotate({ identifier: "ParameterDefault" });
     case 4:
@@ -23402,16 +23464,16 @@ function __c378(j: number): any {
         S.Struct({
           _id: S.optional(S.String),
           path: S.optional(S.String),
-          default: S.optional(__S(12099, __c378, 3)),
+          default: S.optional(__S(12131, __c379, 3)),
           valid: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "WorkflowTemplateParameter" });
     case 5:
-      return S.Array(__S(12100, __c378, 4));
+      return S.Array(__S(12132, __c379, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(__S(12101, __c378, 5)),
+          parameters: S.optional(__S(12133, __c379, 5)),
         }),
       ).annotate({ identifier: "WorkflowTemplateMetadata" });
     case 7:
@@ -23419,22 +23481,22 @@ function __c378(j: number): any {
         S.Struct({
           _id: S.String,
           _version: S.Number,
-          _conflicts: __S(12097, __c378, 1),
+          _conflicts: __S(12129, __c379, 1),
           _creationDate: S.Number,
           _maintainerId: S.String,
-          _links: __S(9024, __c282, 0),
+          _links: __S(9056, __c283, 0),
           name: S.String,
           description: S.optional(S.String),
           kind: S.optional(S.String),
           stages: S.optional(__S(7783, __c243, 7)),
           _execution: __S(7776, __c243, 0),
-          meta: S.optional(__S(12102, __c378, 6)),
+          meta: S.optional(__S(12134, __c379, 6)),
           templateKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomWorkflowOutput" });
   }
 }
-function __c379(j: number): any {
+function __c380(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23452,7 +23514,7 @@ function __c379(j: number): any {
       ).annotate({ identifier: "GetDestinationRequest" });
   }
 }
-function __c380(j: number): any {
+function __c381(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23465,7 +23527,7 @@ function __c380(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _id: S.optional(S.String),
-          _links: S.optional(__S(9024, __c282, 0)),
+          _links: S.optional(__S(9056, __c283, 0)),
           name: S.optional(S.String),
           kind: S.optional(S.String),
           version: S.optional(S.Number),
@@ -23473,30 +23535,30 @@ function __c380(j: number): any {
           on: S.optional(S.Boolean),
           createdAt: S.optional(S.Number),
           maintainerId: S.optional(S.String),
-          _access: S.optional(__S(9219, __c288, 3)),
-          completedArtifacts: S.optional(__S(12160, __c380, 0)),
+          _access: S.optional(__S(9251, __c289, 3)),
+          completedArtifacts: S.optional(__S(12192, __c381, 0)),
         }),
       ).annotate({ identifier: "Destination" });
   }
 }
-function __c381(j: number): any {
+function __c382(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/v2/destinations", code: 200 })),
       ).annotate({ identifier: "GetDestinationsRequest" });
     case 1:
-      return S.Array(__S(12161, __c380, 1));
+      return S.Array(__S(12193, __c381, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _links: S.optional(__S(9024, __c282, 0)),
-          items: S.optional(__S(12193, __c381, 1)),
+          _links: S.optional(__S(9056, __c283, 0)),
+          items: S.optional(__S(12225, __c382, 1)),
         }),
       ).annotate({ identifier: "Destinations" });
   }
 }
-function __c382(j: number): any {
+function __c383(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23513,7 +23575,7 @@ function __c382(j: number): any {
       ).annotate({ identifier: "GetEnvironmentRequest" });
   }
 }
-function __c383(j: number): any {
+function __c384(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
