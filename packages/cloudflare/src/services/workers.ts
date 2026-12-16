@@ -1324,6 +1324,41 @@ export interface PutScriptBindingK2 {
   stream: string;
   type: PutScriptBindingK2Type;
 }
+export type PutScriptBindingFederatedCredentialProvider = "aws" | "gcp" | "anthropic" | "openai";
+export type PutScriptBindingFederatedCredentialScopes = Array<string>;
+export type PutScriptBindingFederatedCredentialType = "federated_credential";
+export interface PutScriptBindingFederatedCredential {
+  name: string;
+  /** Provider the binding exchanges the Worker's OIDC token with. Each provider requires its own fields. */
+  provider: PutScriptBindingFederatedCredentialProvider | (string & {});
+  /** `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience. */
+  audience?: string | undefined;
+  /** aws: IAM role to assume, such as `arn:aws:iam::123456789012:role/orders-worker`. */
+  roleArn?: string | undefined;
+  /** aws: AWS region of the STS endpoint the role is assumed in, such as `us-east-1`. */
+  region?: string | undefined;
+  /** gcp: workload identity pool provider that trusts the Worker. */
+  workloadIdentityProvider?: string | undefined;
+  /** gcp: service account to impersonate. */
+  serviceAccount?: string | undefined;
+  /** gcp: OAuth scopes of the access token. */
+  scopes?: PutScriptBindingFederatedCredentialScopes | undefined;
+  /** gcp: Google Workspace user to act as through domain-wide delegation. */
+  subject?: string | undefined;
+  /** gcp: private Cloud Run service URL to call with the service account's ID token. */
+  targetUrl?: string | undefined;
+  /** anthropic: organization the federation rule belongs to. */
+  organizationId?: string | undefined;
+  /** anthropic: federation rule that trusts the Worker. */
+  federationRuleId?: string | undefined;
+  /** anthropic, openai: service account the token is issued for. */
+  serviceAccountId?: string | undefined;
+  /** anthropic: workspace to scope the token to. */
+  workspaceId?: string | undefined;
+  /** openai: identity provider that trusts the Worker. */
+  identityProviderId?: string | undefined;
+  type: PutScriptBindingFederatedCredentialType;
+}
 export type PutScriptBinding =
   | PutScriptBindingAi
   | PutScriptBindingAiSearch
@@ -1363,7 +1398,8 @@ export type PutScriptBinding =
   | PutScriptBindingWorkerLoader
   | PutScriptBindingArtifacts
   | PutScriptBindingStream
-  | PutScriptBindingK2;
+  | PutScriptBindingK2
+  | PutScriptBindingFederatedCredential;
 export type PutScriptMetadataBindingsList = Array<PutScriptBinding>;
 export type ContainerImageMap = { [key: string]: string | undefined };
 export interface PutScriptContainer {
@@ -8722,7 +8758,7 @@ function __c24(j: number): any {
           scriptName: S.String.pipe(T.Label("script_name")),
           bindingsInherit: S.optional(S.String.pipe(T.Query("bindings_inherit"))),
           files: S.optional(S.Unknown.pipe(T.FormDataFile())),
-          metadata: __S(1502, __c46, 30).pipe(
+          metadata: __S(1503, __c46, 31).pipe(
             T.KeyDictionary({
               abrLevel: "abr_level",
               allowedDestinationAddresses: "allowed_destination_addresses",
@@ -9734,6 +9770,27 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "PutScriptBindingVpcNetwork" });
     case 18:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          provider: S.String,
+          audience: S.optional(S.String),
+          roleArn: S.optional(S.String.pipe(T.Body("role_arn"))),
+          region: S.optional(S.String),
+          workloadIdentityProvider: S.optional(S.String.pipe(T.Body("workload_identity_provider"))),
+          serviceAccount: S.optional(S.String.pipe(T.Body("service_account"))),
+          scopes: S.optional(__S(544, __c17, 0)),
+          subject: S.optional(S.String),
+          targetUrl: S.optional(S.String.pipe(T.Body("target_url"))),
+          organizationId: S.optional(S.String.pipe(T.Body("organization_id"))),
+          federationRuleId: S.optional(S.String.pipe(T.Body("federation_rule_id"))),
+          serviceAccountId: S.optional(S.String.pipe(T.Body("service_account_id"))),
+          workspaceId: S.optional(S.String.pipe(T.Body("workspace_id"))),
+          identityProviderId: S.optional(S.String.pipe(T.Body("identity_provider_id"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutScriptBindingFederatedCredential" });
+    case 19:
       return S.Union([
         __S(385, __c12, 1),
         __S(1475, __c46, 3),
@@ -9774,10 +9831,11 @@ function __c46(j: number): any {
         __S(1152, __c36, 0),
         __S(385, __c12, 1),
         __S(1166, __c36, 14),
+        __S(1490, __c46, 18),
       ]);
-    case 19:
-      return S.Array(__S(1490, __c46, 18));
     case 20:
+      return S.Array(__S(1491, __c46, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           deletedClasses: S.optional(__S(544, __c17, 0).pipe(T.Body("deleted_classes"))),
@@ -9789,9 +9847,9 @@ function __c46(j: number): any {
           transferredClasses: S.optional(__S(1249, __c39, 1).pipe(T.Body("transferred_classes"))),
         }),
       ).annotate({ identifier: "PutScriptSingleStepMigration" });
-    case 21:
-      return S.Union([__S(1492, __c46, 20), __S(1252, __c39, 4)]);
     case 22:
+      return S.Union([__S(1493, __c46, 21), __S(1252, __c39, 4)]);
+    case 23:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
@@ -9801,7 +9859,7 @@ function __c46(j: number): any {
           persist: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PutScriptObservabilityLogs" });
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           destinations: S.optional(__S(544, __c17, 0)),
@@ -9811,18 +9869,18 @@ function __c46(j: number): any {
           propagationPolicy: S.optional(S.String.pipe(T.Body("propagation_policy"))),
         }),
       ).annotate({ identifier: "PutScriptObservabilityTraces" });
-    case 24:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          logs: S.optional(S.NullOr(__S(1494, __c46, 22))),
-          traces: S.optional(S.NullOr(__S(1495, __c46, 23))),
+          logs: S.optional(S.NullOr(__S(1495, __c46, 23))),
+          traces: S.optional(S.NullOr(__S(1496, __c46, 24))),
           issues: S.optional(__S(1216, __c38, 0)),
           redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
         }),
       ).annotate({ identifier: "PutScriptMetadataObservability" });
-    case 25:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           service: S.String,
@@ -9830,20 +9888,20 @@ function __c46(j: number): any {
           namespace: S.optional(S.String),
         }),
       ).annotate({ identifier: "PutScriptTailConsumer" });
-    case 26:
-      return S.Array(__S(1497, __c46, 25));
     case 27:
+      return S.Array(__S(1498, __c46, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
           crossVersionCache: S.optional(S.Boolean.pipe(T.Body("cross_version_cache"))),
         }),
       ).annotate({ identifier: "PutScriptMetadataCache" });
-    case 28:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          cache: S.optional(__S(1499, __c46, 27)),
+          cache: S.optional(__S(1500, __c46, 28)),
           storage: S.optional(S.String),
           container: S.optional(S.String),
           state: S.optional(S.String),
@@ -9852,14 +9910,14 @@ function __c46(j: number): any {
           transferFrom: S.optional(S.String.pipe(T.Body("transfer_from"))),
         }),
       ).annotate({ identifier: "PutScriptMetadataExport" });
-    case 29:
-      return S.Record(S.String, __S(1500, __c46, 28));
     case 30:
+      return S.Record(S.String, __S(1501, __c46, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
           annotations: S.optional(__S(1472, __c46, 0)),
           assets: S.optional(__S(1474, __c46, 2)),
-          bindings: S.optional(__S(1491, __c46, 19)),
+          bindings: S.optional(__S(1492, __c46, 20)),
           bodyPart: S.optional(S.String.pipe(T.Body("body_part"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(__S(544, __c17, 0).pipe(T.Body("compatibility_flags"))),
@@ -9869,18 +9927,18 @@ function __c46(j: number): any {
           limits: S.optional(__S(928, __c29, 0)),
           logpush: S.optional(S.Boolean),
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
-          migrations: S.optional(__S(1493, __c46, 21)),
-          observability: S.optional(__S(1496, __c46, 24)),
+          migrations: S.optional(__S(1494, __c46, 22)),
+          observability: S.optional(__S(1497, __c46, 25)),
           placement: S.optional(__S(1092, __c34, 4)),
           tags: S.optional(__S(544, __c17, 0)),
-          tailConsumers: S.optional(S.NullOr(__S(1498, __c46, 26)).pipe(T.Body("tail_consumers"))),
+          tailConsumers: S.optional(S.NullOr(__S(1499, __c46, 27)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
-          cacheOptions: S.optional(__S(1499, __c46, 27).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(__S(1500, __c46, 28).pipe(T.Body("cache_options"))),
           streamingTailConsumers: S.optional(
-            S.NullOr(__S(1498, __c46, 26)).pipe(T.Body("streaming_tail_consumers")),
+            S.NullOr(__S(1499, __c46, 27)).pipe(T.Body("streaming_tail_consumers")),
           ),
           codeUpdateStrategy: S.optional(__S(608, __c19, 0).pipe(T.Body("code_update_strategy"))),
-          exports: S.optional(__S(1501, __c46, 29).pipe(T.KeyDictionary({}))),
+          exports: S.optional(__S(1502, __c46, 30).pipe(T.KeyDictionary({}))),
         }),
       ).annotate({ identifier: "PutScriptMetadata" });
   }
@@ -12657,7 +12715,7 @@ function __c138(j: number): any {
           scriptName: S.String.pipe(T.Label("script_name")),
           bindingsInherit: S.optional(S.String.pipe(T.Query("bindings_inherit"))),
           files: S.optional(S.Unknown.pipe(T.FormDataFile())),
-          metadata: __S(1502, __c46, 30).pipe(
+          metadata: __S(1503, __c46, 31).pipe(
             T.KeyDictionary({
               abrLevel: "abr_level",
               allowedDestinationAddresses: "allowed_destination_addresses",
