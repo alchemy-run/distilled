@@ -403,19 +403,14 @@ export interface OpenApiConvertOptions {
   readonly headerParams?: boolean;
   /**
    * Convert `format: binary` strings to blobs and include binary
-   * responses of any media type. Opt in only when the provider's
-   * generator and protocol support binary inputs and outputs. Default false.
-   */
-  readonly binaryTypes?: boolean;
-  /**
-   * With {@link binaryTypes}: a request body that is only the bytes
+   * responses of any media type. A request body that is only the bytes
    * (`format: binary` under `application/octet-stream`, `image/png`, ...)
    * becomes a `body` blob sent as that media type (`bodyMediaType`; a media
-   * type range is sent as `application/octet-stream`). Default false: such
-   * an operation has no body member. Opt in once the provider's generated
-   * SDK has been checked for the operations it adds a body to.
+   * type range is sent as `application/octet-stream`). Opt in only when the
+   * provider's generator and protocol support binary inputs and outputs.
+   * Default false.
    */
-  readonly binaryRequestBodies?: boolean;
+  readonly binaryTypes?: boolean;
   /**
    * Response statuses to read the operation's output shape from, most
    * preferred first. Default `["200", "201", "204"]`. Extend it for an API
@@ -2268,7 +2263,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         } else if (content["multipart/form-data"]) {
           bodySchema = content["multipart/form-data"].schema;
           contentType = "multipart";
-        } else if (ctx.binaryTypes && options.binaryRequestBodies === true) {
+        } else if (ctx.binaryTypes) {
           // The whole body is the bytes (`application/octet-stream`, `image/png`,
           // ...): the caller passes them as `body` and they are sent as they are.
           for (const [type, media] of Object.entries<any>(content)) {

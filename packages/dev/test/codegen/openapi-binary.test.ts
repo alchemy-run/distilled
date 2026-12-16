@@ -6,7 +6,7 @@ const model = (
   mediaType = "multipart/form-data",
   responseSchema: unknown = { type: "string", format: "binary" },
   components: Record<string, unknown> = {},
-  options: { binaryTypes?: boolean; binaryRequestBodies?: boolean } = { binaryTypes: true },
+  options: { binaryTypes?: boolean } = { binaryTypes: true },
 ) =>
   convertOpenApiToSmithy(
     {
@@ -91,13 +91,7 @@ describe("OpenAPI binary contracts", () => {
 });
 
 describe("a request body that is the bytes", () => {
-  const upload = (
-    mediaType: string,
-    options: { binaryTypes?: boolean; binaryRequestBodies?: boolean } = {
-      binaryTypes: true,
-      binaryRequestBodies: true,
-    },
-  ) =>
+  const upload = (mediaType: string, options: { binaryTypes?: boolean } = { binaryTypes: true }) =>
     model(
       { type: "string", format: "binary" },
       mediaType,
@@ -123,7 +117,7 @@ describe("a request body that is the bytes", () => {
       "application/octet-stream",
       { type: "object", properties: { ok: { type: "boolean" } } },
       {},
-      { binaryTypes: true, binaryRequestBodies: true },
+      { binaryTypes: true },
     );
     expect(requestOf(result).members.body.traits["smithy.api#documentation"]).toBe(
       "The file's bytes.",
@@ -162,7 +156,6 @@ describe("a request body that is the bytes", () => {
         namespace: "com.example.binary",
         serviceName: "Binary",
         binaryTypes: true,
-        binaryRequestBodies: true,
       },
     );
     expect(
@@ -174,14 +167,9 @@ describe("a request body that is the bytes", () => {
     expect(httpOf(upload("*/*")).bodyMediaType).toBe("application/octet-stream");
   });
 
-  test("has no body member without binaryTypes, or without binaryRequestBodies", () => {
-    for (const options of [
-      { binaryTypes: false, binaryRequestBodies: true },
-      { binaryTypes: true },
-    ]) {
-      const result = upload("application/octet-stream", options);
-      expect(requestOf(result)).toBeUndefined();
-      expect(httpOf(result).bodyMediaType).toBeUndefined();
-    }
+  test("has no body member without binaryTypes", () => {
+    const result = upload("application/octet-stream", { binaryTypes: false });
+    expect(requestOf(result)).toBeUndefined();
+    expect(httpOf(result).bodyMediaType).toBeUndefined();
   });
 });
