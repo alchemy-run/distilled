@@ -65,7 +65,7 @@ export interface RunVersionRef {
   version: number;
 }
 export interface RunError {
-  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance) or failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected); null otherwise. */
+  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance), failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected), hit the free plan's per-run cost cap (free_run_cap), or never started because Core's runner admission stayed unavailable (admission_unavailable); null otherwise. */
   code: string | null;
   message: string;
 }
@@ -78,9 +78,9 @@ export interface RunEvent {
 export type RunEventsList = Array<RunEvent>;
 /** level only: the levels, lowest first. */
 export type WorkflowOutputFieldLevelsList = Array<string>;
-/** eval only, and always on it: which readings are good, as a run's signal says it; neutral when the file sets none. */
+/** eval only, and always on it: which readings are good, as a run's signal says it. */
 export type WorkflowOutputFieldPolarity = "higher_is_better" | "lower_is_better" | "neutral";
-/** level: one of levels. text_list: a list of texts, written [text] in the file. */
+/** level: one of levels. text_list: a list of texts. */
 export type WorkflowOutputFieldType =
   | "boolean"
   | "percent"
@@ -95,9 +95,9 @@ export interface WorkflowOutputField {
   levels?: WorkflowOutputFieldLevelsList | null | undefined;
   /** The field's name; eval is the reading a Change shows. */
   name: string;
-  /** eval only, and always on it: which readings are good, as a run's signal says it; neutral when the file sets none. */
+  /** eval only, and always on it: which readings are good, as a run's signal says it. */
   polarity?: WorkflowOutputFieldPolarity | undefined;
-  /** level: one of levels. text_list: a list of texts, written [text] in the file. */
+  /** level: one of levels. text_list: a list of texts. */
   type: WorkflowOutputFieldType;
 }
 /** The fields a workflow agent's run reports besides the signal, its eval, as the run pinned them; absent when there are none. */
@@ -671,7 +671,7 @@ export const cancelRepoRun: API.OperationMethod<
 }));
 
 export type CreateProjectAgentRunError = EntireOpError;
-/** Run an agent Starts one run of the agent on one of a Trail's Changes, in the Change's repository, which the agent must select: it pins the agent's current version (for a preset agent, the preset as it is now), its Environment and the Change's commits into an immutable snapshot, and queues it for the worker. A paused agent still runs when asked to by a caller with canManageAgents. Idempotency-Key is required: an identical repeat returns the first run even after the agent was edited or archived. Project read access admits the caller; anyone else reads the project as not found. A repository's readers act through its own run routes (/repos/{repo_id}/runs). Requires push on the repository (automation principals also project write or manage); without canManageAgents only an enabled agent runs. Served only by the project's primary processing cell. */
+/** Run an agent Starts one run of the agent on one of a Trail's Changes, in the Change's repository, which the agent must select: it pins the agent's current version (for a preset agent, the preset as it is now), its Environment and the Change's commits into an immutable snapshot, and queues it for the worker. A paused agent still runs when asked to by a caller with canManageAgents. A workflow's agent is not found here (404): it starts at POST /repos/{repo_id}/runs. Idempotency-Key is required: an identical repeat returns the first run even after the agent was edited or archived. Project read access admits the caller; anyone else reads the project as not found. A repository's readers act through its own run routes (/repos/{repo_id}/runs). Requires push on the repository (automation principals also project write or manage); without canManageAgents only an enabled agent runs. Served only by the project's primary processing cell. */
 export const createProjectAgentRun: API.OperationMethod<
   CreateProjectAgentRunRequest,
   Run,
@@ -689,7 +689,7 @@ export const createProjectAgentRun: API.OperationMethod<
 }));
 
 export type CreateRepoRunError = EntireOpError;
-/** Run an agent on a repository's Change Starts one run of the agent on a Change in this repository, as POST /{host}/{project}/agents/{id}/runs does. A Change in another repository reads as none (422). Requires pull on the repository, and push to start, retry or cancel; nothing of the project that owns it. billing_subject is returned only to the project's readers, events and diagnostic only with push or canManageAgents, and the agent's configuration only with canManageAgents. A plugin installation token with agents:run and pull, without project write or manage, starts runs of the project's enabled agents in place of push (a write run still needs push), and reads, retries and cancels only the runs its installation started; any other run is 404, and events and diagnostic are always empty and null for it. */
+/** Run an agent on a repository's Change Starts one run of the agent on a Change in this repository, a workflow's agent included, which starts only here; a project's agent starts as POST /{host}/{project}/agents/{id}/runs does. A Change in another repository reads as none (422). A workflow agent's refusal carries its code: workflow_disabled, agent_removed, workflow_invalid (its file has errors) and added_after_push (the Change's head predates it: push or re-run the review) are 409; workflows_updating is 503, retry in a few seconds. Requires pull on the repository, and push to start, retry or cancel; nothing of the project that owns it. billing_subject is returned only to the project's readers, events and diagnostic only with push or canManageAgents, and the agent's configuration only with canManageAgents. A plugin installation token with agents:run and pull, without project write or manage, starts runs of the project's enabled agents in place of push (a write run still needs push), and reads, retries and cancels only the runs its installation started; any other run is 404, and events and diagnostic are always empty and null for it. */
 export const createRepoRun: API.OperationMethod<
   CreateRepoRunRequest,
   Run,
