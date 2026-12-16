@@ -696,6 +696,11 @@ export interface IMerchantStringApiKeysItems {
 export type IMerchantStringApiKeysList = Array<IMerchantStringApiKeysItems>;
 export type KycType = "person" | "business" | "both";
 export type StableCoin = "USDC" | "SBC" | "EUROe" | "FXUSD" | "HSUSD" | "CFUSD" | "YPUSD";
+/** The parent ISV's claim that it controls a settlement wallet it set for its sub-merchant. */
+export interface SettlementWalletIsvAttestation {
+  merchantId: string;
+  attestedAt: string;
+}
 export type DirectVendorSettlement = "brale";
 export type MpcWalletProvider = "metakeep" | "brale" | "turnkey";
 export interface IMerchantStringSettlementAddressesRecipientAddressesItems {
@@ -716,6 +721,7 @@ export interface IMerchantStringSettlementAddresses {
   stellar?: string | undefined;
   monad?: string | undefined;
   tempo?: string | undefined;
+  isvAttestation?: SettlementWalletIsvAttestation | undefined;
   directVendor?: DirectVendorSettlement | undefined;
   mpcWalletProvider?: MpcWalletProvider | undefined;
   recipientAddresses?: IMerchantStringSettlementAddressesRecipientAddressesList | undefined;
@@ -788,6 +794,7 @@ export interface MerchantGoLiveChecklist {
   corporateStructureSubmitted?: boolean | undefined;
   applicationSubmitted?: boolean | undefined;
   applicationSubmittedAt?: string | undefined;
+  applicationReopenedAt?: string | undefined;
   lockIndustry?: boolean | undefined;
 }
 export interface MerchantKybVendorAccount {
