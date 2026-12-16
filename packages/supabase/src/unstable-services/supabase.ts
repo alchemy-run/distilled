@@ -173,6 +173,7 @@ export interface V1AuthorizeUserRequest {
   /** Project ref */
   project_ref?: string | undefined;
   target_flow?: string | undefined;
+  idp_hint?: string | undefined;
   /** Resource indicator for MCP (Model Context Protocol) clients */
   resource?: string | undefined;
 }
@@ -2620,6 +2621,7 @@ function __c42(j: number): any {
           organization_slug: S.optional(S.String.pipe(T.Query())),
           project_ref: S.optional(S.String.pipe(T.Query())),
           target_flow: S.optional(S.String.pipe(T.Query())),
+          idp_hint: S.optional(S.String.pipe(T.Query())),
           resource: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/oauth/authorize", code: 200 })),
       ).annotate({ identifier: "V1AuthorizeUserRequest" });
