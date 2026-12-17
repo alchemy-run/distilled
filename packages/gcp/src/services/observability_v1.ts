@@ -145,70 +145,70 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** Settings for configuring CMEK for a bucket. */
 export interface CmekSettings {
-  /** Output only. The service account used to access the key. */
-  serviceAccountId?: string | undefined;
-  /** Output only. The CryptoKeyVersion resource name for the configured Cloud KMS key. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/keyRings/[KEYRING]/cryptoKeys/[KEY]/cryptoKeyVersions/[VERSION] For example: projects/my-project/locations/us-central1/keyRings/my-ring/cryptoKeys/my-key/cryptoKeyVersions/1 This read-only field is used to convey the specific configured CryptoKeyVersion of the `kms_key` that has been configured. It is populated when the CMEK settings are bound to a single key version. */
-  kmsKeyVersion?: string | undefined;
   /** Optional. The resource name for the configured Cloud KMS key. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/keyRings/[KEYRING]/cryptoKeys/[KEY] For example: projects/my-project/locations/us-central1/keyRings/my-ring/cryptoKeys/my-key */
   kmsKey?: string | undefined;
+  /** Output only. The CryptoKeyVersion resource name for the configured Cloud KMS key. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/keyRings/[KEYRING]/cryptoKeys/[KEY]/cryptoKeyVersions/[VERSION] For example: projects/my-project/locations/us-central1/keyRings/my-ring/cryptoKeys/my-key/cryptoKeyVersions/1 This read-only field is used to convey the specific configured CryptoKeyVersion of the `kms_key` that has been configured. It is populated when the CMEK settings are bound to a single key version. */
+  kmsKeyVersion?: string | undefined;
+  /** Output only. The service account used to access the key. */
+  serviceAccountId?: string | undefined;
 }
 /** Bucket configuration for storing observability data. */
 export interface Bucket {
-  /** Output only. Update timestamp. */
-  updateTime?: string | undefined;
-  /** Optional. Description of the bucket. */
-  description?: string | undefined;
-  /** Identifier. Name of the bucket. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID] */
-  name?: string | undefined;
   /** Optional. Settings for configuring CMEK on a bucket. */
   cmekSettings?: CmekSettings | undefined;
-  /** Output only. Timestamp when the bucket in soft-deleted state is purged. */
-  purgeTime?: string | undefined;
-  /** Optional. User friendly display name. */
-  displayName?: string | undefined;
   /** Output only. Delete timestamp. */
   deleteTime?: string | undefined;
+  /** Optional. User friendly display name. */
+  displayName?: string | undefined;
   /** Output only. Create timestamp. */
   createTime?: string | undefined;
+  /** Output only. Update timestamp. */
+  updateTime?: string | undefined;
+  /** Output only. Timestamp when the bucket in soft-deleted state is purged. */
+  purgeTime?: string | undefined;
+  /** Identifier. Name of the bucket. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID] */
+  name?: string | undefined;
+  /** Optional. Description of the bucket. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsBucketsRequest extends Bucket {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Name of the project and location for the bucket. The format is: projects/[PROJECT_ID]/locations/[LOCATION] */
-  parent: string;
   /** Required. Id of the bucket to create. */
   bucketId?: string | undefined;
+  /** Required. Name of the project and location for the bucket. The format is: projects/[PROJECT_ID]/locations/[LOCATION] */
+  parent: string;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
 /** A link lets a dataset be accessible to BigQuery via usage of linked datasets. */
 export interface Link {
-  /** Optional. A user friendly display name. */
-  displayName?: string | undefined;
   /** Output only. Create timestamp. */
   createTime?: string | undefined;
+  /** Optional. A user friendly display name. */
+  displayName?: string | undefined;
   /** Identifier. Name of the link. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID]/datasets/[DATASET_ID]/links/[LINK_ID] */
   name?: string | undefined;
   /** Optional. Description of the link. */
@@ -224,45 +224,45 @@ export interface CreateProjectsLocationsBucketsDatasetsLinksRequest extends Link
 }
 /** Rendering options for the report. */
 export interface RenderingOptions {
-  /** Optional. Whether widgets within a collapsible group are expanded by default. */
-  collapsibleGroupsExpanded?: boolean | undefined;
   /** Optional. Whether legends are included on widgets. */
   legendsIncluded?: boolean | undefined;
+  /** Optional. Whether widgets within a collapsible group are expanded by default. */
+  collapsibleGroupsExpanded?: boolean | undefined;
 }
 export type StringList = Array<string>;
 export type ReportReportTypeEnum = "REPORT_TYPE_UNSPECIFIED" | "PNG" | "PDF" | "HTML";
 /** A Cloud Observability report configuration. */
 export interface Report {
-  /** Optional. Rendering options for the report. */
-  renderingOptions?: RenderingOptions | undefined;
-  /** Required. The dashboard to render in the report. Note that dashboards are snapshotted on report creation, so changes to the dashboard after report creation will not be reflected in the report. For example: //monitoring.googleapis.com/projects/my-project/dashboards/my-dashboard */
-  dashboard?: string | undefined;
+  /** Output only. When the report was created. */
+  createTime?: string | undefined;
+  /** Optional. The human readable name of the report. The maximum length is 63 characters. */
+  displayName?: string | undefined;
+  /** Output only. When the report was last successfully run. */
+  latestRunTime?: string | undefined;
   /** Output only. When the report was last updated. */
   updateTime?: string | undefined;
-  /** Optional. A description of the report. Useful for documenting how the report is intended to be used. */
-  description?: string | undefined;
-  /** Optional. The list of email addresses to receive the report. */
-  recipientEmails?: StringList | undefined;
-  /** Identifier. The resource name of the report. Format: projects/{project}/locations/{location}/reports/{report} */
-  name?: string | undefined;
   /** Output only. The username of the user who updated the report. This may be an email or a formatted subject and identity pool identifier. The following are examples: alice.smith@example.com alice.smith@example.com (global/workforcePools/example-com-us-employees) my-workload (projects/1234/locations/global/workloadIdentityPools/example-workload-pool) This value may be empty if the updating user was deleted, or if the username is otherwise unavailable. */
   updaterUsername?: string | undefined;
   /** Optional. The time window of the report data, ending at the time the report is generated. If not specified, defaults to the last 7 days. */
   timeWindow?: string | undefined;
   /** Output only. The username of the user who created the report. This may be an email or a formatted subject and identity pool identifier. The following are examples: alice.smith@example.com alice.smith@example.com (global/workforcePools/example-com-us-employees) my-workload (projects/1234/locations/global/workloadIdentityPools/example-workload-pool) This value may be empty if the creating user was deleted, or if the username is otherwise unavailable. */
   creatorUsername?: string | undefined;
-  /** Output only. When the report was last successfully run. */
-  latestRunTime?: string | undefined;
-  /** Output only. When the report was created. */
-  createTime?: string | undefined;
+  /** Identifier. The resource name of the report. Format: projects/{project}/locations/{location}/reports/{report} */
+  name?: string | undefined;
+  /** Optional. Rendering options for the report. */
+  renderingOptions?: RenderingOptions | undefined;
   /** Optional. The associated cloud scheduling job, if this is a scheduled report. For example: cloudscheduler.googleapis.com/projects/my-project/locations/global/jobs/my-job */
   schedulingJob?: string | undefined;
   /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
   etag?: string | undefined;
-  /** Optional. The human readable name of the report. The maximum length is 63 characters. */
-  displayName?: string | undefined;
+  /** Optional. The list of email addresses to receive the report. */
+  recipientEmails?: StringList | undefined;
   /** Optional. The type of the report. */
   reportType?: ReportReportTypeEnum | (string & {}) | undefined;
+  /** Optional. A description of the report. Useful for documenting how the report is intended to be used. */
+  description?: string | undefined;
+  /** Required. The dashboard to render in the report. Note that dashboards are snapshotted on report creation, so changes to the dashboard after report creation will not be reflected in the report. For example: //monitoring.googleapis.com/projects/my-project/dashboards/my-dashboard */
+  dashboard?: string | undefined;
 }
 export interface CreateProjectsLocationsReportsRequest extends Report {
   /** Selector specifying which fields to include in a partial response. */
@@ -274,24 +274,24 @@ export interface CreateProjectsLocationsReportsRequest extends Report {
 }
 /** A trace scope is a collection of resources whose traces are queried together. */
 export interface TraceScope {
-  /** Optional. Describes this trace scope. The maximum length of the description is 8000 characters. */
-  description?: string | undefined;
-  /** Output only. The last update timestamp of the trace scope. */
-  updateTime?: string | undefined;
   /** Required. Names of the projects that are included in this trace scope. * `projects/[PROJECT_ID]` A trace scope can include a maximum of 20 projects. */
   resourceNames?: StringList | undefined;
-  /** Identifier. The resource name of the trace scope. For example: projects/my-project/locations/global/traceScopes/my-trace-scope */
-  name?: string | undefined;
   /** Output only. The creation timestamp of the trace scope. */
   createTime?: string | undefined;
+  /** Output only. The last update timestamp of the trace scope. */
+  updateTime?: string | undefined;
+  /** Identifier. The resource name of the trace scope. For example: projects/my-project/locations/global/traceScopes/my-trace-scope */
+  name?: string | undefined;
+  /** Optional. Describes this trace scope. The maximum length of the description is 8000 characters. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsTraceScopesRequest extends TraceScope {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The full resource name of the location where the trace scope should be created projects/[PROJECT_ID]/locations/[LOCATION_ID] For example: projects/my-project/locations/global */
-  parent: string;
   /** Required. A client-assigned identifier for the trace scope. */
   traceScopeId?: string | undefined;
+  /** Required. The full resource name of the location where the trace scope should be created projects/[PROJECT_ID]/locations/[LOCATION_ID] For example: projects/my-project/locations/global */
+  parent: string;
 }
 export interface DeleteFoldersLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -338,16 +338,16 @@ export interface GetFoldersLocationsRequest {
 export type StringMap = { [key: string]: string | undefined };
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
 }
 export interface GetFoldersLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -387,16 +387,16 @@ export interface GetProjectsLocationsBucketsDatasetsRequest {
 }
 /** A dataset is a collection of data that has a specific configuration. A dataset can be backed by multiple tables. One bucket can have multiple datasets. */
 export interface Dataset {
-  /** Identifier. Name of the dataset. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID]/datasets/[DATASET_ID] */
-  name?: string | undefined;
-  /** Optional. Description of the dataset. */
-  description?: string | undefined;
-  /** Output only. Create timestamp. */
-  createTime?: string | undefined;
   /** Output only. Delete timestamp. */
   deleteTime?: string | undefined;
   /** Optional. User friendly display name. */
   displayName?: string | undefined;
+  /** Output only. Create timestamp. */
+  createTime?: string | undefined;
+  /** Optional. Description of the dataset. */
+  description?: string | undefined;
+  /** Identifier. Name of the dataset. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID]/datasets/[DATASET_ID] */
+  name?: string | undefined;
   /** Output only. Timestamp when the dataset in soft-deleted state is purged. */
   purgeTime?: string | undefined;
 }
@@ -416,14 +416,14 @@ export interface GetProjectsLocationsBucketsDatasetsViewsRequest {
 export interface View {
   /** Optional. Description of the view. */
   description?: string | undefined;
+  /** Output only. Create timestamp. */
+  createTime?: string | undefined;
   /** Output only. Update timestamp. */
   updateTime?: string | undefined;
   /** Identifier. Name of the view. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID]/datasets/[DATASET_ID]/views/[VIEW_ID] */
   name?: string | undefined;
   /** Optional. User friendly display name. */
   displayName?: string | undefined;
-  /** Output only. Create timestamp. */
-  createTime?: string | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -445,14 +445,14 @@ export interface GetProjectsLocationsScopesRequest {
 }
 /** Message describing Scope object */
 export interface Scope {
-  /** Identifier. Name of the resource. The format is: projects/{project}/locations/{location}/scopes/{scope} The `{location}` field must be set to `global`. The `{scope}` field must be set to `_Default`. */
-  name?: string | undefined;
-  /** Output only. Update timestamp. Note: The Update timestamp for the default scope is initially unset. */
-  updateTime?: string | undefined;
   /** Required. The unqualified resource name of the `cloudtrace.googleapis.com/TraceScope`. For example: projects/myproject/locations/global/traceScopes/my-trace-scope */
   traceScope?: string | undefined;
+  /** Identifier. Name of the resource. The format is: projects/{project}/locations/{location}/scopes/{scope} The `{location}` field must be set to `global`. The `{scope}` field must be set to `_Default`. */
+  name?: string | undefined;
   /** Required. The full resource name of the `logging.googleapis.com/LogScope`. For example: //logging.googleapis.com/projects/myproject/locations/global/logScopes/my-log-scope */
   logScope?: string | undefined;
+  /** Output only. Update timestamp. Note: The Update timestamp for the default scope is initially unset. */
+  updateTime?: string | undefined;
 }
 export interface GetProjectsLocationsTraceScopesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -468,14 +468,14 @@ export interface GetSettingsFoldersLocationsRequest {
 }
 /** Describes the settings associated with a project, organization, or folder. */
 export interface Settings {
-  /** Output only. The service account for the given resource container, such as project or folder. This will be used by Cloud Observability to perform actions in the container's project like access KMS keys or create Links. Always the same service account per resource container regardless of region. */
-  serviceAccountId?: string | undefined;
-  /** Optional. The resource name for the configured Cloud KMS key. KMS key name format: "projects/[PROJECT_ID]/locations/[LOCATION]/keyRings/[KEYRING]/cryptoKeys/[KEY]" For example: `"projects/my-project/locations/us-central1/keyRings/my-ring/cryptoKeys/my-key"` */
-  kmsKeyName?: string | undefined;
   /** Optional. The location which should be used when any regional resources are provisioned by Google Cloud. */
   defaultStorageLocation?: string | undefined;
+  /** Optional. The resource name for the configured Cloud KMS key. KMS key name format: "projects/[PROJECT_ID]/locations/[LOCATION]/keyRings/[KEYRING]/cryptoKeys/[KEY]" For example: `"projects/my-project/locations/us-central1/keyRings/my-ring/cryptoKeys/my-key"` */
+  kmsKeyName?: string | undefined;
   /** Identifier. The resource name of the settings. */
   name?: string | undefined;
+  /** Output only. The service account for the given resource container, such as project or folder. This will be used by Cloud Observability to perform actions in the container's project like access KMS keys or create Links. Always the same service account per resource container regardless of region. */
+  serviceAccountId?: string | undefined;
 }
 export interface GetSettingsOrganizationsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -492,62 +492,62 @@ export interface GetSettingsProjectsLocationsRequest {
 export interface ListFoldersLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of locations that matches the specified filter in the request. */
   locations?: LocationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListFoldersLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
 }
 export interface ListOrganizationsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
 }
 export interface ListOrganizationsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -556,38 +556,38 @@ export interface ListOrganizationsLocationsOperationsRequest {
   returnPartialSuccess?: boolean | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
+  /** The standard list filter. */
+  filter?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
 }
 export interface ListProjectsLocationsBucketsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token, received from a previous `ListBuckets` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** Required. The parent, which owns this collection of buckets. The format is: projects/[PROJECT_ID]/locations/[LOCATION] */
-  parent: string;
   /** Optional. The maximum number of buckets to return. If unspecified, then at most 100 buckets are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListBuckets` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** Optional. If true, then the response will include deleted buckets. */
   showDeleted?: boolean | undefined;
+  /** Required. The parent, which owns this collection of buckets. The format is: projects/[PROJECT_ID]/locations/[LOCATION] */
+  parent: string;
 }
 export type BucketList = Array<Bucket>;
 /** Response for listing buckets. */
@@ -600,32 +600,32 @@ export interface ListBucketsResponse {
 export interface ListProjectsLocationsBucketsDatasetsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token, received from a previous `ListDatasets` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
   /** Optional. If true, then the response will include deleted datasets. */
   showDeleted?: boolean | undefined;
-  /** Optional. The maximum number of datasets to return. If unspecified, then at most 100 datasets are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
-  pageSize?: number | undefined;
   /** Required. The parent bucket that owns this collection of datasets. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID] */
   parent: string;
+  /** Optional. A page token, received from a previous `ListDatasets` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of datasets to return. If unspecified, then at most 100 datasets are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type DatasetList = Array<Dataset>;
 /** Response for listing datasets. */
 export interface ListDatasetsResponse {
-  /** The list of datasets. */
-  datasets?: DatasetList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. When this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The list of datasets. */
+  datasets?: DatasetList | undefined;
 }
 export interface ListProjectsLocationsBucketsDatasetsLinksRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. A page token, received from a previous `ListLinks` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** Required. The parent dataset that owns this collection of links. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID]/datasets/[DATASET_ID] */
   parent: string;
   /** Optional. The maximum number of links to return. If unspecified, then at most 100 links are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListLinks` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
 }
 export type LinkList = Array<Link>;
 /** Response for listing links. */
@@ -638,10 +638,10 @@ export interface ListLinksResponse {
 export interface ListProjectsLocationsBucketsDatasetsViewsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Dataset whose views are to be listed. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID]/datasets/[DATASET_ID] */
-  parent: string;
   /** Optional. The maximum number of views to return. If unspecified, then at most 100 views are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
   pageSize?: number | undefined;
+  /** Required. Dataset whose views are to be listed. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID]/datasets/[DATASET_ID] */
+  parent: string;
   /** Optional. A page token, received from a previous `ListViews` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
 }
@@ -658,12 +658,12 @@ export interface ListProjectsLocationsOperationsRequest {
   fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
 }
@@ -680,44 +680,44 @@ export interface ListProjectsLocationsReportsRequest {
 export type ReportList = Array<Report>;
 /** Response for listing Reports. */
 export interface ListReportsResponse {
-  /** The list of reports. */
-  reports?: ReportList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The list of reports. */
+  reports?: ReportList | undefined;
 }
 export interface ListProjectsLocationsTraceScopesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum number of results to return from this request. Non-positive values are ignored. The presence of `next_page_token` in the response indicates that more results might be available. */
-  pageSize?: number | undefined;
-  /** Optional. If present, then retrieve the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of other method parameters should be identical to those in the previous call. */
-  pageToken?: string | undefined;
   /** Required. The full resource name of the location to look for trace scopes: projects/[PROJECT_ID]/locations/[LOCATION_ID] For example: projects/my-project/locations/global */
   parent: string;
+  /** Optional. If present, then retrieve the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of other method parameters should be identical to those in the previous call. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of results to return from this request. Non-positive values are ignored. The presence of `next_page_token` in the response indicates that more results might be available. */
+  pageSize?: number | undefined;
 }
 export type TraceScopeList = Array<TraceScope>;
 /** Response for listing TraceScopes. */
 export interface ListTraceScopesResponse {
-  /** Optional. A list of trace scopes. */
-  traceScopes?: TraceScopeList | undefined;
   /** Optional. If there might be more results than appear in this response, then `next_page_token` is included. To get the next set of results, call the same method again using the value of `next_page_token` as `page_token`. */
   nextPageToken?: string | undefined;
+  /** Optional. A list of trace scopes. */
+  traceScopes?: TraceScopeList | undefined;
 }
 export interface PatchProjectsLocationsBucketsRequest extends Omit<Bucket, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. Name of the bucket. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID] */
-  name: string;
   /** Optional. The list of fields to update. */
   updateMask?: string | undefined;
+  /** Identifier. Name of the bucket. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID] */
+  name: string;
 }
 export interface PatchProjectsLocationsBucketsDatasetsLinksRequest extends Omit<Link, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Identifier. Name of the link. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID]/datasets/[DATASET_ID]/links/[LINK_ID] */
   name: string;
+  /** Optional. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsReportsRequest extends Omit<Report, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -730,10 +730,10 @@ export interface PatchProjectsLocationsReportsRequest extends Omit<Report, "name
 export interface PatchProjectsLocationsScopesRequest extends Omit<Scope, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Field mask is used to specify the fields to be overwritten in the Scope resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field is overwritten when it is in the mask. If the user does not provide a mask, then all fields present in the request are overwritten. */
-  updateMask?: string | undefined;
   /** Identifier. Name of the resource. The format is: projects/{project}/locations/{location}/scopes/{scope} The `{location}` field must be set to `global`. The `{scope}` field must be set to `_Default`. */
   name: string;
+  /** Optional. Field mask is used to specify the fields to be overwritten in the Scope resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field is overwritten when it is in the mask. If the user does not provide a mask, then all fields present in the request are overwritten. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsTraceScopesRequest extends Omit<TraceScope, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -766,18 +766,18 @@ export interface SendProjectsLocationsReportsRequest {
 export interface UpdateSettingsFoldersLocationsRequest extends Omit<Settings, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The field mask specifying which fields of the settings are to be updated. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name of the settings. */
   name: string;
+  /** Optional. The field mask specifying which fields of the settings are to be updated. */
+  updateMask?: string | undefined;
 }
 export interface UpdateSettingsOrganizationsLocationsRequest extends Omit<Settings, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The field mask specifying which fields of the settings are to be updated. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name of the settings. */
   name: string;
+  /** Optional. The field mask specifying which fields of the settings are to be updated. */
+  updateMask?: string | undefined;
 }
 export interface UpdateSettingsProjectsLocationsRequest extends Omit<Settings, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -1865,8 +1865,8 @@ function __c0(j: number): any {
           __S(4, __c1, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             traceScopeId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1883,11 +1883,11 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          updateTime: S.optional(S.String),
           resourceNames: S.optional(__S(256, __c64, 0)),
-          name: S.optional(S.String),
           createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "TraceScope" });
   }
@@ -2018,11 +2018,11 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          labels: S.optional(__S(36, __c9, 0)),
           locationId: S.optional(S.String),
-          name: S.optional(S.String),
           metadata: S.optional(__S(236, __c59, 0)),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          labels: S.optional(__S(36, __c9, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -2134,11 +2134,11 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          createTime: S.optional(S.String),
           deleteTime: S.optional(S.String),
           displayName: S.optional(S.String),
+          createTime: S.optional(S.String),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
           purgeTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Dataset" });
@@ -2184,10 +2184,10 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
+          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
           name: S.optional(S.String),
           displayName: S.optional(S.String),
-          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "View" });
   }
@@ -2248,10 +2248,10 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
           traceScope: S.optional(S.String),
+          name: S.optional(S.String),
           logScope: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Scope" });
   }
@@ -2295,10 +2295,10 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serviceAccountId: S.optional(S.String),
-          kmsKeyName: S.optional(S.String),
           defaultStorageLocation: S.optional(S.String),
+          kmsKeyName: S.optional(S.String),
           name: S.optional(S.String),
+          serviceAccountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Settings" });
   }
@@ -2343,10 +2343,10 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(256, __c64, 0).pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(256, __c64, 0).pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2365,8 +2365,8 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           locations: S.optional(__S(120, __c30, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -2377,11 +2377,11 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2399,9 +2399,9 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(256, __c64, 0)),
           operations: S.optional(__S(128, __c32, 0)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(256, __c64, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -2412,11 +2412,11 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(256, __c64, 0).pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2435,8 +2435,8 @@ function __c34(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2454,11 +2454,11 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(256, __c64, 0).pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
+          extraLocationTypes: S.optional(__S(256, __c64, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2475,10 +2475,10 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2504,10 +2504,10 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2521,8 +2521,8 @@ function __c37(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          datasets: S.optional(__S(149, __c37, 1)),
           nextPageToken: S.optional(S.String),
+          datasets: S.optional(__S(149, __c37, 1)),
         }),
       ).annotate({ identifier: "ListDatasetsResponse" });
   }
@@ -2557,9 +2557,9 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2585,8 +2585,8 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2614,9 +2614,9 @@ function __c42(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2650,8 +2650,8 @@ function __c43(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          reports: S.optional(__S(173, __c43, 1)),
           nextPageToken: S.optional(S.String),
+          reports: S.optional(__S(173, __c43, 1)),
         }),
       ).annotate({ identifier: "ListReportsResponse" });
   }
@@ -2662,9 +2662,9 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2678,8 +2678,8 @@ function __c44(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          traceScopes: S.optional(__S(177, __c44, 1)),
           nextPageToken: S.optional(S.String),
+          traceScopes: S.optional(__S(177, __c44, 1)),
         }),
       ).annotate({ identifier: "ListTraceScopesResponse" });
   }
@@ -2692,8 +2692,8 @@ function __c45(j: number): any {
           __S(233, __c58, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2713,8 +2713,8 @@ function __c46(j: number): any {
           __S(248, __c62, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2755,8 +2755,8 @@ function __c48(j: number): any {
           __S(92, __c23, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2851,8 +2851,8 @@ function __c53(j: number): any {
           __S(104, __c26, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2872,8 +2872,8 @@ function __c54(j: number): any {
           __S(104, __c26, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2932,8 +2932,8 @@ function __c57(j: number): any {
           __S(233, __c58, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             bucketId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2950,22 +2950,22 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serviceAccountId: S.optional(S.String),
-          kmsKeyVersion: S.optional(S.String),
           kmsKey: S.optional(S.String),
+          kmsKeyVersion: S.optional(S.String),
+          serviceAccountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CmekSettings" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
           cmekSettings: S.optional(__S(232, __c58, 0)),
-          purgeTime: S.optional(S.String),
-          displayName: S.optional(S.String),
           deleteTime: S.optional(S.String),
+          displayName: S.optional(S.String),
           createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          purgeTime: S.optional(S.String),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Bucket" });
   }
@@ -2983,19 +2983,19 @@ function __c60(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          details: S.optional(__S(240, __c60, 0)),
           code: S.optional(S.Number),
           message: S.optional(S.String),
-          details: S.optional(__S(240, __c60, 0)),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(236, __c59, 0)),
-          response: S.optional(__S(236, __c59, 0)),
+          name: S.optional(S.String),
           done: S.optional(S.Boolean),
           error: S.optional(__S(241, __c60, 1)),
-          name: S.optional(S.String),
+          metadata: S.optional(__S(236, __c59, 0)),
+          response: S.optional(__S(236, __c59, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -3026,8 +3026,8 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
           createTime: S.optional(S.String),
+          displayName: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
         }),
@@ -3066,28 +3066,28 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          collapsibleGroupsExpanded: S.optional(S.Boolean),
           legendsIncluded: S.optional(S.Boolean),
+          collapsibleGroupsExpanded: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RenderingOptions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          renderingOptions: S.optional(__S(260, __c65, 0)),
-          dashboard: S.optional(S.String),
+          createTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          latestRunTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          description: S.optional(S.String),
-          recipientEmails: S.optional(__S(256, __c64, 0)),
-          name: S.optional(S.String),
           updaterUsername: S.optional(S.String),
           timeWindow: S.optional(S.String),
           creatorUsername: S.optional(S.String),
-          latestRunTime: S.optional(S.String),
-          createTime: S.optional(S.String),
+          name: S.optional(S.String),
+          renderingOptions: S.optional(__S(260, __c65, 0)),
           schedulingJob: S.optional(S.String),
           etag: S.optional(S.String),
-          displayName: S.optional(S.String),
+          recipientEmails: S.optional(__S(256, __c64, 0)),
           reportType: S.optional(S.String),
+          description: S.optional(S.String),
+          dashboard: S.optional(S.String),
         }),
       ).annotate({ identifier: "Report" });
   }

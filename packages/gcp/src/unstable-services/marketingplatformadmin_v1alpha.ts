@@ -125,14 +125,14 @@ export type AdminAccessBindingOrganizationRolesItemEnumList = Array<
 >;
 /** A resource message representing a binding to a set of roles. */
 export interface AdminAccessBinding {
-  /** Resource name of the user group. */
-  userGroup?: string | undefined;
-  /** Identifier. The resource name of this AdminAccessBinding. Format: organizations/{org_id}/adminAccessBindings/{admin_access_binding_id} Example: "organizations/123abc/adminAccessBindings/456def" */
-  name?: string | undefined;
   /** Optional. A list of roles granted to the parent organization. USER_ADMIN_ROLE and BILLING_ADMIN_ROLE will be automatically added if ORG_ADMIN_ROLE is assigned. No roles will be assigned if no roles are specified. */
   organizationRoles?: AdminAccessBindingOrganizationRolesItemEnumList | undefined;
   /** Email address of the user. */
   userEmail?: string | undefined;
+  /** Resource name of the user group. */
+  userGroup?: string | undefined;
+  /** Identifier. The resource name of this AdminAccessBinding. Format: organizations/{org_id}/adminAccessBindings/{admin_access_binding_id} Example: "organizations/123abc/adminAccessBindings/456def" */
+  name?: string | undefined;
 }
 export interface CreateOrganizationsAdminAccessBindingsRequest extends AdminAccessBinding {
   /** Selector specifying which fields to include in a partial response. */
@@ -146,14 +146,14 @@ export type AnalyticsAccountLinkLinkVerificationStateEnum =
   | "LINK_VERIFICATION_STATE_NOT_VERIFIED";
 /** A resource message representing the link between a Google Analytics account and a Google Marketing Platform organization. */
 export interface AnalyticsAccountLink {
-  /** Output only. The human-readable name for the Analytics account. */
-  displayName?: string | undefined;
-  /** Required. Immutable. The resource name of the AnalyticsAdmin API account. The account ID will be used as the ID of this AnalyticsAccountLink resource, which will become the final component of the resource name. Format: analyticsadmin.googleapis.com/accounts/{account_id} */
-  analyticsAccount?: string | undefined;
-  /** Identifier. Resource name of this AnalyticsAccountLink. Note the resource ID is the same as the ID of the Analtyics account. Format: organizations/{org_id}/analyticsAccountLinks/{analytics_account_link_id} Example: "organizations/xyz/analyticsAccountLinks/1234" */
-  name?: string | undefined;
   /** Output only. The verification state of the link between the Analytics account and the parent organization. */
   linkVerificationState?: AnalyticsAccountLinkLinkVerificationStateEnum | (string & {}) | undefined;
+  /** Identifier. Resource name of this AnalyticsAccountLink. Note the resource ID is the same as the ID of the Analtyics account. Format: organizations/{org_id}/analyticsAccountLinks/{analytics_account_link_id} Example: "organizations/xyz/analyticsAccountLinks/1234" */
+  name?: string | undefined;
+  /** Required. Immutable. The resource name of the AnalyticsAdmin API account. The account ID will be used as the ID of this AnalyticsAccountLink resource, which will become the final component of the resource name. Format: analyticsadmin.googleapis.com/accounts/{account_id} */
+  analyticsAccount?: string | undefined;
+  /** Output only. The human-readable name for the Analytics account. */
+  displayName?: string | undefined;
 }
 export interface CreateOrganizationsAnalyticsAccountLinksRequest extends AnalyticsAccountLink {
   /** Selector specifying which fields to include in a partial response. */
@@ -165,10 +165,10 @@ export interface CreateOrganizationsAnalyticsAccountLinksRequest extends Analyti
 export interface UserGroup {
   /** Identifier. Resource name of this UserGroup. Format: organizations/{org_id}/userGroups/{user_group_id} Example: "organizations/123abc/userGroups/456def" */
   name?: string | undefined;
-  /** Optional. The description of the user group. */
-  description?: string | undefined;
   /** Optional. The human-readable name for the user group. */
   displayName?: string | undefined;
+  /** Optional. The description of the user group. */
+  description?: string | undefined;
 }
 export interface CreateOrganizationsUserGroupsRequest extends UserGroup {
   /** Selector specifying which fields to include in a partial response. */
@@ -186,10 +186,10 @@ export interface UserGroupMember {
   name?: string | undefined;
   /** Email address of the user member. */
   userEmail?: string | undefined;
-  /** Optional. The role of the member in the user group. */
-  membershipRole?: UserGroupMemberMembershipRoleEnum | (string & {}) | undefined;
   /** User group resource name of the group member. */
   userGroup?: string | undefined;
+  /** Optional. The role of the member in the user group. */
+  membershipRole?: UserGroupMemberMembershipRoleEnum | (string & {}) | undefined;
 }
 export interface CreateOrganizationsUserGroupsMembersRequest extends UserGroupMember {
   /** Selector specifying which fields to include in a partial response. */
@@ -230,12 +230,12 @@ export interface FindSalesPartnerManagedClientsOrganizationsRequest extends Find
 }
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface Marketingplatformadmin_Date {
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
   day?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
 }
 /** A resource message representing a Google Marketing Platform organization. */
 export interface Organization {
@@ -286,10 +286,10 @@ export interface GetOrganizationsUserGroupsMembersRequest {
 export interface ListOrganizationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token, received from a previous ListOrganizations call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListOrganizations` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of organizations to return in one call. The service may return fewer than this value. If unspecified, at most 50 organizations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous ListOrganizations call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListOrganizations` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type OrganizationList = Array<Organization>;
 /** Response message for ListOrganizations RPC. */
@@ -320,12 +320,12 @@ export interface ListAdminAccessBindingsResponse {
 export interface ListOrganizationsAnalyticsAccountLinksRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. A page token, received from a previous ListAnalyticsAccountLinks call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAnalyticsAccountLinks` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The parent organization, which owns this collection of Analytics account links. Format: organizations/{org_id} */
   parent: string;
   /** Optional. The maximum number of Analytics account links to return in one call. The service may return fewer than this value. If unspecified, at most 50 Analytics account links will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous ListAnalyticsAccountLinks call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAnalyticsAccountLinks` must match the call that provided the page token. */
-  pageToken?: string | undefined;
 }
 export type AnalyticsAccountLinkList = Array<AnalyticsAccountLink>;
 /** Response message for ListAnalyticsAccountLinks RPC. */
@@ -348,10 +348,10 @@ export interface ListOrganizationsUserGroupsRequest {
 export type UserGroupList = Array<UserGroup>;
 /** Response message for ListUserGroups RPC. */
 export interface ListUserGroupsResponse {
-  /** User groups in the organization. */
-  userGroups?: UserGroupList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** User groups in the organization. */
+  userGroups?: UserGroupList | undefined;
 }
 export interface ListOrganizationsUserGroupsMembersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -377,18 +377,18 @@ export interface PatchOrganizationsAdminAccessBindingsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. The resource name of this AdminAccessBinding. Format: organizations/{org_id}/adminAccessBindings/{admin_access_binding_id} Example: "organizations/123abc/adminAccessBindings/456def" */
-  name: string;
   /** Required. The list of fields to update. Field names must be in snake case (for example, "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
   updateMask?: string | undefined;
+  /** Identifier. The resource name of this AdminAccessBinding. Format: organizations/{org_id}/adminAccessBindings/{admin_access_binding_id} Example: "organizations/123abc/adminAccessBindings/456def" */
+  name: string;
 }
 export interface PatchOrganizationsUserGroupsRequest extends Omit<UserGroup, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The list of fields to update. Field names must be in snake case (for example, "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
-  updateMask?: string | undefined;
   /** Identifier. Resource name of this UserGroup. Format: organizations/{org_id}/userGroups/{user_group_id} Example: "organizations/123abc/userGroups/456def" */
   name: string;
+  /** Required. The list of fields to update. Field names must be in snake case (for example, "field_to_update"). Omitted fields will not be updated. To replace the entire entity, use one path with the string "*" to match all fields. */
+  updateMask?: string | undefined;
 }
 export interface PatchOrganizationsUserGroupsMembersRequest extends Omit<UserGroupMember, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -420,40 +420,40 @@ export interface Money {
 }
 /** Contains the bill amount. */
 export interface BillInfo {
-  /** The amount of the monthly base fee. */
-  baseFee?: Money | undefined;
+  /** The amount of the price protection credit, this is only available for eligible customers. */
+  priceProtectionCredit?: Money | undefined;
   /** The total amount of the bill. */
   total?: Money | undefined;
   /** The amount of the event fee. */
   eventFee?: Money | undefined;
-  /** The amount of the price protection credit, this is only available for eligible customers. */
-  priceProtectionCredit?: Money | undefined;
+  /** The amount of the monthly base fee. */
+  baseFee?: Money | undefined;
 }
-export type PropertyUsageServiceLevelEnum =
-  | "ANALYTICS_SERVICE_LEVEL_UNSPECIFIED"
-  | "ANALYTICS_SERVICE_LEVEL_STANDARD"
-  | "ANALYTICS_SERVICE_LEVEL_360";
 export type PropertyUsagePropertyTypeEnum =
   | "ANALYTICS_PROPERTY_TYPE_UNSPECIFIED"
   | "ANALYTICS_PROPERTY_TYPE_ORDINARY"
   | "ANALYTICS_PROPERTY_TYPE_SUBPROPERTY"
   | "ANALYTICS_PROPERTY_TYPE_ROLLUP";
+export type PropertyUsageServiceLevelEnum =
+  | "ANALYTICS_SERVICE_LEVEL_UNSPECIFIED"
+  | "ANALYTICS_SERVICE_LEVEL_STANDARD"
+  | "ANALYTICS_SERVICE_LEVEL_360";
 /** Contains the count of events received by the property, along with metadata that influences the volume of `billable` events. */
 export interface PropertyUsage {
-  /** The display name of the property. */
-  displayName?: string | undefined;
-  /** The service level of the property. */
-  serviceLevel?: PropertyUsageServiceLevelEnum | undefined;
-  /** The name of the Google Analytics Admin API property resource. Format: analyticsadmin.googleapis.com/properties/{property_id} */
-  property?: string | undefined;
-  /** The ID of the property's parent account. */
-  accountId?: string | undefined;
   /** The subtype of the analytics property. This affects the billable event count. */
   propertyType?: PropertyUsagePropertyTypeEnum | undefined;
+  /** The display name of the property. */
+  displayName?: string | undefined;
+  /** The ID of the property's parent account. */
+  accountId?: string | undefined;
+  /** The name of the Google Analytics Admin API property resource. Format: analyticsadmin.googleapis.com/properties/{property_id} */
+  property?: string | undefined;
   /** The number of events for which the property is billed in the requested month. */
   billableEventCount?: string | undefined;
   /** Total event count that the property received during the requested month. */
   totalEventCount?: string | undefined;
+  /** The service level of the property. */
+  serviceLevel?: PropertyUsageServiceLevelEnum | undefined;
 }
 export type PropertyUsageList = Array<PropertyUsage>;
 /** Response message for ReportPropertyUsage RPC. */
@@ -469,10 +469,10 @@ export type SetPropertyServiceLevelRequestServiceLevelEnum =
   | "ANALYTICS_SERVICE_LEVEL_360";
 /** Request message for SetPropertyServiceLevel RPC. */
 export interface SetPropertyServiceLevelRequest {
-  /** Required. The Analytics property to change the ServiceLevel setting. This field is the name of the Google Analytics Admin API property resource. Format: analyticsadmin.googleapis.com/properties/{property_id} */
-  analyticsProperty?: string | undefined;
   /** Required. The service level to set for this property. */
   serviceLevel?: SetPropertyServiceLevelRequestServiceLevelEnum | (string & {}) | undefined;
+  /** Required. The Analytics property to change the ServiceLevel setting. This field is the name of the Google Analytics Admin API property resource. Format: analyticsadmin.googleapis.com/properties/{property_id} */
+  analyticsProperty?: string | undefined;
 }
 export interface SetPropertyServiceLevelOrganizationsAnalyticsAccountLinksRequest extends SetPropertyServiceLevelRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1002,9 +1002,9 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          year: S.optional(S.Number),
-          month: S.optional(S.Number),
           day: S.optional(S.Number),
+          month: S.optional(S.Number),
+          year: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Marketingplatformadmin_Date" });
     case 3:
@@ -1110,8 +1110,8 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1165,9 +1165,9 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1209,8 +1209,8 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          userGroups: S.optional(__S(81, __c10, 1)),
           nextPageToken: S.optional(S.String),
+          userGroups: S.optional(__S(81, __c10, 1)),
         }),
       ).annotate({ identifier: "ListUserGroupsResponse" });
   }
@@ -1251,8 +1251,8 @@ function __c12(j: number): any {
           __S(145, __c18, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1272,8 +1272,8 @@ function __c13(j: number): any {
           __S(176, __c22, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1341,22 +1341,22 @@ function __c15(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          baseFee: S.optional(__S(122, __c15, 2)),
+          priceProtectionCredit: S.optional(__S(122, __c15, 2)),
           total: S.optional(__S(122, __c15, 2)),
           eventFee: S.optional(__S(122, __c15, 2)),
-          priceProtectionCredit: S.optional(__S(122, __c15, 2)),
+          baseFee: S.optional(__S(122, __c15, 2)),
         }),
       ).annotate({ identifier: "BillInfo" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          serviceLevel: S.optional(S.String),
-          property: S.optional(S.String),
-          accountId: S.optional(S.String),
           propertyType: S.optional(S.String),
+          displayName: S.optional(S.String),
+          accountId: S.optional(S.String),
+          property: S.optional(S.String),
           billableEventCount: S.optional(S.String),
           totalEventCount: S.optional(S.String),
+          serviceLevel: S.optional(S.String),
         }),
       ).annotate({ identifier: "PropertyUsage" });
     case 5:
@@ -1375,8 +1375,8 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          analyticsProperty: S.optional(S.String),
           serviceLevel: S.optional(S.String),
+          analyticsProperty: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetPropertyServiceLevelRequest" });
     case 1:
@@ -1426,10 +1426,10 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          userGroup: S.optional(S.String),
-          name: S.optional(S.String),
           organizationRoles: S.optional(__S(144, __c18, 0)),
           userEmail: S.optional(S.String),
+          userGroup: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdminAccessBinding" });
   }
@@ -1459,10 +1459,10 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          analyticsAccount: S.optional(S.String),
-          name: S.optional(S.String),
           linkVerificationState: S.optional(S.String),
+          name: S.optional(S.String),
+          analyticsAccount: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "AnalyticsAccountLink" });
   }
@@ -1493,8 +1493,8 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          description: S.optional(S.String),
           displayName: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserGroup" });
   }
@@ -1526,8 +1526,8 @@ function __c24(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           userEmail: S.optional(S.String),
-          membershipRole: S.optional(S.String),
           userGroup: S.optional(S.String),
+          membershipRole: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserGroupMember" });
   }

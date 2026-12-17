@@ -126,10 +126,10 @@ export interface Empty {}
 export interface DeleteAccountsProductsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Parent ID in the format `accounts/{account_id}`. `account_id` - The ID of the Manufacturer Center account. */
-  parent: string;
   /** Name in the format `{target_country}:{content_language}:{product_id}`. `target_country` - The target country of the product as a CLDR territory code (for example, US). `content_language` - The content language of the product as a two-letter ISO 639-1 language code (for example, en). `product_id` - The ID of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#id. */
   name: string;
+  /** Parent ID in the format `accounts/{account_id}`. `account_id` - The ID of the Manufacturer Center account. */
+  parent: string;
 }
 export interface GetAccountsLanguagesProductCertificationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -138,26 +138,50 @@ export interface GetAccountsLanguagesProductCertificationsRequest {
   name: string;
 }
 export type StringList = Array<string>;
+export type IssueSeverityEnum = "SEVERITY_UNSPECIFIED" | "ERROR" | "WARNING" | "INFO";
+export type IssueResolutionEnum = "RESOLUTION_UNSPECIFIED" | "USER_ACTION" | "PENDING_PROCESSING";
+/** Product issue. */
+export interface Issue {
+  /** The destination this issue applies to. */
+  destination?: string | undefined;
+  /** Output only. List of country codes (ISO 3166-1 alpha-2) where issue applies to the manufacturer product. */
+  applicableCountries?: StringList | undefined;
+  /** If present, the attribute that triggered the issue. For more information about attributes, see https://support.google.com/manufacturers/answer/6124116. */
+  attribute?: string | undefined;
+  /** The timestamp when this issue appeared. */
+  timestamp?: string | undefined;
+  /** The server-generated type of the issue, for example, "INCORRECT_TEXT_FORMATTING", "IMAGE_NOT_SERVEABLE", etc. */
+  type?: string | undefined;
+  /** The severity of the issue. */
+  severity?: IssueSeverityEnum | (string & {}) | undefined;
+  /** Short title describing the nature of the issue. */
+  title?: string | undefined;
+  /** Longer description of the issue focused on how to resolve it. */
+  description?: string | undefined;
+  /** What needs to happen to resolve the issue. */
+  resolution?: IssueResolutionEnum | (string & {}) | undefined;
+}
+export type IssueList = Array<Issue>;
 /** Description of a certification. */
 export interface Certification {
+  /** Required. Name of the certification. */
+  name?: string | undefined;
+  /** Required. Name of the certification body. */
+  authority?: string | undefined;
+  /** Optional. A URL to the certification label. For example: https://eprel.ec.europa.eu/labels/smartphonestablets20231669/Label_2556297.pdf */
+  labelLink?: string | undefined;
+  /** Optional. A URL link to the certification. */
+  link?: string | undefined;
   /** Optional. The expiration date (UTC). */
   validUntil?: string | undefined;
   /** Optional. A URL link to the certification logo. */
   logo?: string | undefined;
   /** Optional. A custom value of the certification. */
   value?: string | undefined;
-  /** Optional. A URL link to the certification. */
-  link?: string | undefined;
-  /** Required. Name of the certification body. */
-  authority?: string | undefined;
   /** Optional. A unique code to identify the certification. */
   code?: string | undefined;
   /** Optional. A URL to the certification fiche. For example: https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2556297_EN.pdf In case of multiple languages, the English version is preferred. */
   documentLink?: string | undefined;
-  /** Required. Name of the certification. */
-  name?: string | undefined;
-  /** Optional. A URL to the certification label. For example: https://eprel.ec.europa.eu/labels/smartphonestablets20231669/Label_2556297.pdf */
-  labelLink?: string | undefined;
 }
 export type CertificationList = Array<Certification>;
 export type DestinationStatusStatusEnum = "UNKNOWN" | "ACTIVE" | "PENDING" | "DISAPPROVED";
@@ -165,62 +189,38 @@ export type DestinationStatusStatusEnum = "UNKNOWN" | "ACTIVE" | "PENDING" | "DI
 export interface DestinationStatus {
   /** The name of the destination. */
   destination?: string | undefined;
+  /** Output only. List of country codes (ISO 3166-1 alpha-2) where the offer is pending approval. */
+  pendingCountries?: StringList | undefined;
+  /** Output only. List of country codes (ISO 3166-1 alpha-2) where the offer is disapproved. */
+  disapprovedCountries?: StringList | undefined;
   /** Output only. List of country codes (ISO 3166-1 alpha-2) where the offer is approved. */
   approvedCountries?: StringList | undefined;
   /** The status of the destination. */
   status?: DestinationStatusStatusEnum | (string & {}) | undefined;
-  /** Output only. List of country codes (ISO 3166-1 alpha-2) where the offer is disapproved. */
-  disapprovedCountries?: StringList | undefined;
-  /** Output only. List of country codes (ISO 3166-1 alpha-2) where the offer is pending approval. */
-  pendingCountries?: StringList | undefined;
 }
 export type DestinationStatusList = Array<DestinationStatus>;
-export type IssueSeverityEnum = "SEVERITY_UNSPECIFIED" | "ERROR" | "WARNING" | "INFO";
-export type IssueResolutionEnum = "RESOLUTION_UNSPECIFIED" | "USER_ACTION" | "PENDING_PROCESSING";
-/** Product issue. */
-export interface Issue {
-  /** The severity of the issue. */
-  severity?: IssueSeverityEnum | (string & {}) | undefined;
-  /** Short title describing the nature of the issue. */
-  title?: string | undefined;
-  /** Longer description of the issue focused on how to resolve it. */
-  description?: string | undefined;
-  /** Output only. List of country codes (ISO 3166-1 alpha-2) where issue applies to the manufacturer product. */
-  applicableCountries?: StringList | undefined;
-  /** The server-generated type of the issue, for example, "INCORRECT_TEXT_FORMATTING", "IMAGE_NOT_SERVEABLE", etc. */
-  type?: string | undefined;
-  /** What needs to happen to resolve the issue. */
-  resolution?: IssueResolutionEnum | (string & {}) | undefined;
-  /** If present, the attribute that triggered the issue. For more information about attributes, see https://support.google.com/manufacturers/answer/6124116. */
-  attribute?: string | undefined;
-  /** The destination this issue applies to. */
-  destination?: string | undefined;
-  /** The timestamp when this issue appeared. */
-  timestamp?: string | undefined;
-}
-export type IssueList = Array<Issue>;
 /** Product certification data. */
 export interface ProductCertification {
-  /** Optional. A 2-letter country code (ISO 3166-1 Alpha 2). */
-  countryCode?: StringList | undefined;
-  /** Required. The unique name identifier of a product certification Format: accounts/{account}/languages/{language_code}/productCertifications/{id} Where `id` is a some unique identifier and `language_code` is a 2-letter ISO 639-1 code of a Shopping supported language according to https://support.google.com/merchants/answer/160637. */
-  name?: string | undefined;
-  /** Required. A list of certifications to link to the described product. */
-  certification?: CertificationList | undefined;
   /** Optional. Another name for GTIN. */
   productCode?: StringList | undefined;
-  /** Optional. These are your own product categorization system in your product data. */
-  productType?: StringList | undefined;
-  /** Required. This is the product's brand name. The brand is used to help identify your product. */
-  brand?: string | undefined;
   /** Optional. These are the Manufacturer Part Numbers (MPN). MPNs are used to uniquely identify a specific product among all products from the same manufacturer */
   mpn?: StringList | undefined;
   /** Required. This is to clearly identify the product you are certifying. */
   title?: string | undefined;
-  /** Output only. The statuses of the destinations. */
-  destinationStatuses?: DestinationStatusList | undefined;
   /** Output only. A server-generated list of issues associated with the product. */
   issues?: IssueList | undefined;
+  /** Required. This is the product's brand name. The brand is used to help identify your product. */
+  brand?: string | undefined;
+  /** Required. A list of certifications to link to the described product. */
+  certification?: CertificationList | undefined;
+  /** Output only. The statuses of the destinations. */
+  destinationStatuses?: DestinationStatusList | undefined;
+  /** Optional. These are your own product categorization system in your product data. */
+  productType?: StringList | undefined;
+  /** Optional. A 2-letter country code (ISO 3166-1 Alpha 2). */
+  countryCode?: StringList | undefined;
+  /** Required. The unique name identifier of a product certification Format: accounts/{account}/languages/{language_code}/productCertifications/{id} Where `id` is a some unique identifier and `language_code` is a 2-letter ISO 639-1 code of a Shopping supported language according to https://support.google.com/merchants/answer/160637. */
+  name?: string | undefined;
 }
 export type GetAccountsProductsIncludeEnum =
   | "UNKNOWN"
@@ -233,30 +233,47 @@ export type GetAccountsProductsIncludeEnumList = Array<
 export interface GetAccountsProductsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Name in the format `{target_country}:{content_language}:{product_id}`. `target_country` - The target country of the product as a CLDR territory code (for example, US). `content_language` - The content language of the product as a two-letter ISO 639-1 language code (for example, en). `product_id` - The ID of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#id. */
+  name: string;
   /** Parent ID in the format `accounts/{account_id}`. `account_id` - The ID of the Manufacturer Center account. */
   parent: string;
   /** The information to be included in the response. Only sections listed here will be returned. */
   include?: GetAccountsProductsIncludeEnumList | undefined;
-  /** Name in the format `{target_country}:{content_language}:{product_id}`. `target_country` - The target country of the product as a CLDR territory code (for example, US). `content_language` - The content language of the product as a two-letter ISO 639-1 language code (for example, en). `product_id` - The ID of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#id. */
-  name: string;
-}
-/** A price. */
-export interface Price {
-  /** The numeric value of the price. */
-  amount?: string | undefined;
-  /** The currency in which the price is denoted. */
-  currency?: string | undefined;
 }
 /** A product detail of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#productdetail. */
 export interface ProductDetail {
-  /** A short section name that can be reused between multiple product details. */
-  sectionName?: string | undefined;
   /** The value of the attribute. */
   attributeValue?: string | undefined;
+  /** A short section name that can be reused between multiple product details. */
+  sectionName?: string | undefined;
   /** The name of the attribute. */
   attributeName?: string | undefined;
 }
 export type ProductDetailList = Array<ProductDetail>;
+/** Description of a certification. */
+export interface GoogleShoppingManufacturersV1ProductCertification {
+  /** Required. Name of the certification body. */
+  authority?: string | undefined;
+  /** Optional. A URL to the certification label. For example: https://eprel.ec.europa.eu/labels/smartphonestablets20231669/Label_2556297.pdf */
+  labelLink?: string | undefined;
+  /** Optional. A unique code to identify the certification. */
+  code?: string | undefined;
+  /** Optional. The expiration date (UTC). */
+  validUntil?: string | undefined;
+  /** Optional. A URL to the (English if >1 language) certification fiche. For example: https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2556297_EN.pdf */
+  documentLink?: string | undefined;
+  /** Optional. A URL link to the certification logo. */
+  logo?: string | undefined;
+  /** Optional. A custom value of the certification. */
+  value?: string | undefined;
+  /** Optional. A URL link to the certification. */
+  link?: string | undefined;
+  /** Required. Name of the certification. */
+  name?: string | undefined;
+}
+export type GoogleShoppingManufacturersV1ProductCertificationList =
+  Array<GoogleShoppingManufacturersV1ProductCertification>;
+export type ImageTypeEnum = "TYPE_UNSPECIFIED" | "CRAWLED" | "UPLOADED";
 export type ImageStatusEnum =
   | "STATUS_UNSPECIFIED"
   | "PENDING_PROCESSING"
@@ -271,44 +288,52 @@ export type ImageStatusEnum =
   | "CRAWL_SKIPPED"
   | "HOSTLOADED"
   | "HTTP_404";
-export type ImageTypeEnum = "TYPE_UNSPECIFIED" | "CRAWLED" | "UPLOADED";
 /** An image. */
 export interface Image {
-  /** The URL of the image. For crawled images, this is the provided URL. For uploaded images, this is a serving URL from Google if the image has been processed successfully. */
-  imageUrl?: string | undefined;
-  /** The status of the image. @OutputOnly */
-  status?: ImageStatusEnum | (string & {}) | undefined;
   /** The type of the image, i.e., crawled or uploaded. @OutputOnly */
   type?: ImageTypeEnum | (string & {}) | undefined;
+  /** The status of the image. @OutputOnly */
+  status?: ImageStatusEnum | (string & {}) | undefined;
+  /** The URL of the image. For crawled images, this is the provided URL. For uploaded images, this is a serving URL from Google if the image has been processed successfully. */
+  imageUrl?: string | undefined;
 }
 /** A feature description of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#featuredesc. */
 export interface FeatureDescription {
   /** A detailed description of the feature. */
   text?: string | undefined;
-  /** A short description of the feature. */
-  headline?: string | undefined;
   /** An optional image describing the feature. */
   image?: Image | undefined;
+  /** A short description of the feature. */
+  headline?: string | undefined;
 }
 export type FeatureDescriptionList = Array<FeatureDescription>;
-/** A question and answer about the product. */
-export interface QuestionAndAnswer {
-  /** Required. The question text. */
-  question?: string | undefined;
-  /** Required. The answer text. */
-  answer?: string | undefined;
+export interface Grocery {
+  /** Allergens. */
+  allergens?: string | undefined;
+  /** Nutrition claim. */
+  nutritionClaim?: StringList | undefined;
+  /** Directions. */
+  directions?: string | undefined;
+  /** Active ingredients. */
+  activeIngredients?: string | undefined;
+  /** Indications. */
+  indications?: string | undefined;
+  /** Ingredients. */
+  ingredients?: string | undefined;
+  /** Storage instructions. */
+  storageInstructions?: string | undefined;
+  /** Derived nutrition claim. */
+  derivedNutritionClaim?: StringList | undefined;
+  /** Alcohol by volume. */
+  alcoholByVolume?: number | undefined;
 }
-export type QuestionAndAnswerList = Array<QuestionAndAnswer>;
-/** A product related to this product. */
-export interface RelatedProduct {
-  /** Required. The identifier of the related product. */
-  identifier?: string | undefined;
-  /** Required. The identifier type of the related product, such as "GTIN" or "ID". */
-  identifierType?: string | undefined;
-  /** Required. The relationship to the related product, such as "ACCESSORY", "PART_OF_SET", "REQUIRED_PART", "OFTEN_BOUGHT_WITH", "SUBSTITUTE", or "DIFFERENT_BRAND". */
-  relationshipType?: string | undefined;
+/** A price. */
+export interface Price {
+  /** The numeric value of the price. */
+  amount?: string | undefined;
+  /** The currency in which the price is denoted. */
+  currency?: string | undefined;
 }
-export type RelatedProductList = Array<RelatedProduct>;
 /** The number of products in a single package. For more information, see https://support.google.com/manufacturers/answer/6124116#count. */
 export interface Count {
   /** The numeric value of the number of products in a package. */
@@ -316,154 +341,31 @@ export interface Count {
   /** The unit in which these products are counted. */
   unit?: string | undefined;
 }
-export interface Grocery {
-  /** Allergens. */
-  allergens?: string | undefined;
-  /** Active ingredients. */
-  activeIngredients?: string | undefined;
-  /** Alcohol by volume. */
-  alcoholByVolume?: number | undefined;
-  /** Ingredients. */
-  ingredients?: string | undefined;
-  /** Storage instructions. */
-  storageInstructions?: string | undefined;
-  /** Directions. */
-  directions?: string | undefined;
-  /** Derived nutrition claim. */
-  derivedNutritionClaim?: StringList | undefined;
-  /** Nutrition claim. */
-  nutritionClaim?: StringList | undefined;
-  /** Indications. */
-  indications?: string | undefined;
-}
-/** Description of a certification. */
-export interface GoogleShoppingManufacturersV1ProductCertification {
-  /** Optional. A URL link to the certification logo. */
-  logo?: string | undefined;
-  /** Optional. The expiration date (UTC). */
-  validUntil?: string | undefined;
-  /** Optional. A URL to the (English if >1 language) certification fiche. For example: https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2556297_EN.pdf */
-  documentLink?: string | undefined;
-  /** Optional. A unique code to identify the certification. */
-  code?: string | undefined;
-  /** Optional. A URL link to the certification. */
-  link?: string | undefined;
-  /** Optional. A URL to the certification label. For example: https://eprel.ec.europa.eu/labels/smartphonestablets20231669/Label_2556297.pdf */
-  labelLink?: string | undefined;
-  /** Optional. A custom value of the certification. */
+/** The capacity of a product. For more information, see https://support.google.com/manufacturers/answer/6124116#capacity. */
+export interface Capacity {
+  /** The numeric value of the capacity. */
   value?: string | undefined;
-  /** Required. Name of the certification body. */
-  authority?: string | undefined;
-  /** Required. Name of the certification. */
-  name?: string | undefined;
-}
-export type GoogleShoppingManufacturersV1ProductCertificationList =
-  Array<GoogleShoppingManufacturersV1ProductCertification>;
-/** Combination of float amount and unit. */
-export interface FloatUnit {
-  /** amount. */
-  amount?: number | undefined;
-  /** unit. */
+  /** The unit of the capacity, i.e., MB, GB, or TB. */
   unit?: string | undefined;
 }
-/** Voluntary Nutrition Facts. */
-export interface VoluntaryNutritionFact {
-  /** Value. */
-  value?: FloatUnit | undefined;
-  /** Daily percentage. */
-  dailyPercentage?: number | undefined;
-  /** Name. */
-  name?: string | undefined;
+/** A question and answer about the product. */
+export interface QuestionAndAnswer {
+  /** Required. The answer text. */
+  answer?: string | undefined;
+  /** Required. The question text. */
+  question?: string | undefined;
 }
-export type VoluntaryNutritionFactList = Array<VoluntaryNutritionFact>;
-export interface Nutrition {
-  /** Total carbohydrate daily percentage. */
-  totalCarbohydrateDailyPercentage?: number | undefined;
-  /** Potassium daily percentage. */
-  potassiumDailyPercentage?: number | undefined;
-  /** Monounsaturated fat. */
-  monounsaturatedFat?: FloatUnit | undefined;
-  /** Added sugars. */
-  addedSugars?: FloatUnit | undefined;
-  /** Calcium daily percentage. */
-  calciumDailyPercentage?: number | undefined;
-  /** Iron daily percentage. */
-  ironDailyPercentage?: number | undefined;
-  /** Protein daily percentage. */
-  proteinDailyPercentage?: number | undefined;
-  /** Total fat. */
-  totalFat?: FloatUnit | undefined;
-  /** Added sugars daily percentage. */
-  addedSugarsDailyPercentage?: number | undefined;
-  /** Mandatory Nutrition Facts. Energy. */
-  energy?: FloatUnit | undefined;
-  /** Folate daily percentage. */
-  folateDailyPercentage?: number | undefined;
-  /** Total carbohydrate. */
-  totalCarbohydrate?: FloatUnit | undefined;
-  /** Serving size measure. */
-  servingSizeMeasure?: FloatUnit | undefined;
-  /** Sodium daily percentage. */
-  sodiumDailyPercentage?: number | undefined;
-  /** Dietary fiber. */
-  dietaryFiber?: FloatUnit | undefined;
-  /** Servings per container. */
-  servingsPerContainer?: string | undefined;
-  /** Polyunsaturated fat. */
-  polyunsaturatedFat?: FloatUnit | undefined;
-  /** Saturated fat. */
-  saturatedFat?: FloatUnit | undefined;
-  /** Potassium. */
-  potassium?: FloatUnit | undefined;
-  /** Vitamin D daily percentage. */
-  vitaminDDailyPercentage?: number | undefined;
-  /** Total fat daily percentage. */
-  totalFatDailyPercentage?: number | undefined;
-  /** Sodium. */
-  sodium?: FloatUnit | undefined;
-  /** Vitamin D. */
-  vitaminD?: FloatUnit | undefined;
-  /** Energy from fat. */
-  energyFromFat?: FloatUnit | undefined;
-  /** Polyols. */
-  polyols?: FloatUnit | undefined;
-  /** Starch. */
-  starch?: FloatUnit | undefined;
-  /** Cholesterol. */
-  cholesterol?: FloatUnit | undefined;
-  /** Trans fat daily percentage. */
-  transFatDailyPercentage?: number | undefined;
-  /** Trans fat. */
-  transFat?: FloatUnit | undefined;
-  /** Folate mcg DFE. */
-  folateMcgDfe?: number | undefined;
-  /** Protein. */
-  protein?: FloatUnit | undefined;
-  /** Iron. */
-  iron?: FloatUnit | undefined;
-  /** Total sugars. */
-  totalSugars?: FloatUnit | undefined;
-  /** Cholesterol daily percentage. */
-  cholesterolDailyPercentage?: number | undefined;
-  /** Total sugars daily percentage. */
-  totalSugarsDailyPercentage?: number | undefined;
-  /** Nutrition fact measure. */
-  nutritionFactMeasure?: string | undefined;
-  /** Voluntary nutrition fact. */
-  voluntaryNutritionFact?: VoluntaryNutritionFactList | undefined;
-  /** Folate folic acid. */
-  folateFolicAcid?: FloatUnit | undefined;
-  /** Dietary fiber daily percentage. */
-  dietaryFiberDailyPercentage?: number | undefined;
-  /** Food Serving Size. Serving size description. */
-  servingSizeDescription?: string | undefined;
-  /** Calcium. */
-  calcium?: FloatUnit | undefined;
-  /** Prepared size description. */
-  preparedSizeDescription?: string | undefined;
-  /** Saturated fat daily percentage. */
-  saturatedFatDailyPercentage?: number | undefined;
+export type QuestionAndAnswerList = Array<QuestionAndAnswer>;
+/** A product related to this product. */
+export interface RelatedProduct {
+  /** Required. The identifier of the related product. */
+  identifier?: string | undefined;
+  /** Required. The relationship to the related product, such as "ACCESSORY", "PART_OF_SET", "REQUIRED_PART", "OFTEN_BOUGHT_WITH", "SUBSTITUTE", or "DIFFERENT_BRAND". */
+  relationshipType?: string | undefined;
+  /** Required. The identifier type of the related product, such as "GTIN" or "ID". */
+  identifierType?: string | undefined;
 }
+export type RelatedProductList = Array<RelatedProduct>;
 export type ImageList = Array<Image>;
 /** A variant-identifying option for the product. */
 export interface VariantOption {
@@ -473,150 +375,248 @@ export interface VariantOption {
   value?: string | undefined;
 }
 export type VariantOptionList = Array<VariantOption>;
-/** The capacity of a product. For more information, see https://support.google.com/manufacturers/answer/6124116#capacity. */
-export interface Capacity {
-  /** The unit of the capacity, i.e., MB, GB, or TB. */
+/** Combination of float amount and unit. */
+export interface FloatUnit {
+  /** unit. */
   unit?: string | undefined;
-  /** The numeric value of the capacity. */
-  value?: string | undefined;
+  /** amount. */
+  amount?: number | undefined;
+}
+/** Voluntary Nutrition Facts. */
+export interface VoluntaryNutritionFact {
+  /** Daily percentage. */
+  dailyPercentage?: number | undefined;
+  /** Name. */
+  name?: string | undefined;
+  /** Value. */
+  value?: FloatUnit | undefined;
+}
+export type VoluntaryNutritionFactList = Array<VoluntaryNutritionFact>;
+export interface Nutrition {
+  /** Folate mcg DFE. */
+  folateMcgDfe?: number | undefined;
+  /** Voluntary nutrition fact. */
+  voluntaryNutritionFact?: VoluntaryNutritionFactList | undefined;
+  /** Total fat. */
+  totalFat?: FloatUnit | undefined;
+  /** Polyols. */
+  polyols?: FloatUnit | undefined;
+  /** Food Serving Size. Serving size description. */
+  servingSizeDescription?: string | undefined;
+  /** Protein daily percentage. */
+  proteinDailyPercentage?: number | undefined;
+  /** Sodium daily percentage. */
+  sodiumDailyPercentage?: number | undefined;
+  /** Cholesterol. */
+  cholesterol?: FloatUnit | undefined;
+  /** Cholesterol daily percentage. */
+  cholesterolDailyPercentage?: number | undefined;
+  /** Calcium. */
+  calcium?: FloatUnit | undefined;
+  /** Prepared size description. */
+  preparedSizeDescription?: string | undefined;
+  /** Iron. */
+  iron?: FloatUnit | undefined;
+  /** Mandatory Nutrition Facts. Energy. */
+  energy?: FloatUnit | undefined;
+  /** Monounsaturated fat. */
+  monounsaturatedFat?: FloatUnit | undefined;
+  /** Total carbohydrate daily percentage. */
+  totalCarbohydrateDailyPercentage?: number | undefined;
+  /** Total sugars daily percentage. */
+  totalSugarsDailyPercentage?: number | undefined;
+  /** Added sugars. */
+  addedSugars?: FloatUnit | undefined;
+  /** Folate daily percentage. */
+  folateDailyPercentage?: number | undefined;
+  /** Protein. */
+  protein?: FloatUnit | undefined;
+  /** Folate folic acid. */
+  folateFolicAcid?: FloatUnit | undefined;
+  /** Total fat daily percentage. */
+  totalFatDailyPercentage?: number | undefined;
+  /** Dietary fiber. */
+  dietaryFiber?: FloatUnit | undefined;
+  /** Saturated fat. */
+  saturatedFat?: FloatUnit | undefined;
+  /** Serving size measure. */
+  servingSizeMeasure?: FloatUnit | undefined;
+  /** Potassium. */
+  potassium?: FloatUnit | undefined;
+  /** Saturated fat daily percentage. */
+  saturatedFatDailyPercentage?: number | undefined;
+  /** Sodium. */
+  sodium?: FloatUnit | undefined;
+  /** Dietary fiber daily percentage. */
+  dietaryFiberDailyPercentage?: number | undefined;
+  /** Potassium daily percentage. */
+  potassiumDailyPercentage?: number | undefined;
+  /** Trans fat daily percentage. */
+  transFatDailyPercentage?: number | undefined;
+  /** Iron daily percentage. */
+  ironDailyPercentage?: number | undefined;
+  /** Trans fat. */
+  transFat?: FloatUnit | undefined;
+  /** Starch. */
+  starch?: FloatUnit | undefined;
+  /** Energy from fat. */
+  energyFromFat?: FloatUnit | undefined;
+  /** Nutrition fact measure. */
+  nutritionFactMeasure?: string | undefined;
+  /** Vitamin D daily percentage. */
+  vitaminDDailyPercentage?: number | undefined;
+  /** Vitamin D. */
+  vitaminD?: FloatUnit | undefined;
+  /** Polyunsaturated fat. */
+  polyunsaturatedFat?: FloatUnit | undefined;
+  /** Servings per container. */
+  servingsPerContainer?: string | undefined;
+  /** Total carbohydrate. */
+  totalCarbohydrate?: FloatUnit | undefined;
+  /** Added sugars daily percentage. */
+  addedSugarsDailyPercentage?: number | undefined;
+  /** Total sugars. */
+  totalSugars?: FloatUnit | undefined;
+  /** Calcium daily percentage. */
+  calciumDailyPercentage?: number | undefined;
 }
 /** Attributes of the product. For more information, see https://support.google.com/manufacturers/answer/6124116. */
 export interface Attributes {
-  /** The theme of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#theme. */
-  theme?: string | undefined;
-  /** The item group id of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#itemgroupid. */
-  itemGroupId?: string | undefined;
-  /** A list of excluded destinations such as "ClientExport", "ClientShoppingCatalog" or "PartnerShoppingCatalog". For more information, see https://support.google.com/manufacturers/answer/7443550 */
-  excludedDestination?: StringList | undefined;
-  /** The suggested retail price (MSRP) of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#price. */
-  suggestedRetailPrice?: Price | undefined;
-  /** Optional. URLs of PDF documents for the product, such as user manuals or specifications. */
-  documentLink?: StringList | undefined;
-  /** The flavor of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#flavor. */
-  flavor?: string | undefined;
-  /** The release date of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#release. */
-  releaseDate?: string | undefined;
+  /** Rich product content. For more information, see https://support.google.com/manufacturers/answer/9389865 */
+  richProductContent?: StringList | undefined;
+  /** Virtual Model (3d) asset link. */
+  virtualModelLink?: string | undefined;
+  /** The details of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#productdetail. */
+  productDetail?: ProductDetailList | undefined;
+  /** The disclosure date of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#disclosure. */
+  disclosureDate?: string | undefined;
   /** The type or category of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#producttype. */
   productType?: StringList | undefined;
+  /** Optional. List of countries to show this product in. Countries provided in this attribute will override any of the countries configured at feed level. The values should be: the [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) of the countries in which this item will be shown. */
+  intendedCountry?: StringList | undefined;
+  /** Optional. List of certifications claimed by this product. */
+  certification?: GoogleShoppingManufacturersV1ProductCertificationList | undefined;
+  /** The format of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#format. */
+  format?: string | undefined;
   /** The title of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#title. */
   title?: string | undefined;
-  /** Optional. The popularity rank of the product from 0.0 (lowest) to 100.0 (highest). */
-  popularityRank?: number | undefined;
+  /** The scent of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#scent. */
+  scent?: string | undefined;
+  /** A list of excluded destinations such as "ClientExport", "ClientShoppingCatalog" or "PartnerShoppingCatalog". For more information, see https://support.google.com/manufacturers/answer/7443550 */
+  excludedDestination?: StringList | undefined;
+  /** The target gender of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#gender. */
+  gender?: string | undefined;
+  /** The rich format description of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#featuredesc. */
+  featureDescription?: FeatureDescriptionList | undefined;
+  /** The target age group of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#agegroup. */
+  ageGroup?: string | undefined;
+  /** The pattern of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#pattern. */
+  pattern?: string | undefined;
   /** The URL of the detail page of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#productpage. */
   productPageUrl?: string | undefined;
+  /** The Global Trade Item Number (GTIN) of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#gtin. */
+  gtin?: StringList | undefined;
+  /** The theme of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#theme. */
+  theme?: string | undefined;
+  /** Grocery Attributes. See more at https://support.google.com/manufacturers/answer/12098458#grocery. */
+  grocery?: Grocery | undefined;
+  /** The name of the group of products related to the product. For more information, see https://support.google.com/manufacturers/answer/6124116#productline. */
+  productLine?: string | undefined;
+  /** The material of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#material. */
+  material?: string | undefined;
+  /** The size system of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#sizesystem. */
+  sizeSystem?: string | undefined;
+  /** Optional. URLs of PDF documents for the product, such as user manuals or specifications. */
+  documentLink?: StringList | undefined;
+  /** The image of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#image. */
+  imageLink?: Image | undefined;
+  /** The suggested retail price (MSRP) of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#price. */
+  suggestedRetailPrice?: Price | undefined;
+  /** The item group id of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#itemgroupid. */
+  itemGroupId?: string | undefined;
+  /** The count of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#count. */
+  count?: Count | undefined;
+  /** The capacity of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#capacity. */
+  capacity?: Capacity | undefined;
+  /** Optional. Frequently asked questions and answers about the product. */
+  questionAndAnswer?: QuestionAndAnswerList | undefined;
+  /** Optional. Products related to this product, such as accessories or substitutes. */
+  relatedProduct?: RelatedProductList | undefined;
   /** The videos of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#video. */
   videoLink?: StringList | undefined;
   /** The color of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#color. */
   color?: string | undefined;
-  /** The Manufacturer Part Number (MPN) of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#mpn. */
-  mpn?: string | undefined;
-  /** The details of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#productdetail. */
-  productDetail?: ProductDetailList | undefined;
-  /** The size type of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#sizetype. */
-  sizeType?: StringList | undefined;
-  /** The rich format description of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#featuredesc. */
-  featureDescription?: FeatureDescriptionList | undefined;
-  /** A list of included destinations such as "ClientExport", "ClientShoppingCatalog" or "PartnerShoppingCatalog". For more information, see https://support.google.com/manufacturers/answer/7443550 */
-  includedDestination?: StringList | undefined;
-  /** The description of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#description. */
-  description?: string | undefined;
-  /** The image of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#image. */
-  imageLink?: Image | undefined;
-  /** Optional. Frequently asked questions and answers about the product. */
-  questionAndAnswer?: QuestionAndAnswerList | undefined;
-  /** The material of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#material. */
-  material?: string | undefined;
-  /** Optional. The shared title of the product group that this variant belongs to. */
-  itemGroupTitle?: string | undefined;
-  /** The size system of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#sizesystem. */
-  sizeSystem?: string | undefined;
-  /** The target age group of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#agegroup. */
-  ageGroup?: string | undefined;
-  /** Optional. Products related to this product, such as accessories or substitutes. */
-  relatedProduct?: RelatedProductList | undefined;
-  /** The format of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#format. */
-  format?: string | undefined;
-  /** Optional. List of countries to show this product in. Countries provided in this attribute will override any of the countries configured at feed level. The values should be: the [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) of the countries in which this item will be shown. */
-  intendedCountry?: StringList | undefined;
-  /** The canonical name of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#productname. */
-  productName?: string | undefined;
-  /** The scent of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#scent. */
-  scent?: string | undefined;
-  /** The name of the group of products related to the product. For more information, see https://support.google.com/manufacturers/answer/6124116#productline. */
-  productLine?: string | undefined;
-  /** The size of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#size. */
-  size?: string | undefined;
-  /** The count of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#count. */
-  count?: Count | undefined;
-  /** The target client id. Should only be used in the accounts of the data partners. For more information, see https://support.google.com/manufacturers/answer/10857344 */
-  targetClientId?: string | undefined;
-  /** The pattern of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#pattern. */
-  pattern?: string | undefined;
-  /** The disclosure date of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#disclosure. */
-  disclosureDate?: string | undefined;
-  /** Grocery Attributes. See more at https://support.google.com/manufacturers/answer/12098458#grocery. */
-  grocery?: Grocery | undefined;
-  /** The Global Trade Item Number (GTIN) of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#gtin. */
-  gtin?: StringList | undefined;
-  /** Optional. List of certifications claimed by this product. */
-  certification?: GoogleShoppingManufacturersV1ProductCertificationList | undefined;
-  /** Nutrition Attributes. See more at https://support.google.com/manufacturers/answer/12098458#food-servings. */
-  nutrition?: Nutrition | undefined;
-  /** Rich product content. For more information, see https://support.google.com/manufacturers/answer/9389865 */
-  richProductContent?: StringList | undefined;
-  /** The additional images of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#addlimage. */
-  additionalImageLink?: ImageList | undefined;
   /** The product highlights. For more information, see https://support.google.com/manufacturers/answer/10066942 */
   productHighlight?: StringList | undefined;
-  /** Virtual Model (3d) asset link. */
-  virtualModelLink?: string | undefined;
-  /** Optional. The list of all variant-identifying options for the product. */
-  variantOption?: VariantOptionList | undefined;
+  /** Optional. The shared title of the product group that this variant belongs to. */
+  itemGroupTitle?: string | undefined;
+  /** The description of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#description. */
+  description?: string | undefined;
+  /** The canonical name of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#productname. */
+  productName?: string | undefined;
+  /** A list of included destinations such as "ClientExport", "ClientShoppingCatalog" or "PartnerShoppingCatalog". For more information, see https://support.google.com/manufacturers/answer/7443550 */
+  includedDestination?: StringList | undefined;
+  /** The size of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#size. */
+  size?: string | undefined;
+  /** The release date of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#release. */
+  releaseDate?: string | undefined;
+  /** The additional images of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#addlimage. */
+  additionalImageLink?: ImageList | undefined;
+  /** The Manufacturer Part Number (MPN) of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#mpn. */
+  mpn?: string | undefined;
+  /** The size type of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#sizetype. */
+  sizeType?: StringList | undefined;
+  /** The target client id. Should only be used in the accounts of the data partners. For more information, see https://support.google.com/manufacturers/answer/10857344 */
+  targetClientId?: string | undefined;
+  /** Optional. The popularity rank of the product from 0.0 (lowest) to 100.0 (highest). */
+  popularityRank?: number | undefined;
   /** The brand name of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#brand. */
   brand?: string | undefined;
-  /** The target gender of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#gender. */
-  gender?: string | undefined;
-  /** The capacity of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#capacity. */
-  capacity?: Capacity | undefined;
+  /** The flavor of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#flavor. */
+  flavor?: string | undefined;
+  /** Optional. The list of all variant-identifying options for the product. */
+  variantOption?: VariantOptionList | undefined;
+  /** Nutrition Attributes. See more at https://support.google.com/manufacturers/answer/12098458#food-servings. */
+  nutrition?: Nutrition | undefined;
 }
 /** Product data. */
 export interface Product {
-  /** A server-generated list of issues associated with the product. */
-  issues?: IssueList | undefined;
-  /** The ID of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#id. */
-  productId?: string | undefined;
-  /** Attributes of the product uploaded to the Manufacturer Center. Manually edited attributes are taken into account. */
-  attributes?: Attributes | undefined;
-  /** The content language of the product as a two-letter ISO 639-1 language code (for example, en). */
-  contentLanguage?: string | undefined;
   /** Optional. The feed label for the product. */
   feedLabel?: string | undefined;
+  /** The content language of the product as a two-letter ISO 639-1 language code (for example, en). */
+  contentLanguage?: string | undefined;
+  /** Parent ID in the format `accounts/{account_id}`. `account_id` - The ID of the Manufacturer Center account. */
+  parent?: string | undefined;
   /** Name in the format `{target_country}:{content_language}:{product_id}`. `target_country` - The target country of the product as a CLDR territory code (for example, US). `content_language` - The content language of the product as a two-letter ISO 639-1 language code (for example, en). `product_id` - The ID of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#id. */
   name?: string | undefined;
   /** The target country of the product as a CLDR territory code (for example, US). */
   targetCountry?: string | undefined;
-  /** Parent ID in the format `accounts/{account_id}`. `account_id` - The ID of the Manufacturer Center account. */
-  parent?: string | undefined;
+  /** A server-generated list of issues associated with the product. */
+  issues?: IssueList | undefined;
+  /** The ID of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#id. */
+  productId?: string | undefined;
   /** The status of the destinations. */
   destinationStatuses?: DestinationStatusList | undefined;
+  /** Attributes of the product uploaded to the Manufacturer Center. Manually edited attributes are taken into account. */
+  attributes?: Attributes | undefined;
 }
 export interface ListAccountsLanguagesProductCertificationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token, received from a previous `ListProductCertifications` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListProductCertifications` must match the call that provided the page token. Required if requesting the second or higher page. */
-  pageToken?: string | undefined;
-  /** Required. The parent, which owns this collection of product certifications. Format: accounts/{account}/languages/{language_code} */
-  parent: string;
   /** Optional. The maximum number of product certifications to return. The service may return fewer than this value. If unspecified, at most 50 product certifications will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Required. The parent, which owns this collection of product certifications. Format: accounts/{account}/languages/{language_code} */
+  parent: string;
+  /** Optional. A page token, received from a previous `ListProductCertifications` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListProductCertifications` must match the call that provided the page token. Required if requesting the second or higher page. */
+  pageToken?: string | undefined;
 }
 export type ProductCertificationList = Array<ProductCertification>;
 /** Response for ListProductCertifications method. */
 export interface ListProductCertificationsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The product certifications from the specified certification body. */
   productCertifications?: ProductCertificationList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export type ListAccountsProductsIncludeEnum =
   | "UNKNOWN"
@@ -629,14 +629,14 @@ export type ListAccountsProductsIncludeEnumList = Array<
 export interface ListAccountsProductsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The token returned by the previous request. */
-  pageToken?: string | undefined;
-  /** Maximum number of product statuses to return in the response, used for paging. */
-  pageSize?: number | undefined;
   /** Parent ID in the format `accounts/{account_id}`. `account_id` - The ID of the Manufacturer Center account. */
   parent: string;
+  /** Maximum number of product statuses to return in the response, used for paging. */
+  pageSize?: number | undefined;
   /** The information to be included in the response. Only sections listed here will be returned. */
   include?: ListAccountsProductsIncludeEnumList | undefined;
+  /** The token returned by the previous request. */
+  pageToken?: string | undefined;
 }
 export type ProductList = Array<Product>;
 export interface ListProductsResponse {
@@ -651,18 +651,18 @@ export interface PatchAccountsLanguagesProductCertificationsRequest extends Omit
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The unique name identifier of a product certification Format: accounts/{account}/languages/{language_code}/productCertifications/{id} Where `id` is a some unique identifier and `language_code` is a 2-letter ISO 639-1 code of a Shopping supported language according to https://support.google.com/merchants/answer/160637. */
-  name: string;
   /** Optional. The list of fields to update according to aip.dev/134. However, only full update is supported as of right now. Therefore, it can be either ignored or set to "*". Setting any other values will returns UNIMPLEMENTED error. */
   updateMask?: string | undefined;
+  /** Required. The unique name identifier of a product certification Format: accounts/{account}/languages/{language_code}/productCertifications/{id} Where `id` is a some unique identifier and `language_code` is a 2-letter ISO 639-1 code of a Shopping supported language according to https://support.google.com/merchants/answer/160637. */
+  name: string;
 }
 export interface UpdateAccountsProductsRequest extends Attributes {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Parent ID in the format `accounts/{account_id}`. `account_id` - The ID of the Manufacturer Center account. */
-  parent: string;
   /** Name in the format `{target_country}:{content_language}:{product_id}`. `target_country` - The target country of the product as a CLDR territory code (for example, US). `content_language` - The content language of the product as a two-letter ISO 639-1 language code (for example, en). `product_id` - The ID of the product. For more information, see https://support.google.com/manufacturers/answer/6124116#id. */
   name: string;
+  /** Parent ID in the format `accounts/{account_id}`. `account_id` - The ID of the Manufacturer Center account. */
+  parent: string;
 }
 export type DeleteAccountsLanguagesProductCertificationsError =
   | NotFound
@@ -831,8 +831,8 @@ function __c0(j: number): any {
           __S(258, __c8, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -849,11 +849,11 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(374, __c11, 22),
+          __S(373, __c11, 21),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             name: S.String.pipe(T.Label()),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -894,8 +894,8 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -929,28 +929,28 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           destination: S.optional(S.String),
-          approvedCountries: S.optional(__S(224, __c7, 0)),
-          status: S.optional(S.String),
-          disapprovedCountries: S.optional(__S(224, __c7, 0)),
-          pendingCountries: S.optional(__S(224, __c7, 0)),
+          applicableCountries: S.optional(__S(224, __c7, 0)),
+          attribute: S.optional(S.String),
+          timestamp: S.optional(S.String),
+          type: S.optional(S.String),
+          severity: S.optional(S.String),
+          title: S.optional(S.String),
+          description: S.optional(S.String),
+          resolution: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DestinationStatus" });
+      ).annotate({ identifier: "Issue" });
     case 1:
       return S.Array(__S(192, __c6, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          severity: S.optional(S.String),
-          title: S.optional(S.String),
-          description: S.optional(S.String),
-          applicableCountries: S.optional(__S(224, __c7, 0)),
-          type: S.optional(S.String),
-          resolution: S.optional(S.String),
-          attribute: S.optional(S.String),
           destination: S.optional(S.String),
-          timestamp: S.optional(S.String),
+          pendingCountries: S.optional(__S(224, __c7, 0)),
+          disapprovedCountries: S.optional(__S(224, __c7, 0)),
+          approvedCountries: S.optional(__S(224, __c7, 0)),
+          status: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Issue" });
+      ).annotate({ identifier: "DestinationStatus" });
     case 3:
       return S.Array(__S(194, __c6, 2));
   }
@@ -966,15 +966,15 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          authority: S.optional(S.String),
+          labelLink: S.optional(S.String),
+          link: S.optional(S.String),
           validUntil: S.optional(S.String),
           logo: S.optional(S.String),
           value: S.optional(S.String),
-          link: S.optional(S.String),
-          authority: S.optional(S.String),
           code: S.optional(S.String),
           documentLink: S.optional(S.String),
-          name: S.optional(S.String),
-          labelLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "Certification" });
     case 1:
@@ -982,16 +982,16 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          countryCode: S.optional(__S(224, __c7, 0)),
-          name: S.optional(S.String),
-          certification: S.optional(__S(257, __c8, 1)),
           productCode: S.optional(__S(224, __c7, 0)),
-          productType: S.optional(__S(224, __c7, 0)),
-          brand: S.optional(S.String),
           mpn: S.optional(__S(224, __c7, 0)),
           title: S.optional(S.String),
-          destinationStatuses: S.optional(__S(193, __c6, 1)),
-          issues: S.optional(__S(195, __c6, 3)),
+          issues: S.optional(__S(193, __c6, 1)),
+          brand: S.optional(S.String),
+          certification: S.optional(__S(257, __c8, 1)),
+          destinationStatuses: S.optional(__S(195, __c6, 3)),
+          productType: S.optional(__S(224, __c7, 0)),
+          countryCode: S.optional(__S(224, __c7, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductCertification" });
   }
@@ -1002,9 +1002,9 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           parent: S.String.pipe(T.Label()),
           include: S.optional(__S(320, __c10, 0).pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1022,15 +1022,15 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          issues: S.optional(__S(195, __c6, 3)),
-          productId: S.optional(S.String),
-          attributes: S.optional(__S(374, __c11, 22)),
-          contentLanguage: S.optional(S.String),
           feedLabel: S.optional(S.String),
+          contentLanguage: S.optional(S.String),
+          parent: S.optional(S.String),
           name: S.optional(S.String),
           targetCountry: S.optional(S.String),
-          parent: S.optional(S.String),
-          destinationStatuses: S.optional(__S(193, __c6, 1)),
+          issues: S.optional(__S(193, __c6, 1)),
+          productId: S.optional(S.String),
+          destinationStatuses: S.optional(__S(195, __c6, 3)),
+          attributes: S.optional(__S(373, __c11, 21)),
         }),
       ).annotate({ identifier: "Product" });
   }
@@ -1040,228 +1040,221 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          attributeValue: S.optional(S.String),
+          sectionName: S.optional(S.String),
+          attributeName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProductDetail" });
+    case 1:
+      return S.Array(__S(352, __c11, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          authority: S.optional(S.String),
+          labelLink: S.optional(S.String),
+          code: S.optional(S.String),
+          validUntil: S.optional(S.String),
+          documentLink: S.optional(S.String),
+          logo: S.optional(S.String),
+          value: S.optional(S.String),
+          link: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleShoppingManufacturersV1ProductCertification" });
+    case 3:
+      return S.Array(__S(354, __c11, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          status: S.optional(S.String),
+          imageUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Image" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.optional(S.String),
+          image: S.optional(__S(356, __c11, 4)),
+          headline: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FeatureDescription" });
+    case 6:
+      return S.Array(__S(357, __c11, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          allergens: S.optional(S.String),
+          nutritionClaim: S.optional(__S(224, __c7, 0)),
+          directions: S.optional(S.String),
+          activeIngredients: S.optional(S.String),
+          indications: S.optional(S.String),
+          ingredients: S.optional(S.String),
+          storageInstructions: S.optional(S.String),
+          derivedNutritionClaim: S.optional(__S(224, __c7, 0)),
+          alcoholByVolume: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Grocery" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
           amount: S.optional(S.String),
           currency: S.optional(S.String),
         }),
       ).annotate({ identifier: "Price" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          sectionName: S.optional(S.String),
-          attributeValue: S.optional(S.String),
-          attributeName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ProductDetail" });
-    case 2:
-      return S.Array(__S(353, __c11, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          imageUrl: S.optional(S.String),
-          status: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Image" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          text: S.optional(S.String),
-          headline: S.optional(S.String),
-          image: S.optional(__S(355, __c11, 3)),
-        }),
-      ).annotate({ identifier: "FeatureDescription" });
-    case 5:
-      return S.Array(__S(356, __c11, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          question: S.optional(S.String),
-          answer: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "QuestionAndAnswer" });
-    case 7:
-      return S.Array(__S(358, __c11, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          identifier: S.optional(S.String),
-          identifierType: S.optional(S.String),
-          relationshipType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RelatedProduct" });
     case 9:
-      return S.Array(__S(360, __c11, 8));
-    case 10:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.String),
           unit: S.optional(S.String),
         }),
       ).annotate({ identifier: "Count" });
-    case 11:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          allergens: S.optional(S.String),
-          activeIngredients: S.optional(S.String),
-          alcoholByVolume: S.optional(S.Number),
-          ingredients: S.optional(S.String),
-          storageInstructions: S.optional(S.String),
-          directions: S.optional(S.String),
-          derivedNutritionClaim: S.optional(__S(224, __c7, 0)),
-          nutritionClaim: S.optional(__S(224, __c7, 0)),
-          indications: S.optional(S.String),
+          answer: S.optional(S.String),
+          question: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Grocery" });
+      ).annotate({ identifier: "QuestionAndAnswer" });
+    case 11:
+      return S.Array(__S(362, __c11, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          logo: S.optional(S.String),
-          validUntil: S.optional(S.String),
-          documentLink: S.optional(S.String),
-          code: S.optional(S.String),
-          link: S.optional(S.String),
-          labelLink: S.optional(S.String),
-          value: S.optional(S.String),
-          authority: S.optional(S.String),
-          name: S.optional(S.String),
+          identifier: S.optional(S.String),
+          relationshipType: S.optional(S.String),
+          identifierType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleShoppingManufacturersV1ProductCertification" });
+      ).annotate({ identifier: "RelatedProduct" });
     case 13:
       return S.Array(__S(364, __c11, 12));
     case 14:
-      return S.suspend(() =>
-        S.Struct({
-          amount: S.optional(S.Number),
-          unit: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FloatUnit" });
+      return S.Array(__S(356, __c11, 4));
     case 15:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(__S(366, __c11, 14)),
-          dailyPercentage: S.optional(S.Number),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VoluntaryNutritionFact" });
-    case 16:
-      return S.Array(__S(367, __c11, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          totalCarbohydrateDailyPercentage: S.optional(S.Number),
-          potassiumDailyPercentage: S.optional(S.Number),
-          monounsaturatedFat: S.optional(__S(366, __c11, 14)),
-          addedSugars: S.optional(__S(366, __c11, 14)),
-          calciumDailyPercentage: S.optional(S.Number),
-          ironDailyPercentage: S.optional(S.Number),
-          proteinDailyPercentage: S.optional(S.Number),
-          totalFat: S.optional(__S(366, __c11, 14)),
-          addedSugarsDailyPercentage: S.optional(S.Number),
-          energy: S.optional(__S(366, __c11, 14)),
-          folateDailyPercentage: S.optional(S.Number),
-          totalCarbohydrate: S.optional(__S(366, __c11, 14)),
-          servingSizeMeasure: S.optional(__S(366, __c11, 14)),
-          sodiumDailyPercentage: S.optional(S.Number),
-          dietaryFiber: S.optional(__S(366, __c11, 14)),
-          servingsPerContainer: S.optional(S.String),
-          polyunsaturatedFat: S.optional(__S(366, __c11, 14)),
-          saturatedFat: S.optional(__S(366, __c11, 14)),
-          potassium: S.optional(__S(366, __c11, 14)),
-          vitaminDDailyPercentage: S.optional(S.Number),
-          totalFatDailyPercentage: S.optional(S.Number),
-          sodium: S.optional(__S(366, __c11, 14)),
-          vitaminD: S.optional(__S(366, __c11, 14)),
-          energyFromFat: S.optional(__S(366, __c11, 14)),
-          polyols: S.optional(__S(366, __c11, 14)),
-          starch: S.optional(__S(366, __c11, 14)),
-          cholesterol: S.optional(__S(366, __c11, 14)),
-          transFatDailyPercentage: S.optional(S.Number),
-          transFat: S.optional(__S(366, __c11, 14)),
-          folateMcgDfe: S.optional(S.Number),
-          protein: S.optional(__S(366, __c11, 14)),
-          iron: S.optional(__S(366, __c11, 14)),
-          totalSugars: S.optional(__S(366, __c11, 14)),
-          cholesterolDailyPercentage: S.optional(S.Number),
-          totalSugarsDailyPercentage: S.optional(S.Number),
-          nutritionFactMeasure: S.optional(S.String),
-          voluntaryNutritionFact: S.optional(__S(368, __c11, 16)),
-          folateFolicAcid: S.optional(__S(366, __c11, 14)),
-          dietaryFiberDailyPercentage: S.optional(S.Number),
-          servingSizeDescription: S.optional(S.String),
-          calcium: S.optional(__S(366, __c11, 14)),
-          preparedSizeDescription: S.optional(S.String),
-          saturatedFatDailyPercentage: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Nutrition" });
-    case 18:
-      return S.Array(__S(355, __c11, 3));
-    case 19:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "VariantOption" });
-    case 20:
-      return S.Array(__S(371, __c11, 19));
-    case 21:
+    case 16:
+      return S.Array(__S(367, __c11, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           unit: S.optional(S.String),
-          value: S.optional(S.String),
+          amount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "Capacity" });
-    case 22:
+      ).annotate({ identifier: "FloatUnit" });
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          theme: S.optional(S.String),
-          itemGroupId: S.optional(S.String),
-          excludedDestination: S.optional(__S(224, __c7, 0)),
-          suggestedRetailPrice: S.optional(__S(352, __c11, 0)),
-          documentLink: S.optional(__S(224, __c7, 0)),
-          flavor: S.optional(S.String),
-          releaseDate: S.optional(S.String),
+          dailyPercentage: S.optional(S.Number),
+          name: S.optional(S.String),
+          value: S.optional(__S(369, __c11, 17)),
+        }),
+      ).annotate({ identifier: "VoluntaryNutritionFact" });
+    case 19:
+      return S.Array(__S(370, __c11, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          folateMcgDfe: S.optional(S.Number),
+          voluntaryNutritionFact: S.optional(__S(371, __c11, 19)),
+          totalFat: S.optional(__S(369, __c11, 17)),
+          polyols: S.optional(__S(369, __c11, 17)),
+          servingSizeDescription: S.optional(S.String),
+          proteinDailyPercentage: S.optional(S.Number),
+          sodiumDailyPercentage: S.optional(S.Number),
+          cholesterol: S.optional(__S(369, __c11, 17)),
+          cholesterolDailyPercentage: S.optional(S.Number),
+          calcium: S.optional(__S(369, __c11, 17)),
+          preparedSizeDescription: S.optional(S.String),
+          iron: S.optional(__S(369, __c11, 17)),
+          energy: S.optional(__S(369, __c11, 17)),
+          monounsaturatedFat: S.optional(__S(369, __c11, 17)),
+          totalCarbohydrateDailyPercentage: S.optional(S.Number),
+          totalSugarsDailyPercentage: S.optional(S.Number),
+          addedSugars: S.optional(__S(369, __c11, 17)),
+          folateDailyPercentage: S.optional(S.Number),
+          protein: S.optional(__S(369, __c11, 17)),
+          folateFolicAcid: S.optional(__S(369, __c11, 17)),
+          totalFatDailyPercentage: S.optional(S.Number),
+          dietaryFiber: S.optional(__S(369, __c11, 17)),
+          saturatedFat: S.optional(__S(369, __c11, 17)),
+          servingSizeMeasure: S.optional(__S(369, __c11, 17)),
+          potassium: S.optional(__S(369, __c11, 17)),
+          saturatedFatDailyPercentage: S.optional(S.Number),
+          sodium: S.optional(__S(369, __c11, 17)),
+          dietaryFiberDailyPercentage: S.optional(S.Number),
+          potassiumDailyPercentage: S.optional(S.Number),
+          transFatDailyPercentage: S.optional(S.Number),
+          ironDailyPercentage: S.optional(S.Number),
+          transFat: S.optional(__S(369, __c11, 17)),
+          starch: S.optional(__S(369, __c11, 17)),
+          energyFromFat: S.optional(__S(369, __c11, 17)),
+          nutritionFactMeasure: S.optional(S.String),
+          vitaminDDailyPercentage: S.optional(S.Number),
+          vitaminD: S.optional(__S(369, __c11, 17)),
+          polyunsaturatedFat: S.optional(__S(369, __c11, 17)),
+          servingsPerContainer: S.optional(S.String),
+          totalCarbohydrate: S.optional(__S(369, __c11, 17)),
+          addedSugarsDailyPercentage: S.optional(S.Number),
+          totalSugars: S.optional(__S(369, __c11, 17)),
+          calciumDailyPercentage: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Nutrition" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          richProductContent: S.optional(__S(224, __c7, 0)),
+          virtualModelLink: S.optional(S.String),
+          productDetail: S.optional(__S(353, __c11, 1)),
+          disclosureDate: S.optional(S.String),
           productType: S.optional(__S(224, __c7, 0)),
+          intendedCountry: S.optional(__S(224, __c7, 0)),
+          certification: S.optional(__S(355, __c11, 3)),
+          format: S.optional(S.String),
           title: S.optional(S.String),
-          popularityRank: S.optional(S.Number),
+          scent: S.optional(S.String),
+          excludedDestination: S.optional(__S(224, __c7, 0)),
+          gender: S.optional(S.String),
+          featureDescription: S.optional(__S(358, __c11, 6)),
+          ageGroup: S.optional(S.String),
+          pattern: S.optional(S.String),
           productPageUrl: S.optional(S.String),
+          gtin: S.optional(__S(224, __c7, 0)),
+          theme: S.optional(S.String),
+          grocery: S.optional(__S(359, __c11, 7)),
+          productLine: S.optional(S.String),
+          material: S.optional(S.String),
+          sizeSystem: S.optional(S.String),
+          documentLink: S.optional(__S(224, __c7, 0)),
+          imageLink: S.optional(__S(356, __c11, 4)),
+          suggestedRetailPrice: S.optional(__S(360, __c11, 8)),
+          itemGroupId: S.optional(S.String),
+          count: S.optional(__S(361, __c11, 9)),
+          capacity: S.optional(__S(361, __c11, 9)),
+          questionAndAnswer: S.optional(__S(363, __c11, 11)),
+          relatedProduct: S.optional(__S(365, __c11, 13)),
           videoLink: S.optional(__S(224, __c7, 0)),
           color: S.optional(S.String),
-          mpn: S.optional(S.String),
-          productDetail: S.optional(__S(354, __c11, 2)),
-          sizeType: S.optional(__S(224, __c7, 0)),
-          featureDescription: S.optional(__S(357, __c11, 5)),
-          includedDestination: S.optional(__S(224, __c7, 0)),
-          description: S.optional(S.String),
-          imageLink: S.optional(__S(355, __c11, 3)),
-          questionAndAnswer: S.optional(__S(359, __c11, 7)),
-          material: S.optional(S.String),
-          itemGroupTitle: S.optional(S.String),
-          sizeSystem: S.optional(S.String),
-          ageGroup: S.optional(S.String),
-          relatedProduct: S.optional(__S(361, __c11, 9)),
-          format: S.optional(S.String),
-          intendedCountry: S.optional(__S(224, __c7, 0)),
-          productName: S.optional(S.String),
-          scent: S.optional(S.String),
-          productLine: S.optional(S.String),
-          size: S.optional(S.String),
-          count: S.optional(__S(362, __c11, 10)),
-          targetClientId: S.optional(S.String),
-          pattern: S.optional(S.String),
-          disclosureDate: S.optional(S.String),
-          grocery: S.optional(__S(363, __c11, 11)),
-          gtin: S.optional(__S(224, __c7, 0)),
-          certification: S.optional(__S(365, __c11, 13)),
-          nutrition: S.optional(__S(369, __c11, 17)),
-          richProductContent: S.optional(__S(224, __c7, 0)),
-          additionalImageLink: S.optional(__S(370, __c11, 18)),
           productHighlight: S.optional(__S(224, __c7, 0)),
-          virtualModelLink: S.optional(S.String),
-          variantOption: S.optional(__S(372, __c11, 20)),
+          itemGroupTitle: S.optional(S.String),
+          description: S.optional(S.String),
+          productName: S.optional(S.String),
+          includedDestination: S.optional(__S(224, __c7, 0)),
+          size: S.optional(S.String),
+          releaseDate: S.optional(S.String),
+          additionalImageLink: S.optional(__S(366, __c11, 14)),
+          mpn: S.optional(S.String),
+          sizeType: S.optional(__S(224, __c7, 0)),
+          targetClientId: S.optional(S.String),
+          popularityRank: S.optional(S.Number),
           brand: S.optional(S.String),
-          gender: S.optional(S.String),
-          capacity: S.optional(__S(373, __c11, 21)),
+          flavor: S.optional(S.String),
+          variantOption: S.optional(__S(368, __c11, 16)),
+          nutrition: S.optional(__S(372, __c11, 20)),
         }),
       ).annotate({ identifier: "Attributes" });
   }
@@ -1272,9 +1265,9 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1288,8 +1281,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           productCertifications: S.optional(__S(385, __c12, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListProductCertificationsResponse" });
   }
@@ -1300,10 +1293,10 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           include: S.optional(__S(320, __c10, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
