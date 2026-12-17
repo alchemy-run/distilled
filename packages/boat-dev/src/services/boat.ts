@@ -954,10 +954,10 @@ export interface CommandAttachFrame {
   error?: string | undefined;
   message?: string | undefined;
 }
-export type CommandAttachFrameList = Array<CommandAttachFrame>;
+export type AttachCommandResponseItemsList = Array<CommandAttachFrame>;
 export interface AttachCommandResponse {
-  /** Every line of the output stream, in order. It ends after an `exit`, `reconnect` or `error` frame. */
-  items: CommandAttachFrameList;
+  /** Every message of the stream, in order, as the server wrote them. */
+  items: AttachCommandResponseItemsList;
 }
 export type BrowserRequestTheme = "light" | "dark";
 export interface BrowserRequest {
@@ -2418,7 +2418,7 @@ export interface SandboxEvent {
   data?: SandboxEventDataMap | undefined;
   [key: string]: unknown;
 }
-export type EventStreamFrameStreamedMessageIds = Array<string>;
+export type EventStreamFrameStreamedMessageIdsList = Array<string>;
 export type PromptRunStatus =
   | "sending"
   | "queued"
@@ -2454,15 +2454,15 @@ export interface EventStreamFrame {
   text?: string | undefined;
   event?: SandboxEvent | undefined;
   cursor?: string | null | undefined;
-  streamedMessageIds?: EventStreamFrameStreamedMessageIds | undefined;
+  streamedMessageIds?: EventStreamFrameStreamedMessageIdsList | undefined;
   promptRun?: PromptRun | undefined;
   error?: string | undefined;
   message?: string | undefined;
 }
-export type EventStreamFrameList = Array<EventStreamFrame>;
+export type EventsStreamResponseItemsList = Array<EventStreamFrame>;
 export interface EventsStreamResponse {
-  /** Every line of the event stream, in order. It ends after a `done`, `reconnect` or `error` frame. */
-  items: EventStreamFrameList;
+  /** Every message of the stream, in order, as the server wrote them. */
+  items: EventsStreamResponseItemsList;
 }
 /** Variables for this command only. Not saved in the command history. Maximum 32 KB and 1,000 variables. */
 export type ExecuteSandboxCommandRequestEnvMap = { [key: string]: string | undefined };
