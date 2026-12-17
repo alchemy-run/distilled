@@ -1830,18 +1830,56 @@ const STREAM_MEDIA_TYPES: ReadonlySet<string> = new Set([
   "application/x-ndjson",
 ]);
 
+/** The fields of one Server-Sent Event, as a spec names them. */
+const SSE_EVENT_FIELDS: ReadonlySet<string> = new Set(["event", "data", "id", "retry"]);
+
+/**
+ * An SSE event schema whose `data` is a JSON string with a `contentSchema`
+ * (OpenAPI 3.1, as Effect's `HttpApi` writes it), with `data` set to that
+ * schema: the framing parses `data` as JSON before it decodes the event.
+ */
+const sseEventSchema = (ctx: Ctx, schema: any): any => {
+  const resolved = deref(ctx, schema);
+  const data = deref(ctx, resolved?.properties?.data);
+  if (
+    data?.type !== "string" ||
+    typeof data.contentMediaType !== "string" ||
+    !/json/i.test(data.contentMediaType) ||
+    data.contentSchema === undefined
+  ) {
+    return schema;
+  }
+  return { ...resolved, properties: { ...resolved.properties, data: data.contentSchema } };
+};
+
+/**
+ * Whether an SSE message schema describes the whole event, `{ event, data,
+ * id? }` (or a union of such events), rather than its `data` alone.
+ */
+const isSseEvent = (ctx: Ctx, schema: any): boolean => {
+  const resolved = deref(ctx, schema);
+  const members = [...(resolved?.oneOf ?? []), ...(resolved?.anyOf ?? [])];
+  if (members.length > 0) return members.every((m: any) => isSseEvent(ctx, m));
+  const props = Object.keys(resolved?.properties ?? {});
+  return props.includes("data") && props.every((p) => SSE_EVENT_FIELDS.has(p));
+};
+
 /**
  * The schema of one message of a streaming response and the media type it is
  * streamed as, or `undefined` when the success response is not one. A response is a stream when its only
  * content is a streaming media type ({@link STREAM_MEDIA_TYPES}); its schema
  * then describes one message, the usual reading of an event stream. A schema
  * that is a bare string says nothing about a message, so it is no stream.
+ *
+ * An SSE schema that describes the whole event (`{ event, data, id? }`) sets
+ * `envelope`: each message is the event with its `data` parsed, and the SDK
+ * frames it with `Sse.make({ envelope: true })`.
  */
 const streamItemSchema = (
   ctx: Ctx,
   responses: any,
   order: readonly string[],
-): { readonly schema: any; readonly mediaType: string } | undefined => {
+): { readonly schema: any; readonly mediaType: string; readonly envelope: boolean } | undefined => {
   if (ctx.version === "2.0") return undefined;
   for (const code of order) {
     const raw = responses?.[code];
@@ -1860,7 +1898,23 @@ const streamItemSchema = (
       const schema = media?.schema;
       if (schema === undefined || typeof schema !== "object") continue;
       if (deref(ctx, schema)?.type === "string") continue;
-      return { schema, mediaType: type.split(";")[0]!.trim().toLowerCase() };
+      const mediaType = type.split(";")[0]!.trim().toLowerCase();
+      if (mediaType !== "text/event-stream" || !isSseEvent(ctx, schema)) {
+        return { schema, mediaType, envelope: false };
+      }
+      const { oneOf, anyOf, ...rest } = deref(ctx, schema);
+      const members: any[] = [...(oneOf ?? []), ...(anyOf ?? [])];
+      const parsed = members.map((m) => sseEventSchema(ctx, m));
+      return {
+        schema:
+          members.length === 0
+            ? sseEventSchema(ctx, schema)
+            : parsed.every((m, i) => m === members[i])
+              ? schema
+              : { ...rest, oneOf: parsed },
+        mediaType,
+        envelope: true,
+      };
     }
     return undefined;
   }
@@ -2628,7 +2682,11 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
       const documentation = opDoc(op);
       if (documentation) traits["smithy.api#documentation"] = documentation;
       if (pagination) traits["smithy.api#paginated"] = pagination;
-      if (stream !== undefined) traits[SERVER_STREAMING_TRAIT] = { mediaType: stream.mediaType };
+      if (stream !== undefined) {
+        traits[SERVER_STREAMING_TRAIT] = stream.envelope
+          ? { mediaType: stream.mediaType, envelope: true }
+          : { mediaType: stream.mediaType };
+      }
       if (errorBodies.length > 0) traits[ERROR_BODIES_TRAIT] = errorBodies;
       if (contentType) traits[CONTENT_TYPE_TRAIT] = contentType;
       if (options.apiVersion !== undefined) {

@@ -63,13 +63,61 @@ describe("serverStreaming", () => {
   test("a response that is only a stream of messages is a server-streaming operation", () => {
     const model = convert(sse, true);
     const op = model.shapes[`${ns}#StreamJobEvents`];
-    expect(op.traits[SERVER_STREAMING_TRAIT]).toEqual({ mediaType: "text/event-stream" });
+    expect(op.traits[SERVER_STREAMING_TRAIT]).toMatchObject({ mediaType: "text/event-stream" });
     const output = model.shapes[op.output.target];
     expect(output.traits["smithy.api#output"]).toEqual({});
     expect(output.members.items.traits["smithy.api#required"]).toEqual({});
     const list = model.shapes[output.members.items.target];
     expect(list.type).toBe("list");
     expect(model.shapes[list.member.target].type).toBe("union");
+  });
+
+  test("an SSE schema of whole events sets envelope", () => {
+    const op = convert(sse, true).shapes[`${ns}#StreamJobEvents`];
+    expect(op.traits[SERVER_STREAMING_TRAIT]).toEqual({
+      mediaType: "text/event-stream",
+      envelope: true,
+    });
+  });
+
+  test("an SSE schema of the data alone sets no envelope", () => {
+    const model = convert(
+      {
+        "text/event-stream": {
+          schema: { type: "object", properties: { delta: { type: "string" } } },
+        },
+      },
+      true,
+    );
+    expect(model.shapes[`${ns}#StreamJobEvents`].traits[SERVER_STREAMING_TRAIT]).toEqual({
+      mediaType: "text/event-stream",
+    });
+  });
+
+  test("an event's JSON-string data is read as its contentSchema", () => {
+    const model = convert(
+      {
+        "text/event-stream": {
+          schema: {
+            type: "object",
+            properties: {
+              event: { type: "string" },
+              data: {
+                type: "string",
+                contentMediaType: "application/json",
+                contentSchema: { type: "object", properties: { n: { type: "integer" } } },
+              },
+            },
+            required: ["event", "data"],
+          },
+        },
+      },
+      true,
+    );
+    const op = model.shapes[`${ns}#StreamJobEvents`];
+    const list = model.shapes[model.shapes[op.output.target].members.items.target];
+    const event = model.shapes[list.member.target];
+    expect(model.shapes[event.members.data.target].type).toBe("structure");
   });
 
   test("an NDJSON stream reads the same way", () => {

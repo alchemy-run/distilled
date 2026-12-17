@@ -36,6 +36,7 @@ import {
   smithyWireName,
   STREAM_WHEN_TRAIT,
   streamMediaTypeOf,
+  streamsSseEvents,
   streamsOutput,
 } from "./members.ts";
 import { camel as _camel, local, lowerFirst, oneLine, q, tsKey, upperFirst } from "./naming.ts";
@@ -1801,7 +1802,10 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       if (streamMediaType !== undefined && !extraConfig.some((l) => /^framing\s*:/.test(l))) {
         throw new Error(
           `${ctx.op.id}: streams as ${streamMediaType} but the SdkSpec sets no \`framing\` for it: ` +
-            "return one from `operationDecl.extraConfig`, or `.stream()` would fail on every call",
+            "return one from `operationDecl.extraConfig`, or `.stream()` would fail on every call" +
+            (streamsSseEvents(ctx.op.def.traits)
+              ? "; its messages are whole SSE events, so frame them with `Sse.make({ envelope: true })`"
+              : ""),
         );
       }
       const streamLines: string[] = [];

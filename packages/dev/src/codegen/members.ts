@@ -28,12 +28,21 @@ export const DEFAULT_TRAIT = "smithy.api#default";
  * per item; generated as `API.makeStreaming`, whose call returns the stream.
  * The proto converter sets it to `{}` (the gRPC transport frames the
  * stream). The OpenAPI converter (`serverStreaming`) sets `{ mediaType }`,
- * the media type the response is streamed as (`text/event-stream`): the SDK
- * must name a framing for it.
+ * the media type the response is streamed as (`text/event-stream`), and
+ * `envelope: true` when each SSE message is the whole event: the SDK must
+ * name a framing for it.
  */
 export const SERVER_STREAMING_TRAIT = "com.distilled.grpc#serverStreaming";
 
 /** The media type an OpenAPI server-streaming operation is streamed as, if its trait names one. */
+/**
+ * Whether an SSE stream's messages are whole events, `{ event, data, id? }`
+ * (the trait's `envelope`), which the SDK frames with `Sse.make({ envelope:
+ * true })`.
+ */
+export const streamsSseEvents = (traits: Record<string, unknown> | undefined): boolean =>
+  (traits?.[SERVER_STREAMING_TRAIT] as { envelope?: unknown } | undefined)?.envelope === true;
+
 export const streamMediaTypeOf = (
   traits: Record<string, unknown> | undefined,
 ): string | undefined => {

@@ -39,6 +39,8 @@ await runOpenApiConvert({
     namespace: "com.opencode.api",
     serviceName: "Opencode",
     skipDeprecated: true,
+    // `GET /api/event` and the session log answer `text/event-stream`.
+    serverStreaming: true,
     unstableOperation: isExperimental,
     operationNames: {
       // `provider.auth` would emit a `ProviderAuthError` union alias that
