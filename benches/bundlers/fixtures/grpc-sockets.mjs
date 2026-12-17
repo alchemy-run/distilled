@@ -9,7 +9,6 @@ import * as CloudflareSockets from "@distilled.cloud/core/grpc-transport-cloudfl
 import * as Effect from "effect/Effect";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 
-/** Sends a request through the transport the layer provides; why it failed. */
 const connect = (layer) =>
   Effect.gen(function* () {
     const client = yield* GrpcTransport;
