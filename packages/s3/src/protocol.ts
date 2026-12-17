@@ -693,7 +693,7 @@ const encodeWith = <A, E, R>(
           fWith,
         );
       }
-      // BRAINSTORM: endpoint rules + SigV4 as one debug span.
+      // Endpoint rules + SigV4 as one debug span.
       return Effect.flatMap(
         Telemetry.phase(
           context,
@@ -719,7 +719,7 @@ const encodeWith = <A, E, R>(
   // Serialize the input (protocol serializer + annotation middleware)
   const request = plan.build(input);
   return Effect.flatMap(
-    // BRAINSTORM: serialization as its own debug span.
+    // Serialization as its own debug span.
     traceDebug ? Telemetry.phase(context, "aws.serialize", request) : request,
     sendSigned,
   );
