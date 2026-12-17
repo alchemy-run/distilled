@@ -6571,13 +6571,13 @@ export type ExecuteSandboxCommandError =
   | SandboxNotRunning
   | BoatOpError;
 /** Execute a command in a sandbox Runs the command synchronously by default (timeout configurable via `timeoutSeconds`, 600s cap). With `detached: true` the command starts in the background and a process id is returned immediately; poll `/sandboxes/{sandboxId}/commands/{processId}` for status and logs. With `stream: true` the output arrives as the command writes it, as newline-delimited JSON (`application/x-ndjson`): `{"type":"started"}`, then `{"type":"stdout"|"stderr","data":"..."}` per chunk, and last `{"type":"exit",...}` (the synchronous result without stdout/stderr) or `{"type":"error","error":"...","message":"..."}`. Returns 400 invalid_timeout when `timeoutSeconds` is not an integer in 1-600. A command sent while the sandbox is still starting (right after a resume) waits up to 60s for it to be ready instead of failing; 409 boat_starting (retryable) is returned only if it is still not ready by then. A sandbox that is not starting (`error`, `stopped`) returns 409 sandbox_not_ready with `retryable: false` and its `state` at once: resume or recover it first. Command execution is never retried automatically: a 502 boat_direct_failed means the command may already be running on the sandbox. Every command and its output are kept 24 hours in the command history (`/sandboxes/{sandboxId}/command-history`), readable while the sandbox is stopped. */
-export const executeSandboxCommand: API.StreamingOperationMethod<
+export const executeSandboxCommand: API.StreamableOperationMethod<
   ExecuteSandboxCommandRequest,
   ExecuteSandboxCommandResponse,
   ExecuteSandboxCommandError,
   BoatOpContext,
   CommandStreamFrame
-> = /*@__PURE__*/ API.makeStreaming(() => ({
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(5824, __c182, 0) as any as S.Schema<ExecuteSandboxCommandRequest>,
   output: __S(5825, __c182, 1) as any as S.Schema<ExecuteSandboxCommandResponse>,
   errors: [BadRequest, NotFound, Conflict, SandboxNotRunning],

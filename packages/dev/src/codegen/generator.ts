@@ -898,6 +898,22 @@ export interface GeneratedService {
   operations: number;
 }
 
+/** The core type of each kind of generated operation. */
+const OPERATION_TYPE = {
+  plain: "OperationMethod",
+  paginated: "PaginatedOperationMethod",
+  stream: "StreamingOperationMethod",
+  streamable: "StreamableOperationMethod",
+} as const;
+
+/** The core function that makes each kind of generated operation. */
+const OPERATION_FACTORY = {
+  plain: "API.make",
+  paginated: "API.makePaginated",
+  stream: "API.makeStreaming",
+  streamable: "API.makeStreamable",
+} as const;
+
 /** Compile one Smithy model into a service module. */
 export const generateService = (model: any, spec: SdkSpec): GeneratedService => {
   // `"true" | "false"` request members become real booleans that travel as
@@ -1759,14 +1775,23 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       const overrides = decl.overrides?.(ctx);
       const contextType = overrides?.contextType ?? decl.contextType;
       const paginated = ctx.pagination !== undefined;
-      const streaming = !paginated && streamsOutput(ctx.op.def.traits);
-      if (streaming && !spec.streams) {
+      const streamWhen = paginated ? undefined : streamWhenOf(ctx.op);
+      // `stream`: every response is a stream, so the call returns it.
+      // `streamable`: a normal call; `.stream()` sends the input that asks
+      // for a stream (`streamWhen`).
+      const kind: "plain" | "paginated" | "stream" | "streamable" = paginated
+        ? "paginated"
+        : streamWhen !== undefined
+          ? "streamable"
+          : streamsOutput(ctx.op.def.traits)
+            ? "stream"
+            : "plain";
+      if ((kind === "stream" || kind === "streamable") && !spec.streams) {
         throw new Error(
           `${ctx.op.id}: a server-streaming operation needs a protocol that streams; ` +
             "set `streams: true` on the SdkSpec only if its protocol implements `stream`",
         );
       }
-      const streamWhen = streaming ? streamWhenOf(ctx.op) : undefined;
       const streamLines: string[] = [];
       if (streamWhen !== undefined) {
         if (shapes[streamWhen.items] === undefined) {
@@ -1805,7 +1830,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
           : "";
       const typeAnnotation =
         overrides?.typeAnnotation ??
-        `API.${paginated ? "PaginatedOperationMethod" : streaming ? "StreamingOperationMethod" : "OperationMethod"}<\n` +
+        `API.${OPERATION_TYPE[kind]}<\n` +
           `  ${ctx.inputName}${callInput},\n` +
           `  ${ctx.outputTsType},\n` +
           `  ${ctx.opName}Error,\n` +
@@ -1835,7 +1860,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         operationConst({
           exportName: ctx.exportName,
           typeAnnotation,
-          factory: paginated ? "API.makePaginated" : streaming ? "API.makeStreaming" : "API.make",
+          factory: OPERATION_FACTORY[kind],
           pure,
           extraArg: paginated ? opProfile.get(ctx.op.id)?.strategy : undefined,
           config,
