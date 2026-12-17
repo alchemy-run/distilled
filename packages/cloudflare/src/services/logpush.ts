@@ -59,6 +59,23 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+export class DestinationUnauthorized
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<DestinationUnauthorized>()("DestinationUnauthorized", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ status: 400, message: { matches: "error validating destination:.*status=401" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<Forbidden>()("Forbidden", {
@@ -1161,8 +1178,8 @@ export const checkDestinationExistsForAccount: API.OperationMethod<
   CheckDestinationExistsForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<CheckDestinationExistsForAccountRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<CheckDestinationExistsForAccountResponse>,
+  input: __S(140, __c35, 0) as any as S.Schema<CheckDestinationExistsForAccountRequest>,
+  output: __S(144, __c36, 0) as any as S.Schema<CheckDestinationExistsForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1179,8 +1196,8 @@ export const checkDestinationExistsForZone: API.OperationMethod<
   CheckDestinationExistsForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c36, 0) as any as S.Schema<CheckDestinationExistsForZoneRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<CheckDestinationExistsForZoneResponse>,
+  input: __S(148, __c37, 0) as any as S.Schema<CheckDestinationExistsForZoneRequest>,
+  output: __S(144, __c36, 0) as any as S.Schema<CheckDestinationExistsForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1197,8 +1214,8 @@ export const createEdge: API.OperationMethod<
   CreateEdgeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(148, __c37, 0) as any as S.Schema<CreateEdgeRequest>,
-  output: __S(149, __c37, 1) as any as S.Schema<CreateEdgeResponse>,
+  input: __S(152, __c38, 0) as any as S.Schema<CreateEdgeRequest>,
+  output: __S(153, __c38, 1) as any as S.Schema<CreateEdgeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1207,7 +1224,7 @@ export const createEdge: API.OperationMethod<
   span: "CreateEdge",
 }));
 
-export type CreateJobForAccountError = CloudflareOpError;
+export type CreateJobForAccountError = DestinationUnauthorized | CloudflareOpError;
 /** Create Logpush job Creates a new Logpush job for an account. */
 export const createJobForAccount: API.OperationMethod<
   CreateJobForAccountRequest,
@@ -1215,9 +1232,9 @@ export const createJobForAccount: API.OperationMethod<
   CreateJobForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c38, 0) as any as S.Schema<CreateJobForAccountRequest>,
-  output: __S(160, __c40, 0) as any as S.Schema<CreateJobForAccountResponse>,
-  errors: [],
+  input: __S(156, __c39, 0) as any as S.Schema<CreateJobForAccountRequest>,
+  output: __S(164, __c41, 0) as any as S.Schema<CreateJobForAccountResponse>,
+  errors: [DestinationUnauthorized],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -1225,7 +1242,7 @@ export const createJobForAccount: API.OperationMethod<
   span: "CreateJobForAccount",
 }));
 
-export type CreateJobForZoneError = CloudflareOpError;
+export type CreateJobForZoneError = DestinationUnauthorized | CloudflareOpError;
 /** Create Logpush job Creates a new Logpush job for a zone. */
 export const createJobForZone: API.OperationMethod<
   CreateJobForZoneRequest,
@@ -1233,9 +1250,9 @@ export const createJobForZone: API.OperationMethod<
   CreateJobForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(164, __c41, 0) as any as S.Schema<CreateJobForZoneRequest>,
-  output: __S(160, __c40, 0) as any as S.Schema<CreateJobForZoneResponse>,
-  errors: [],
+  input: __S(168, __c42, 0) as any as S.Schema<CreateJobForZoneRequest>,
+  output: __S(164, __c41, 0) as any as S.Schema<CreateJobForZoneResponse>,
+  errors: [DestinationUnauthorized],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -1251,8 +1268,8 @@ export const createOwnershipChallengeForAccount: API.OperationMethod<
   CreateOwnershipChallengeForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c42, 0) as any as S.Schema<CreateOwnershipChallengeForAccountRequest>,
-  output: __S(172, __c43, 0) as any as S.Schema<CreateOwnershipChallengeForAccountResponse>,
+  input: __S(172, __c43, 0) as any as S.Schema<CreateOwnershipChallengeForAccountRequest>,
+  output: __S(176, __c44, 0) as any as S.Schema<CreateOwnershipChallengeForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1269,8 +1286,8 @@ export const createOwnershipChallengeForZone: API.OperationMethod<
   CreateOwnershipChallengeForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c44, 0) as any as S.Schema<CreateOwnershipChallengeForZoneRequest>,
-  output: __S(172, __c43, 0) as any as S.Schema<CreateOwnershipChallengeForZoneResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreateOwnershipChallengeForZoneRequest>,
+  output: __S(176, __c44, 0) as any as S.Schema<CreateOwnershipChallengeForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1287,8 +1304,8 @@ export const createTransformer: API.OperationMethod<
   CreateTransformerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateTransformerRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<CreateTransformerResponse>,
+  input: __S(4, __c1, 0) as any as S.Schema<CreateTransformerRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<CreateTransformerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1305,8 +1322,8 @@ export const deleteJobForAccount: API.OperationMethod<
   DeleteJobForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<DeleteJobForAccountRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<DeleteJobForAccountResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<DeleteJobForAccountRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<DeleteJobForAccountResponse>,
   errors: [JobNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1323,8 +1340,8 @@ export const deleteJobForZone: API.OperationMethod<
   DeleteJobForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<DeleteJobForZoneRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<DeleteJobForZoneResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<DeleteJobForZoneRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<DeleteJobForZoneResponse>,
   errors: [JobNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1341,8 +1358,8 @@ export const deleteTransformer: API.OperationMethod<
   DeleteTransformerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<DeleteTransformerRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<DeleteTransformerResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<DeleteTransformerRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<DeleteTransformerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1361,8 +1378,8 @@ export const getEdge: API.PaginatedOperationMethod<
   InstantLogsJob
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(28, __c7, 0) as any as S.Schema<GetEdgeRequest>,
-    output: __S(31, __c7, 3) as any as S.Schema<GetEdgeResponse>,
+    input: __S(32, __c8, 0) as any as S.Schema<GetEdgeRequest>,
+    output: __S(35, __c8, 3) as any as S.Schema<GetEdgeResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1382,8 +1399,8 @@ export const getJobForAccount: API.OperationMethod<
   GetJobForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetJobForAccountRequest>,
-  output: __S(160, __c40, 0) as any as S.Schema<GetJobForAccountResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<GetJobForAccountRequest>,
+  output: __S(164, __c41, 0) as any as S.Schema<GetJobForAccountResponse>,
   errors: [JobNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1400,8 +1417,8 @@ export const getJobForZone: API.OperationMethod<
   GetJobForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetJobForZoneRequest>,
-  output: __S(160, __c40, 0) as any as S.Schema<GetJobForZoneResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<GetJobForZoneRequest>,
+  output: __S(164, __c41, 0) as any as S.Schema<GetJobForZoneResponse>,
   errors: [JobNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1418,8 +1435,8 @@ export const getTransformer: API.OperationMethod<
   GetTransformerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<GetTransformerRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<GetTransformerResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<GetTransformerRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<GetTransformerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1436,8 +1453,8 @@ export const getTransformerContent: API.OperationMethod<
   GetTransformerContentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<GetTransformerContentRequest>,
-  output: __S(45, __c11, 1) as any as S.Schema<GetTransformerContentResponse>,
+  input: __S(48, __c12, 0) as any as S.Schema<GetTransformerContentRequest>,
+  output: __S(49, __c12, 1) as any as S.Schema<GetTransformerContentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1454,8 +1471,8 @@ export const listDatasetFieldsForAccount: API.OperationMethod<
   ListDatasetFieldsForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<ListDatasetFieldsForAccountRequest>,
-  output: __S(53, __c13, 1) as any as S.Schema<ListDatasetFieldsForAccountResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<ListDatasetFieldsForAccountRequest>,
+  output: __S(57, __c14, 1) as any as S.Schema<ListDatasetFieldsForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1472,8 +1489,8 @@ export const listDatasetFieldsForZone: API.OperationMethod<
   ListDatasetFieldsForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<ListDatasetFieldsForZoneRequest>,
-  output: __S(53, __c13, 1) as any as S.Schema<ListDatasetFieldsForZoneResponse>,
+  input: __S(60, __c15, 0) as any as S.Schema<ListDatasetFieldsForZoneRequest>,
+  output: __S(57, __c14, 1) as any as S.Schema<ListDatasetFieldsForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1492,8 +1509,8 @@ export const listDatasetJobsForAccount: API.PaginatedOperationMethod<
   LogpushJob
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(60, __c15, 0) as any as S.Schema<ListDatasetJobsForAccountRequest>,
-    output: __S(66, __c16, 2) as any as S.Schema<ListDatasetJobsForAccountResponse>,
+    input: __S(64, __c16, 0) as any as S.Schema<ListDatasetJobsForAccountRequest>,
+    output: __S(70, __c17, 2) as any as S.Schema<ListDatasetJobsForAccountResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1515,8 +1532,8 @@ export const listDatasetJobsForZone: API.PaginatedOperationMethod<
   LogpushJob
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(68, __c17, 0) as any as S.Schema<ListDatasetJobsForZoneRequest>,
-    output: __S(66, __c16, 2) as any as S.Schema<ListDatasetJobsForZoneResponse>,
+    input: __S(72, __c18, 0) as any as S.Schema<ListDatasetJobsForZoneRequest>,
+    output: __S(70, __c17, 2) as any as S.Schema<ListDatasetJobsForZoneResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1538,8 +1555,8 @@ export const listJobsForAccount: API.PaginatedOperationMethod<
   LogpushJob
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(72, __c18, 0) as any as S.Schema<ListJobsForAccountRequest>,
-    output: __S(66, __c16, 2) as any as S.Schema<ListJobsForAccountResponse>,
+    input: __S(76, __c19, 0) as any as S.Schema<ListJobsForAccountRequest>,
+    output: __S(70, __c17, 2) as any as S.Schema<ListJobsForAccountResponse>,
     errors: [Forbidden, NotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1561,8 +1578,8 @@ export const listJobsForZone: API.PaginatedOperationMethod<
   LogpushJob
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(76, __c19, 0) as any as S.Schema<ListJobsForZoneRequest>,
-    output: __S(66, __c16, 2) as any as S.Schema<ListJobsForZoneResponse>,
+    input: __S(80, __c20, 0) as any as S.Schema<ListJobsForZoneRequest>,
+    output: __S(70, __c17, 2) as any as S.Schema<ListJobsForZoneResponse>,
     errors: [Forbidden, NotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1582,8 +1599,8 @@ export const listTransformers: API.OperationMethod<
   ListTransformersError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<ListTransformersRequest>,
-  output: __S(83, __c20, 3) as any as S.Schema<ListTransformersResponse>,
+  input: __S(84, __c21, 0) as any as S.Schema<ListTransformersRequest>,
+  output: __S(87, __c21, 3) as any as S.Schema<ListTransformersResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1600,8 +1617,8 @@ export const listTransformerVersions: API.OperationMethod<
   ListTransformerVersionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<ListTransformerVersionsRequest>,
-  output: __S(87, __c21, 3) as any as S.Schema<ListTransformerVersionsResponse>,
+  input: __S(88, __c22, 0) as any as S.Schema<ListTransformerVersionsRequest>,
+  output: __S(91, __c22, 3) as any as S.Schema<ListTransformerVersionsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1618,8 +1635,8 @@ export const previewTransformer: API.OperationMethod<
   PreviewTransformerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(89, __c22, 1) as any as S.Schema<PreviewTransformerRequest>,
-  output: __S(91, __c22, 3) as any as S.Schema<PreviewTransformerResponse>,
+  input: __S(93, __c23, 1) as any as S.Schema<PreviewTransformerRequest>,
+  output: __S(95, __c23, 3) as any as S.Schema<PreviewTransformerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1628,7 +1645,7 @@ export const previewTransformer: API.OperationMethod<
   span: "PreviewTransformer",
 }));
 
-export type UpdateJobForAccountError = CloudflareOpError;
+export type UpdateJobForAccountError = DestinationUnauthorized | CloudflareOpError;
 /** Update Logpush job Updates a Logpush job. */
 export const updateJobForAccount: API.OperationMethod<
   UpdateJobForAccountRequest,
@@ -1636,9 +1653,9 @@ export const updateJobForAccount: API.OperationMethod<
   UpdateJobForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<UpdateJobForAccountRequest>,
-  output: __S(160, __c40, 0) as any as S.Schema<UpdateJobForAccountResponse>,
-  errors: [],
+  input: __S(96, __c24, 0) as any as S.Schema<UpdateJobForAccountRequest>,
+  output: __S(164, __c41, 0) as any as S.Schema<UpdateJobForAccountResponse>,
+  errors: [DestinationUnauthorized],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -1646,7 +1663,7 @@ export const updateJobForAccount: API.OperationMethod<
   span: "UpdateJobForAccount",
 }));
 
-export type UpdateJobForZoneError = CloudflareOpError;
+export type UpdateJobForZoneError = DestinationUnauthorized | CloudflareOpError;
 /** Update Logpush job Updates a Logpush job. */
 export const updateJobForZone: API.OperationMethod<
   UpdateJobForZoneRequest,
@@ -1654,9 +1671,9 @@ export const updateJobForZone: API.OperationMethod<
   UpdateJobForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<UpdateJobForZoneRequest>,
-  output: __S(160, __c40, 0) as any as S.Schema<UpdateJobForZoneResponse>,
-  errors: [],
+  input: __S(100, __c25, 0) as any as S.Schema<UpdateJobForZoneRequest>,
+  output: __S(164, __c41, 0) as any as S.Schema<UpdateJobForZoneResponse>,
+  errors: [DestinationUnauthorized],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -1672,8 +1689,8 @@ export const updateTransformer: API.OperationMethod<
   UpdateTransformerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(108, __c27, 0) as any as S.Schema<UpdateTransformerRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<UpdateTransformerResponse>,
+  input: __S(104, __c26, 0) as any as S.Schema<UpdateTransformerRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<UpdateTransformerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1690,8 +1707,8 @@ export const validateDestinationForAccount: API.OperationMethod<
   ValidateDestinationForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<ValidateDestinationForAccountRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<ValidateDestinationForAccountResponse>,
+  input: __S(108, __c27, 0) as any as S.Schema<ValidateDestinationForAccountRequest>,
+  output: __S(112, __c28, 0) as any as S.Schema<ValidateDestinationForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1708,8 +1725,8 @@ export const validateDestinationForZone: API.OperationMethod<
   ValidateDestinationForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c30, 0) as any as S.Schema<ValidateDestinationForZoneRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<ValidateDestinationForZoneResponse>,
+  input: __S(116, __c29, 0) as any as S.Schema<ValidateDestinationForZoneRequest>,
+  output: __S(112, __c28, 0) as any as S.Schema<ValidateDestinationForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1726,8 +1743,8 @@ export const validateOriginForAccount: API.OperationMethod<
   ValidateOriginForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<ValidateOriginForAccountRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<ValidateOriginForAccountResponse>,
+  input: __S(120, __c30, 0) as any as S.Schema<ValidateOriginForAccountRequest>,
+  output: __S(112, __c28, 0) as any as S.Schema<ValidateOriginForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1744,8 +1761,8 @@ export const validateOriginForZone: API.OperationMethod<
   ValidateOriginForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c32, 0) as any as S.Schema<ValidateOriginForZoneRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<ValidateOriginForZoneResponse>,
+  input: __S(124, __c31, 0) as any as S.Schema<ValidateOriginForZoneRequest>,
+  output: __S(112, __c28, 0) as any as S.Schema<ValidateOriginForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1762,8 +1779,8 @@ export const validateOwnershipChallengeForAccount: API.OperationMethod<
   ValidateOwnershipChallengeForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(132, __c33, 0) as any as S.Schema<ValidateOwnershipChallengeForAccountRequest>,
-  output: __S(136, __c34, 0) as any as S.Schema<ValidateOwnershipChallengeForAccountResponse>,
+  input: __S(128, __c32, 0) as any as S.Schema<ValidateOwnershipChallengeForAccountRequest>,
+  output: __S(132, __c33, 0) as any as S.Schema<ValidateOwnershipChallengeForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1780,8 +1797,8 @@ export const validateOwnershipChallengeForZone: API.OperationMethod<
   ValidateOwnershipChallengeForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(140, __c35, 0) as any as S.Schema<ValidateOwnershipChallengeForZoneRequest>,
-  output: __S(136, __c34, 0) as any as S.Schema<ValidateOwnershipChallengeForZoneResponse>,
+  input: __S(136, __c34, 0) as any as S.Schema<ValidateOwnershipChallengeForZoneRequest>,
+  output: __S(132, __c33, 0) as any as S.Schema<ValidateOwnershipChallengeForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1792,6 +1809,19 @@ export const validateOwnershipChallengeForZone: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/logpush/ownership", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateOwnershipChallengeForZoneRequest" });
+  }
+}
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1812,7 +1842,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "CreateTransformerRequest" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1824,15 +1854,15 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "TransformerJobRef" });
     case 1:
-      return S.Array(__S(4, __c1, 0));
+      return S.Array(__S(8, __c2, 0));
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          associatedJobs: S.optional(S.NullOr(__S(5, __c1, 1)).pipe(T.Body("associated_jobs"))),
+          associatedJobs: S.optional(S.NullOr(__S(9, __c2, 1)).pipe(T.Body("associated_jobs"))),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           dataset: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
@@ -1843,7 +1873,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "CreateTransformerResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1862,7 +1892,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeleteJobForAccountRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1872,7 +1902,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteJobForAccountResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1887,7 +1917,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteJobForZoneRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1906,7 +1936,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteTransformerRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1927,17 +1957,17 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "InstantLogsJob" });
     case 2:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(29, __c7, 1)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(33, __c8, 1)));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(30, __c7, 2).pipe(T.EnvelopePayload()),
+          result: __S(34, __c8, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetEdgeResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1956,7 +1986,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetJobForAccountRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1969,7 +1999,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetJobForZoneRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1988,7 +2018,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetTransformerRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2014,7 +2044,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetTransformerContentResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2033,17 +2063,17 @@ function __c12(j: number): any {
       ).annotate({ identifier: "ListDatasetFieldsForAccountRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
     case 1:
       return S.suspend(() =>
-        __S(52, __c13, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(56, __c14, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDatasetFieldsForAccountResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2062,7 +2092,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "ListDatasetFieldsForZoneRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2081,7 +2111,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ListDatasetJobsForAccountRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2102,29 +2132,29 @@ function __c16(j: number): any {
           lastComplete: S.optional(S.NullOr(S.String).pipe(T.Body("last_complete"))),
           lastError: S.optional(S.NullOr(S.String).pipe(T.Body("last_error"))),
           logpullOptions: S.optional(S.NullOr(S.String).pipe(T.Body("logpull_options"))),
-          maxUploadBytes: S.optional(S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_bytes"))),
+          maxUploadBytes: S.optional(S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_bytes"))),
           maxUploadIntervalSeconds: S.optional(
-            S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_interval_seconds")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_interval_seconds")),
           ),
           maxUploadRecords: S.optional(
-            S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_records")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_records")),
           ),
           name: S.optional(S.NullOr(S.String)),
-          outputOptions: S.optional(S.NullOr(__S(158, __c39, 2)).pipe(T.Body("output_options"))),
+          outputOptions: S.optional(S.NullOr(__S(162, __c40, 2)).pipe(T.Body("output_options"))),
         }),
       ).annotate({ identifier: "LogpushJob" });
     case 1:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(64, __c16, 0)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(68, __c17, 0)));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(65, __c16, 1).pipe(T.EnvelopePayload()),
+          result: __S(69, __c17, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDatasetJobsForAccountResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2143,7 +2173,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ListDatasetJobsForZoneRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2155,7 +2185,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ListJobsForAccountRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2167,7 +2197,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "ListJobsForZoneRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2186,7 +2216,7 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          associatedJobs: S.optional(S.NullOr(__S(5, __c1, 1)).pipe(T.Body("associated_jobs"))),
+          associatedJobs: S.optional(S.NullOr(__S(9, __c2, 1)).pipe(T.Body("associated_jobs"))),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           dataset: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
@@ -2196,14 +2226,14 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "LogpushTransformer" });
     case 2:
-      return S.Array(__S(81, __c20, 1));
+      return S.Array(__S(85, __c21, 1));
     case 3:
       return S.suspend(() =>
-        __S(82, __c20, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(86, __c21, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListTransformersResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2230,14 +2260,14 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "TransformerVersion" });
     case 2:
-      return S.Array(__S(85, __c21, 1));
+      return S.Array(__S(89, __c22, 1));
     case 3:
       return S.suspend(() =>
-        __S(86, __c21, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(90, __c22, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListTransformerVersionsResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -2245,7 +2275,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          input: __S(88, __c22, 0),
+          input: __S(92, __c23, 0),
           sql: S.String,
         })
           .pipe(
@@ -2258,14 +2288,14 @@ function __c22(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PreviewTransformerRequest" });
     case 2:
-      return S.Array(__S(88, __c22, 0));
+      return S.Array(__S(92, __c23, 0));
     case 3:
       return S.suspend(() =>
-        S.NullOr(__S(90, __c22, 2)).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.NullOr(__S(94, __c23, 2)).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PreviewTransformerResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2281,15 +2311,15 @@ function __c23(j: number): any {
           frequency: S.optional(S.NullOr(S.String)),
           kind: S.optional(S.String),
           logpullOptions: S.optional(S.NullOr(S.String).pipe(T.Body("logpull_options"))),
-          maxUploadBytes: S.optional(S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_bytes"))),
+          maxUploadBytes: S.optional(S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_bytes"))),
           maxUploadIntervalSeconds: S.optional(
-            S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_interval_seconds")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_interval_seconds")),
           ),
           maxUploadRecords: S.optional(
-            S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_records")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_records")),
           ),
           name: S.optional(S.NullOr(S.String)),
-          outputOptions: S.optional(S.NullOr(__S(158, __c39, 2)).pipe(T.Body("output_options"))),
+          outputOptions: S.optional(S.NullOr(__S(162, __c40, 2)).pipe(T.Body("output_options"))),
           ownershipChallenge: S.optional(
             S.String.pipe(T.Body("ownership_challenge"), T.SensitiveValue({})),
           ),
@@ -2305,7 +2335,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "UpdateJobForAccountRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2321,15 +2351,15 @@ function __c24(j: number): any {
           frequency: S.optional(S.NullOr(S.String)),
           kind: S.optional(S.String),
           logpullOptions: S.optional(S.NullOr(S.String).pipe(T.Body("logpull_options"))),
-          maxUploadBytes: S.optional(S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_bytes"))),
+          maxUploadBytes: S.optional(S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_bytes"))),
           maxUploadIntervalSeconds: S.optional(
-            S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_interval_seconds")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_interval_seconds")),
           ),
           maxUploadRecords: S.optional(
-            S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_records")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_records")),
           ),
           name: S.optional(S.NullOr(S.String)),
-          outputOptions: S.optional(S.NullOr(__S(158, __c39, 2)).pipe(T.Body("output_options"))),
+          outputOptions: S.optional(S.NullOr(__S(162, __c40, 2)).pipe(T.Body("output_options"))),
           ownershipChallenge: S.optional(
             S.String.pipe(T.Body("ownership_challenge"), T.SensitiveValue({})),
           ),
@@ -2339,36 +2369,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "UpdateJobForZoneRequest" });
   }
 }
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/logpush/validate/destination/exists",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CheckDestinationExistsForAccountRequest" });
-  }
-}
 function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          exists: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CheckDestinationExistsForAccountResponse" });
-  }
-}
-function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2390,7 +2391,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "UpdateTransformerRequest" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2409,7 +2410,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "ValidateDestinationForAccountRequest" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2420,7 +2421,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "ValidateDestinationForAccountResponse" });
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2439,7 +2440,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "ValidateDestinationForZoneRequest" });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2458,7 +2459,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ValidateOriginForAccountRequest" });
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2473,7 +2474,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "ValidateOriginForZoneRequest" });
   }
 }
-function __c33(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2493,7 +2494,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "ValidateOwnershipChallengeForAccountRequest" });
   }
 }
-function __c34(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2503,7 +2504,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "ValidateOwnershipChallengeForAccountResponse" });
   }
 }
-function __c35(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2523,7 +2524,36 @@ function __c35(j: number): any {
       ).annotate({ identifier: "ValidateOwnershipChallengeForZoneRequest" });
   }
 }
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/logpush/validate/destination/exists",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CheckDestinationExistsForAccountRequest" });
+  }
+}
 function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          exists: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CheckDestinationExistsForAccountResponse" });
+  }
+}
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2542,7 +2572,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "CheckDestinationExistsForZoneRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2567,7 +2597,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "CreateEdgeResponse" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2581,15 +2611,15 @@ function __c38(j: number): any {
           frequency: S.optional(S.NullOr(S.String)),
           kind: S.optional(S.String),
           logpullOptions: S.optional(S.NullOr(S.String).pipe(T.Body("logpull_options"))),
-          maxUploadBytes: S.optional(S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_bytes"))),
+          maxUploadBytes: S.optional(S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_bytes"))),
           maxUploadIntervalSeconds: S.optional(
-            S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_interval_seconds")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_interval_seconds")),
           ),
           maxUploadRecords: S.optional(
-            S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_records")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_records")),
           ),
           name: S.optional(S.NullOr(S.String)),
-          outputOptions: S.optional(S.NullOr(__S(158, __c39, 2)).pipe(T.Body("output_options"))),
+          outputOptions: S.optional(S.NullOr(__S(162, __c40, 2)).pipe(T.Body("output_options"))),
           ownershipChallenge: S.optional(
             S.String.pipe(T.Body("ownership_challenge"), T.SensitiveValue({})),
           ),
@@ -2599,7 +2629,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "CreateJobForAccountRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.Union([S.Number, S.Number]);
@@ -2611,7 +2641,7 @@ function __c39(j: number): any {
           batchPrefix: S.optional(S.NullOr(S.String).pipe(T.Body("batch_prefix"))),
           batchSuffix: S.optional(S.NullOr(S.String).pipe(T.Body("batch_suffix"))),
           fieldDelimiter: S.optional(S.NullOr(S.String).pipe(T.Body("field_delimiter"))),
-          fieldNames: S.optional(S.NullOr(__S(157, __c39, 1)).pipe(T.Body("field_names"))),
+          fieldNames: S.optional(S.NullOr(__S(161, __c40, 1)).pipe(T.Body("field_names"))),
           mergeSubrequests: S.optional(S.NullOr(S.Boolean).pipe(T.Body("merge_subrequests"))),
           outputType: S.optional(S.NullOr(S.String).pipe(T.Body("output_type"))),
           recordDelimiter: S.optional(S.NullOr(S.String).pipe(T.Body("record_delimiter"))),
@@ -2625,7 +2655,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "OutputOptions" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2646,20 +2676,20 @@ function __c40(j: number): any {
           lastComplete: S.optional(S.NullOr(S.String).pipe(T.Body("last_complete"))),
           lastError: S.optional(S.NullOr(S.String).pipe(T.Body("last_error"))),
           logpullOptions: S.optional(S.NullOr(S.String).pipe(T.Body("logpull_options"))),
-          maxUploadBytes: S.optional(S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_bytes"))),
+          maxUploadBytes: S.optional(S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_bytes"))),
           maxUploadIntervalSeconds: S.optional(
-            S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_interval_seconds")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_interval_seconds")),
           ),
           maxUploadRecords: S.optional(
-            S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_records")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_records")),
           ),
           name: S.optional(S.NullOr(S.String)),
-          outputOptions: S.optional(S.NullOr(__S(158, __c39, 2)).pipe(T.Body("output_options"))),
+          outputOptions: S.optional(S.NullOr(__S(162, __c40, 2)).pipe(T.Body("output_options"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateJobForAccountResponse" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2673,15 +2703,15 @@ function __c41(j: number): any {
           frequency: S.optional(S.NullOr(S.String)),
           kind: S.optional(S.String),
           logpullOptions: S.optional(S.NullOr(S.String).pipe(T.Body("logpull_options"))),
-          maxUploadBytes: S.optional(S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_bytes"))),
+          maxUploadBytes: S.optional(S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_bytes"))),
           maxUploadIntervalSeconds: S.optional(
-            S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_interval_seconds")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_interval_seconds")),
           ),
           maxUploadRecords: S.optional(
-            S.NullOr(__S(156, __c39, 0)).pipe(T.Body("max_upload_records")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_records")),
           ),
           name: S.optional(S.NullOr(S.String)),
-          outputOptions: S.optional(S.NullOr(__S(158, __c39, 2)).pipe(T.Body("output_options"))),
+          outputOptions: S.optional(S.NullOr(__S(162, __c40, 2)).pipe(T.Body("output_options"))),
           ownershipChallenge: S.optional(
             S.String.pipe(T.Body("ownership_challenge"), T.SensitiveValue({})),
           ),
@@ -2691,7 +2721,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "CreateJobForZoneRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2706,7 +2736,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "CreateOwnershipChallengeForAccountRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2716,19 +2746,6 @@ function __c43(j: number): any {
           valid: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateOwnershipChallengeForAccountResponse" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/logpush/ownership", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateOwnershipChallengeForZoneRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

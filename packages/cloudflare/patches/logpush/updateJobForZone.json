@@ -1,0 +1,14 @@
+{
+  "description": "Type the destination check's 401 on updateJobForZone: R2 rejects the test write while the destination's credentials are not yet accepted (e.g. an API token minted seconds earlier).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.logpush#PutZonesZoneIdLogpushJobsJobId/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.logpush#DestinationUnauthorized"
+        }
+      ]
+    }
+  ]
+}
