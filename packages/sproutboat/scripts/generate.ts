@@ -14,6 +14,7 @@
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { streamsSseEvents } from "@distilled.cloud/dev/codegen/members";
 import {
   ERROR_MATCHERS_TRAIT,
   NULLABLE_TRAIT,
@@ -64,7 +65,11 @@ const spec: SdkSpec = {
 
   sourceNote: ".generated-specs (specs/spec-mirror-sproutboat/specs/openapi.yaml)",
 
+  // streamBuildEvents answers Server-Sent Events, read as a streaming
+  // operation (`serverStreaming` in scripts/convert.ts).
+  streams: true,
   operationDecl: {
+    extraConfig: (ctx) => (streamsSseEvents(ctx.op.def.traits) ? ["framing: T.sseEvents"] : []),
     contextType: "SproutboatOpContext",
     commonErrorType: "SproutboatOpError",
     serviceErrors: "SproutboatServiceErrors",

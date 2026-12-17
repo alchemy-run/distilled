@@ -45,3 +45,12 @@ export {
   rawResponseSymbol,
   rawResponseRootSymbol,
 } from "@distilled.cloud/core/protocol-rest";
+
+import { make as makeSse } from "@distilled.cloud/core/sse";
+
+/**
+ * The framing of `streamBuildEvents`: each Server-Sent Event is one
+ * message, `{ event, data, id? }`, with `data` parsed from its JSON line.
+ * The server ends the stream after the `done` event.
+ */
+export const sseEvents = /*@__PURE__*/ makeSse({ envelope: true });

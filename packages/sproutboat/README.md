@@ -98,10 +98,16 @@ defaults to `https://dash.sproutboat.com`. To pass the key directly, use
 
 ## Coverage
 
-35 of the spec's 36 operations, in one module on the package root: apps, source and asset uploads,
+All 36 of the spec's operations, in one module on the package root: apps, source and asset uploads,
 builds, secrets, routes, custom domains, D1 queries, R2 objects, metrics, events, notices and
-limits. `GET /v1/builds/{id}/events` is left out: it answers only Server-Sent Events, which the
-SDK's REST protocol does not read. Poll `getBuild` instead, as the example does.
+limits. `streamBuildEvents` returns a stream of the build's Server-Sent Events, each one
+`{ event, data, id? }` and typed by its `event`. The server ends it after `done`:
+
+```ts
+yield* Sproutboat.streamBuildEvents({ id: build.id }).pipe(
+  Stream.runForEach((e) => (e.event === "log" ? Effect.log(e.data.text) : Effect.void)),
+);
+```
 
 Uploads (`putSource`, `putAssetBlob`, `putR2Object`) take a `Uint8Array`, `ArrayBuffer`, `Blob`, string
 or `Stream<Uint8Array>` body (a stream is sent as it is pulled, and never retried); `getR2Object` returns `{ body, contentType }`: the object's bytes as a `Stream<Uint8Array>` read as they arrive (`Stream.mkUint8Array` collects them) and the response's `Content-Type`. An R2 key may contain `/`.

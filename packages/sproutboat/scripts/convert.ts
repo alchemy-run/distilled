@@ -37,6 +37,8 @@ await runOpenApiConvert({
     namespace: "com.sproutboat",
     serviceName: "Sproutboat",
     binaryTypes: true,
+    // `GET /v1/builds/{id}/events` (streamBuildEvents) answers `text/event-stream`.
+    serverStreaming: true,
     // Irregular names, keyed by `METHOD path`; the rest are verbNoun.
     operationNames: {
       "POST /v1/sources/missing": "findMissingSources",
