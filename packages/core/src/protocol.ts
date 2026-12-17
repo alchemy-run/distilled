@@ -110,6 +110,20 @@ export interface Protocol<ProtocolError, Requirements = never> {
   ) => Stream.Stream<unknown, DeclaredError | ProtocolError, Requirements>;
 }
 
+/**
+ * A protocol that runs a whole call itself and has no HTTP request: a peer
+ * on a connection (core/jsonrpc). `API.makeCall` builds its operations.
+ */
+export interface CallProtocol<ProtocolError, Requirements = never> extends Pick<
+  Protocol<ProtocolError, Requirements>,
+  "stream"
+> {
+  readonly call: (
+    operation: Operation,
+    input: unknown,
+  ) => Effect.Effect<unknown, DeclaredError | ProtocolError, Requirements>;
+}
+
 /** What the methods of `P` return: its effects and its stream. */
 type Outcome<P> = P[Extract<keyof P, keyof Protocol<unknown>>] extends infer Method
   ? Method extends (...args: any) => infer Result

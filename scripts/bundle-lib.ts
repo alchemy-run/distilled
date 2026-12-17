@@ -101,6 +101,8 @@ const CORE_GROUPS: Record<string, string[]> = {
   graphql: ["graphql", "query", "graphql.types"],
   // gRPC SDKs; the platform transports stay entries of their own.
   grpc: ["protobuf", "grpc-transport", "protocol-grpc"],
+  // JSON-RPC SDKs: the typed layer and the peer it runs on.
+  jsonrpc: ["jsonrpc", "jsonrpc-peer"],
 };
 const SDK_GROUP = "sdk";
 const VIRTUAL = "distilled-bundle:";

@@ -17,7 +17,7 @@ import { SingleShotGen } from "effect/Utils";
 import { getAnn, getProps, rawResponseRootSymbol } from "./annotations.ts";
 import { isThrottling } from "./category.ts";
 import * as Pagination from "./pagination.ts";
-import type { Operation, Protocol } from "./protocol.ts";
+import type { CallProtocol, Operation, Protocol } from "./protocol.ts";
 import { takeLastRequest } from "./retry-state.ts";
 import {
   type Backoff,
@@ -159,8 +159,10 @@ export interface OperationSchemas<I, O> {
  * The operation's protocol, kept on `prepared` from its first call on (the
  * warm path reads it there).
  */
-const protocolOf = (prepared: Prepared): Effect.Effect<Protocol<any, any>> =>
+const protocolOf = (prepared: Prepared): Effect.Effect<AnyProtocol> =>
   Effect.succeed((prepared.service = prepared.cfg.protocol));
+
+type AnyProtocol = Protocol<any, any> | CallProtocol<any, any>;
 
 export interface OperationConfig<
   I extends S.Top,
@@ -229,6 +231,25 @@ export interface OperationConfig<
    */
   streamInput?: Readonly<Record<string, unknown>>;
 }
+
+/**
+ * The config of an operation whose protocol runs the whole call and has no
+ * HTTP request (see {@link makeCall}).
+ */
+export interface CallOperationConfig<
+  I extends S.Top,
+  O extends S.Top,
+  PE,
+  PR,
+  E extends readonly ApiErrorClass[] = readonly ApiErrorClass[],
+  SE extends readonly ApiErrorClass[] = readonly ApiErrorClass[],
+> extends Omit<OperationConfig<I, O, PE, PR, E, SE>, "protocol"> {
+  protocol: CallProtocol<PE, PR>;
+}
+
+type AnyOperationConfig =
+  | OperationConfig<any, any, any, any, any>
+  | CallOperationConfig<any, any, any, any, any>;
 
 /**
  * Wrap one operation call with the caller-provided retry policy, if the
@@ -305,7 +326,7 @@ const backoffSleep = (
  */
 const applyRetry = (
   base: Effect.Effect<any, any, any>,
-  cfg: OperationConfig<any, any, any, any, any>,
+  cfg: AnyOperationConfig,
   debug: Telemetry.DebugHooks | undefined,
 ): Effect.Effect<any, any, any> => {
   const retryKey = cfg.retry;
@@ -412,16 +433,16 @@ const retryWith = (
  * operations) whether or not the operation is ever called.
  */
 interface OperationState {
-  readonly configFn: () => OperationConfig<any, any, any, any, any>;
+  readonly configFn: () => AnyOperationConfig;
   prepared?: Prepared;
   /** Paginated operations only. */
   readonly strategy?: Pagination.PaginationStrategy;
 }
 
 interface Prepared extends Operation {
-  readonly cfg: OperationConfig<any, any, any, any, any>;
+  readonly cfg: AnyOperationConfig;
   /** The operation's protocol, from its first call on (see {@link protocolOf}). */
-  service?: Protocol<any, any>;
+  service?: AnyProtocol;
   /** The operation span's facts, from the telemetry traits. */
   readonly info: Telemetry.OperationInfo;
   /** Input members marked `T.IdempotencyToken()`, with their format; read on the first call. */
@@ -598,14 +619,16 @@ export const encodeRequest = <I, O, E, R>(
     if (state === undefined) return Effect.fail(new SdkError({ message: "not an operation" }));
     const prepared = prepareOr(state);
     if (prepared instanceof SdkError) return Effect.fail(prepared);
-    const encode = (service: Protocol<any, any>) =>
+    const encode = (service: AnyProtocol) =>
       Effect.catchCause(
         Effect.suspend(() =>
-          service.encode({
-            input: withIdempotencyTokens(prepared, input),
-            inputAst: prepared.inputAst,
-            config: prepared.cfg,
-          }),
+          "encode" in service
+            ? service.encode({
+                input: withIdempotencyTokens(prepared, input),
+                inputAst: prepared.inputAst,
+                config: prepared.cfg,
+              })
+            : Effect.fail(new SdkError({ message: `${prepared.info.name} has no HTTP request` })),
         ),
         (cause) => failed(state, cause),
       );
@@ -620,17 +643,19 @@ const defineState = (op: unknown, state: OperationState): OperationState => {
 
 const runWith = (
   p: Prepared,
-  protocol: Protocol<any, any>,
+  protocol: AnyProtocol,
   input: unknown,
 ): Effect.Effect<any, any, any> => {
+  if (!("encode" in protocol)) return protocol.call(p, input);
   if (protocol.call !== undefined) return protocol.call(p, input);
+  const http = protocol;
   const { cfg, inputAst, outputAst, errors } = p;
   return Effect.withFiber((fiber) => {
     const context = fiber.context as Context.Context<any>;
     const client = Context.get(context, HttpClient.HttpClient);
-    return Effect.flatMap(protocol.encode({ input, inputAst, config: cfg }), (request) =>
+    return Effect.flatMap(http.encode({ input, inputAst, config: cfg }), (request) =>
       Effect.flatMap(Send.send(context, client, request), (response) =>
-        protocol.decode({ response, outputAst, errors, config: cfg }),
+        http.decode({ response, outputAst, errors, config: cfg }),
       ),
     );
   });
@@ -797,6 +822,34 @@ export function make<
   MadeError<E, SE, PE>,
   PR | HttpClient.HttpClient
 > {
+  return makeOperation({ configFn }, OperationProto);
+}
+
+/**
+ * What an operation `makeCall` builds can fail with: its own errors, its
+ * service's, its protocol's, and {@link SdkError}.
+ */
+export type CallError<
+  E extends readonly ApiErrorClass[],
+  SE extends readonly ApiErrorClass[],
+  PE,
+> = InstanceType<E[number]> | InstanceType<SE[number]> | PE | SdkError;
+
+/**
+ * {@link make} for a protocol that runs the whole call and has no HTTP
+ * request (core/protocol `CallProtocol`): the operation requires only what
+ * its protocol reads, and fails with no `HttpClientError`.
+ */
+export function makeCall<
+  I extends S.Top,
+  O extends S.Top,
+  PE,
+  PR,
+  const E extends readonly ApiErrorClass[] = readonly [],
+  const SE extends readonly ApiErrorClass[] = readonly [],
+>(
+  configFn: () => CallOperationConfig<I, O, PE, PR, E, SE>,
+): OperationMethod<S.Schema.Type<I>, S.Schema.Type<O>, CallError<E, SE, PE>, PR> {
   return makeOperation({ configFn }, OperationProto);
 }
 
@@ -1042,7 +1095,7 @@ const streamOf = (state: OperationState, input: unknown): Stream.Stream<any, any
         if (prepared instanceof SdkError) return Effect.succeed(Stream.fail(prepared));
         const fixed = prepared.cfg.streamInput;
         const sent = fixed === undefined ? input : { ...(input as object), ...fixed };
-        const run = (service: Protocol<any, any>) =>
+        const run = (service: AnyProtocol) =>
           service.stream === undefined ? cannotStream(prepared) : service.stream(prepared, sent);
         return prepared.service !== undefined
           ? Effect.succeed(run(prepared.service))
