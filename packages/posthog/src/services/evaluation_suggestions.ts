@@ -185,7 +185,7 @@ export interface GetEvaluationSuggestionsSettingsRequest {
   project_id: string;
 }
 export interface EvalSuggestionSettings {
-  /** Whether the project gets suggestions. While false, the list returns none and the weekly run skips the project. */
+  /** Whether the project gets suggestions. While false, the list returns none and the scheduled run skips the project. */
   enabled: boolean;
 }
 export interface ListEvaluationSuggestionsRequest {
@@ -217,7 +217,7 @@ export interface EvalSuggestionList {
 export interface UpdateEvaluationSuggestionsSettingsPartialRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Whether the project gets suggestions. While false, the list returns none and the weekly run skips the project. */
+  /** Whether the project gets suggestions. While false, the list returns none and the scheduled run skips the project. */
   enabled?: boolean | undefined;
 }
 export type CreateEvaluationSuggestionsDismissError = PosthogOpError;

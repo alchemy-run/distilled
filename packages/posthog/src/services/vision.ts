@@ -665,7 +665,7 @@ export interface CreateVisionScannerRequest {
   enabled?: boolean | undefined;
   /** When true, the prompt is augmented with the Signal side mission and the scanner emits PostHog Signals. */
   emits_signals?: boolean | undefined;
-  /** The experiment this scanner's targeting watches, if any. Set null when the experiment targeting is removed. */
+  /** The experiment an older scanner's targeting watches, if any. Read-only in practice: a write that sets or changes it is refused, so set `scope` to watch an experiment. */
   experiment_targeting?: ScannerExperimentTargeting | null | undefined;
   /** Which sessions the scanner watches beyond its filters, and the label it gives each one. Null on a scanner that has no scope watches every session the filters match. A stored scope can be narrowed or widened but not removed, because its experiment is fixed after creation; make a new scanner to watch every session instead. */
   scope?: ScannerExperimentScope | null | undefined;
@@ -692,19 +692,21 @@ export type ScannerStatusReasonEnum =
   | "no_ai_consent"
   | "creator_lost_access"
   | "experiment_deleted"
+  | "experiment_scope_invalid"
   | "credit_limit"
   | "experiment_not_running"
   | "filter_error"
   | "no_principal"
   | "never_matched"
   | "no_matches_since_change";
-/** * `manual` - Turned off by a person * `free_credits_used` - Free credits used * `no_ai_consent` - No AI consent * `creator_lost_access` - Creator lost access * `experiment_deleted` - Experiment deleted */
+/** * `manual` - Turned off by a person * `free_credits_used` - Free credits used * `no_ai_consent` - No AI consent * `creator_lost_access` - Creator lost access * `experiment_deleted` - Experiment deleted * `experiment_scope_invalid` - Invalid experiment scope */
 export type ScannerDisabledReasonEnum =
   | "manual"
   | "free_credits_used"
   | "no_ai_consent"
   | "creator_lost_access"
-  | "experiment_deleted";
+  | "experiment_deleted"
+  | "experiment_scope_invalid";
 /** A Replay Vision scanner: its type, targeting query, and AI configuration. */
 export interface ReplayScannerOutput {
   id: string;
@@ -738,7 +740,7 @@ export interface ReplayScannerOutput {
   enabled?: boolean | undefined;
   /** When true, the prompt is augmented with the Signal side mission and the scanner emits PostHog Signals. */
   emits_signals?: boolean | undefined;
-  /** The experiment this scanner's targeting watches, if any. Set null when the experiment targeting is removed. */
+  /** The experiment an older scanner's targeting watches, if any. Read-only in practice: a write that sets or changes it is refused, so set `scope` to watch an experiment. */
   experiment_targeting?: ScannerExperimentTargeting | null | undefined;
   /** Which sessions the scanner watches beyond its filters, and the label it gives each one. Null on a scanner that has no scope watches every session the filters match. A stored scope can be narrowed or widened but not removed, because its experiment is fixed after creation; make a new scanner to watch every session instead. */
   scope?: ScannerExperimentScope | null | undefined;
@@ -780,7 +782,7 @@ export interface ReplayScannerOutput {
   last_swept_at: string;
   /** Why the scanner's recording filter cannot run, from the last sweep or estimate that tried it. Cleared when the filter changes or a sweep runs it. */
   filter_error: string | null;
-  /** Why the scanner is off, or null when it is on or was created off. `manual`: a person turned it off. `free_credits_used`: a `free_only` scanner stopped when the free credits ran out. `no_ai_consent`: the organization has not approved AI data processing. `creator_lost_access`: the creator can no longer view recordings, which the sweep reads as them, so turning the scanner on requires `take_over_as_creator`. `experiment_deleted`: its experiment was deleted. * `manual` - Turned off by a person * `free_credits_used` - Free credits used * `no_ai_consent` - No AI consent * `creator_lost_access` - Creator lost access * `experiment_deleted` - Experiment deleted */
+  /** Why the scanner is off, or null when it is on or was created off. `manual`: a person turned it off. `free_credits_used`: a `free_only` scanner stopped when the free credits ran out. `no_ai_consent`: the organization has not approved AI data processing. `creator_lost_access`: the creator can no longer view recordings, which the sweep reads as them, so turning the scanner on requires `take_over_as_creator`. `experiment_deleted`: its experiment was deleted. `experiment_scope_invalid`: its experiment scope cannot be read, so it would scan sessions outside the experiment. * `manual` - Turned off by a person * `free_credits_used` - Free credits used * `no_ai_consent` - No AI consent * `creator_lost_access` - Creator lost access * `experiment_deleted` - Experiment deleted * `experiment_scope_invalid` - Invalid experiment scope */
   disabled_reason: ScannerDisabledReasonEnum | null;
   created_at: string;
   /** User who created the scanner. */
@@ -919,7 +921,7 @@ export interface DraftScannerResponse {
   credit_limit: number | null;
   /** Whether the draft runs only on the organization's free monthly credits. Pass it on to create. */
   free_only: boolean;
-  /** The experiment the draft watches, to pass on to create. Null when the draft watches every session the filters match, and on a project without `vision-scanner-scope`, where a drafted experiment stays in the experiment type's `scanner_config` instead. */
+  /** The experiment the draft watches, to pass on to create. Null when the draft watches every session the filters match. */
   scope: ScannerExperimentScope | null;
   /** Recordings a month the drafted scanner is projected to watch under the solved rate. Its credit cost lands at or under `monthly_credit_budget`, except when the budget is below what the minimum sampling rate can reach, where this is the floor and exceeds the budget. Null whenever `sampling_rate` is. */
   estimated_monthly_observations: number | null;
@@ -2981,7 +2983,7 @@ export interface UpdateVisionScannersPartialRequest {
   enabled?: boolean | undefined;
   /** When true, the prompt is augmented with the Signal side mission and the scanner emits PostHog Signals. */
   emits_signals?: boolean | undefined;
-  /** The experiment this scanner's targeting watches, if any. Set null when the experiment targeting is removed. */
+  /** The experiment an older scanner's targeting watches, if any. Read-only in practice: a write that sets or changes it is refused, so set `scope` to watch an experiment. */
   experiment_targeting?: ScannerExperimentTargeting | null | undefined;
   /** Which sessions the scanner watches beyond its filters, and the label it gives each one. Null on a scanner that has no scope watches every session the filters match. A stored scope can be narrowed or widened but not removed, because its experiment is fixed after creation; make a new scanner to watch every session instead. */
   scope?: ScannerExperimentScope | null | undefined;
@@ -4476,7 +4478,7 @@ export const visionScannersDestroy: API.OperationMethod<
 }));
 
 export type VisionScannersDuplicateCreateError = PosthogOpError;
-/** Copy a scanner into a new disabled scanner named "<name> (copy)". Copies the stored model row rather than the serializer's read representation, so a query that no longer validates survives the copy; duplicating through the create endpoint would silently drop it. Experiment targeting is the exception and follows the read path instead. Unlike create, no digest is provisioned: the copy starts disabled and unreviewed. */
+/** Copy a scanner into a new disabled scanner named "<name> (copy)". Copies the stored model row rather than the serializer's read representation, so a query that no longer validates survives the copy; duplicating through the create endpoint would silently drop it. A scanner scoped to an experiment the caller cannot view is refused, not copied without its scope. Legacy experiment targeting is never copied: the copy's experiment lives only in `scope`. A scope that names no variant is copied with the experiment's current variants named, and is refused when they cannot be read. A scanner of the retired experiment type is copied as a summarizer with the same prompt and an experiment scope, because the API no longer writes that type. Unlike create, no digest is provisioned: the copy starts disabled and unreviewed. */
 export const visionScannersDuplicateCreate: API.OperationMethod<
   VisionScannersDuplicateCreateRequest,
   ReplayScannerOutput,

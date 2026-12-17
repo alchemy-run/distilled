@@ -37,7 +37,6 @@ export type CheckTypeEnum =
   | "custom_sql";
 /** Type-specific configuration, validated against the check type's JSON schema. */
 export type CreateDataQualityCheckRequestConfigMap = { [key: string]: unknown | undefined };
-/** * `error` - error * `warn` - warn */
 export type DataQualityCheckSeverityEnum = "error" | "warn";
 /** The check's tags, lowercased and sorted. Writing them replaces every tag the check has. */
 export type CreateDataQualityCheckRequestTagsList = Array<string>;
@@ -439,6 +438,31 @@ export interface DataQualityCheckType {
 export type ListDataQualityChecksCheckTypesResponseBodyList = Array<DataQualityCheckType>;
 export type ListDataQualityChecksCheckTypesResponse =
   ListDataQualityChecksCheckTypesResponseBodyList;
+export interface ListDataQualityChecksFailureAlertsRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** A UUID string identifying this data quality check. */
+  id: string;
+}
+export interface DataQualityAlertDestination {
+  /** Where the alert sends: slack, webhook, teams, discord, or pagerduty. */
+  type: string;
+  /** The Slack channel name, or empty for a destination that has none. */
+  name: string;
+}
+/** The alert's enabled destinations. */
+export type DataQualityFailureAlertDestinationsList = Array<DataQualityAlertDestination>;
+export interface DataQualityFailureAlert {
+  /** Id of the alert on the alerts platform. */
+  id: string;
+  /** Name of the alert. */
+  name: string;
+  /** The alert's enabled destinations. */
+  destinations: DataQualityFailureAlertDestinationsList;
+}
+export type ListDataQualityChecksFailureAlertsResponseBodyList = Array<DataQualityFailureAlert>;
+export type ListDataQualityChecksFailureAlertsResponse =
+  ListDataQualityChecksFailureAlertsResponseBodyList;
 export type ListDataQualityChecksHealthRequestSubjectType =
   | "metric"
   | "posthog_table"
@@ -715,8 +739,8 @@ export const dataQualityChecksDestroy: API.OperationMethod<
   DataQualityChecksDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<DataQualityChecksDestroyRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<DataQualityChecksDestroyResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<DataQualityChecksDestroyRequest>,
+  output: __S(97, __c12, 1) as any as S.Schema<DataQualityChecksDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -733,8 +757,8 @@ export const getDataQualityCheck: API.OperationMethod<
   GetDataQualityCheckError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetDataQualityCheckRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<DataQualityCheck>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetDataQualityCheckRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<DataQualityCheck>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -751,8 +775,8 @@ export const getDataQualityChecksFailingCount: API.OperationMethod<
   GetDataQualityChecksFailingCountError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetDataQualityChecksFailingCountRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<DataQualityFailingCheckCount>,
+  input: __S(120, __c15, 0) as any as S.Schema<GetDataQualityChecksFailingCountRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<DataQualityFailingCheckCount>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -769,8 +793,8 @@ export const getDataQualityChecksOutputSchema: API.OperationMethod<
   GetDataQualityChecksOutputSchemaError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<GetDataQualityChecksOutputSchemaRequest>,
-  output: __S(123, __c15, 3) as any as S.Schema<DataQualityOutputSchema>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetDataQualityChecksOutputSchemaRequest>,
+  output: __S(131, __c16, 3) as any as S.Schema<DataQualityOutputSchema>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -787,8 +811,8 @@ export const getDataQualityChecksSchedule: API.OperationMethod<
   GetDataQualityChecksScheduleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetDataQualityChecksScheduleRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DataQualityCheckSchedule>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetDataQualityChecksScheduleRequest>,
+  output: __S(144, __c18, 0) as any as S.Schema<DataQualityCheckSchedule>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -805,8 +829,8 @@ export const listDataQualityChecks: API.OperationMethod<
   ListDataQualityChecksError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<ListDataQualityChecksRequest>,
-  output: __S(147, __c18, 3) as any as S.Schema<PaginatedDataQualityOverviewCheckList>,
+  input: __S(152, __c19, 0) as any as S.Schema<ListDataQualityChecksRequest>,
+  output: __S(155, __c19, 3) as any as S.Schema<PaginatedDataQualityOverviewCheckList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -823,14 +847,32 @@ export const listDataQualityChecksCheckTypes: API.OperationMethod<
   ListDataQualityChecksCheckTypesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<ListDataQualityChecksCheckTypesRequest>,
-  output: __S(155, __c19, 3) as any as S.Schema<ListDataQualityChecksCheckTypesResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<ListDataQualityChecksCheckTypesRequest>,
+  output: __S(163, __c20, 3) as any as S.Schema<ListDataQualityChecksCheckTypesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDataQualityChecksCheckTypes",
+}));
+
+export type ListDataQualityChecksFailureAlertsError = PosthogOpError;
+/** The enabled data quality alerts you can read that would send this check's failures, with the destinations that hear a failure. Alerts whose creator can no longer see the check are left out. */
+export const listDataQualityChecksFailureAlerts: API.OperationMethod<
+  ListDataQualityChecksFailureAlertsRequest,
+  ListDataQualityChecksFailureAlertsResponse,
+  ListDataQualityChecksFailureAlertsError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(168, __c21, 0) as any as S.Schema<ListDataQualityChecksFailureAlertsRequest>,
+  output: __S(173, __c21, 5) as any as S.Schema<ListDataQualityChecksFailureAlertsResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDataQualityChecksFailureAlerts",
 }));
 
 export type ListDataQualityChecksHealthError = PosthogOpError;
@@ -841,8 +883,8 @@ export const listDataQualityChecksHealth: API.OperationMethod<
   ListDataQualityChecksHealthError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<ListDataQualityChecksHealthRequest>,
-  output: __S(163, __c20, 3) as any as S.Schema<ListDataQualityChecksHealthResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<ListDataQualityChecksHealthRequest>,
+  output: __S(35, __c4, 3) as any as S.Schema<ListDataQualityChecksHealthResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -859,8 +901,8 @@ export const listDataQualityChecksMetricSubjects: API.OperationMethod<
   ListDataQualityChecksMetricSubjectsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<ListDataQualityChecksMetricSubjectsRequest>,
-  output: __S(35, __c4, 3) as any as S.Schema<ListDataQualityChecksMetricSubjectsResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<ListDataQualityChecksMetricSubjectsRequest>,
+  output: __S(43, __c5, 3) as any as S.Schema<ListDataQualityChecksMetricSubjectsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -877,8 +919,8 @@ export const listDataQualityChecksRuns: API.OperationMethod<
   ListDataQualityChecksRunsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<ListDataQualityChecksRunsRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<ListDataQualityChecksRunsResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<ListDataQualityChecksRunsRequest>,
+  output: __S(51, __c6, 3) as any as S.Schema<ListDataQualityChecksRunsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -895,8 +937,8 @@ export const listDataQualityChecksSchedules: API.OperationMethod<
   ListDataQualityChecksSchedulesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<ListDataQualityChecksSchedulesRequest>,
-  output: __S(51, __c6, 3) as any as S.Schema<ListDataQualityChecksSchedulesResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<ListDataQualityChecksSchedulesRequest>,
+  output: __S(59, __c7, 3) as any as S.Schema<ListDataQualityChecksSchedulesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -913,8 +955,8 @@ export const listDataQualityChecksSubjects: API.OperationMethod<
   ListDataQualityChecksSubjectsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<ListDataQualityChecksSubjectsRequest>,
-  output: __S(60, __c7, 4) as any as S.Schema<ListDataQualityChecksSubjectsResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<ListDataQualityChecksSubjectsRequest>,
+  output: __S(68, __c8, 4) as any as S.Schema<ListDataQualityChecksSubjectsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -931,8 +973,8 @@ export const updateDataQualityCheck: API.OperationMethod<
   UpdateDataQualityCheckError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<UpdateDataQualityCheckRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<DataQualityCheck>,
+  input: __S(72, __c9, 0) as any as S.Schema<UpdateDataQualityCheckRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<DataQualityCheck>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -949,8 +991,8 @@ export const updateDataQualityChecksPartial: API.OperationMethod<
   UpdateDataQualityChecksPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<UpdateDataQualityChecksPartialRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<DataQualityCheck>,
+  input: __S(80, __c10, 0) as any as S.Schema<UpdateDataQualityChecksPartialRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<DataQualityCheck>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -967,8 +1009,8 @@ export const updateDataQualityChecksSchedulePartial: API.OperationMethod<
   UpdateDataQualityChecksSchedulePartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<UpdateDataQualityChecksSchedulePartialRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DataQualityCheckSchedule>,
+  input: __S(88, __c11, 0) as any as S.Schema<UpdateDataQualityChecksSchedulePartialRequest>,
+  output: __S(144, __c18, 0) as any as S.Schema<DataQualityCheckSchedule>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1108,6 +1150,40 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          subject_type: S.optional(S.String.pipe(T.Query())),
+          subject_uuid: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/data_quality_checks/health/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListDataQualityChecksHealthRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          subject_type: S.String,
+          subject_uuid: S.String,
+          health: S.String,
+          checks_total: S.Number,
+          checks_failing: S.Number,
+        }),
+      ).annotate({ identifier: "DataQualitySubjectHealth" });
+    case 2:
+      return S.Array(__S(33, __c4, 1));
+    case 3:
+      return S.suspend(() => __S(34, __c4, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListDataQualityChecksHealthResponse",
+      });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1125,14 +1201,14 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "DataQualityMetricSubject" });
     case 2:
-      return S.Array(__S(33, __c4, 1));
+      return S.Array(__S(41, __c5, 1));
     case 3:
-      return S.suspend(() => __S(34, __c4, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(42, __c5, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDataQualityChecksMetricSubjectsResponse",
       });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1174,14 +1250,14 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "DataQualityCheckRun" });
     case 2:
-      return S.Array(__S(41, __c5, 1));
+      return S.Array(__S(49, __c6, 1));
     case 3:
-      return S.suspend(() => __S(42, __c5, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(50, __c6, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDataQualityChecksRunsResponse",
       });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1209,14 +1285,14 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "DataQualitySubjectSchedule" });
     case 2:
-      return S.Array(__S(49, __c6, 1));
+      return S.Array(__S(57, __c7, 1));
     case 3:
-      return S.suspend(() => __S(50, __c6, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(58, __c7, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDataQualityChecksSchedulesResponse",
       });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1245,19 +1321,19 @@ function __c7(j: number): any {
           name: S.String,
           display_name: S.String,
           time_column: S.String,
-          columns: __S(57, __c7, 1),
+          columns: __S(65, __c8, 1),
           editable: S.Boolean,
         }),
       ).annotate({ identifier: "DataQualitySubject" });
     case 3:
-      return S.Array(__S(58, __c7, 2));
+      return S.Array(__S(66, __c8, 2));
     case 4:
-      return S.suspend(() => __S(59, __c7, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(67, __c8, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDataQualityChecksSubjectsResponse",
       });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1286,7 +1362,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "UpdateDataQualityCheckRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1315,7 +1391,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "UpdateDataQualityChecksPartialRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1335,7 +1411,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "UpdateDataQualityChecksSchedulePartialRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1356,7 +1432,7 @@ function __c11(j: number): any {
       });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1373,7 +1449,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetDataQualityCheckRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1408,7 +1484,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DataQualityCheck" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1430,7 +1506,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DataQualityFailingCheckCount" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1454,16 +1530,16 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "DataQualityOutputColumn" });
     case 2:
-      return S.Array(__S(121, __c15, 1));
+      return S.Array(__S(129, __c16, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          columns: __S(122, __c15, 2),
+          columns: __S(130, __c16, 2),
         }),
       ).annotate({ identifier: "DataQualityOutputSchema" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1481,7 +1557,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetDataQualityChecksScheduleRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1496,7 +1572,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DataQualityCheckSchedule" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1551,19 +1627,19 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "DataQualityOverviewCheck" });
     case 2:
-      return S.Array(__S(145, __c18, 1));
+      return S.Array(__S(153, __c19, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(146, __c18, 2),
+          results: __S(154, __c19, 2),
         }),
       ).annotate({ identifier: "PaginatedDataQualityOverviewCheckList" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1588,44 +1664,50 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "DataQualityCheckType" });
     case 2:
-      return S.Array(__S(153, __c19, 1));
+      return S.Array(__S(161, __c20, 1));
     case 3:
-      return S.suspend(() => __S(154, __c19, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(162, __c20, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDataQualityChecksCheckTypesResponse",
       });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          subject_type: S.optional(S.String.pipe(T.Query())),
-          subject_uuid: S.optional(S.String.pipe(T.Query())),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/api/projects/{project_id}/data_quality_checks/health/",
+            uri: "/api/projects/{project_id}/data_quality_checks/{id}/failure_alerts/",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "ListDataQualityChecksHealthRequest" });
+      ).annotate({ identifier: "ListDataQualityChecksFailureAlertsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subject_type: S.String,
-          subject_uuid: S.String,
-          health: S.String,
-          checks_total: S.Number,
-          checks_failing: S.Number,
+          type: S.String,
+          name: S.String,
         }),
-      ).annotate({ identifier: "DataQualitySubjectHealth" });
+      ).annotate({ identifier: "DataQualityAlertDestination" });
     case 2:
-      return S.Array(__S(161, __c20, 1));
+      return S.Array(__S(169, __c21, 1));
     case 3:
-      return S.suspend(() => __S(162, __c20, 2).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListDataQualityChecksHealthResponse",
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          destinations: __S(170, __c21, 2),
+        }),
+      ).annotate({ identifier: "DataQualityFailureAlert" });
+    case 4:
+      return S.Array(__S(171, __c21, 3));
+    case 5:
+      return S.suspend(() => __S(172, __c21, 4).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListDataQualityChecksFailureAlertsResponse",
       });
   }
 }
