@@ -228,6 +228,15 @@ export interface CreateInstanceRequestFeatureConfiguration {
   kubernetesMaxPods?: number | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
+export type DeadlineOp = "UNKNOWN" | "ABSOLUTE" | "RELATIVE" | "DEFAULT";
+/** Describes how to replace an instance's deadline when it starts. */
+export interface Deadline {
+  op?: DeadlineOp | (string & {}) | undefined;
+  /** Required when op is ABSOLUTE. */
+  absolute?: string | undefined;
+  /** Required when op is RELATIVE. */
+  relative?: string | undefined;
+}
 export type StringList = Array<string>;
 export interface EnvironmentVariable {
   /** Required: Name under which the environment variable will be available, e.g. "FOOBAR_VAR_NAME". */
@@ -684,6 +693,8 @@ export interface CreateInstanceRequest {
   annotations?: StringMap | undefined;
   /** Timestamp of when this instance should be released (in UTC). Requested deadlines can be modified by policy. For example, if a workspace is configured with a maximum deadline of 24h, and a instance is created with a requested deadline of 48h, the resulting instance will have a deadline of 24h. When a instance hits its deadline, processes within will receive a `SIGTERM` and have a maximum time to shutdown gracefully before the instance is destroyed. Note: In JSON format, the Timestamp type is encoded as a string in the [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. */
   deadline?: string | undefined;
+  /** Replaces the deadline when the instance first starts. The initial deadline remains in effect until then. Unset leaves the deadline unchanged. */
+  deadlineAfterStart?: Deadline | undefined;
   /** Deprecated and ignored; it used to allow creation queueing. */
   interactive?: boolean | undefined;
   /** Requests that the new instance be created in the specified region. Typically a region is not set. In that case, the Namespace platform makes a placement a decision on behalf of users based on the type of workload, tenant policies and available global capacity. */
@@ -850,8 +861,8 @@ export const reserveInstance: API.OperationMethod<
   ReserveInstanceError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(70, __c2, 6) as any as S.Schema<ReserveInstanceRequest>,
-  output: __S(71, __c2, 7) as any as S.Schema<ReserveInstanceResponse>,
+  input: __S(71, __c2, 7) as any as S.Schema<ReserveInstanceRequest>,
+  output: __S(72, __c2, 8) as any as S.Schema<ReserveInstanceResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -937,8 +948,16 @@ function __c0(j: number): any {
     case 5:
       return S.Record(S.String, S.String);
     case 6:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          op: S.optional(S.String),
+          absolute: S.optional(S.String),
+          relative: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Deadline" });
     case 7:
+      return S.Array(S.String);
+    case 8:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
@@ -946,37 +965,37 @@ function __c0(j: number): any {
           fromSecretId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnvironmentVariable" });
-    case 8:
-      return S.Array(__S(7, __c0, 7));
     case 9:
-      return S.suspend(() =>
-        S.Struct({
-          method: S.optional(__S(6, __c0, 6)),
-          path: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "HttpMatchRuleHttpMatch" });
+      return S.Array(__S(8, __c0, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          match: S.optional(__S(9, __c0, 9)),
+          method: S.optional(__S(7, __c0, 7)),
+          path: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HttpMatchRuleHttpMatch" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          match: S.optional(__S(10, __c0, 10)),
           doesNotRequireAuth: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "HttpMatchRule" });
-    case 11:
-      return S.Array(__S(10, __c0, 10));
     case 12:
+      return S.Array(__S(11, __c0, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           proto: S.optional(S.String),
           containerPort: S.optional(S.Number),
           name: S.optional(S.String),
-          httpMatchRule: S.optional(__S(11, __c0, 11)),
+          httpMatchRule: S.optional(__S(12, __c0, 12)),
           clientAuthentication: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContainerPort" });
-    case 13:
-      return S.Array(__S(12, __c0, 12));
     case 14:
+      return S.Array(__S(13, __c0, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           hostPath: S.optional(S.String),
@@ -984,27 +1003,27 @@ function __c0(j: number): any {
           readonly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ContainerRequestExperimentalFeaturesHostMount" });
-    case 15:
-      return S.Array(__S(14, __c0, 14));
     case 16:
+      return S.Array(__S(15, __c0, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           assumeRoleArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "AWSCredentials" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          awsEcr: S.optional(__S(16, __c0, 16)),
+          awsEcr: S.optional(__S(17, __c0, 17)),
         }),
       ).annotate({ identifier: "ContainerRequestExperimentalFeaturesImagePullCredentials" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           targetImageRef: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContainerRequestExperimentalFeaturesPushEphemeralDiskAsImage" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
@@ -1012,27 +1031,27 @@ function __c0(j: number): any {
           containerPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContainerRequestExperimentalFeaturesSidecarVolume" });
-    case 20:
-      return S.Array(__S(19, __c0, 19));
     case 21:
+      return S.Array(__S(20, __c0, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          includeLogs: S.optional(__S(6, __c0, 6)),
-          hostMount: S.optional(__S(15, __c0, 15)),
+          includeLogs: S.optional(__S(7, __c0, 7)),
+          hostMount: S.optional(__S(16, __c0, 16)),
           privileged: S.optional(S.Boolean),
           exportedUnixSockets: S.optional(__S(5, __c0, 5)),
-          imagePullCredentials: S.optional(__S(17, __c0, 17)),
-          pushEphemeralDiskAsImage: S.optional(__S(18, __c0, 18)),
-          capAdd: S.optional(__S(6, __c0, 6)),
-          capDrop: S.optional(__S(6, __c0, 6)),
-          devices: S.optional(__S(6, __c0, 6)),
-          sidecarVolumes: S.optional(__S(20, __c0, 20)),
+          imagePullCredentials: S.optional(__S(18, __c0, 18)),
+          pushEphemeralDiskAsImage: S.optional(__S(19, __c0, 19)),
+          capAdd: S.optional(__S(7, __c0, 7)),
+          capDrop: S.optional(__S(7, __c0, 7)),
+          devices: S.optional(__S(7, __c0, 7)),
+          sidecarVolumes: S.optional(__S(21, __c0, 21)),
           incrementalLoading: S.optional(S.Boolean),
           sandboxLike: S.optional(S.Boolean),
           useInit: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ContainerRequestExperimentalFeatures" });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           mountPoint: S.optional(S.String),
@@ -1043,94 +1062,94 @@ function __c0(j: number): any {
           filesystem: S.optional(S.String),
         }),
       ).annotate({ identifier: "VolumeRequest" });
-    case 23:
-      return S.Array(__S(22, __c0, 22));
     case 24:
+      return S.Array(__S(23, __c0, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           imageRef: S.optional(S.String),
           knownImageId: S.optional(S.String),
           rootFilesystem: S.optional(S.String),
-          args: S.optional(__S(6, __c0, 6)),
-          entrypoint: S.optional(__S(6, __c0, 6)),
+          args: S.optional(__S(7, __c0, 7)),
+          entrypoint: S.optional(__S(7, __c0, 7)),
           environment: S.optional(__S(5, __c0, 5)),
-          envVars: S.optional(__S(8, __c0, 8)),
+          envVars: S.optional(__S(9, __c0, 9)),
           dockerSockPath: S.optional(S.String),
           nscStatePath: S.optional(S.String),
           nscBinsPath: S.optional(S.String),
           secretsPath: S.optional(S.String),
-          exportPorts: S.optional(__S(13, __c0, 13)),
+          exportPorts: S.optional(__S(14, __c0, 14)),
           network: S.optional(S.String),
-          experimental: S.optional(__S(21, __c0, 21)),
+          experimental: S.optional(__S(22, __c0, 22)),
           privileged: S.optional(S.Boolean),
-          volumes: S.optional(__S(23, __c0, 23)),
+          volumes: S.optional(__S(24, __c0, 24)),
           workloadType: S.optional(S.String),
-          sidecarVolumes: S.optional(__S(20, __c0, 20)),
+          sidecarVolumes: S.optional(__S(21, __c0, 21)),
         }),
       ).annotate({ identifier: "ContainerRequest" });
-    case 25:
-      return S.Array(__S(24, __c0, 24));
     case 26:
+      return S.Array(__S(25, __c0, 25));
+    case 27:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           mode: S.optional(S.String),
           port: S.optional(S.Number),
-          httpMatchRule: S.optional(__S(11, __c0, 11)),
+          httpMatchRule: S.optional(__S(12, __c0, 12)),
           wildcard: S.optional(S.Boolean),
           clientAuthentication: S.optional(S.String),
         }),
       ).annotate({ identifier: "Ingress" });
-    case 27:
-      return S.Array(__S(26, __c0, 26));
     case 28:
+      return S.Array(__S(27, __c0, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          includeLogs: S.optional(__S(6, __c0, 6)),
+          includeLogs: S.optional(__S(7, __c0, 7)),
         }),
       ).annotate({ identifier: "ApplicationRequestExperimentalFeatures" });
-    case 29:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           imageRef: S.optional(S.String),
           command: S.optional(S.String),
-          args: S.optional(__S(6, __c0, 6)),
+          args: S.optional(__S(7, __c0, 7)),
           environment: S.optional(__S(5, __c0, 5)),
-          envVars: S.optional(__S(8, __c0, 8)),
+          envVars: S.optional(__S(9, __c0, 9)),
           workloadType: S.optional(S.String),
-          experimental: S.optional(__S(28, __c0, 28)),
+          experimental: S.optional(__S(29, __c0, 29)),
         }),
       ).annotate({ identifier: "ApplicationRequest" });
-    case 30:
-      return S.Array(__S(29, __c0, 29));
     case 31:
+      return S.Array(__S(30, __c0, 30));
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           imageRef: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesDisk" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(31, __c0, 31));
     case 1:
+      return S.Array(__S(32, __c1, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           runtimeType: S.optional(S.String),
-          addToPath: S.optional(__S(6, __c0, 6)),
+          addToPath: S.optional(__S(7, __c0, 7)),
           binaryName: S.optional(S.String),
           root: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesContainerdShim" });
-    case 2:
-      return S.Array(__S(33, __c1, 1));
     case 3:
+      return S.Array(__S(34, __c1, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
@@ -1139,27 +1158,27 @@ function __c1(j: number): any {
           clientAuthentication: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesTlsBackedPort" });
-    case 4:
-      return S.Array(__S(35, __c1, 3));
     case 5:
+      return S.Array(__S(36, __c1, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           containerdNamespace: S.optional(S.String),
           imageRef: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesPrewarmContainerImage" });
-    case 6:
-      return S.Array(__S(37, __c1, 5));
     case 7:
+      return S.Array(__S(38, __c1, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           absPath: S.optional(S.String),
           mode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesDirectoryRequest" });
-    case 8:
-      return S.Array(__S(39, __c1, 7));
     case 9:
+      return S.Array(__S(40, __c1, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           cacheVolumeTag: S.optional(S.String),
@@ -1167,23 +1186,23 @@ function __c1(j: number): any {
           relativePath: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesContainerCache" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          command: S.optional(S.String),
-          args: S.optional(__S(6, __c0, 6)),
-          environment: S.optional(__S(5, __c0, 5)),
-        }),
-      ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesHookCommand" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          command: S.optional(__S(42, __c1, 10)),
+          command: S.optional(S.String),
+          args: S.optional(__S(7, __c0, 7)),
+          environment: S.optional(__S(5, __c0, 5)),
+        }),
+      ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesHookCommand" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          command: S.optional(__S(43, __c1, 11)),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesHook" });
-    case 12:
-      return S.Array(__S(43, __c1, 11));
     case 13:
+      return S.Array(__S(44, __c1, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
@@ -1192,76 +1211,76 @@ function __c1(j: number): any {
           basicAuthPasswordSecretRef: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesPrometheusMetricsSink" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          privateFeature: S.optional(__S(6, __c0, 6)),
-          disks: S.optional(__S(32, __c1, 0)),
-          containerdShims: S.optional(__S(34, __c1, 2)),
-          tlsBackedPorts: S.optional(__S(36, __c1, 4)),
-          prewarmContainerImages: S.optional(__S(38, __c1, 6)),
+          privateFeature: S.optional(__S(7, __c0, 7)),
+          disks: S.optional(__S(33, __c1, 1)),
+          containerdShims: S.optional(__S(35, __c1, 3)),
+          tlsBackedPorts: S.optional(__S(37, __c1, 5)),
+          prewarmContainerImages: S.optional(__S(39, __c1, 7)),
           enableWildcardDomain: S.optional(S.Boolean),
-          volumes: S.optional(__S(23, __c0, 23)),
-          ensureDirectory: S.optional(__S(40, __c1, 8)),
+          volumes: S.optional(__S(24, __c0, 24)),
+          ensureDirectory: S.optional(__S(41, __c1, 9)),
           uniqueTag: S.optional(S.String),
           exportedUnixSockets: S.optional(__S(5, __c0, 5)),
-          containerCache: S.optional(__S(41, __c1, 9)),
-          preStartHook: S.optional(__S(44, __c1, 12)),
-          preShutdownHook: S.optional(__S(44, __c1, 12)),
-          authorizedSshKeys: S.optional(__S(6, __c0, 6)),
+          containerCache: S.optional(__S(42, __c1, 10)),
+          preStartHook: S.optional(__S(45, __c1, 13)),
+          preShutdownHook: S.optional(__S(45, __c1, 13)),
+          authorizedSshKeys: S.optional(__S(7, __c0, 7)),
           macosBaseImageId: S.optional(S.String),
           internal: S.optional(__S(5, __c0, 5)),
           nestedVirtualization: S.optional(S.Boolean),
-          prometheusMetricsSink: S.optional(__S(45, __c1, 13)),
+          prometheusMetricsSink: S.optional(__S(46, __c1, 14)),
           withConfiguration: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeatures" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           static: S.optional(S.String),
           fromSecretId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResolvableValue" });
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           value: S.optional(S.String),
-          valueFrom: S.optional(__S(47, __c1, 15)),
+          valueFrom: S.optional(__S(48, __c1, 16)),
         }),
       ).annotate({ identifier: "HttpHeader" });
-    case 17:
-      return S.Array(__S(48, __c1, 16));
     case 18:
+      return S.Array(__S(49, __c1, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           postUrl: S.optional(S.String),
-          headers: S.optional(__S(49, __c1, 17)),
+          headers: S.optional(__S(50, __c1, 18)),
           signWithSecretId: S.optional(S.String),
         }),
       ).annotate({ identifier: "HttpCallbackEndpoint" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           username: S.optional(S.String),
           passwordSecretRef: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "AdditionalRegistryAuthenticatorBasic" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           username: S.optional(S.String),
           audience: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdditionalRegistryAuthenticatorOpenIDFederation" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           roleArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdditionalRegistryAuthenticatorAssumeRoleFromAwsFederation" });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           audience: S.optional(S.String),
@@ -1269,54 +1288,47 @@ function __c1(j: number): any {
           username: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdditionalRegistryAuthenticatorGcpWorkloadIdentityFederation" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          basic: S.optional(__S(51, __c1, 19)),
-          openid: S.optional(__S(52, __c1, 20)),
-          ecrTokenFromAwsFederation: S.optional(__S(53, __c1, 21)),
-          gcpWorkloadIdentityFederation: S.optional(__S(54, __c1, 22)),
-        }),
-      ).annotate({ identifier: "AdditionalRegistryAuthenticator" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          authentication: S.optional(__S(55, __c1, 23)),
+          basic: S.optional(__S(52, __c1, 20)),
+          openid: S.optional(__S(53, __c1, 21)),
+          ecrTokenFromAwsFederation: S.optional(__S(54, __c1, 22)),
+          gcpWorkloadIdentityFederation: S.optional(__S(55, __c1, 23)),
+        }),
+      ).annotate({ identifier: "AdditionalRegistryAuthenticator" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          authentication: S.optional(__S(56, __c1, 24)),
         }),
       ).annotate({ identifier: "AdditionalRegistry" });
-    case 25:
-      return S.Record(S.String, __S(56, __c1, 24));
     case 26:
+      return S.Record(S.String, __S(57, __c1, 25));
+    case 27:
       return S.suspend(() =>
         S.Struct({
           resourceType: S.optional(S.String),
           resourceId: S.optional(S.String),
-          actions: S.optional(__S(6, __c0, 6)),
+          actions: S.optional(__S(7, __c0, 7)),
         }),
       ).annotate({ identifier: "Permission" });
-    case 27:
-      return S.Array(__S(58, __c1, 26));
     case 28:
+      return S.Array(__S(59, __c1, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          matchDomains: S.optional(__S(6, __c0, 6)),
+          matchDomains: S.optional(__S(7, __c0, 7)),
         }),
       ).annotate({ identifier: "EgressPolicySpecMatcher" });
-    case 29:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "EgressPolicySpecAllowOpts" });
     case 30:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "EgressPolicySpecAllowOpts" });
+    case 31:
       return S.suspend(() =>
         S.Struct({
           viaDomain: S.optional(S.String),
         }),
       ).annotate({ identifier: "EgressPolicySpecProxyOpts" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.optional(S.String),
-          headers: S.optional(__S(49, __c1, 17)),
-        }),
-      ).annotate({ identifier: "EgressPolicySpecInjectOptsFromEndpoint" });
   }
 }
 function __c2(j: number): any {
@@ -1324,43 +1336,50 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          headerName: S.optional(S.String),
-          fromSecretId: S.optional(S.String),
-          value: S.optional(S.String),
-          fromEndpoint: S.optional(__S(63, __c1, 31)),
-          resolutionPolicy: S.optional(S.String),
+          url: S.optional(S.String),
+          headers: S.optional(__S(50, __c1, 18)),
         }),
-      ).annotate({ identifier: "EgressPolicySpecInjectOpts" });
+      ).annotate({ identifier: "EgressPolicySpecInjectOptsFromEndpoint" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          headerName: S.optional(S.String),
+          fromSecretId: S.optional(S.String),
+          value: S.optional(S.String),
+          fromEndpoint: S.optional(__S(64, __c2, 0)),
+          resolutionPolicy: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EgressPolicySpecInjectOpts" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           op: S.optional(S.String),
-          matcher: S.optional(__S(60, __c1, 28)),
-          allow: S.optional(__S(61, __c1, 29)),
-          proxy: S.optional(__S(62, __c1, 30)),
-          inject: S.optional(__S(64, __c2, 0)),
+          matcher: S.optional(__S(61, __c1, 29)),
+          allow: S.optional(__S(62, __c1, 30)),
+          proxy: S.optional(__S(63, __c1, 31)),
+          inject: S.optional(__S(65, __c2, 1)),
         }),
       ).annotate({ identifier: "EgressPolicySpecRule" });
-    case 2:
-      return S.Array(__S(65, __c2, 1));
     case 3:
+      return S.Array(__S(66, __c2, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           mode: S.optional(S.String),
           deepPacketInspection: S.optional(S.Boolean),
-          rules: S.optional(__S(66, __c2, 2)),
-          additionalRulesets: S.optional(__S(6, __c0, 6)),
-          allowedEgressDomains: S.optional(__S(6, __c0, 6)),
+          rules: S.optional(__S(67, __c2, 3)),
+          additionalRulesets: S.optional(__S(7, __c0, 7)),
+          allowedEgressDomains: S.optional(__S(7, __c0, 7)),
         }),
       ).annotate({ identifier: "EgressPolicySpec" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          egress: S.optional(__S(67, __c2, 3)),
+          egress: S.optional(__S(68, __c2, 4)),
           egressPolicyTag: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInstanceRequestNetworkPolicy" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           shape: S.optional(__S(2, __c0, 2)),
@@ -1370,26 +1389,27 @@ function __c2(j: number): any {
           labels: S.optional(__S(1, __c0, 1)),
           annotations: S.optional(__S(5, __c0, 5)),
           deadline: S.optional(S.String),
+          deadlineAfterStart: S.optional(__S(6, __c0, 6)),
           interactive: S.optional(S.Boolean),
           region: S.optional(S.String),
-          placement: S.optional(__S(6, __c0, 6)),
-          containers: S.optional(__S(25, __c0, 25)),
-          ingresses: S.optional(__S(27, __c0, 27)),
+          placement: S.optional(__S(7, __c0, 7)),
+          containers: S.optional(__S(26, __c0, 26)),
+          ingresses: S.optional(__S(28, __c0, 28)),
           ingressBaseDomain: S.optional(S.String),
-          applications: S.optional(__S(30, __c0, 30)),
-          experimental: S.optional(__S(46, __c1, 14)),
-          volumes: S.optional(__S(23, __c0, 23)),
-          containerCache: S.optional(__S(41, __c1, 9)),
-          httpEventCallback: S.optional(__S(50, __c1, 18)),
-          additionalRegistries: S.optional(__S(57, __c1, 25)),
-          workloadPermissions: S.optional(__S(59, __c1, 27)),
-          networkPolicy: S.optional(__S(68, __c2, 4)),
+          applications: S.optional(__S(31, __c0, 31)),
+          experimental: S.optional(__S(47, __c1, 15)),
+          volumes: S.optional(__S(24, __c0, 24)),
+          containerCache: S.optional(__S(42, __c1, 10)),
+          httpEventCallback: S.optional(__S(51, __c1, 19)),
+          additionalRegistries: S.optional(__S(58, __c1, 26)),
+          workloadPermissions: S.optional(__S(60, __c1, 28)),
+          networkPolicy: S.optional(__S(69, __c2, 5)),
         }),
       ).annotate({ identifier: "CreateInstanceRequest" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          createInstanceReq: S.optional(__S(69, __c2, 5)),
+          createInstanceReq: S.optional(__S(70, __c2, 6)),
           reservationDeadline: S.optional(S.String),
           priority: S.optional(S.String),
         }).pipe(
@@ -1400,7 +1420,7 @@ function __c2(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ReserveInstanceRequest" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           reservationId: S.String,
