@@ -7143,7 +7143,7 @@ export const hostingSetStagingEnvironment: API.OperationMethod<
 }));
 
 export type HostingSetStagingGateError = BadRequest | PorkbunOpError;
-/** Set staging password protection **Applies to:** Cloud for WordPress (not the free preview). `enabled` turns the password page on or off; `password` (4-64 characters) changes it. Turning protection off makes a copy of the live site public (it stays marked not to be indexed). The response includes the current password. Supports `dryRun`. Not available with sandbox keys. **Errors:** `STAGING_NOT_FOUND`, `STAGING_NOT_READY`, `INVALID_INPUT`, `UPSTREAM_UNAVAILABLE`. */
+/** Set staging password protection **Applies to:** Cloud for WordPress (not the free preview). `enabled` turns the password page on or off; `password` (4-64 characters) changes it. While it is on, direct links to uploaded files are blocked too. Turning protection off makes a copy of the live site public (it stays marked not to be indexed). The response includes the current password. Supports `dryRun`. Not available with sandbox keys. **Errors:** `STAGING_NOT_FOUND`, `STAGING_NOT_READY`, `INVALID_INPUT`, `UPSTREAM_UNAVAILABLE`. */
 export const hostingSetStagingGate: API.OperationMethod<
   HostingSetStagingGateRequest,
   HostingSetStagingGateResponse,
