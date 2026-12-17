@@ -6973,6 +6973,8 @@ export const createLegacyScriptSubdomain: API.OperationMethod<
 export type CreateLegacyScriptVersionError =
   | WorkerNotFound
   | UnknownWorkerEntrypoint
+  | ScriptStartupError
+  | ScriptStartupCpuLimitExceeded
   | CloudflareOpError;
 /** Upload Version Upload a Worker Version without deploying to Cloudflare's network. You can find more about the multipart metadata on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/. */
 export const createLegacyScriptVersion: API.OperationMethod<
@@ -6983,7 +6985,12 @@ export const createLegacyScriptVersion: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<CreateLegacyScriptVersionRequest>,
   output: __S(801, __c25, 1) as any as S.Schema<CreateLegacyScriptVersionResponse>,
-  errors: [WorkerNotFound, UnknownWorkerEntrypoint],
+  errors: [
+    WorkerNotFound,
+    UnknownWorkerEntrypoint,
+    ScriptStartupError,
+    ScriptStartupCpuLimitExceeded,
+  ],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
