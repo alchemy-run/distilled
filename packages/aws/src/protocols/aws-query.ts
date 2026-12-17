@@ -97,13 +97,11 @@ export const awsQueryProtocol: ProtocolImpl = (operation: Operation): ProtocolHa
 
         // Build form-urlencoded body
         const params: string[] = [];
-        /* oxlint-disable distilled/no-unguarded-throwing-builtin -- the action and the version are the SDK's own names */
         params.push(`Action=${encodeURIComponent(action)}`);
         params.push(`Version=${encodeURIComponent(version)}`);
-        /* oxlint-enable distilled/no-unguarded-throwing-builtin */
 
         // Serialize already-encoded input members
-        serializeMembers(inputAst, encoded as Record<string, unknown>, "", params);
+        serializeMembersOrThrow(inputAst, encoded as Record<string, unknown>, "", params);
 
         request.body = params.join("&");
 
@@ -253,11 +251,10 @@ function getQueryKeyName(prop: AST.PropertySignature): string {
   return String(prop.name);
 }
 
-/* oxlint-disable distilled/no-unguarded-throwing-builtin -- serializeMembers and serializeValue are private to this file and run only inside the Effect.try of serialize: a value encodeURIComponent cannot encode fails the call with InvalidInput */
 /**
  * Serialize object members to query parameters
  */
-function serializeMembers(
+function serializeMembersOrThrow(
   ast: AST.AST,
   input: Record<string, unknown>,
   prefix: string,
@@ -271,7 +268,7 @@ function serializeMembers(
     const queryKey = getQueryKeyName(prop);
     const fullKey = prefix ? `${prefix}.${queryKey}` : queryKey;
 
-    serializeValue(prop.type, value, fullKey, params, prop);
+    serializeValueOrThrow(prop.type, value, fullKey, params, prop);
   }
 }
 
@@ -279,7 +276,7 @@ function serializeMembers(
  * Serialize a value to query parameters.
  * Values are already encoded (dates as ISO 8601 strings, etc.)
  */
-function serializeValue(
+function serializeValueOrThrow(
   ast: AST.AST,
   value: unknown,
   key: string,
@@ -318,7 +315,7 @@ function serializeValue(
     for (let i = 0; i < value.length; i++) {
       // AWS Query format: Key.member.N for non-flattened, Key.N for flattened
       const itemKey = isFlattened ? `${key}.${i + 1}` : `${key}.${elementTag}.${i + 1}`;
-      serializeValue(elementAST ?? ast, value[i], itemKey, params);
+      serializeValueOrThrow(elementAST ?? ast, value[i], itemKey, params);
     }
     return;
   }
@@ -345,17 +342,16 @@ function serializeValue(
       params.push(
         `${encodeURIComponent(`${entryPrefix}.${keyName}`)}=${encodeURIComponent(String(k))}`,
       );
-      serializeValue(valueAST ?? ast, v, `${entryPrefix}.${valueName}`, params);
+      serializeValueOrThrow(valueAST ?? ast, v, `${entryPrefix}.${valueName}`, params);
     }
     return;
   }
 
   // Handle objects (nested structures)
   if (typeof value === "object") {
-    serializeMembers(ast, value as Record<string, unknown>, key, params);
+    serializeMembersOrThrow(ast, value as Record<string, unknown>, key, params);
   }
 }
-/* oxlint-enable distilled/no-unguarded-throwing-builtin */
 
 // =============================================================================
 // XML Deserialization
