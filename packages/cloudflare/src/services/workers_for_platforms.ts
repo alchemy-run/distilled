@@ -356,6 +356,24 @@ export class R2BucketNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** The Worker's top-level code used more CPU at startup than Cloudflare allows. Cloudflare measures startup CPU on every upload and the reading varies between uploads of one bundle, so a Worker near the limit can pass on another upload. */
+export class ScriptStartupCpuLimitExceeded
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ScriptStartupCpuLimitExceeded>()("ScriptStartupCpuLimitExceeded", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 10021, message: { includes: "exceeded CPU time limit" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class SecretNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<SecretNotFound>()("SecretNotFound", {
@@ -3617,6 +3635,7 @@ export type UpdateDispatchNamespaceScriptError =
   | DurableObjectNamespaceNameInUse
   | DurableObjectExportsOrphaned
   | DurableObjectRenamedToOccupied
+  | ScriptStartupCpuLimitExceeded
   | CloudflareOpError;
 /** Upload Workers for Platforms Script Upload Worker code and configuration to a Workers for Platforms dispatch namespace. For ES module and other module-based Workers, use `multipart/form-data` with a JSON `metadata` part whose `main_module` field names the entrypoint file. Upload each module as a separate file part; JavaScript ES module parts use the `application/javascript+module` content type. Raw `application/javascript` and `text/javascript` request bodies accept only legacy service-worker syntax using `addEventListener`. They do not accept ES module syntax such as `export default`. To upload a module Worker, use the multipart request format instead. Learn more about multipart metadata in the [documentation](https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/). */
 export const updateDispatchNamespaceScript: API.OperationMethod<
@@ -3644,6 +3663,7 @@ export const updateDispatchNamespaceScript: API.OperationMethod<
     DurableObjectNamespaceNameInUse,
     DurableObjectExportsOrphaned,
     DurableObjectRenamedToOccupied,
+    ScriptStartupCpuLimitExceeded,
   ],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
