@@ -11,6 +11,7 @@
  *
  *   framing: T.sse                                   // every event is a frame
  *   framing: Sse.make({ ignore: ["ping"], error: ["error"] })
+ *   framing: Sse.make({ envelope: true, last: ["response.completed"] })
  */
 
 import * as Effect from "effect/Effect";
@@ -21,6 +22,11 @@ import type { CollectedBody, FramedBody, StreamFraming } from "./protocol-rest.t
 export interface SseOptions {
   /** A `data` value that ends the stream, e.g. OpenAI's `[DONE]`. */
   readonly done?: string;
+  /**
+   * Event names after which the stream ends: the event is the last frame,
+   * e.g. a run's `response.completed`.
+   */
+  readonly last?: ReadonlyArray<string>;
   /** Event names that carry no frame, e.g. Anthropic's `ping`. */
   readonly ignore?: ReadonlyArray<string>;
   /**
@@ -29,6 +35,12 @@ export interface SseOptions {
    * server.
    */
   readonly error?: ReadonlyArray<string>;
+  /**
+   * The frame is the whole event, `{ event, data, id? }` with `data` parsed,
+   * for an API whose events are told apart by their name. By default the
+   * frame is `data` alone.
+   */
+  readonly envelope?: boolean;
 }
 
 const isEventStream = (contentType: string | undefined): boolean =>
@@ -55,16 +67,29 @@ const parser = () => {
 
 /** The SSE framing with `options` (see {@link SseOptions}). */
 export const make = (options: SseOptions = {}): StreamFraming => {
-  const { done, ignore = [], error = [] } = options;
+  const { done, last = [], ignore = [], error = [], envelope = false } = options;
   const kept = (event: Sse.Event) => !ignore.includes(event.event);
+  /** The event's frame, or `undefined` when its data is not JSON. */
+  const toFrame = (event: Sse.Event): { readonly json: unknown } | undefined => {
+    const parsed = parse(event.data);
+    if (parsed === undefined || !envelope) return parsed;
+    return {
+      json:
+        event.id === undefined
+          ? { event: event.event, data: parsed.json }
+          : { event: event.event, id: event.id, data: parsed.json },
+    };
+  };
   const frame =
     <Failure>({ item, invalid, error: failure }: FramedBody<Failure>) =>
     (event: Sse.Event): Effect.Effect<unknown, Failure> => {
-      const parsed = parse(event.data);
-      if (error.includes(event.event)) return Effect.fail(failure(parsed?.json, event.data));
-      return parsed === undefined
+      if (error.includes(event.event)) {
+        return Effect.fail(failure(parse(event.data)?.json, event.data));
+      }
+      const framed = toFrame(event);
+      return framed === undefined
         ? Effect.fail(invalid(event.data))
-        : item(parsed.json, event.data);
+        : item(framed.json, event.data);
     };
   return {
     collect: (text, contentType): CollectedBody | undefined => {
@@ -75,9 +100,10 @@ export const make = (options: SseOptions = {}): StreamFraming => {
       for (const event of p.pending) {
         if (!kept(event)) continue;
         if (event.data === done) break;
-        const parsed = parse(event.data);
-        if (parsed === undefined) return { json: undefined, nonJson: true };
-        items.push(parsed.json);
+        const framed = toFrame(event);
+        if (framed === undefined) return { json: undefined, nonJson: true };
+        items.push(framed.json);
+        if (last.includes(event.event)) break;
       }
       return { json: { items }, nonJson: false };
     },
@@ -97,6 +123,7 @@ export const make = (options: SseOptions = {}): StreamFraming => {
               Stream.flattenIterable,
               Stream.filter(kept),
               Stream.takeWhile((event) => event.data !== done),
+              Stream.takeUntil((event) => last.includes(event.event)),
               Stream.mapEffect(frame(framed)),
             );
           }),

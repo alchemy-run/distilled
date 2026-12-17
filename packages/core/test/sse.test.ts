@@ -35,10 +35,10 @@ const Protocol = restProtocol({
 
 const Frame = S.Struct({ type: S.String, n: S.optional(S.Number) });
 
-const events = (framing: unknown) =>
+const events = (framing: unknown, frame: S.Top = Frame) =>
   API.makeStreaming(() => ({
     input: S.Struct({}).pipe(T.Http({ method: "GET", uri: "/events" })),
-    output: S.Struct({ items: S.Array(Frame) }),
+    output: S.Struct({ items: S.Array(frame) }),
     errors: [],
     serviceErrors: API_ERRORS,
     protocol: Protocol,
@@ -122,6 +122,34 @@ describe("SSE framing", () => {
       ),
     );
     expect(result.success).toEqual([{ type: "a" }]);
+  });
+
+  test("envelope frames the whole event, and last ends the stream after it", async () => {
+    const Event = S.Struct({ event: S.String, id: S.optional(S.String), data: Frame });
+    const result = await run(
+      Stream.runCollect(events(Sse.make({ envelope: true, last: ["completed"] }), Event)({})),
+      respond(
+        body(
+          ":keepalive",
+          "",
+          "event: delta",
+          "id: 7",
+          'data: {"type":"a"}',
+          "",
+          "event: completed",
+          'data: {"type":"b"}',
+          "",
+          "event: delta",
+          'data: {"type":"after"}',
+          "",
+        ),
+      ),
+    );
+    expect(result.success).toEqual([
+      { event: "delta", id: "7", data: { type: "a" } },
+      // An event without an `id:` line keeps the last event ID (WHATWG SSE).
+      { event: "completed", id: "7", data: { type: "b" } },
+    ]);
   });
 
   test("an error event fails the stream with the unknown error", async () => {
