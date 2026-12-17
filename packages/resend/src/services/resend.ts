@@ -2315,7 +2315,7 @@ export interface GetAutomationRequest {
   /** The ID of the automation. */
   automation_id: string;
 }
-/** The current status of the automation. */
+/** The current status of the automation. - `enabled`: the automation is on, and new runs start when its trigger event is received. - `disabled`: the automation is off, and no runs start or are in progress. - `draining`: the automation was stopped while runs were in progress. No new runs start, the running ones finish, and it becomes `disabled` when its last run ends. */
 export type AutomationStatus = "enabled" | "disabled" | "draining";
 /** The type of automation step. */
 export type AutomationStepResponseType =
@@ -2347,7 +2347,7 @@ export interface Automation {
   id: string;
   /** The name of the automation. */
   name: string;
-  /** The current status of the automation. */
+  /** The current status of the automation. - `enabled`: the automation is on, and new runs start when its trigger event is received. - `disabled`: the automation is off, and no runs start or are in progress. - `draining`: the automation was stopped while runs were in progress. No new runs start, the running ones finish, and it becomes `disabled` when its last run ends. */
   status: AutomationStatus;
   /** The date and time the automation was created. */
   created_at: string;
@@ -3472,7 +3472,7 @@ export interface ListAutomationRunsResponse {
 }
 export type ListAutomationsRequestStatus = "enabled" | "disabled" | "draining";
 export interface ListAutomationsRequest {
-  /** Filter automations by status. */
+  /** Filter automations by status. - `enabled`: the automation is on, and new runs start when its trigger event is received. - `disabled`: the automation is off, and no runs start or are in progress. - `draining`: the automation was stopped while runs were in progress. No new runs start, the running ones finish, and it becomes `disabled` when its last run ends. */
   status?: ListAutomationsRequestStatus | (string & {}) | undefined;
   /** Number of items to return. */
   limit?: number | undefined;
@@ -3481,14 +3481,14 @@ export interface ListAutomationsRequest {
   /** Return items before this cursor. */
   before?: string | undefined;
 }
-/** The current status of the automation. */
+/** The current status of the automation. - `enabled`: the automation is on, and new runs start when its trigger event is received. - `disabled`: the automation is off, and no runs start or are in progress. - `draining`: the automation was stopped while runs were in progress. No new runs start, the running ones finish, and it becomes `disabled` when its last run ends. */
 export type AutomationListItemStatus = "enabled" | "disabled" | "draining";
 export interface AutomationListItem {
   /** The ID of the automation. */
   id: string;
   /** The name of the automation. */
   name: string;
-  /** The current status of the automation. */
+  /** The current status of the automation. - `enabled`: the automation is on, and new runs start when its trigger event is received. - `disabled`: the automation is off, and no runs start or are in progress. - `draining`: the automation was stopped while runs were in progress. No new runs start, the running ones finish, and it becomes `disabled` when its last run ends. */
   status: AutomationListItemStatus;
   /** The date and time the automation was created. */
   created_at: string;
