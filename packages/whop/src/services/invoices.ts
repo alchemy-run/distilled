@@ -207,6 +207,12 @@ export interface InvoiceQuote {
 export type InvoiceRecipientEmailsList = Array<string>;
 /** The `collection_method` a draft's scheduled send applies when it fires. `null` when the draft has no scheduled send or it was scheduled without one, and once the invoice is issued. */
 export type InvoiceScheduledCollectionMethod = "charge_automatically" | "send_invoice";
+export interface InvoiceScheduledSendError {
+  /** Code for the failed send. */
+  code: string;
+  /** Why the send failed, in the language of the request. */
+  message: string;
+}
 export type InvoiceStatus =
   | "draft"
   | "open"
@@ -260,12 +266,16 @@ export interface Invoice {
   /** The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit. */
   quote: InvoiceQuote | null;
   recipient_emails: InvoiceRecipientEmailsList;
+  /** Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent. */
+  reminders_enabled: boolean;
   /** When the invoice's saved payment method will be charged, as an ISO 8601 timestamp. It is the `charge_at` the invoice was sent or issued with. Without one, it is `due_at` when an invoice with a `payment_method_id` is sent or issued before it is due. On a draft, it is the `charge_at` of its scheduled send. `null` otherwise, once the charge starts, and once the invoice is paid, void, or uncollectible. */
   scheduled_charge_at: string | null;
   /** The `collection_method` a draft's scheduled send applies when it fires. `null` when the draft has no scheduled send or it was scheduled without one, and once the invoice is issued. */
   scheduled_collection_method: InvoiceScheduledCollectionMethod | null;
   scheduled_send_at: string | null;
-  /** Whether this draft is issued automatically when its `due_at` arrives. Issuing it charges its `payment_method_id`, or emails its payment link to its `recipient_emails`. `false` for an invoice that is not a draft, for a draft with a scheduled send, and for a draft sent as a quote. `false` while sending the draft would fail for missing recipients or an unavailable payment link. `false` for a draft that had no future `due_at` when it was last saved. `false` for a draft created before 2026-11-12T22:00:00Z. */
+  /** Why a scheduled draft could not be sent. Null without invoice read permission, before failure, after issuance, or after scheduling it again. */
+  scheduled_send_error: InvoiceScheduledSendError | null;
+  /** Whether this draft is issued automatically when its `due_at` arrives. Issuing it charges its `payment_method_id`, or emails its payment link to its `recipient_emails`. `false` for an invoice that is not a draft, for a draft with a scheduled send, and for a draft sent as a quote. `false` while sending the draft would fail for missing recipients or an unavailable payment link. `false` after a scheduled send fails, until you send the draft or schedule it again. `false` for a draft that had no future `due_at` when it was last saved. `false` for a draft created before 2026-11-12T22:00:00Z. */
   sends_on_due_date: boolean;
   status: InvoiceStatus;
   /** When the first billing period of the invoice's recurring items starts, as an ISO 8601 timestamp. Renewals count from this moment. `null` starts the period when the invoice is paid, and so does a time that has passed by then. An invoice with a start date skips its variants' free trial. With `charge_at_subscription_start`, the subscription and its access begin at this moment instead. */
@@ -492,6 +502,8 @@ export interface CreateInvoiceRequest {
   payment_method_id?: string | null | undefined;
   /** Email addresses saved for invoice delivery, independent of the billed customer. Saving them sends no email. Defaults to the customer email when omitted on create. Can be updated on draft, open, or uncollectible invoices. */
   recipient_emails?: CreateInvoiceRequestRecipientEmailsList | undefined;
+  /** Whether past due reminders are on for this invoice. Defaults to `true`. Set it to `false` to stop them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent. Can be updated on draft, open, or uncollectible invoices. */
+  reminders_enabled?: boolean | undefined;
   /** When the first billing period of the invoice's recurring items starts, as an ISO 8601 timestamp in the future. Renewals count from this moment. `null` starts the period when the invoice is paid. Needs a recurring item. Can be updated on drafts. A start date replaces a variant's free trial, and the invoice bills the full price. With `charge_at_subscription_start`, the subscription, its first renewal charge and its access begin at this moment instead. */
   subscription_starts_at?: string | null | undefined;
   /** The IANA time zone for the dates on the invoice's email and PDF. Set it so the due date reads as the day you picked. When omitted, a new invoice uses the time zone Whop has for the user creating it, else UTC. Can be updated on drafts. */
@@ -764,6 +776,8 @@ export interface UpdateInvoiceRequest {
   payment_method_id?: string | null | undefined;
   /** Email addresses saved for invoice delivery, independent of the billed customer. Saving them sends no email. Defaults to the customer email when omitted on create. Can be updated on draft, open, or uncollectible invoices. */
   recipient_emails?: UpdateInvoiceRequestRecipientEmailsList | undefined;
+  /** Whether past due reminders are on for this invoice. Defaults to `true`. Set it to `false` to stop them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent. Can be updated on draft, open, or uncollectible invoices. */
+  reminders_enabled?: boolean | undefined;
   /** When the first billing period of the invoice's recurring items starts, as an ISO 8601 timestamp in the future. Renewals count from this moment. `null` starts the period when the invoice is paid. Needs a recurring item. Can be updated on drafts. A start date replaces a variant's free trial, and the invoice bills the full price. With `charge_at_subscription_start`, the subscription, its first renewal charge and its access begin at this moment instead. */
   subscription_starts_at?: string | null | undefined;
   /** The IANA time zone for the dates on the invoice's email and PDF. Set it so the due date reads as the day you picked. When omitted, a new invoice uses the time zone Whop has for the user creating it, else UTC. Can be updated on drafts. */
@@ -795,7 +809,7 @@ export const chargeInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<ChargeInvoiceRequest>,
-  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
+  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -813,7 +827,7 @@ export const createInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<CreateInvoiceRequest>,
-  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
+  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -867,7 +881,7 @@ export const getInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<GetInvoiceRequest>,
-  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
+  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -885,7 +899,7 @@ export const issueInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<IssueInvoiceRequest>,
-  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
+  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -963,7 +977,7 @@ export const markInvoiceUncollectible: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<MarkInvoiceUncollectibleRequest>,
-  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
+  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -981,7 +995,7 @@ export const sendInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(65, __c4, 1) as any as S.Schema<SendInvoiceRequest>,
-  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
+  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -999,7 +1013,7 @@ export const unscheduleInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<UnscheduleInvoiceRequest>,
-  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
+  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
   errors: [Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1009,7 +1023,7 @@ export const unscheduleInvoice: API.OperationMethod<
 }));
 
 export type UpdateInvoiceError = BadRequest | Forbidden | WhopOpError;
-/** Update Invoice Updates draft invoice items and billing fields. Updates of only `recipient_emails` and `memo` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`; every other update, and setting `payment_method_id`, needs `payment:charge`. */
+/** Update Invoice Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`. */
 export const updateInvoice: API.OperationMethod<
   UpdateInvoiceRequest,
   Invoice,
@@ -1017,7 +1031,7 @@ export const updateInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<UpdateInvoiceRequest>,
-  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
+  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1035,7 +1049,7 @@ export const voidInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<VoidInvoiceRequest>,
-  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
+  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1089,7 +1103,7 @@ function __c1(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/invoices", code: 200 })),
       ).annotate({ identifier: "ListInvoicesRequest" });
     case 1:
-      return S.Array(__S(168, __c10, 8));
+      return S.Array(__S(169, __c10, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1246,6 +1260,7 @@ function __c6(j: number): any {
           payment_method_configuration: S.optional(S.NullOr(__S(210, __c13, 2))),
           payment_method_id: S.optional(S.NullOr(S.String)),
           recipient_emails: S.optional(__S(144, __c9, 0)),
+          reminders_enabled: S.optional(S.Boolean),
           subscription_starts_at: S.optional(S.NullOr(S.String)),
           time_zone: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PATCH", uri: "/invoices/{id}", code: 200 })),
@@ -1363,6 +1378,13 @@ function __c10(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          code: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "InvoiceScheduledSendError" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           account: __S(160, __c10, 0),
           account_id: S.String,
           amount_due: __S(161, __c10, 1),
@@ -1394,9 +1416,11 @@ function __c10(j: number): any {
           pdf_download_url: S.NullOr(S.String),
           quote: S.NullOr(__S(167, __c10, 7)),
           recipient_emails: __S(144, __c9, 0),
+          reminders_enabled: S.Boolean,
           scheduled_charge_at: S.NullOr(S.String),
           scheduled_collection_method: S.NullOr(S.String),
           scheduled_send_at: S.NullOr(S.String),
+          scheduled_send_error: S.NullOr(__S(168, __c10, 8)),
           sends_on_due_date: S.Boolean,
           status: S.String,
           subscription_starts_at: S.NullOr(S.String),
@@ -1430,6 +1454,7 @@ function __c11(j: number): any {
           payment_method_configuration: S.optional(S.NullOr(__S(210, __c13, 2))),
           payment_method_id: S.optional(S.NullOr(S.String)),
           recipient_emails: S.optional(__S(144, __c9, 0)),
+          reminders_enabled: S.optional(S.Boolean),
           subscription_starts_at: S.optional(S.NullOr(S.String)),
           time_zone: S.optional(S.NullOr(S.String)),
           idempotency_key: S.optional(
