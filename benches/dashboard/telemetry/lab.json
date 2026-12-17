@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-10-30T16:05:04.254Z",
-  "node": "v24.19.0",
+  "generatedAt": "2026-12-17T23:39:36.085Z",
+  "node": "v24.24.0",
   "scenarios": [
     {
       "id": "s3-missing",
@@ -11,18 +11,18 @@
         {
           "level": "operation",
           "ok": false,
-          "pretty": "NoSuchKey: The specified key does not exist.\n    at S3.GetObject (benches/otel-lab/lab.ts:298:32)",
+          "pretty": "NoSuchKey: The specified key does not exist.\n    at S3.GetObject (benches/otel-lab/lab.ts:299:32)",
           "errorFields": {
             "_tag": "NoSuchKey"
           },
           "spans": [
             {
-              "id": "497a1b8aa24e5cc3",
+              "id": "497e9e7a7815d27d",
               "name": "S3.GetObject",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 36821.096,
+              "endUs": 73911.881,
               "status": "error",
               "attributes": {
                 "rpc.method": "S3/GetObject",
@@ -46,32 +46,32 @@
           "sent": [],
           "sentHeaders": [
             {
-              "x-amzn-trace-id": "Root=1-cc4cf50e-2f8e86c906abffca8aceab47;Parent=497a1b8aa24e5cc3;Sampled=1"
+              "x-amzn-trace-id": "Root=1-05c85f38-86a752d87bae4ff10fde03e5;Parent=497e9e7a7815d27d;Sampled=1"
             }
           ]
         },
         {
           "level": "debug",
           "ok": false,
-          "pretty": "NoSuchKey: The specified key does not exist.\n    at S3.GetObject (benches/otel-lab/lab.ts:298:32)",
+          "pretty": "NoSuchKey: The specified key does not exist.\n    at S3.GetObject (benches/otel-lab/lab.ts:299:32)",
           "errorFields": {
             "_tag": "NoSuchKey"
           },
           "spans": [
             {
-              "id": "f08a772b7da9c3c2",
+              "id": "c3649530c293a77b",
               "name": "S3.GetObject",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 21016.062,
+              "endUs": 20475.655,
               "status": "error",
               "attributes": {
                 "rpc.method": "S3/GetObject",
                 "rpc.system.name": "aws-api",
                 "url.template": "/{Bucket}/{Key+}",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 298,
+                "code.line.number": 299,
                 "code.column.number": 32,
                 "code.function.name": "<anonymous>",
                 "aws.s3.bucket": "app-config",
@@ -89,13 +89,13 @@
               "source": "distilled"
             },
             {
-              "id": "4219ee8734480154",
-              "parent": "f08a772b7da9c3c2",
+              "id": "e7303599bc64efc3",
+              "parent": "c3649530c293a77b",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 86.065,
-              "endUs": 20973.378,
+              "startUs": 84.659,
+              "endUs": 20438,
               "status": "error",
               "attributes": {
                 "distilled.attempt": 1,
@@ -113,26 +113,26 @@
               "source": "attempt"
             },
             {
-              "id": "95f46a318a3290c4",
-              "parent": "4219ee8734480154",
+              "id": "52ed66a6d3a96e87",
+              "parent": "e7303599bc64efc3",
               "name": "aws.serialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 174.71,
-              "endUs": 360.893,
+              "startUs": 209.825,
+              "endUs": 419.534,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "ac4fbf67f4f621a5",
-              "parent": "4219ee8734480154",
+              "id": "73be7be517e3c36f",
+              "parent": "e7303599bc64efc3",
               "name": "aws.endpoint_and_sign",
               "kind": "internal",
               "sampled": true,
-              "startUs": 383.948,
-              "endUs": 652.688,
+              "startUs": 454.668,
+              "endUs": 860.577,
               "status": "ok",
               "attributes": {
                 "aws.signing.name": "s3"
@@ -141,36 +141,13 @@
               "source": "distilled"
             },
             {
-              "id": "096546fe6c75dca2",
-              "parent": "4219ee8734480154",
-              "name": "GET",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 727.604,
-              "endUs": 20061.391,
-              "status": "error",
-              "attributes": {
-                "http.request.method": "GET",
-                "url.full": "https://app-config.s3.us-east-1.amazonaws.com/prod.json?x-id=GetObject",
-                "url.path": "/prod.json",
-                "url.query": "x-id=GetObject",
-                "url.scheme": "https",
-                "server.address": "app-config.s3.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 404,
-                "error.type": "404"
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "cf77492f678fa4b8",
-              "parent": "4219ee8734480154",
+              "id": "82056fccff9b74d4",
+              "parent": "e7303599bc64efc3",
               "name": "aws.deserialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 20195.377,
-              "endUs": 20934.434,
+              "startUs": 19760.715,
+              "endUs": 20356.699,
               "status": "error",
               "attributes": {},
               "links": [],
@@ -180,9 +157,7 @@
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-5a02c362046da3f8dddaa107dc43900b-096546fe6c75dca2-01",
-              "b3": "5a02c362046da3f8dddaa107dc43900b-096546fe6c75dca2-1-4219ee8734480154",
-              "x-amzn-trace-id": "Root=1-5a02c362-046da3f8dddaa107dc43900b;Parent=4219ee8734480154;Sampled=1"
+              "x-amzn-trace-id": "Root=1-a146c120-28e1a9e391599c31baf6b606;Parent=e7303599bc64efc3;Sampled=1"
             }
           ]
         }
@@ -197,31 +172,31 @@
         {
           "level": "operation",
           "ok": false,
-          "pretty": "NoSuchKey: The specified key does not exist.\n    at S3.GetObject (benches/otel-lab/lab.ts:260:28)\n    at deployConfig (benches/otel-lab/lab.ts:324:14)\n    at deployConfig (definition) (benches/otel-lab/lab.ts:259:29)",
+          "pretty": "NoSuchKey: The specified key does not exist.\n    at S3.GetObject (benches/otel-lab/lab.ts:261:28)\n    at deployConfig (benches/otel-lab/lab.ts:325:14)\n    at deployConfig (definition) (benches/otel-lab/lab.ts:260:29)",
           "errorFields": {
             "_tag": "NoSuchKey"
           },
           "spans": [
             {
-              "id": "e2f914f090b5875a",
+              "id": "7feb78137b9dfed1",
               "name": "deployConfig",
               "kind": "internal",
               "sampled": true,
               "startUs": 0,
-              "endUs": 19627.461,
+              "endUs": 19917.48,
               "status": "error",
               "attributes": {},
               "links": [],
               "source": "user"
             },
             {
-              "id": "459ff164df42045d",
-              "parent": "e2f914f090b5875a",
+              "id": "1aa7caa56caeca32",
+              "parent": "7feb78137b9dfed1",
               "name": "S3.GetObject",
               "kind": "client",
               "sampled": true,
-              "startUs": 93.996,
-              "endUs": 19604.382,
+              "startUs": 119.042,
+              "endUs": 19886.515,
               "status": "error",
               "attributes": {
                 "rpc.method": "S3/GetObject",
@@ -244,45 +219,45 @@
           "sent": [],
           "sentHeaders": [
             {
-              "x-amzn-trace-id": "Root=1-7b481ba7-9317191f43eff357b46118c9;Parent=459ff164df42045d;Sampled=1"
+              "x-amzn-trace-id": "Root=1-37b64694-1d6af9aa275bec1b6f5934aa;Parent=1aa7caa56caeca32;Sampled=1"
             }
           ]
         },
         {
           "level": "debug",
           "ok": false,
-          "pretty": "NoSuchKey: The specified key does not exist.\n    at S3.GetObject (benches/otel-lab/lab.ts:260:28)\n    at deployConfig (benches/otel-lab/lab.ts:324:14)\n    at deployConfig (definition) (benches/otel-lab/lab.ts:259:29)",
+          "pretty": "NoSuchKey: The specified key does not exist.\n    at S3.GetObject (benches/otel-lab/lab.ts:261:28)\n    at deployConfig (benches/otel-lab/lab.ts:325:14)\n    at deployConfig (definition) (benches/otel-lab/lab.ts:260:29)",
           "errorFields": {
             "_tag": "NoSuchKey"
           },
           "spans": [
             {
-              "id": "7b2801dc5ceef634",
+              "id": "e3291acf1875b20f",
               "name": "deployConfig",
               "kind": "internal",
               "sampled": true,
               "startUs": 0,
-              "endUs": 19812.092,
+              "endUs": 20247.775,
               "status": "error",
               "attributes": {},
               "links": [],
               "source": "user"
             },
             {
-              "id": "9ff4a970fd4e947c",
-              "parent": "7b2801dc5ceef634",
+              "id": "a043a4b60aceff65",
+              "parent": "e3291acf1875b20f",
               "name": "S3.GetObject",
               "kind": "client",
               "sampled": true,
-              "startUs": 151.208,
-              "endUs": 19798.4,
+              "startUs": 247.899,
+              "endUs": 20216.794,
               "status": "error",
               "attributes": {
                 "rpc.method": "S3/GetObject",
                 "rpc.system.name": "aws-api",
                 "url.template": "/{Bucket}/{Key+}",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 260,
+                "code.line.number": 261,
                 "code.column.number": 28,
                 "code.function.name": "<anonymous>",
                 "aws.s3.bucket": "app-config",
@@ -299,13 +274,13 @@
               "source": "distilled"
             },
             {
-              "id": "7ad6dd046d29f381",
-              "parent": "9ff4a970fd4e947c",
+              "id": "78376224fce1b527",
+              "parent": "a043a4b60aceff65",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 181.667,
-              "endUs": 19775.33,
+              "startUs": 303.11,
+              "endUs": 20185.267,
               "status": "error",
               "attributes": {
                 "distilled.attempt": 1,
@@ -322,26 +297,26 @@
               "source": "attempt"
             },
             {
-              "id": "3e21a2b9c3483800",
-              "parent": "7ad6dd046d29f381",
+              "id": "f0e630b4436c4172",
+              "parent": "78376224fce1b527",
               "name": "aws.serialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 203.95,
-              "endUs": 291.875,
+              "startUs": 338.793,
+              "endUs": 464.867,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "1dddadc191b84a9e",
-              "parent": "7ad6dd046d29f381",
+              "id": "0b0b2971ef48574e",
+              "parent": "78376224fce1b527",
               "name": "aws.endpoint_and_sign",
               "kind": "internal",
               "sampled": true,
-              "startUs": 310.217,
-              "endUs": 484.553,
+              "startUs": 500.427,
+              "endUs": 731.38,
               "status": "ok",
               "attributes": {
                 "aws.signing.name": "s3"
@@ -350,36 +325,13 @@
               "source": "distilled"
             },
             {
-              "id": "a8e80b7e3dd79df0",
-              "parent": "7ad6dd046d29f381",
-              "name": "GET",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 535.467,
-              "endUs": 19251.205,
-              "status": "error",
-              "attributes": {
-                "http.request.method": "GET",
-                "url.full": "https://app-config.s3.us-east-1.amazonaws.com/prod.json?x-id=GetObject",
-                "url.path": "/prod.json",
-                "url.query": "x-id=GetObject",
-                "url.scheme": "https",
-                "server.address": "app-config.s3.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 404,
-                "error.type": "404"
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "478d0397d76d1002",
-              "parent": "7ad6dd046d29f381",
+              "id": "2c3555902a92d1d3",
+              "parent": "78376224fce1b527",
               "name": "aws.deserialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 19325.861,
-              "endUs": 19765.284,
+              "startUs": 19695.913,
+              "endUs": 20171.171,
               "status": "error",
               "attributes": {},
               "links": [],
@@ -389,9 +341,7 @@
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-977195ca3eef00722ffdd10cd7441d8c-a8e80b7e3dd79df0-01",
-              "b3": "977195ca3eef00722ffdd10cd7441d8c-a8e80b7e3dd79df0-1-7ad6dd046d29f381",
-              "x-amzn-trace-id": "Root=1-977195ca-3eef00722ffdd10cd7441d8c;Parent=7ad6dd046d29f381;Sampled=1"
+              "x-amzn-trace-id": "Root=1-0b90c41f-cd21ed7a7d021b771731d34e;Parent=78376224fce1b527;Sampled=1"
             }
           ]
         }
@@ -408,12 +358,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "2652606da7f926e4",
+              "id": "d3f4aa75e40c224d",
               "name": "DynamoDB.GetItem",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 1081979.988,
+              "endUs": 620127.874,
               "status": "ok",
               "attributes": {
                 "rpc.method": "DynamoDB/GetItem",
@@ -430,7 +380,7 @@
                 "aws.request_id": "R3OK",
                 "distilled.attempts": 3,
                 "distilled.retry.errors": ["ThrottlingException", "InternalServerError"],
-                "distilled.retry.delay_ms": 1048
+                "distilled.retry.delay_ms": 580
               },
               "links": [],
               "source": "distilled"
@@ -443,13 +393,13 @@
           ],
           "sentHeaders": [
             {
-              "x-amzn-trace-id": "Root=1-057b1d2b-11e37b87e33ca3eff39a2a02;Parent=2652606da7f926e4;Sampled=1"
+              "x-amzn-trace-id": "Root=1-5ab730b8-b6c4218df85b2428116cc8bf;Parent=d3f4aa75e40c224d;Sampled=1"
             },
             {
-              "x-amzn-trace-id": "Root=1-057b1d2b-11e37b87e33ca3eff39a2a02;Parent=2652606da7f926e4;Sampled=1"
+              "x-amzn-trace-id": "Root=1-5ab730b8-b6c4218df85b2428116cc8bf;Parent=d3f4aa75e40c224d;Sampled=1"
             },
             {
-              "x-amzn-trace-id": "Root=1-057b1d2b-11e37b87e33ca3eff39a2a02;Parent=2652606da7f926e4;Sampled=1"
+              "x-amzn-trace-id": "Root=1-5ab730b8-b6c4218df85b2428116cc8bf;Parent=d3f4aa75e40c224d;Sampled=1"
             }
           ]
         },
@@ -458,12 +408,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "fca026fabea69030",
+              "id": "b6e51750253a78d1",
               "name": "DynamoDB.GetItem",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 1090141.798,
+              "endUs": 1014747.266,
               "status": "ok",
               "attributes": {
                 "rpc.method": "DynamoDB/GetItem",
@@ -471,7 +421,7 @@
                 "db.system.name": "aws.dynamodb",
                 "db.operation.name": "GetItem",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 342,
+                "code.line.number": 343,
                 "code.column.number": 23,
                 "code.function.name": "scenarios",
                 "aws.dynamodb.table_names": ["users"],
@@ -484,19 +434,19 @@
                 "aws.request_id": "R3OK",
                 "distilled.attempts": 3,
                 "distilled.retry.errors": ["ThrottlingException", "InternalServerError"],
-                "distilled.retry.delay_ms": 1058
+                "distilled.retry.delay_ms": 979
               },
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "f3f50705e4ded8ad",
-              "parent": "fca026fabea69030",
+              "id": "3f7b4df32a546c9d",
+              "parent": "b6e51750253a78d1",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 46.396,
-              "endUs": 10140.063,
+              "startUs": 36.705,
+              "endUs": 10198.775,
               "status": "error",
               "attributes": {
                 "distilled.attempt": 1,
@@ -513,26 +463,26 @@
               "source": "attempt"
             },
             {
-              "id": "afd0cfdb98aa0513",
-              "parent": "f3f50705e4ded8ad",
+              "id": "dc43469f58282742",
+              "parent": "3f7b4df32a546c9d",
               "name": "aws.serialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 68.708,
-              "endUs": 150.005,
+              "startUs": 65.843,
+              "endUs": 93.64,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "8f83cf71869a4123",
-              "parent": "f3f50705e4ded8ad",
+              "id": "70d4dde9692d1c83",
+              "parent": "3f7b4df32a546c9d",
               "name": "aws.endpoint_and_sign",
               "kind": "internal",
               "sampled": true,
-              "startUs": 165.563,
-              "endUs": 355.364,
+              "startUs": 111.085,
+              "endUs": 297.505,
               "status": "ok",
               "attributes": {
                 "aws.signing.name": "dynamodb"
@@ -541,65 +491,43 @@
               "source": "distilled"
             },
             {
-              "id": "1115720ca64652a7",
-              "parent": "f3f50705e4ded8ad",
-              "name": "POST",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 400.071,
-              "endUs": 9910.962,
-              "status": "error",
-              "attributes": {
-                "http.request.method": "POST",
-                "url.full": "https://dynamodb.us-east-1.amazonaws.com/",
-                "url.path": "/",
-                "url.scheme": "https",
-                "server.address": "dynamodb.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 400,
-                "error.type": "400"
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "f04a23f2c978157f",
-              "parent": "f3f50705e4ded8ad",
+              "id": "b769415dc6b85031",
+              "parent": "3f7b4df32a546c9d",
               "name": "aws.deserialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 9960.723,
-              "endUs": 10132.426,
+              "startUs": 9939.82,
+              "endUs": 10184.893,
               "status": "error",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "51fd44d128b86960",
-              "parent": "fca026fabea69030",
+              "id": "0ca9a0faef347a4a",
+              "parent": "b6e51750253a78d1",
               "name": "distilled.retry.backoff",
               "kind": "internal",
               "sampled": true,
-              "startUs": 10174.666,
-              "endUs": 535445.113,
+              "startUs": 10242.813,
+              "endUs": 970013.551,
               "status": "ok",
               "attributes": {
                 "distilled.retry.attempt": 1,
-                "distilled.retry.delay_ms": 525,
+                "distilled.retry.delay_ms": 956,
                 "distilled.retry.reason": "ThrottlingException"
               },
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "004c6f1e28b46951",
-              "parent": "fca026fabea69030",
+              "id": "b2a0f2d81d3d6cb6",
+              "parent": "b6e51750253a78d1",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 535546.738,
-              "endUs": 548078.253,
+              "startUs": 970089.58,
+              "endUs": 982842.314,
               "status": "error",
               "attributes": {
                 "distilled.attempt": 2,
@@ -616,26 +544,26 @@
               "source": "attempt"
             },
             {
-              "id": "7c04000a7f316c57",
-              "parent": "004c6f1e28b46951",
+              "id": "337e53a1fe06ea44",
+              "parent": "b2a0f2d81d3d6cb6",
               "name": "aws.serialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 535659.293,
-              "endUs": 535750.518,
+              "startUs": 970194.387,
+              "endUs": 970253.761,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "01ed8805a7bcefb2",
-              "parent": "004c6f1e28b46951",
+              "id": "bd3b0ee091d5dda5",
+              "parent": "b2a0f2d81d3d6cb6",
               "name": "aws.endpoint_and_sign",
               "kind": "internal",
               "sampled": true,
-              "startUs": 535787.54,
-              "endUs": 536085.742,
+              "startUs": 970287.893,
+              "endUs": 970560.365,
               "status": "ok",
               "attributes": {
                 "aws.signing.name": "dynamodb"
@@ -644,65 +572,43 @@
               "source": "distilled"
             },
             {
-              "id": "8a3667457e200fb9",
-              "parent": "004c6f1e28b46951",
-              "name": "POST",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 536148.456,
-              "endUs": 547821.246,
-              "status": "error",
-              "attributes": {
-                "http.request.method": "POST",
-                "url.full": "https://dynamodb.us-east-1.amazonaws.com/",
-                "url.path": "/",
-                "url.scheme": "https",
-                "server.address": "dynamodb.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 500,
-                "error.type": "500"
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "6f701592c85dde01",
-              "parent": "004c6f1e28b46951",
+              "id": "2eb4f2040d740764",
+              "parent": "b2a0f2d81d3d6cb6",
               "name": "aws.deserialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 547887.372,
-              "endUs": 548067.205,
+              "startUs": 982428.162,
+              "endUs": 982819.053,
               "status": "error",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "17ad0f61509baf1e",
-              "parent": "fca026fabea69030",
+              "id": "543544efceeedf2f",
+              "parent": "b6e51750253a78d1",
               "name": "distilled.retry.backoff",
               "kind": "internal",
               "sampled": true,
-              "startUs": 548101.582,
-              "endUs": 1081398.993,
+              "startUs": 982902.664,
+              "endUs": 1006151.973,
               "status": "ok",
               "attributes": {
                 "distilled.retry.attempt": 2,
-                "distilled.retry.delay_ms": 533,
+                "distilled.retry.delay_ms": 24,
                 "distilled.retry.reason": "InternalServerError"
               },
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "3cd177d6eb8d6afd",
-              "parent": "fca026fabea69030",
+              "id": "754c4a20c4091992",
+              "parent": "b6e51750253a78d1",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 1081510.773,
-              "endUs": 1090133.352,
+              "startUs": 1006210.561,
+              "endUs": 1014732.352,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 3,
@@ -718,26 +624,26 @@
               "source": "attempt"
             },
             {
-              "id": "327d8ceadfd4df7a",
-              "parent": "3cd177d6eb8d6afd",
+              "id": "c5783abfcbea2180",
+              "parent": "754c4a20c4091992",
               "name": "aws.serialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 1081626.766,
-              "endUs": 1081733.344,
+              "startUs": 1006279.493,
+              "endUs": 1006331.093,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "a48ee092cd5d4d6c",
-              "parent": "3cd177d6eb8d6afd",
+              "id": "5850e4adee32d0fb",
+              "parent": "754c4a20c4091992",
               "name": "aws.endpoint_and_sign",
               "kind": "internal",
               "sampled": true,
-              "startUs": 1081764.351,
-              "endUs": 1082129.22,
+              "startUs": 1006368.067,
+              "endUs": 1006598.489,
               "status": "ok",
               "attributes": {
                 "aws.signing.name": "dynamodb"
@@ -746,34 +652,13 @@
               "source": "distilled"
             },
             {
-              "id": "dba430195a68e8d4",
-              "parent": "3cd177d6eb8d6afd",
-              "name": "POST",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 1082213.316,
-              "endUs": 1089897.109,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "POST",
-                "url.full": "https://dynamodb.us-east-1.amazonaws.com/",
-                "url.path": "/",
-                "url.scheme": "https",
-                "server.address": "dynamodb.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "c6ca735e654ce2dd",
-              "parent": "3cd177d6eb8d6afd",
+              "id": "e876c6bcd953afbe",
+              "parent": "754c4a20c4091992",
               "name": "aws.deserialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 1089956.157,
-              "endUs": 1090131.357,
+              "startUs": 1014502.039,
+              "endUs": 1014726.684,
               "status": "ok",
               "attributes": {},
               "links": [],
@@ -787,19 +672,13 @@
           ],
           "sentHeaders": [
             {
-              "traceparent": "00-ce17e24e61f827d330ef053e41905c21-1115720ca64652a7-01",
-              "b3": "ce17e24e61f827d330ef053e41905c21-1115720ca64652a7-1-f3f50705e4ded8ad",
-              "x-amzn-trace-id": "Root=1-ce17e24e-61f827d330ef053e41905c21;Parent=f3f50705e4ded8ad;Sampled=1"
+              "x-amzn-trace-id": "Root=1-3e9317ff-db90ad689d32d4f05bd6be3a;Parent=3f7b4df32a546c9d;Sampled=1"
             },
             {
-              "traceparent": "00-ce17e24e61f827d330ef053e41905c21-8a3667457e200fb9-01",
-              "b3": "ce17e24e61f827d330ef053e41905c21-8a3667457e200fb9-1-004c6f1e28b46951",
-              "x-amzn-trace-id": "Root=1-ce17e24e-61f827d330ef053e41905c21;Parent=004c6f1e28b46951;Sampled=1"
+              "x-amzn-trace-id": "Root=1-3e9317ff-db90ad689d32d4f05bd6be3a;Parent=b2a0f2d81d3d6cb6;Sampled=1"
             },
             {
-              "traceparent": "00-ce17e24e61f827d330ef053e41905c21-dba430195a68e8d4-01",
-              "b3": "ce17e24e61f827d330ef053e41905c21-dba430195a68e8d4-1-3cd177d6eb8d6afd",
-              "x-amzn-trace-id": "Root=1-ce17e24e-61f827d330ef053e41905c21;Parent=3cd177d6eb8d6afd;Sampled=1"
+              "x-amzn-trace-id": "Root=1-3e9317ff-db90ad689d32d4f05bd6be3a;Parent=754c4a20c4091992;Sampled=1"
             }
           ]
         }
@@ -813,16 +692,20 @@
       "runs": [
         {
           "level": "operation",
-          "ok": true,
+          "ok": false,
+          "pretty": "SlowDown: Please reduce your request rate.\n    at S3.PutObject (benches/otel-lab/lab.ts:380:17)",
+          "errorFields": {
+            "_tag": "SlowDown"
+          },
           "spans": [
             {
-              "id": "ecdd3c1adf776658",
+              "id": "8456d6e4e36a774d",
               "name": "S3.PutObject",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 4387738.057,
-              "status": "ok",
+              "endUs": 1888443.144,
+              "status": "error",
               "attributes": {
                 "rpc.method": "S3/PutObject",
                 "rpc.system.name": "aws-api",
@@ -833,59 +716,52 @@
                 "http.request.method": "PUT",
                 "server.address": "app-assets.s3.us-east-1.amazonaws.com",
                 "server.port": 443,
-                "http.response.status_code": 200,
-                "aws.request_id": "OK5",
-                "distilled.attempts": 5,
-                "distilled.retry.errors": ["SlowDown", "SlowDown", "SlowDown", "SlowDown"],
-                "distilled.retry.delay_ms": 4110
+                "http.response.status_code": 503,
+                "aws.request_id": "SLOW3",
+                "distilled.attempts": 3,
+                "distilled.retry.errors": ["SlowDown", "SlowDown"],
+                "distilled.retry.delay_ms": 1725,
+                "error.type": "SlowDown"
               },
               "links": [],
               "source": "distilled"
             }
           ],
-          "sent": [
-            "<html></html>",
-            "<html></html>",
-            "<html></html>",
-            "<html></html>",
-            "<html></html>"
-          ],
+          "sent": ["<html></html>", "<html></html>", "<html></html>"],
           "sentHeaders": [
             {
-              "x-amzn-trace-id": "Root=1-23ce3900-2fae3ad2fe1fc3e41fbf999c;Parent=ecdd3c1adf776658;Sampled=1"
+              "x-amzn-trace-id": "Root=1-44723eea-e1c118f937a3e324c19e042f;Parent=8456d6e4e36a774d;Sampled=1"
             },
             {
-              "x-amzn-trace-id": "Root=1-23ce3900-2fae3ad2fe1fc3e41fbf999c;Parent=ecdd3c1adf776658;Sampled=1"
+              "x-amzn-trace-id": "Root=1-44723eea-e1c118f937a3e324c19e042f;Parent=8456d6e4e36a774d;Sampled=1"
             },
             {
-              "x-amzn-trace-id": "Root=1-23ce3900-2fae3ad2fe1fc3e41fbf999c;Parent=ecdd3c1adf776658;Sampled=1"
-            },
-            {
-              "x-amzn-trace-id": "Root=1-23ce3900-2fae3ad2fe1fc3e41fbf999c;Parent=ecdd3c1adf776658;Sampled=1"
-            },
-            {
-              "x-amzn-trace-id": "Root=1-23ce3900-2fae3ad2fe1fc3e41fbf999c;Parent=ecdd3c1adf776658;Sampled=1"
+              "x-amzn-trace-id": "Root=1-44723eea-e1c118f937a3e324c19e042f;Parent=8456d6e4e36a774d;Sampled=1"
             }
           ]
         },
         {
           "level": "debug",
-          "ok": true,
+          "ok": false,
+          "pretty": "SlowDown: Please reduce your request rate.\n    at S3.PutObject (benches/otel-lab/lab.ts:380:17)",
+          "errorFields": {
+            "_tag": "SlowDown"
+          },
           "spans": [
             {
-              "id": "5d050d84c95a760a",
+              "id": "10def0150008a19d",
               "name": "S3.PutObject",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 4389224.598,
-              "status": "ok",
+              "endUs": 2227148.195,
+              "status": "error",
               "attributes": {
                 "rpc.method": "S3/PutObject",
                 "rpc.system.name": "aws-api",
                 "url.template": "/{Bucket}/{Key+}",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 379,
+                "code.line.number": 380,
                 "code.column.number": 17,
                 "code.function.name": "scenarios",
                 "aws.s3.bucket": "app-assets",
@@ -894,23 +770,24 @@
                 "http.request.method": "PUT",
                 "server.address": "app-assets.s3.us-east-1.amazonaws.com",
                 "server.port": 443,
-                "http.response.status_code": 200,
-                "aws.request_id": "OK5",
-                "distilled.attempts": 5,
-                "distilled.retry.errors": ["SlowDown", "SlowDown", "SlowDown", "SlowDown"],
-                "distilled.retry.delay_ms": 4111
+                "http.response.status_code": 503,
+                "aws.request_id": "SLOW3",
+                "distilled.attempts": 3,
+                "distilled.retry.errors": ["SlowDown", "SlowDown"],
+                "distilled.retry.delay_ms": 2064,
+                "error.type": "SlowDown"
               },
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "c5dd464391b2a4fa",
-              "parent": "5d050d84c95a760a",
+              "id": "e4b93314c23b13a9",
+              "parent": "10def0150008a19d",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 47.55,
-              "endUs": 46405.191,
+              "startUs": 38.8,
+              "endUs": 46479.365,
               "status": "error",
               "attributes": {
                 "distilled.attempt": 1,
@@ -927,26 +804,26 @@
               "source": "attempt"
             },
             {
-              "id": "9582e003ad0301e3",
-              "parent": "c5dd464391b2a4fa",
+              "id": "8a493d354d4f118e",
+              "parent": "e4b93314c23b13a9",
               "name": "aws.serialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 63.4,
-              "endUs": 159.597,
+              "startUs": 71.433,
+              "endUs": 200.409,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "8cd6576887b00f4c",
-              "parent": "c5dd464391b2a4fa",
+              "id": "59c18b3d9a42d51d",
+              "parent": "e4b93314c23b13a9",
               "name": "aws.endpoint_and_sign",
               "kind": "internal",
               "sampled": true,
-              "startUs": 173.446,
-              "endUs": 363.608,
+              "startUs": 220.889,
+              "endUs": 461.61,
               "status": "ok",
               "attributes": {
                 "aws.signing.name": "s3"
@@ -955,66 +832,43 @@
               "source": "distilled"
             },
             {
-              "id": "75d28443cb7ea65e",
-              "parent": "c5dd464391b2a4fa",
-              "name": "PUT",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 400.199,
-              "endUs": 46004.625,
-              "status": "error",
-              "attributes": {
-                "http.request.method": "PUT",
-                "url.full": "https://app-assets.s3.us-east-1.amazonaws.com/index.html?x-id=PutObject",
-                "url.path": "/index.html",
-                "url.query": "x-id=PutObject",
-                "url.scheme": "https",
-                "server.address": "app-assets.s3.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 503,
-                "error.type": "503"
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "06b6521ba2c72447",
-              "parent": "c5dd464391b2a4fa",
+              "id": "6629154b7f19ad06",
+              "parent": "e4b93314c23b13a9",
               "name": "aws.deserialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 46098.384,
-              "endUs": 46392.119,
+              "startUs": 46153.709,
+              "endUs": 46462.478,
               "status": "error",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "599fe5fb79dcf905",
-              "parent": "5d050d84c95a760a",
+              "id": "11df8a112c8ed084",
+              "parent": "10def0150008a19d",
               "name": "distilled.retry.backoff",
               "kind": "internal",
               "sampled": true,
-              "startUs": 46460.649,
-              "endUs": 559744.627,
+              "startUs": 46541.866,
+              "endUs": 894409.211,
               "status": "ok",
               "attributes": {
                 "distilled.retry.attempt": 1,
-                "distilled.retry.delay_ms": 513,
+                "distilled.retry.delay_ms": 845,
                 "distilled.retry.reason": "SlowDown"
               },
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "1a564527a99615e2",
-              "parent": "5d050d84c95a760a",
+              "id": "53a9b093ad96f64c",
+              "parent": "10def0150008a19d",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 559851.088,
-              "endUs": 611949.93,
+              "startUs": 894467.513,
+              "endUs": 945867.915,
               "status": "error",
               "attributes": {
                 "distilled.attempt": 2,
@@ -1031,26 +885,26 @@
               "source": "attempt"
             },
             {
-              "id": "ae52271c8f1f62b1",
-              "parent": "1a564527a99615e2",
+              "id": "e0262dba450fa313",
+              "parent": "53a9b093ad96f64c",
               "name": "aws.serialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 559939.95,
-              "endUs": 560164.766,
+              "startUs": 894512.921,
+              "endUs": 894716.927,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "df1f0ffc96b0378d",
-              "parent": "1a564527a99615e2",
+              "id": "e51af28033236126",
+              "parent": "53a9b093ad96f64c",
               "name": "aws.endpoint_and_sign",
               "kind": "internal",
               "sampled": true,
-              "startUs": 560187.232,
-              "endUs": 560500.098,
+              "startUs": 894738.006,
+              "endUs": 894964.777,
               "status": "ok",
               "attributes": {
                 "aws.signing.name": "s3"
@@ -1059,66 +913,43 @@
               "source": "distilled"
             },
             {
-              "id": "032dd3612791b71a",
-              "parent": "1a564527a99615e2",
-              "name": "PUT",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 560582.27,
-              "endUs": 611484.263,
-              "status": "error",
-              "attributes": {
-                "http.request.method": "PUT",
-                "url.full": "https://app-assets.s3.us-east-1.amazonaws.com/index.html?x-id=PutObject",
-                "url.path": "/index.html",
-                "url.query": "x-id=PutObject",
-                "url.scheme": "https",
-                "server.address": "app-assets.s3.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 503,
-                "error.type": "503"
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "1dacd2a812402d32",
-              "parent": "1a564527a99615e2",
+              "id": "4df737372d65faa7",
+              "parent": "53a9b093ad96f64c",
               "name": "aws.deserialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 611600.208,
-              "endUs": 611936.118,
+              "startUs": 945564.62,
+              "endUs": 945850.896,
               "status": "error",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "383b646f418f3ad7",
-              "parent": "5d050d84c95a760a",
+              "id": "5f91ea7eac69bdbd",
+              "parent": "10def0150008a19d",
               "name": "distilled.retry.backoff",
               "kind": "internal",
               "sampled": true,
-              "startUs": 611993.842,
-              "endUs": 1142315.362,
+              "startUs": 945927.889,
+              "endUs": 2170443.466,
               "status": "ok",
               "attributes": {
                 "distilled.retry.attempt": 2,
-                "distilled.retry.delay_ms": 531,
+                "distilled.retry.delay_ms": 1220,
                 "distilled.retry.reason": "SlowDown"
               },
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "8dfe386ce20399e7",
-              "parent": "5d050d84c95a760a",
+              "id": "c400c3ebde14570c",
+              "parent": "10def0150008a19d",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 1142379.531,
-              "endUs": 1198938.998,
+              "startUs": 2170520.831,
+              "endUs": 2227108.521,
               "status": "error",
               "attributes": {
                 "distilled.attempt": 3,
@@ -1135,26 +966,26 @@
               "source": "attempt"
             },
             {
-              "id": "f031e3130a9d1376",
-              "parent": "8dfe386ce20399e7",
+              "id": "76871f0aef1cbe6b",
+              "parent": "c400c3ebde14570c",
               "name": "aws.serialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 1142444.83,
-              "endUs": 1142588.048,
+              "startUs": 2170568.534,
+              "endUs": 2170774.634,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "f8da700495fbe0cf",
-              "parent": "8dfe386ce20399e7",
+              "id": "ac5d83b73e779a8d",
+              "parent": "c400c3ebde14570c",
               "name": "aws.endpoint_and_sign",
               "kind": "internal",
               "sampled": true,
-              "startUs": 1142599.332,
-              "endUs": 1142769.053,
+              "startUs": 2170792.885,
+              "endUs": 2171063.021,
               "status": "ok",
               "attributes": {
                 "aws.signing.name": "s3"
@@ -1163,280 +994,29 @@
               "source": "distilled"
             },
             {
-              "id": "9db2cde40fd6cae0",
-              "parent": "8dfe386ce20399e7",
-              "name": "PUT",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 1142798.766,
-              "endUs": 1198514.986,
-              "status": "error",
-              "attributes": {
-                "http.request.method": "PUT",
-                "url.full": "https://app-assets.s3.us-east-1.amazonaws.com/index.html?x-id=PutObject",
-                "url.path": "/index.html",
-                "url.query": "x-id=PutObject",
-                "url.scheme": "https",
-                "server.address": "app-assets.s3.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 503,
-                "error.type": "503"
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "5367827c6139154f",
-              "parent": "8dfe386ce20399e7",
+              "id": "265cf968bdcc834b",
+              "parent": "c400c3ebde14570c",
               "name": "aws.deserialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 1198629.915,
-              "endUs": 1198928.924,
+              "startUs": 2226790.981,
+              "endUs": 2227092.55,
               "status": "error",
-              "attributes": {},
-              "links": [],
-              "source": "distilled"
-            },
-            {
-              "id": "af40dd3a2e896bc1",
-              "parent": "5d050d84c95a760a",
-              "name": "distilled.retry.backoff",
-              "kind": "internal",
-              "sampled": true,
-              "startUs": 1198966.803,
-              "endUs": 2238475.05,
-              "status": "ok",
-              "attributes": {
-                "distilled.retry.attempt": 3,
-                "distilled.retry.delay_ms": 1040,
-                "distilled.retry.reason": "SlowDown"
-              },
-              "links": [],
-              "source": "distilled"
-            },
-            {
-              "id": "870bf689ef8a39e6",
-              "parent": "5d050d84c95a760a",
-              "name": "Attempt",
-              "kind": "internal",
-              "sampled": true,
-              "startUs": 2238583.945,
-              "endUs": 2300379.182,
-              "status": "error",
-              "attributes": {
-                "distilled.attempt": 4,
-                "http.request.resend_count": 3,
-                "cloud.region": "us-east-1",
-                "http.request.method": "PUT",
-                "server.address": "app-assets.s3.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 503,
-                "aws.request_id": "SLOW4",
-                "error.type": "SlowDown"
-              },
-              "links": [],
-              "source": "attempt"
-            },
-            {
-              "id": "69ab89d0e13a2d4c",
-              "parent": "870bf689ef8a39e6",
-              "name": "aws.serialize",
-              "kind": "internal",
-              "sampled": true,
-              "startUs": 2238666.655,
-              "endUs": 2238881.814,
-              "status": "ok",
-              "attributes": {},
-              "links": [],
-              "source": "distilled"
-            },
-            {
-              "id": "2a234d458caace8f",
-              "parent": "870bf689ef8a39e6",
-              "name": "aws.endpoint_and_sign",
-              "kind": "internal",
-              "sampled": true,
-              "startUs": 2238900.412,
-              "endUs": 2239172.955,
-              "status": "ok",
-              "attributes": {
-                "aws.signing.name": "s3"
-              },
-              "links": [],
-              "source": "distilled"
-            },
-            {
-              "id": "b9d0a1fd8f9b7db3",
-              "parent": "870bf689ef8a39e6",
-              "name": "PUT",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 2239219.733,
-              "endUs": 2299918.129,
-              "status": "error",
-              "attributes": {
-                "http.request.method": "PUT",
-                "url.full": "https://app-assets.s3.us-east-1.amazonaws.com/index.html?x-id=PutObject",
-                "url.path": "/index.html",
-                "url.query": "x-id=PutObject",
-                "url.scheme": "https",
-                "server.address": "app-assets.s3.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 503,
-                "error.type": "503"
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "f41144a5c2f11374",
-              "parent": "870bf689ef8a39e6",
-              "name": "aws.deserialize",
-              "kind": "internal",
-              "sampled": true,
-              "startUs": 2300048.604,
-              "endUs": 2300367.32,
-              "status": "error",
-              "attributes": {},
-              "links": [],
-              "source": "distilled"
-            },
-            {
-              "id": "f58d3b8605dd5a65",
-              "parent": "5d050d84c95a760a",
-              "name": "distilled.retry.backoff",
-              "kind": "internal",
-              "sampled": true,
-              "startUs": 2300401.874,
-              "endUs": 4327707.798,
-              "status": "ok",
-              "attributes": {
-                "distilled.retry.attempt": 4,
-                "distilled.retry.delay_ms": 2027,
-                "distilled.retry.reason": "SlowDown"
-              },
-              "links": [],
-              "source": "distilled"
-            },
-            {
-              "id": "585426b94c67ed3e",
-              "parent": "5d050d84c95a760a",
-              "name": "Attempt",
-              "kind": "internal",
-              "sampled": true,
-              "startUs": 4327810.094,
-              "endUs": 4389223.151,
-              "status": "ok",
-              "attributes": {
-                "distilled.attempt": 5,
-                "http.request.resend_count": 4,
-                "cloud.region": "us-east-1",
-                "http.request.method": "PUT",
-                "server.address": "app-assets.s3.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 200,
-                "aws.request_id": "OK5"
-              },
-              "links": [],
-              "source": "attempt"
-            },
-            {
-              "id": "eecd9e3dfe94562b",
-              "parent": "585426b94c67ed3e",
-              "name": "aws.serialize",
-              "kind": "internal",
-              "sampled": true,
-              "startUs": 4327892.254,
-              "endUs": 4328106.813,
-              "status": "ok",
-              "attributes": {},
-              "links": [],
-              "source": "distilled"
-            },
-            {
-              "id": "c509ebaa4ef7ceea",
-              "parent": "585426b94c67ed3e",
-              "name": "aws.endpoint_and_sign",
-              "kind": "internal",
-              "sampled": true,
-              "startUs": 4328127.062,
-              "endUs": 4328422.372,
-              "status": "ok",
-              "attributes": {
-                "aws.signing.name": "s3"
-              },
-              "links": [],
-              "source": "distilled"
-            },
-            {
-              "id": "0e7be434913379a6",
-              "parent": "585426b94c67ed3e",
-              "name": "PUT",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 4328472.335,
-              "endUs": 4389013.481,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "PUT",
-                "url.full": "https://app-assets.s3.us-east-1.amazonaws.com/index.html?x-id=PutObject",
-                "url.path": "/index.html",
-                "url.query": "x-id=PutObject",
-                "url.scheme": "https",
-                "server.address": "app-assets.s3.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "31963774ef533120",
-              "parent": "585426b94c67ed3e",
-              "name": "aws.deserialize",
-              "kind": "internal",
-              "sampled": true,
-              "startUs": 4389079.379,
-              "endUs": 4389219.942,
-              "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             }
           ],
-          "sent": [
-            "<html></html>",
-            "<html></html>",
-            "<html></html>",
-            "<html></html>",
-            "<html></html>"
-          ],
+          "sent": ["<html></html>", "<html></html>", "<html></html>"],
           "sentHeaders": [
             {
-              "traceparent": "00-a1b10f275ddac169cd0a1262291ed973-75d28443cb7ea65e-01",
-              "b3": "a1b10f275ddac169cd0a1262291ed973-75d28443cb7ea65e-1-c5dd464391b2a4fa",
-              "x-amzn-trace-id": "Root=1-a1b10f27-5ddac169cd0a1262291ed973;Parent=c5dd464391b2a4fa;Sampled=1"
+              "x-amzn-trace-id": "Root=1-8a05e4fa-70dd64719cf646ccf246403c;Parent=e4b93314c23b13a9;Sampled=1"
             },
             {
-              "traceparent": "00-a1b10f275ddac169cd0a1262291ed973-032dd3612791b71a-01",
-              "b3": "a1b10f275ddac169cd0a1262291ed973-032dd3612791b71a-1-1a564527a99615e2",
-              "x-amzn-trace-id": "Root=1-a1b10f27-5ddac169cd0a1262291ed973;Parent=1a564527a99615e2;Sampled=1"
+              "x-amzn-trace-id": "Root=1-8a05e4fa-70dd64719cf646ccf246403c;Parent=53a9b093ad96f64c;Sampled=1"
             },
             {
-              "traceparent": "00-a1b10f275ddac169cd0a1262291ed973-9db2cde40fd6cae0-01",
-              "b3": "a1b10f275ddac169cd0a1262291ed973-9db2cde40fd6cae0-1-8dfe386ce20399e7",
-              "x-amzn-trace-id": "Root=1-a1b10f27-5ddac169cd0a1262291ed973;Parent=8dfe386ce20399e7;Sampled=1"
-            },
-            {
-              "traceparent": "00-a1b10f275ddac169cd0a1262291ed973-b9d0a1fd8f9b7db3-01",
-              "b3": "a1b10f275ddac169cd0a1262291ed973-b9d0a1fd8f9b7db3-1-870bf689ef8a39e6",
-              "x-amzn-trace-id": "Root=1-a1b10f27-5ddac169cd0a1262291ed973;Parent=870bf689ef8a39e6;Sampled=1"
-            },
-            {
-              "traceparent": "00-a1b10f275ddac169cd0a1262291ed973-0e7be434913379a6-01",
-              "b3": "a1b10f275ddac169cd0a1262291ed973-0e7be434913379a6-1-585426b94c67ed3e",
-              "x-amzn-trace-id": "Root=1-a1b10f27-5ddac169cd0a1262291ed973;Parent=585426b94c67ed3e;Sampled=1"
+              "x-amzn-trace-id": "Root=1-8a05e4fa-70dd64719cf646ccf246403c;Parent=c400c3ebde14570c;Sampled=1"
             }
           ]
         }
@@ -1453,12 +1033,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "7bfcc4fec7ef4a51",
+              "id": "5dd90bf69d58804a",
               "name": "send orders",
               "kind": "producer",
               "sampled": true,
               "startUs": 0,
-              "endUs": 13281.563,
+              "endUs": 12844.556,
               "status": "ok",
               "attributes": {
                 "rpc.method": "SQS/SendMessage",
@@ -1481,11 +1061,11 @@
             }
           ],
           "sent": [
-            "{\"QueueUrl\":\"https://sqs.us-east-1.amazonaws.com/123456789012/orders\",\"MessageBody\":\"{\\\"orderId\\\":42}\",\"MessageAttributes\":{\"traceparent\":{\"StringValue\":\"00-9defac8672dad400904ce0fe94e0a2ec-7bfcc4fec7ef4a51-01\",\"DataType\":\"String\"}}}"
+            "{\"QueueUrl\":\"https://sqs.us-east-1.amazonaws.com/123456789012/orders\",\"MessageBody\":\"{\\\"orderId\\\":42}\",\"MessageAttributes\":{\"traceparent\":{\"StringValue\":\"00-391153455643eba543423858e5fdcbe1-5dd90bf69d58804a-01\",\"DataType\":\"String\"}}}"
           ],
           "sentHeaders": [
             {
-              "x-amzn-trace-id": "Root=1-9defac86-72dad400904ce0fe94e0a2ec;Parent=7bfcc4fec7ef4a51;Sampled=1"
+              "x-amzn-trace-id": "Root=1-39115345-5643eba543423858e5fdcbe1;Parent=5dd90bf69d58804a;Sampled=1"
             }
           ]
         },
@@ -1494,12 +1074,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "8107d009dce32ea7",
+              "id": "c350f4841f511ef4",
               "name": "send orders",
               "kind": "producer",
               "sampled": true,
               "startUs": 0,
-              "endUs": 12916.116,
+              "endUs": 12926.578,
               "status": "ok",
               "attributes": {
                 "rpc.method": "SQS/SendMessage",
@@ -1508,7 +1088,7 @@
                 "messaging.operation.name": "send",
                 "messaging.operation.type": "send",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 407,
+                "code.line.number": 408,
                 "code.column.number": 18,
                 "code.function.name": "scenarios",
                 "aws.sqs.queue.url": "https://sqs.us-east-1.amazonaws.com/123456789012/orders",
@@ -1525,13 +1105,13 @@
               "source": "distilled"
             },
             {
-              "id": "c15ddf3989188329",
-              "parent": "8107d009dce32ea7",
+              "id": "a39994ff6dda4fa2",
+              "parent": "c350f4841f511ef4",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 48.984,
-              "endUs": 12910.619,
+              "startUs": 78.586,
+              "endUs": 12917.778,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 1,
@@ -1547,26 +1127,26 @@
               "source": "attempt"
             },
             {
-              "id": "4d5a81f065f7179c",
-              "parent": "c15ddf3989188329",
+              "id": "4680671177b2f2b9",
+              "parent": "a39994ff6dda4fa2",
               "name": "aws.serialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 69.646,
-              "endUs": 102.426,
+              "startUs": 106.011,
+              "endUs": 138.618,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "0f85224e5566d87e",
-              "parent": "c15ddf3989188329",
+              "id": "732a0c845ff4a8b6",
+              "parent": "a39994ff6dda4fa2",
               "name": "aws.endpoint_and_sign",
               "kind": "internal",
               "sampled": true,
-              "startUs": 110.517,
-              "endUs": 234.637,
+              "startUs": 153.75,
+              "endUs": 317.464,
               "status": "ok",
               "attributes": {
                 "aws.signing.name": "sqs"
@@ -1575,34 +1155,13 @@
               "source": "distilled"
             },
             {
-              "id": "ef1bdf4e0f1198d2",
-              "parent": "c15ddf3989188329",
-              "name": "POST",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 255.508,
-              "endUs": 12767.32,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "POST",
-                "url.full": "https://sqs.us-east-1.amazonaws.com/",
-                "url.path": "/",
-                "url.scheme": "https",
-                "server.address": "sqs.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "93dfe1923c9dedf4",
-              "parent": "c15ddf3989188329",
+              "id": "7281a0bcef13c784",
+              "parent": "a39994ff6dda4fa2",
               "name": "aws.deserialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 12799.284,
-              "endUs": 12909.069,
+              "startUs": 12766.976,
+              "endUs": 12913.69,
               "status": "ok",
               "attributes": {},
               "links": [],
@@ -1610,13 +1169,11 @@
             }
           ],
           "sent": [
-            "{\"QueueUrl\":\"https://sqs.us-east-1.amazonaws.com/123456789012/orders\",\"MessageBody\":\"{\\\"orderId\\\":42}\",\"MessageAttributes\":{\"traceparent\":{\"StringValue\":\"00-1e5e034447831f3c8bdbdba40e77ed84-8107d009dce32ea7-01\",\"DataType\":\"String\"}}}"
+            "{\"QueueUrl\":\"https://sqs.us-east-1.amazonaws.com/123456789012/orders\",\"MessageBody\":\"{\\\"orderId\\\":42}\",\"MessageAttributes\":{\"traceparent\":{\"StringValue\":\"00-e3967a46fba7d30a272b827ea62d30f5-c350f4841f511ef4-01\",\"DataType\":\"String\"}}}"
           ],
           "sentHeaders": [
             {
-              "traceparent": "00-1e5e034447831f3c8bdbdba40e77ed84-ef1bdf4e0f1198d2-01",
-              "b3": "1e5e034447831f3c8bdbdba40e77ed84-ef1bdf4e0f1198d2-1-c15ddf3989188329",
-              "x-amzn-trace-id": "Root=1-1e5e0344-47831f3c8bdbdba40e77ed84;Parent=c15ddf3989188329;Sampled=1"
+              "x-amzn-trace-id": "Root=1-e3967a46-fba7d30a272b827ea62d30f5;Parent=a39994ff6dda4fa2;Sampled=1"
             }
           ]
         }
@@ -1633,12 +1190,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "5bdc73dbcffe2b64",
+              "id": "62c80eaa1bb0bc22",
               "name": "receive orders",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 16269.985,
+              "endUs": 17017.694,
               "status": "ok",
               "attributes": {
                 "rpc.method": "SQS/ReceiveMessage",
@@ -1680,7 +1237,7 @@
           ],
           "sentHeaders": [
             {
-              "x-amzn-trace-id": "Root=1-4010d5de-2953baab9000e9f22644293e;Parent=5bdc73dbcffe2b64;Sampled=1"
+              "x-amzn-trace-id": "Root=1-bbc4a84c-e7aaeb665fe9560768104ba0;Parent=62c80eaa1bb0bc22;Sampled=1"
             }
           ]
         },
@@ -1689,12 +1246,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "935d63eb0a8ddc32",
+              "id": "1b6b2bb351d75c19",
               "name": "receive orders",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 15688.313,
+              "endUs": 15972.112,
               "status": "ok",
               "attributes": {
                 "rpc.method": "SQS/ReceiveMessage",
@@ -1703,7 +1260,7 @@
                 "messaging.operation.name": "receive",
                 "messaging.operation.type": "receive",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 430,
+                "code.line.number": 431,
                 "code.column.number": 18,
                 "code.function.name": "scenarios",
                 "aws.sqs.queue.url": "https://sqs.us-east-1.amazonaws.com/123456789012/orders",
@@ -1735,13 +1292,13 @@
               "source": "distilled"
             },
             {
-              "id": "5ccb85ca68b4278b",
-              "parent": "935d63eb0a8ddc32",
+              "id": "84f318c34602d184",
+              "parent": "1b6b2bb351d75c19",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 23.511,
-              "endUs": 15667.833,
+              "startUs": 39.88,
+              "endUs": 15932.372,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 1,
@@ -1757,26 +1314,26 @@
               "source": "attempt"
             },
             {
-              "id": "25572179bcc7a926",
-              "parent": "5ccb85ca68b4278b",
+              "id": "795f0a6708893a40",
+              "parent": "84f318c34602d184",
               "name": "aws.serialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 34.822,
-              "endUs": 69.912,
+              "startUs": 84.515,
+              "endUs": 124.367,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "baabce467f534af2",
-              "parent": "5ccb85ca68b4278b",
+              "id": "1f64fcdddca1c596",
+              "parent": "84f318c34602d184",
               "name": "aws.endpoint_and_sign",
               "kind": "internal",
               "sampled": true,
-              "startUs": 77.101,
-              "endUs": 188.403,
+              "startUs": 137.121,
+              "endUs": 304.724,
               "status": "ok",
               "attributes": {
                 "aws.signing.name": "sqs"
@@ -1785,34 +1342,13 @@
               "source": "distilled"
             },
             {
-              "id": "e66f83a480ebe81c",
-              "parent": "5ccb85ca68b4278b",
-              "name": "POST",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 211.669,
-              "endUs": 15514.381,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "POST",
-                "url.full": "https://sqs.us-east-1.amazonaws.com/",
-                "url.path": "/",
-                "url.scheme": "https",
-                "server.address": "sqs.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "8ea3be96861ae2ef",
-              "parent": "5ccb85ca68b4278b",
+              "id": "6e0b7b5b27d2032a",
+              "parent": "84f318c34602d184",
               "name": "aws.deserialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 15548.254,
-              "endUs": 15665.77,
+              "startUs": 15747.168,
+              "endUs": 15928.61,
               "status": "ok",
               "attributes": {},
               "links": [],
@@ -1824,9 +1360,7 @@
           ],
           "sentHeaders": [
             {
-              "traceparent": "00-7e3357d4df7456dd48618bd2f1bd6acd-e66f83a480ebe81c-01",
-              "b3": "7e3357d4df7456dd48618bd2f1bd6acd-e66f83a480ebe81c-1-5ccb85ca68b4278b",
-              "x-amzn-trace-id": "Root=1-7e3357d4-df7456dd48618bd2f1bd6acd;Parent=5ccb85ca68b4278b;Sampled=1"
+              "x-amzn-trace-id": "Root=1-baa76187-cdd3f2d9e586732500914451;Parent=84f318c34602d184;Sampled=1"
             }
           ]
         }
@@ -1843,12 +1377,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "d224d70d2c251fdb",
+              "id": "777f3af4db0e2eab",
               "name": "S3.GetObject",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 23177.926,
+              "endUs": 23243.209,
               "status": "ok",
               "attributes": {
                 "rpc.method": "S3/GetObject",
@@ -1873,7 +1407,7 @@
           "sent": [],
           "sentHeaders": [
             {
-              "x-amzn-trace-id": "Root=1-e58f73da-3b3b7ab1477af73313e60adf;Parent=d224d70d2c251fdb;Sampled=1"
+              "x-amzn-trace-id": "Root=1-01f5fe90-e952bd9ef4bb0838f9892dc8;Parent=777f3af4db0e2eab;Sampled=1"
             }
           ]
         },
@@ -1882,19 +1416,19 @@
           "ok": true,
           "spans": [
             {
-              "id": "82c91df1a0cec67e",
+              "id": "4a40da36472b8df7",
               "name": "S3.GetObject",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 23074.098,
+              "endUs": 23262.857,
               "status": "ok",
               "attributes": {
                 "rpc.method": "S3/GetObject",
                 "rpc.system.name": "aws-api",
                 "url.template": "/{Bucket}/{Key+}",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 465,
+                "code.line.number": 466,
                 "code.column.number": 10,
                 "code.function.name": "scenarios",
                 "aws.s3.bucket": "assets",
@@ -1913,13 +1447,13 @@
               "source": "distilled"
             },
             {
-              "id": "e378decd0bcda2a4",
-              "parent": "82c91df1a0cec67e",
+              "id": "a7b98f44f6ba2343",
+              "parent": "4a40da36472b8df7",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 29.856,
-              "endUs": 23069.337,
+              "startUs": 32.842,
+              "endUs": 23260,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 1,
@@ -1938,26 +1472,26 @@
               "source": "attempt"
             },
             {
-              "id": "4fe636db36d89fb3",
-              "parent": "e378decd0bcda2a4",
+              "id": "f8638dea63d4f9b9",
+              "parent": "a7b98f44f6ba2343",
               "name": "aws.serialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 43.233,
-              "endUs": 121.121,
+              "startUs": 57.383,
+              "endUs": 179.809,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "53a39c556dcdc011",
-              "parent": "e378decd0bcda2a4",
+              "id": "98d13806c11f3a74",
+              "parent": "a7b98f44f6ba2343",
               "name": "aws.endpoint_and_sign",
               "kind": "internal",
               "sampled": true,
-              "startUs": 131.296,
-              "endUs": 296.046,
+              "startUs": 196.997,
+              "endUs": 430.56,
               "status": "ok",
               "attributes": {
                 "aws.signing.name": "s3"
@@ -1966,35 +1500,13 @@
               "source": "distilled"
             },
             {
-              "id": "6764791f1d45fee3",
-              "parent": "e378decd0bcda2a4",
-              "name": "GET",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 327.333,
-              "endUs": 22752.917,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "GET",
-                "url.full": "https://0123456789abcdef.r2.cloudflarestorage.com/assets/index.html?x-id=GetObject",
-                "url.path": "/assets/index.html",
-                "url.query": "x-id=GetObject",
-                "url.scheme": "https",
-                "server.address": "0123456789abcdef.r2.cloudflarestorage.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "f34dd99a50d4fb9c",
-              "parent": "e378decd0bcda2a4",
+              "id": "e5b86778fb1095bf",
+              "parent": "a7b98f44f6ba2343",
               "name": "aws.deserialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 22797.095,
-              "endUs": 23030.169,
+              "startUs": 23091.194,
+              "endUs": 23254.588,
               "status": "ok",
               "attributes": {},
               "links": [],
@@ -2004,9 +1516,7 @@
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-7b3dc10a83e809a93f40058fba8f400c-6764791f1d45fee3-01",
-              "b3": "7b3dc10a83e809a93f40058fba8f400c-6764791f1d45fee3-1-e378decd0bcda2a4",
-              "x-amzn-trace-id": "Root=1-7b3dc10a-83e809a93f40058fba8f400c;Parent=e378decd0bcda2a4;Sampled=1"
+              "x-amzn-trace-id": "Root=1-e661b494-07b65675f5047e29f0bdee04;Parent=a7b98f44f6ba2343;Sampled=1"
             }
           ]
         }
@@ -2023,12 +1533,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "eff091a1e7b125a5",
+              "id": "3565316b11c4fddb",
               "name": "Cloudflare.GetBucket",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 19911.582,
+              "endUs": 21124.945,
               "status": "ok",
               "attributes": {
                 "rpc.method": "R2/GetBucket",
@@ -2050,7 +1560,7 @@
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-f5a9acacde9daef7e5b02b9dda93fbc3-eff091a1e7b125a5-01"
+              "traceparent": "00-3d791c95a1e3f67349cee7aac950a842-3565316b11c4fddb-01"
             }
           ]
         },
@@ -2059,19 +1569,19 @@
           "ok": true,
           "spans": [
             {
-              "id": "add5abd91b502194",
+              "id": "60f7cbf1291b8eee",
               "name": "Cloudflare.GetBucket",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 18540.134,
+              "endUs": 18794.123,
               "status": "ok",
               "attributes": {
                 "rpc.method": "R2/GetBucket",
                 "rpc.system.name": "cloudflare-api",
                 "url.template": "/accounts/{account_id}/r2/buckets/{bucket_name}",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 484,
+                "code.line.number": 485,
                 "code.column.number": 17,
                 "code.function.name": "scenarios",
                 "cloudflare.account_id": "0123456789abcdef",
@@ -2087,13 +1597,13 @@
               "source": "distilled"
             },
             {
-              "id": "a49d59025fb5e66c",
-              "parent": "add5abd91b502194",
+              "id": "a694d28e3ee2f345",
+              "parent": "60f7cbf1291b8eee",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 21.168,
-              "endUs": 18538.173,
+              "startUs": 27.822,
+              "endUs": 18791.408,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 1,
@@ -2108,34 +1618,13 @@
               "source": "attempt"
             },
             {
-              "id": "b46ed09ea8dd6486",
-              "parent": "a49d59025fb5e66c",
-              "name": "GET",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 79.529,
-              "endUs": 18373.223,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "GET",
-                "url.full": "https://api.cloudflare.com/client/v4/accounts/0123456789abcdef/r2/buckets/assets",
-                "url.path": "/client/v4/accounts/0123456789abcdef/r2/buckets/assets",
-                "url.scheme": "https",
-                "server.address": "api.cloudflare.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "a4428225e85910ae",
-              "parent": "a49d59025fb5e66c",
+              "id": "988897a2f412948b",
+              "parent": "a694d28e3ee2f345",
               "name": "cloudflare.decode",
               "kind": "internal",
               "sampled": true,
-              "startUs": 18430.237,
-              "endUs": 18536.175,
+              "startUs": 18602.41,
+              "endUs": 18786.178,
               "status": "ok",
               "attributes": {},
               "links": [],
@@ -2145,8 +1634,7 @@
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-709f18f147c59fa1e8b395bfcd1f68c4-b46ed09ea8dd6486-01",
-              "b3": "709f18f147c59fa1e8b395bfcd1f68c4-b46ed09ea8dd6486-1-a49d59025fb5e66c"
+              "traceparent": "00-17c39c66c2bc2789db0b0a1c3ab18046-a694d28e3ee2f345-01"
             }
           ]
         }
@@ -2163,12 +1651,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "9e426d57cffe1cd0",
+              "id": "6de248f3451135d3",
               "name": "Railway.project",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 31102.571,
+              "endUs": 31677.953,
               "status": "ok",
               "attributes": {
                 "rpc.method": "Railway/project",
@@ -2191,7 +1679,7 @@
           ],
           "sentHeaders": [
             {
-              "traceparent": "00-4b88c60f1af717720c0508ba39fef85e-9e426d57cffe1cd0-01"
+              "traceparent": "00-06b3d2d4c65e7469d524da2bc15c19a4-6de248f3451135d3-01"
             }
           ]
         },
@@ -2200,12 +1688,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "d08c7a10205f51ab",
+              "id": "51e10a7d65dc5ba3",
               "name": "Railway.project",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 30887.908,
+              "endUs": 31004.462,
               "status": "ok",
               "attributes": {
                 "rpc.method": "Railway/project",
@@ -2221,27 +1709,6 @@
               },
               "links": [],
               "source": "distilled"
-            },
-            {
-              "id": "4639cd6d5999de7f",
-              "parent": "d08c7a10205f51ab",
-              "name": "POST",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 204.479,
-              "endUs": 30659.553,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "POST",
-                "url.full": "https://backboard.railway.com/graphql/v2",
-                "url.path": "/graphql/v2",
-                "url.scheme": "https",
-                "server.address": "backboard.railway.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
             }
           ],
           "sent": [
@@ -2249,8 +1716,7 @@
           ],
           "sentHeaders": [
             {
-              "traceparent": "00-dd135d19a9b35f76fda38512251fbee2-4639cd6d5999de7f-01",
-              "b3": "dd135d19a9b35f76fda38512251fbee2-4639cd6d5999de7f-1-d08c7a10205f51ab"
+              "traceparent": "00-1ab8ee64ceaa85228a9a78bde5bdb143-51e10a7d65dc5ba3-01"
             }
           ]
         }
@@ -2265,21 +1731,22 @@
         {
           "level": "operation",
           "ok": false,
-          "pretty": "InvalidRequestError: No such customer: 'cus_missing'\n    at Stripe.GetCustomer (benches/otel-lab/lab.ts:519:21)",
+          "pretty": "InvalidRequestError: No such customer: 'cus_missing'\n    at Stripe.GetCustomer (benches/otel-lab/lab.ts:520:21)",
           "errorFields": {
             "code": "resource_missing",
             "param": "id",
             "doc_url": "https://stripe.com/docs/error-codes/resource-missing",
+            "status": 404,
             "_tag": "InvalidRequestError"
           },
           "spans": [
             {
-              "id": "cb46ce262f8b2f8b",
+              "id": "0879ea88cc46dd53",
               "name": "Stripe.GetCustomer",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 22165.664,
+              "endUs": 22835.492,
               "status": "error",
               "attributes": {
                 "rpc.method": "Stripe/GetCustomer",
@@ -2300,35 +1767,36 @@
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-8c7afd27a88524faf95a81bb21419ee1-cb46ce262f8b2f8b-01"
+              "traceparent": "00-0e2a38748fc5d3c821b63d406dff0387-0879ea88cc46dd53-01"
             }
           ]
         },
         {
           "level": "debug",
           "ok": false,
-          "pretty": "InvalidRequestError: No such customer: 'cus_missing'\n    at Stripe.GetCustomer (benches/otel-lab/lab.ts:519:21)",
+          "pretty": "InvalidRequestError: No such customer: 'cus_missing'\n    at Stripe.GetCustomer (benches/otel-lab/lab.ts:520:21)",
           "errorFields": {
             "code": "resource_missing",
             "param": "id",
             "doc_url": "https://stripe.com/docs/error-codes/resource-missing",
+            "status": 404,
             "_tag": "InvalidRequestError"
           },
           "spans": [
             {
-              "id": "b2c9f5a81a41b6ed",
+              "id": "8448ea67f8331147",
               "name": "Stripe.GetCustomer",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 21688.298,
+              "endUs": 21962.633,
               "status": "error",
               "attributes": {
                 "rpc.method": "Stripe/GetCustomer",
                 "rpc.system.name": "stripe-api",
                 "url.template": "/v1/customers/{customer}",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 519,
+                "code.line.number": 520,
                 "code.column.number": 21,
                 "code.function.name": "scenarios",
                 "stripe.customer": "cus_missing",
@@ -2343,13 +1811,13 @@
               "source": "distilled"
             },
             {
-              "id": "4437ab12654134ca",
-              "parent": "b2c9f5a81a41b6ed",
+              "id": "6821082bdfc97aaf",
+              "parent": "8448ea67f8331147",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 26.456,
-              "endUs": 21665.611,
+              "startUs": 31.285,
+              "endUs": 21907.946,
               "status": "error",
               "attributes": {
                 "distilled.attempt": 1,
@@ -2363,35 +1831,12 @@
               },
               "links": [],
               "source": "attempt"
-            },
-            {
-              "id": "b8b0f933de45a607",
-              "parent": "4437ab12654134ca",
-              "name": "GET",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 96.233,
-              "endUs": 21466.394,
-              "status": "error",
-              "attributes": {
-                "http.request.method": "GET",
-                "url.full": "https://api.stripe.com/v1/customers/cus_missing",
-                "url.path": "/v1/customers/cus_missing",
-                "url.scheme": "https",
-                "server.address": "api.stripe.com",
-                "server.port": 443,
-                "http.response.status_code": 404,
-                "error.type": "404"
-              },
-              "links": [],
-              "source": "effect-http"
             }
           ],
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-6f4cb117f4567969893a5c2444113872-b8b0f933de45a607-01",
-              "b3": "6f4cb117f4567969893a5c2444113872-b8b0f933de45a607-1-4437ab12654134ca"
+              "traceparent": "00-77270766107bd5569dbfbdf5e0144edb-6821082bdfc97aaf-01"
             }
           ]
         }
@@ -2408,12 +1853,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "22a4046df81faa6f",
+              "id": "192a3fbad9711259",
               "name": "Storage.GetObjects",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 26987.905,
+              "endUs": 28813.816,
               "status": "ok",
               "attributes": {
                 "rpc.method": "storage/GetObjects",
@@ -2434,7 +1879,7 @@
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-d61a2afd164a53b4f9225e72ed1fcc04-22a4046df81faa6f-01"
+              "traceparent": "00-2794c0b76cb6056628d1c8c7ecbba351-192a3fbad9711259-01"
             }
           ]
         },
@@ -2443,12 +1888,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "9e85ef6c66fe6ba3",
+              "id": "aca294bb356d8e9a",
               "name": "Storage.GetObjects",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 26527.772,
+              "endUs": 27039.675,
               "status": "ok",
               "attributes": {
                 "rpc.method": "storage/GetObjects",
@@ -2456,7 +1901,7 @@
                 "gcp.client.service": "storage",
                 "url.template": "b/{bucket}/o/{object}",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 545,
+                "code.line.number": 546,
                 "code.column.number": 22,
                 "code.function.name": "scenarios",
                 "gcp.bucket": "acme-assets",
@@ -2470,13 +1915,13 @@
               "source": "distilled"
             },
             {
-              "id": "fa53d7889a3c5c1d",
-              "parent": "9e85ef6c66fe6ba3",
+              "id": "2599b46ed4863c03",
+              "parent": "aca294bb356d8e9a",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 38.392,
-              "endUs": 26524.045,
+              "startUs": 32.202,
+              "endUs": 27032.883,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 1,
@@ -2488,34 +1933,12 @@
               },
               "links": [],
               "source": "attempt"
-            },
-            {
-              "id": "017de8c229c22b65",
-              "parent": "fa53d7889a3c5c1d",
-              "name": "GET",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 115.999,
-              "endUs": 26393.699,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "GET",
-                "url.full": "https://storage.googleapis.com/storage/v1/b/acme-assets/o/logo.png",
-                "url.path": "/storage/v1/b/acme-assets/o/logo.png",
-                "url.scheme": "https",
-                "server.address": "storage.googleapis.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
             }
           ],
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-098037a6160393cf5084709e6e94a250-017de8c229c22b65-01",
-              "b3": "098037a6160393cf5084709e6e94a250-017de8c229c22b65-1-fa53d7889a3c5c1d"
+              "traceparent": "00-21a753c332108395e21589e3f0b1ae41-2599b46ed4863c03-01"
             }
           ]
         }
@@ -2530,19 +1953,34 @@
         {
           "level": "operation",
           "ok": false,
-          "pretty": "NotFound: The resource 'projects/acme-prod/zones/us-central1-a/instances/web-1' was not found\n    at Compute.GetInstances (benches/otel-lab/lab.ts:569:22)",
+          "pretty": "NotFound: The resource 'projects/acme-prod/zones/us-central1-a/instances/web-1' was not found\n    at Compute.GetInstances (benches/otel-lab/lab.ts:570:22)",
           "errorFields": {
             "code": 404,
+            "body": {
+              "error": {
+                "code": 404,
+                "message": "The resource 'projects/acme-prod/zones/us-central1-a/instances/web-1' was not found",
+                "errors": [
+                  {
+                    "reason": "notFound",
+                    "domain": "global"
+                  }
+                ]
+              }
+            },
+            "headers": {
+              "content-type": "application/json"
+            },
             "_tag": "NotFound"
           },
           "spans": [
             {
-              "id": "312131e3b1eb4652",
+              "id": "aaf05de59098b799",
               "name": "Compute.GetInstances",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 33592.596,
+              "endUs": 34501.059,
               "status": "error",
               "attributes": {
                 "rpc.method": "compute/GetInstances",
@@ -2550,8 +1988,8 @@
                 "gcp.client.service": "compute",
                 "url.template": "projects/{project}/zones/{zone}/instances/{instance}",
                 "gcp.project": "acme-prod",
-                "gcp.instance": "web-1",
                 "gcp.zone": "us-central1-a",
+                "gcp.instance": "web-1",
                 "http.request.method": "GET",
                 "server.address": "compute.googleapis.com",
                 "server.port": 443,
@@ -2565,26 +2003,41 @@
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-073143feeaf8911669234909a9c16e54-312131e3b1eb4652-01"
+              "traceparent": "00-4d5c6ba9e3a97d37ae98c000f697c777-aaf05de59098b799-01"
             }
           ]
         },
         {
           "level": "debug",
           "ok": false,
-          "pretty": "NotFound: The resource 'projects/acme-prod/zones/us-central1-a/instances/web-1' was not found\n    at Compute.GetInstances (benches/otel-lab/lab.ts:569:22)",
+          "pretty": "NotFound: The resource 'projects/acme-prod/zones/us-central1-a/instances/web-1' was not found\n    at Compute.GetInstances (benches/otel-lab/lab.ts:570:22)",
           "errorFields": {
             "code": 404,
+            "body": {
+              "error": {
+                "code": 404,
+                "message": "The resource 'projects/acme-prod/zones/us-central1-a/instances/web-1' was not found",
+                "errors": [
+                  {
+                    "reason": "notFound",
+                    "domain": "global"
+                  }
+                ]
+              }
+            },
+            "headers": {
+              "content-type": "application/json"
+            },
             "_tag": "NotFound"
           },
           "spans": [
             {
-              "id": "722b5d7015f34150",
+              "id": "53de10abf1b74469",
               "name": "Compute.GetInstances",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 34039.275,
+              "endUs": 34204.483,
               "status": "error",
               "attributes": {
                 "rpc.method": "compute/GetInstances",
@@ -2592,12 +2045,12 @@
                 "gcp.client.service": "compute",
                 "url.template": "projects/{project}/zones/{zone}/instances/{instance}",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 569,
+                "code.line.number": 570,
                 "code.column.number": 22,
                 "code.function.name": "scenarios",
                 "gcp.project": "acme-prod",
-                "gcp.instance": "web-1",
                 "gcp.zone": "us-central1-a",
+                "gcp.instance": "web-1",
                 "http.request.method": "GET",
                 "server.address": "compute.googleapis.com",
                 "server.port": 443,
@@ -2608,13 +2061,13 @@
               "source": "distilled"
             },
             {
-              "id": "237899513846576d",
-              "parent": "722b5d7015f34150",
+              "id": "90b4772096d4645f",
+              "parent": "53de10abf1b74469",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 13.994,
-              "endUs": 34007.173,
+              "startUs": 50.181,
+              "endUs": 34166.722,
               "status": "error",
               "attributes": {
                 "distilled.attempt": 1,
@@ -2627,35 +2080,12 @@
               },
               "links": [],
               "source": "attempt"
-            },
-            {
-              "id": "53d59291e6d3251a",
-              "parent": "237899513846576d",
-              "name": "GET",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 82.751,
-              "endUs": 33681.376,
-              "status": "error",
-              "attributes": {
-                "http.request.method": "GET",
-                "url.full": "https://compute.googleapis.com/compute/v1/projects/acme-prod/zones/us-central1-a/instances/web-1",
-                "url.path": "/compute/v1/projects/acme-prod/zones/us-central1-a/instances/web-1",
-                "url.scheme": "https",
-                "server.address": "compute.googleapis.com",
-                "server.port": 443,
-                "http.response.status_code": 404,
-                "error.type": "404"
-              },
-              "links": [],
-              "source": "effect-http"
             }
           ],
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-b9d60272319ce4732641655cadd23774-53d59291e6d3251a-01",
-              "b3": "b9d60272319ce4732641655cadd23774-53d59291e6d3251a-1-237899513846576d"
+              "traceparent": "00-a34e0f32d4ef41ce29752e6429838649-90b4772096d4645f-01"
             }
           ]
         }
@@ -2669,130 +2099,85 @@
       "runs": [
         {
           "level": "operation",
-          "ok": true,
+          "ok": false,
+          "pretty": "SdkError: Resources.GetResourceGroup threw: TypeError: yield* (intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value) is not iterable\n    at failed (packages/core/src/api.ts:554:19)\n    at Resources.GetResourceGroup (benches/otel-lab/lab.ts:599:29) {\n  [cause]: TypeError: yield* (intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value) is not iterable\n      at <anonymous> (packages/azure/src/protocol.ts:136:32)\n}",
+          "errorFields": {
+            "_tag": "SdkError",
+            "cause": {}
+          },
           "spans": [
             {
-              "id": "130d0121928b9fed",
+              "id": "3a670d30c1647815",
               "name": "Resources.GetResourceGroup",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 42692.99,
-              "status": "ok",
+              "endUs": 698.586,
+              "status": "error",
               "attributes": {
                 "rpc.method": "Resources/GetResourceGroup",
                 "rpc.system.name": "azure-api",
                 "url.template": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}",
                 "azure.subscription_id": "00000000-0000-0000-0000-000000000001",
-                "azure.resource_group.name": "acme-prod",
-                "http.request.method": "GET",
-                "server.address": "management.azure.com",
-                "server.port": 443,
-                "http.response.status_code": 200,
-                "http.response.header.x-ms-correlation-request-id": [
-                  "6f5c1d2e-91a4-4c6b-9d5b-0c8e7d3b2a11"
-                ],
-                "azure.service.request.id": "6f5c1d2e-91a4-4c6b-9d5b-0c8e7d3b2a11"
+                "azure.resource_group.name": "acme-prod"
               },
               "links": [],
               "source": "distilled"
             }
           ],
           "sent": [],
-          "sentHeaders": [
-            {
-              "traceparent": "00-2518ca85bde51b1af4dee0d87750ee7c-130d0121928b9fed-01"
-            }
-          ]
+          "sentHeaders": []
         },
         {
           "level": "debug",
-          "ok": true,
+          "ok": false,
+          "pretty": "SdkError: Resources.GetResourceGroup threw: TypeError: yield* (intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value) is not iterable\n    at failed (packages/core/src/api.ts:554:19)\n    at Resources.GetResourceGroup (benches/otel-lab/lab.ts:599:29) {\n  [cause]: TypeError: yield* (intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value) is not iterable\n      at <anonymous> (packages/azure/src/protocol.ts:136:32)\n}",
+          "errorFields": {
+            "_tag": "SdkError",
+            "cause": {}
+          },
           "spans": [
             {
-              "id": "51d222a29526150c",
+              "id": "8d06feecd05b6738",
               "name": "Resources.GetResourceGroup",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 42319.467,
-              "status": "ok",
+              "endUs": 260.171,
+              "status": "error",
               "attributes": {
                 "rpc.method": "Resources/GetResourceGroup",
                 "rpc.system.name": "azure-api",
                 "url.template": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 598,
+                "code.line.number": 599,
                 "code.column.number": 29,
                 "code.function.name": "scenarios",
                 "azure.subscription_id": "00000000-0000-0000-0000-000000000001",
-                "azure.resource_group.name": "acme-prod",
-                "http.request.method": "GET",
-                "server.address": "management.azure.com",
-                "server.port": 443,
-                "http.response.status_code": 200,
-                "http.response.header.x-ms-correlation-request-id": [
-                  "6f5c1d2e-91a4-4c6b-9d5b-0c8e7d3b2a11"
-                ],
-                "azure.service.request.id": "6f5c1d2e-91a4-4c6b-9d5b-0c8e7d3b2a11"
+                "azure.resource_group.name": "acme-prod"
               },
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "135e2c31fea49384",
-              "parent": "51d222a29526150c",
+              "id": "8af239af8c8045ac",
+              "parent": "8d06feecd05b6738",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 24.477,
-              "endUs": 42314.553,
-              "status": "ok",
+              "startUs": 43.226,
+              "endUs": 251.181,
+              "status": "error",
               "attributes": {
                 "distilled.attempt": 1,
-                "http.request.resend_count": 0,
-                "http.request.method": "GET",
-                "server.address": "management.azure.com",
-                "server.port": 443,
-                "http.response.status_code": 200,
-                "http.response.header.x-ms-correlation-request-id": [
-                  "6f5c1d2e-91a4-4c6b-9d5b-0c8e7d3b2a11"
-                ],
-                "azure.service.request.id": "6f5c1d2e-91a4-4c6b-9d5b-0c8e7d3b2a11"
+                "http.request.resend_count": 0
               },
               "links": [],
               "source": "attempt"
-            },
-            {
-              "id": "424c735f42e361fc",
-              "parent": "135e2c31fea49384",
-              "name": "GET",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 205.363,
-              "endUs": 41890.567,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "GET",
-                "url.full": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/acme-prod?api-version=2025-04-01",
-                "url.path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/acme-prod",
-                "url.query": "api-version=2025-04-01",
-                "url.scheme": "https",
-                "server.address": "management.azure.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
             }
           ],
           "sent": [],
-          "sentHeaders": [
-            {
-              "traceparent": "00-6488abca8e1662f02478bd9d2fd8650b-424c735f42e361fc-01",
-              "b3": "6488abca8e1662f02478bd9d2fd8650b-424c735f42e361fc-1-135e2c31fea49384"
-            }
-          ]
+          "sentHeaders": []
         }
       ]
     },
@@ -2807,12 +2192,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "5cb391b160fcfc36",
+              "id": "5133d48147193e30",
               "name": "GitHub.Get",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 20127.013,
+              "endUs": 22362.781,
               "status": "ok",
               "attributes": {
                 "rpc.method": "Repos/Get",
@@ -2833,7 +2218,7 @@
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-9648c4a5643788cea3485ea2273433c0-5cb391b160fcfc36-01"
+              "traceparent": "00-a42b4944726dd4b51fa8c5930e1d70c7-5133d48147193e30-01"
             }
           ]
         },
@@ -2842,19 +2227,19 @@
           "ok": true,
           "spans": [
             {
-              "id": "dfc4ed34dbf52264",
+              "id": "85365a9e6cd46699",
               "name": "GitHub.Get",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 19720.308,
+              "endUs": 19813.098,
               "status": "ok",
               "attributes": {
                 "rpc.method": "Repos/Get",
                 "rpc.system.name": "github-api",
                 "url.template": "/repos/{owner}/{repo}",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 624,
+                "code.line.number": 625,
                 "code.column.number": 26,
                 "code.function.name": "scenarios",
                 "github.owner": "alchemy-run",
@@ -2869,13 +2254,13 @@
               "source": "distilled"
             },
             {
-              "id": "1437f0bb6297b953",
-              "parent": "dfc4ed34dbf52264",
+              "id": "6f77e239a532796b",
+              "parent": "85365a9e6cd46699",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 47.513,
-              "endUs": 19718.673,
+              "startUs": 46.74,
+              "endUs": 19806.716,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 1,
@@ -2888,34 +2273,12 @@
               },
               "links": [],
               "source": "attempt"
-            },
-            {
-              "id": "73fbb40a361cb04e",
-              "parent": "1437f0bb6297b953",
-              "name": "GET",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 147.922,
-              "endUs": 19597.397,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "GET",
-                "url.full": "https://api.github.com/repos/alchemy-run/distilled",
-                "url.path": "/repos/alchemy-run/distilled",
-                "url.scheme": "https",
-                "server.address": "api.github.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
             }
           ],
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-856c5f72d8c4be7a9694a196df5dd522-73fbb40a361cb04e-01",
-              "b3": "856c5f72d8c4be7a9694a196df5dd522-73fbb40a361cb04e-1-1437f0bb6297b953"
+              "traceparent": "00-e992f7ff400d0fdd0c13754b7ff4dc67-6f77e239a532796b-01"
             }
           ]
         }
@@ -2932,12 +2295,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "76b1fe2335021114",
+              "id": "efb5124cfdba73b0",
               "name": "Neon.GetProject",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 25501.935,
+              "endUs": 25597.844,
               "status": "ok",
               "attributes": {
                 "rpc.method": "Neon/GetProject",
@@ -2957,7 +2320,7 @@
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-7837b6f83b609b31aeb8e1dbc98014b8-76b1fe2335021114-01"
+              "traceparent": "00-98314ee37932631b03fabfc5ca0e8b61-efb5124cfdba73b0-01"
             }
           ]
         },
@@ -2966,19 +2329,19 @@
           "ok": true,
           "spans": [
             {
-              "id": "c4abcef817f3ea26",
+              "id": "398c31f292779dee",
               "name": "Neon.GetProject",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 24676.507,
+              "endUs": 24791.8,
               "status": "ok",
               "attributes": {
                 "rpc.method": "Neon/GetProject",
                 "rpc.system.name": "neon-api",
                 "url.template": "/projects/{project_id}",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 641,
+                "code.line.number": 642,
                 "code.column.number": 19,
                 "code.function.name": "scenarios",
                 "neon.project_id": "round-sky-12345",
@@ -2992,13 +2355,13 @@
               "source": "distilled"
             },
             {
-              "id": "20aae5391db3fd81",
-              "parent": "c4abcef817f3ea26",
+              "id": "9c7282ce5cc2e9f0",
+              "parent": "398c31f292779dee",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 42.855,
-              "endUs": 24675.171,
+              "startUs": 31.867,
+              "endUs": 24784.29,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 1,
@@ -3011,34 +2374,12 @@
               },
               "links": [],
               "source": "attempt"
-            },
-            {
-              "id": "78b8ea8bc020f34a",
-              "parent": "20aae5391db3fd81",
-              "name": "GET",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 175.763,
-              "endUs": 24552.546,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "GET",
-                "url.full": "https://console.neon.tech/api/v2/projects/round-sky-12345",
-                "url.path": "/api/v2/projects/round-sky-12345",
-                "url.scheme": "https",
-                "server.address": "console.neon.tech",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
             }
           ],
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-2b23e8d10e3b3e20419b52c9fde8f564-78b8ea8bc020f34a-01",
-              "b3": "2b23e8d10e3b3e20419b52c9fde8f564-78b8ea8bc020f34a-1-20aae5391db3fd81"
+              "traceparent": "00-edea6dffd6a3318dc3edfdf138bfd85b-9c7282ce5cc2e9f0-01"
             }
           ]
         }
@@ -3055,12 +2396,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "e4fb96f4fb9f235a",
+              "id": "13818632699fa6b5",
               "name": "Vercel.GetProject",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 21088.684,
+              "endUs": 21942.777,
               "status": "ok",
               "attributes": {
                 "rpc.method": "Projects/GetProject",
@@ -3080,7 +2421,7 @@
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-71987345c6535d402ce9e336b21a9eb1-e4fb96f4fb9f235a-01"
+              "traceparent": "00-d9d2f6e4bee3d3ea2a5dd09a20afe168-13818632699fa6b5-01"
             }
           ]
         },
@@ -3089,19 +2430,19 @@
           "ok": true,
           "spans": [
             {
-              "id": "c24071cc1ba83ebe",
+              "id": "262f01e22c4ea66b",
               "name": "Vercel.GetProject",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 18329.502,
+              "endUs": 17990.013,
               "status": "ok",
               "attributes": {
                 "rpc.method": "Projects/GetProject",
                 "rpc.system.name": "vercel-api",
                 "url.template": "/v9/projects/{idOrName}",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 655,
+                "code.line.number": 656,
                 "code.column.number": 29,
                 "code.function.name": "scenarios",
                 "vercel.id_or_name": "acme-web",
@@ -3115,13 +2456,13 @@
               "source": "distilled"
             },
             {
-              "id": "b592588cf1c8b439",
-              "parent": "c24071cc1ba83ebe",
+              "id": "e8ccd8cb3fff679c",
+              "parent": "262f01e22c4ea66b",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 20.064,
-              "endUs": 18327.473,
+              "startUs": 32.35,
+              "endUs": 17976.3,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 1,
@@ -3134,34 +2475,12 @@
               },
               "links": [],
               "source": "attempt"
-            },
-            {
-              "id": "3dc43cf37ccf4961",
-              "parent": "b592588cf1c8b439",
-              "name": "GET",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 84.999,
-              "endUs": 18140.554,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "GET",
-                "url.full": "https://api.vercel.com/v9/projects/acme-web",
-                "url.path": "/v9/projects/acme-web",
-                "url.scheme": "https",
-                "server.address": "api.vercel.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
             }
           ],
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-491672acbf78a61bab35f6ba58c53899-3dc43cf37ccf4961-01",
-              "b3": "491672acbf78a61bab35f6ba58c53899-3dc43cf37ccf4961-1-b592588cf1c8b439"
+              "traceparent": "00-e32a2732411b9b979464106c194c5998-e8ccd8cb3fff679c-01"
             }
           ]
         }
@@ -3176,19 +2495,19 @@
         {
           "level": "operation",
           "ok": false,
-          "pretty": "SlackError: \n    at <anonymous> (packages/slack/src/protocol.ts:256:11)\n    at Slack.PostMessage (benches/otel-lab/lab.ts:672:24)",
+          "pretty": "SlackError: \n    at declaredError (packages/slack/src/protocol.ts:98:47)\n    at <anonymous> (packages/slack/src/protocol.ts:268:28)\n    at Slack.PostMessage (benches/otel-lab/lab.ts:673:24)",
           "errorFields": {
             "code": "channel_not_found",
             "_tag": "SlackError"
           },
           "spans": [
             {
-              "id": "a889c9595399173f",
+              "id": "7456f5e4d79fdfc5",
               "name": "Slack.PostMessage",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 29172.91,
+              "endUs": 29773.37,
               "status": "error",
               "attributes": {
                 "rpc.method": "Chat/PostMessage",
@@ -3208,33 +2527,33 @@
           "sent": ["{\"channel\":\"C0123456\",\"text\":\"deploy finished\"}"],
           "sentHeaders": [
             {
-              "traceparent": "00-6e13cb6f9561a5c160bb693764db0b22-a889c9595399173f-01"
+              "traceparent": "00-86c6c319c44b40ddc74f770b41442484-7456f5e4d79fdfc5-01"
             }
           ]
         },
         {
           "level": "debug",
           "ok": false,
-          "pretty": "SlackError: \n    at <anonymous> (packages/slack/src/protocol.ts:256:11)\n    at Slack.PostMessage (benches/otel-lab/lab.ts:672:24)",
+          "pretty": "SlackError: \n    at declaredError (packages/slack/src/protocol.ts:98:47)\n    at <anonymous> (packages/slack/src/protocol.ts:268:28)\n    at Slack.PostMessage (benches/otel-lab/lab.ts:673:24)",
           "errorFields": {
             "code": "channel_not_found",
             "_tag": "SlackError"
           },
           "spans": [
             {
-              "id": "fcd014c3cac2524f",
+              "id": "0bf8232b69be7cf6",
               "name": "Slack.PostMessage",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 28909.015,
+              "endUs": 29019.553,
               "status": "error",
               "attributes": {
                 "rpc.method": "Chat/PostMessage",
                 "rpc.system.name": "slack-api",
                 "url.template": "/chat.postMessage",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 672,
+                "code.line.number": 673,
                 "code.column.number": 24,
                 "code.function.name": "scenarios",
                 "http.request.method": "POST",
@@ -3248,13 +2567,13 @@
               "source": "distilled"
             },
             {
-              "id": "e738a63323de0884",
-              "parent": "fcd014c3cac2524f",
+              "id": "874fb5c7194a1169",
+              "parent": "0bf8232b69be7cf6",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 20.267,
-              "endUs": 28878.999,
+              "startUs": 25.28,
+              "endUs": 28984.183,
               "status": "error",
               "attributes": {
                 "distilled.attempt": 1,
@@ -3268,34 +2587,12 @@
               },
               "links": [],
               "source": "attempt"
-            },
-            {
-              "id": "8c94229011a7b97d",
-              "parent": "e738a63323de0884",
-              "name": "POST",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 118.446,
-              "endUs": 28539.406,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "POST",
-                "url.full": "https://slack.com/api/chat.postMessage",
-                "url.path": "/api/chat.postMessage",
-                "url.scheme": "https",
-                "server.address": "slack.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
             }
           ],
           "sent": ["{\"channel\":\"C0123456\",\"text\":\"deploy finished\"}"],
           "sentHeaders": [
             {
-              "traceparent": "00-3ad82583e12633107840db478690543f-8c94229011a7b97d-01",
-              "b3": "3ad82583e12633107840db478690543f-8c94229011a7b97d-1-e738a63323de0884"
+              "traceparent": "00-1f03cd79973950bfd2e9dcb5a55383c1-874fb5c7194a1169-01"
             }
           ]
         }
@@ -3312,12 +2609,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "5d71b5863423c778",
+              "id": "73797a17d8ee7a4c",
               "name": "Fly.GetApp",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 22893.437,
+              "endUs": 23219.616,
               "status": "ok",
               "attributes": {
                 "rpc.method": "FlyMachines/GetApp",
@@ -3337,7 +2634,7 @@
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-4c4c72f4bb9bb07a4b3da179d561064b-5d71b5863423c778-01"
+              "traceparent": "00-ff58173aa1eefc6ef56b37578dc639b2-73797a17d8ee7a4c-01"
             }
           ]
         },
@@ -3346,19 +2643,19 @@
           "ok": true,
           "spans": [
             {
-              "id": "27986ebdafc1162d",
+              "id": "a198e6bedc54391c",
               "name": "Fly.GetApp",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 22548.197,
+              "endUs": 22704.746,
               "status": "ok",
               "attributes": {
                 "rpc.method": "FlyMachines/GetApp",
                 "rpc.system.name": "fly-io-api",
                 "url.template": "/v1/apps/{app_name}",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 686,
+                "code.line.number": 687,
                 "code.column.number": 26,
                 "code.function.name": "scenarios",
                 "fly_io.app_name": "acme-api",
@@ -3372,13 +2669,13 @@
               "source": "distilled"
             },
             {
-              "id": "46a5eb15a15da9b0",
-              "parent": "27986ebdafc1162d",
+              "id": "0d339babf3ba3bc8",
+              "parent": "a198e6bedc54391c",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 13.304,
-              "endUs": 22545.896,
+              "startUs": 29.448,
+              "endUs": 22697.028,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 1,
@@ -3391,34 +2688,12 @@
               },
               "links": [],
               "source": "attempt"
-            },
-            {
-              "id": "e780ba009ea497b0",
-              "parent": "46a5eb15a15da9b0",
-              "name": "GET",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 77.029,
-              "endUs": 22424.743,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "GET",
-                "url.full": "https://api.machines.dev/v1/apps/acme-api",
-                "url.path": "/v1/apps/acme-api",
-                "url.scheme": "https",
-                "server.address": "api.machines.dev",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
             }
           ],
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-f3e3853583298689f3ab11063ff1bc9e-e780ba009ea497b0-01",
-              "b3": "f3e3853583298689f3ab11063ff1bc9e-e780ba009ea497b0-1-46a5eb15a15da9b0"
+              "traceparent": "00-19a23d64f12fec60c25924551a90d053-0d339babf3ba3bc8-01"
             }
           ]
         }
@@ -3435,12 +2710,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "19de62a9b6ace707",
+              "id": "cbda2c2837105071",
               "name": "chat anthropic.claude-sonnet",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 425203.99,
+              "endUs": 431803.266,
               "status": "ok",
               "attributes": {
                 "rpc.method": "BedrockRuntime/Converse",
@@ -3470,7 +2745,7 @@
           ],
           "sentHeaders": [
             {
-              "x-amzn-trace-id": "Root=1-5b4d37a6-45c2f362618ad2fe2c933011;Parent=19de62a9b6ace707;Sampled=1"
+              "x-amzn-trace-id": "Root=1-5b9e8e4c-7e0beff31bbb607cc405cd43;Parent=cbda2c2837105071;Sampled=1"
             }
           ]
         },
@@ -3479,12 +2754,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "7a8740851762f7eb",
+              "id": "387047c219966e94",
               "name": "chat anthropic.claude-sonnet",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 421361.601,
+              "endUs": 422778.747,
               "status": "ok",
               "attributes": {
                 "rpc.method": "BedrockRuntime/Converse",
@@ -3493,7 +2768,7 @@
                 "gen_ai.provider.name": "aws.bedrock",
                 "gen_ai.operation.name": "chat",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 704,
+                "code.line.number": 705,
                 "code.column.number": 22,
                 "code.function.name": "scenarios",
                 "gen_ai.request.model": "anthropic.claude-sonnet",
@@ -3513,13 +2788,13 @@
               "source": "distilled"
             },
             {
-              "id": "33f74f77452edcc4",
-              "parent": "7a8740851762f7eb",
+              "id": "b29948eb6bd4fab2",
+              "parent": "387047c219966e94",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 33.489,
-              "endUs": 421332.634,
+              "startUs": 35.811,
+              "endUs": 422753.006,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 1,
@@ -3535,26 +2810,26 @@
               "source": "attempt"
             },
             {
-              "id": "7afc3c2e1d3e98e1",
-              "parent": "33f74f77452edcc4",
+              "id": "fa1abfb70a49bdd3",
+              "parent": "b29948eb6bd4fab2",
               "name": "aws.serialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 46.873,
-              "endUs": 169.604,
+              "startUs": 63.925,
+              "endUs": 327.162,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "72c4162ab74415b1",
-              "parent": "33f74f77452edcc4",
+              "id": "6f65453e315b98a8",
+              "parent": "b29948eb6bd4fab2",
               "name": "aws.endpoint_and_sign",
               "kind": "internal",
               "sampled": true,
-              "startUs": 181.194,
-              "endUs": 363.696,
+              "startUs": 362.301,
+              "endUs": 562.966,
               "status": "ok",
               "attributes": {
                 "aws.signing.name": "bedrock"
@@ -3563,34 +2838,13 @@
               "source": "distilled"
             },
             {
-              "id": "a0561fad9844dcfa",
-              "parent": "33f74f77452edcc4",
-              "name": "POST",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 398.82,
-              "endUs": 420950.561,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "POST",
-                "url.full": "https://bedrock-runtime.us-east-1.amazonaws.com/model/anthropic.claude-sonnet/converse",
-                "url.path": "/model/anthropic.claude-sonnet/converse",
-                "url.scheme": "https",
-                "server.address": "bedrock-runtime.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "3bb013fc9d781223",
-              "parent": "33f74f77452edcc4",
+              "id": "ff0b0d42448cc115",
+              "parent": "b29948eb6bd4fab2",
               "name": "aws.deserialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 421078.779,
-              "endUs": 421329.302,
+              "startUs": 422505.75,
+              "endUs": 422747.426,
               "status": "ok",
               "attributes": {},
               "links": [],
@@ -3602,9 +2856,7 @@
           ],
           "sentHeaders": [
             {
-              "traceparent": "00-7ce109a7fedfb8699c89d43d14b2a6ed-a0561fad9844dcfa-01",
-              "b3": "7ce109a7fedfb8699c89d43d14b2a6ed-a0561fad9844dcfa-1-33f74f77452edcc4",
-              "x-amzn-trace-id": "Root=1-7ce109a7-fedfb8699c89d43d14b2a6ed;Parent=33f74f77452edcc4;Sampled=1"
+              "x-amzn-trace-id": "Root=1-ce3edc65-3eb6ef8f470b3f6f807e6bf3;Parent=b29948eb6bd4fab2;Sampled=1"
             }
           ]
         }
@@ -3621,12 +2873,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "0c822a5bdeb60200",
+              "id": "9a5e227684cd8b8e",
               "name": "chat anthropic.claude-sonnet",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 587391.94,
+              "endUs": 596584.972,
               "status": "ok",
               "attributes": {
                 "rpc.method": "BedrockRuntime/ConverseStream",
@@ -3642,7 +2894,7 @@
                 "server.port": 443,
                 "http.response.status_code": 200,
                 "aws.request_id": "BRS1",
-                "gen_ai.response.time_to_first_chunk": 0.266024291,
+                "gen_ai.response.time_to_first_chunk": 0.26867115,
                 "gen_ai.response.finish_reasons": ["end_turn"],
                 "gen_ai.usage.input_tokens": 12,
                 "gen_ai.usage.output_tokens": 5
@@ -3654,7 +2906,7 @@
           "sent": ["{\"messages\":[{\"role\":\"user\",\"content\":[{\"text\":\"hi\"}]}]}"],
           "sentHeaders": [
             {
-              "x-amzn-trace-id": "Root=1-0303174b-9be7aa0bf320e4d7d275f375;Parent=0c822a5bdeb60200;Sampled=1"
+              "x-amzn-trace-id": "Root=1-d8ed64c6-db0f748e78de36f6d9be8ef4;Parent=9a5e227684cd8b8e;Sampled=1"
             }
           ]
         },
@@ -3663,12 +2915,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "a995e33b12e5f790",
+              "id": "4da9ac5cbcc37d86",
               "name": "chat anthropic.claude-sonnet",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 585167.483,
+              "endUs": 591147.592,
               "status": "ok",
               "attributes": {
                 "rpc.method": "BedrockRuntime/ConverseStream",
@@ -3678,7 +2930,7 @@
                 "gen_ai.operation.name": "chat",
                 "gen_ai.request.stream": true,
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 732,
+                "code.line.number": 733,
                 "code.column.number": 15,
                 "code.function.name": "scenarios",
                 "gen_ai.request.model": "anthropic.claude-sonnet",
@@ -3688,7 +2940,7 @@
                 "server.port": 443,
                 "http.response.status_code": 200,
                 "aws.request_id": "BRS1",
-                "gen_ai.response.time_to_first_chunk": 0.262792132,
+                "gen_ai.response.time_to_first_chunk": 0.26436681,
                 "gen_ai.response.finish_reasons": ["end_turn"],
                 "gen_ai.usage.input_tokens": 12,
                 "gen_ai.usage.output_tokens": 5
@@ -3697,13 +2949,13 @@
               "source": "distilled"
             },
             {
-              "id": "dc690cd988633ea5",
-              "parent": "a995e33b12e5f790",
+              "id": "51858a20327ac923",
+              "parent": "4da9ac5cbcc37d86",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 38.662,
-              "endUs": 181373.893,
+              "startUs": 82.742,
+              "endUs": 181375.627,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 1,
@@ -3719,26 +2971,26 @@
               "source": "attempt"
             },
             {
-              "id": "c6773cfa791f655b",
-              "parent": "dc690cd988633ea5",
+              "id": "439c6f65a7f556b1",
+              "parent": "51858a20327ac923",
               "name": "aws.serialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 57.852,
-              "endUs": 146.261,
+              "startUs": 156.847,
+              "endUs": 352.856,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "576b59d0325df238",
-              "parent": "dc690cd988633ea5",
+              "id": "b3c3eeaf9ab3db1d",
+              "parent": "51858a20327ac923",
               "name": "aws.endpoint_and_sign",
               "kind": "internal",
               "sampled": true,
-              "startUs": 158.472,
-              "endUs": 353.872,
+              "startUs": 387.74,
+              "endUs": 762.938,
               "status": "ok",
               "attributes": {
                 "aws.signing.name": "bedrock"
@@ -3747,47 +2999,26 @@
               "source": "distilled"
             },
             {
-              "id": "472c8e2673312b78",
-              "parent": "dc690cd988633ea5",
-              "name": "POST",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 391.944,
-              "endUs": 180936.198,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "POST",
-                "url.full": "https://bedrock-runtime.us-east-1.amazonaws.com/model/anthropic.claude-sonnet/converse-stream",
-                "url.path": "/model/anthropic.claude-sonnet/converse-stream",
-                "url.scheme": "https",
-                "server.address": "bedrock-runtime.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "2b467e9caa8d7967",
-              "parent": "dc690cd988633ea5",
+              "id": "bba55d25837ecf44",
+              "parent": "51858a20327ac923",
               "name": "aws.deserialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 181051.133,
-              "endUs": 181371.577,
+              "startUs": 181183.968,
+              "endUs": 181366.188,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "47b07b8c085a67ca",
-              "parent": "a995e33b12e5f790",
+              "id": "beb7f90cf6145997",
+              "parent": "4da9ac5cbcc37d86",
               "name": "distilled.read_stream",
               "kind": "internal",
               "sampled": true,
-              "startUs": 181590.623,
-              "endUs": 585153.992,
+              "startUs": 181951.774,
+              "endUs": 591097.08,
               "status": "ok",
               "attributes": {
                 "distilled.stream.member": "stream",
@@ -3800,9 +3031,7 @@
           "sent": ["{\"messages\":[{\"role\":\"user\",\"content\":[{\"text\":\"hi\"}]}]}"],
           "sentHeaders": [
             {
-              "traceparent": "00-059a45afcfb5dc29b66eacfa06d22995-472c8e2673312b78-01",
-              "b3": "059a45afcfb5dc29b66eacfa06d22995-472c8e2673312b78-1-dc690cd988633ea5",
-              "x-amzn-trace-id": "Root=1-059a45af-cfb5dc29b66eacfa06d22995;Parent=dc690cd988633ea5;Sampled=1"
+              "x-amzn-trace-id": "Root=1-e297fff8-8bddffdbb3d803b5f26c7f94;Parent=51858a20327ac923;Sampled=1"
             }
           ]
         }
@@ -3819,25 +3048,25 @@
           "ok": true,
           "spans": [
             {
-              "id": "f9c92127623d1705",
+              "id": "7aa9c559c9ca5bc7",
               "name": "loadConfig",
               "kind": "internal",
               "sampled": true,
               "startUs": 0,
-              "endUs": 383281.524,
+              "endUs": 387069.931,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "user"
             },
             {
-              "id": "73191a3d1959e3c2",
-              "parent": "f9c92127623d1705",
+              "id": "869a592c50d686cb",
+              "parent": "7aa9c559c9ca5bc7",
               "name": "S3.GetObject",
               "kind": "client",
               "sampled": true,
-              "startUs": 111.89,
-              "endUs": 21269.465,
+              "startUs": 575.311,
+              "endUs": 22710.731,
               "status": "ok",
               "attributes": {
                 "rpc.method": "S3/GetObject",
@@ -3859,7 +3088,7 @@
           "sent": [],
           "sentHeaders": [
             {
-              "x-amzn-trace-id": "Root=1-46803412-cb69870be6f88ed68b76cd4d;Parent=73191a3d1959e3c2;Sampled=1"
+              "x-amzn-trace-id": "Root=1-54fe3438-8f76085b3f0af5c924264328;Parent=869a592c50d686cb;Sampled=1"
             }
           ]
         },
@@ -3868,32 +3097,32 @@
           "ok": true,
           "spans": [
             {
-              "id": "a23bbce5a4e771bc",
+              "id": "4c59dd26b671cce5",
               "name": "loadConfig",
               "kind": "internal",
               "sampled": true,
               "startUs": 0,
-              "endUs": 382877.778,
+              "endUs": 386457.349,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "user"
             },
             {
-              "id": "658f48c600cf4983",
-              "parent": "a23bbce5a4e771bc",
+              "id": "cd0d2a6e31439894",
+              "parent": "4c59dd26b671cce5",
               "name": "S3.GetObject",
               "kind": "client",
               "sampled": true,
-              "startUs": 175.5,
-              "endUs": 21287.629,
+              "startUs": 450.89,
+              "endUs": 22767.82,
               "status": "ok",
               "attributes": {
                 "rpc.method": "S3/GetObject",
                 "rpc.system.name": "aws-api",
                 "url.template": "/{Bucket}/{Key+}",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 282,
+                "code.line.number": 283,
                 "code.column.number": 28,
                 "code.function.name": "<anonymous>",
                 "aws.s3.bucket": "app-config",
@@ -3909,13 +3138,13 @@
               "source": "distilled"
             },
             {
-              "id": "14819b26e6f8a874",
-              "parent": "658f48c600cf4983",
+              "id": "57e6c0a288f3527a",
+              "parent": "cd0d2a6e31439894",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 199.444,
-              "endUs": 21286.555,
+              "startUs": 519.95,
+              "endUs": 22762.345,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 1,
@@ -3931,26 +3160,26 @@
               "source": "attempt"
             },
             {
-              "id": "f1d77529a44c3aaa",
-              "parent": "14819b26e6f8a874",
+              "id": "bee9ce85010f531d",
+              "parent": "57e6c0a288f3527a",
               "name": "aws.serialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 221.587,
-              "endUs": 333.818,
+              "startUs": 574.902,
+              "endUs": 817.496,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "96628387dfce6fdb",
-              "parent": "14819b26e6f8a874",
+              "id": "8e2f72631cbcc927",
+              "parent": "57e6c0a288f3527a",
               "name": "aws.endpoint_and_sign",
               "kind": "internal",
               "sampled": true,
-              "startUs": 346.567,
-              "endUs": 568.059,
+              "startUs": 854.761,
+              "endUs": 1479.264,
               "status": "ok",
               "attributes": {
                 "aws.signing.name": "s3"
@@ -3959,35 +3188,13 @@
               "source": "distilled"
             },
             {
-              "id": "087c0bf4d8cbba6c",
-              "parent": "14819b26e6f8a874",
-              "name": "GET",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 601.892,
-              "endUs": 21039.524,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "GET",
-                "url.full": "https://app-config.s3.us-east-1.amazonaws.com/prod.json?x-id=GetObject",
-                "url.path": "/prod.json",
-                "url.query": "x-id=GetObject",
-                "url.scheme": "https",
-                "server.address": "app-config.s3.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "cc33c30b30849e46",
-              "parent": "14819b26e6f8a874",
+              "id": "bb29f653553edde5",
+              "parent": "57e6c0a288f3527a",
               "name": "aws.deserialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 21085.88,
-              "endUs": 21285.016,
+              "startUs": 22532.704,
+              "endUs": 22753.145,
               "status": "ok",
               "attributes": {},
               "links": [],
@@ -3997,9 +3204,7 @@
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-20ad2176251980cf4f9e0494c84e4345-087c0bf4d8cbba6c-01",
-              "b3": "20ad2176251980cf4f9e0494c84e4345-087c0bf4d8cbba6c-1-14819b26e6f8a874",
-              "x-amzn-trace-id": "Root=1-20ad2176-251980cf4f9e0494c84e4345;Parent=14819b26e6f8a874;Sampled=1"
+              "x-amzn-trace-id": "Root=1-5be4f7d1-453f83aee4f6ddf4e227f487;Parent=57e6c0a288f3527a;Sampled=1"
             }
           ]
         }
@@ -4016,12 +3221,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "da64f25b6f5e98a1",
+              "id": "987ae7f814cdeba5",
               "name": "Lambda.Invoke",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 96968.662,
+              "endUs": 99706.29,
               "status": "ok",
               "attributes": {
                 "rpc.method": "Lambda/Invoke",
@@ -4044,8 +3249,8 @@
           "sent": ["{\"key\":\"a.png\"}"],
           "sentHeaders": [
             {
-              "x-amzn-trace-id": "Root=1-acdb06a0-a963906a12144a2fe5f868bd;Parent=da64f25b6f5e98a1;Sampled=1",
-              "x-amz-client-context": "eyJjdXN0b20iOnsidHJhY2VwYXJlbnQiOiIwMC1hY2RiMDZhMGE5NjM5MDZhMTIxNDRhMmZlNWY4NjhiZC1kYTY0ZjI1YjZmNWU5OGExLTAxIn19"
+              "x-amzn-trace-id": "Root=1-ea455808-b1d75e1d3a74bcc35e6023ab;Parent=987ae7f814cdeba5;Sampled=1",
+              "x-amz-client-context": "eyJjdXN0b20iOnsidHJhY2VwYXJlbnQiOiIwMC1lYTQ1NTgwOGIxZDc1ZTFkM2E3NGJjYzM1ZTYwMjNhYi05ODdhZTdmODE0Y2RlYmE1LTAxIn19"
             }
           ]
         },
@@ -4054,12 +3259,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "3501666f219735bd",
+              "id": "a787790f744108f4",
               "name": "Lambda.Invoke",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 96196.356,
+              "endUs": 97924.985,
               "status": "ok",
               "attributes": {
                 "rpc.method": "Lambda/Invoke",
@@ -4067,7 +3272,7 @@
                 "url.template": "/2015-03-31/functions/{FunctionName}/invocations",
                 "faas.invoked_provider": "aws",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 783,
+                "code.line.number": 784,
                 "code.column.number": 21,
                 "code.function.name": "scenarios",
                 "faas.invoked_name": "resize-image",
@@ -4083,13 +3288,13 @@
               "source": "distilled"
             },
             {
-              "id": "e4dc97e0134101ac",
-              "parent": "3501666f219735bd",
+              "id": "588e2b1644843ad0",
+              "parent": "a787790f744108f4",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 73.661,
-              "endUs": 96195.101,
+              "startUs": 188.617,
+              "endUs": 97918.594,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 1,
@@ -4106,26 +3311,26 @@
               "source": "attempt"
             },
             {
-              "id": "2d0df189b2fcfe05",
-              "parent": "e4dc97e0134101ac",
+              "id": "35069052e28fd326",
+              "parent": "588e2b1644843ad0",
               "name": "aws.serialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 98.769,
-              "endUs": 222.919,
+              "startUs": 299.759,
+              "endUs": 583.101,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "bbd97848f79675fd",
-              "parent": "e4dc97e0134101ac",
+              "id": "d3217e0958b9fed2",
+              "parent": "588e2b1644843ad0",
               "name": "aws.endpoint_and_sign",
               "kind": "internal",
               "sampled": true,
-              "startUs": 235.217,
-              "endUs": 424.635,
+              "startUs": 625.167,
+              "endUs": 1082.753,
               "status": "ok",
               "attributes": {
                 "aws.signing.name": "lambda"
@@ -4134,34 +3339,13 @@
               "source": "distilled"
             },
             {
-              "id": "74e663069d49cbf5",
-              "parent": "e4dc97e0134101ac",
-              "name": "POST",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 453.298,
-              "endUs": 95976.015,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "POST",
-                "url.full": "https://lambda.us-east-1.amazonaws.com/2015-03-31/functions/resize-image/invocations",
-                "url.path": "/2015-03-31/functions/resize-image/invocations",
-                "url.scheme": "https",
-                "server.address": "lambda.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "a2c5c1dd869653a7",
-              "parent": "e4dc97e0134101ac",
+              "id": "0fb2a70807ab58a1",
+              "parent": "588e2b1644843ad0",
               "name": "aws.deserialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 96032.797,
-              "endUs": 96193.314,
+              "startUs": 97647.491,
+              "endUs": 97907.485,
               "status": "ok",
               "attributes": {},
               "links": [],
@@ -4171,10 +3355,8 @@
           "sent": ["{\"key\":\"a.png\"}"],
           "sentHeaders": [
             {
-              "traceparent": "00-d6fbcac7f0c9b092c8a547ddca5bc1e4-74e663069d49cbf5-01",
-              "b3": "d6fbcac7f0c9b092c8a547ddca5bc1e4-74e663069d49cbf5-1-e4dc97e0134101ac",
-              "x-amzn-trace-id": "Root=1-d6fbcac7-f0c9b092c8a547ddca5bc1e4;Parent=e4dc97e0134101ac;Sampled=1",
-              "x-amz-client-context": "eyJjdXN0b20iOnsidHJhY2VwYXJlbnQiOiIwMC1kNmZiY2FjN2YwYzliMDkyYzhhNTQ3ZGRjYTViYzFlNC0zNTAxNjY2ZjIxOTczNWJkLTAxIn19"
+              "x-amzn-trace-id": "Root=1-63e171de-a52245a48982cc9ea99e6b0a;Parent=588e2b1644843ad0;Sampled=1",
+              "x-amz-client-context": "eyJjdXN0b20iOnsidHJhY2VwYXJlbnQiOiIwMC02M2UxNzFkZWE1MjI0NWE0ODk4MmNjOWVhOTllNmIwYS1hNzg3NzkwZjc0NDEwOGY0LTAxIn19"
             }
           ]
         }
@@ -4191,12 +3373,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "334dd87f6f43fa53",
+              "id": "b17dbd1abd85b1de",
               "name": "EventBridge.PutEvents",
               "kind": "producer",
               "sampled": true,
               "startUs": 0,
-              "endUs": 15162.049,
+              "endUs": 17670.645,
               "status": "ok",
               "attributes": {
                 "rpc.method": "EventBridge/PutEvents",
@@ -4216,11 +3398,11 @@
             }
           ],
           "sent": [
-            "{\"Entries\":[{\"Source\":\"app.orders\",\"DetailType\":\"OrderPlaced\",\"Detail\":\"{\\\"id\\\":42}\",\"TraceHeader\":\"Root=1-074ac00f-311373667975829e75b62e7b;Parent=334dd87f6f43fa53;Sampled=1\"}]}"
+            "{\"Entries\":[{\"Source\":\"app.orders\",\"DetailType\":\"OrderPlaced\",\"Detail\":\"{\\\"id\\\":42}\",\"TraceHeader\":\"Root=1-aa7a7144-d05258fbdfb5954be3cec3d8;Parent=b17dbd1abd85b1de;Sampled=1\"}]}"
           ],
           "sentHeaders": [
             {
-              "x-amzn-trace-id": "Root=1-074ac00f-311373667975829e75b62e7b;Parent=334dd87f6f43fa53;Sampled=1"
+              "x-amzn-trace-id": "Root=1-aa7a7144-d05258fbdfb5954be3cec3d8;Parent=b17dbd1abd85b1de;Sampled=1"
             }
           ]
         },
@@ -4229,12 +3411,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "5fe79e44f1b9a555",
+              "id": "815642aa1dc09528",
               "name": "EventBridge.PutEvents",
               "kind": "producer",
               "sampled": true,
               "startUs": 0,
-              "endUs": 14815.633,
+              "endUs": 15759.077,
               "status": "ok",
               "attributes": {
                 "rpc.method": "EventBridge/PutEvents",
@@ -4242,7 +3424,7 @@
                 "messaging.operation.name": "send",
                 "messaging.operation.type": "send",
                 "code.file.path": "benches/otel-lab/lab.ts",
-                "code.line.number": 806,
+                "code.line.number": 807,
                 "code.column.number": 26,
                 "code.function.name": "scenarios",
                 "messaging.batch.message_count": 1,
@@ -4257,13 +3439,13 @@
               "source": "distilled"
             },
             {
-              "id": "b8f57e2d06a14c9f",
-              "parent": "5fe79e44f1b9a555",
+              "id": "b72f305781b75856",
+              "parent": "815642aa1dc09528",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 110.148,
-              "endUs": 14814.387,
+              "startUs": 98.235,
+              "endUs": 15753.628,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 1,
@@ -4279,26 +3461,26 @@
               "source": "attempt"
             },
             {
-              "id": "f7e13c6b0d42dc03",
-              "parent": "b8f57e2d06a14c9f",
+              "id": "42df82e8c13c9404",
+              "parent": "b72f305781b75856",
               "name": "aws.serialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 122.123,
-              "endUs": 149.291,
+              "startUs": 142.818,
+              "endUs": 218.592,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "dbc2f042c9e13a3e",
-              "parent": "b8f57e2d06a14c9f",
+              "id": "a09b1046373410ad",
+              "parent": "b72f305781b75856",
               "name": "aws.endpoint_and_sign",
               "kind": "internal",
               "sampled": true,
-              "startUs": 156.281,
-              "endUs": 262.588,
+              "startUs": 245.272,
+              "endUs": 597.535,
               "status": "ok",
               "attributes": {
                 "aws.signing.name": "events"
@@ -4307,34 +3489,13 @@
               "source": "distilled"
             },
             {
-              "id": "391dc30efb0e6589",
-              "parent": "b8f57e2d06a14c9f",
-              "name": "POST",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 280.301,
-              "endUs": 14640.441,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "POST",
-                "url.full": "https://events.us-east-1.amazonaws.com/",
-                "url.path": "/",
-                "url.scheme": "https",
-                "server.address": "events.us-east-1.amazonaws.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "d58e238f7faa62c7",
-              "parent": "b8f57e2d06a14c9f",
+              "id": "8d91a634bc46ac0d",
+              "parent": "b72f305781b75856",
               "name": "aws.deserialize",
               "kind": "internal",
               "sampled": true,
-              "startUs": 14695.345,
-              "endUs": 14812.387,
+              "startUs": 15371.894,
+              "endUs": 15744.083,
               "status": "ok",
               "attributes": {},
               "links": [],
@@ -4342,13 +3503,11 @@
             }
           ],
           "sent": [
-            "{\"Entries\":[{\"Source\":\"app.orders\",\"DetailType\":\"OrderPlaced\",\"Detail\":\"{\\\"id\\\":42}\",\"TraceHeader\":\"Root=1-167b2294-70c3d613792d903f04eca41a;Parent=5fe79e44f1b9a555;Sampled=1\"}]}"
+            "{\"Entries\":[{\"Source\":\"app.orders\",\"DetailType\":\"OrderPlaced\",\"Detail\":\"{\\\"id\\\":42}\",\"TraceHeader\":\"Root=1-48e60a88-2d4d9bb0dced737208cffdf2;Parent=815642aa1dc09528;Sampled=1\"}]}"
           ],
           "sentHeaders": [
             {
-              "traceparent": "00-167b229470c3d613792d903f04eca41a-391dc30efb0e6589-01",
-              "b3": "167b229470c3d613792d903f04eca41a-391dc30efb0e6589-1-b8f57e2d06a14c9f",
-              "x-amzn-trace-id": "Root=1-167b2294-70c3d613792d903f04eca41a;Parent=b8f57e2d06a14c9f;Sampled=1"
+              "x-amzn-trace-id": "Root=1-48e60a88-2d4d9bb0dced737208cffdf2;Parent=b72f305781b75856;Sampled=1"
             }
           ]
         }
@@ -4365,12 +3524,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "1c39e88d84aaacea",
+              "id": "8012d8a4823ef3f8",
               "name": "Cloudflare.ListZones",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 15589.067,
+              "endUs": 18632.875,
               "status": "ok",
               "attributes": {
                 "rpc.method": "Zones/ListZones",
@@ -4386,12 +3545,12 @@
               "source": "distilled"
             },
             {
-              "id": "acd1bf5d91a9c55c",
+              "id": "42d7802358ac41e1",
               "name": "Cloudflare.ListZones",
               "kind": "client",
               "sampled": true,
-              "startUs": 15666.121,
-              "endUs": 30318.98,
+              "startUs": 18968.876,
+              "endUs": 34493.371,
               "status": "ok",
               "attributes": {
                 "rpc.method": "Zones/ListZones",
@@ -4407,12 +3566,12 @@
               "source": "distilled"
             },
             {
-              "id": "a22b2fd0071e5b60",
+              "id": "2cdfdd6ea13aabd6",
               "name": "Cloudflare.ListZones",
               "kind": "client",
               "sampled": true,
-              "startUs": 30375.716,
-              "endUs": 44879.394,
+              "startUs": 34650.967,
+              "endUs": 50136.084,
               "status": "ok",
               "attributes": {
                 "rpc.method": "Zones/ListZones",
@@ -4431,13 +3590,13 @@
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-d0ea9cf59e3fee62b71d11f3edc78189-1c39e88d84aaacea-01"
+              "traceparent": "00-5b8d12d4f71de2214e66d5c52adb3f27-8012d8a4823ef3f8-01"
             },
             {
-              "traceparent": "00-f27eb6d576882e009102c22b937462e9-acd1bf5d91a9c55c-01"
+              "traceparent": "00-50f33ca5c951d437b9ace640eaa1af34-42d7802358ac41e1-01"
             },
             {
-              "traceparent": "00-cd2b63e0e7ac17765f0840eb156e0b5b-a22b2fd0071e5b60-01"
+              "traceparent": "00-5200a4907e2d2ae9fd67c3a266b235cb-2cdfdd6ea13aabd6-01"
             }
           ]
         },
@@ -4446,12 +3605,12 @@
           "ok": true,
           "spans": [
             {
-              "id": "340ad0eaa38c8333",
+              "id": "704d5a8b35fa8bc1",
               "name": "Cloudflare.ListZones",
               "kind": "client",
               "sampled": true,
               "startUs": 0,
-              "endUs": 14744.75,
+              "endUs": 15632.747,
               "status": "ok",
               "attributes": {
                 "rpc.method": "Zones/ListZones",
@@ -4467,13 +3626,13 @@
               "source": "distilled"
             },
             {
-              "id": "6b928dfc8c6ad417",
-              "parent": "340ad0eaa38c8333",
+              "id": "bb3b489434153bc1",
+              "parent": "704d5a8b35fa8bc1",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 16.322,
-              "endUs": 14743.416,
+              "startUs": 81.135,
+              "endUs": 15627.76,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 1,
@@ -4488,47 +3647,25 @@
               "source": "attempt"
             },
             {
-              "id": "b2a7aaaac2ab43f8",
-              "parent": "6b928dfc8c6ad417",
-              "name": "GET",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 61.302,
-              "endUs": 14457.753,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "GET",
-                "url.full": "https://api.cloudflare.com/client/v4/zones?page=1&per_page=2",
-                "url.path": "/client/v4/zones",
-                "url.query": "page=1&per_page=2",
-                "url.scheme": "https",
-                "server.address": "api.cloudflare.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "a96bc27d9eb6d728",
-              "parent": "6b928dfc8c6ad417",
+              "id": "62b7ae4e212836ec",
+              "parent": "bb3b489434153bc1",
               "name": "cloudflare.decode",
               "kind": "internal",
               "sampled": true,
-              "startUs": 14493.917,
-              "endUs": 14741.575,
+              "startUs": 15166.561,
+              "endUs": 15614.437,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "390b7a1d1d854f74",
+              "id": "b3b783e0466e95a9",
               "name": "Cloudflare.ListZones",
               "kind": "client",
               "sampled": true,
-              "startUs": 14814.205,
-              "endUs": 29253.937,
+              "startUs": 15933.71,
+              "endUs": 31929.237,
               "status": "ok",
               "attributes": {
                 "rpc.method": "Zones/ListZones",
@@ -4544,13 +3681,13 @@
               "source": "distilled"
             },
             {
-              "id": "95fcdd1981781501",
-              "parent": "390b7a1d1d854f74",
+              "id": "746bfb2af0361780",
+              "parent": "b3b783e0466e95a9",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 14825.641,
-              "endUs": 29252.69,
+              "startUs": 16004.226,
+              "endUs": 31924.695,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 1,
@@ -4565,47 +3702,25 @@
               "source": "attempt"
             },
             {
-              "id": "57f3c886ad8e5af6",
-              "parent": "95fcdd1981781501",
-              "name": "GET",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 14885.659,
-              "endUs": 29100.906,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "GET",
-                "url.full": "https://api.cloudflare.com/client/v4/zones?page=2&per_page=2",
-                "url.path": "/client/v4/zones",
-                "url.query": "page=2&per_page=2",
-                "url.scheme": "https",
-                "server.address": "api.cloudflare.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "fae9c1bcd183026d",
-              "parent": "95fcdd1981781501",
+              "id": "c7504065f06ec0e2",
+              "parent": "746bfb2af0361780",
               "name": "cloudflare.decode",
               "kind": "internal",
               "sampled": true,
-              "startUs": 29134.865,
-              "endUs": 29250.863,
+              "startUs": 31440.518,
+              "endUs": 31915.093,
               "status": "ok",
               "attributes": {},
               "links": [],
               "source": "distilled"
             },
             {
-              "id": "faa33ba3d02dc1f6",
+              "id": "9f5d33502c365c86",
               "name": "Cloudflare.ListZones",
               "kind": "client",
               "sampled": true,
-              "startUs": 29330.667,
-              "endUs": 44030.999,
+              "startUs": 32267.376,
+              "endUs": 47772.347,
               "status": "ok",
               "attributes": {
                 "rpc.method": "Zones/ListZones",
@@ -4621,13 +3736,13 @@
               "source": "distilled"
             },
             {
-              "id": "1f51ad69c4aa1420",
-              "parent": "faa33ba3d02dc1f6",
+              "id": "90f1d024a54b6767",
+              "parent": "9f5d33502c365c86",
               "name": "Attempt",
               "kind": "internal",
               "sampled": true,
-              "startUs": 29342.629,
-              "endUs": 44030.077,
+              "startUs": 32324.573,
+              "endUs": 47767.199,
               "status": "ok",
               "attributes": {
                 "distilled.attempt": 1,
@@ -4642,35 +3757,13 @@
               "source": "attempt"
             },
             {
-              "id": "b11ff2d57a14ac1f",
-              "parent": "1f51ad69c4aa1420",
-              "name": "GET",
-              "kind": "client",
-              "sampled": true,
-              "startUs": 29393.728,
-              "endUs": 43890.996,
-              "status": "ok",
-              "attributes": {
-                "http.request.method": "GET",
-                "url.full": "https://api.cloudflare.com/client/v4/zones?page=3&per_page=2",
-                "url.path": "/client/v4/zones",
-                "url.query": "page=3&per_page=2",
-                "url.scheme": "https",
-                "server.address": "api.cloudflare.com",
-                "server.port": 443,
-                "http.response.status_code": 200
-              },
-              "links": [],
-              "source": "effect-http"
-            },
-            {
-              "id": "4ab9dec0a78d2e7a",
-              "parent": "1f51ad69c4aa1420",
+              "id": "3b439710c33c43a8",
+              "parent": "90f1d024a54b6767",
               "name": "cloudflare.decode",
               "kind": "internal",
               "sampled": true,
-              "startUs": 43925.099,
-              "endUs": 44028.57,
+              "startUs": 47346.114,
+              "endUs": 47757.521,
               "status": "ok",
               "attributes": {},
               "links": [],
@@ -4680,16 +3773,13 @@
           "sent": [],
           "sentHeaders": [
             {
-              "traceparent": "00-f27382ae814a42e879f1ca15ec1db029-b2a7aaaac2ab43f8-01",
-              "b3": "f27382ae814a42e879f1ca15ec1db029-b2a7aaaac2ab43f8-1-6b928dfc8c6ad417"
+              "traceparent": "00-1167fd3925376b2a9ea6c5556fb4a3a8-bb3b489434153bc1-01"
             },
             {
-              "traceparent": "00-236f82a6663c5d0f8d54cf90943da2fe-57f3c886ad8e5af6-01",
-              "b3": "236f82a6663c5d0f8d54cf90943da2fe-57f3c886ad8e5af6-1-95fcdd1981781501"
+              "traceparent": "00-8c05cc062628eb3ca55f9e1e4472478e-746bfb2af0361780-01"
             },
             {
-              "traceparent": "00-27049bba41438f9760282e0ccbf17bd5-b11ff2d57a14ac1f-01",
-              "b3": "27049bba41438f9760282e0ccbf17bd5-b11ff2d57a14ac1f-1-1f51ad69c4aa1420"
+              "traceparent": "00-2522a34296d5a4870494db6e8677e028-90f1d024a54b6767-01"
             }
           ]
         }
@@ -4699,21 +3789,21 @@
   "cost": {
     "perCallUs": {
       "operation": {
-        "native": 19.249020000000503,
-        "recording": 21.65936000000026
+        "native": 23.688876666668268,
+        "recording": 26.38472333333387
       },
       "debug": {
-        "native": 31.063403333331127,
-        "recording": 35.40003000000676
+        "native": 32.19257666666939,
+        "recording": 36.91814000000401
       }
     },
     "callSite": {
-      "prototypeNs": 771.4184199999909,
+      "prototypeNs": 521.3344549999965,
       "newErrorNs": {
-        "3": 704.946215,
-        "10": 875.87039
+        "3": 458.89162999999826,
+        "10": 673.7532699999974
       },
-      "formatNs": 2126.846999999543
+      "formatNs": 3557.4964999996155
     }
   }
 }
