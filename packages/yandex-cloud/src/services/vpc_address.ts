@@ -151,8 +151,8 @@ export interface InternalIpv4Address {
   /** Subnet from which the address will be allocated */
   subnetId?: string | undefined;
 }
-export type AddressType = "TYPE_UNSPECIFIED" | "INTERNAL" | "EXTERNAL";
-export type AddressIpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6";
+export type AddressType = "TYPE_UNSPECIFIED" | "INTERNAL" | "EXTERNAL" | (string & {});
+export type AddressIpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6" | (string & {});
 export interface DnsRecord {
   /** DNS record name (absolute or relative to the DNS zone in use). */
   fqdn: string;

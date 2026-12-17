@@ -198,7 +198,7 @@ function __c0(j: number): any {
           id: S.String.pipe(T.Label()),
           repo_group_id: S.optional(S.String.pipe(T.Query())),
           branch: S.optional(S.String.pipe(T.Query())),
-          commits: S.optional(__S(8, __c1, 0).pipe(T.Query())),
+          commits: S.optional(__S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/ci/repos/{id}/branch-checks", code: 200 })),
       ).annotate({ identifier: "GetBranchChecksRequest" });
     case 1:

@@ -103,15 +103,19 @@ export interface DeleteCertificateResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type CertificateView = "BASIC" | "FULL";
+export type CertificateView = "BASIC" | "FULL" | (string & {});
 export interface GetCertificateRequest {
   /** ID of the certificate to return. To get the ID of a certificate use a [CertificateService.List] request. */
   certificateId: string;
   /** The output type of the certificate. */
-  view?: CertificateView | (string & {}) | undefined;
+  view?: CertificateView | undefined;
 }
 /** Supported certificate types. */
-export type CertificateType = "CERTIFICATE_TYPE_UNSPECIFIED" | "IMPORTED" | "MANAGED";
+export type CertificateType =
+  | "CERTIFICATE_TYPE_UNSPECIFIED"
+  | "IMPORTED"
+  | "MANAGED"
+  | (string & {});
 export type StringList = Array<string>;
 export type CertificateStatus =
   | "STATUS_UNSPECIFIED"
@@ -120,11 +124,13 @@ export type CertificateStatus =
   | "ISSUED"
   | "REVOKED"
   | "RENEWING"
-  | "RENEWAL_FAILED";
+  | "RENEWAL_FAILED"
+  | (string & {});
 export type CertificateProvider =
   | "CERTIFICATE_PROVIDER_UNSPECIFIED"
   | "LETS_ENCRYPT"
-  | "RUSSIAN_TRUSTED_CA";
+  | "RUSSIAN_TRUSTED_CA"
+  | (string & {});
 export interface ChallengeDnsRecord {
   /** Name of the DNS record. */
   name: string;
@@ -140,8 +146,14 @@ export interface ChallengeHttpFile {
   content: string;
 }
 /** Supported domain validation types. */
-export type ChallengeType = "CHALLENGE_TYPE_UNSPECIFIED" | "DNS" | "HTTP";
-export type ChallengeStatus = "STATUS_UNSPECIFIED" | "PENDING" | "PROCESSING" | "VALID" | "INVALID";
+export type ChallengeType = "CHALLENGE_TYPE_UNSPECIFIED" | "DNS" | "HTTP" | (string & {});
+export type ChallengeStatus =
+  | "STATUS_UNSPECIFIED"
+  | "PENDING"
+  | "PROCESSING"
+  | "VALID"
+  | "INVALID"
+  | (string & {});
 /** Domain validation challenge. */
 export interface Challenge {
   /** DNS-record. */
@@ -244,7 +256,7 @@ export interface ListCertificatesRequest {
   /** Page token. To get the next page of results, set `page_token` to the [ListCertificatesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** The output type of the certificate. */
-  view?: CertificateView | (string & {}) | undefined;
+  view?: CertificateView | undefined;
 }
 /** A certificate. For details about the concept, see [documentation](/docs/certificate-manager/concepts/). */
 export interface Certificate {
@@ -366,9 +378,9 @@ export interface RequestNewRequest {
   /** Fully qualified domain names of the certificate. */
   domains?: StringList | undefined;
   /** Type of the domain validation challenge. */
-  challengeType?: ChallengeType | (string & {}) | undefined;
+  challengeType?: ChallengeType | undefined;
   /** ACME Certificate Provider */
-  provider?: CertificateProvider | (string & {}) | undefined;
+  provider?: CertificateProvider | undefined;
   /** Description of the certificate. */
   description?: string | undefined;
   /** Flag that protects deletion of the certificate */
@@ -420,10 +432,14 @@ export interface SetAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

@@ -29,7 +29,11 @@ const TELEMETRY = {
 } as const;
 
 /** Which objects to repack: indexes or tables */
-export type RepackType = "REPACK_TYPE_UNSPECIFIED" | "REPACK_TYPE_INDEX" | "REPACK_TYPE_TABLE";
+export type RepackType =
+  | "REPACK_TYPE_UNSPECIFIED"
+  | "REPACK_TYPE_INDEX"
+  | "REPACK_TYPE_TABLE"
+  | (string & {});
 /** Single object to repack */
 export interface RepackTarget {
   /** Schema of object to be repacked If not given, defaults to "public" */
@@ -43,7 +47,7 @@ export type RepackTargetList = Array<RepackTarget>;
 /** Represents specification for launching new Repack process */
 export interface RepackSpec {
   /** Which objects to repack */
-  type?: RepackType | (string & {}) | undefined;
+  type?: RepackType | undefined;
   /** database name this repack process is working with */
   dbname?: string | undefined;
   /** list of target objects this repack process is working with */

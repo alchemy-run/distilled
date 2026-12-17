@@ -622,12 +622,12 @@ importers:
 
   packages/archil:
     dependencies:
-      '@distilled.cloud/aws4signer':
-        specifier: workspace:*
-        version: link:../aws4signer
       '@distilled.cloud/core':
         specifier: workspace:*
         version: link:../core
+      '@distilled.cloud/s3':
+        specifier: workspace:*
+        version: link:../s3
       effect:
         specifier: 'catalog:'
         version: 4.2.0
@@ -1022,6 +1022,22 @@ importers:
         specifier: 'catalog:'
         version: 26.6.5
 
+  packages/confluence:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+
   packages/convex:
     dependencies:
       '@distilled.cloud/core':
@@ -1324,7 +1340,7 @@ importers:
         specifier: 'catalog:'
         version: 26.6.5
 
-  packages/expo-eas:
+  packages/expo:
     dependencies:
       '@distilled.cloud/core':
         specifier: workspace:*
@@ -1406,6 +1422,25 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.5
+
+  packages/gitlab:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+      yaml:
+        specifier: 'catalog:'
+        version: 2.9.1
 
   packages/grafana:
     dependencies:

@@ -128,11 +128,7 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-export type ConnectionEventingEnablementTypeEnum =
-  | "EVENTING_ENABLEMENT_TYPE_UNSPECIFIED"
-  | "EVENTING_AND_CONNECTION"
-  | "ONLY_EVENTING";
-export type StringList = Array<string>;
+export type ConnectionSubscriptionTypeEnum = "SUBSCRIPTION_TYPE_UNSPECIFIED" | "PAY_G" | "PAID";
 export type EncryptionKeyTypeEnum = "TYPE_UNSPECIFIED" | "GOOGLE_MANAGED" | "CUSTOMER_MANAGED";
 /** Encryption Key value. */
 export interface EncryptionKey {
@@ -148,34 +144,60 @@ export interface Secret {
 }
 /** ConfigVariable represents a configuration variable present in a Connection. or AuthConfig. */
 export interface ConfigVariable {
-  /** Optional. Value is a string. */
-  stringValue?: string | undefined;
-  /** Optional. Value is a bool. */
-  boolValue?: boolean | undefined;
-  /** Optional. Value is an integer */
-  intValue?: string | undefined;
   /** Optional. Value is a Encryption Key. */
   encryptionKeyValue?: EncryptionKey | undefined;
-  /** Optional. Value is a secret. */
-  secretValue?: Secret | undefined;
+  /** Optional. Value is an integer */
+  intValue?: string | undefined;
   /** Optional. Key of the config variable. */
   key?: string | undefined;
+  /** Optional. Value is a bool. */
+  boolValue?: boolean | undefined;
+  /** Optional. Value is a string. */
+  stringValue?: string | undefined;
+  /** Optional. Value is a secret. */
+  secretValue?: Secret | undefined;
 }
 export type ConfigVariableList = Array<ConfigVariable>;
+/** Node configuration for the connection. */
+export interface NodeConfig {
+  /** Optional. Maximum number of nodes in the runtime nodes. */
+  maxNodeCount?: number | undefined;
+  /** Optional. Minimum number of nodes in the runtime nodes. */
+  minNodeCount?: number | undefined;
+}
+export type BillingConfigBillingCategoryEnum =
+  | "BILLING_CATEGORY_UNSPECIFIED"
+  | "GCP_AND_TECHNICAL_CONNECTOR"
+  | "NON_GCP_CONNECTOR";
+/** Billing config for the connection. */
+export interface BillingConfig {
+  /** Output only. Billing category for the connector. */
+  billingCategory?: BillingConfigBillingCategoryEnum | (string & {}) | undefined;
+}
+/** * TrafficShapingConfig defines the configuration for shaping API traffic by specifying a quota limit and the duration over which this limit is enforced. This configuration helps to control and manage the rate at which API calls are made on the client side, preventing service overload on the backend. For example: - if the quota limit is 100 calls per 10 seconds, then the message would be: { quota_limit: 100 duration: { seconds: 10 } } - if the quota limit is 100 calls per 5 minutes, then the message would be: { quota_limit: 100 duration: { seconds: 300 } } - if the quota limit is 10000 calls per day, then the message would be: { quota_limit: 10000 duration: { seconds: 86400 } and so on. */
+export interface TrafficShapingConfig {
+  /** Required. Specifies the duration over which the API call quota limits are calculated. This duration is used to define the time window for evaluating if the number of API calls made by a user is within the allowed quota limits. For example: - To define a quota sampled over 16 seconds, set `seconds` to 16 - To define a quota sampled over 5 minutes, set `seconds` to 300 (5 * 60) - To define a quota sampled over 1 day, set `seconds` to 86400 (24 * 60 * 60) and so on. It is important to note that this duration is not the time the quota is valid for, but rather the time window over which the quota is evaluated. For example, if the quota is 100 calls per 10 seconds, then this duration field would be set to 10 seconds. */
+  duration?: string | undefined;
+  /** Required. Maximum number of api calls allowed. */
+  quotaLimit?: string | undefined;
+}
+export type TrafficShapingConfigList = Array<TrafficShapingConfig>;
 export type SslConfigTypeEnum = "SSL_TYPE_UNSPECIFIED" | "TLS" | "MTLS";
-export type SslConfigServerCertTypeEnum = "CERT_TYPE_UNSPECIFIED" | "PEM";
 export type SslConfigTrustModelEnum = "PUBLIC" | "PRIVATE" | "INSECURE";
+export type SslConfigServerCertTypeEnum = "CERT_TYPE_UNSPECIFIED" | "PEM";
 export type SslConfigClientCertTypeEnum = "CERT_TYPE_UNSPECIFIED" | "PEM";
 /** SSL Configuration of a connection */
 export interface SslConfig {
-  /** Optional. Additional SSL related field values */
-  additionalVariables?: ConfigVariableList | undefined;
-  /** Optional. Bool for enabling SSL */
-  useSsl?: boolean | undefined;
   /** Optional. Controls the ssl type for the given connector version. */
   type?: SslConfigTypeEnum | (string & {}) | undefined;
   /** Optional. Private Server Certificate. Needs to be specified if trust model is `PRIVATE`. */
   privateServerCertificate?: Secret | undefined;
+  /** Optional. Additional SSL related field values */
+  additionalVariables?: ConfigVariableList | undefined;
+  /** Optional. Trust Model of the SSL connection */
+  trustModel?: SslConfigTrustModelEnum | (string & {}) | undefined;
+  /** Optional. Bool for enabling SSL */
+  useSsl?: boolean | undefined;
   /** Optional. Client Private Key */
   clientPrivateKey?: Secret | undefined;
   /** Optional. Type of Server Cert (PEM/JKS/.. etc.) */
@@ -184,178 +206,10 @@ export interface SslConfig {
   clientCertificate?: Secret | undefined;
   /** Optional. Secret containing the passphrase protecting the Client Private Key */
   clientPrivateKeyPass?: Secret | undefined;
-  /** Optional. Trust Model of the SSL connection */
-  trustModel?: SslConfigTrustModelEnum | (string & {}) | undefined;
   /** Optional. Type of Client Cert (PEM/JKS/.. etc.) */
   clientCertType?: SslConfigClientCertTypeEnum | (string & {}) | undefined;
 }
-export interface Destination {
-  /** PSC service attachments. Format: projects/*\/regions/*\/serviceAttachments/* */
-  serviceAttachment?: string | undefined;
-  /** For publicly routable host. */
-  host?: string | undefined;
-  /** Optional. The port is the target port number that is accepted by the destination. */
-  port?: number | undefined;
-}
-export type DestinationList = Array<Destination>;
-/** Define the Connectors target endpoint. */
-export interface DestinationConfig {
-  /** Optional. The key is the destination identifier that is supported by the Connector. */
-  key?: string | undefined;
-  /** Optional. The destinations for the key. */
-  destinations?: DestinationList | undefined;
-}
-/** Parameters to support Oauth 2.0 Auth Code Grant Authentication using Google Provided OAuth Client. See https://tools.ietf.org/html/rfc6749#section-1.3.1 for more details. */
-export interface Oauth2AuthCodeFlowGoogleManaged {
-  /** Optional. Authorization code to be exchanged for access and refresh tokens. */
-  authCode?: string | undefined;
-  /** Optional. Redirect URI to be provided during the auth code exchange. */
-  redirectUri?: string | undefined;
-  /** Required. Scopes the connection will request when the user performs the auth code flow. */
-  scopes?: StringList | undefined;
-}
-/** Parameters to support Username and Password Authentication. */
-export interface UserPassword {
-  /** Optional. Secret version reference containing the password. */
-  password?: Secret | undefined;
-  /** Optional. Username. */
-  username?: string | undefined;
-}
-/** Parameters to support Oauth 2.0 Auth Code Grant Authentication. See https://www.rfc-editor.org/rfc/rfc6749#section-1.3.1 for more details. */
-export interface Oauth2AuthCodeFlow {
-  /** Optional. Redirect URI to be provided during the auth code exchange. */
-  redirectUri?: string | undefined;
-  /** Optional. Authorization code to be exchanged for access and refresh tokens. */
-  authCode?: string | undefined;
-  /** Optional. PKCE verifier to be used during the auth code exchange. */
-  pkceVerifier?: string | undefined;
-  /** Optional. Scopes the connection will request when the user performs the auth code flow. */
-  scopes?: StringList | undefined;
-  /** Optional. Whether to enable PKCE when the user performs the auth code flow. */
-  enablePkce?: boolean | undefined;
-  /** Optional. Auth URL for Authorization Code Flow */
-  authUri?: string | undefined;
-  /** Optional. Client ID for user-provided OAuth app. */
-  clientId?: string | undefined;
-  /** Optional. Client secret for user-provided OAuth app. */
-  clientSecret?: Secret | undefined;
-}
-export type AuthConfigAuthTypeEnum =
-  | "AUTH_TYPE_UNSPECIFIED"
-  | "USER_PASSWORD"
-  | "OAUTH2_JWT_BEARER"
-  | "OAUTH2_CLIENT_CREDENTIALS"
-  | "SSH_PUBLIC_KEY"
-  | "OAUTH2_AUTH_CODE_FLOW"
-  | "GOOGLE_AUTHENTICATION"
-  | "OAUTH2_AUTH_CODE_FLOW_GOOGLE_MANAGED";
-/** Parameters to support Ssh public key Authentication. */
-export interface SshPublicKey {
-  /** Optional. The user account used to authenticate. */
-  username?: string | undefined;
-  /** Optional. SSH Client Cert. It should contain both public and private key. */
-  sshClientCert?: Secret | undefined;
-  /** Optional. Format of SSH Client cert. */
-  certType?: string | undefined;
-  /** Optional. Password (passphrase) for ssh client certificate if it has one. */
-  sshClientCertPass?: Secret | undefined;
-}
-/** JWT claims used for the jwt-bearer authorization grant. */
-export interface JwtClaims {
-  /** Optional. Value for the "sub" claim. */
-  subject?: string | undefined;
-  /** Optional. Value for the "aud" claim. */
-  audience?: string | undefined;
-  /** Optional. Value for the "iss" claim. */
-  issuer?: string | undefined;
-}
-/** Parameters to support JSON Web Token (JWT) Profile for Oauth 2.0 Authorization Grant based authentication. See https://tools.ietf.org/html/rfc7523 for more details. */
-export interface Oauth2JwtBearer {
-  /** Optional. Secret version reference containing a PKCS#8 PEM-encoded private key associated with the Client Certificate. This private key will be used to sign JWTs used for the jwt-bearer authorization grant. Specified in the form as: `projects/*\/secrets/*\/versions/*`. */
-  clientKey?: Secret | undefined;
-  /** Optional. JwtClaims providers fields to generate the token. */
-  jwtClaims?: JwtClaims | undefined;
-}
-/** Parameters to support Oauth 2.0 Client Credentials Grant Authentication. See https://tools.ietf.org/html/rfc6749#section-1.3.4 for more details. */
-export interface Oauth2ClientCredentials {
-  /** Optional. The client identifier. */
-  clientId?: string | undefined;
-  /** Optional. Secret version reference containing the client secret. */
-  clientSecret?: Secret | undefined;
-}
-/** AuthConfig defines details of a authentication type. */
-export interface AuthConfig {
-  /** Optional. Identifier key for auth config */
-  authKey?: Redacted.Redacted<string> | undefined;
-  /** Optional. List containing additional auth configs. */
-  additionalVariables?: ConfigVariableList | undefined;
-  /** Oauth2AuthCodeFlowGoogleManaged. */
-  oauth2AuthCodeFlowGoogleManaged?: Oauth2AuthCodeFlowGoogleManaged | undefined;
-  /** UserPassword. */
-  userPassword?: UserPassword | undefined;
-  /** Oauth2AuthCodeFlow. */
-  oauth2AuthCodeFlow?: Oauth2AuthCodeFlow | undefined;
-  /** Optional. The type of authentication configured. */
-  authType?: AuthConfigAuthTypeEnum | (string & {}) | undefined;
-  /** SSH Public Key. */
-  sshPublicKey?: SshPublicKey | undefined;
-  /** Oauth2JwtBearer. */
-  oauth2JwtBearer?: Oauth2JwtBearer | undefined;
-  /** Oauth2ClientCredentials. */
-  oauth2ClientCredentials?: Oauth2ClientCredentials | undefined;
-}
-/** Data enrichment configuration. */
-export interface EnrichmentConfig {
-  /** Optional. Append ACL to the event. */
-  appendAcl?: boolean | undefined;
-}
-/** Dead Letter configuration details provided by the user. */
-export interface DeadLetterConfig {
-  /** Optional. Project which has the topic given. */
-  projectId?: string | undefined;
-  /** Optional. Topic to push events which couldn't be processed. */
-  topic?: string | undefined;
-}
-/** Eventing Configuration of a connection next: 21 */
-export interface EventingConfig {
-  /** Optional. List of projects to be allowlisted for the service attachment created in the tenant project for eventing ingress. */
-  privateConnectivityAllowlistedProjects?: StringList | undefined;
-  /** Optional. Additional eventing related field values */
-  additionalVariables?: ConfigVariableList | undefined;
-  /** Optional. Ssl config of a connection */
-  sslConfig?: SslConfig | undefined;
-  /** Optional. Registration endpoint for auto registration. */
-  registrationDestinationConfig?: DestinationConfig | undefined;
-  /** Optional. Auth details for the event listener. */
-  listenerAuthConfig?: AuthConfig | undefined;
-  /** Optional. List of allowed event types for the connection. */
-  allowedEventTypes?: StringList | undefined;
-  /** Optional. Private Connectivity Enabled. */
-  privateConnectivityEnabled?: boolean | undefined;
-  /** Optional. Auth details for the webhook adapter. */
-  authConfig?: AuthConfig | undefined;
-  /** Output only. Ingress endpoint of the event listener. This is used only when private connectivity is enabled. */
-  eventsListenerIngressEndpoint?: string | undefined;
-  /** Optional. Enrichment Enabled. */
-  enrichmentEnabled?: boolean | undefined;
-  /** Optional. Data enrichment configuration. */
-  enrichmentConfig?: EnrichmentConfig | undefined;
-  /** Optional. Dead letter configuration for eventing of a connection. */
-  deadLetterConfig?: DeadLetterConfig | undefined;
-  /** Optional. Filter to be applied on the events to be received by the connection. */
-  globalEventFilter?: string | undefined;
-  /** Optional. Proxy for Eventing auto-registration. */
-  proxyDestinationConfig?: DestinationConfig | undefined;
-}
-export type ConnectorsLogConfigLevelEnum = "LOG_LEVEL_UNSPECIFIED" | "ERROR" | "INFO" | "DEBUG";
-/** Log configuration for the connection. */
-export interface ConnectorsLogConfig {
-  /** Optional. Enabled represents whether logging is enabled or not for a connection. */
-  enabled?: boolean | undefined;
-  /** Optional. Log configuration level. */
-  level?: ConnectorsLogConfigLevelEnum | (string & {}) | undefined;
-}
-export type DestinationConfigList = Array<DestinationConfig>;
+export type StringMap = { [key: string]: string | undefined };
 /** Determines whether or no a connection is locked. If locked, a reason must be specified. */
 export interface LockConfig {
   /** Optional. Describes why a connection is locked. */
@@ -363,6 +217,10 @@ export interface LockConfig {
   /** Optional. Indicates whether or not the connection is locked. */
   locked?: boolean | undefined;
 }
+export type ConnectionEventingEnablementTypeEnum =
+  | "EVENTING_ENABLEMENT_TYPE_UNSPECIFIED"
+  | "EVENTING_AND_CONNECTION"
+  | "ONLY_EVENTING";
 export type ConnectionStatusStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -374,136 +232,129 @@ export type ConnectionStatusStateEnum =
   | "AUTHORIZATION_REQUIRED";
 /** ConnectionStatus indicates the state of the connection. */
 export interface ConnectionStatus {
+  /** State. */
+  state?: ConnectionStatusStateEnum | (string & {}) | undefined;
   /** Description. */
   description?: string | undefined;
   /** Status provides detailed information for the state. */
   status?: string | undefined;
-  /** State. */
-  state?: ConnectionStatusStateEnum | (string & {}) | undefined;
 }
-export type AdminFiltersFilterTypeEnum = "FILTER_TYPE_UNSPECIFIED" | "INCLUSION" | "EXCLUSION";
-/** StringListValues is a message to store a list of string values. */
-export interface StringListValues {
-  /** Required. The list of string values. */
-  listValues?: StringList | undefined;
+/** Parameters to support Oauth 2.0 Client Credentials Grant Authentication. See https://tools.ietf.org/html/rfc6749#section-1.3.4 for more details. */
+export interface Oauth2ClientCredentials {
+  /** Optional. The client identifier. */
+  clientId?: string | undefined;
+  /** Optional. Secret version reference containing the client secret. */
+  clientSecret?: Secret | undefined;
 }
-/** * AdminFilters defines a set of filters that can be applied to a connection. These are currently used by Gemini Enterprise connections. */
-export interface AdminFilters {
-  /** Optional. A single string value. */
-  stringValue?: string | undefined;
-  /** Required. Unique name for the filter, e.g., "SharePointSiteURL", "DocumentType", "ChatSpaceName". */
-  filterKey?: string | undefined;
-  /** Optional. A single integer value. */
-  intValue?: string | undefined;
-  /** Required. Type of the filter. */
-  filterType?: AdminFiltersFilterTypeEnum | (string & {}) | undefined;
-  /** Optional. List of string values. */
-  stringListValues?: StringListValues | undefined;
+/** JWT claims used for the jwt-bearer authorization grant. */
+export interface JwtClaims {
+  /** Optional. Value for the "sub" claim. */
+  subject?: string | undefined;
+  /** Optional. Value for the "iss" claim. */
+  issuer?: string | undefined;
+  /** Optional. Value for the "aud" claim. */
+  audience?: string | undefined;
 }
-export type AdminFiltersList = Array<AdminFilters>;
-/** Resource limits defined for connection pods of a given connector type. */
-export interface ResourceLimits {
-  /** Output only. Memory limit. */
-  memory?: string | undefined;
-  /** Output only. CPU limit. */
-  cpu?: string | undefined;
+/** Parameters to support JSON Web Token (JWT) Profile for Oauth 2.0 Authorization Grant based authentication. See https://tools.ietf.org/html/rfc7523 for more details. */
+export interface Oauth2JwtBearer {
+  /** Optional. Secret version reference containing a PKCS#8 PEM-encoded private key associated with the Client Certificate. This private key will be used to sign JWTs used for the jwt-bearer authorization grant. Specified in the form as: `projects/*\/secrets/*\/versions/*`. */
+  clientKey?: Secret | undefined;
+  /** Optional. JwtClaims providers fields to generate the token. */
+  jwtClaims?: JwtClaims | undefined;
 }
-export type ConnectorVersionInfraConfigDeploymentModelMigrationStateEnum =
-  | "DEPLOYMENT_MODEL_MIGRATION_STATE_UNSPECIFIED"
-  | "IN_PROGRESS"
-  | "COMPLETED"
-  | "ROLLEDBACK"
-  | "ROLLBACK_IN_PROGRESS";
-export type ConnectorVersionInfraConfigTlsMigrationStateEnum =
-  | "TLS_MIGRATION_STATE_UNSPECIFIED"
-  | "TLS_MIGRATION_NOT_STARTED"
-  | "TLS_MIGRATION_COMPLETED";
-export type ConnectorVersionInfraConfigDeploymentModelEnum =
-  | "DEPLOYMENT_MODEL_UNSPECIFIED"
-  | "GKE_MST"
-  | "CLOUD_RUN_MST";
-/** Resource requests defined for connection pods of a given connector type. */
-export interface ResourceRequests {
-  /** Output only. CPU request. */
-  cpu?: string | undefined;
-  /** Output only. Memory request. */
-  memory?: string | undefined;
+export type StringList = Array<string>;
+/** Parameters to support Oauth 2.0 Auth Code Grant Authentication using Google Provided OAuth Client. See https://tools.ietf.org/html/rfc6749#section-1.3.1 for more details. */
+export interface Oauth2AuthCodeFlowGoogleManaged {
+  /** Optional. Authorization code to be exchanged for access and refresh tokens. */
+  authCode?: string | undefined;
+  /** Required. Scopes the connection will request when the user performs the auth code flow. */
+  scopes?: StringList | undefined;
+  /** Optional. Redirect URI to be provided during the auth code exchange. */
+  redirectUri?: string | undefined;
 }
-/** Autoscaling config for connector deployment system metrics. */
-export interface HPAConfig {
-  /** Output only. Percent CPU utilization where HPA triggers autoscaling. */
-  cpuUtilizationThreshold?: string | undefined;
-  /** Output only. Percent Memory utilization where HPA triggers autoscaling. */
-  memoryUtilizationThreshold?: string | undefined;
+export type AuthConfigAuthTypeEnum =
+  | "AUTH_TYPE_UNSPECIFIED"
+  | "USER_PASSWORD"
+  | "OAUTH2_JWT_BEARER"
+  | "OAUTH2_CLIENT_CREDENTIALS"
+  | "SSH_PUBLIC_KEY"
+  | "OAUTH2_AUTH_CODE_FLOW"
+  | "GOOGLE_AUTHENTICATION"
+  | "OAUTH2_AUTH_CODE_FLOW_GOOGLE_MANAGED";
+/** Parameters to support Oauth 2.0 Auth Code Grant Authentication. See https://www.rfc-editor.org/rfc/rfc6749#section-1.3.1 for more details. */
+export interface Oauth2AuthCodeFlow {
+  /** Optional. Client secret for user-provided OAuth app. */
+  clientSecret?: Secret | undefined;
+  /** Optional. Client ID for user-provided OAuth app. */
+  clientId?: string | undefined;
+  /** Optional. PKCE verifier to be used during the auth code exchange. */
+  pkceVerifier?: string | undefined;
+  /** Optional. Redirect URI to be provided during the auth code exchange. */
+  redirectUri?: string | undefined;
+  /** Optional. Authorization code to be exchanged for access and refresh tokens. */
+  authCode?: string | undefined;
+  /** Optional. Whether to enable PKCE when the user performs the auth code flow. */
+  enablePkce?: boolean | undefined;
+  /** Optional. Scopes the connection will request when the user performs the auth code flow. */
+  scopes?: StringList | undefined;
+  /** Optional. Auth URL for Authorization Code Flow */
+  authUri?: string | undefined;
 }
-/** This configuration provides infra configs like rate limit threshold which need to be configurable for every connector version */
-export interface ConnectorVersionInfraConfig {
-  /** Output only. System resource limits. */
-  resourceLimits?: ResourceLimits | undefined;
-  /** Output only. Max QPS supported by the connector version before throttling of requests. */
-  ratelimitThreshold?: string | undefined;
-  /** Output only. Status of the deployment model migration. */
-  deploymentModelMigrationState?:
-    | ConnectorVersionInfraConfigDeploymentModelMigrationStateEnum
-    | (string & {})
-    | undefined;
-  /** Output only. Status of the TLS migration. */
-  tlsMigrationState?: ConnectorVersionInfraConfigTlsMigrationStateEnum | (string & {}) | undefined;
-  /** Output only. Indicates whether connector is deployed on GKE/CloudRun */
-  deploymentModel?: ConnectorVersionInfraConfigDeploymentModelEnum | (string & {}) | undefined;
-  /** Output only. The window used for ratelimiting runtime requests to connections. */
-  connectionRatelimitWindowSeconds?: string | undefined;
-  /** Output only. The name of shared connector deployment. */
-  sharedDeployment?: string | undefined;
-  /** Output only. System resource requests. */
-  resourceRequests?: ResourceRequests | undefined;
-  /** Output only. HPA autoscaling config. */
-  hpaConfig?: HPAConfig | undefined;
-  /** Output only. Max QPS supported for internal requests originating from Connd. */
-  internalclientRatelimitThreshold?: string | undefined;
-  /** Output only. Max instance request concurrency. */
-  maxInstanceRequestConcurrency?: number | undefined;
+/** Parameters to support Username and Password Authentication. */
+export interface UserPassword {
+  /** Optional. Secret version reference containing the password. */
+  password?: Secret | undefined;
+  /** Optional. Username. */
+  username?: string | undefined;
 }
-/** * TrafficShapingConfig defines the configuration for shaping API traffic by specifying a quota limit and the duration over which this limit is enforced. This configuration helps to control and manage the rate at which API calls are made on the client side, preventing service overload on the backend. For example: - if the quota limit is 100 calls per 10 seconds, then the message would be: { quota_limit: 100 duration: { seconds: 10 } } - if the quota limit is 100 calls per 5 minutes, then the message would be: { quota_limit: 100 duration: { seconds: 300 } } - if the quota limit is 10000 calls per day, then the message would be: { quota_limit: 10000 duration: { seconds: 86400 } and so on. */
-export interface TrafficShapingConfig {
-  /** Required. Specifies the duration over which the API call quota limits are calculated. This duration is used to define the time window for evaluating if the number of API calls made by a user is within the allowed quota limits. For example: - To define a quota sampled over 16 seconds, set `seconds` to 16 - To define a quota sampled over 5 minutes, set `seconds` to 300 (5 * 60) - To define a quota sampled over 1 day, set `seconds` to 86400 (24 * 60 * 60) and so on. It is important to note that this duration is not the time the quota is valid for, but rather the time window over which the quota is evaluated. For example, if the quota is 100 calls per 10 seconds, then this duration field would be set to 10 seconds. */
-  duration?: string | undefined;
-  /** Required. Maximum number of api calls allowed. */
-  quotaLimit?: string | undefined;
+/** Parameters to support Ssh public key Authentication. */
+export interface SshPublicKey {
+  /** Optional. The user account used to authenticate. */
+  username?: string | undefined;
+  /** Optional. Format of SSH Client cert. */
+  certType?: string | undefined;
+  /** Optional. SSH Client Cert. It should contain both public and private key. */
+  sshClientCert?: Secret | undefined;
+  /** Optional. Password (passphrase) for ssh client certificate if it has one. */
+  sshClientCertPass?: Secret | undefined;
 }
-export type TrafficShapingConfigList = Array<TrafficShapingConfig>;
-export type ConnectionConnectorVersionLaunchStageEnum =
-  | "LAUNCH_STAGE_UNSPECIFIED"
-  | "PREVIEW"
-  | "GA"
-  | "DEPRECATED"
-  | "TEST"
-  | "PRIVATE_PREVIEW";
-export type BillingConfigBillingCategoryEnum =
-  | "BILLING_CATEGORY_UNSPECIFIED"
-  | "GCP_AND_TECHNICAL_CONNECTOR"
-  | "NON_GCP_CONNECTOR";
-/** Billing config for the connection. */
-export interface BillingConfig {
-  /** Output only. Billing category for the connector. */
-  billingCategory?: BillingConfigBillingCategoryEnum | (string & {}) | undefined;
+/** AuthConfig defines details of a authentication type. */
+export interface AuthConfig {
+  /** Optional. List containing additional auth configs. */
+  additionalVariables?: ConfigVariableList | undefined;
+  /** Oauth2ClientCredentials. */
+  oauth2ClientCredentials?: Oauth2ClientCredentials | undefined;
+  /** Oauth2JwtBearer. */
+  oauth2JwtBearer?: Oauth2JwtBearer | undefined;
+  /** Oauth2AuthCodeFlowGoogleManaged. */
+  oauth2AuthCodeFlowGoogleManaged?: Oauth2AuthCodeFlowGoogleManaged | undefined;
+  /** Optional. Identifier key for auth config */
+  authKey?: Redacted.Redacted<string> | undefined;
+  /** Optional. The type of authentication configured. */
+  authType?: AuthConfigAuthTypeEnum | (string & {}) | undefined;
+  /** Oauth2AuthCodeFlow. */
+  oauth2AuthCodeFlow?: Oauth2AuthCodeFlow | undefined;
+  /** UserPassword. */
+  userPassword?: UserPassword | undefined;
+  /** SSH Public Key. */
+  sshPublicKey?: SshPublicKey | undefined;
 }
 /** WebhookData has details of webhook configuration. */
 export interface WebhookData {
-  /** Output only. List of event types for the webhook. This is the event types subscribed by the current webhook. */
-  eventTypes?: StringList | undefined;
-  /** Output only. Next webhook refresh time. Will be null if refresh is not supported. */
-  nextRefreshTime?: string | undefined;
-  /** Output only. Timestamp when the webhook was last updated. */
-  updateTime?: string | undefined;
   /** Output only. Name of the Webhook */
   name?: string | undefined;
   /** Output only. List of event subscriptions which are using the webhook. */
   eventSubscriptions?: StringList | undefined;
+  /** Output only. Next webhook refresh time. Will be null if refresh is not supported. */
+  nextRefreshTime?: string | undefined;
   /** Output only. Timestamp when the webhook was created. */
   createTime?: string | undefined;
   /** Output only. Additional webhook related field values. */
   additionalVariables?: ConfigVariableList | undefined;
+  /** Output only. Timestamp when the webhook was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. List of event types for the webhook. This is the event types subscribed by the current webhook. */
+  eventTypes?: StringList | undefined;
   /** Output only. ID to uniquely identify webhook. */
   id?: string | undefined;
 }
@@ -520,110 +371,259 @@ export type EventingStatusStateEnum =
   | "INGRESS_ENDPOINT_REQUIRED";
 /** EventingStatus indicates the state of eventing. */
 export interface EventingStatus {
-  /** Output only. State. */
-  state?: EventingStatusStateEnum | (string & {}) | undefined;
   /** Output only. Description of error if State is set to "ERROR". */
   description?: string | undefined;
+  /** Output only. State. */
+  state?: EventingStatusStateEnum | (string & {}) | undefined;
 }
 /** Eventing runtime data has the details related to eventing managed by the system. */
 export interface EventingRuntimeData {
-  /** Output only. Events listener endpoint. The value will populated after provisioning the events listener. */
-  eventsListenerEndpoint?: string | undefined;
-  /** Output only. Webhook data. */
-  webhookData?: WebhookData | undefined;
   /** Output only. Webhook subscriptions. */
   webhookSubscriptions?: WebhookSubscriptions | undefined;
-  /** Output only. Current status of eventing. */
-  status?: EventingStatus | undefined;
+  /** Output only. Webhook data. */
+  webhookData?: WebhookData | undefined;
   /** Output only. Events listener PSC Service attachment. The value will be populated after provisioning the events listener with private connectivity enabled. */
   eventsListenerPscSa?: string | undefined;
+  /** Output only. Events listener endpoint. The value will populated after provisioning the events listener. */
+  eventsListenerEndpoint?: string | undefined;
+  /** Output only. Current status of eventing. */
+  status?: EventingStatus | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
-export type ConnectionSubscriptionTypeEnum = "SUBSCRIPTION_TYPE_UNSPECIFIED" | "PAY_G" | "PAID";
-/** Node configuration for the connection. */
-export interface NodeConfig {
-  /** Optional. Minimum number of nodes in the runtime nodes. */
-  minNodeCount?: number | undefined;
-  /** Optional. Maximum number of nodes in the runtime nodes. */
-  maxNodeCount?: number | undefined;
+export interface Destination {
+  /** PSC service attachments. Format: projects/*\/regions/*\/serviceAttachments/* */
+  serviceAttachment?: string | undefined;
+  /** For publicly routable host. */
+  host?: string | undefined;
+  /** Optional. The port is the target port number that is accepted by the destination. */
+  port?: number | undefined;
+}
+export type DestinationList = Array<Destination>;
+/** Define the Connectors target endpoint. */
+export interface DestinationConfig {
+  /** Optional. The destinations for the key. */
+  destinations?: DestinationList | undefined;
+  /** Optional. The key is the destination identifier that is supported by the Connector. */
+  key?: string | undefined;
+}
+export type DestinationConfigList = Array<DestinationConfig>;
+/** Data enrichment configuration. */
+export interface EnrichmentConfig {
+  /** Optional. Append ACL to the event. */
+  appendAcl?: boolean | undefined;
+}
+/** Dead Letter configuration details provided by the user. */
+export interface DeadLetterConfig {
+  /** Optional. Project which has the topic given. */
+  projectId?: string | undefined;
+  /** Optional. Topic to push events which couldn't be processed. */
+  topic?: string | undefined;
+}
+/** Eventing Configuration of a connection next: 21 */
+export interface EventingConfig {
+  /** Optional. Auth details for the webhook adapter. */
+  authConfig?: AuthConfig | undefined;
+  /** Optional. Filter to be applied on the events to be received by the connection. */
+  globalEventFilter?: string | undefined;
+  /** Optional. Data enrichment configuration. */
+  enrichmentConfig?: EnrichmentConfig | undefined;
+  /** Optional. List of allowed event types for the connection. */
+  allowedEventTypes?: StringList | undefined;
+  /** Optional. Ssl config of a connection */
+  sslConfig?: SslConfig | undefined;
+  /** Optional. Dead letter configuration for eventing of a connection. */
+  deadLetterConfig?: DeadLetterConfig | undefined;
+  /** Output only. Ingress endpoint of the event listener. This is used only when private connectivity is enabled. */
+  eventsListenerIngressEndpoint?: string | undefined;
+  /** Optional. Additional eventing related field values */
+  additionalVariables?: ConfigVariableList | undefined;
+  /** Optional. Registration endpoint for auto registration. */
+  registrationDestinationConfig?: DestinationConfig | undefined;
+  /** Optional. Enrichment Enabled. */
+  enrichmentEnabled?: boolean | undefined;
+  /** Optional. List of projects to be allowlisted for the service attachment created in the tenant project for eventing ingress. */
+  privateConnectivityAllowlistedProjects?: StringList | undefined;
+  /** Optional. Private Connectivity Enabled. */
+  privateConnectivityEnabled?: boolean | undefined;
+  /** Optional. Auth details for the event listener. */
+  listenerAuthConfig?: AuthConfig | undefined;
+  /** Optional. Proxy for Eventing auto-registration. */
+  proxyDestinationConfig?: DestinationConfig | undefined;
+}
+export type ConnectionConnectorVersionLaunchStageEnum =
+  | "LAUNCH_STAGE_UNSPECIFIED"
+  | "PREVIEW"
+  | "GA"
+  | "DEPRECATED"
+  | "TEST"
+  | "PRIVATE_PREVIEW";
+export type AdminFiltersFilterTypeEnum = "FILTER_TYPE_UNSPECIFIED" | "INCLUSION" | "EXCLUSION";
+/** StringListValues is a message to store a list of string values. */
+export interface StringListValues {
+  /** Required. The list of string values. */
+  listValues?: StringList | undefined;
+}
+/** * AdminFilters defines a set of filters that can be applied to a connection. These are currently used by Gemini Enterprise connections. */
+export interface AdminFilters {
+  /** Required. Type of the filter. */
+  filterType?: AdminFiltersFilterTypeEnum | (string & {}) | undefined;
+  /** Required. Unique name for the filter, e.g., "SharePointSiteURL", "DocumentType", "ChatSpaceName". */
+  filterKey?: string | undefined;
+  /** Optional. A single integer value. */
+  intValue?: string | undefined;
+  /** Optional. List of string values. */
+  stringListValues?: StringListValues | undefined;
+  /** Optional. A single string value. */
+  stringValue?: string | undefined;
+}
+export type AdminFiltersList = Array<AdminFilters>;
+export type ConnectorsLogConfigLevelEnum = "LOG_LEVEL_UNSPECIFIED" | "ERROR" | "INFO" | "DEBUG";
+/** Log configuration for the connection. */
+export interface ConnectorsLogConfig {
+  /** Optional. Log configuration level. */
+  level?: ConnectorsLogConfigLevelEnum | (string & {}) | undefined;
+  /** Optional. Enabled represents whether logging is enabled or not for a connection. */
+  enabled?: boolean | undefined;
+}
+/** Autoscaling config for connector deployment system metrics. */
+export interface HPAConfig {
+  /** Output only. Percent CPU utilization where HPA triggers autoscaling. */
+  cpuUtilizationThreshold?: string | undefined;
+  /** Output only. Percent Memory utilization where HPA triggers autoscaling. */
+  memoryUtilizationThreshold?: string | undefined;
+}
+/** Resource requests defined for connection pods of a given connector type. */
+export interface ResourceRequests {
+  /** Output only. Memory request. */
+  memory?: string | undefined;
+  /** Output only. CPU request. */
+  cpu?: string | undefined;
+}
+export type ConnectorVersionInfraConfigDeploymentModelMigrationStateEnum =
+  | "DEPLOYMENT_MODEL_MIGRATION_STATE_UNSPECIFIED"
+  | "IN_PROGRESS"
+  | "COMPLETED"
+  | "ROLLEDBACK"
+  | "ROLLBACK_IN_PROGRESS";
+export type ConnectorVersionInfraConfigDeploymentModelEnum =
+  | "DEPLOYMENT_MODEL_UNSPECIFIED"
+  | "GKE_MST"
+  | "CLOUD_RUN_MST";
+export type ConnectorVersionInfraConfigTlsMigrationStateEnum =
+  | "TLS_MIGRATION_STATE_UNSPECIFIED"
+  | "TLS_MIGRATION_NOT_STARTED"
+  | "TLS_MIGRATION_COMPLETED";
+/** Resource limits defined for connection pods of a given connector type. */
+export interface ResourceLimits {
+  /** Output only. CPU limit. */
+  cpu?: string | undefined;
+  /** Output only. Memory limit. */
+  memory?: string | undefined;
+}
+/** This configuration provides infra configs like rate limit threshold which need to be configurable for every connector version */
+export interface ConnectorVersionInfraConfig {
+  /** Output only. Max QPS supported for internal requests originating from Connd. */
+  internalclientRatelimitThreshold?: string | undefined;
+  /** Output only. The window used for ratelimiting runtime requests to connections. */
+  connectionRatelimitWindowSeconds?: string | undefined;
+  /** Output only. Max instance request concurrency. */
+  maxInstanceRequestConcurrency?: number | undefined;
+  /** Output only. Max QPS supported by the connector version before throttling of requests. */
+  ratelimitThreshold?: string | undefined;
+  /** Output only. HPA autoscaling config. */
+  hpaConfig?: HPAConfig | undefined;
+  /** Output only. System resource requests. */
+  resourceRequests?: ResourceRequests | undefined;
+  /** Output only. Status of the deployment model migration. */
+  deploymentModelMigrationState?:
+    | ConnectorVersionInfraConfigDeploymentModelMigrationStateEnum
+    | (string & {})
+    | undefined;
+  /** Output only. The name of shared connector deployment. */
+  sharedDeployment?: string | undefined;
+  /** Output only. Indicates whether connector is deployed on GKE/CloudRun */
+  deploymentModel?: ConnectorVersionInfraConfigDeploymentModelEnum | (string & {}) | undefined;
+  /** Output only. Status of the TLS migration. */
+  tlsMigrationState?: ConnectorVersionInfraConfigTlsMigrationStateEnum | (string & {}) | undefined;
+  /** Output only. System resource limits. */
+  resourceLimits?: ResourceLimits | undefined;
 }
 /** Connection represents an instance of connector. */
 export interface Connection {
-  /** Output only. Is trusted tester program enabled for the project. */
-  isTrustedTester?: boolean | undefined;
-  /** Output only. GCR location where the envoy image is stored. formatted like: gcr.io/{bucketName}/{imageName} */
-  envoyImageLocation?: string | undefined;
-  /** Optional. Eventing enablement type. Will be nil if eventing is not enabled. */
-  eventingEnablementType?: ConnectionEventingEnablementTypeEnum | (string & {}) | undefined;
-  /** Optional. Fallback on admin credentials for the connection. If this both auth_override_enabled and fallback_on_admin_credentials are set to true, the connection will use the admin credentials if the dynamic auth header is not present during auth override. */
-  fallbackOnAdminCredentials?: boolean | undefined;
-  /** Optional. Async operations enabled for the connection. If Async Operations is enabled, Connection allows the customers to initiate async long running operations using the actions API. */
-  asyncOperationsEnabled?: boolean | undefined;
-  /** Optional. Eventing config of a connection */
-  eventingConfig?: EventingConfig | undefined;
-  /** Output only. The name of the Service Directory service with TLS. */
-  tlsServiceDirectory?: string | undefined;
-  /** Optional. Log configuration for the connection. */
-  logConfig?: ConnectorsLogConfig | undefined;
-  /** Output only. Updated time. */
-  updateTime?: string | undefined;
-  /** Optional. Configuration of the Connector's destination. Only accepted for Connectors that accepts user defined destination(s). */
-  destinationConfigs?: DestinationConfigList | undefined;
-  /** Output only. Connection revision. This field is only updated when the connection is created or updated by User. */
-  connectionRevision?: string | undefined;
-  /** Output only. The name of the Hostname of the Service Directory service with TLS. */
-  host?: string | undefined;
-  /** Optional. Suspended indicates if a user has suspended a connection or not. */
-  suspended?: boolean | undefined;
-  /** Optional. Configuration for configuring the connection with an external system. */
-  configVariables?: ConfigVariableList | undefined;
-  /** Optional. Configuration that indicates whether or not the Connection can be edited. */
-  lockConfig?: LockConfig | undefined;
   /** Output only. Created time. */
   createTime?: string | undefined;
-  /** Output only. Current status of the connection. */
-  status?: ConnectionStatus | undefined;
-  /** Optional. Auth override enabled for the connection. If Auth Override is enabled, Connection allows the backend service auth to be overridden in the entities/actions API. */
-  authOverrideEnabled?: boolean | undefined;
-  /** Optional. Admin filters for the connection. These are used by Gemini Enterprise. */
-  adminFilters?: AdminFiltersList | undefined;
-  /** Optional. Description of the resource. */
-  description?: string | undefined;
-  /** Output only. Infra configs supported by Connector Version. */
-  connectorVersionInfraConfig?: ConnectorVersionInfraConfig | undefined;
-  /** Optional. Additional Oauth2.0 Auth config for EUA. If the connection is configured using non-OAuth authentication but OAuth needs to be used for EUA, this field can be populated with the OAuth config. This should be a OAuth2AuthCodeFlow Auth type only. */
-  euaOauthAuthConfig?: AuthConfig | undefined;
+  /** Optional. Service account needed for runtime plane to access Google Cloud resources. */
+  serviceAccount?: string | undefined;
+  /** Output only. This subscription type enum states the subscription type of the project. */
+  subscriptionType?: ConnectionSubscriptionTypeEnum | (string & {}) | undefined;
+  /** Optional. Configuration for configuring the connection with an external system. */
+  configVariables?: ConfigVariableList | undefined;
+  /** Optional. Node configuration for the connection. */
+  nodeConfig?: NodeConfig | undefined;
+  /** Output only. Billing config for the connection. */
+  billingConfig?: BillingConfig | undefined;
   /** Optional. Traffic shaping configuration for the connection. */
   trafficShapingConfigs?: TrafficShapingConfigList | undefined;
-  /** Output only. GCR location where the runtime image is stored. formatted like: gcr.io/{bucketName}/{imageName} */
-  imageLocation?: string | undefined;
+  /** Optional. Ssl config of a connection */
+  sslConfig?: SslConfig | undefined;
+  /** Output only. The name of the Service Directory service with TLS. */
+  tlsServiceDirectory?: string | undefined;
+  /** Output only. GCR location where the envoy image is stored. formatted like: gcr.io/{bucketName}/{imageName} */
+  envoyImageLocation?: string | undefined;
+  /** Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
+  labels?: StringMap | undefined;
+  /** Required. Connector version on which the connection is created. The format is: projects/*\/locations/*\/providers/*\/connectors/*\/versions/* Only global location is supported for ConnectorVersion resource. */
+  connectorVersion?: string | undefined;
+  /** Optional. Configuration that indicates whether or not the Connection can be edited. */
+  lockConfig?: LockConfig | undefined;
+  /** Optional. Eventing enablement type. Will be nil if eventing is not enabled. */
+  eventingEnablementType?: ConnectionEventingEnablementTypeEnum | (string & {}) | undefined;
   /** Identifier. Resource name of the Connection. Format: projects/{project}/locations/{location}/connections/{connection} */
   name?: string | undefined;
+  /** Output only. Current status of the connection. */
+  status?: ConnectionStatus | undefined;
+  /** Output only. GCR location where the runtime image is stored. formatted like: gcr.io/{bucketName}/{imageName} */
+  imageLocation?: string | undefined;
+  /** Optional. Auth override enabled for the connection. If Auth Override is enabled, Connection allows the backend service auth to be overridden in the entities/actions API. */
+  authOverrideEnabled?: boolean | undefined;
+  /** Optional. Additional Oauth2.0 Auth config for EUA. If the connection is configured using non-OAuth authentication but OAuth needs to be used for EUA, this field can be populated with the OAuth config. This should be a OAuth2AuthCodeFlow Auth type only. */
+  euaOauthAuthConfig?: AuthConfig | undefined;
+  /** Optional. Configuration for establishing the connection's authentication with an external system. */
+  authConfig?: AuthConfig | undefined;
+  /** Optional. Suspended indicates if a user has suspended a connection or not. */
+  suspended?: boolean | undefined;
+  /** Output only. Eventing Runtime Data. */
+  eventingRuntimeData?: EventingRuntimeData | undefined;
+  /** Output only. The name of the Hostname of the Service Directory service with TLS. */
+  host?: string | undefined;
+  /** Optional. Configuration of the Connector's destination. Only accepted for Connectors that accepts user defined destination(s). */
+  destinationConfigs?: DestinationConfigList | undefined;
+  /** Optional. Eventing config of a connection */
+  eventingConfig?: EventingConfig | undefined;
+  /** Optional. Fallback on admin credentials for the connection. If this both auth_override_enabled and fallback_on_admin_credentials are set to true, the connection will use the admin credentials if the dynamic auth header is not present during auth override. */
+  fallbackOnAdminCredentials?: boolean | undefined;
   /** Output only. Flag to mark the version indicating the launch stage. */
   connectorVersionLaunchStage?:
     | ConnectionConnectorVersionLaunchStageEnum
     | (string & {})
     | undefined;
-  /** Optional. Service account needed for runtime plane to access Google Cloud resources. */
-  serviceAccount?: string | undefined;
-  /** Optional. Ssl config of a connection */
-  sslConfig?: SslConfig | undefined;
-  /** Optional. Configuration for establishing the connection's authentication with an external system. */
-  authConfig?: AuthConfig | undefined;
-  /** Output only. Billing config for the connection. */
-  billingConfig?: BillingConfig | undefined;
-  /** Output only. Eventing Runtime Data. */
-  eventingRuntimeData?: EventingRuntimeData | undefined;
-  /** Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
-  labels?: StringMap | undefined;
-  /** Output only. This subscription type enum states the subscription type of the project. */
-  subscriptionType?: ConnectionSubscriptionTypeEnum | (string & {}) | undefined;
+  /** Output only. Updated time. */
+  updateTime?: string | undefined;
   /** Output only. The name of the Service Directory service name. Used for Private Harpoon to resolve the ILB address. e.g. "projects/cloud-connectors-e2e-testing/locations/us-central1/namespaces/istio-system/services/istio-ingressgateway-connectors" */
   serviceDirectory?: string | undefined;
-  /** Required. Connector version on which the connection is created. The format is: projects/*\/locations/*\/providers/*\/connectors/*\/versions/* Only global location is supported for ConnectorVersion resource. */
-  connectorVersion?: string | undefined;
-  /** Optional. Node configuration for the connection. */
-  nodeConfig?: NodeConfig | undefined;
+  /** Output only. Is trusted tester program enabled for the project. */
+  isTrustedTester?: boolean | undefined;
+  /** Optional. Admin filters for the connection. These are used by Gemini Enterprise. */
+  adminFilters?: AdminFiltersList | undefined;
+  /** Output only. Connection revision. This field is only updated when the connection is created or updated by User. */
+  connectionRevision?: string | undefined;
+  /** Optional. Description of the resource. */
+  description?: string | undefined;
+  /** Optional. Log configuration for the connection. */
+  logConfig?: ConnectorsLogConfig | undefined;
+  /** Output only. Infra configs supported by Connector Version. */
+  connectorVersionInfraConfig?: ConnectorVersionInfraConfig | undefined;
+  /** Optional. Async operations enabled for the connection. If Async Operations is enabled, Connection allows the customers to initiate async long running operations using the actions API. */
+  asyncOperationsEnabled?: boolean | undefined;
 }
 export interface CreateProjectsLocationsConnectionsRequest extends Connection {
   /** Selector specifying which fields to include in a partial response. */
@@ -637,12 +637,12 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
@@ -650,12 +650,12 @@ export interface Operation {
   metadata?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
 }
 export type EndUserAuthenticationEndUserAuthenticationStatusStateEnum =
   | "STATE_UNSPECIFIED"
@@ -663,32 +663,11 @@ export type EndUserAuthenticationEndUserAuthenticationStatusStateEnum =
   | "ERROR";
 /** EndUserAuthentication Status denotes the status of the EndUserAuthentication resource. */
 export interface EndUserAuthenticationEndUserAuthenticationStatus {
-  /** Output only. Description of the state. */
-  description?: string | undefined;
   /** Output only. State of Event Subscription resource. */
   state?: EndUserAuthenticationEndUserAuthenticationStatusStateEnum | (string & {}) | undefined;
+  /** Output only. Description of the state. */
+  description?: string | undefined;
 }
-/** EUASecret provides a reference to entries in Secret Manager. */
-export interface EUASecret {
-  /** Optional. The resource name of the secret version in the format, format as: `projects/*\/secrets/*\/versions/*`. */
-  secretVersion?: string | undefined;
-  /** Optional. The plain string value of the secret. */
-  secretValue?: Redacted.Redacted<string> | undefined;
-}
-/** EndUserAuthenticationConfigVariable represents a configuration variable present in a EndUserAuthentication. */
-export interface EndUserAuthenticationConfigVariable {
-  /** Value is a secret */
-  secretValue?: EUASecret | undefined;
-  /** Value is an integer */
-  intValue?: string | undefined;
-  /** Value is a string. */
-  stringValue?: string | undefined;
-  /** Value is a bool. */
-  boolValue?: boolean | undefined;
-  /** Required. Key of the config variable. */
-  key?: string | undefined;
-}
-export type EndUserAuthenticationConfigVariableList = Array<EndUserAuthenticationConfigVariable>;
 export type EndUserAuthenticationRolesItemEnum =
   | "ROLE_UNSPECIFIED"
   | "READER"
@@ -696,131 +675,12 @@ export type EndUserAuthenticationRolesItemEnum =
 export type EndUserAuthenticationRolesItemEnumList = Array<
   EndUserAuthenticationRolesItemEnum | (string & {})
 >;
-/** Parameters to support Username and Password Authentication. */
-export interface EndUserAuthenticationConfigUserPassword {
-  /** Username. */
-  username?: string | undefined;
-  /** Required. string value or secret version reference containing the password. */
-  password?: EUASecret | undefined;
-}
-/** JWT claims used for the jwt-bearer authorization grant. */
-export interface EndUserAuthenticationConfigOauth2JwtBearerJwtClaims {
-  /** Value for the "aud" claim. */
-  audience?: string | undefined;
-  /** Value for the "sub" claim. */
-  subject?: string | undefined;
-  /** Value for the "iss" claim. */
-  issuer?: string | undefined;
-}
-/** Parameters to support JSON Web Token (JWT) Profile for Oauth 2.0 Authorization Grant based authentication. See https://tools.ietf.org/html/rfc7523 for more details. */
-export interface EndUserAuthenticationConfigOauth2JwtBearer {
-  /** Required. secret version/value reference containing a PKCS#8 PEM-encoded private key associated with the Client Certificate. This private key will be used to sign JWTs used for the jwt-bearer authorization grant. Specified in the form as: `projects/*\/strings/*\/versions/*`. */
-  clientKey?: EUASecret | undefined;
-  /** JwtClaims providers fields to generate the token. */
-  jwtClaims?: EndUserAuthenticationConfigOauth2JwtBearerJwtClaims | undefined;
-}
-/** pass only at create and not update using updateMask Auth Code Data */
-export interface OAuthTokenData {
-  /** Optional. Access token for the connection. */
-  accessToken?: EUASecret | undefined;
-  /** Optional. Time in seconds when the access token expires. */
-  expiry?: string | undefined;
-  /** Optional. Timestamp when the access token was created. */
-  createTime?: string | undefined;
-  /** Optional. Refresh token for the connection. */
-  refreshToken?: EUASecret | undefined;
-}
-/** Parameters to support Oauth 2.0 Auth Code Grant Authentication. See https://www.rfc-editor.org/rfc/rfc6749#section-1.3.1 for more details. */
-export interface EndUserAuthenticationConfigOauth2AuthCodeFlow {
-  /** Optional. Whether to enable PKCE when the user performs the auth code flow. */
-  enablePkce?: boolean | undefined;
-  /** Optional. PKCE verifier to be used during the auth code exchange. */
-  pkceVerifier?: string | undefined;
-  /** Optional. Authorization code to be exchanged for access and refresh tokens. */
-  authCode?: string | undefined;
-  /** Optional. Scopes the connection will request when the user performs the auth code flow. */
-  scopes?: StringList | undefined;
-  /** Optional. Client ID for user-provided OAuth app. */
-  clientId?: string | undefined;
-  /** Optional. Client secret for user-provided OAuth app. */
-  clientSecret?: EUASecret | undefined;
-  /** Optional. Auth URL for Authorization Code Flow */
-  authUri?: string | undefined;
-  /** Optional. Auth Code Data */
-  oauthTokenData?: OAuthTokenData | undefined;
-  /** Optional. Redirect URI to be provided during the auth code exchange. */
-  redirectUri?: string | undefined;
-}
-/** Parameters to support Oauth 2.0 Client Credentials Grant Authentication. See https://tools.ietf.org/html/rfc6749#section-1.3.4 for more details. */
-export interface EndUserAuthenticationConfigOauth2ClientCredentials {
-  /** The client identifier. */
-  clientId?: string | undefined;
-  /** Required. string value or secret version containing the client secret. */
-  clientSecret?: EUASecret | undefined;
-}
-/** Parameters to support Ssh public key Authentication. */
-export interface EndUserAuthenticationConfigSshPublicKey {
-  /** The user account used to authenticate. */
-  username?: string | undefined;
-  /** Required. Password (passphrase) for ssh client certificate if it has one. */
-  sshClientCertPass?: EUASecret | undefined;
-  /** Required. SSH Client Cert. It should contain both public and private key. */
-  sshClientCert?: EUASecret | undefined;
-  /** Format of SSH Client cert. */
-  certType?: string | undefined;
-}
-/** Parameters to support Oauth 2.0 Auth Code Grant Authentication using Google Provided OAuth Client. See https://tools.ietf.org/html/rfc6749#section-1.3.1 for more details. */
-export interface EndUserAuthenticationConfigOauth2AuthCodeFlowGoogleManaged {
-  /** Required. Scopes the connection will request when the user performs the auth code flow. */
-  scopes?: StringList | undefined;
-  /** Auth Code Data */
-  oauthTokenData?: OAuthTokenData | undefined;
-  /** Optional. Redirect URI to be provided during the auth code exchange. */
-  redirectUri?: string | undefined;
-  /** Optional. Authorization code to be exchanged for access and refresh tokens. */
-  authCode?: string | undefined;
-}
-export type EndUserAuthenticationConfigAuthTypeEnum =
-  | "AUTH_TYPE_UNSPECIFIED"
-  | "USER_PASSWORD"
-  | "OAUTH2_JWT_BEARER"
-  | "OAUTH2_CLIENT_CREDENTIALS"
-  | "SSH_PUBLIC_KEY"
-  | "OAUTH2_AUTH_CODE_FLOW"
-  | "GOOGLE_AUTHENTICATION"
-  | "OAUTH2_AUTH_CODE_FLOW_GOOGLE_MANAGED";
-/** EndUserAuthenticationConfig defines details of a authentication configuration for EUC */
-export interface EndUserAuthenticationConfig {
-  /** Optional. List containing additional auth configs. */
-  additionalVariables?: EndUserAuthenticationConfigVariableList | undefined;
-  /** UserPassword. */
-  userPassword?: EndUserAuthenticationConfigUserPassword | undefined;
-  /** Identifier key for auth config */
-  authKey?: Redacted.Redacted<string> | undefined;
-  /** Oauth2JwtBearer. */
-  oauth2JwtBearer?: EndUserAuthenticationConfigOauth2JwtBearer | undefined;
-  /** Oauth2AuthCodeFlow. */
-  oauth2AuthCodeFlow?: EndUserAuthenticationConfigOauth2AuthCodeFlow | undefined;
-  /** Oauth2ClientCredentials. */
-  oauth2ClientCredentials?: EndUserAuthenticationConfigOauth2ClientCredentials | undefined;
-  /** SSH Public Key. */
-  sshPublicKey?: EndUserAuthenticationConfigSshPublicKey | undefined;
-  /** Oauth2AuthCodeFlowGoogleManaged. */
-  oauth2AuthCodeFlowGoogleManaged?:
-    | EndUserAuthenticationConfigOauth2AuthCodeFlowGoogleManaged
-    | undefined;
-  /** The type of authentication configured. */
-  authType?: EndUserAuthenticationConfigAuthTypeEnum | (string & {}) | undefined;
-}
-export type EndUserAuthenticationNotifyEndpointDestinationTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "ENDPOINT";
 /** Header details for a given header to be added to Endpoint. */
 export interface EndUserAuthenticationNotifyEndpointDestinationEndPointHeader {
-  /** Required. Value of Header. */
-  value?: string | undefined;
   /** Required. Key of Header. */
   key?: string | undefined;
+  /** Required. Value of Header. */
+  value?: string | undefined;
 }
 export type EndUserAuthenticationNotifyEndpointDestinationEndPointHeaderList =
   Array<EndUserAuthenticationNotifyEndpointDestinationEndPointHeader>;
@@ -831,39 +691,179 @@ export interface EndUserAuthenticationNotifyEndpointDestinationEndPoint {
   /** Optional. List of Header to be added to the Endpoint. */
   headers?: EndUserAuthenticationNotifyEndpointDestinationEndPointHeaderList | undefined;
 }
+export type EndUserAuthenticationNotifyEndpointDestinationTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "ENDPOINT";
 /** Message for NotifyEndpointDestination Destination to hit when the refresh token is expired. */
 export interface EndUserAuthenticationNotifyEndpointDestination {
   /** Required. Service account needed for runtime plane to notify the backend. */
   serviceAccount?: string | undefined;
-  /** Required. type of the destination */
-  type?: EndUserAuthenticationNotifyEndpointDestinationTypeEnum | (string & {}) | undefined;
   /** Optional. OPTION 1: Hit an endpoint when the refresh token is expired. */
   endpoint?: EndUserAuthenticationNotifyEndpointDestinationEndPoint | undefined;
+  /** Required. type of the destination */
+  type?: EndUserAuthenticationNotifyEndpointDestinationTypeEnum | (string & {}) | undefined;
+}
+export type EndUserAuthenticationConfigAuthTypeEnum =
+  | "AUTH_TYPE_UNSPECIFIED"
+  | "USER_PASSWORD"
+  | "OAUTH2_JWT_BEARER"
+  | "OAUTH2_CLIENT_CREDENTIALS"
+  | "SSH_PUBLIC_KEY"
+  | "OAUTH2_AUTH_CODE_FLOW"
+  | "GOOGLE_AUTHENTICATION"
+  | "OAUTH2_AUTH_CODE_FLOW_GOOGLE_MANAGED";
+/** EUASecret provides a reference to entries in Secret Manager. */
+export interface EUASecret {
+  /** Optional. The plain string value of the secret. */
+  secretValue?: Redacted.Redacted<string> | undefined;
+  /** Optional. The resource name of the secret version in the format, format as: `projects/*\/secrets/*\/versions/*`. */
+  secretVersion?: string | undefined;
+}
+/** pass only at create and not update using updateMask Auth Code Data */
+export interface OAuthTokenData {
+  /** Optional. Time in seconds when the access token expires. */
+  expiry?: string | undefined;
+  /** Optional. Access token for the connection. */
+  accessToken?: EUASecret | undefined;
+  /** Optional. Timestamp when the access token was created. */
+  createTime?: string | undefined;
+  /** Optional. Refresh token for the connection. */
+  refreshToken?: EUASecret | undefined;
+}
+/** Parameters to support Oauth 2.0 Auth Code Grant Authentication using Google Provided OAuth Client. See https://tools.ietf.org/html/rfc6749#section-1.3.1 for more details. */
+export interface EndUserAuthenticationConfigOauth2AuthCodeFlowGoogleManaged {
+  /** Optional. Redirect URI to be provided during the auth code exchange. */
+  redirectUri?: string | undefined;
+  /** Required. Scopes the connection will request when the user performs the auth code flow. */
+  scopes?: StringList | undefined;
+  /** Auth Code Data */
+  oauthTokenData?: OAuthTokenData | undefined;
+  /** Optional. Authorization code to be exchanged for access and refresh tokens. */
+  authCode?: string | undefined;
+}
+/** Parameters to support Oauth 2.0 Client Credentials Grant Authentication. See https://tools.ietf.org/html/rfc6749#section-1.3.4 for more details. */
+export interface EndUserAuthenticationConfigOauth2ClientCredentials {
+  /** The client identifier. */
+  clientId?: string | undefined;
+  /** Required. string value or secret version containing the client secret. */
+  clientSecret?: EUASecret | undefined;
+}
+/** JWT claims used for the jwt-bearer authorization grant. */
+export interface EndUserAuthenticationConfigOauth2JwtBearerJwtClaims {
+  /** Value for the "iss" claim. */
+  issuer?: string | undefined;
+  /** Value for the "aud" claim. */
+  audience?: string | undefined;
+  /** Value for the "sub" claim. */
+  subject?: string | undefined;
+}
+/** Parameters to support JSON Web Token (JWT) Profile for Oauth 2.0 Authorization Grant based authentication. See https://tools.ietf.org/html/rfc7523 for more details. */
+export interface EndUserAuthenticationConfigOauth2JwtBearer {
+  /** JwtClaims providers fields to generate the token. */
+  jwtClaims?: EndUserAuthenticationConfigOauth2JwtBearerJwtClaims | undefined;
+  /** Required. secret version/value reference containing a PKCS#8 PEM-encoded private key associated with the Client Certificate. This private key will be used to sign JWTs used for the jwt-bearer authorization grant. Specified in the form as: `projects/*\/strings/*\/versions/*`. */
+  clientKey?: EUASecret | undefined;
+}
+/** EndUserAuthenticationConfigVariable represents a configuration variable present in a EndUserAuthentication. */
+export interface EndUserAuthenticationConfigVariable {
+  /** Value is an integer */
+  intValue?: string | undefined;
+  /** Required. Key of the config variable. */
+  key?: string | undefined;
+  /** Value is a secret */
+  secretValue?: EUASecret | undefined;
+  /** Value is a bool. */
+  boolValue?: boolean | undefined;
+  /** Value is a string. */
+  stringValue?: string | undefined;
+}
+export type EndUserAuthenticationConfigVariableList = Array<EndUserAuthenticationConfigVariable>;
+/** Parameters to support Oauth 2.0 Auth Code Grant Authentication. See https://www.rfc-editor.org/rfc/rfc6749#section-1.3.1 for more details. */
+export interface EndUserAuthenticationConfigOauth2AuthCodeFlow {
+  /** Optional. Client ID for user-provided OAuth app. */
+  clientId?: string | undefined;
+  /** Optional. Auth Code Data */
+  oauthTokenData?: OAuthTokenData | undefined;
+  /** Optional. Redirect URI to be provided during the auth code exchange. */
+  redirectUri?: string | undefined;
+  /** Optional. Client secret for user-provided OAuth app. */
+  clientSecret?: EUASecret | undefined;
+  /** Optional. Scopes the connection will request when the user performs the auth code flow. */
+  scopes?: StringList | undefined;
+  /** Optional. Auth URL for Authorization Code Flow */
+  authUri?: string | undefined;
+  /** Optional. Authorization code to be exchanged for access and refresh tokens. */
+  authCode?: string | undefined;
+  /** Optional. PKCE verifier to be used during the auth code exchange. */
+  pkceVerifier?: string | undefined;
+  /** Optional. Whether to enable PKCE when the user performs the auth code flow. */
+  enablePkce?: boolean | undefined;
+}
+/** Parameters to support Username and Password Authentication. */
+export interface EndUserAuthenticationConfigUserPassword {
+  /** Required. string value or secret version reference containing the password. */
+  password?: EUASecret | undefined;
+  /** Username. */
+  username?: string | undefined;
+}
+/** Parameters to support Ssh public key Authentication. */
+export interface EndUserAuthenticationConfigSshPublicKey {
+  /** The user account used to authenticate. */
+  username?: string | undefined;
+  /** Format of SSH Client cert. */
+  certType?: string | undefined;
+  /** Required. SSH Client Cert. It should contain both public and private key. */
+  sshClientCert?: EUASecret | undefined;
+  /** Required. Password (passphrase) for ssh client certificate if it has one. */
+  sshClientCertPass?: EUASecret | undefined;
+}
+/** EndUserAuthenticationConfig defines details of a authentication configuration for EUC */
+export interface EndUserAuthenticationConfig {
+  /** The type of authentication configured. */
+  authType?: EndUserAuthenticationConfigAuthTypeEnum | (string & {}) | undefined;
+  /** Oauth2AuthCodeFlowGoogleManaged. */
+  oauth2AuthCodeFlowGoogleManaged?:
+    | EndUserAuthenticationConfigOauth2AuthCodeFlowGoogleManaged
+    | undefined;
+  /** Oauth2ClientCredentials. */
+  oauth2ClientCredentials?: EndUserAuthenticationConfigOauth2ClientCredentials | undefined;
+  /** Identifier key for auth config */
+  authKey?: Redacted.Redacted<string> | undefined;
+  /** Oauth2JwtBearer. */
+  oauth2JwtBearer?: EndUserAuthenticationConfigOauth2JwtBearer | undefined;
+  /** Optional. List containing additional auth configs. */
+  additionalVariables?: EndUserAuthenticationConfigVariableList | undefined;
+  /** Oauth2AuthCodeFlow. */
+  oauth2AuthCodeFlow?: EndUserAuthenticationConfigOauth2AuthCodeFlow | undefined;
+  /** UserPassword. */
+  userPassword?: EndUserAuthenticationConfigUserPassword | undefined;
+  /** SSH Public Key. */
+  sshPublicKey?: EndUserAuthenticationConfigSshPublicKey | undefined;
 }
 /** AuthConfig defines details of a authentication type. */
 export interface EndUserAuthentication {
   /** Optional. Status of the EndUserAuthentication. */
   status?: EndUserAuthenticationEndUserAuthenticationStatus | undefined;
-  /** Required. Identifier. Resource name of the EndUserAuthentication. Format: projects/{project}/locations/{location}/connections/{connection}/endUserAuthentications/{end_user_authentication} */
-  name?: string | undefined;
-  /** Optional. Config variables for the EndUserAuthentication. */
-  configVariables?: EndUserAuthenticationConfigVariableList | undefined;
-  /** Output only. Updated time. */
-  updateTime?: string | undefined;
-  /** Optional. Destination configs for the EndUserAuthentication. */
-  destinationConfigs?: DestinationConfigList | undefined;
-  /** Optional. Roles for the EndUserAuthentication. */
-  roles?: EndUserAuthenticationRolesItemEnumList | undefined;
-  /** Optional. Labels for the EndUserAuthentication. */
-  labels?: StringList | undefined;
-  /** Optional. The EndUserAuthenticationConfig for the EndUserAuthentication. */
-  endUserAuthenticationConfig?: EndUserAuthenticationConfig | undefined;
-  /** Optional. The user id of the user. */
-  userId?: string | undefined;
-  /** Optional. The destination to hit when we receive an event */
-  notifyEndpointDestination?: EndUserAuthenticationNotifyEndpointDestination | undefined;
   /** Output only. Created time. */
   createTime?: string | undefined;
+  /** Optional. Roles for the EndUserAuthentication. */
+  roles?: EndUserAuthenticationRolesItemEnumList | undefined;
+  /** Optional. The destination to hit when we receive an event */
+  notifyEndpointDestination?: EndUserAuthenticationNotifyEndpointDestination | undefined;
+  /** Output only. Updated time. */
+  updateTime?: string | undefined;
+  /** Optional. The user id of the user. */
+  userId?: string | undefined;
+  /** Optional. Labels for the EndUserAuthentication. */
+  labels?: StringList | undefined;
+  /** Optional. Destination configs for the EndUserAuthentication. */
+  destinationConfigs?: DestinationConfigList | undefined;
+  /** Required. Identifier. Resource name of the EndUserAuthentication. Format: projects/{project}/locations/{location}/connections/{connection}/endUserAuthentications/{end_user_authentication} */
+  name?: string | undefined;
+  /** Optional. The EndUserAuthenticationConfig for the EndUserAuthentication. */
+  endUserAuthenticationConfig?: EndUserAuthenticationConfig | undefined;
+  /** Optional. Config variables for the EndUserAuthentication. */
+  configVariables?: EndUserAuthenticationConfigVariableList | undefined;
 }
 export interface CreateProjectsLocationsConnectionsEndUserAuthenticationsRequest extends EndUserAuthentication {
   /** Selector specifying which fields to include in a partial response. */
@@ -873,17 +873,12 @@ export interface CreateProjectsLocationsConnectionsEndUserAuthenticationsRequest
   /** Required. Identifier to assign to the EndUserAuthentication. Must be unique within scope of the parent resource. */
   endUserAuthenticationId?: string | undefined;
 }
-export type EventSubscriptionDestinationTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "ENDPOINT"
-  | "GCS"
-  | "PUBSUB";
 /** Header details for a given header to be added to Endpoint. */
 export interface Header {
-  /** Optional. Key of Header. */
-  key?: string | undefined;
   /** Optional. Value of Header. */
   value?: string | undefined;
+  /** Optional. Key of Header. */
+  key?: string | undefined;
 }
 export type HeaderList = Array<Header>;
 /** Endpoint message includes details of the Destination endpoint. */
@@ -893,27 +888,32 @@ export interface EndPoint {
   /** Optional. The URI of the Endpoint. */
   endpointUri?: string | undefined;
 }
+export type EventSubscriptionDestinationTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "ENDPOINT"
+  | "GCS"
+  | "PUBSUB";
 /** Pub/Sub message includes details of the Destination Pub/Sub topic. */
 export interface PubSub {
-  /** Optional. Configuration for configuring the trigger */
-  configVariables?: ConfigVariableList | undefined;
+  /** Required. The project id which has the Pub/Sub topic. */
+  projectId?: string | undefined;
   /** Optional. Pub/Sub message attributes to be added to the Pub/Sub message. */
   attributes?: StringMap | undefined;
   /** Required. The topic id of the Pub/Sub topic. */
   topicId?: string | undefined;
-  /** Required. The project id which has the Pub/Sub topic. */
-  projectId?: string | undefined;
+  /** Optional. Configuration for configuring the trigger */
+  configVariables?: ConfigVariableList | undefined;
 }
 /** Message for EventSubscription Destination to act on receiving an event */
 export interface EventSubscriptionDestination {
-  /** Optional. type of the destination */
-  type?: EventSubscriptionDestinationTypeEnum | (string & {}) | undefined;
-  /** OPTION 1: Hit an endpoint when we receive an event. */
-  endpoint?: EndPoint | undefined;
-  /** OPTION 3: Write the event to Pub/Sub topic. */
-  pubsub?: PubSub | undefined;
   /** Optional. Service account needed for runtime plane to trigger IP workflow. */
   serviceAccount?: string | undefined;
+  /** OPTION 1: Hit an endpoint when we receive an event. */
+  endpoint?: EndPoint | undefined;
+  /** Optional. type of the destination */
+  type?: EventSubscriptionDestinationTypeEnum | (string & {}) | undefined;
+  /** OPTION 3: Write the event to Pub/Sub topic. */
+  pubsub?: PubSub | undefined;
 }
 export type EventSubscriptionStatusStateEnum =
   | "STATE_UNSPECIFIED"
@@ -924,10 +924,10 @@ export type EventSubscriptionStatusStateEnum =
   | "ERROR";
 /** EventSubscription Status denotes the status of the EventSubscription resource. */
 export interface EventSubscriptionStatus {
-  /** Output only. State of Event Subscription resource. */
-  state?: EventSubscriptionStatusStateEnum | (string & {}) | undefined;
   /** Output only. Description of the state. */
   description?: string | undefined;
+  /** Output only. State of Event Subscription resource. */
+  state?: EventSubscriptionStatusStateEnum | (string & {}) | undefined;
 }
 export type JMSTypeEnum = "TYPE_UNSPECIFIED" | "QUEUE" | "TOPIC";
 /** JMS message denotes the source of the event */
@@ -939,28 +939,28 @@ export interface JMS {
 }
 /** represents the Connector's EventSubscription resource */
 export interface EventSubscription {
-  /** Optional. Filter for the event subscription. Incoming events are filtered based on the filter expression. */
-  filter?: string | undefined;
-  /** Optional. The destination to hit when we receive an event */
-  destinations?: EventSubscriptionDestination | undefined;
-  /** Optional. Link for Subscriber of the current EventSubscription. */
-  subscriberLink?: string | undefined;
   /** Output only. Created time. */
   createTime?: string | undefined;
-  /** Optional. Configuration for configuring the trigger */
-  triggerConfigVariables?: ConfigVariableList | undefined;
+  /** Optional. The destination to hit when we receive an event */
+  destinations?: EventSubscriptionDestination | undefined;
+  /** Optional. Filter for the event subscription. Incoming events are filtered based on the filter expression. */
+  filter?: string | undefined;
   /** Optional. Event type id of the event of current EventSubscription. */
   eventTypeId?: string | undefined;
-  /** Optional. name of the Subscriber for the current EventSubscription. */
-  subscriber?: string | undefined;
-  /** Optional. Status indicates the status of the event subscription resource */
-  status?: EventSubscriptionStatus | undefined;
-  /** Output only. Updated time. */
-  updateTime?: string | undefined;
   /** Required. Identifier. Resource name of the EventSubscription. Format: projects/{project}/locations/{location}/connections/{connection}/eventSubscriptions/{event_subscription} */
   name?: string | undefined;
+  /** Output only. Updated time. */
+  updateTime?: string | undefined;
+  /** Optional. Status indicates the status of the event subscription resource */
+  status?: EventSubscriptionStatus | undefined;
   /** Optional. JMS is the source for the event listener. */
   jms?: JMS | undefined;
+  /** Optional. Link for Subscriber of the current EventSubscription. */
+  subscriberLink?: string | undefined;
+  /** Optional. Configuration for configuring the trigger */
+  triggerConfigVariables?: ConfigVariableList | undefined;
+  /** Optional. name of the Subscriber for the current EventSubscription. */
+  subscriber?: string | undefined;
 }
 export interface CreateProjectsLocationsConnectionsEventSubscriptionsRequest extends EventSubscription {
   /** Selector specifying which fields to include in a partial response. */
@@ -981,24 +981,24 @@ export type EndpointAttachmentStateEnum =
   | "ACCEPTED_NOT_PROGRAMMED";
 /** represents the Connector's Endpoint Attachment resource */
 export interface EndpointAttachment {
-  /** Optional. The Private Service Connect Connection Endpoint Global Access. https://cloud.google.com/vpc/docs/about-accessing-vpc-hosted-services-endpoints#global-access */
-  endpointGlobalAccess?: boolean | undefined;
-  /** Optional. Description of the resource. */
-  description?: string | undefined;
-  /** Output only. Created time. */
-  createTime?: string | undefined;
-  /** Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
-  labels?: StringMap | undefined;
-  /** Output only. The Private Service Connect connection endpoint ip */
-  endpointIp?: string | undefined;
-  /** Output only. Updated time. */
-  updateTime?: string | undefined;
   /** Output only. The Private Service Connect Connection Endpoint State. This value is only available in the Full view. */
   state?: EndpointAttachmentStateEnum | (string & {}) | undefined;
+  /** Output only. The Private Service Connect connection endpoint ip */
+  endpointIp?: string | undefined;
+  /** Optional. Description of the resource. */
+  description?: string | undefined;
+  /** Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
+  labels?: StringMap | undefined;
   /** Required. The path of the service attachment */
   serviceAttachment?: string | undefined;
+  /** Output only. Created time. */
+  createTime?: string | undefined;
   /** Identifier. Resource name of the Endpoint Attachment. Format: projects/{project}/locations/{location}/endpointAttachments/{endpoint_attachment} */
   name?: string | undefined;
+  /** Optional. The Private Service Connect Connection Endpoint Global Access. https://cloud.google.com/vpc/docs/about-accessing-vpc-hosted-services-endpoints#global-access */
+  endpointGlobalAccess?: boolean | undefined;
+  /** Output only. Updated time. */
+  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsEndpointAttachmentsRequest extends EndpointAttachment {
   /** Selector specifying which fields to include in a partial response. */
@@ -1015,30 +1015,30 @@ export type CustomConnectorCustomConnectorTypeEnum =
   | "SDK";
 /** CustomConnector represents the custom connector defined by the customer as part of byoc. */
 export interface CustomConnector {
-  /** Optional. Logo of the resource. */
-  logo?: string | undefined;
-  /** Output only. All marketplace versions. */
-  allMarketplaceVersions?: StringList | undefined;
   /** Output only. Updated time. */
   updateTime?: string | undefined;
-  /** Output only. Published marketplace versions. */
-  publishedMarketplaceVersions?: StringList | undefined;
-  /** Output only. Active connector versions. */
-  activeConnectorVersions?: StringList | undefined;
-  /** Output only. All connector versions. */
-  allConnectorVersions?: StringList | undefined;
-  /** Output only. Created time. */
-  createTime?: string | undefined;
-  /** Optional. Display name. */
-  displayName?: string | undefined;
-  /** Identifier. Resource name of the CustomConnector. Format: projects/{project}/locations/{location}/customConnectors/{connector} */
-  name?: string | undefined;
   /** Optional. Description of the resource. */
   description?: string | undefined;
+  /** Identifier. Resource name of the CustomConnector. Format: projects/{project}/locations/{location}/customConnectors/{connector} */
+  name?: string | undefined;
+  /** Optional. Display name. */
+  displayName?: string | undefined;
   /** Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
   labels?: StringMap | undefined;
+  /** Output only. All connector versions. */
+  allConnectorVersions?: StringList | undefined;
   /** Required. Type of the custom connector. */
   customConnectorType?: CustomConnectorCustomConnectorTypeEnum | (string & {}) | undefined;
+  /** Output only. Created time. */
+  createTime?: string | undefined;
+  /** Output only. All marketplace versions. */
+  allMarketplaceVersions?: StringList | undefined;
+  /** Output only. Active connector versions. */
+  activeConnectorVersions?: StringList | undefined;
+  /** Optional. Logo of the resource. */
+  logo?: string | undefined;
+  /** Output only. Published marketplace versions. */
+  publishedMarketplaceVersions?: StringList | undefined;
 }
 export interface CreateProjectsLocationsGlobalCustomConnectorsRequest extends CustomConnector {
   /** Selector specifying which fields to include in a partial response. */
@@ -1048,20 +1048,77 @@ export interface CreateProjectsLocationsGlobalCustomConnectorsRequest extends Cu
   /** Required. Parent resource of the CreateCustomConnector, of the form: `projects/{project}/locations/*` */
   parent: string;
 }
+export type CustomConnectorVersionStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DEPRECATED";
+/** EnumOption definition */
+export interface EnumOption {
+  /** Optional. Display name of the option. */
+  displayName?: string | undefined;
+  /** Optional. Id of the option. */
+  id?: string | undefined;
+}
+export type EnumOptionList = Array<EnumOption>;
+export type ConfigVariableTemplateEnumSourceEnum = "ENUM_SOURCE_UNSPECIFIED" | "EVENT_TYPES_API";
+export type ConfigVariableTemplateStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DEPRECATED";
 /** This configuration captures the details required to render an authorization link for the OAuth Authorization Code Flow. */
 export interface AuthorizationCodeLink {
-  /** Optional. The scopes for which the user will authorize Google Cloud Connectors on the connector data source. */
-  scopes?: StringList | undefined;
-  /** Optional. The client secret assigned to the Google Cloud Connectors OAuth app for the connector data source. */
-  clientSecret?: Secret | undefined;
-  /** Optional. The base URI the user must click to trigger the authorization code login flow. */
-  uri?: string | undefined;
-  /** Optional. Omit query params from the redirect URI. */
-  omitQueryParams?: boolean | undefined;
-  /** Optional. Whether to enable PKCE for the auth code flow. */
-  enablePkce?: boolean | undefined;
   /** Optional. The client ID assigned to the Google Cloud Connectors OAuth app for the connector data source. */
   clientId?: string | undefined;
+  /** Optional. The base URI the user must click to trigger the authorization code login flow. */
+  uri?: string | undefined;
+  /** Optional. The scopes for which the user will authorize Google Cloud Connectors on the connector data source. */
+  scopes?: StringList | undefined;
+  /** Optional. Whether to enable PKCE for the auth code flow. */
+  enablePkce?: boolean | undefined;
+  /** Optional. Omit query params from the redirect URI. */
+  omitQueryParams?: boolean | undefined;
+  /** Optional. The client secret assigned to the Google Cloud Connectors OAuth app for the connector data source. */
+  clientSecret?: Secret | undefined;
+}
+/** MultiplSelecteOption represents the single option for a config variable. */
+export interface MultipleSelectOption {
+  /** Optional. Value of the option. */
+  description?: string | undefined;
+  /** Optional. Indicates if the option is preselected. */
+  preselected?: boolean | undefined;
+  /** Required. Display name of the option. */
+  displayName?: string | undefined;
+  /** Required. Key of the option. */
+  key?: string | undefined;
+}
+export type MultipleSelectOptionList = Array<MultipleSelectOption>;
+/** MultipleSelectConfig represents the multiple options for a config variable. */
+export interface MultipleSelectConfig {
+  /** Optional. Allow custom values. */
+  allowCustomValues?: boolean | undefined;
+  /** Required. Value separator. Only "," can be used for OAuth auth code flow scope field. */
+  valueSeparator?: string | undefined;
+  /** Required. Multiple select options. */
+  multipleSelectOptions?: MultipleSelectOptionList | undefined;
+}
+export type RoleGrantPrincipalEnum = "PRINCIPAL_UNSPECIFIED" | "CONNECTOR_SA";
+export type ResourceTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "GCP_PROJECT"
+  | "GCP_RESOURCE"
+  | "GCP_SECRETMANAGER_SECRET"
+  | "GCP_SECRETMANAGER_SECRET_VERSION";
+/** Resource definition */
+export interface Resource {
+  /** Optional. Template to uniquely represent a Google Cloud resource in a format IAM expects This is a template that can have references to other values provided in the config variable template. */
+  pathTemplate?: string | undefined;
+  /** Optional. Different types of resource supported. */
+  type?: ResourceTypeEnum | (string & {}) | undefined;
+}
+/** This configuration defines all the Cloud IAM roles that needs to be granted to a particular Google Cloud resource for the selected principal like service account. These configurations will let UI display to customers what IAM roles need to be granted by them. Or these configurations can be used by the UI to render a 'grant' button to do the same on behalf of the user. */
+export interface RoleGrant {
+  /** Optional. Principal/Identity for whom the role need to assigned. */
+  principal?: RoleGrantPrincipalEnum | (string & {}) | undefined;
+  /** Optional. List of roles that need to be granted. */
+  roles?: StringList | undefined;
+  /** Optional. Resource on which the roles needs to be granted for the principal. */
+  resource?: Resource | undefined;
+  /** Optional. Template that UI can use to provide helper text to customers. */
+  helperTextTemplate?: string | undefined;
 }
 export type ConfigVariableTemplateLocationTypeEnum =
   | "LOCATION_TYPE_UNSPECIFIED"
@@ -1069,42 +1126,20 @@ export type ConfigVariableTemplateLocationTypeEnum =
   | "PAYLOAD"
   | "QUERY_PARAM"
   | "PATH_PARAM";
-export type ConfigVariableTemplateStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DEPRECATED";
-/** MultiplSelecteOption represents the single option for a config variable. */
-export interface MultipleSelectOption {
-  /** Required. Display name of the option. */
-  displayName?: string | undefined;
-  /** Optional. Value of the option. */
-  description?: string | undefined;
-  /** Required. Key of the option. */
-  key?: string | undefined;
-  /** Optional. Indicates if the option is preselected. */
-  preselected?: boolean | undefined;
-}
-export type MultipleSelectOptionList = Array<MultipleSelectOption>;
-/** MultipleSelectConfig represents the multiple options for a config variable. */
-export interface MultipleSelectConfig {
-  /** Required. Multiple select options. */
-  multipleSelectOptions?: MultipleSelectOptionList | undefined;
-  /** Required. Value separator. Only "," can be used for OAuth auth code flow scope field. */
-  valueSeparator?: string | undefined;
-  /** Optional. Allow custom values. */
-  allowCustomValues?: boolean | undefined;
-}
 export type LogicalExpressionList = Array<LogicalExpression>;
 export type FieldComparisonComparatorEnum = "COMPARATOR_UNSPECIFIED" | "EQUALS" | "NOT_EQUALS";
 /** Field that needs to be compared. */
 export interface FieldComparison {
-  /** String value */
-  stringValue?: string | undefined;
-  /** Optional. Key of the field. */
-  key?: string | undefined;
-  /** Integer value */
-  intValue?: string | undefined;
   /** Boolean value */
   boolValue?: boolean | undefined;
+  /** String value */
+  stringValue?: string | undefined;
+  /** Integer value */
+  intValue?: string | undefined;
   /** Optional. Comparator to use for comparing the field value. */
   comparator?: FieldComparisonComparatorEnum | (string & {}) | undefined;
+  /** Optional. Key of the field. */
+  key?: string | undefined;
 }
 export type FieldComparisonList = Array<FieldComparison>;
 export type LogicalExpressionLogicalOperatorEnum = "OPERATOR_UNSPECIFIED" | "AND" | "OR";
@@ -1117,15 +1152,6 @@ export interface LogicalExpression {
   /** Optional. The logical operator to use between the fields and conditions. */
   logicalOperator?: LogicalExpressionLogicalOperatorEnum | (string & {}) | undefined;
 }
-/** EnumOption definition */
-export interface EnumOption {
-  /** Optional. Display name of the option. */
-  displayName?: string | undefined;
-  /** Optional. Id of the option. */
-  id?: string | undefined;
-}
-export type EnumOptionList = Array<EnumOption>;
-export type ConfigVariableTemplateEnumSourceEnum = "ENUM_SOURCE_UNSPECIFIED" | "EVENT_TYPES_API";
 export type ConfigVariableTemplateValueTypeEnum =
   | "VALUE_TYPE_UNSPECIFIED"
   | "STRING"
@@ -1136,100 +1162,74 @@ export type ConfigVariableTemplateValueTypeEnum =
   | "AUTHORIZATION_CODE"
   | "ENCRYPTION_KEY"
   | "MULTIPLE_SELECT";
-export type RoleGrantPrincipalEnum = "PRINCIPAL_UNSPECIFIED" | "CONNECTOR_SA";
-export type ResourceTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "GCP_PROJECT"
-  | "GCP_RESOURCE"
-  | "GCP_SECRETMANAGER_SECRET"
-  | "GCP_SECRETMANAGER_SECRET_VERSION";
-/** Resource definition */
-export interface Resource {
-  /** Optional. Different types of resource supported. */
-  type?: ResourceTypeEnum | (string & {}) | undefined;
-  /** Optional. Template to uniquely represent a Google Cloud resource in a format IAM expects This is a template that can have references to other values provided in the config variable template. */
-  pathTemplate?: string | undefined;
-}
-/** This configuration defines all the Cloud IAM roles that needs to be granted to a particular Google Cloud resource for the selected principal like service account. These configurations will let UI display to customers what IAM roles need to be granted by them. Or these configurations can be used by the UI to render a 'grant' button to do the same on behalf of the user. */
-export interface RoleGrant {
-  /** Optional. Principal/Identity for whom the role need to assigned. */
-  principal?: RoleGrantPrincipalEnum | (string & {}) | undefined;
-  /** Optional. Resource on which the roles needs to be granted for the principal. */
-  resource?: Resource | undefined;
-  /** Optional. List of roles that need to be granted. */
-  roles?: StringList | undefined;
-  /** Optional. Template that UI can use to provide helper text to customers. */
-  helperTextTemplate?: string | undefined;
-}
 /** ConfigVariableTemplate provides metadata about a `ConfigVariable` that is used in a Connection. */
 export interface ConfigVariableTemplate {
-  /** Optional. Authorization code link options. To be populated if `ValueType` is `AUTHORIZATION_CODE` */
-  authorizationCodeLink?: AuthorizationCodeLink | undefined;
-  /** Optional. Indicates if current template is part of advanced settings */
-  isAdvanced?: boolean | undefined;
-  /** Optional. Location Type denotes where this value should be sent in BYOC connections. */
-  locationType?: ConfigVariableTemplateLocationTypeEnum | (string & {}) | undefined;
+  /** Optional. Enum options. To be populated if `ValueType` is `ENUM` */
+  enumOptions?: EnumOptionList | undefined;
+  /** Optional. enum source denotes the source of api to fill the enum options */
+  enumSource?: ConfigVariableTemplateEnumSourceEnum | (string & {}) | undefined;
   /** Output only. State of the config variable. */
   state?: ConfigVariableTemplateStateEnum | (string & {}) | undefined;
-  /** Optional. Description. */
-  description?: string | undefined;
-  /** Optional. Flag represents that this `ConfigVariable` must be provided for a connection. */
-  required?: boolean | undefined;
+  /** Optional. Authorization code link options. To be populated if `ValueType` is `AUTHORIZATION_CODE` */
+  authorizationCodeLink?: AuthorizationCodeLink | undefined;
   /** Optional. MultipleSelectConfig represents the multiple options for a config variable. */
   multipleSelectConfig?: MultipleSelectConfig | undefined;
-  /** Optional. Display name of the parameter. */
-  displayName?: string | undefined;
+  /** Optional. Description. */
+  description?: string | undefined;
+  /** Optional. Role grant configuration for the config variable. */
+  roleGrant?: RoleGrant | undefined;
+  /** Optional. Location Type denotes where this value should be sent in BYOC connections. */
+  locationType?: ConfigVariableTemplateLocationTypeEnum | (string & {}) | undefined;
+  /** Optional. Flag represents that this `ConfigVariable` must be provided for a connection. */
+  required?: boolean | undefined;
   /** Optional. Key of the config variable. */
   key?: string | undefined;
   /** Optional. Condition under which a field would be required. The condition can be represented in the form of a logical expression. */
   requiredCondition?: LogicalExpression | undefined;
-  /** Optional. Enum options. To be populated if `ValueType` is `ENUM` */
-  enumOptions?: EnumOptionList | undefined;
-  /** Optional. Regular expression in RE2 syntax used for validating the `value` of a `ConfigVariable`. */
-  validationRegex?: string | undefined;
-  /** Optional. enum source denotes the source of api to fill the enum options */
-  enumSource?: ConfigVariableTemplateEnumSourceEnum | (string & {}) | undefined;
+  /** Optional. Display name of the parameter. */
+  displayName?: string | undefined;
+  /** Optional. Indicates if current template is part of advanced settings */
+  isAdvanced?: boolean | undefined;
   /** Optional. Type of the parameter: string, int, bool etc. consider custom type for the benefit for the validation. */
   valueType?: ConfigVariableTemplateValueTypeEnum | (string & {}) | undefined;
-  /** Optional. Role grant configuration for the config variable. */
-  roleGrant?: RoleGrant | undefined;
+  /** Optional. Regular expression in RE2 syntax used for validating the `value` of a `ConfigVariable`. */
+  validationRegex?: string | undefined;
 }
 export type ConfigVariableTemplateList = Array<ConfigVariableTemplate>;
-export type CustomConnectorVersionStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DEPRECATED";
 /** Partner metadata details. This will be populated when publishing the custom connector as a partner connector version. On publishing, parntner connector version will be created using the fields in PartnerMetadata. */
 export interface PartnerMetadata {
+  /** Output only. Has dynamic open api spec uri. */
+  hasDynamicSpecUri?: boolean | undefined;
+  /** Output only. Local spec path. Required if has_dynamic_spec_uri is true. */
+  localSpecPath?: string | undefined;
+  /** Optional. Additional comments for the submission. */
+  additionalComments?: string | undefined;
+  /** Required. Partner name. */
+  partner?: string | undefined;
+  /** Output only. Publish request time. */
+  publishRequestTime?: string | undefined;
+  /** Required. Integration example templates for the custom connector. */
+  integrationTemplates?: string | undefined;
+  /** Required. Partner connector display name. */
+  partnerConnectorDisplayName?: string | undefined;
+  /** Optional. Marketplace product name. */
+  marketplaceProduct?: string | undefined;
+  /** Required. Confirmation that connector meets all applicable requirements mentioned in the Partner Connector Publishing requirements list and Partner onboardiong requirements list (https://cloud.google.com/marketplace/docs/partners/get-started#requirements). */
+  confirmPartnerRequirements?: boolean | undefined;
+  /** Required. Details about partner connector use cases. */
+  useCases?: string | undefined;
+  /** Required. Public URL for the demo video. */
+  demoUri?: string | undefined;
+  /** Required. Whether the user has accepted the Google Cloud Platform Terms of Service (https://cloud.google.com/terms/) and the Google Cloud Marketplace Terms of Service (https://cloud.google.com/terms/marketplace/launcher?hl=en). */
+  acceptGcpTos?: boolean | undefined;
+  /** Optional. Marketplace product URL. */
+  marketplaceProductUri?: string | undefined;
   /** Required. Marketplace product ID. */
   marketplaceProductId?: string | undefined;
   /** Required. Target application for which partner connector is built. */
   targetApplication?: string | undefined;
-  /** Required. Whether the user has accepted the Google Cloud Platform Terms of Service (https://cloud.google.com/terms/) and the Google Cloud Marketplace Terms of Service (https://cloud.google.com/terms/marketplace/launcher?hl=en). */
-  acceptGcpTos?: boolean | undefined;
   /** Required. Target customer segment for the partner connector. */
   targetCustomerSegment?: string | undefined;
-  /** Output only. Local spec path. Required if has_dynamic_spec_uri is true. */
-  localSpecPath?: string | undefined;
-  /** Required. Details about partner connector use cases. */
-  useCases?: string | undefined;
-  /** Optional. Marketplace product URL. */
-  marketplaceProductUri?: string | undefined;
-  /** Required. Integration example templates for the custom connector. */
-  integrationTemplates?: string | undefined;
-  /** Required. Partner name. */
-  partner?: string | undefined;
-  /** Optional. Additional comments for the submission. */
-  additionalComments?: string | undefined;
-  /** Output only. Has dynamic open api spec uri. */
-  hasDynamicSpecUri?: boolean | undefined;
-  /** Optional. Marketplace product name. */
-  marketplaceProduct?: string | undefined;
-  /** Required. Public URL for the demo video. */
-  demoUri?: string | undefined;
-  /** Required. Confirmation that connector meets all applicable requirements mentioned in the Partner Connector Publishing requirements list and Partner onboardiong requirements list (https://cloud.google.com/marketplace/docs/partners/get-started#requirements). */
-  confirmPartnerRequirements?: boolean | undefined;
-  /** Output only. Publish request time. */
-  publishRequestTime?: string | undefined;
-  /** Required. Partner connector display name. */
-  partnerConnectorDisplayName?: string | undefined;
   /** Optional. Marketplace product project ID. */
   marketplaceProductProjectId?: string | undefined;
 }
@@ -1242,12 +1242,12 @@ export type PublishStatusPublishStateEnum =
 export interface PublishStatus {
   /** Output only. Custom connector name. Will be set on the partner connector. Format: providers/customconnectors/connectors//versions/ */
   publishedSource?: string | undefined;
-  /** Output only. Partner connector name. Will be set on the custom connector. Format: providers/partner/connectors//versions/ */
-  publishedAs?: string | undefined;
   /** Output only. Publish time. */
   publishTime?: string | undefined;
   /** Output only. Publish state of the custom connector. */
   publishState?: PublishStatusPublishStateEnum | (string & {}) | undefined;
+  /** Output only. Partner connector name. Will be set on the custom connector. Format: providers/partner/connectors//versions/ */
+  publishedAs?: string | undefined;
 }
 export type AuthConfigTemplateAuthTypeEnum =
   | "AUTH_TYPE_UNSPECIFIED"
@@ -1262,89 +1262,89 @@ export type AuthConfigTemplateAuthTypeEnum =
 export interface AuthConfigTemplate {
   /** Config variables to describe an `AuthConfig` for a `Connection`. */
   configVariableTemplates?: ConfigVariableTemplateList | undefined;
-  /** Identifier key for auth config */
-  authKey?: Redacted.Redacted<string> | undefined;
   /** Connector specific description for an authentication template. */
   description?: string | undefined;
-  /** Display name for authentication template. */
-  displayName?: string | undefined;
   /** Whether the auth config is the default one. */
   isDefault?: boolean | undefined;
+  /** Identifier key for auth config */
+  authKey?: Redacted.Redacted<string> | undefined;
   /** The type of authentication configured. */
   authType?: AuthConfigTemplateAuthTypeEnum | (string & {}) | undefined;
+  /** Display name for authentication template. */
+  displayName?: string | undefined;
 }
 export type AuthConfigTemplateList = Array<AuthConfigTemplate>;
 /** CustomConnectorVersion indicates a specific version of a connector. */
 export interface CustomConnectorVersion {
-  /** Optional. Backend variable templates is only used when connector backend is enabled. This is used to specify the variables required by the connector backend service to talk to the actual application backend. This translates to additional variable templates in the connection config. */
-  backendVariableTemplates?: ConfigVariableTemplateList | undefined;
+  /** Optional. Authentication config for accessing connector service (facade). This is used only when enable_backend_destination_config is true. */
+  authConfig?: AuthConfig | undefined;
+  /** Output only. Identifier. Resource name of the Version. Format: projects/{project}/locations/{location}/customConnectors/{custom_connector}/customConnectorVersions/{custom_connector_version} */
+  name?: string | undefined;
   /** Output only. State of the custom connector version. */
   state?: CustomConnectorVersionStateEnum | (string & {}) | undefined;
   /** Output only. Created time. */
   createTime?: string | undefined;
-  /** Optional. Partner metadata details. This should be populated only when publishing the custom connector to partner connector. */
-  partnerMetadata?: PartnerMetadata | undefined;
+  /** Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
+  labels?: StringMap | undefined;
+  /** Optional. Destination config(s) for accessing connector service (facade). This is used only when enable_backend_destination_config is true. */
+  destinationConfigs?: DestinationConfigList | undefined;
   /** Optional. Indicates if an intermediatory connectorservice is used as backend. When this is enabled, the connector destination and connector auth config are required. For SDK based connectors, this is always enabled. */
   enableBackendDestinationConfig?: boolean | undefined;
+  /** Optional. Backend variable templates is only used when connector backend is enabled. This is used to specify the variables required by the connector backend service to talk to the actual application backend. This translates to additional variable templates in the connection config. */
+  backendVariableTemplates?: ConfigVariableTemplateList | undefined;
+  /** Optional. Partner metadata details. This should be populated only when publishing the custom connector to partner connector. */
+  partnerMetadata?: PartnerMetadata | undefined;
   /** Output only. Publish status of a custom connector. */
   publishStatus?: PublishStatus | undefined;
-  /** Output only. Identifier. Resource name of the Version. Format: projects/{project}/locations/{location}/customConnectors/{custom_connector}/customConnectorVersions/{custom_connector_version} */
-  name?: string | undefined;
+  /** Output only. Updated time. */
+  updateTime?: string | undefined;
+  /** Output only. Server URLs parsed from the Open API spec. This is only used for Open API based custom connectors. */
+  specServerUrls?: StringList | undefined;
   /** Optional. Auth override support. */
   authOverrideSupport?: boolean | undefined;
   /** Optional. Indicates if Async Operations/Connector Job is supported. This is only available for SDK based custom connectors. */
   asyncOperationsSupport?: boolean | undefined;
-  /** Optional. Destination config(s) for accessing connector service (facade). This is used only when enable_backend_destination_config is true. */
-  destinationConfigs?: DestinationConfigList | undefined;
-  /** Optional. Auth Config Templates is only used when connector backend is enabled. This is used to specify the auth configs supported by the connector backend service to talk to the actual application backend. */
-  authConfigTemplates?: AuthConfigTemplateList | undefined;
-  /** Optional. Location of the custom connector spec. This is only used for Open API based custom connectors. The location can be either a public url like `https://public-url.com/spec` Or a Google Cloud Storage location like `gs:///`. */
-  specLocation?: string | undefined;
-  /** Output only. Updated time. */
-  updateTime?: string | undefined;
-  /** Optional. Authentication config for accessing connector service (facade). This is used only when enable_backend_destination_config is true. */
-  authConfig?: AuthConfig | undefined;
-  /** Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
-  labels?: StringMap | undefined;
   /** Optional. Service account used by runtime plane to access auth config secrets. */
   serviceAccount?: string | undefined;
-  /** Output only. Server URLs parsed from the Open API spec. This is only used for Open API based custom connectors. */
-  specServerUrls?: StringList | undefined;
+  /** Optional. Location of the custom connector spec. This is only used for Open API based custom connectors. The location can be either a public url like `https://public-url.com/spec` Or a Google Cloud Storage location like `gs:///`. */
+  specLocation?: string | undefined;
+  /** Optional. Auth Config Templates is only used when connector backend is enabled. This is used to specify the auth configs supported by the connector backend service to talk to the actual application backend. */
+  authConfigTemplates?: AuthConfigTemplateList | undefined;
 }
 export interface CreateProjectsLocationsGlobalCustomConnectorsCustomConnectorVersionsRequest extends CustomConnectorVersion {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Identifier to assign to the CreateCustomConnectorVersion. Must be unique within scope of the parent resource. */
-  customConnectorVersionId?: string | undefined;
   /** Required. Parent resource of the CreateCustomConnector, of the form: `projects/{project}/locations/{location}/customConnectors/{custom_connector}` */
   parent: string;
+  /** Required. Identifier to assign to the CreateCustomConnectorVersion. Must be unique within scope of the parent resource. */
+  customConnectorVersionId?: string | undefined;
 }
 /** represents the Connector's Managed Zone resource */
 export interface ManagedZone {
-  /** Required. The name of the Target Project VPC Network */
-  targetVpc?: string | undefined;
-  /** Identifier. Resource name of the Managed Zone. Format: projects/{project}/locations/global/managedZones/{managed_zone} */
-  name?: string | undefined;
-  /** Output only. Updated time. */
-  updateTime?: string | undefined;
-  /** Optional. Description of the resource. */
-  description?: string | undefined;
-  /** Required. The name of the Target Project */
-  targetProject?: string | undefined;
-  /** Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
-  labels?: StringMap | undefined;
   /** Output only. Created time. */
   createTime?: string | undefined;
+  /** Required. The name of the Target Project */
+  targetProject?: string | undefined;
+  /** Required. The name of the Target Project VPC Network */
+  targetVpc?: string | undefined;
+  /** Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
+  labels?: StringMap | undefined;
+  /** Optional. Description of the resource. */
+  description?: string | undefined;
+  /** Output only. Updated time. */
+  updateTime?: string | undefined;
   /** Required. DNS Name of the resource */
   dns?: string | undefined;
+  /** Identifier. Resource name of the Managed Zone. Format: projects/{project}/locations/global/managedZones/{managed_zone} */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsGlobalManagedZonesRequest extends ManagedZone {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Identifier to assign to the ManagedZone. Must be unique within scope of the parent resource. */
-  managedZoneId?: string | undefined;
   /** Required. Parent resource of the ManagedZone, of the form: `projects/*\/locations/global` */
   parent: string;
+  /** Required. Identifier to assign to the ManagedZone. Must be unique within scope of the parent resource. */
+  managedZoneId?: string | undefined;
 }
 export interface DeleteProjectsLocationsConnectionsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1381,10 +1381,10 @@ export interface DeleteProjectsLocationsEndpointAttachmentsRequest {
 export interface DeleteProjectsLocationsGlobalCustomConnectorsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. If set to true, any customConnectorVersion which is a child resource will also be deleted. https://aip.dev/135#cascading-delete */
-  force?: boolean | undefined;
   /** Required. Resource name of the form: `projects/{project}/locations/{location}/customConnectors/{connector}` */
   name: string;
+  /** Optional. If set to true, any customConnectorVersion which is a child resource will also be deleted. https://aip.dev/135#cascading-delete */
+  force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsGlobalManagedZonesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1416,23 +1416,47 @@ export type FetchAuthSchemaProjectsLocationsProvidersConnectorsVersionsViewEnum 
 export interface FetchAuthSchemaProjectsLocationsProvidersConnectorsVersionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Parent resource of the Connector Version, of the form: `projects/*\/locations/*\/providers/*\/connectors/*\/versions/*` */
+  name: string;
   /** Optional. View of the AuthSchema. The default value is BASIC. */
   view?:
     | FetchAuthSchemaProjectsLocationsProvidersConnectorsVersionsViewEnum
     | (string & {})
     | undefined;
-  /** Required. Parent resource of the Connector Version, of the form: `projects/*\/locations/*\/providers/*\/connectors/*\/versions/*` */
-  name: string;
 }
-export type AuthSchemaAuthTypeEnum =
-  | "AUTH_TYPE_UNSPECIFIED"
-  | "USER_PASSWORD"
-  | "OAUTH2_JWT_BEARER"
-  | "OAUTH2_CLIENT_CREDENTIALS"
-  | "SSH_PUBLIC_KEY"
-  | "OAUTH2_AUTH_CODE_FLOW"
-  | "GOOGLE_AUTHENTICATION"
-  | "OAUTH2_AUTH_CODE_FLOW_GOOGLE_MANAGED";
+/** AuthProperty defines a property of an authentication type. */
+export interface AuthProperty {
+  /** Description of the property. */
+  description?: string | undefined;
+  /** Type of the property. */
+  type?: string | undefined;
+}
+export type AuthPropertyMap = { [key: string]: AuthProperty | undefined };
+/** AuthObject defines a JSON schema of an authentication type. */
+export interface AuthObject {
+  /** Type of the object. */
+  type?: string | undefined;
+  /** Auth key of the object. */
+  authKey?: Redacted.Redacted<string> | undefined;
+  /** Whether the object has additional properties. */
+  additionalProperties?: boolean | undefined;
+  /** Description of the object. */
+  description?: string | undefined;
+  /** Properties of the object. */
+  properties?: AuthPropertyMap | undefined;
+  /** Whether the object is the default one. */
+  isDefault?: boolean | undefined;
+  /** Auth type of the object. */
+  authType?: string | undefined;
+}
+export type AuthObjectList = Array<AuthObject>;
+/** JsonAuthSchema defines the JSON schema of all authentication types. */
+export interface JsonAuthSchema {
+  /** List of AuthObjects. */
+  oneOf?: AuthObjectList | undefined;
+  /** JSON schema of the AuthSchemas. */
+  $schema?: string | undefined;
+}
 /** AuthField defines a field in an authentication type. */
 export interface AuthField {
   /** Key of the field. */
@@ -1443,61 +1467,37 @@ export interface AuthField {
   dataType?: string | undefined;
 }
 export type AuthFieldList = Array<AuthField>;
+export type AuthSchemaAuthTypeEnum =
+  | "AUTH_TYPE_UNSPECIFIED"
+  | "USER_PASSWORD"
+  | "OAUTH2_JWT_BEARER"
+  | "OAUTH2_CLIENT_CREDENTIALS"
+  | "SSH_PUBLIC_KEY"
+  | "OAUTH2_AUTH_CODE_FLOW"
+  | "GOOGLE_AUTHENTICATION"
+  | "OAUTH2_AUTH_CODE_FLOW_GOOGLE_MANAGED";
 /** AuthSchema defines the schema of an authentication type. */
 export interface AuthSchema {
-  /** Auth type of the schema. */
-  authType?: AuthSchemaAuthTypeEnum | undefined;
-  /** List of AuthFields. */
-  authFields?: AuthFieldList | undefined;
-  /** Description of the schema. */
-  description?: string | undefined;
-  /** Display name of the schema. */
-  displayName?: string | undefined;
   /** Whether the auth schema is the default one. */
   isDefault?: boolean | undefined;
+  /** Display name of the schema. */
+  displayName?: string | undefined;
+  /** List of AuthFields. */
+  authFields?: AuthFieldList | undefined;
   /** Auth key of the schema. */
   authKey?: Redacted.Redacted<string> | undefined;
+  /** Description of the schema. */
+  description?: string | undefined;
+  /** Auth type of the schema. */
+  authType?: AuthSchemaAuthTypeEnum | undefined;
 }
 export type AuthSchemaList = Array<AuthSchema>;
-/** AuthProperty defines a property of an authentication type. */
-export interface AuthProperty {
-  /** Type of the property. */
-  type?: string | undefined;
-  /** Description of the property. */
-  description?: string | undefined;
-}
-export type AuthPropertyMap = { [key: string]: AuthProperty | undefined };
-/** AuthObject defines a JSON schema of an authentication type. */
-export interface AuthObject {
-  /** Auth type of the object. */
-  authType?: string | undefined;
-  /** Type of the object. */
-  type?: string | undefined;
-  /** Properties of the object. */
-  properties?: AuthPropertyMap | undefined;
-  /** Whether the object is the default one. */
-  isDefault?: boolean | undefined;
-  /** Description of the object. */
-  description?: string | undefined;
-  /** Whether the object has additional properties. */
-  additionalProperties?: boolean | undefined;
-  /** Auth key of the object. */
-  authKey?: Redacted.Redacted<string> | undefined;
-}
-export type AuthObjectList = Array<AuthObject>;
-/** JsonAuthSchema defines the JSON schema of all authentication types. */
-export interface JsonAuthSchema {
-  /** JSON schema of the AuthSchemas. */
-  $schema?: string | undefined;
-  /** List of AuthObjects. */
-  oneOf?: AuthObjectList | undefined;
-}
 /** Response message for Connectors.GetAuthSchema. */
 export interface FetchAuthSchemaResponse {
-  /** List of AuthSchemas. */
-  authSchemas?: AuthSchemaList | undefined;
   /** JSON schema of the AuthSchemas. This is only populated if the view is JSON_SCHEMA. The schema is in draft-07 format. */
   jsonSchema?: JsonAuthSchema | undefined;
+  /** List of AuthSchemas. */
+  authSchemas?: AuthSchemaList | undefined;
 }
 export type ToolNameOperationEnum =
   | "OPERATION_UNSPECIFIED"
@@ -1508,10 +1508,10 @@ export type ToolNameOperationEnum =
   | "DELETE";
 /** Tool name for which the tool spec override is to be generated. */
 export interface ToolName {
-  /** Optional. Operation for which the tool was generated. */
-  operation?: ToolNameOperationEnum | (string & {}) | undefined;
   /** Optional. Entity type name for which the tool was generated. */
   entityType?: string | undefined;
+  /** Optional. Operation for which the tool was generated. */
+  operation?: ToolNameOperationEnum | (string & {}) | undefined;
   /** Required. Tool name that was generated in the list tools call. */
   name?: string | undefined;
 }
@@ -1529,14 +1529,14 @@ export interface FetchToolspecOverrideProjectsLocationsConnectionsRequest extend
 }
 /** Toolspec overrides for a connection only holds the information that is to be displayed in the UI for admins. */
 export interface ToolspecOverride {
-  /** Required. List of tools defined in the tool spec. Marking this field as required as this is the only field that is editable by the user in modify API so we should have at least one tool in the list. */
-  tools?: DocumentMapList | undefined;
   /** Output only. Updated time. */
   updateTime?: string | undefined;
-  /** Required. Represents the base version of the toolspec for which admin has added overrides. */
-  baseVersion?: string | undefined;
+  /** Required. List of tools defined in the tool spec. Marking this field as required as this is the only field that is editable by the user in modify API so we should have at least one tool in the list. */
+  tools?: DocumentMapList | undefined;
   /** Output only. Created time. */
   createTime?: string | undefined;
+  /** Required. Represents the base version of the toolspec for which admin has added overrides. */
+  baseVersion?: string | undefined;
 }
 /** Response message for FetchConnectionToolspecOverride API. */
 export interface FetchConnectionToolspecOverrideResponse {
@@ -1581,28 +1581,28 @@ export type ConnectionSchemaMetadataStateEnum =
   | "UPDATED_FULL_SCHEMA";
 /** ConnectionSchemaMetadata is the singleton resource of each connection. It includes the entity and action names of runtime resources exposed by a connection backend. */
 export interface ConnectionSchemaMetadata {
-  /** Output only. Resource name. Format: projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata */
-  name?: string | undefined;
   /** Output only. Timestamp when the connection runtime schema was updated. */
   updateTime?: string | undefined;
+  /** Output only. List of actions. */
+  actions?: StringList | undefined;
   /** Error message for users. */
   errorMessage?: string | undefined;
   /** Output only. The current state of runtime schema. */
   state?: ConnectionSchemaMetadataStateEnum | undefined;
   /** Output only. List of entity names. */
   entities?: StringList | undefined;
-  /** Output only. List of actions. */
-  actions?: StringList | undefined;
   /** Output only. Timestamp when the connection runtime schema refresh was triggered. */
   refreshTime?: string | undefined;
+  /** Output only. Resource name. Format: projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata */
+  name?: string | undefined;
 }
 export interface GetEntityTypeProjectsLocationsConnectionsConnectionSchemaMetadataRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Resource name format: projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata */
-  name: string;
   /** Required. Id of the entity type. */
   entityId?: string | undefined;
+  /** Required. Resource name format: projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata */
+  name: string;
 }
 export interface GetIamPolicyProjectsLocationsConnectionsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1612,6 +1612,27 @@ export interface GetIamPolicyProjectsLocationsConnectionsRequest {
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
 }
+/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
+export interface Expr {
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+}
+/** Associates `members`, or principals, with a `role`. */
+export interface Binding {
+  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
+  members?: StringList | undefined;
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
+}
+export type BindingList = Array<Binding>;
 export type AuditLogConfigLogTypeEnum =
   | "LOG_TYPE_UNSPECIFIED"
   | "ADMIN_READ"
@@ -1619,51 +1640,30 @@ export type AuditLogConfigLogTypeEnum =
   | "DATA_READ";
 /** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
 export interface AuditLogConfig {
-  /** The log type that this config enables. */
-  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
   /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
   exemptedMembers?: StringList | undefined;
+  /** The log type that this config enables. */
+  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
 }
 export type AuditLogConfigList = Array<AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
 export interface AuditConfig {
-  /** The configuration for logging of each type of permission. */
-  auditLogConfigs?: AuditLogConfigList | undefined;
   /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
   service?: string | undefined;
+  /** The configuration for logging of each type of permission. */
+  auditLogConfigs?: AuditLogConfigList | undefined;
 }
 export type AuditConfigList = Array<AuditConfig>;
-/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
-export interface Expr {
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-}
-/** Associates `members`, or principals, with a `role`. */
-export interface Binding {
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
-  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
-  members?: StringList | undefined;
-}
-export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: BindingList | undefined;
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: BindingList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsProvidersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1681,16 +1681,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
 }
 export type GetProjectsLocationsConnectionsViewEnum =
   | "CONNECTION_VIEW_UNSPECIFIED"
@@ -1729,10 +1729,10 @@ export type GetProjectsLocationsEndpointAttachmentsViewEnum =
 export interface GetProjectsLocationsEndpointAttachmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Specifies which fields of the EndpointAttachment are returned in the response. Defaults to `ENDPOINT_ATTACHMENT_VIEW_BASIC` view. */
-  view?: GetProjectsLocationsEndpointAttachmentsViewEnum | (string & {}) | undefined;
   /** Required. Resource name of the form: `projects/*\/locations/*\/endpointAttachments/*` */
   name: string;
+  /** Optional. Specifies which fields of the EndpointAttachment are returned in the response. Defaults to `ENDPOINT_ATTACHMENT_VIEW_BASIC` view. */
+  view?: GetProjectsLocationsEndpointAttachmentsViewEnum | (string & {}) | undefined;
 }
 export interface GetProjectsLocationsGlobalCustomConnectorsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1773,26 +1773,26 @@ export type ProviderLaunchStageEnum =
   | "PRIVATE_PREVIEW";
 /** Provider indicates the owner who provides the connectors. */
 export interface Provider {
-  /** Output only. Display name. */
-  displayName?: string | undefined;
-  /** Output only. Cloud storage location of icons etc consumed by UI. */
-  webAssetsLocation?: string | undefined;
-  /** Output only. Link to documentation page. */
-  documentationUri?: string | undefined;
-  /** Output only. Description of the resource. */
-  description?: string | undefined;
   /** Output only. Updated time. */
   updateTime?: string | undefined;
-  /** Output only. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
-  labels?: StringMap | undefined;
-  /** Output only. Link to external page. */
-  externalUri?: string | undefined;
   /** Output only. Flag to mark the version indicating the launch stage. */
   launchStage?: ProviderLaunchStageEnum | undefined;
   /** Output only. Resource name of the Provider. Format: projects/{project}/locations/{location}/providers/{provider} Only global location is supported for Provider resource. */
   name?: string | undefined;
+  /** Output only. Cloud storage location of icons etc consumed by UI. */
+  webAssetsLocation?: string | undefined;
   /** Output only. Created time. */
   createTime?: string | undefined;
+  /** Output only. Link to external page. */
+  externalUri?: string | undefined;
+  /** Output only. Description of the resource. */
+  description?: string | undefined;
+  /** Output only. Link to documentation page. */
+  documentationUri?: string | undefined;
+  /** Output only. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
+  labels?: StringMap | undefined;
+  /** Output only. Display name. */
+  displayName?: string | undefined;
 }
 export interface GetProjectsLocationsProvidersConnectorsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1807,6 +1807,17 @@ export type ConnectorLaunchStageEnum =
   | "DEPRECATED"
   | "TEST"
   | "PRIVATE_PREVIEW";
+/** Marketplace connector details. */
+export interface MarketplaceConnectorDetails {
+  /** Marketplace product name. */
+  marketplaceProduct?: string | undefined;
+  /** The name of the partner. */
+  partner?: string | undefined;
+  /** Marketplace product ID. */
+  marketplaceProductId?: string | undefined;
+  /** Marketplace product URL. */
+  marketplaceProductUri?: string | undefined;
+}
 export type EventingDetailsLaunchStageEnum =
   | "LAUNCH_STAGE_UNSPECIFIED"
   | "PREVIEW"
@@ -1821,73 +1832,62 @@ export type EventingDetailsSubscriptionTypeEnum =
 export type EventingDetailsTypeEnum = "TYPE_UNSPECIFIED" | "WEBHOOK" | "JMS";
 /** Eventing Details message. */
 export interface EventingDetails {
-  /** Output only. Eventing Launch Stage. */
-  launchStage?: EventingDetailsLaunchStageEnum | undefined;
-  /** Output only. Name of the Eventing trigger. */
-  name?: string | undefined;
-  /** Output only. Array of search keywords. */
-  searchTags?: StringList | undefined;
-  /** Output only. Description. */
-  description?: string | undefined;
   /** Output only. Cloud storage location of the icon. */
   iconLocation?: string | undefined;
-  /** Output only. Link to public documentation. */
-  documentationLink?: string | undefined;
-  /** The webhook model supported by this connector. */
-  subscriptionType?: EventingDetailsSubscriptionTypeEnum | undefined;
   /** Output only. Custom Event Types. */
   customEventTypes?: boolean | undefined;
+  /** Output only. Array of search keywords. */
+  searchTags?: StringList | undefined;
+  /** Output only. Eventing Launch Stage. */
+  launchStage?: EventingDetailsLaunchStageEnum | undefined;
+  /** The webhook model supported by this connector. */
+  subscriptionType?: EventingDetailsSubscriptionTypeEnum | undefined;
+  /** Output only. Link to public documentation. */
+  documentationLink?: string | undefined;
+  /** Output only. Name of the Eventing trigger. */
+  name?: string | undefined;
   /** Output only. The type of the event listener for a specific connector. */
   type?: EventingDetailsTypeEnum | undefined;
+  /** Output only. Description. */
+  description?: string | undefined;
 }
 export type ConnectorConnectorTypeEnum =
   | "CONNECTOR_TYPE_UNSPECIFIED"
   | "CONNECTOR_TYPE_GOOGLE"
   | "CONNECTOR_TYPE_TECHNICAL"
   | "CONNECTOR_TYPE_THIRD_PARTY";
-/** Marketplace connector details. */
-export interface MarketplaceConnectorDetails {
-  /** Marketplace product URL. */
-  marketplaceProductUri?: string | undefined;
-  /** Marketplace product ID. */
-  marketplaceProductId?: string | undefined;
-  /** Marketplace product name. */
-  marketplaceProduct?: string | undefined;
-  /** The name of the partner. */
-  partner?: string | undefined;
-}
 /** Connectors indicates a specific connector type, e.x. Salesforce, SAP etc. */
 export interface Connector {
-  /** Output only. Resource name of the Connector. Format: projects/{project}/locations/{location}/providers/{provider}/connectors/{connector} Only global location is supported for Connector resource. */
-  name?: string | undefined;
-  /** Output only. Description of the resource. */
-  description?: string | undefined;
-  /** Output only. Updated time. */
-  updateTime?: string | undefined;
   /** Output only. Flag to mark the version indicating the launch stage. */
   launchStage?: ConnectorLaunchStageEnum | undefined;
-  /** Output only. Eventing details. Will be null if eventing is not supported. */
-  eventingDetails?: EventingDetails | undefined;
-  /** Output only. Created time. */
-  createTime?: string | undefined;
-  /** Output only. Category of the connector. */
-  category?: string | undefined;
+  /** Output only. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
+  labels?: StringMap | undefined;
+  /** Output only. Resource name of the Connector. Format: projects/{project}/locations/{location}/providers/{provider}/connectors/{connector} Only global location is supported for Connector resource. */
+  name?: string | undefined;
+  /** Output only. Link to external page. */
+  externalUri?: string | undefined;
+  /** Output only. Marketplace connector details. Will be null if the connector is not marketplace connector. */
+  marketplaceConnectorDetails?: MarketplaceConnectorDetails | undefined;
+  /** Output only. Updated time. */
+  updateTime?: string | undefined;
   /** Output only. Cloud storage location of icons etc consumed by UI. */
   webAssetsLocation?: string | undefined;
   /** Output only. Display name. */
   displayName?: string | undefined;
-  /** Output only. The type of the connector. */
-  connectorType?: ConnectorConnectorTypeEnum | undefined;
+  /** Output only. Eventing details. Will be null if eventing is not supported. */
+  eventingDetails?: EventingDetails | undefined;
   /** Output only. Link to documentation page. */
   documentationUri?: string | undefined;
-  /** Output only. Link to external page. */
-  externalUri?: string | undefined;
+  /** Output only. Description of the resource. */
+  description?: string | undefined;
+  /** Output only. Category of the connector. */
+  category?: string | undefined;
   /** Output only. Tags of the connector. */
   tags?: StringList | undefined;
-  /** Output only. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
-  labels?: StringMap | undefined;
-  /** Output only. Marketplace connector details. Will be null if the connector is not marketplace connector. */
-  marketplaceConnectorDetails?: MarketplaceConnectorDetails | undefined;
+  /** Output only. Created time. */
+  createTime?: string | undefined;
+  /** Output only. The type of the connector. */
+  connectorType?: ConnectorConnectorTypeEnum | undefined;
 }
 export type GetProjectsLocationsProvidersConnectorsVersionsViewEnum =
   | "CONNECTOR_VERSION_VIEW_UNSPECIFIED"
@@ -1901,106 +1901,43 @@ export interface GetProjectsLocationsProvidersConnectorsVersionsRequest {
   /** Required. Resource name of the form: `projects/*\/locations/*\/providers/*\/connectors/*\/versions/*` Only global location is supported for ConnectorVersion resource. */
   name: string;
 }
+/** Standard entity */
+export interface StandardEntity {
+  /** Name of the standard entity. */
+  name?: string | undefined;
+}
+export type StandardEntityList = Array<StandardEntity>;
+export type SslConfigTemplateServerCertTypeItemEnum = "CERT_TYPE_UNSPECIFIED" | "PEM";
+export type SslConfigTemplateServerCertTypeItemEnumList =
+  Array<SslConfigTemplateServerCertTypeItemEnum>;
+export type SslConfigTemplateClientCertTypeItemEnum = "CERT_TYPE_UNSPECIFIED" | "PEM";
+export type SslConfigTemplateClientCertTypeItemEnumList =
+  Array<SslConfigTemplateClientCertTypeItemEnum>;
+export type SslConfigTemplateSslTypeEnum = "SSL_TYPE_UNSPECIFIED" | "TLS" | "MTLS";
+/** Ssl config details of a connector version */
+export interface SslConfigTemplate {
+  /** Boolean for determining if the connector version mandates TLS. */
+  isTlsMandatory?: boolean | undefined;
+  /** Any additional fields that need to be rendered */
+  additionalVariables?: ConfigVariableTemplateList | undefined;
+  /** List of supported Server Cert Types */
+  serverCertType?: SslConfigTemplateServerCertTypeItemEnumList | undefined;
+  /** List of supported Client Cert Types */
+  clientCertType?: SslConfigTemplateClientCertTypeItemEnumList | undefined;
+  /** Controls the ssl type for the given connector version */
+  sslType?: SslConfigTemplateSslTypeEnum | undefined;
+}
 /** Supported runtime features of a connector version. */
 export interface SupportedRuntimeFeatures {
-  /** Specifies if the connector supports entity apis like 'createEntity'. */
-  entityApis?: boolean | undefined;
+  /** Specifies if the connector supports action apis like 'executeAction'. */
+  actionApis?: boolean | undefined;
   /** Specifies if the connector supports async long running operations. */
   asyncOperations?: boolean | undefined;
   /** Specifies if the connector supports 'ExecuteSqlQuery' operation. */
   sqlQuery?: boolean | undefined;
-  /** Specifies if the connector supports action apis like 'executeAction'. */
-  actionApis?: boolean | undefined;
+  /** Specifies if the connector supports entity apis like 'createEntity'. */
+  entityApis?: boolean | undefined;
 }
-/** Standard action */
-export interface StandardAction {
-  /** Name of the standard action. */
-  name?: string | undefined;
-}
-export type StandardActionList = Array<StandardAction>;
-export type SslConfigTemplateSslTypeEnum = "SSL_TYPE_UNSPECIFIED" | "TLS" | "MTLS";
-export type SslConfigTemplateClientCertTypeItemEnum = "CERT_TYPE_UNSPECIFIED" | "PEM";
-export type SslConfigTemplateClientCertTypeItemEnumList =
-  Array<SslConfigTemplateClientCertTypeItemEnum>;
-export type SslConfigTemplateServerCertTypeItemEnum = "CERT_TYPE_UNSPECIFIED" | "PEM";
-export type SslConfigTemplateServerCertTypeItemEnumList =
-  Array<SslConfigTemplateServerCertTypeItemEnum>;
-/** Ssl config details of a connector version */
-export interface SslConfigTemplate {
-  /** Controls the ssl type for the given connector version */
-  sslType?: SslConfigTemplateSslTypeEnum | undefined;
-  /** Boolean for determining if the connector version mandates TLS. */
-  isTlsMandatory?: boolean | undefined;
-  /** List of supported Client Cert Types */
-  clientCertType?: SslConfigTemplateClientCertTypeItemEnumList | undefined;
-  /** List of supported Server Cert Types */
-  serverCertType?: SslConfigTemplateServerCertTypeItemEnumList | undefined;
-  /** Any additional fields that need to be rendered */
-  additionalVariables?: ConfigVariableTemplateList | undefined;
-}
-export type ConnectorInfraConfigDeploymentModelEnum =
-  | "DEPLOYMENT_MODEL_UNSPECIFIED"
-  | "GKE_MST"
-  | "CLOUD_RUN_MST";
-export type NetworkEgressModeOverrideNetworkEgressModeEnum =
-  | "NETWORK_EGRESS_MODE_UNSPECIFIED"
-  | "SERVERLESS_VPC_ACCESS_CONNECTOR"
-  | "DIRECT_VPC_EGRESS";
-/** NetworkEgressModeOverride provides the network egress mode override for a connector. */
-export interface NetworkEgressModeOverride {
-  /** boolean should be set to true to make sure only async operations enabled connections are migrated to direct vpc egress. */
-  isJobsOverrideEnabled?: boolean | undefined;
-  /** boolean should be set to true to make sure only eventing enabled connections are migrated to direct vpc egress. */
-  isEventingOverrideEnabled?: boolean | undefined;
-  /** Determines the VPC Egress mode for the connector. */
-  networkEgressMode?: NetworkEgressModeOverrideNetworkEgressModeEnum | undefined;
-}
-/** This cofiguration provides infra configs like rate limit threshold which need to be configurable for every connector version */
-export interface ConnectorInfraConfig {
-  /** Indicate whether connector versioning is enabled. */
-  connectorVersioningEnabled?: boolean | undefined;
-  /** Indicate whether cloud spanner is required for connector job. */
-  provisionCloudSpanner?: boolean | undefined;
-  /** System resource requests. */
-  resourceRequests?: ResourceRequests | undefined;
-  /** Max Instance Request Conncurrency for Cloud Run service. */
-  maxInstanceRequestConcurrency?: number | undefined;
-  /** Indicate whether connector is deployed on GKE/CloudRun */
-  deploymentModel?: ConnectorInfraConfigDeploymentModelEnum | undefined;
-  /** HPA autoscaling config. */
-  hpaConfig?: HPAConfig | undefined;
-  /** Indicate whether memstore is required for connector job. */
-  provisionMemstore?: boolean | undefined;
-  /** Max QPS supported by the connector version before throttling of requests. */
-  ratelimitThreshold?: string | undefined;
-  /** Indicate whether connector is being migrated to cloud run deployment model. */
-  migrateDeploymentModel?: boolean | undefined;
-  /** Max QPS supported for internal requests originating from Connd. */
-  internalclientRatelimitThreshold?: string | undefined;
-  /** Indicate whether public network ingress should be enabled. */
-  publicNetworkIngressEnabled?: boolean | undefined;
-  /** Indicate whether connection service account is enabled. If false, the common runtime service agent is used. */
-  connectionServiceAccountEnabled?: boolean | undefined;
-  /** The name of shared connector deployment. */
-  sharedDeployment?: string | undefined;
-  /** Indicate whether connector is being migrated to TLS. */
-  migrateTls?: boolean | undefined;
-  /** The window used for ratelimiting runtime requests to connections. */
-  connectionRatelimitWindowSeconds?: string | undefined;
-  /** Network egress mode override to migrate to direct VPC egress. */
-  networkEgressModeOverride?: NetworkEgressModeOverride | undefined;
-  /** Indicates that the Cloud Run CPU should always be allocated. */
-  alwaysAllocateCpu?: boolean | undefined;
-  /** System resource limits. */
-  resourceLimits?: ResourceLimits | undefined;
-}
-export type ConnectorVersionUnsupportedConnectionTypesItemEnum =
-  | "CONNECTION_TYPE_UNSPECIFIED"
-  | "CONNECTION_WITH_EVENTING"
-  | "ONLY_CONNECTION"
-  | "ONLY_EVENTING";
-export type ConnectorVersionUnsupportedConnectionTypesItemEnumList =
-  Array<ConnectorVersionUnsupportedConnectionTypesItemEnum>;
 /** This configuration provides VPCSC config for a connector. */
 export interface VpcscConfig {
   /** The list of allowlisted FQDNs for VPCSC. */
@@ -2008,35 +1945,23 @@ export interface VpcscConfig {
   /** Whether to disable firewall VPCSC flow. */
   disableFirewallVpcscFlow?: boolean | undefined;
 }
-export type RoleGrantList = Array<RoleGrant>;
-/** Config for connection schema refresh */
-export interface SchemaRefreshConfig {
-  /** Whether to use displayName for actions in UI. */
-  useActionDisplayNames?: boolean | undefined;
-  /** Whether to use synchronous schema refresh. */
-  useSynchronousSchemaRefresh?: boolean | undefined;
-}
-export type EgressControlConfigAccessModeEnum =
-  | "ACCESS_MODE_UNSPECIFIED"
-  | "RESTRICTED"
-  | "ALLOW_ALL";
 export type SourceSourceTypeEnum =
   | "SOURCE_TYPE_UNSPECIFIED"
   | "CONFIG_VARIABLE"
   | "AUTH_CONFIG_VARIABLE";
 /** Source to extract the backend from. */
 export interface Source {
-  /** Field identifier. For example config variable name. */
-  fieldId?: string | undefined;
   /** Type of the source. */
   sourceType?: SourceSourceTypeEnum | undefined;
+  /** Field identifier. For example config variable name. */
+  fieldId?: string | undefined;
 }
 /** Extraction Rule. */
 export interface ExtractionRule {
-  /** Source on which the rule is applied. */
-  source?: Source | undefined;
   /** Regex used to extract backend details from source. If empty, whole source value will be used. */
   extractionRegex?: string | undefined;
+  /** Source on which the rule is applied. */
+  source?: Source | undefined;
   /** Format string used to format the extracted backend details. If empty, extracted backend details will be returned as it is. */
   formatString?: string | undefined;
 }
@@ -2051,56 +1976,25 @@ export type EgressControlConfigLaunchEnvironmentEnum =
   | "AUTOPUSH"
   | "STAGING"
   | "PROD";
+export type EgressControlConfigAccessModeEnum =
+  | "ACCESS_MODE_UNSPECIFIED"
+  | "RESTRICTED"
+  | "ALLOW_ALL";
 /** Egress control config for connector runtime. These configurations define the rules to identify which outbound domains/hosts needs to be whitelisted. It may be a static information for a particular connector version or it is derived from the configurations provided by the customer in Connection resource. */
 export interface EgressControlConfig {
-  /** Optional. Used when access_mode is RESTRICTED or ACCESS_MODE_UNSPECIFIED. */
-  allowlistedProjectNumbers?: StringList | undefined;
-  /** Optional. Access mode for egress control. */
-  accessMode?: EgressControlConfigAccessModeEnum | undefined;
-  /** Extractions Rules to extract the backends from customer provided configuration. */
-  extractionRules?: ExtractionRules | undefined;
   /** Additional extraction rules to identity the backends from customer provided configuration in Connection resource. These rules are applied in addition to the ones specified in `oneof_backends`. */
   additionalExtractionRules?: ExtractionRules | undefined;
   /** Launch environment for egress control. */
   launchEnvironment?: EgressControlConfigLaunchEnvironmentEnum | undefined;
+  /** Optional. Used when access_mode is RESTRICTED or ACCESS_MODE_UNSPECIFIED. */
+  allowlistedProjectNumbers?: StringList | undefined;
+  /** Extractions Rules to extract the backends from customer provided configuration. */
+  extractionRules?: ExtractionRules | undefined;
+  /** Optional. Access mode for egress control. */
+  accessMode?: EgressControlConfigAccessModeEnum | undefined;
   /** Static Comma separated backends which are common for all Connection resources. Supported formats for each backend are host:port or just host (host can be ip address or domain name). */
   backends?: string | undefined;
 }
-/** Standard entity */
-export interface StandardEntity {
-  /** Name of the standard entity. */
-  name?: string | undefined;
-}
-export type StandardEntityList = Array<StandardEntity>;
-export type DestinationConfigTemplatePortFieldTypeEnum =
-  | "FIELD_TYPE_UNSPECIFIED"
-  | "REQUIRED"
-  | "OPTIONAL"
-  | "NOT_USED";
-/** DestinationConfigTemplate defines required destinations supported by the Connector. */
-export interface DestinationConfigTemplate {
-  /** Key of the destination. */
-  key?: string | undefined;
-  /** Regex pattern for host. */
-  regexPattern?: string | undefined;
-  /** Whether port number should be provided by customers. */
-  portFieldType?: DestinationConfigTemplatePortFieldTypeEnum | undefined;
-  /** Description. */
-  description?: string | undefined;
-  /** The default port. */
-  defaultPort?: number | undefined;
-  /** Autocomplete suggestions for destination URL field. */
-  autocompleteSuggestions?: StringList | undefined;
-  /** Whether the current destination tempalate is part of Advanced settings */
-  isAdvanced?: boolean | undefined;
-  /** The maximum number of destinations supported for this key. */
-  max?: number | undefined;
-  /** The minimum number of destinations supported for this key. */
-  min?: number | undefined;
-  /** Display name of the parameter. */
-  displayName?: string | undefined;
-}
-export type DestinationConfigTemplateList = Array<DestinationConfigTemplate>;
 export type ConnectorVersionLaunchStageEnum =
   | "LAUNCH_STAGE_UNSPECIFIED"
   | "PREVIEW"
@@ -2108,89 +2002,195 @@ export type ConnectorVersionLaunchStageEnum =
   | "DEPRECATED"
   | "TEST"
   | "PRIVATE_PREVIEW";
+export type RoleGrantList = Array<RoleGrant>;
+export type DestinationConfigTemplatePortFieldTypeEnum =
+  | "FIELD_TYPE_UNSPECIFIED"
+  | "REQUIRED"
+  | "OPTIONAL"
+  | "NOT_USED";
+/** DestinationConfigTemplate defines required destinations supported by the Connector. */
+export interface DestinationConfigTemplate {
+  /** Whether port number should be provided by customers. */
+  portFieldType?: DestinationConfigTemplatePortFieldTypeEnum | undefined;
+  /** Key of the destination. */
+  key?: string | undefined;
+  /** The maximum number of destinations supported for this key. */
+  max?: number | undefined;
+  /** Regex pattern for host. */
+  regexPattern?: string | undefined;
+  /** Autocomplete suggestions for destination URL field. */
+  autocompleteSuggestions?: StringList | undefined;
+  /** Description. */
+  description?: string | undefined;
+  /** The minimum number of destinations supported for this key. */
+  min?: number | undefined;
+  /** Display name of the parameter. */
+  displayName?: string | undefined;
+  /** Whether the current destination tempalate is part of Advanced settings */
+  isAdvanced?: boolean | undefined;
+  /** The default port. */
+  defaultPort?: number | undefined;
+}
+export type DestinationConfigTemplateList = Array<DestinationConfigTemplate>;
+export type ConnectorVersionUnsupportedConnectionTypesItemEnum =
+  | "CONNECTION_TYPE_UNSPECIFIED"
+  | "CONNECTION_WITH_EVENTING"
+  | "ONLY_CONNECTION"
+  | "ONLY_EVENTING";
+export type ConnectorVersionUnsupportedConnectionTypesItemEnumList =
+  Array<ConnectorVersionUnsupportedConnectionTypesItemEnum>;
+export type ConnectorInfraConfigDeploymentModelEnum =
+  | "DEPLOYMENT_MODEL_UNSPECIFIED"
+  | "GKE_MST"
+  | "CLOUD_RUN_MST";
+export type NetworkEgressModeOverrideNetworkEgressModeEnum =
+  | "NETWORK_EGRESS_MODE_UNSPECIFIED"
+  | "SERVERLESS_VPC_ACCESS_CONNECTOR"
+  | "DIRECT_VPC_EGRESS";
+/** NetworkEgressModeOverride provides the network egress mode override for a connector. */
+export interface NetworkEgressModeOverride {
+  /** boolean should be set to true to make sure only eventing enabled connections are migrated to direct vpc egress. */
+  isEventingOverrideEnabled?: boolean | undefined;
+  /** boolean should be set to true to make sure only async operations enabled connections are migrated to direct vpc egress. */
+  isJobsOverrideEnabled?: boolean | undefined;
+  /** Determines the VPC Egress mode for the connector. */
+  networkEgressMode?: NetworkEgressModeOverrideNetworkEgressModeEnum | undefined;
+}
+/** This cofiguration provides infra configs like rate limit threshold which need to be configurable for every connector version */
+export interface ConnectorInfraConfig {
+  /** Indicate whether connector versioning is enabled. */
+  connectorVersioningEnabled?: boolean | undefined;
+  /** HPA autoscaling config. */
+  hpaConfig?: HPAConfig | undefined;
+  /** Indicate whether connector is being migrated to cloud run deployment model. */
+  migrateDeploymentModel?: boolean | undefined;
+  /** Max QPS supported by the connector version before throttling of requests. */
+  ratelimitThreshold?: string | undefined;
+  /** Indicate whether connector is being migrated to TLS. */
+  migrateTls?: boolean | undefined;
+  /** Indicate whether connection service account is enabled. If false, the common runtime service agent is used. */
+  connectionServiceAccountEnabled?: boolean | undefined;
+  /** System resource requests. */
+  resourceRequests?: ResourceRequests | undefined;
+  /** Max QPS supported for internal requests originating from Connd. */
+  internalclientRatelimitThreshold?: string | undefined;
+  /** The name of shared connector deployment. */
+  sharedDeployment?: string | undefined;
+  /** Indicate whether connector is deployed on GKE/CloudRun */
+  deploymentModel?: ConnectorInfraConfigDeploymentModelEnum | undefined;
+  /** Indicate whether public network ingress should be enabled. */
+  publicNetworkIngressEnabled?: boolean | undefined;
+  /** The window used for ratelimiting runtime requests to connections. */
+  connectionRatelimitWindowSeconds?: string | undefined;
+  /** Indicates that the Cloud Run CPU should always be allocated. */
+  alwaysAllocateCpu?: boolean | undefined;
+  /** Indicate whether memstore is required for connector job. */
+  provisionMemstore?: boolean | undefined;
+  /** Network egress mode override to migrate to direct VPC egress. */
+  networkEgressModeOverride?: NetworkEgressModeOverride | undefined;
+  /** Max Instance Request Conncurrency for Cloud Run service. */
+  maxInstanceRequestConcurrency?: number | undefined;
+  /** System resource limits. */
+  resourceLimits?: ResourceLimits | undefined;
+  /** Indicate whether cloud spanner is required for connector job. */
+  provisionCloudSpanner?: boolean | undefined;
+}
+/** Standard action */
+export interface StandardAction {
+  /** Name of the standard action. */
+  name?: string | undefined;
+}
+export type StandardActionList = Array<StandardAction>;
+/** Config for connection schema refresh */
+export interface SchemaRefreshConfig {
+  /** Whether to use displayName for actions in UI. */
+  useActionDisplayNames?: boolean | undefined;
+  /** Whether to use synchronous schema refresh. */
+  useSynchronousSchemaRefresh?: boolean | undefined;
+}
 export type EventingConfigTemplateEventListenerTypeEnum =
   | "EVENT_LISTENER_TYPE_UNSPECIFIED"
   | "WEBHOOK_LISTENER"
   | "JMS_LISTENER";
 /** Eventing Config details of a connector version. next: 14 */
 export interface EventingConfigTemplate {
-  /** Encryption key (can be either Google managed or CMEK). */
-  encryptionKeyTemplate?: ConfigVariableTemplate | undefined;
-  /** SSL Config template for the connector version. */
-  sslConfigTemplate?: SslConfigTemplate | undefined;
-  /** Is Eventing Supported. */
-  isEventingSupported?: boolean | undefined;
-  /** Auto refresh to extend webhook life. */
-  autoRefresh?: boolean | undefined;
-  /** Proxy destination config template. */
-  proxyDestinationConfig?: DestinationConfigTemplate | undefined;
-  /** Additional fields that need to be rendered. */
-  additionalVariables?: ConfigVariableTemplateList | undefined;
-  /** Trigger Config fields that needs to be rendered */
-  triggerConfigVariables?: ConfigVariableTemplateList | undefined;
-  /** Registration host destination config template. */
-  registrationDestinationConfig?: DestinationConfigTemplate | undefined;
-  /** ListenerAuthConfigTemplates represents the auth values for the event listener. */
-  listenerAuthConfigTemplates?: AuthConfigTemplateList | undefined;
   /** The type of the event listener for a specific connector. */
   eventListenerType?: EventingConfigTemplateEventListenerTypeEnum | undefined;
-  /** Enrichment Supported. */
-  enrichmentSupported?: boolean | undefined;
-  /** AuthConfigTemplates represents the auth values for the webhook adapter. */
-  authConfigTemplates?: AuthConfigTemplateList | undefined;
+  /** Trigger Config fields that needs to be rendered */
+  triggerConfigVariables?: ConfigVariableTemplateList | undefined;
+  /** SSL Config template for the connector version. */
+  sslConfigTemplate?: SslConfigTemplate | undefined;
   /** Auto Registration supported. */
   autoRegistrationSupported?: boolean | undefined;
+  /** Registration host destination config template. */
+  registrationDestinationConfig?: DestinationConfigTemplate | undefined;
+  /** Enrichment Supported. */
+  enrichmentSupported?: boolean | undefined;
+  /** Is Eventing Supported. */
+  isEventingSupported?: boolean | undefined;
+  /** Proxy destination config template. */
+  proxyDestinationConfig?: DestinationConfigTemplate | undefined;
+  /** Encryption key (can be either Google managed or CMEK). */
+  encryptionKeyTemplate?: ConfigVariableTemplate | undefined;
+  /** ListenerAuthConfigTemplates represents the auth values for the event listener. */
+  listenerAuthConfigTemplates?: AuthConfigTemplateList | undefined;
+  /** Auto refresh to extend webhook life. */
+  autoRefresh?: boolean | undefined;
+  /** Additional fields that need to be rendered. */
+  additionalVariables?: ConfigVariableTemplateList | undefined;
+  /** AuthConfigTemplates represents the auth values for the webhook adapter. */
+  authConfigTemplates?: AuthConfigTemplateList | undefined;
 }
 /** ConnectorVersion indicates a specific version of a connector. */
 export interface ConnectorVersion {
-  /** Output only. Information about the runtime features supported by the Connector. */
-  supportedRuntimeFeatures?: SupportedRuntimeFeatures | undefined;
-  /** Output only. Display name. */
-  displayName?: string | undefined;
-  /** Output only. List of config variables needed to create a connection. */
-  configVariableTemplates?: ConfigVariableTemplateList | undefined;
-  /** Output only. Supported standard actions. */
-  supportedStandardActions?: StandardActionList | undefined;
-  /** Output only. Is custom entities supported. */
-  isCustomEntitiesSupported?: boolean | undefined;
-  /** Output only. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
-  labels?: StringMap | undefined;
-  /** Output only. Ssl configuration supported by the Connector. */
-  sslConfigTemplate?: SslConfigTemplate | undefined;
-  /** Output only. Infra configs supported by Connector. */
-  connectorInfraConfig?: ConnectorInfraConfig | undefined;
-  /** Output only. List of auth configs supported by the Connector Version. */
-  authConfigTemplates?: AuthConfigTemplateList | undefined;
-  /** Output only. Is custom actions supported. */
-  isCustomActionsSupported?: boolean | undefined;
-  /** Output only. Unsupported connection types. */
-  unsupportedConnectionTypes?: ConnectorVersionUnsupportedConnectionTypesItemEnumList | undefined;
-  /** Output only. Resource name of the Version. Format: projects/{project}/locations/{location}/providers/{provider}/connectors/{connector}/versions/{version} Only global location is supported for Connector resource. */
-  name?: string | undefined;
-  /** Output only. VPCSC config for the connector. */
-  vpcscConfig?: VpcscConfig | undefined;
-  /** Output only. Role grant configuration for this config variable. It will be DEPRECATED soon. */
-  roleGrant?: RoleGrant | undefined;
-  /** Output only. Flag to mark the dynamic auth override. */
-  authOverrideEnabled?: boolean | undefined;
-  /** Output only. Role grant configurations for this connector version. */
-  roleGrants?: RoleGrantList | undefined;
-  /** Connection Schema Refresh Config */
-  schemaRefreshConfig?: SchemaRefreshConfig | undefined;
-  /** Output only. Updated time. */
-  updateTime?: string | undefined;
-  /** Output only. Configuration for Egress Control. */
-  egressControlConfig?: EgressControlConfig | undefined;
-  /** Output only. Supported standard entities. */
-  supportedStandardEntities?: StandardEntityList | undefined;
-  /** Output only. List of destination configs needed to create a connection. */
-  destinationConfigTemplates?: DestinationConfigTemplateList | undefined;
   /** Output only. ReleaseVersion of the connector, for example: "1.0.1-alpha". */
   releaseVersion?: string | undefined;
+  /** Output only. Supported standard entities. */
+  supportedStandardEntities?: StandardEntityList | undefined;
+  /** Output only. Ssl configuration supported by the Connector. */
+  sslConfigTemplate?: SslConfigTemplate | undefined;
+  /** Output only. Flag to mark the dynamic auth override. */
+  authOverrideEnabled?: boolean | undefined;
+  /** Output only. Information about the runtime features supported by the Connector. */
+  supportedRuntimeFeatures?: SupportedRuntimeFeatures | undefined;
+  /** Output only. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
+  labels?: StringMap | undefined;
+  /** Output only. VPCSC config for the connector. */
+  vpcscConfig?: VpcscConfig | undefined;
+  /** Output only. Configuration for Egress Control. */
+  egressControlConfig?: EgressControlConfig | undefined;
+  /** Output only. Updated time. */
+  updateTime?: string | undefined;
+  /** Output only. Display name. */
+  displayName?: string | undefined;
   /** Output only. Flag to mark the version indicating the launch stage. */
   launchStage?: ConnectorVersionLaunchStageEnum | undefined;
+  /** Output only. Role grant configurations for this connector version. */
+  roleGrants?: RoleGrantList | undefined;
+  /** Output only. List of config variables needed to create a connection. */
+  configVariableTemplates?: ConfigVariableTemplateList | undefined;
+  /** Output only. List of destination configs needed to create a connection. */
+  destinationConfigTemplates?: DestinationConfigTemplateList | undefined;
+  /** Output only. Role grant configuration for this config variable. It will be DEPRECATED soon. */
+  roleGrant?: RoleGrant | undefined;
   /** Output only. Created time. */
   createTime?: string | undefined;
+  /** Output only. Unsupported connection types. */
+  unsupportedConnectionTypes?: ConnectorVersionUnsupportedConnectionTypesItemEnumList | undefined;
+  /** Output only. Infra configs supported by Connector. */
+  connectorInfraConfig?: ConnectorInfraConfig | undefined;
+  /** Output only. Is custom actions supported. */
+  isCustomActionsSupported?: boolean | undefined;
+  /** Output only. Supported standard actions. */
+  supportedStandardActions?: StandardActionList | undefined;
+  /** Output only. Resource name of the Version. Format: projects/{project}/locations/{location}/providers/{provider}/connectors/{connector}/versions/{version} Only global location is supported for Connector resource. */
+  name?: string | undefined;
+  /** Output only. List of auth configs supported by the Connector Version. */
+  authConfigTemplates?: AuthConfigTemplateList | undefined;
+  /** Connection Schema Refresh Config */
+  schemaRefreshConfig?: SchemaRefreshConfig | undefined;
+  /** Output only. Is custom entities supported. */
+  isCustomEntitiesSupported?: boolean | undefined;
   /** Output only. Eventing configuration supported by the Connector. */
   eventingConfigTemplate?: EventingConfigTemplate | undefined;
 }
@@ -2202,22 +2202,22 @@ export interface GetProjectsLocationsProvidersConnectorsVersionsEventtypesReques
 }
 /** EventType includes fields. */
 export interface EventType {
-  /** Output only. Resource name of the eventtype. Format: projects/{project}/locations/{location}/providers/{provider}/connectors/{connector}/versions/{version}/eventtypes/{eventtype} Only global location is supported for Connector resource. */
-  name?: string | undefined;
-  /** Output only. Event type id. Example: `ticket.created`. */
-  eventTypeId?: string | undefined;
   /** Output only. Updated time. */
   updateTime?: string | undefined;
+  /** Output only. Schema of the event payload after enriched. Will be null if read before send is not supported. */
+  enrichedEventPayloadSchema?: string | undefined;
+  /** Output only. Runtime entity type name. Will be null if entity type map is not available. Used for read before send feature. */
+  entityType?: string | undefined;
+  /** Output only. Event type id. Example: `ticket.created`. */
+  eventTypeId?: string | undefined;
+  /** Output only. Resource name of the eventtype. Format: projects/{project}/locations/{location}/providers/{provider}/connectors/{connector}/versions/{version}/eventtypes/{eventtype} Only global location is supported for Connector resource. */
+  name?: string | undefined;
+  /** Output only. Id path denotes the path of id in webhook payload. */
+  idPath?: string | undefined;
   /** Output only. Created time. */
   createTime?: string | undefined;
   /** Output only. Schema of webhook event payload. */
   eventPayloadSchema?: string | undefined;
-  /** Output only. Runtime entity type name. Will be null if entity type map is not available. Used for read before send feature. */
-  entityType?: string | undefined;
-  /** Output only. Id path denotes the path of id in webhook payload. */
-  idPath?: string | undefined;
-  /** Output only. Schema of the event payload after enriched. Will be null if read before send is not supported. */
-  enrichedEventPayloadSchema?: string | undefined;
 }
 export interface GetRegionalSettingsProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2252,10 +2252,10 @@ export interface RegionalSettings {
   name?: string | undefined;
   /** Optional. Regional network config. */
   networkConfig?: NetworkConfig | undefined;
-  /** Optional. Regional encryption config to hold CMEK details. */
-  encryptionConfig?: EncryptionConfig | undefined;
   /** Output only. Specifies whether the region is provisioned. */
   provisioned?: boolean | undefined;
+  /** Optional. Regional encryption config to hold CMEK details. */
+  encryptionConfig?: EncryptionConfig | undefined;
 }
 export interface GetRuntimeConfigProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2273,26 +2273,26 @@ export type RuntimeConfigStateEnum =
   | "UPDATING";
 /** RuntimeConfig is the singleton resource of each location. It includes generic resource configs consumed by control plane and runtime plane like: pub/sub topic/subscription resource name, Cloud Storage location storing schema etc. */
 export interface RuntimeConfig {
-  /** Output only. The name of the Service Directory service name. */
-  serviceDirectory?: string | undefined;
-  /** Output only. The endpoint of the connectors runtime ingress. */
-  runtimeEndpoint?: string | undefined;
-  /** Output only. The Cloud Storage bucket that stores connector's schema reports. */
-  schemaGcsBucket?: string | undefined;
-  /** Output only. Pub/Sub topic for control plne to send message. communication. E.g. projects/{project-id}/topics/{topic-id} */
-  controlPlaneTopic?: string | undefined;
   /** Output only. The state of the location. */
   state?: RuntimeConfigStateEnum | undefined;
-  /** Output only. Name of the runtimeConfig resource. Format: projects/{project}/locations/{location}/runtimeConfig */
-  name?: string | undefined;
-  /** Output only. Pub/Sub subscription for connd to receive message. E.g. projects/{project-id}/subscriptions/{topic-id} */
-  conndSubscription?: string | undefined;
   /** Output only. location_id of the runtime location. E.g. "us-west1". */
   locationId?: string | undefined;
-  /** Output only. Pub/Sub topic for connd to send message. E.g. projects/{project-id}/topics/{topic-id} */
-  conndTopic?: string | undefined;
+  /** Output only. Pub/Sub subscription for connd to receive message. E.g. projects/{project-id}/subscriptions/{topic-id} */
+  conndSubscription?: string | undefined;
+  /** Output only. Name of the runtimeConfig resource. Format: projects/{project}/locations/{location}/runtimeConfig */
+  name?: string | undefined;
+  /** Output only. The endpoint of the connectors runtime ingress. */
+  runtimeEndpoint?: string | undefined;
+  /** Output only. The name of the Service Directory service name. */
+  serviceDirectory?: string | undefined;
+  /** Output only. Pub/Sub topic for control plne to send message. communication. E.g. projects/{project-id}/topics/{topic-id} */
+  controlPlaneTopic?: string | undefined;
   /** Output only. Pub/Sub subscription for control plane to receive message. E.g. projects/{project-id}/subscriptions/{topic-id} */
   controlPlaneSubscription?: string | undefined;
+  /** Output only. The Cloud Storage bucket that stores connector's schema reports. */
+  schemaGcsBucket?: string | undefined;
+  /** Output only. Pub/Sub topic for connd to send message. E.g. projects/{project-id}/topics/{topic-id} */
+  conndTopic?: string | undefined;
 }
 export interface GetSettingsProjectsLocationsGlobalRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2304,10 +2304,10 @@ export interface GetSettingsProjectsLocationsGlobalRequest {
 export interface Settings {
   /** Output only. Resource name of the Connection. Format: projects/{project}/locations/global/settings} */
   name?: string | undefined;
-  /** Output only. Tenant project id of the consumer project. */
-  tenantProjectId?: string | undefined;
   /** Output only. Flag indicates if user is in PayG model */
   payg?: boolean | undefined;
+  /** Output only. Tenant project id of the consumer project. */
+  tenantProjectId?: string | undefined;
   /** Optional. Flag indicates whether vpc-sc is enabled. */
   vpcsc?: boolean | undefined;
 }
@@ -2317,19 +2317,19 @@ export type ListActionsProjectsLocationsConnectionsConnectionSchemaMetadataViewE
 export interface ListActionsProjectsLocationsConnectionsConnectionSchemaMetadataRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Resource name format. projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata */
+  name: string;
+  /** Required. Filter Wildcards are not supported in the filter currently. */
+  filter?: string | undefined;
+  /** Page token. */
+  pageToken?: string | undefined;
   /** Specifies which fields are returned in response. Defaults to BASIC view. */
   view?:
     | ListActionsProjectsLocationsConnectionsConnectionSchemaMetadataViewEnum
     | (string & {})
     | undefined;
-  /** Page token. */
-  pageToken?: string | undefined;
-  /** Required. Filter Wildcards are not supported in the filter currently. */
-  filter?: string | undefined;
   /** Page size. If unspecified, at most 50 actions will be returned. */
   pageSize?: number | undefined;
-  /** Required. Resource name format. projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata */
-  name: string;
 }
 export type JsonSchemaMap = { [key: string]: JsonSchema | undefined };
 export type JsonSchemaList = Array<JsonSchema>;
@@ -2382,104 +2382,104 @@ export type JsonSchemaJdbcTypeEnum =
   | "DATA_TYPE_TIMESTAMP_WITH_TIMEZONE";
 /** JsonSchema representation of schema metadata */
 export interface JsonSchema {
-  /** Whether the value is write-only. */
-  writeOnly?: boolean | undefined;
-  /** Pattern properties for the schema. */
-  patternProperties?: JsonSchemaMap | undefined;
-  /** Schema that must be valid if the "if" schema is invalid. */
-  else?: JsonSchema | undefined;
-  /** Schema that must be valid against all of the sub-schemas. */
-  allOf?: JsonSchemaList | undefined;
-  /** A title of the schema. */
-  title?: string | undefined;
-  /** Regex pattern of the string field. This is a string value that describes the regular expression that the string value should match. */
-  pattern?: string | undefined;
-  /** Schema that must not be valid. */
-  not?: JsonSchema | undefined;
-  /** Schema that applies to array values, applicable only if this is of type `array`. */
-  items?: JsonSchema | undefined;
-  /** Number must be a multiple of this value. */
-  multipleOf?: number | undefined;
   /** Maximum value of the number field. */
   maximum?: unknown | undefined;
-  /** A description of this schema. */
-  description?: string | undefined;
   /** JSON Schema Validation: A Vocabulary for Structural Validation of JSON */
   type?: StringList | undefined;
-  /** Definitions for the schema. */
-  $defs?: JsonSchemaMap | undefined;
-  /** Maximum number of items in the array field. */
-  maxItems?: number | undefined;
-  /** Schema that must be valid against at least one of the sub-schemas. */
-  anyOf?: JsonSchemaList | undefined;
-  /** Minimum length of the string field. */
-  minLength?: number | undefined;
-  /** Schema for additional items. */
-  additionalItems?: JsonSchema | undefined;
-  /** Schema that applies to at least one item in an array. */
-  contains?: JsonSchema | undefined;
-  /** Minimum number of items in the array field. */
-  minItems?: number | undefined;
-  /** Maximum length of the string field. */
-  maxLength?: number | undefined;
-  /** Dependencies for the schema. */
-  dependencies?: DocumentMap | undefined;
-  /** Schema that must be valid against at least one of the sub-schemas. */
-  oneOf?: JsonSchemaList | undefined;
-  /** Minimum value of the number field. */
-  minimum?: unknown | undefined;
-  /** Possible values for an enumeration. This works in conjunction with `type` to represent types with a fixed set of legal values */
-  enum?: DocumentList | undefined;
-  /** Schema that must be valid if the "if" schema is valid. */
-  if?: JsonSchema | undefined;
-  /** Schema for property names. */
-  propertyNames?: JsonSchema | undefined;
-  /** Minimum number of properties. */
-  minProperties?: number | undefined;
-  /** Additional details apart from standard json schema fields, this gives flexibility to store metadata about the schema */
-  additionalDetails?: DocumentMap | undefined;
-  /** Definitions for the schema. */
-  definitions?: JsonSchemaMap | undefined;
-  /** Whether the minimum number value is exclusive. */
-  exclusiveMinimum?: unknown | undefined;
-  /** Whether the maximum number value is exclusive. */
-  exclusiveMaximum?: unknown | undefined;
-  /** A comment on the schema. */
-  $comment?: string | undefined;
-  /** Const value that the data must match. */
-  const?: unknown | undefined;
-  /** A reference to another schema. */
-  $ref?: string | undefined;
-  /** The default value of the field or object described by this schema. */
-  default?: unknown | undefined;
-  /** Maximum number of properties. */
-  maxProperties?: number | undefined;
-  /** Schema for additional properties. */
-  additionalProperties?: JsonSchema | undefined;
-  /** Whether this property is required. */
-  required?: StringList | undefined;
-  /** The URI defining the core schema meta-schema. */
-  $id?: string | undefined;
-  /** Whether the value is read-only. */
-  readOnly?: boolean | undefined;
-  /** Schema that must be valid if the "if" schema is valid. */
-  then?: JsonSchema | undefined;
-  /** JDBC datatype of the field. */
-  jdbcType?: JsonSchemaJdbcTypeEnum | undefined;
-  /** Examples of the value. */
-  examples?: DocumentList | undefined;
-  /** Media type of the content. */
-  contentMediaType?: string | undefined;
-  /** The URI defining the schema. */
-  $schema?: string | undefined;
-  /** The child schemas, applicable only if this is of type `object`. The key is the name of the property and the value is the json schema that describes that property */
-  properties?: JsonSchemaMap | undefined;
-  /** Encoding of the content. */
-  contentEncoding?: string | undefined;
   /** Format of the value as per https://json-schema.org/understanding-json-schema/reference/string.html#format */
   format?: string | undefined;
+  /** Const value that the data must match. */
+  const?: unknown | undefined;
+  /** The default value of the field or object described by this schema. */
+  default?: unknown | undefined;
+  /** Dependencies for the schema. */
+  dependencies?: DocumentMap | undefined;
+  /** Whether the maximum number value is exclusive. */
+  exclusiveMaximum?: unknown | undefined;
+  /** The child schemas, applicable only if this is of type `object`. The key is the name of the property and the value is the json schema that describes that property */
+  properties?: JsonSchemaMap | undefined;
+  /** Schema for additional items. */
+  additionalItems?: JsonSchema | undefined;
+  /** A reference to another schema. */
+  $ref?: string | undefined;
+  /** Minimum number of items in the array field. */
+  minItems?: number | undefined;
+  /** A title of the schema. */
+  title?: string | undefined;
+  /** Schema that must be valid if the "if" schema is invalid. */
+  else?: JsonSchema | undefined;
+  /** Whether this property is required. */
+  required?: StringList | undefined;
+  /** Minimum value of the number field. */
+  minimum?: unknown | undefined;
+  /** Schema that must not be valid. */
+  not?: JsonSchema | undefined;
+  /** A comment on the schema. */
+  $comment?: string | undefined;
+  /** Pattern properties for the schema. */
+  patternProperties?: JsonSchemaMap | undefined;
+  /** Maximum length of the string field. */
+  maxLength?: number | undefined;
+  /** Schema that applies to at least one item in an array. */
+  contains?: JsonSchema | undefined;
+  /** Schema that must be valid if the "if" schema is valid. */
+  then?: JsonSchema | undefined;
+  /** Media type of the content. */
+  contentMediaType?: string | undefined;
   /** Whether the items in the array field are unique. */
   uniqueItems?: boolean | undefined;
+  /** Encoding of the content. */
+  contentEncoding?: string | undefined;
+  /** Whether the value is write-only. */
+  writeOnly?: boolean | undefined;
+  /** Schema that applies to array values, applicable only if this is of type `array`. */
+  items?: JsonSchema | undefined;
+  /** Schema that must be valid against all of the sub-schemas. */
+  allOf?: JsonSchemaList | undefined;
+  /** Schema that must be valid against at least one of the sub-schemas. */
+  anyOf?: JsonSchemaList | undefined;
+  /** Whether the minimum number value is exclusive. */
+  exclusiveMinimum?: unknown | undefined;
+  /** Minimum length of the string field. */
+  minLength?: number | undefined;
+  /** Number must be a multiple of this value. */
+  multipleOf?: number | undefined;
+  /** The URI defining the core schema meta-schema. */
+  $id?: string | undefined;
+  /** Definitions for the schema. */
+  $defs?: JsonSchemaMap | undefined;
+  /** Maximum number of properties. */
+  maxProperties?: number | undefined;
+  /** Whether the value is read-only. */
+  readOnly?: boolean | undefined;
+  /** Schema that must be valid against at least one of the sub-schemas. */
+  oneOf?: JsonSchemaList | undefined;
+  /** Schema for additional properties. */
+  additionalProperties?: JsonSchema | undefined;
+  /** Maximum number of items in the array field. */
+  maxItems?: number | undefined;
+  /** The URI defining the schema. */
+  $schema?: string | undefined;
+  /** Examples of the value. */
+  examples?: DocumentList | undefined;
+  /** Minimum number of properties. */
+  minProperties?: number | undefined;
+  /** Definitions for the schema. */
+  definitions?: JsonSchemaMap | undefined;
+  /** Possible values for an enumeration. This works in conjunction with `type` to represent types with a fixed set of legal values */
+  enum?: DocumentList | undefined;
+  /** Schema for property names. */
+  propertyNames?: JsonSchema | undefined;
+  /** Additional details apart from standard json schema fields, this gives flexibility to store metadata about the schema */
+  additionalDetails?: DocumentMap | undefined;
+  /** A description of this schema. */
+  description?: string | undefined;
+  /** Schema that must be valid if the "if" schema is valid. */
+  if?: JsonSchema | undefined;
+  /** JDBC datatype of the field. */
+  jdbcType?: JsonSchemaJdbcTypeEnum | undefined;
+  /** Regex pattern of the string field. This is a string value that describes the regular expression that the string value should match. */
+  pattern?: string | undefined;
 }
 export type ResultMetadataDataTypeEnum =
   | "DATA_TYPE_UNSPECIFIED"
@@ -2531,12 +2531,12 @@ export type ResultMetadataDataTypeEnum =
 export interface ResultMetadata {
   /** JsonSchema representation of this action's result */
   jsonSchema?: JsonSchema | undefined;
+  /** Name of the result field. */
+  field?: string | undefined;
   /** The data type of the field. */
   dataType?: ResultMetadataDataTypeEnum | undefined;
   /** Specifies whether a null value is allowed. */
   nullable?: boolean | undefined;
-  /** Name of the result field. */
-  field?: string | undefined;
   /** A brief description of the field. */
   description?: string | undefined;
   /** The following field specifies the default value of the Parameter provided by the external system if a value is not provided. */
@@ -2591,28 +2591,24 @@ export type InputParameterDataTypeEnum =
   | "DATA_TYPE_TIMESTAMP_WITH_TIMEZONE";
 /** Metadata of an input parameter. */
 export interface InputParameter {
-  /** A brief description of the Parameter. */
-  description?: string | undefined;
-  /** JsonSchema representation of this action's parameter */
-  jsonSchema?: JsonSchema | undefined;
-  /** Specifies whether a null value is allowed. */
-  nullable?: boolean | undefined;
-  /** Name of the Parameter. */
-  parameter?: string | undefined;
-  /** The following field specifies the default value of the Parameter provided by the external system if a value is not provided. */
-  defaultValue?: unknown | undefined;
   /** The data type of the Parameter. */
   dataType?: InputParameterDataTypeEnum | undefined;
+  /** Specifies whether a null value is allowed. */
+  nullable?: boolean | undefined;
+  /** A brief description of the Parameter. */
+  description?: string | undefined;
+  /** The following field specifies the default value of the Parameter provided by the external system if a value is not provided. */
+  defaultValue?: unknown | undefined;
+  /** JsonSchema representation of this action's parameter */
+  jsonSchema?: JsonSchema | undefined;
+  /** Name of the Parameter. */
+  parameter?: string | undefined;
 }
 export type InputParameterList = Array<InputParameter>;
 /** Schema of a runtime action. */
 export interface RuntimeActionSchema {
   /** Output only. Display Name of action to be shown on client side */
   displayName?: string | undefined;
-  /** Output only. Name of the action. */
-  action?: string | undefined;
-  /** Output only. Input schema as string. */
-  inputSchemaAsString?: string | undefined;
   /** Output only. JsonSchema representation of this action's input metadata */
   inputJsonSchema?: JsonSchema | undefined;
   /** Output only. Brief Description of action */
@@ -2621,10 +2617,14 @@ export interface RuntimeActionSchema {
   resultMetadata?: ResultMetadataList | undefined;
   /** Output only. JsonSchema representation of this action's result metadata */
   resultJsonSchema?: JsonSchema | undefined;
-  /** Output only. List of input parameter metadata for the action. */
-  inputParameters?: InputParameterList | undefined;
+  /** Output only. Input schema as string. */
+  inputSchemaAsString?: string | undefined;
   /** Output only. Result schema as string. */
   resultSchemaAsString?: string | undefined;
+  /** Output only. Name of the action. */
+  action?: string | undefined;
+  /** Output only. List of input parameter metadata for the action. */
+  inputParameters?: InputParameterList | undefined;
 }
 export type RuntimeActionSchemaList = Array<RuntimeActionSchema>;
 /** Response message for ListActions API */
@@ -2653,6 +2653,8 @@ export type ListEntityTypesProjectsLocationsConnectionsConnectionSchemaMetadataV
 export interface ListEntityTypesProjectsLocationsConnectionsConnectionSchemaMetadataRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Page token. */
+  pageToken?: string | undefined;
   /** Required. Filter Wildcards are not supported in the filter currently. */
   filter?: string | undefined;
   /** Specifies which fields are returned in response. Defaults to BASIC view. */
@@ -2660,12 +2662,10 @@ export interface ListEntityTypesProjectsLocationsConnectionsConnectionSchemaMeta
     | ListEntityTypesProjectsLocationsConnectionsConnectionSchemaMetadataViewEnum
     | (string & {})
     | undefined;
-  /** Required. Resource name format: projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata */
-  name: string;
-  /** Page token. */
-  pageToken?: string | undefined;
   /** Page size. If unspecified, at most 50 entity types will be returned. */
   pageSize?: number | undefined;
+  /** Required. Resource name format: projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata */
+  name: string;
 }
 export type RuntimeEntitySchemaOperationsItemEnum =
   | "OPERATION_UNSPECIFIED"
@@ -2724,58 +2724,58 @@ export type FieldDataTypeEnum =
   | "DATA_TYPE_TIMESTAMP_WITH_TIMEZONE";
 /** Metadata of an entity field. */
 export interface Field {
-  /** The following map contains fields that are not explicitly mentioned above,this give connectors the flexibility to add new metadata fields. */
-  additionalDetails?: DocumentMap | undefined;
-  /** Specifies whether a null value is allowed. */
-  nullable?: boolean | undefined;
-  /** A brief description of the Field. */
-  description?: string | undefined;
+  /** The following boolean field specifies if the current Field acts as a primary key or id if the parent is of type entity. */
+  key?: boolean | undefined;
   /** Specifies if the Field is readonly. */
   readonly?: boolean | undefined;
-  /** The data type of the Field. */
-  dataType?: FieldDataTypeEnum | undefined;
   /** JsonSchema representation of this entity's schema */
   jsonSchema?: JsonSchema | undefined;
   /** Name of the Field. */
   field?: string | undefined;
+  /** The following map contains fields that are not explicitly mentioned above,this give connectors the flexibility to add new metadata fields. */
+  additionalDetails?: DocumentMap | undefined;
+  /** A brief description of the Field. */
+  description?: string | undefined;
+  /** The data type of the Field. */
+  dataType?: FieldDataTypeEnum | undefined;
+  /** Specifies whether a null value is allowed. */
+  nullable?: boolean | undefined;
   /** The following field specifies the default value of the Field provided by the external system if a value is not provided. */
   defaultValue?: unknown | undefined;
-  /** The following boolean field specifies if the current Field acts as a primary key or id if the parent is of type entity. */
-  key?: boolean | undefined;
 }
 export type FieldList = Array<Field>;
 /** Schema of a runtime entity. */
 export interface RuntimeEntitySchema {
-  /** Output only. Name of the entity. */
-  entity?: string | undefined;
-  /** Output only. JsonSchema representation of this entity's metadata */
-  jsonSchema?: JsonSchema | undefined;
   /** List of operations supported by this entity */
   operations?: RuntimeEntitySchemaOperationsItemEnumList | undefined;
   /** Output only. List of fields in the entity. */
   fields?: FieldList | undefined;
+  /** Output only. JsonSchema representation of this entity's metadata */
+  jsonSchema?: JsonSchema | undefined;
+  /** Output only. Name of the entity. */
+  entity?: string | undefined;
 }
 export type RuntimeEntitySchemaList = Array<RuntimeEntitySchema>;
 /** Response message for ListEntityTypes API */
 export interface ListEntityTypesResponse {
-  /** token for next page */
-  nextPageToken?: string | undefined;
   /** list of entity types */
   entityTypes?: RuntimeEntitySchemaList | undefined;
+  /** token for next page */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -2796,10 +2796,10 @@ export interface ListProjectsLocationsConnectionsRequest {
   pageToken?: string | undefined;
   /** Specifies which fields of the Connection are returned in the response. Defaults to `BASIC` view. */
   view?: ListProjectsLocationsConnectionsViewEnum | (string & {}) | undefined;
-  /** Required. Parent resource of the Connection, of the form: `projects/*\/locations/*` */
-  parent: string;
   /** Filter. */
   filter?: string | undefined;
+  /** Required. Parent resource of the Connection, of the form: `projects/*\/locations/*` */
+  parent: string;
   /** Order by parameters. */
   orderBy?: string | undefined;
   /** Page size. */
@@ -2810,91 +2810,91 @@ export type ConnectionList = Array<Connection>;
 export interface ListConnectionsResponse {
   /** Connections. */
   connections?: ConnectionList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** Next page token. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsConnectionsEndUserAuthenticationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Page token. */
-  pageToken?: string | undefined;
-  /** Filter. */
-  filter?: string | undefined;
   /** Page size. */
   pageSize?: number | undefined;
-  /** Required. Parent resource of the EndUserAuthentication, of the form: `projects/*\/locations/*\/connections/*` */
-  parent: string;
+  /** Page token. */
+  pageToken?: string | undefined;
   /** Order by parameters. */
   orderBy?: string | undefined;
+  /** Required. Parent resource of the EndUserAuthentication, of the form: `projects/*\/locations/*\/connections/*` */
+  parent: string;
+  /** Filter. */
+  filter?: string | undefined;
 }
 export type EndUserAuthenticationList = Array<EndUserAuthentication>;
 /** Response message for ConnectorsService.ListEndUserAuthentications */
 export interface ListEndUserAuthenticationsResponse {
+  /** Subscriptions. */
+  endUserAuthentications?: EndUserAuthenticationList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** Next page token. */
   nextPageToken?: string | undefined;
-  /** Subscriptions. */
-  endUserAuthentications?: EndUserAuthenticationList | undefined;
 }
 export interface ListProjectsLocationsConnectionsEventSubscriptionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Page size. */
+  pageSize?: number | undefined;
   /** Required. Parent resource of the EventSubscription, of the form: `projects/*\/locations/*\/connections/*` */
   parent: string;
+  /** Filter. */
+  filter?: string | undefined;
   /** Page token. */
   pageToken?: string | undefined;
   /** Order by parameters. */
   orderBy?: string | undefined;
-  /** Filter. */
-  filter?: string | undefined;
-  /** Page size. */
-  pageSize?: number | undefined;
 }
 export type EventSubscriptionList = Array<EventSubscription>;
 /** Response message for ConnectorsService.ListEventSubscriptions */
 export interface ListEventSubscriptionsResponse {
-  /** Subscriptions. */
-  eventSubscriptions?: EventSubscriptionList | undefined;
   /** Next page token. */
   nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** Subscriptions. */
+  eventSubscriptions?: EventSubscriptionList | undefined;
 }
 export interface ListProjectsLocationsConnectionsRuntimeActionSchemasRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Page token. */
+  pageToken?: string | undefined;
+  /** Required. Filter Format: action="{actionId}" Only action field is supported with literal equality operator. Accepted filter example: action="CancelOrder" Wildcards are not supported in the filter currently. */
+  filter?: string | undefined;
+  /** Required. Parent resource of RuntimeActionSchema Format: projects/{project}/locations/{location}/connections/{connection} */
+  parent: string;
   /** Page size. */
   pageSize?: number | undefined;
   /** Optional. Flag to indicate if schema should be returned as string or not */
   schemaAsString?: boolean | undefined;
-  /** Required. Parent resource of RuntimeActionSchema Format: projects/{project}/locations/{location}/connections/{connection} */
-  parent: string;
-  /** Required. Filter Format: action="{actionId}" Only action field is supported with literal equality operator. Accepted filter example: action="CancelOrder" Wildcards are not supported in the filter currently. */
-  filter?: string | undefined;
-  /** Page token. */
-  pageToken?: string | undefined;
 }
 /** Response message for ConnectorsService.ListRuntimeActionSchemas. */
 export interface ListRuntimeActionSchemasResponse {
-  /** Runtime action schemas. */
-  runtimeActionSchemas?: RuntimeActionSchemaList | undefined;
   /** Next page token. */
   nextPageToken?: string | undefined;
+  /** Runtime action schemas. */
+  runtimeActionSchemas?: RuntimeActionSchemaList | undefined;
 }
 export interface ListProjectsLocationsConnectionsRuntimeEntitySchemasRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Filter Format: entity="{entityId}" Only entity field is supported with literal equality operator. Accepted filter example: entity="Order" Wildcards are not supported in the filter currently. */
-  filter?: string | undefined;
   /** Page size. */
   pageSize?: number | undefined;
-  /** Page token. */
-  pageToken?: string | undefined;
   /** Required. Parent resource of RuntimeEntitySchema Format: projects/{project}/locations/{location}/connections/{connection} */
   parent: string;
+  /** Page token. */
+  pageToken?: string | undefined;
+  /** Required. Filter Format: entity="{entityId}" Only entity field is supported with literal equality operator. Accepted filter example: entity="Order" Wildcards are not supported in the filter currently. */
+  filter?: string | undefined;
 }
 /** Response message for ConnectorsService.ListRuntimeEntitySchemas. */
 export interface ListRuntimeEntitySchemasResponse {
@@ -2910,38 +2910,38 @@ export type ListProjectsLocationsEndpointAttachmentsViewEnum =
 export interface ListProjectsLocationsEndpointAttachmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Page size. */
-  pageSize?: number | undefined;
-  /** Page token. */
-  pageToken?: string | undefined;
-  /** Optional. Specifies which fields of the EndpointAttachment are returned in the response. Defaults to `ENDPOINT_ATTACHMENT_VIEW_BASIC` view. */
-  view?: ListProjectsLocationsEndpointAttachmentsViewEnum | (string & {}) | undefined;
+  /** Required. Parent resource od the EndpointAttachment, of the form: `projects/*\/locations/*` */
+  parent: string;
   /** Order by parameters. */
   orderBy?: string | undefined;
   /** Filter. */
   filter?: string | undefined;
-  /** Required. Parent resource od the EndpointAttachment, of the form: `projects/*\/locations/*` */
-  parent: string;
+  /** Page size. */
+  pageSize?: number | undefined;
+  /** Optional. Specifies which fields of the EndpointAttachment are returned in the response. Defaults to `ENDPOINT_ATTACHMENT_VIEW_BASIC` view. */
+  view?: ListProjectsLocationsEndpointAttachmentsViewEnum | (string & {}) | undefined;
+  /** Page token. */
+  pageToken?: string | undefined;
 }
 export type EndpointAttachmentList = Array<EndpointAttachment>;
 /** Response message for ConnectorsService.ListEndpointAttachments */
 export interface ListEndpointAttachmentsResponse {
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** EndpointAttachments. */
   endpointAttachments?: EndpointAttachmentList | undefined;
   /** Next page token. */
   nextPageToken?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsGlobalCustomConnectorsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Page token. */
+  pageToken?: string | undefined;
   /** Required. Parent resource of the custom connectors, of the form: `projects/*\/locations/*` Only global location is supported for CustomConnector resource. */
   parent: string;
   /** Page size. */
   pageSize?: number | undefined;
-  /** Page token. */
-  pageToken?: string | undefined;
   /** Filter string. */
   filter?: string | undefined;
 }
@@ -2958,36 +2958,36 @@ export interface ListCustomConnectorsResponse {
 export interface ListProjectsLocationsGlobalCustomConnectorsCustomConnectorVersionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Parent resource of the connectors, of the form: `projects/*\/locations/{location}/customConnectors/*\/customConnectorVersions/*` */
-  parent: string;
   /** Page token. */
   pageToken?: string | undefined;
+  /** Required. Parent resource of the connectors, of the form: `projects/*\/locations/{location}/customConnectors/*\/customConnectorVersions/*` */
+  parent: string;
   /** Page size. */
   pageSize?: number | undefined;
 }
 export type CustomConnectorVersionList = Array<CustomConnectorVersion>;
 /** Response message for Connectors.ListCustomConnectorVersions. */
 export interface ListCustomConnectorVersionsResponse {
-  /** A list of connector versions. */
-  customConnectorVersions?: CustomConnectorVersionList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A list of connector versions. */
+  customConnectorVersions?: CustomConnectorVersionList | undefined;
   /** Next page token. */
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsGlobalManagedZonesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Page token. */
-  pageToken?: string | undefined;
-  /** Order by parameters. */
-  orderBy?: string | undefined;
-  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. */
-  returnPartialSuccess?: boolean | undefined;
   /** Page size. */
   pageSize?: number | undefined;
+  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. */
+  returnPartialSuccess?: boolean | undefined;
+  /** Page token. */
+  pageToken?: string | undefined;
   /** Filter. */
   filter?: string | undefined;
+  /** Order by parameters. */
+  orderBy?: string | undefined;
   /** Required. Parent resource of the Managed Zone, of the form: `projects/*\/locations/global` */
   parent: string;
 }
@@ -3004,68 +3004,68 @@ export interface ListManagedZonesResponse {
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** The standard list filter. */
   filter?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsProvidersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Page size. */
+  pageSize?: number | undefined;
   /** Required. Parent resource of the API, of the form: `projects/*\/locations/*` Only global location is supported for Provider resource. */
   parent: string;
   /** Page token. */
   pageToken?: string | undefined;
-  /** Page size. */
-  pageSize?: number | undefined;
 }
 export type ProviderList = Array<Provider>;
 /** Response message for Connectors.ListProviders. */
 export interface ListProvidersResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** A list of providers. */
   providers?: ProviderList | undefined;
   /** Next page token. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsProvidersConnectorsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Page size. */
   pageSize?: number | undefined;
-  /** Filter string. */
-  filter?: string | undefined;
-  /** Page token. */
-  pageToken?: string | undefined;
   /** Required. Parent resource of the connectors, of the form: `projects/*\/locations/*\/providers/*` Only global location is supported for Connector resource. */
   parent: string;
+  /** Page token. */
+  pageToken?: string | undefined;
+  /** Filter string. */
+  filter?: string | undefined;
 }
 export type ConnectorList = Array<Connector>;
 /** Response message for Connectors.ListConnectors. */
 export interface ListConnectorsResponse {
+  /** A list of connectors. */
+  connectors?: ConnectorList | undefined;
   /** Next page token. */
   nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** A list of connectors. */
-  connectors?: ConnectorList | undefined;
 }
 export type ListProjectsLocationsProvidersConnectorsVersionsViewEnum =
   | "CONNECTOR_VERSION_VIEW_UNSPECIFIED"
@@ -3074,21 +3074,21 @@ export type ListProjectsLocationsProvidersConnectorsVersionsViewEnum =
 export interface ListProjectsLocationsProvidersConnectorsVersionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Page size. */
-  pageSize?: number | undefined;
   /** Specifies which fields of the ConnectorVersion are returned in the response. Defaults to `BASIC` view. */
   view?: ListProjectsLocationsProvidersConnectorsVersionsViewEnum | (string & {}) | undefined;
-  parent: string;
+  /** Page size. */
+  pageSize?: number | undefined;
   /** Page token. */
   pageToken?: string | undefined;
+  parent: string;
 }
 export type ConnectorVersionList = Array<ConnectorVersion>;
 /** Response message for Connectors.ListConnectorVersions. */
 export interface ListConnectorVersionsResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** A list of connector versions. */
   connectorVersions?: ConnectorVersionList | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** Next page token. */
   nextPageToken?: string | undefined;
 }
@@ -3140,10 +3140,10 @@ export interface PatchProjectsLocationsConnectionsEndUserAuthenticationsRequest 
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Identifier. Resource name of the EndUserAuthentication. Format: projects/{project}/locations/{location}/connections/{connection}/endUserAuthentications/{end_user_authentication} */
-  name: string;
   /** Required. The list of fields to update. A field will be overwritten if it is in the mask. You can modify only the fields listed below. To update the EndUserAuthentication details: * `notify_endpoint_destination` */
   updateMask?: string | undefined;
+  /** Required. Identifier. Resource name of the EndUserAuthentication. Format: projects/{project}/locations/{location}/connections/{connection}/endUserAuthentications/{end_user_authentication} */
+  name: string;
 }
 export interface PatchProjectsLocationsConnectionsEventSubscriptionsRequest extends Omit<
   EventSubscription,
@@ -3173,10 +3173,10 @@ export interface PatchProjectsLocationsGlobalCustomConnectorsRequest extends Omi
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. Resource name of the CustomConnector. Format: projects/{project}/locations/{location}/customConnectors/{connector} */
-  name: string;
   /** Required. Field mask is used to specify the fields to be overwritten in the Connector resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. Set the mask as "*" for full replacement, which means all fields will be overwritten. */
   updateMask?: string | undefined;
+  /** Identifier. Resource name of the CustomConnector. Format: projects/{project}/locations/{location}/customConnectors/{connector} */
+  name: string;
 }
 export interface PatchProjectsLocationsGlobalManagedZonesRequest extends Omit<ManagedZone, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -3240,40 +3240,40 @@ export interface RetryProjectsLocationsConnectionsEventSubscriptionsRequest {
 export interface SearchProjectsLocationsConnectionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The query against which the search needs to be done. */
-  query?: string | undefined;
-  /** Optional. The number of top matching connectors to return */
-  pageSize?: number | undefined;
   /** Optional. page_token */
   pageToken?: string | undefined;
+  /** Required. The query against which the search needs to be done. */
+  query?: string | undefined;
   /** Required. Parent resource of the Connection, of the form: `projects/*\/locations/*\/connections` */
   name: string;
+  /** Optional. The number of top matching connectors to return */
+  pageSize?: number | undefined;
 }
 /** SearchConnectionInstance represents an instance of connector with specific fields */
 export interface SearchConnectionInstance {
-  /** Output only. Schema of a runtime action. */
-  actionSchema?: RuntimeActionSchema | undefined;
   /** Output only. Schema of a runtime entity. */
   entitySchema?: RuntimeEntitySchema | undefined;
   /** Output only. Connection details */
   connection?: Connection | undefined;
+  /** Output only. Schema of a runtime action. */
+  actionSchema?: RuntimeActionSchema | undefined;
 }
 export type SearchConnectionInstanceList = Array<SearchConnectionInstance>;
 /** Response message for Connectors.SearchConnections. */
 export interface SearchConnectionsResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** Optional. page_token */
   nextPageToken?: string | undefined;
   /** A list of connectors. */
   connections?: SearchConnectionInstanceList | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 /** Request message for `SetIamPolicy` method. */
 export interface SetIamPolicyRequest {
-  /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
-  updateMask?: string | undefined;
   /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
   policy?: Policy | undefined;
+  /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
+  updateMask?: string | undefined;
 }
 export interface SetIamPolicyProjectsLocationsConnectionsRequest extends SetIamPolicyRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3335,10 +3335,10 @@ export type ValidateCustomConnectorSpecRequestSpecTypeEnum =
   | "SDK";
 /** Request message for ConnectorsService.ValidateCustomConnectorSpec */
 export interface ValidateCustomConnectorSpecRequest {
-  /** Required. Service account to access the spec from Google Cloud Storage. */
-  serviceAccount?: string | undefined;
   /** Required. Location of the custom connector spec. The location can be either a public url like `https://public-url.com/spec` Or a Google Cloud Storage location like `gs:///` */
   specLocation?: string | undefined;
+  /** Required. Service account to access the spec from Google Cloud Storage. */
+  serviceAccount?: string | undefined;
   /** Required. Spec type of the custom connector spec. */
   specType?: ValidateCustomConnectorSpecRequestSpecTypeEnum | (string & {}) | undefined;
 }
@@ -5269,8 +5269,8 @@ function __c0(j: number): any {
           __S(65, __c2, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            customConnectorVersionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            customConnectorVersionId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5289,98 +5289,98 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scopes: S.optional(__S(2208, __c69, 0)),
-          clientSecret: S.optional(__S(2240, __c70, 0)),
-          uri: S.optional(S.String),
-          omitQueryParams: S.optional(S.Boolean),
-          enablePkce: S.optional(S.Boolean),
-          clientId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AuthorizationCodeLink" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.String),
-          description: S.optional(S.String),
-          key: S.optional(S.String),
-          preselected: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "MultipleSelectOption" });
-    case 2:
-      return S.Array(__S(33, __c1, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          multipleSelectOptions: S.optional(__S(34, __c1, 2)),
-          valueSeparator: S.optional(S.String),
-          allowCustomValues: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "MultipleSelectConfig" });
-    case 4:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(39, __c1, 7)));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          stringValue: S.optional(S.String),
-          key: S.optional(S.String),
-          intValue: S.optional(S.String),
-          boolValue: S.optional(S.Boolean),
-          comparator: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FieldComparison" });
-    case 6:
-      return S.Array(__S(37, __c1, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          logicalExpressions: S.optional(__S(36, __c1, 4)),
-          fieldComparisons: S.optional(__S(38, __c1, 6)),
-          logicalOperator: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LogicalExpression" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
           displayName: S.optional(S.String),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnumOption" });
-    case 9:
-      return S.Array(__S(40, __c1, 8));
-    case 10:
+    case 1:
+      return S.Array(__S(32, __c1, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
+          clientId: S.optional(S.String),
+          uri: S.optional(S.String),
+          scopes: S.optional(__S(2208, __c69, 0)),
+          enablePkce: S.optional(S.Boolean),
+          omitQueryParams: S.optional(S.Boolean),
+          clientSecret: S.optional(__S(2240, __c70, 0)),
+        }),
+      ).annotate({ identifier: "AuthorizationCodeLink" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          preselected: S.optional(S.Boolean),
+          displayName: S.optional(S.String),
+          key: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MultipleSelectOption" });
+    case 4:
+      return S.Array(__S(35, __c1, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          allowCustomValues: S.optional(S.Boolean),
+          valueSeparator: S.optional(S.String),
+          multipleSelectOptions: S.optional(__S(36, __c1, 4)),
+        }),
+      ).annotate({ identifier: "MultipleSelectConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           pathTemplate: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Resource" });
-    case 11:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           principal: S.optional(S.String),
-          resource: S.optional(__S(42, __c1, 10)),
           roles: S.optional(__S(2208, __c69, 0)),
+          resource: S.optional(__S(38, __c1, 6)),
           helperTextTemplate: S.optional(S.String),
         }),
       ).annotate({ identifier: "RoleGrant" });
+    case 8:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(43, __c1, 11)));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          boolValue: S.optional(S.Boolean),
+          stringValue: S.optional(S.String),
+          intValue: S.optional(S.String),
+          comparator: S.optional(S.String),
+          key: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FieldComparison" });
+    case 10:
+      return S.Array(__S(41, __c1, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          logicalExpressions: S.optional(__S(40, __c1, 8)),
+          fieldComparisons: S.optional(__S(42, __c1, 10)),
+          logicalOperator: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LogicalExpression" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          authorizationCodeLink: S.optional(__S(32, __c1, 0)),
-          isAdvanced: S.optional(S.Boolean),
-          locationType: S.optional(S.String),
-          state: S.optional(S.String),
-          description: S.optional(S.String),
-          required: S.optional(S.Boolean),
-          multipleSelectConfig: S.optional(__S(35, __c1, 3)),
-          displayName: S.optional(S.String),
-          key: S.optional(S.String),
-          requiredCondition: S.optional(__S(39, __c1, 7)),
-          enumOptions: S.optional(__S(41, __c1, 9)),
-          validationRegex: S.optional(S.String),
+          enumOptions: S.optional(__S(33, __c1, 1)),
           enumSource: S.optional(S.String),
+          state: S.optional(S.String),
+          authorizationCodeLink: S.optional(__S(34, __c1, 2)),
+          multipleSelectConfig: S.optional(__S(37, __c1, 5)),
+          description: S.optional(S.String),
+          roleGrant: S.optional(__S(39, __c1, 7)),
+          locationType: S.optional(S.String),
+          required: S.optional(S.Boolean),
+          key: S.optional(S.String),
+          requiredCondition: S.optional(__S(43, __c1, 11)),
+          displayName: S.optional(S.String),
+          isAdvanced: S.optional(S.Boolean),
           valueType: S.optional(S.String),
-          roleGrant: S.optional(__S(43, __c1, 11)),
+          validationRegex: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigVariableTemplate" });
     case 13:
@@ -5389,11 +5389,11 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           configVariableTemplates: S.optional(__S(45, __c1, 13)),
-          authKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           description: S.optional(S.String),
-          displayName: S.optional(S.String),
           isDefault: S.optional(S.Boolean),
+          authKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           authType: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthConfigTemplate" });
     case 15:
@@ -5406,31 +5406,31 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           publishedSource: S.optional(S.String),
-          publishedAs: S.optional(S.String),
           publishTime: S.optional(S.String),
           publishState: S.optional(S.String),
+          publishedAs: S.optional(S.String),
         }),
       ).annotate({ identifier: "PublishStatus" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          backendVariableTemplates: S.optional(__S(45, __c1, 13)),
+          authConfig: S.optional(__S(1991, __c62, 7)),
+          name: S.optional(S.String),
           state: S.optional(S.String),
           createTime: S.optional(S.String),
-          partnerMetadata: S.optional(__S(96, __c3, 0)),
+          labels: S.optional(__S(2336, __c73, 0)),
+          destinationConfigs: S.optional(__S(2083, __c65, 3)),
           enableBackendDestinationConfig: S.optional(S.Boolean),
+          backendVariableTemplates: S.optional(__S(45, __c1, 13)),
+          partnerMetadata: S.optional(__S(96, __c3, 0)),
           publishStatus: S.optional(__S(64, __c2, 0)),
-          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          specServerUrls: S.optional(__S(2208, __c69, 0)),
           authOverrideSupport: S.optional(S.Boolean),
           asyncOperationsSupport: S.optional(S.Boolean),
-          destinationConfigs: S.optional(__S(2083, __c65, 3)),
-          authConfigTemplates: S.optional(__S(47, __c1, 15)),
-          specLocation: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          authConfig: S.optional(__S(1991, __c62, 7)),
-          labels: S.optional(__S(2336, __c73, 0)),
           serviceAccount: S.optional(S.String),
-          specServerUrls: S.optional(__S(2208, __c69, 0)),
+          specLocation: S.optional(S.String),
+          authConfigTemplates: S.optional(__S(47, __c1, 15)),
         }),
       ).annotate({ identifier: "CustomConnectorVersion" });
   }
@@ -5440,22 +5440,22 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          hasDynamicSpecUri: S.optional(S.Boolean),
+          localSpecPath: S.optional(S.String),
+          additionalComments: S.optional(S.String),
+          partner: S.optional(S.String),
+          publishRequestTime: S.optional(S.String),
+          integrationTemplates: S.optional(S.String),
+          partnerConnectorDisplayName: S.optional(S.String),
+          marketplaceProduct: S.optional(S.String),
+          confirmPartnerRequirements: S.optional(S.Boolean),
+          useCases: S.optional(S.String),
+          demoUri: S.optional(S.String),
+          acceptGcpTos: S.optional(S.Boolean),
+          marketplaceProductUri: S.optional(S.String),
           marketplaceProductId: S.optional(S.String),
           targetApplication: S.optional(S.String),
-          acceptGcpTos: S.optional(S.Boolean),
           targetCustomerSegment: S.optional(S.String),
-          localSpecPath: S.optional(S.String),
-          useCases: S.optional(S.String),
-          marketplaceProductUri: S.optional(S.String),
-          integrationTemplates: S.optional(S.String),
-          partner: S.optional(S.String),
-          additionalComments: S.optional(S.String),
-          hasDynamicSpecUri: S.optional(S.Boolean),
-          marketplaceProduct: S.optional(S.String),
-          demoUri: S.optional(S.String),
-          confirmPartnerRequirements: S.optional(S.Boolean),
-          publishRequestTime: S.optional(S.String),
-          partnerConnectorDisplayName: S.optional(S.String),
           marketplaceProductProjectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PartnerMetadata" });
@@ -5469,8 +5469,8 @@ function __c4(j: number): any {
           __S(160, __c5, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            managedZoneId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            managedZoneId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5487,14 +5487,14 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          targetVpc: S.optional(S.String),
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          description: S.optional(S.String),
-          targetProject: S.optional(S.String),
-          labels: S.optional(__S(2336, __c73, 0)),
           createTime: S.optional(S.String),
+          targetProject: S.optional(S.String),
+          targetVpc: S.optional(S.String),
+          labels: S.optional(__S(2336, __c73, 0)),
+          description: S.optional(S.String),
+          updateTime: S.optional(S.String),
           dns: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ManagedZone" });
   }
@@ -5593,8 +5593,8 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5665,8 +5665,8 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5680,61 +5680,61 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
           description: S.optional(S.String),
-          dataType: S.optional(S.String),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AuthField" });
+      ).annotate({ identifier: "AuthProperty" });
     case 2:
-      return S.Array(__S(481, __c15, 1));
+      return S.Record(S.String, __S(481, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          authType: S.optional(S.String),
-          authFields: S.optional(__S(482, __c15, 2)),
-          description: S.optional(S.String),
-          displayName: S.optional(S.String),
-          isDefault: S.optional(S.Boolean),
+          type: S.optional(S.String),
           authKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          additionalProperties: S.optional(S.Boolean),
+          description: S.optional(S.String),
+          properties: S.optional(__S(482, __c15, 2)),
+          isDefault: S.optional(S.Boolean),
+          authType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AuthSchema" });
+      ).annotate({ identifier: "AuthObject" });
     case 4:
       return S.Array(__S(483, __c15, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AuthProperty" });
-    case 6:
-      return S.Record(S.String, __S(485, __c15, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          authType: S.optional(S.String),
-          type: S.optional(S.String),
-          properties: S.optional(__S(486, __c15, 6)),
-          isDefault: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          additionalProperties: S.optional(S.Boolean),
-          authKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "AuthObject" });
-    case 8:
-      return S.Array(__S(487, __c15, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
+          oneOf: S.optional(__S(484, __c15, 4)),
           $schema: S.optional(S.String),
-          oneOf: S.optional(__S(488, __c15, 8)),
         }),
       ).annotate({ identifier: "JsonAuthSchema" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          description: S.optional(S.String),
+          dataType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AuthField" });
+    case 7:
+      return S.Array(__S(486, __c15, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          isDefault: S.optional(S.Boolean),
+          displayName: S.optional(S.String),
+          authFields: S.optional(__S(487, __c15, 7)),
+          authKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          description: S.optional(S.String),
+          authType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AuthSchema" });
+    case 9:
+      return S.Array(__S(488, __c15, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          authSchemas: S.optional(__S(484, __c15, 4)),
-          jsonSchema: S.optional(__S(489, __c15, 9)),
+          jsonSchema: S.optional(__S(485, __c15, 5)),
+          authSchemas: S.optional(__S(489, __c15, 9)),
         }),
       ).annotate({ identifier: "FetchAuthSchemaResponse" });
   }
@@ -5764,8 +5764,8 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          operation: S.optional(S.String),
           entityType: S.optional(S.String),
+          operation: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ToolName" });
@@ -5784,10 +5784,10 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tools: S.optional(__S(2144, __c67, 0)),
           updateTime: S.optional(S.String),
-          baseVersion: S.optional(S.String),
+          tools: S.optional(__S(2144, __c67, 0)),
           createTime: S.optional(S.String),
+          baseVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "ToolspecOverride" });
     case 1:
@@ -5856,13 +5856,13 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           updateTime: S.optional(S.String),
+          actions: S.optional(__S(2208, __c69, 0)),
           errorMessage: S.optional(S.String),
           state: S.optional(S.String),
           entities: S.optional(__S(2208, __c69, 0)),
-          actions: S.optional(__S(2208, __c69, 0)),
           refreshTime: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectionSchemaMetadata" });
   }
@@ -5873,8 +5873,8 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           entityId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5910,47 +5910,47 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          logType: S.optional(S.String),
-          exemptedMembers: S.optional(__S(2208, __c69, 0)),
-        }),
-      ).annotate({ identifier: "AuditLogConfig" });
-    case 1:
-      return S.Array(__S(768, __c24, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          auditLogConfigs: S.optional(__S(769, __c24, 1)),
-          service: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AuditConfig" });
-    case 3:
-      return S.Array(__S(770, __c24, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
+          location: S.optional(S.String),
+          expression: S.optional(S.String),
           title: S.optional(S.String),
           description: S.optional(S.String),
-          expression: S.optional(S.String),
-          location: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          members: S.optional(__S(2208, __c69, 0)),
+          condition: S.optional(__S(768, __c24, 0)),
+          role: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Binding" });
+    case 2:
+      return S.Array(__S(769, __c24, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          exemptedMembers: S.optional(__S(2208, __c69, 0)),
+          logType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AuditLogConfig" });
+    case 4:
+      return S.Array(__S(771, __c24, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(__S(772, __c24, 4)),
-          role: S.optional(S.String),
-          members: S.optional(__S(2208, __c69, 0)),
+          service: S.optional(S.String),
+          auditLogConfigs: S.optional(__S(772, __c24, 4)),
         }),
-      ).annotate({ identifier: "Binding" });
+      ).annotate({ identifier: "AuditConfig" });
     case 6:
       return S.Array(__S(773, __c24, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.Number),
-          auditConfigs: S.optional(__S(771, __c24, 3)),
+          bindings: S.optional(__S(770, __c24, 2)),
+          auditConfigs: S.optional(__S(774, __c24, 6)),
           etag: S.optional(S.String),
-          bindings: S.optional(__S(774, __c24, 6)),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -5995,11 +5995,11 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(2112, __c66, 0)),
           name: S.optional(S.String),
           labels: S.optional(__S(2336, __c73, 0)),
-          displayName: S.optional(S.String),
           locationId: S.optional(S.String),
+          metadata: S.optional(__S(2112, __c66, 0)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -6063,8 +6063,8 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6167,16 +6167,16 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          webAssetsLocation: S.optional(S.String),
-          documentationUri: S.optional(S.String),
-          description: S.optional(S.String),
           updateTime: S.optional(S.String),
-          labels: S.optional(__S(2336, __c73, 0)),
-          externalUri: S.optional(S.String),
           launchStage: S.optional(S.String),
           name: S.optional(S.String),
+          webAssetsLocation: S.optional(S.String),
           createTime: S.optional(S.String),
+          externalUri: S.optional(S.String),
+          description: S.optional(S.String),
+          documentationUri: S.optional(S.String),
+          labels: S.optional(__S(2336, __c73, 0)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Provider" });
   }
@@ -6203,44 +6203,44 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          launchStage: S.optional(S.String),
-          name: S.optional(S.String),
-          searchTags: S.optional(__S(2208, __c69, 0)),
-          description: S.optional(S.String),
-          iconLocation: S.optional(S.String),
-          documentationLink: S.optional(S.String),
-          subscriptionType: S.optional(S.String),
-          customEventTypes: S.optional(S.Boolean),
-          type: S.optional(S.String),
+          marketplaceProduct: S.optional(S.String),
+          partner: S.optional(S.String),
+          marketplaceProductId: S.optional(S.String),
+          marketplaceProductUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EventingDetails" });
+      ).annotate({ identifier: "MarketplaceConnectorDetails" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          marketplaceProductUri: S.optional(S.String),
-          marketplaceProductId: S.optional(S.String),
-          marketplaceProduct: S.optional(S.String),
-          partner: S.optional(S.String),
+          iconLocation: S.optional(S.String),
+          customEventTypes: S.optional(S.Boolean),
+          searchTags: S.optional(__S(2208, __c69, 0)),
+          launchStage: S.optional(S.String),
+          subscriptionType: S.optional(S.String),
+          documentationLink: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          description: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MarketplaceConnectorDetails" });
+      ).annotate({ identifier: "EventingDetails" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          updateTime: S.optional(S.String),
           launchStage: S.optional(S.String),
-          eventingDetails: S.optional(__S(1248, __c39, 0)),
-          createTime: S.optional(S.String),
-          category: S.optional(S.String),
+          labels: S.optional(__S(2336, __c73, 0)),
+          name: S.optional(S.String),
+          externalUri: S.optional(S.String),
+          marketplaceConnectorDetails: S.optional(__S(1248, __c39, 0)),
+          updateTime: S.optional(S.String),
           webAssetsLocation: S.optional(S.String),
           displayName: S.optional(S.String),
-          connectorType: S.optional(S.String),
+          eventingDetails: S.optional(__S(1249, __c39, 1)),
           documentationUri: S.optional(S.String),
-          externalUri: S.optional(S.String),
+          description: S.optional(S.String),
+          category: S.optional(S.String),
           tags: S.optional(__S(2208, __c69, 0)),
-          labels: S.optional(__S(2336, __c73, 0)),
-          marketplaceConnectorDetails: S.optional(__S(1249, __c39, 1)),
+          createTime: S.optional(S.String),
+          connectorType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Connector" });
   }
@@ -6292,173 +6292,173 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          entityApis: S.optional(S.Boolean),
-          asyncOperations: S.optional(S.Boolean),
-          sqlQuery: S.optional(S.Boolean),
-          actionApis: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "SupportedRuntimeFeatures" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "StandardAction" });
+      ).annotate({ identifier: "StandardEntity" });
+    case 1:
+      return S.Array(__S(1376, __c43, 0));
     case 2:
-      return S.Array(__S(1377, __c43, 1));
+      return S.suspend(() =>
+        S.Struct({
+          isTlsMandatory: S.optional(S.Boolean),
+          additionalVariables: S.optional(__S(45, __c1, 13)),
+          serverCertType: S.optional(__S(2720, __c85, 0)),
+          clientCertType: S.optional(__S(2720, __c85, 0)),
+          sslType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SslConfigTemplate" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sslType: S.optional(S.String),
-          isTlsMandatory: S.optional(S.Boolean),
-          clientCertType: S.optional(__S(2720, __c85, 0)),
-          serverCertType: S.optional(__S(2720, __c85, 0)),
-          additionalVariables: S.optional(__S(45, __c1, 13)),
+          actionApis: S.optional(S.Boolean),
+          asyncOperations: S.optional(S.Boolean),
+          sqlQuery: S.optional(S.Boolean),
+          entityApis: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "SslConfigTemplate" });
+      ).annotate({ identifier: "SupportedRuntimeFeatures" });
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          isJobsOverrideEnabled: S.optional(S.Boolean),
-          isEventingOverrideEnabled: S.optional(S.Boolean),
-          networkEgressMode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NetworkEgressModeOverride" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          connectorVersioningEnabled: S.optional(S.Boolean),
-          provisionCloudSpanner: S.optional(S.Boolean),
-          resourceRequests: S.optional(__S(2017, __c63, 1)),
-          maxInstanceRequestConcurrency: S.optional(S.Number),
-          deploymentModel: S.optional(S.String),
-          hpaConfig: S.optional(__S(2018, __c63, 2)),
-          provisionMemstore: S.optional(S.Boolean),
-          ratelimitThreshold: S.optional(S.String),
-          migrateDeploymentModel: S.optional(S.Boolean),
-          internalclientRatelimitThreshold: S.optional(S.String),
-          publicNetworkIngressEnabled: S.optional(S.Boolean),
-          connectionServiceAccountEnabled: S.optional(S.Boolean),
-          sharedDeployment: S.optional(S.String),
-          migrateTls: S.optional(S.Boolean),
-          connectionRatelimitWindowSeconds: S.optional(S.String),
-          networkEgressModeOverride: S.optional(__S(1380, __c43, 4)),
-          alwaysAllocateCpu: S.optional(S.Boolean),
-          resourceLimits: S.optional(__S(2016, __c63, 0)),
-        }),
-      ).annotate({ identifier: "ConnectorInfraConfig" });
-    case 6:
       return S.suspend(() =>
         S.Struct({
           defaultAllowlistedHost: S.optional(__S(2208, __c69, 0)),
           disableFirewallVpcscFlow: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "VpcscConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          sourceType: S.optional(S.String),
+          fieldId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Source" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          extractionRegex: S.optional(S.String),
+          source: S.optional(__S(1381, __c43, 5)),
+          formatString: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExtractionRule" });
     case 7:
-      return S.Array(__S(43, __c1, 11));
+      return S.Array(__S(1382, __c43, 6));
     case 8:
+      return S.suspend(() =>
+        S.Struct({
+          extractionRule: S.optional(__S(1383, __c43, 7)),
+        }),
+      ).annotate({ identifier: "ExtractionRules" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          additionalExtractionRules: S.optional(__S(1384, __c43, 8)),
+          launchEnvironment: S.optional(S.String),
+          allowlistedProjectNumbers: S.optional(__S(2208, __c69, 0)),
+          extractionRules: S.optional(__S(1384, __c43, 8)),
+          accessMode: S.optional(S.String),
+          backends: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EgressControlConfig" });
+    case 10:
+      return S.Array(__S(39, __c1, 7));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          portFieldType: S.optional(S.String),
+          key: S.optional(S.String),
+          max: S.optional(S.Number),
+          regexPattern: S.optional(S.String),
+          autocompleteSuggestions: S.optional(__S(2208, __c69, 0)),
+          description: S.optional(S.String),
+          min: S.optional(S.Number),
+          displayName: S.optional(S.String),
+          isAdvanced: S.optional(S.Boolean),
+          defaultPort: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DestinationConfigTemplate" });
+    case 12:
+      return S.Array(__S(1387, __c43, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          isEventingOverrideEnabled: S.optional(S.Boolean),
+          isJobsOverrideEnabled: S.optional(S.Boolean),
+          networkEgressMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NetworkEgressModeOverride" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          connectorVersioningEnabled: S.optional(S.Boolean),
+          hpaConfig: S.optional(__S(2016, __c63, 0)),
+          migrateDeploymentModel: S.optional(S.Boolean),
+          ratelimitThreshold: S.optional(S.String),
+          migrateTls: S.optional(S.Boolean),
+          connectionServiceAccountEnabled: S.optional(S.Boolean),
+          resourceRequests: S.optional(__S(2017, __c63, 1)),
+          internalclientRatelimitThreshold: S.optional(S.String),
+          sharedDeployment: S.optional(S.String),
+          deploymentModel: S.optional(S.String),
+          publicNetworkIngressEnabled: S.optional(S.Boolean),
+          connectionRatelimitWindowSeconds: S.optional(S.String),
+          alwaysAllocateCpu: S.optional(S.Boolean),
+          provisionMemstore: S.optional(S.Boolean),
+          networkEgressModeOverride: S.optional(__S(1389, __c43, 13)),
+          maxInstanceRequestConcurrency: S.optional(S.Number),
+          resourceLimits: S.optional(__S(2018, __c63, 2)),
+          provisionCloudSpanner: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ConnectorInfraConfig" });
+    case 15:
       return S.suspend(() =>
         S.Struct({
           useActionDisplayNames: S.optional(S.Boolean),
           useSynchronousSchemaRefresh: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SchemaRefreshConfig" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          fieldId: S.optional(S.String),
-          sourceType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Source" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          source: S.optional(__S(1385, __c43, 9)),
-          extractionRegex: S.optional(S.String),
-          formatString: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExtractionRule" });
-    case 11:
-      return S.Array(__S(1386, __c43, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          extractionRule: S.optional(__S(1387, __c43, 11)),
-        }),
-      ).annotate({ identifier: "ExtractionRules" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          allowlistedProjectNumbers: S.optional(__S(2208, __c69, 0)),
-          accessMode: S.optional(S.String),
-          extractionRules: S.optional(__S(1388, __c43, 12)),
-          additionalExtractionRules: S.optional(__S(1388, __c43, 12)),
-          launchEnvironment: S.optional(S.String),
-          backends: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EgressControlConfig" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          regexPattern: S.optional(S.String),
-          portFieldType: S.optional(S.String),
-          description: S.optional(S.String),
-          defaultPort: S.optional(S.Number),
-          autocompleteSuggestions: S.optional(__S(2208, __c69, 0)),
-          isAdvanced: S.optional(S.Boolean),
-          max: S.optional(S.Number),
-          min: S.optional(S.Number),
-          displayName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DestinationConfigTemplate" });
-    case 15:
-      return S.Array(__S(1390, __c43, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          encryptionKeyTemplate: S.optional(__S(44, __c1, 12)),
-          sslConfigTemplate: S.optional(__S(1379, __c43, 3)),
-          isEventingSupported: S.optional(S.Boolean),
-          autoRefresh: S.optional(S.Boolean),
-          proxyDestinationConfig: S.optional(__S(1390, __c43, 14)),
-          additionalVariables: S.optional(__S(45, __c1, 13)),
-          triggerConfigVariables: S.optional(__S(45, __c1, 13)),
-          registrationDestinationConfig: S.optional(__S(1390, __c43, 14)),
-          listenerAuthConfigTemplates: S.optional(__S(47, __c1, 15)),
           eventListenerType: S.optional(S.String),
-          enrichmentSupported: S.optional(S.Boolean),
-          authConfigTemplates: S.optional(__S(47, __c1, 15)),
+          triggerConfigVariables: S.optional(__S(45, __c1, 13)),
+          sslConfigTemplate: S.optional(__S(1378, __c43, 2)),
           autoRegistrationSupported: S.optional(S.Boolean),
+          registrationDestinationConfig: S.optional(__S(1387, __c43, 11)),
+          enrichmentSupported: S.optional(S.Boolean),
+          isEventingSupported: S.optional(S.Boolean),
+          proxyDestinationConfig: S.optional(__S(1387, __c43, 11)),
+          encryptionKeyTemplate: S.optional(__S(44, __c1, 12)),
+          listenerAuthConfigTemplates: S.optional(__S(47, __c1, 15)),
+          autoRefresh: S.optional(S.Boolean),
+          additionalVariables: S.optional(__S(45, __c1, 13)),
+          authConfigTemplates: S.optional(__S(47, __c1, 15)),
         }),
       ).annotate({ identifier: "EventingConfigTemplate" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          supportedRuntimeFeatures: S.optional(__S(1376, __c43, 0)),
-          displayName: S.optional(S.String),
-          configVariableTemplates: S.optional(__S(45, __c1, 13)),
-          supportedStandardActions: S.optional(__S(1378, __c43, 2)),
-          isCustomEntitiesSupported: S.optional(S.Boolean),
-          labels: S.optional(__S(2336, __c73, 0)),
-          sslConfigTemplate: S.optional(__S(1379, __c43, 3)),
-          connectorInfraConfig: S.optional(__S(1381, __c43, 5)),
-          authConfigTemplates: S.optional(__S(47, __c1, 15)),
-          isCustomActionsSupported: S.optional(S.Boolean),
-          unsupportedConnectionTypes: S.optional(__S(2720, __c85, 0)),
-          name: S.optional(S.String),
-          vpcscConfig: S.optional(__S(1382, __c43, 6)),
-          roleGrant: S.optional(__S(43, __c1, 11)),
-          authOverrideEnabled: S.optional(S.Boolean),
-          roleGrants: S.optional(__S(1383, __c43, 7)),
-          schemaRefreshConfig: S.optional(__S(1384, __c43, 8)),
-          updateTime: S.optional(S.String),
-          egressControlConfig: S.optional(__S(1389, __c43, 13)),
-          supportedStandardEntities: S.optional(__S(1378, __c43, 2)),
-          destinationConfigTemplates: S.optional(__S(1391, __c43, 15)),
           releaseVersion: S.optional(S.String),
+          supportedStandardEntities: S.optional(__S(1377, __c43, 1)),
+          sslConfigTemplate: S.optional(__S(1378, __c43, 2)),
+          authOverrideEnabled: S.optional(S.Boolean),
+          supportedRuntimeFeatures: S.optional(__S(1379, __c43, 3)),
+          labels: S.optional(__S(2336, __c73, 0)),
+          vpcscConfig: S.optional(__S(1380, __c43, 4)),
+          egressControlConfig: S.optional(__S(1385, __c43, 9)),
+          updateTime: S.optional(S.String),
+          displayName: S.optional(S.String),
           launchStage: S.optional(S.String),
+          roleGrants: S.optional(__S(1386, __c43, 10)),
+          configVariableTemplates: S.optional(__S(45, __c1, 13)),
+          destinationConfigTemplates: S.optional(__S(1388, __c43, 12)),
+          roleGrant: S.optional(__S(39, __c1, 7)),
           createTime: S.optional(S.String),
+          unsupportedConnectionTypes: S.optional(__S(2720, __c85, 0)),
+          connectorInfraConfig: S.optional(__S(1390, __c43, 14)),
+          isCustomActionsSupported: S.optional(S.Boolean),
+          supportedStandardActions: S.optional(__S(1377, __c43, 1)),
+          name: S.optional(S.String),
+          authConfigTemplates: S.optional(__S(47, __c1, 15)),
+          schemaRefreshConfig: S.optional(__S(1391, __c43, 15)),
+          isCustomEntitiesSupported: S.optional(S.Boolean),
           eventingConfigTemplate: S.optional(__S(1392, __c43, 16)),
         }),
       ).annotate({ identifier: "ConnectorVersion" });
@@ -6488,14 +6488,14 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          eventTypeId: S.optional(S.String),
           updateTime: S.optional(S.String),
+          enrichedEventPayloadSchema: S.optional(S.String),
+          entityType: S.optional(S.String),
+          eventTypeId: S.optional(S.String),
+          name: S.optional(S.String),
+          idPath: S.optional(S.String),
           createTime: S.optional(S.String),
           eventPayloadSchema: S.optional(S.String),
-          entityType: S.optional(S.String),
-          idPath: S.optional(S.String),
-          enrichedEventPayloadSchema: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventType" });
   }
@@ -6539,8 +6539,8 @@ function __c47(j: number): any {
           client: S.optional(S.String),
           name: S.optional(S.String),
           networkConfig: S.optional(__S(1504, __c47, 0)),
-          encryptionConfig: S.optional(__S(1505, __c47, 1)),
           provisioned: S.optional(S.Boolean),
+          encryptionConfig: S.optional(__S(1505, __c47, 1)),
         }),
       ).annotate({ identifier: "RegionalSettings" });
   }
@@ -6563,16 +6563,16 @@ function __c48(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          serviceDirectory: S.optional(S.String),
-          runtimeEndpoint: S.optional(S.String),
-          schemaGcsBucket: S.optional(S.String),
-          controlPlaneTopic: S.optional(S.String),
           state: S.optional(S.String),
-          name: S.optional(S.String),
-          conndSubscription: S.optional(S.String),
           locationId: S.optional(S.String),
-          conndTopic: S.optional(S.String),
+          conndSubscription: S.optional(S.String),
+          name: S.optional(S.String),
+          runtimeEndpoint: S.optional(S.String),
+          serviceDirectory: S.optional(S.String),
+          controlPlaneTopic: S.optional(S.String),
           controlPlaneSubscription: S.optional(S.String),
+          schemaGcsBucket: S.optional(S.String),
+          conndTopic: S.optional(S.String),
         }),
       ).annotate({ identifier: "RuntimeConfig" });
   }
@@ -6600,8 +6600,8 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          tenantProjectId: S.optional(S.String),
           payg: S.optional(S.Boolean),
+          tenantProjectId: S.optional(S.String),
           vpcsc: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Settings" });
@@ -6613,11 +6613,11 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6651,55 +6651,55 @@ function __c52(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          writeOnly: S.optional(S.Boolean),
-          patternProperties: S.optional(__S(1664, __c52, 0)),
-          else: S.optional(__S(1667, __c52, 3)),
-          allOf: S.optional(__S(1665, __c52, 1)),
-          title: S.optional(S.String),
-          pattern: S.optional(S.String),
-          not: S.optional(__S(1667, __c52, 3)),
-          items: S.optional(__S(1667, __c52, 3)),
-          multipleOf: S.optional(S.Number),
           maximum: S.optional(S.Unknown),
-          description: S.optional(S.String),
           type: S.optional(__S(2208, __c69, 0)),
-          $defs: S.optional(__S(1664, __c52, 0)),
-          maxItems: S.optional(S.Number),
-          anyOf: S.optional(__S(1665, __c52, 1)),
-          minLength: S.optional(S.Number),
-          additionalItems: S.optional(__S(1667, __c52, 3)),
-          contains: S.optional(__S(1667, __c52, 3)),
-          minItems: S.optional(S.Number),
-          maxLength: S.optional(S.Number),
-          dependencies: S.optional(__S(2112, __c66, 0)),
-          oneOf: S.optional(__S(1665, __c52, 1)),
-          minimum: S.optional(S.Unknown),
-          enum: S.optional(__S(1666, __c52, 2)),
-          if: S.optional(__S(1667, __c52, 3)),
-          propertyNames: S.optional(__S(1667, __c52, 3)),
-          minProperties: S.optional(S.Number),
-          additionalDetails: S.optional(__S(2112, __c66, 0)),
-          definitions: S.optional(__S(1664, __c52, 0)),
-          exclusiveMinimum: S.optional(S.Unknown),
-          exclusiveMaximum: S.optional(S.Unknown),
-          $comment: S.optional(S.String),
-          const: S.optional(S.Unknown),
-          $ref: S.optional(S.String),
-          default: S.optional(S.Unknown),
-          maxProperties: S.optional(S.Number),
-          additionalProperties: S.optional(__S(1667, __c52, 3)),
-          required: S.optional(__S(2208, __c69, 0)),
-          $id: S.optional(S.String),
-          readOnly: S.optional(S.Boolean),
-          then: S.optional(__S(1667, __c52, 3)),
-          jdbcType: S.optional(S.String),
-          examples: S.optional(__S(1666, __c52, 2)),
-          contentMediaType: S.optional(S.String),
-          $schema: S.optional(S.String),
-          properties: S.optional(__S(1664, __c52, 0)),
-          contentEncoding: S.optional(S.String),
           format: S.optional(S.String),
+          const: S.optional(S.Unknown),
+          default: S.optional(S.Unknown),
+          dependencies: S.optional(__S(2112, __c66, 0)),
+          exclusiveMaximum: S.optional(S.Unknown),
+          properties: S.optional(__S(1664, __c52, 0)),
+          additionalItems: S.optional(__S(1667, __c52, 3)),
+          $ref: S.optional(S.String),
+          minItems: S.optional(S.Number),
+          title: S.optional(S.String),
+          else: S.optional(__S(1667, __c52, 3)),
+          required: S.optional(__S(2208, __c69, 0)),
+          minimum: S.optional(S.Unknown),
+          not: S.optional(__S(1667, __c52, 3)),
+          $comment: S.optional(S.String),
+          patternProperties: S.optional(__S(1664, __c52, 0)),
+          maxLength: S.optional(S.Number),
+          contains: S.optional(__S(1667, __c52, 3)),
+          then: S.optional(__S(1667, __c52, 3)),
+          contentMediaType: S.optional(S.String),
           uniqueItems: S.optional(S.Boolean),
+          contentEncoding: S.optional(S.String),
+          writeOnly: S.optional(S.Boolean),
+          items: S.optional(__S(1667, __c52, 3)),
+          allOf: S.optional(__S(1665, __c52, 1)),
+          anyOf: S.optional(__S(1665, __c52, 1)),
+          exclusiveMinimum: S.optional(S.Unknown),
+          minLength: S.optional(S.Number),
+          multipleOf: S.optional(S.Number),
+          $id: S.optional(S.String),
+          $defs: S.optional(__S(1664, __c52, 0)),
+          maxProperties: S.optional(S.Number),
+          readOnly: S.optional(S.Boolean),
+          oneOf: S.optional(__S(1665, __c52, 1)),
+          additionalProperties: S.optional(__S(1667, __c52, 3)),
+          maxItems: S.optional(S.Number),
+          $schema: S.optional(S.String),
+          examples: S.optional(__S(1666, __c52, 2)),
+          minProperties: S.optional(S.Number),
+          definitions: S.optional(__S(1664, __c52, 0)),
+          enum: S.optional(__S(1666, __c52, 2)),
+          propertyNames: S.optional(__S(1667, __c52, 3)),
+          additionalDetails: S.optional(__S(2112, __c66, 0)),
+          description: S.optional(S.String),
+          if: S.optional(__S(1667, __c52, 3)),
+          jdbcType: S.optional(S.String),
+          pattern: S.optional(S.String),
         }),
       ).annotate({ identifier: "JsonSchema" });
   }
@@ -6716,9 +6716,9 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           jsonSchema: S.optional(__S(1667, __c52, 3)),
+          field: S.optional(S.String),
           dataType: S.optional(S.String),
           nullable: S.optional(S.Boolean),
-          field: S.optional(S.String),
           description: S.optional(S.String),
           defaultValue: S.optional(S.Unknown),
         }),
@@ -6728,12 +6728,12 @@ function __c54(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          jsonSchema: S.optional(__S(1667, __c52, 3)),
-          nullable: S.optional(S.Boolean),
-          parameter: S.optional(S.String),
-          defaultValue: S.optional(S.Unknown),
           dataType: S.optional(S.String),
+          nullable: S.optional(S.Boolean),
+          description: S.optional(S.String),
+          defaultValue: S.optional(S.Unknown),
+          jsonSchema: S.optional(__S(1667, __c52, 3)),
+          parameter: S.optional(S.String),
         }),
       ).annotate({ identifier: "InputParameter" });
     case 3:
@@ -6742,14 +6742,14 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          action: S.optional(S.String),
-          inputSchemaAsString: S.optional(S.String),
           inputJsonSchema: S.optional(__S(1667, __c52, 3)),
           description: S.optional(S.String),
           resultMetadata: S.optional(__S(1729, __c54, 1)),
           resultJsonSchema: S.optional(__S(1667, __c52, 3)),
-          inputParameters: S.optional(__S(1731, __c54, 3)),
+          inputSchemaAsString: S.optional(S.String),
           resultSchemaAsString: S.optional(S.String),
+          action: S.optional(S.String),
+          inputParameters: S.optional(__S(1731, __c54, 3)),
         }),
       ).annotate({ identifier: "RuntimeActionSchema" });
   }
@@ -6786,11 +6786,11 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6804,8 +6804,8 @@ function __c56(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           entityTypes: S.optional(__S(1824, __c57, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListEntityTypesResponse" });
   }
@@ -6821,15 +6821,15 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          additionalDetails: S.optional(__S(2112, __c66, 0)),
-          nullable: S.optional(S.Boolean),
-          description: S.optional(S.String),
+          key: S.optional(S.Boolean),
           readonly: S.optional(S.Boolean),
-          dataType: S.optional(S.String),
           jsonSchema: S.optional(__S(1667, __c52, 3)),
           field: S.optional(S.String),
+          additionalDetails: S.optional(__S(2112, __c66, 0)),
+          description: S.optional(S.String),
+          dataType: S.optional(S.String),
+          nullable: S.optional(S.Boolean),
           defaultValue: S.optional(S.Unknown),
-          key: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Field" });
     case 1:
@@ -6837,10 +6837,10 @@ function __c58(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          entity: S.optional(S.String),
-          jsonSchema: S.optional(__S(1667, __c52, 3)),
           operations: S.optional(__S(2720, __c85, 0)),
           fields: S.optional(__S(1857, __c58, 1)),
+          jsonSchema: S.optional(__S(1667, __c52, 3)),
+          entity: S.optional(S.String),
         }),
       ).annotate({ identifier: "RuntimeEntitySchema" });
   }
@@ -6851,11 +6851,11 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          extraLocationTypes: S.optional(__S(2208, __c69, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(2208, __c69, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6883,8 +6883,8 @@ function __c60(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -6901,8 +6901,8 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connections: S.optional(__S(1921, __c60, 1)),
-          unreachable: S.optional(__S(2208, __c69, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(2208, __c69, 0)),
         }),
       ).annotate({ identifier: "ListConnectionsResponse" });
   }
@@ -6933,74 +6933,74 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          clientId: S.optional(S.String),
+          clientSecret: S.optional(__S(2240, __c70, 0)),
+        }),
+      ).annotate({ identifier: "Oauth2ClientCredentials" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          subject: S.optional(S.String),
+          issuer: S.optional(S.String),
+          audience: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "JwtClaims" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          clientKey: S.optional(__S(2240, __c70, 0)),
+          jwtClaims: S.optional(__S(1985, __c62, 1)),
+        }),
+      ).annotate({ identifier: "Oauth2JwtBearer" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           authCode: S.optional(S.String),
-          redirectUri: S.optional(S.String),
           scopes: S.optional(__S(2208, __c69, 0)),
+          redirectUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "Oauth2AuthCodeFlowGoogleManaged" });
-    case 1:
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          clientSecret: S.optional(__S(2240, __c70, 0)),
+          clientId: S.optional(S.String),
+          pkceVerifier: S.optional(S.String),
+          redirectUri: S.optional(S.String),
+          authCode: S.optional(S.String),
+          enablePkce: S.optional(S.Boolean),
+          scopes: S.optional(__S(2208, __c69, 0)),
+          authUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Oauth2AuthCodeFlow" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           password: S.optional(__S(2240, __c70, 0)),
           username: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserPassword" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          redirectUri: S.optional(S.String),
-          authCode: S.optional(S.String),
-          pkceVerifier: S.optional(S.String),
-          scopes: S.optional(__S(2208, __c69, 0)),
-          enablePkce: S.optional(S.Boolean),
-          authUri: S.optional(S.String),
-          clientId: S.optional(S.String),
-          clientSecret: S.optional(__S(2240, __c70, 0)),
-        }),
-      ).annotate({ identifier: "Oauth2AuthCodeFlow" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          username: S.optional(S.String),
-          sshClientCert: S.optional(__S(2240, __c70, 0)),
-          certType: S.optional(S.String),
-          sshClientCertPass: S.optional(__S(2240, __c70, 0)),
-        }),
-      ).annotate({ identifier: "SshPublicKey" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          subject: S.optional(S.String),
-          audience: S.optional(S.String),
-          issuer: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "JwtClaims" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          clientKey: S.optional(__S(2240, __c70, 0)),
-          jwtClaims: S.optional(__S(1988, __c62, 4)),
-        }),
-      ).annotate({ identifier: "Oauth2JwtBearer" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          clientId: S.optional(S.String),
-          clientSecret: S.optional(__S(2240, __c70, 0)),
+          username: S.optional(S.String),
+          certType: S.optional(S.String),
+          sshClientCert: S.optional(__S(2240, __c70, 0)),
+          sshClientCertPass: S.optional(__S(2240, __c70, 0)),
         }),
-      ).annotate({ identifier: "Oauth2ClientCredentials" });
+      ).annotate({ identifier: "SshPublicKey" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          authKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           additionalVariables: S.optional(__S(2274, __c71, 2)),
-          oauth2AuthCodeFlowGoogleManaged: S.optional(__S(1984, __c62, 0)),
-          userPassword: S.optional(__S(1985, __c62, 1)),
-          oauth2AuthCodeFlow: S.optional(__S(1986, __c62, 2)),
+          oauth2ClientCredentials: S.optional(__S(1984, __c62, 0)),
+          oauth2JwtBearer: S.optional(__S(1986, __c62, 2)),
+          oauth2AuthCodeFlowGoogleManaged: S.optional(__S(1987, __c62, 3)),
+          authKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           authType: S.optional(S.String),
-          sshPublicKey: S.optional(__S(1987, __c62, 3)),
-          oauth2JwtBearer: S.optional(__S(1989, __c62, 5)),
-          oauth2ClientCredentials: S.optional(__S(1990, __c62, 6)),
+          oauth2AuthCodeFlow: S.optional(__S(1988, __c62, 4)),
+          userPassword: S.optional(__S(1989, __c62, 5)),
+          sshPublicKey: S.optional(__S(1990, __c62, 6)),
         }),
       ).annotate({ identifier: "AuthConfig" });
   }
@@ -7010,24 +7010,24 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          memory: S.optional(S.String),
-          cpu: S.optional(S.String),
+          cpuUtilizationThreshold: S.optional(S.String),
+          memoryUtilizationThreshold: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ResourceLimits" });
+      ).annotate({ identifier: "HPAConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cpu: S.optional(S.String),
           memory: S.optional(S.String),
+          cpu: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourceRequests" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cpuUtilizationThreshold: S.optional(S.String),
-          memoryUtilizationThreshold: S.optional(S.String),
+          cpu: S.optional(S.String),
+          memory: S.optional(S.String),
         }),
-      ).annotate({ identifier: "HPAConfig" });
+      ).annotate({ identifier: "ResourceLimits" });
   }
 }
 function __c64(j: number): any {
@@ -7035,57 +7035,40 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          additionalVariables: S.optional(__S(2274, __c71, 2)),
-          useSsl: S.optional(S.Boolean),
+          maxNodeCount: S.optional(S.Number),
+          minNodeCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "NodeConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          billingCategory: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BillingConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          duration: S.optional(S.String),
+          quotaLimit: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TrafficShapingConfig" });
+    case 3:
+      return S.Array(__S(2050, __c64, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           type: S.optional(S.String),
           privateServerCertificate: S.optional(__S(2240, __c70, 0)),
+          additionalVariables: S.optional(__S(2274, __c71, 2)),
+          trustModel: S.optional(S.String),
+          useSsl: S.optional(S.Boolean),
           clientPrivateKey: S.optional(__S(2240, __c70, 0)),
           serverCertType: S.optional(S.String),
           clientCertificate: S.optional(__S(2240, __c70, 0)),
           clientPrivateKeyPass: S.optional(__S(2240, __c70, 0)),
-          trustModel: S.optional(S.String),
           clientCertType: S.optional(S.String),
         }),
       ).annotate({ identifier: "SslConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          appendAcl: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "EnrichmentConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.optional(S.String),
-          topic: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeadLetterConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          privateConnectivityAllowlistedProjects: S.optional(__S(2208, __c69, 0)),
-          additionalVariables: S.optional(__S(2274, __c71, 2)),
-          sslConfig: S.optional(__S(2048, __c64, 0)),
-          registrationDestinationConfig: S.optional(__S(2082, __c65, 2)),
-          listenerAuthConfig: S.optional(__S(1991, __c62, 7)),
-          allowedEventTypes: S.optional(__S(2208, __c69, 0)),
-          privateConnectivityEnabled: S.optional(S.Boolean),
-          authConfig: S.optional(__S(1991, __c62, 7)),
-          eventsListenerIngressEndpoint: S.optional(S.String),
-          enrichmentEnabled: S.optional(S.Boolean),
-          enrichmentConfig: S.optional(__S(2049, __c64, 1)),
-          deadLetterConfig: S.optional(__S(2050, __c64, 2)),
-          globalEventFilter: S.optional(S.String),
-          proxyDestinationConfig: S.optional(__S(2082, __c65, 2)),
-        }),
-      ).annotate({ identifier: "EventingConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-          level: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ConnectorsLogConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -7096,137 +7079,154 @@ function __c64(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          state: S.optional(S.String),
           description: S.optional(S.String),
           status: S.optional(S.String),
-          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectionStatus" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          listValues: S.optional(__S(2208, __c69, 0)),
-        }),
-      ).annotate({ identifier: "StringListValues" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          stringValue: S.optional(S.String),
-          filterKey: S.optional(S.String),
-          intValue: S.optional(S.String),
-          filterType: S.optional(S.String),
-          stringListValues: S.optional(__S(2055, __c64, 7)),
-        }),
-      ).annotate({ identifier: "AdminFilters" });
-    case 9:
-      return S.Array(__S(2056, __c64, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          resourceLimits: S.optional(__S(2016, __c63, 0)),
-          ratelimitThreshold: S.optional(S.String),
-          deploymentModelMigrationState: S.optional(S.String),
-          tlsMigrationState: S.optional(S.String),
-          deploymentModel: S.optional(S.String),
-          connectionRatelimitWindowSeconds: S.optional(S.String),
-          sharedDeployment: S.optional(S.String),
-          resourceRequests: S.optional(__S(2017, __c63, 1)),
-          hpaConfig: S.optional(__S(2018, __c63, 2)),
-          internalclientRatelimitThreshold: S.optional(S.String),
-          maxInstanceRequestConcurrency: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ConnectorVersionInfraConfig" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          duration: S.optional(S.String),
-          quotaLimit: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TrafficShapingConfig" });
-    case 12:
-      return S.Array(__S(2059, __c64, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          billingCategory: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BillingConfig" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          eventTypes: S.optional(__S(2208, __c69, 0)),
-          nextRefreshTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
           name: S.optional(S.String),
           eventSubscriptions: S.optional(__S(2208, __c69, 0)),
+          nextRefreshTime: S.optional(S.String),
           createTime: S.optional(S.String),
           additionalVariables: S.optional(__S(2274, __c71, 2)),
+          updateTime: S.optional(S.String),
+          eventTypes: S.optional(__S(2208, __c69, 0)),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "WebhookData" });
-    case 15:
-      return S.Array(__S(2062, __c64, 14));
-    case 16:
+    case 8:
+      return S.Array(__S(2055, __c64, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          webhookData: S.optional(__S(2063, __c64, 15)),
+          webhookData: S.optional(__S(2056, __c64, 8)),
         }),
       ).annotate({ identifier: "WebhookSubscriptions" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          webhookSubscriptions: S.optional(__S(2057, __c64, 9)),
+          webhookData: S.optional(__S(2055, __c64, 7)),
+          eventsListenerPscSa: S.optional(S.String),
+          eventsListenerEndpoint: S.optional(S.String),
+          status: S.optional(__S(2304, __c72, 0)),
+        }),
+      ).annotate({ identifier: "EventingRuntimeData" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          appendAcl: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "EnrichmentConfig" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.optional(S.String),
+          topic: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeadLetterConfig" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          authConfig: S.optional(__S(1991, __c62, 7)),
+          globalEventFilter: S.optional(S.String),
+          enrichmentConfig: S.optional(__S(2059, __c64, 11)),
+          allowedEventTypes: S.optional(__S(2208, __c69, 0)),
+          sslConfig: S.optional(__S(2052, __c64, 4)),
+          deadLetterConfig: S.optional(__S(2060, __c64, 12)),
+          eventsListenerIngressEndpoint: S.optional(S.String),
+          additionalVariables: S.optional(__S(2274, __c71, 2)),
+          registrationDestinationConfig: S.optional(__S(2082, __c65, 2)),
+          enrichmentEnabled: S.optional(S.Boolean),
+          privateConnectivityAllowlistedProjects: S.optional(__S(2208, __c69, 0)),
+          privateConnectivityEnabled: S.optional(S.Boolean),
+          listenerAuthConfig: S.optional(__S(1991, __c62, 7)),
+          proxyDestinationConfig: S.optional(__S(2082, __c65, 2)),
+        }),
+      ).annotate({ identifier: "EventingConfig" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          listValues: S.optional(__S(2208, __c69, 0)),
+        }),
+      ).annotate({ identifier: "StringListValues" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          filterType: S.optional(S.String),
+          filterKey: S.optional(S.String),
+          intValue: S.optional(S.String),
+          stringListValues: S.optional(__S(2062, __c64, 14)),
+          stringValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AdminFilters" });
+    case 16:
+      return S.Array(__S(2063, __c64, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          eventsListenerEndpoint: S.optional(S.String),
-          webhookData: S.optional(__S(2062, __c64, 14)),
-          webhookSubscriptions: S.optional(__S(2064, __c64, 16)),
-          status: S.optional(__S(2304, __c72, 0)),
-          eventsListenerPscSa: S.optional(S.String),
+          level: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "EventingRuntimeData" });
+      ).annotate({ identifier: "ConnectorsLogConfig" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          minNodeCount: S.optional(S.Number),
-          maxNodeCount: S.optional(S.Number),
+          internalclientRatelimitThreshold: S.optional(S.String),
+          connectionRatelimitWindowSeconds: S.optional(S.String),
+          maxInstanceRequestConcurrency: S.optional(S.Number),
+          ratelimitThreshold: S.optional(S.String),
+          hpaConfig: S.optional(__S(2016, __c63, 0)),
+          resourceRequests: S.optional(__S(2017, __c63, 1)),
+          deploymentModelMigrationState: S.optional(S.String),
+          sharedDeployment: S.optional(S.String),
+          deploymentModel: S.optional(S.String),
+          tlsMigrationState: S.optional(S.String),
+          resourceLimits: S.optional(__S(2018, __c63, 2)),
         }),
-      ).annotate({ identifier: "NodeConfig" });
+      ).annotate({ identifier: "ConnectorVersionInfraConfig" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          isTrustedTester: S.optional(S.Boolean),
-          envoyImageLocation: S.optional(S.String),
-          eventingEnablementType: S.optional(S.String),
-          fallbackOnAdminCredentials: S.optional(S.Boolean),
-          asyncOperationsEnabled: S.optional(S.Boolean),
-          eventingConfig: S.optional(__S(2051, __c64, 3)),
-          tlsServiceDirectory: S.optional(S.String),
-          logConfig: S.optional(__S(2052, __c64, 4)),
-          updateTime: S.optional(S.String),
-          destinationConfigs: S.optional(__S(2083, __c65, 3)),
-          connectionRevision: S.optional(S.String),
-          host: S.optional(S.String),
-          suspended: S.optional(S.Boolean),
-          configVariables: S.optional(__S(2274, __c71, 2)),
-          lockConfig: S.optional(__S(2053, __c64, 5)),
           createTime: S.optional(S.String),
-          status: S.optional(__S(2054, __c64, 6)),
-          authOverrideEnabled: S.optional(S.Boolean),
-          adminFilters: S.optional(__S(2057, __c64, 9)),
-          description: S.optional(S.String),
-          connectorVersionInfraConfig: S.optional(__S(2058, __c64, 10)),
-          euaOauthAuthConfig: S.optional(__S(1991, __c62, 7)),
-          trafficShapingConfigs: S.optional(__S(2060, __c64, 12)),
-          imageLocation: S.optional(S.String),
-          name: S.optional(S.String),
-          connectorVersionLaunchStage: S.optional(S.String),
           serviceAccount: S.optional(S.String),
-          sslConfig: S.optional(__S(2048, __c64, 0)),
-          authConfig: S.optional(__S(1991, __c62, 7)),
-          billingConfig: S.optional(__S(2061, __c64, 13)),
-          eventingRuntimeData: S.optional(__S(2065, __c64, 17)),
-          labels: S.optional(__S(2336, __c73, 0)),
           subscriptionType: S.optional(S.String),
-          serviceDirectory: S.optional(S.String),
+          configVariables: S.optional(__S(2274, __c71, 2)),
+          nodeConfig: S.optional(__S(2048, __c64, 0)),
+          billingConfig: S.optional(__S(2049, __c64, 1)),
+          trafficShapingConfigs: S.optional(__S(2051, __c64, 3)),
+          sslConfig: S.optional(__S(2052, __c64, 4)),
+          tlsServiceDirectory: S.optional(S.String),
+          envoyImageLocation: S.optional(S.String),
+          labels: S.optional(__S(2336, __c73, 0)),
           connectorVersion: S.optional(S.String),
-          nodeConfig: S.optional(__S(2066, __c64, 18)),
+          lockConfig: S.optional(__S(2053, __c64, 5)),
+          eventingEnablementType: S.optional(S.String),
+          name: S.optional(S.String),
+          status: S.optional(__S(2054, __c64, 6)),
+          imageLocation: S.optional(S.String),
+          authOverrideEnabled: S.optional(S.Boolean),
+          euaOauthAuthConfig: S.optional(__S(1991, __c62, 7)),
+          authConfig: S.optional(__S(1991, __c62, 7)),
+          suspended: S.optional(S.Boolean),
+          eventingRuntimeData: S.optional(__S(2058, __c64, 10)),
+          host: S.optional(S.String),
+          destinationConfigs: S.optional(__S(2083, __c65, 3)),
+          eventingConfig: S.optional(__S(2061, __c64, 13)),
+          fallbackOnAdminCredentials: S.optional(S.Boolean),
+          connectorVersionLaunchStage: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          serviceDirectory: S.optional(S.String),
+          isTrustedTester: S.optional(S.Boolean),
+          adminFilters: S.optional(__S(2064, __c64, 16)),
+          connectionRevision: S.optional(S.String),
+          description: S.optional(S.String),
+          logConfig: S.optional(__S(2065, __c64, 17)),
+          connectorVersionInfraConfig: S.optional(__S(2066, __c64, 18)),
+          asyncOperationsEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Connection" });
   }
@@ -7246,8 +7246,8 @@ function __c65(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
           destinations: S.optional(__S(2081, __c65, 1)),
+          key: S.optional(S.String),
         }),
       ).annotate({ identifier: "DestinationConfig" });
     case 3:
@@ -7271,9 +7271,9 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
           details: S.optional(__S(2144, __c67, 0)),
           message: S.optional(S.String),
+          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 1:
@@ -7281,9 +7281,9 @@ function __c68(j: number): any {
         S.Struct({
           metadata: S.optional(__S(2112, __c66, 0)),
           done: S.optional(S.Boolean),
-          error: S.optional(__S(2176, __c68, 0)),
-          name: S.optional(S.String),
           response: S.optional(__S(2112, __c66, 0)),
+          name: S.optional(S.String),
+          error: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -7316,12 +7316,12 @@ function __c71(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          stringValue: S.optional(S.String),
-          boolValue: S.optional(S.Boolean),
-          intValue: S.optional(S.String),
           encryptionKeyValue: S.optional(__S(2272, __c71, 0)),
-          secretValue: S.optional(__S(2240, __c70, 0)),
+          intValue: S.optional(S.String),
           key: S.optional(S.String),
+          boolValue: S.optional(S.Boolean),
+          stringValue: S.optional(S.String),
+          secretValue: S.optional(__S(2240, __c70, 0)),
         }),
       ).annotate({ identifier: "ConfigVariable" });
     case 2:
@@ -7333,8 +7333,8 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
           description: S.optional(S.String),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventingStatus" });
   }
@@ -7351,11 +7351,11 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7369,9 +7369,9 @@ function __c74(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          endUserAuthentications: S.optional(__S(2369, __c74, 1)),
           unreachable: S.optional(__S(2208, __c69, 0)),
           nextPageToken: S.optional(S.String),
-          endUserAuthentications: S.optional(__S(2369, __c74, 1)),
         }),
       ).annotate({ identifier: "ListEndUserAuthenticationsResponse" });
   }
@@ -7382,11 +7382,11 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7400,9 +7400,9 @@ function __c75(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          eventSubscriptions: S.optional(__S(2401, __c75, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(2208, __c69, 0)),
+          eventSubscriptions: S.optional(__S(2401, __c75, 1)),
         }),
       ).annotate({ identifier: "ListEventSubscriptionsResponse" });
   }
@@ -7413,11 +7413,11 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           schemaAsString: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7429,8 +7429,8 @@ function __c76(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          runtimeActionSchemas: S.optional(__S(1696, __c53, 0)),
           nextPageToken: S.optional(S.String),
+          runtimeActionSchemas: S.optional(__S(1696, __c53, 0)),
         }),
       ).annotate({ identifier: "ListRuntimeActionSchemasResponse" });
   }
@@ -7441,10 +7441,10 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7468,12 +7468,12 @@ function __c78(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7487,9 +7487,9 @@ function __c78(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(2208, __c69, 0)),
           endpointAttachments: S.optional(__S(2497, __c78, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(2208, __c69, 0)),
         }),
       ).annotate({ identifier: "ListEndpointAttachmentsResponse" });
   }
@@ -7500,9 +7500,9 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7530,8 +7530,8 @@ function __c80(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7548,8 +7548,8 @@ function __c80(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          customConnectorVersions: S.optional(__S(2561, __c80, 1)),
           unreachable: S.optional(__S(2208, __c69, 0)),
+          customConnectorVersions: S.optional(__S(2561, __c80, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCustomConnectorVersionsResponse" });
@@ -7561,11 +7561,11 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7593,11 +7593,11 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7611,8 +7611,8 @@ function __c82(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(2625, __c82, 1)),
           nextPageToken: S.optional(S.String),
+          operations: S.optional(__S(2625, __c82, 1)),
           unreachable: S.optional(__S(2208, __c69, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
@@ -7624,9 +7624,9 @@ function __c83(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7640,9 +7640,9 @@ function __c83(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(2208, __c69, 0)),
           providers: S.optional(__S(2657, __c83, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(2208, __c69, 0)),
         }),
       ).annotate({ identifier: "ListProvidersResponse" });
   }
@@ -7679,151 +7679,151 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
           state: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "EndUserAuthenticationEndUserAuthenticationStatus" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          secretVersion: S.optional(S.String),
-          secretValue: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "EUASecret" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          secretValue: S.optional(__S(2753, __c86, 1)),
-          intValue: S.optional(S.String),
-          stringValue: S.optional(S.String),
-          boolValue: S.optional(S.Boolean),
           key: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EndUserAuthenticationConfigVariable" });
-    case 3:
-      return S.Array(__S(2754, __c86, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          username: S.optional(S.String),
-          password: S.optional(__S(2753, __c86, 1)),
-        }),
-      ).annotate({ identifier: "EndUserAuthenticationConfigUserPassword" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          audience: S.optional(S.String),
-          subject: S.optional(S.String),
-          issuer: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EndUserAuthenticationConfigOauth2JwtBearerJwtClaims" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          clientKey: S.optional(__S(2753, __c86, 1)),
-          jwtClaims: S.optional(__S(2757, __c86, 5)),
-        }),
-      ).annotate({ identifier: "EndUserAuthenticationConfigOauth2JwtBearer" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          accessToken: S.optional(__S(2753, __c86, 1)),
-          expiry: S.optional(S.String),
-          createTime: S.optional(S.String),
-          refreshToken: S.optional(__S(2753, __c86, 1)),
-        }),
-      ).annotate({ identifier: "OAuthTokenData" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          enablePkce: S.optional(S.Boolean),
-          pkceVerifier: S.optional(S.String),
-          authCode: S.optional(S.String),
-          scopes: S.optional(__S(2208, __c69, 0)),
-          clientId: S.optional(S.String),
-          clientSecret: S.optional(__S(2753, __c86, 1)),
-          authUri: S.optional(S.String),
-          oauthTokenData: S.optional(__S(2759, __c86, 7)),
-          redirectUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EndUserAuthenticationConfigOauth2AuthCodeFlow" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.String),
-          clientSecret: S.optional(__S(2753, __c86, 1)),
-        }),
-      ).annotate({ identifier: "EndUserAuthenticationConfigOauth2ClientCredentials" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          username: S.optional(S.String),
-          sshClientCertPass: S.optional(__S(2753, __c86, 1)),
-          sshClientCert: S.optional(__S(2753, __c86, 1)),
-          certType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EndUserAuthenticationConfigSshPublicKey" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          scopes: S.optional(__S(2208, __c69, 0)),
-          oauthTokenData: S.optional(__S(2759, __c86, 7)),
-          redirectUri: S.optional(S.String),
-          authCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EndUserAuthenticationConfigOauth2AuthCodeFlowGoogleManaged" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          additionalVariables: S.optional(__S(2755, __c86, 3)),
-          userPassword: S.optional(__S(2756, __c86, 4)),
-          authKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          oauth2JwtBearer: S.optional(__S(2758, __c86, 6)),
-          oauth2AuthCodeFlow: S.optional(__S(2760, __c86, 8)),
-          oauth2ClientCredentials: S.optional(__S(2761, __c86, 9)),
-          sshPublicKey: S.optional(__S(2762, __c86, 10)),
-          oauth2AuthCodeFlowGoogleManaged: S.optional(__S(2763, __c86, 11)),
-          authType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EndUserAuthenticationConfig" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
           value: S.optional(S.String),
-          key: S.optional(S.String),
         }),
       ).annotate({ identifier: "EndUserAuthenticationNotifyEndpointDestinationEndPointHeader" });
-    case 14:
-      return S.Array(__S(2765, __c86, 13));
-    case 15:
+    case 2:
+      return S.Array(__S(2753, __c86, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           endpointUri: S.optional(S.String),
-          headers: S.optional(__S(2766, __c86, 14)),
+          headers: S.optional(__S(2754, __c86, 2)),
         }),
       ).annotate({ identifier: "EndUserAuthenticationNotifyEndpointDestinationEndPoint" });
-    case 16:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           serviceAccount: S.optional(S.String),
+          endpoint: S.optional(__S(2755, __c86, 3)),
           type: S.optional(S.String),
-          endpoint: S.optional(__S(2767, __c86, 15)),
         }),
       ).annotate({ identifier: "EndUserAuthenticationNotifyEndpointDestination" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          secretValue: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secretVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EUASecret" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          expiry: S.optional(S.String),
+          accessToken: S.optional(__S(2757, __c86, 5)),
+          createTime: S.optional(S.String),
+          refreshToken: S.optional(__S(2757, __c86, 5)),
+        }),
+      ).annotate({ identifier: "OAuthTokenData" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          redirectUri: S.optional(S.String),
+          scopes: S.optional(__S(2208, __c69, 0)),
+          oauthTokenData: S.optional(__S(2758, __c86, 6)),
+          authCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EndUserAuthenticationConfigOauth2AuthCodeFlowGoogleManaged" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String),
+          clientSecret: S.optional(__S(2757, __c86, 5)),
+        }),
+      ).annotate({ identifier: "EndUserAuthenticationConfigOauth2ClientCredentials" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          issuer: S.optional(S.String),
+          audience: S.optional(S.String),
+          subject: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EndUserAuthenticationConfigOauth2JwtBearerJwtClaims" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          jwtClaims: S.optional(__S(2761, __c86, 9)),
+          clientKey: S.optional(__S(2757, __c86, 5)),
+        }),
+      ).annotate({ identifier: "EndUserAuthenticationConfigOauth2JwtBearer" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          intValue: S.optional(S.String),
+          key: S.optional(S.String),
+          secretValue: S.optional(__S(2757, __c86, 5)),
+          boolValue: S.optional(S.Boolean),
+          stringValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EndUserAuthenticationConfigVariable" });
+    case 12:
+      return S.Array(__S(2763, __c86, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String),
+          oauthTokenData: S.optional(__S(2758, __c86, 6)),
+          redirectUri: S.optional(S.String),
+          clientSecret: S.optional(__S(2757, __c86, 5)),
+          scopes: S.optional(__S(2208, __c69, 0)),
+          authUri: S.optional(S.String),
+          authCode: S.optional(S.String),
+          pkceVerifier: S.optional(S.String),
+          enablePkce: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "EndUserAuthenticationConfigOauth2AuthCodeFlow" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          password: S.optional(__S(2757, __c86, 5)),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EndUserAuthenticationConfigUserPassword" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          username: S.optional(S.String),
+          certType: S.optional(S.String),
+          sshClientCert: S.optional(__S(2757, __c86, 5)),
+          sshClientCertPass: S.optional(__S(2757, __c86, 5)),
+        }),
+      ).annotate({ identifier: "EndUserAuthenticationConfigSshPublicKey" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          authType: S.optional(S.String),
+          oauth2AuthCodeFlowGoogleManaged: S.optional(__S(2759, __c86, 7)),
+          oauth2ClientCredentials: S.optional(__S(2760, __c86, 8)),
+          authKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          oauth2JwtBearer: S.optional(__S(2762, __c86, 10)),
+          additionalVariables: S.optional(__S(2764, __c86, 12)),
+          oauth2AuthCodeFlow: S.optional(__S(2765, __c86, 13)),
+          userPassword: S.optional(__S(2766, __c86, 14)),
+          sshPublicKey: S.optional(__S(2767, __c86, 15)),
+        }),
+      ).annotate({ identifier: "EndUserAuthenticationConfig" });
     case 17:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(__S(2752, __c86, 0)),
-          name: S.optional(S.String),
-          configVariables: S.optional(__S(2755, __c86, 3)),
-          updateTime: S.optional(S.String),
-          destinationConfigs: S.optional(__S(2083, __c65, 3)),
-          roles: S.optional(__S(2720, __c85, 0)),
-          labels: S.optional(__S(2208, __c69, 0)),
-          endUserAuthenticationConfig: S.optional(__S(2764, __c86, 12)),
-          userId: S.optional(S.String),
-          notifyEndpointDestination: S.optional(__S(2768, __c86, 16)),
           createTime: S.optional(S.String),
+          roles: S.optional(__S(2720, __c85, 0)),
+          notifyEndpointDestination: S.optional(__S(2756, __c86, 4)),
+          updateTime: S.optional(S.String),
+          userId: S.optional(S.String),
+          labels: S.optional(__S(2208, __c69, 0)),
+          destinationConfigs: S.optional(__S(2083, __c65, 3)),
+          name: S.optional(S.String),
+          endUserAuthenticationConfig: S.optional(__S(2768, __c86, 16)),
+          configVariables: S.optional(__S(2764, __c86, 12)),
         }),
       ).annotate({ identifier: "EndUserAuthentication" });
   }
@@ -7835,9 +7835,9 @@ function __c87(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7851,9 +7851,9 @@ function __c87(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          connectors: S.optional(__S(2785, __c87, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(2208, __c69, 0)),
-          connectors: S.optional(__S(2785, __c87, 1)),
         }),
       ).annotate({ identifier: "ListConnectorsResponse" });
   }
@@ -7864,10 +7864,10 @@ function __c88(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7881,8 +7881,8 @@ function __c88(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(2208, __c69, 0)),
           connectorVersions: S.optional(__S(2817, __c88, 1)),
+          unreachable: S.optional(__S(2208, __c69, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListConnectorVersionsResponse" });
@@ -7973,8 +7973,8 @@ function __c92(j: number): any {
           __S(2769, __c86, 17),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8036,8 +8036,8 @@ function __c95(j: number): any {
           __S(3776, __c118, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8096,8 +8096,8 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
           value: S.optional(S.String),
+          key: S.optional(S.String),
         }),
       ).annotate({ identifier: "Header" });
     case 1:
@@ -8112,19 +8112,19 @@ function __c98(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          configVariables: S.optional(__S(2274, __c71, 2)),
+          projectId: S.optional(S.String),
           attributes: S.optional(__S(2336, __c73, 0)),
           topicId: S.optional(S.String),
-          projectId: S.optional(S.String),
+          configVariables: S.optional(__S(2274, __c71, 2)),
         }),
       ).annotate({ identifier: "PubSub" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          endpoint: S.optional(__S(3138, __c98, 2)),
-          pubsub: S.optional(__S(3139, __c98, 3)),
           serviceAccount: S.optional(S.String),
+          endpoint: S.optional(__S(3138, __c98, 2)),
+          type: S.optional(S.String),
+          pubsub: S.optional(__S(3139, __c98, 3)),
         }),
       ).annotate({ identifier: "EventSubscriptionDestination" });
     case 5:
@@ -8137,17 +8137,17 @@ function __c98(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String),
-          destinations: S.optional(__S(3140, __c98, 4)),
-          subscriberLink: S.optional(S.String),
           createTime: S.optional(S.String),
-          triggerConfigVariables: S.optional(__S(2274, __c71, 2)),
+          destinations: S.optional(__S(3140, __c98, 4)),
+          filter: S.optional(S.String),
           eventTypeId: S.optional(S.String),
-          subscriber: S.optional(S.String),
-          status: S.optional(__S(2304, __c72, 0)),
-          updateTime: S.optional(S.String),
           name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          status: S.optional(__S(2304, __c72, 0)),
           jms: S.optional(__S(3141, __c98, 5)),
+          subscriberLink: S.optional(S.String),
+          triggerConfigVariables: S.optional(__S(2274, __c71, 2)),
+          subscriber: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventSubscription" });
   }
@@ -8260,10 +8260,10 @@ function __c104(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          query: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8275,9 +8275,9 @@ function __c104(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          actionSchema: S.optional(__S(1732, __c54, 4)),
           entitySchema: S.optional(__S(1858, __c58, 2)),
           connection: S.optional(__S(2067, __c64, 19)),
+          actionSchema: S.optional(__S(1732, __c54, 4)),
         }),
       ).annotate({ identifier: "SearchConnectionInstance" });
     case 2:
@@ -8285,9 +8285,9 @@ function __c104(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(2208, __c69, 0)),
           nextPageToken: S.optional(S.String),
           connections: S.optional(__S(3330, __c104, 2)),
+          unreachable: S.optional(__S(2208, __c69, 0)),
         }),
       ).annotate({ identifier: "SearchConnectionsResponse" });
   }
@@ -8317,8 +8317,8 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateMask: S.optional(S.String),
           policy: S.optional(__S(775, __c24, 7)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetIamPolicyRequest" });
   }
@@ -8419,15 +8419,15 @@ function __c112(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endpointGlobalAccess: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          createTime: S.optional(S.String),
-          labels: S.optional(__S(2336, __c73, 0)),
-          endpointIp: S.optional(S.String),
-          updateTime: S.optional(S.String),
           state: S.optional(S.String),
+          endpointIp: S.optional(S.String),
+          description: S.optional(S.String),
+          labels: S.optional(__S(2336, __c73, 0)),
           serviceAttachment: S.optional(S.String),
+          createTime: S.optional(S.String),
           name: S.optional(S.String),
+          endpointGlobalAccess: S.optional(S.Boolean),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "EndpointAttachment" });
   }
@@ -8479,8 +8479,8 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serviceAccount: S.optional(S.String),
           specLocation: S.optional(S.String),
+          serviceAccount: S.optional(S.String),
           specType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ValidateCustomConnectorSpecRequest" });
@@ -8556,18 +8556,18 @@ function __c118(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          logo: S.optional(S.String),
-          allMarketplaceVersions: S.optional(__S(2208, __c69, 0)),
           updateTime: S.optional(S.String),
-          publishedMarketplaceVersions: S.optional(__S(2208, __c69, 0)),
-          activeConnectorVersions: S.optional(__S(2208, __c69, 0)),
-          allConnectorVersions: S.optional(__S(2208, __c69, 0)),
-          createTime: S.optional(S.String),
-          displayName: S.optional(S.String),
-          name: S.optional(S.String),
           description: S.optional(S.String),
+          name: S.optional(S.String),
+          displayName: S.optional(S.String),
           labels: S.optional(__S(2336, __c73, 0)),
+          allConnectorVersions: S.optional(__S(2208, __c69, 0)),
           customConnectorType: S.optional(S.String),
+          createTime: S.optional(S.String),
+          allMarketplaceVersions: S.optional(__S(2208, __c69, 0)),
+          activeConnectorVersions: S.optional(__S(2208, __c69, 0)),
+          logo: S.optional(S.String),
+          publishedMarketplaceVersions: S.optional(__S(2208, __c69, 0)),
         }),
       ).annotate({ identifier: "CustomConnector" });
   }

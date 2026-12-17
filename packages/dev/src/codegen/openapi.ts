@@ -47,8 +47,14 @@
  */
 
 import { unionizeDiscriminators } from "./discriminators.ts";
-import { ERROR_BODIES_TRAIT, RAW_RESPONSE_TRAIT } from "./generator.ts";
-import { ADDITIONAL_PROPERTIES_TRAIT } from "./members.ts";
+import {
+  COMMA_DELIMITED_TRAIT,
+  DEEP_OBJECT_TRAIT,
+  ERROR_BODIES_TRAIT,
+  QUERY_PARAMS_TRAIT,
+  RAW_RESPONSE_TRAIT,
+} from "./generator.ts";
+import { ADDITIONAL_PROPERTIES_TRAIT, OPEN_ENUM_TRAIT, SERVER_STREAMING_TRAIT } from "./members.ts";
 import {
   isMechanicalOperationId,
   isVerbatimRouteId,
@@ -68,7 +74,7 @@ import { UNSTABLE_TRAIT } from "./stability.ts";
 /** Member-level nullability (`S.NullOr` + `| null` via `SdkSpec.nullableTrait`). */
 export const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 /** Defined next to the generator, which emits binary bodies from it. */
-export { RAW_RESPONSE_TRAIT };
+export { COMMA_DELIMITED_TRAIT, DEEP_OBJECT_TRAIT, QUERY_PARAMS_TRAIT, RAW_RESPONSE_TRAIT };
 /**
  * Wire-matching rules for a generated error class (see
  * `SdkSpec.errorMatchersTrait` + `applyErrorMatchers`). The converter stamps
@@ -417,6 +423,16 @@ export interface OpenApiConvertOptions {
    */
   readonly successStatuses?: readonly string[];
   /**
+   * Read a success response whose only content is a stream of messages
+   * (`text/event-stream`, `application/x-ndjson`) as a server-streaming
+   * operation. Its schema describes one message; the output is
+   * `{ items }` and the operation carries the server-streaming trait, so
+   * the generator emits it as `API.makeStreaming` (the SdkSpec names the
+   * framing, and generation fails for an operation it names none for).
+   * Default false: such a response is left without a body.
+   */
+  readonly serverStreaming?: boolean;
+  /**
    * Names for the hosts an OpenAPI 3 operation (or its path item) declares
    * in its own `servers`, keyed by that URL. An operation on a named host
    * carries the name as `smithy.api#http.server` (`T.Http({ server })`), and
@@ -487,6 +503,20 @@ export interface OpenApiConvertOptions {
    * class. Statuses in {@link defaultErrorStatuses} are still skipped.
    */
   readonly errorDiscriminator?: string;
+  /**
+   * How an {@link errorDiscriminator} value becomes its class name.
+   *
+   * - `"value"` (default): the value is the class name, so it must already
+   *   be a free shape name (`AppNotFound`); the convert fails otherwise.
+   * - `"pascal"`: the class is the PascalCase of the value (`route-taken` →
+   *   `RouteTaken`) and the matcher still reads the value as sent. A value
+   *   whose PascalCase is one of {@link statusToErrorClass}'s classes
+   *   (`forbidden` → `Forbidden`) gets no class of its own: that branch
+   *   is handled like one with no discriminator, so it keeps the class of
+   *   the status it is returned with (a `conflict` value in a 400 is
+   *   `BadRequest`).
+   */
+  readonly errorClassNames?: "value" | "pascal";
   /**
    * How to turn an OpenAPI `operationId` into the Smithy/SDK operation name.
    * This is a convert policy, not a spec patch — the OpenAPI document is
@@ -1097,6 +1127,33 @@ const typeOf = (def: any): string | undefined => {
   return undefined;
 };
 
+const stringEnumMembers = (values: readonly string[]): Record<string, any> => {
+  const members: Record<string, any> = {};
+  for (const lit of values) {
+    let mn = enumMemberName(lit);
+    let k = 2;
+    while (mn in members) mn = `${enumMemberName(lit)}_${k++}`;
+    members[mn] = {
+      target: PRELUDE.Unit,
+      traits: { "smithy.api#enumValue": lit },
+    };
+  }
+  return members;
+};
+
+const stringBranchLiterals = (ctx: Ctx, branch: any): readonly string[] | undefined => {
+  const r = deref(ctx, branch);
+  if (!r || typeof r !== "object") return undefined;
+  if (typeof r.const === "string") return [r.const];
+  if (Array.isArray(r.enum)) {
+    return r.enum.length > 0 && r.enum.every((v: unknown) => typeof v === "string")
+      ? r.enum
+      : undefined;
+  }
+  if (r.const !== undefined || r.oneOf || r.anyOf || r.allOf) return undefined;
+  return typeOf(r) === "string" && !(ctx.binaryTypes && r.format === "binary") ? [] : undefined;
+};
+
 // ============================================================================
 // Schema conversion
 // ============================================================================
@@ -1248,6 +1305,24 @@ const convertSchema = (
       while (mn in members) mn = `${memberIdent(branchName)}_${k++}`;
       members[mn] = { target: r.target };
     });
+    const literals = real.map((b) => stringBranchLiterals(ctx, b));
+    if (
+      literals.every((l) => l !== undefined) &&
+      literals.some((l) => l.length === 0) &&
+      literals.some((l) => l.length > 0)
+    ) {
+      return {
+        target: emit(
+          {
+            type: "enum",
+            members: stringEnumMembers([...new Set(literals.flat())]),
+            traits: { ...docTraits, [OPEN_ENUM_TRAIT]: {} },
+          },
+          hint,
+        ),
+        nullable,
+      };
+    }
     const targets = Object.values(members);
     if (targets.length === 1) {
       return inline((targets[0] as any).target, nullable);
@@ -1299,20 +1374,8 @@ const convertSchema = (
     if (values.some((v: unknown) => v === null)) nullable = true;
     if (values.length === 0) return inline(PRELUDE.Document, true);
     if (values.every((v: unknown) => typeof v === "string")) {
-      const members: Record<string, any> = {};
-      const used = new Set<string>();
-      for (const lit of values as string[]) {
-        let mn = enumMemberName(lit);
-        let k = 2;
-        while (used.has(mn)) mn = `${enumMemberName(lit)}_${k++}`;
-        used.add(mn);
-        members[mn] = {
-          target: PRELUDE.Unit,
-          traits: { "smithy.api#enumValue": lit },
-        };
-      }
       return {
-        target: emit({ type: "enum", members, traits: docTraits }, hint),
+        target: emit({ type: "enum", members: stringEnumMembers(values), traits: docTraits }, hint),
         nullable,
       };
     }
@@ -1578,6 +1641,11 @@ interface Param {
   name: string;
   required: boolean;
   description?: string;
+  /** OpenAPI 3 `style` / `explode`, as written (defaults applied by {@link queryStyleTrait}). */
+  style?: string;
+  explode?: boolean;
+  /** Swagger 2.0 `collectionFormat`, as written. */
+  collectionFormat?: string;
   schema: any;
 }
 
@@ -1607,8 +1675,39 @@ const normalizeParam = (ctx: Ctx, raw: any): Param | undefined => {
     name: p.name,
     required: p.required === true || p.in === "path",
     description: typeof p.description === "string" ? p.description : undefined,
+    ...(typeof p.style === "string" ? { style: p.style } : {}),
+    ...(typeof p.explode === "boolean" ? { explode: p.explode } : {}),
+    ...(typeof p.collectionFormat === "string" ? { collectionFormat: p.collectionFormat } : {}),
     schema,
   };
+};
+
+/**
+ * The serialization trait a query parameter needs beyond core's default (an
+ * object's keys dotted, a list's key repeated), from the shape it converted
+ * to:
+ *
+ * - a list with `style: form, explode: false`, or Swagger 2.0
+ *   `collectionFormat: csv`, is one comma-separated value. An absent
+ *   `collectionFormat` stays repeated: Azure Translator documents
+ *   `to=de&to=fr` for its unmarked arrays;
+ * - an object with `style: deepObject` goes in brackets;
+ * - an object with `style: form` and `explode` (the 3.x default for a query
+ *   parameter) sends its entries as their own parameters.
+ */
+const queryStyleTrait = (ctx: Ctx, p: Param, target: string): string | undefined => {
+  const type = ctx.shapes[target]?.type;
+  const list = type === "list";
+  const object = type === "structure" || type === "map";
+  if (ctx.version === "2.0") {
+    return list && p.collectionFormat === "csv" ? COMMA_DELIMITED_TRAIT : undefined;
+  }
+  const style = p.style ?? "form";
+  const explode = p.explode ?? style === "form";
+  if (list && style === "form" && !explode) return COMMA_DELIMITED_TRAIT;
+  if (object && style === "deepObject") return DEEP_OBJECT_TRAIT;
+  if (object && style === "form" && explode) return QUERY_PARAMS_TRAIT;
+  return undefined;
 };
 
 /**
@@ -1754,6 +1853,103 @@ const errorBodySchema = (ctx: Ctx, raw: any): any | undefined => {
     if (/json/i.test(type) && media?.schema && typeof media.schema === "object") {
       return media.schema;
     }
+  }
+  return undefined;
+};
+
+/** Media types of a response that is a stream of messages, not one body. */
+const STREAM_MEDIA_TYPES: ReadonlySet<string> = new Set([
+  "text/event-stream",
+  "application/x-ndjson",
+]);
+
+/** The fields of one Server-Sent Event, as a spec names them. */
+const SSE_EVENT_FIELDS: ReadonlySet<string> = new Set(["event", "data", "id", "retry"]);
+
+/**
+ * An SSE event schema whose `data` is a JSON string with a `contentSchema`
+ * (OpenAPI 3.1, as Effect's `HttpApi` writes it), with `data` set to that
+ * schema: the framing parses `data` as JSON before it decodes the event.
+ */
+const sseEventSchema = (ctx: Ctx, schema: any): any => {
+  const resolved = deref(ctx, schema);
+  const data = deref(ctx, resolved?.properties?.data);
+  if (
+    data?.type !== "string" ||
+    typeof data.contentMediaType !== "string" ||
+    !/json/i.test(data.contentMediaType) ||
+    data.contentSchema === undefined
+  ) {
+    return schema;
+  }
+  return { ...resolved, properties: { ...resolved.properties, data: data.contentSchema } };
+};
+
+/**
+ * Whether an SSE message schema describes the whole event, `{ event, data,
+ * id? }` (or a union of such events), rather than its `data` alone.
+ */
+const isSseEvent = (ctx: Ctx, schema: any): boolean => {
+  const resolved = deref(ctx, schema);
+  const members = [...(resolved?.oneOf ?? []), ...(resolved?.anyOf ?? [])];
+  if (members.length > 0) return members.every((m: any) => isSseEvent(ctx, m));
+  const props = Object.keys(resolved?.properties ?? {});
+  return props.includes("data") && props.every((p) => SSE_EVENT_FIELDS.has(p));
+};
+
+/**
+ * The schema of one message of a streaming response and the media type it is
+ * streamed as, or `undefined` when the success response is not one. A response is a stream when its only
+ * content is a streaming media type ({@link STREAM_MEDIA_TYPES}); its schema
+ * then describes one message, the usual reading of an event stream. A schema
+ * that is a bare string says nothing about a message, so it is no stream.
+ *
+ * An SSE schema that describes the whole event (`{ event, data, id? }`) sets
+ * `envelope`: each message is the event with its `data` parsed, and the SDK
+ * frames it with `Sse.make({ envelope: true })`.
+ */
+const streamItemSchema = (
+  ctx: Ctx,
+  responses: any,
+  order: readonly string[],
+): { readonly schema: any; readonly mediaType: string; readonly envelope: boolean } | undefined => {
+  if (ctx.version === "2.0") return undefined;
+  for (const code of order) {
+    const raw = responses?.[code];
+    if (!raw) continue;
+    const resp = deref(ctx, raw);
+    const content = resp?.content;
+    if (!content || typeof content !== "object") return undefined;
+    const types = Object.keys(content);
+    if (
+      types.length === 0 ||
+      !types.every((t) => STREAM_MEDIA_TYPES.has(t.split(";")[0]!.trim().toLowerCase()))
+    ) {
+      return undefined;
+    }
+    for (const [type, media] of Object.entries<any>(content)) {
+      const schema = media?.schema;
+      if (schema === undefined || typeof schema !== "object") continue;
+      if (deref(ctx, schema)?.type === "string") continue;
+      const mediaType = type.split(";")[0]!.trim().toLowerCase();
+      if (mediaType !== "text/event-stream" || !isSseEvent(ctx, schema)) {
+        return { schema, mediaType, envelope: false };
+      }
+      const { oneOf, anyOf, ...rest } = deref(ctx, schema);
+      const members: any[] = [...(oneOf ?? []), ...(anyOf ?? [])];
+      const parsed = members.map((m) => sseEventSchema(ctx, m));
+      return {
+        schema:
+          members.length === 0
+            ? sseEventSchema(ctx, schema)
+            : parsed.every((m, i) => m === members[i])
+              ? schema
+              : { ...rest, oneOf: parsed },
+        mediaType,
+        envelope: true,
+      };
+    }
+    return undefined;
   }
   return undefined;
 };
@@ -2026,8 +2222,18 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
 
   // Error class names and the service name are reserved up front so schema
   // components can never steal them. A discriminated error's class name is
-  // its wire value, so it is reserved first and must come out unchanged.
+  // its wire value (or its PascalCase, with `errorClassNames: "pascal"`),
+  // so it is reserved first and must come out as that name.
   const discriminator = options.errorDiscriminator;
+  const pascalNames = options.errorClassNames === "pascal";
+  // The status classes (`statusToErrorClass`): in `pascal` mode a value that
+  // names one of them has no class of its own, so its branch counts as untyped.
+  const statusClasses = new Set(Object.values(statusToErrorClass));
+  const taggedOf = (response: unknown) => {
+    const found = taggedErrorsOf(ctx, response, discriminator!);
+    const tags = found.tags.filter((t) => !(pascalNames && statusClasses.has(pascal(t.tag))));
+    return { tags, untyped: found.untyped || tags.length !== found.tags.length };
+  };
   const tagIds = new Map<string, string>(); // discriminator value → shape id
   if (discriminator !== undefined) {
     for (const pathItem of Object.values<any>(doc.paths ?? {})) {
@@ -2038,10 +2244,10 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         if (skipDeprecated && op.deprecated === true) continue;
         for (const [status, response] of Object.entries(op.responses ?? {})) {
           if (!/^[45]\d\d$/.test(status) || defaultErrorStatuses.has(status)) continue;
-          for (const { tag } of taggedErrorsOf(ctx, response, discriminator).tags) {
+          for (const { tag } of taggedOf(response).tags) {
             if (tagIds.has(tag)) continue;
             const name = uniqueName(ctx, tag);
-            if (name !== tag) {
+            if (name !== (pascalNames ? pascal(tag) : tag)) {
               throw new Error(
                 `Error ${discriminator} "${tag}" is not a free shape name (it would be "${name}")`,
               );
@@ -2201,6 +2407,8 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
           ...(p.required ? { "smithy.api#required": {} } : {}),
           ...(p.description ? { "smithy.api#documentation": p.description } : {}),
         };
+        const style = queryStyleTrait(ctx, p, conv.target);
+        if (style !== undefined) traits[style] = {};
         markIfSensitive(ctx, traits, {
           name: p.name,
           def: p.schema,
@@ -2236,6 +2444,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
 
       // ---- Request body (json > form-urlencoded > multipart) ----
       let contentType: "form-urlencoded" | "multipart" | undefined;
+      let binaryBodyType: string | undefined;
       let bodySchema: any;
       let bodyRequired = false;
       if (version === "2.0") {
@@ -2256,6 +2465,13 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         } else if (content["multipart/form-data"]) {
           bodySchema = content["multipart/form-data"].schema;
           contentType = "multipart";
+        } else if (ctx.binaryTypes) {
+          for (const [type, media] of Object.entries<any>(content)) {
+            if (deref(ctx, media?.schema)?.format !== "binary") continue;
+            bodySchema = media.schema;
+            binaryBodyType = type.includes("*") ? "application/octet-stream" : type;
+            break;
+          }
         }
       }
       if (bodySchema !== undefined) {
@@ -2282,10 +2498,15 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
           // surface.
           const conv = convertSchema(ctx, bodySchema, `${opName}RequestBody`, 0, "in");
           if (conv.target !== PRELUDE.Document) {
+            const bodyDoc =
+              binaryBodyType === undefined
+                ? undefined
+                : trimDescription(deref(ctx, bodySchema)?.description);
             addMember("body", {
               target: conv.target,
               traits: {
                 "smithy.api#httpPayload": {},
+                ...(bodyDoc ? { "smithy.api#documentation": bodyDoc } : {}),
                 ...(bodyRequired ? { "smithy.api#required": {} } : {}),
                 ...(conv.nullable ? { [NULLABLE_TRAIT]: {} } : {}),
               },
@@ -2314,12 +2535,41 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
       // gives the other two a bare `{"nullable": true}` — and honouring it
       // generates an output struct with required members that then fails to
       // decode against the empty body on every successful call.
+      const stream =
+        options.serverStreaming === true && method !== "head"
+          ? streamItemSchema(ctx, op.responses, successStatuses)
+          : undefined;
+      const streamItem = stream?.schema;
       const { schema: respSchema } =
-        method === "head"
+        method === "head" || streamItem !== undefined
           ? { schema: undefined }
           : successSchema(ctx, op.responses, successStatuses);
       let outputTarget: string = PRELUDE.Unit;
-      if (respSchema !== undefined) {
+      if (streamItem !== undefined) {
+        // A stream collects as `{ items }`: each message of the stream is
+        // one element, and `.stream()` emits them as they arrive.
+        const items = convertSchema(
+          ctx,
+          { type: "array", items: streamItem },
+          `${opName}ResponseItems`,
+          0,
+          "out",
+        ).target;
+        outputTarget = addShape(ctx, `${opName}Response`, {
+          type: "structure",
+          members: {
+            items: {
+              target: items,
+              traits: {
+                "smithy.api#required": {},
+                "smithy.api#documentation":
+                  "Every message of the stream, in order, as the server wrote them.",
+              },
+            },
+          },
+          traits: { "smithy.api#output": {} },
+        });
+      } else if (respSchema !== undefined) {
         const flat = flattenObject(ctx, respSchema);
         if (Object.keys(flat.properties).length > 0) {
           const resolved = deref(ctx, respSchema);
@@ -2430,7 +2680,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         if (body !== undefined) errorBodies.push({ status: Number(status), target: body });
         if (defaultErrorStatuses.has(status)) continue;
         if (discriminator !== undefined) {
-          const tagged = taggedErrorsOf(ctx, op.responses[status], discriminator);
+          const tagged = taggedOf(op.responses[status]);
           for (const { tag, description } of tagged.tags) {
             const id = tagIds.get(tag)!;
             const used = usedTags.get(tag) ?? { statuses: [], description };
@@ -2458,12 +2708,18 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         code: 200,
       };
       if (contentType === "multipart") httpTrait.contentType = "multipart";
+      if (binaryBodyType !== undefined) httpTrait.bodyMediaType = binaryBodyType;
       const server = serverName(op.servers ?? (pathItem as any).servers);
       if (server !== undefined) httpTrait.server = server;
       const traits: Record<string, any> = { "smithy.api#http": httpTrait };
       const documentation = opDoc(op);
       if (documentation) traits["smithy.api#documentation"] = documentation;
       if (pagination) traits["smithy.api#paginated"] = pagination;
+      if (stream !== undefined) {
+        traits[SERVER_STREAMING_TRAIT] = stream.envelope
+          ? { mediaType: stream.mediaType, envelope: true }
+          : { mediaType: stream.mediaType };
+      }
       if (errorBodies.length > 0) traits[ERROR_BODIES_TRAIT] = errorBodies;
       if (contentType) traits[CONTENT_TYPE_TRAIT] = contentType;
       if (options.apiVersion !== undefined) {

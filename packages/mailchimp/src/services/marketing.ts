@@ -34333,8 +34333,8 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           workflow_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/automations/{workflow_id}", code: 200 })),
       ).annotate({ identifier: "GetAutomationRequest" });
   }
@@ -34346,8 +34346,8 @@ function __c10(j: number): any {
         S.Struct({
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           before_create_time: S.optional(S.String.pipe(T.Query())),
           since_create_time: S.optional(S.String.pipe(T.Query())),
           before_start_time: S.optional(S.String.pipe(T.Query())),
@@ -34373,8 +34373,8 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           batch_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/batches/{batch_id}", code: 200 })),
       ).annotate({ identifier: "GetBatchRequest" });
   }
@@ -34402,8 +34402,8 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/batches", code: 200 })),
@@ -34426,8 +34426,8 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           batch_webhook_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/batch-webhooks/{batch_webhook_id}", code: 200 })),
       ).annotate({ identifier: "GetBatchWebhookRequest" });
   }
@@ -34437,8 +34437,8 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/batch-webhooks", code: 200 })),
@@ -34461,8 +34461,8 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           include_resend_shortcut_eligibility: S.optional(S.Boolean.pipe(T.Query())),
           include_resend_shortcut_usage: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/campaigns/{campaign_id}", code: 200 })),
@@ -34476,8 +34476,8 @@ function __c17(j: number): any {
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
           report_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -34513,8 +34513,8 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/reports/{campaign_id}/abuse-reports", code: 200 })),
       ).annotate({ identifier: "GetCampaignAbuseReportsRequest" });
     case 1:
@@ -34536,8 +34536,8 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/reports/{campaign_id}/advice", code: 200 })),
       ).annotate({ identifier: "GetCampaignAdviceRequest" });
     case 1:
@@ -34691,8 +34691,8 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           sort_field: S.optional(S.String.pipe(T.Query())),
@@ -34763,8 +34763,8 @@ function __c29(j: number): any {
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
           link_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -34781,8 +34781,8 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/campaigns/{campaign_id}/content", code: 200 })),
       ).annotate({ identifier: "GetCampaignContentRequest" });
   }
@@ -34817,8 +34817,8 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folder_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/campaign-folders/{folder_id}", code: 200 })),
       ).annotate({ identifier: "GetCampaignFolderRequest" });
   }
@@ -34828,8 +34828,8 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/campaign-folders", code: 200 })),
@@ -34856,8 +34856,8 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           since: S.optional(S.String.pipe(T.Query())),
@@ -34917,8 +34917,8 @@ function __c37(j: number): any {
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
           subscriber_hash: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -34957,8 +34957,8 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/reports/{campaign_id}/sent-to", code: 200 })),
@@ -34982,8 +34982,8 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/reports/{campaign_id}", code: 200 })),
       ).annotate({ identifier: "GetCampaignReportRequest" });
   }
@@ -34993,8 +34993,8 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
@@ -35052,8 +35052,8 @@ function __c43(j: number): any {
           store_id: S.String.pipe(T.Label()),
           cart_id: S.String.pipe(T.Label()),
           line_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -35103,8 +35103,8 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connected_site_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/connected-sites/{connected_site_id}", code: 200 })),
       ).annotate({ identifier: "GetConnectedSiteRequest" });
   }
@@ -35114,8 +35114,8 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/connected-sites", code: 200 })),
@@ -35138,8 +35138,8 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           template_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/templates/{template_id}/default-content", code: 200 }),
         ),
@@ -35169,8 +35169,8 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/reports/{campaign_id}/domain-performance", code: 200 }),
         ),
@@ -35212,8 +35212,8 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           sort_field: S.optional(S.String.pipe(T.Query())),
@@ -35260,8 +35260,8 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/reports/{campaign_id}/eepurl", code: 200 })),
       ).annotate({ identifier: "GetEepurlActivityForCampaignRequest" });
     case 1:
@@ -35335,8 +35335,8 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           since: S.optional(S.String.pipe(T.Query())),
@@ -35556,8 +35556,8 @@ function __c59(j: number): any {
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
           subscriber_hash: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           since: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -35575,8 +35575,8 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           outreach_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           sort_field: S.optional(S.String.pipe(T.Query())),
@@ -35596,8 +35596,8 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           outreach_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/reporting/facebook-ads/{outreach_id}", code: 200 })),
       ).annotate({ identifier: "GetFacebookAdReportRequest" });
   }
@@ -35726,8 +35726,8 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           sort_field: S.optional(S.String.pipe(T.Query())),
@@ -35752,8 +35752,8 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/campaigns/{campaign_id}/feedback", code: 200 })),
       ).annotate({ identifier: "GetFeedbackRequest" });
     case 1:
@@ -35792,8 +35792,8 @@ function __c65(j: number): any {
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
           feedback_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -35810,8 +35810,8 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           file_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/file-manager/files/{file_id}", code: 200 })),
       ).annotate({ identifier: "GetFileRequest" });
   }
@@ -35843,8 +35843,8 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folder_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/file-manager/folders/{folder_id}", code: 200 })),
       ).annotate({ identifier: "GetFolderRequest" });
   }
@@ -35856,8 +35856,8 @@ function __c69(j: number): any {
         S.Struct({
           list_id: S.String.pipe(T.Label()),
           interest_category_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -35876,8 +35876,8 @@ function __c70(j: number): any {
           list_id: S.String.pipe(T.Label()),
           interest_category_id: S.String.pipe(T.Label()),
           interest_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -35951,8 +35951,8 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           outreach_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/reporting/landing-pages/{outreach_id}", code: 200 }),
         ),
@@ -36034,8 +36034,8 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/reporting/landing-pages", code: 200 })),
@@ -36058,8 +36058,8 @@ function __c78(j: number): any {
       return S.suspend(() =>
         S.Struct({
           list_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           include_total_contacts: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/lists/{list_id}", code: 200 })),
       ).annotate({ identifier: "GetListRequest" });
@@ -36072,8 +36072,8 @@ function __c79(j: number): any {
         S.Struct({
           list_id: S.String.pipe(T.Label()),
           report_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -36106,8 +36106,8 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           list_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/lists/{list_id}/abuse-reports", code: 200 })),
@@ -36131,8 +36131,8 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           list_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/lists/{list_id}/clients", code: 200 })),
       ).annotate({ identifier: "GetListClientsRequest" });
     case 1:
@@ -36161,8 +36161,8 @@ function __c83(j: number): any {
       return S.suspend(() =>
         S.Struct({
           list_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           sort_field: S.optional(S.String.pipe(T.Query())),
@@ -36211,8 +36211,8 @@ function __c85(j: number): any {
         S.Struct({
           list_id: S.String.pipe(T.Label()),
           month: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/lists/{list_id}/growth-history/{month}", code: 200 }),
         ),
@@ -36225,8 +36225,8 @@ function __c86(j: number): any {
       return S.suspend(() =>
         S.Struct({
           list_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
@@ -36253,8 +36253,8 @@ function __c87(j: number): any {
       return S.suspend(() =>
         S.Struct({
           list_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/lists/{list_id}/locations", code: 200 })),
       ).annotate({ identifier: "GetListLocationsRequest" });
     case 1:
@@ -36321,8 +36321,8 @@ function __c90(j: number): any {
         S.Struct({
           list_id: S.String.pipe(T.Label()),
           subscriber_hash: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/lists/{list_id}/members/{subscriber_hash}", code: 200 }),
         ),
@@ -36336,9 +36336,9 @@ function __c91(j: number): any {
         S.Struct({
           list_id: S.String.pipe(T.Label()),
           subscriber_hash: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          action: S.optional(__S(3040, __c190, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          action: S.optional(__S(3040, __c190, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -36381,11 +36381,11 @@ function __c92(j: number): any {
         S.Struct({
           list_id: S.String.pipe(T.Label()),
           subscriber_hash: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
-          activity_filters: S.optional(__S(3040, __c190, 0).pipe(T.Query())),
+          activity_filters: S.optional(__S(3040, __c190, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -36414,8 +36414,8 @@ function __c93(j: number): any {
           subscriber_hash: S.String.pipe(T.Label()),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -36451,8 +36451,8 @@ function __c94(j: number): any {
         S.Struct({
           list_id: S.String.pipe(T.Label()),
           subscriber_hash: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -36492,8 +36492,8 @@ function __c95(j: number): any {
           list_id: S.String.pipe(T.Label()),
           subscriber_hash: S.String.pipe(T.Label()),
           note_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -36513,8 +36513,8 @@ function __c96(j: number): any {
           subscriber_hash: S.String.pipe(T.Label()),
           sort_field: S.optional(S.String.pipe(T.Query())),
           sort_dir: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -36545,8 +36545,8 @@ function __c97(j: number): any {
       return S.suspend(() =>
         S.Struct({
           list_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           email_type: S.optional(S.String.pipe(T.Query())),
@@ -36590,8 +36590,8 @@ function __c99(j: number): any {
         S.Struct({
           list_id: S.String.pipe(T.Label()),
           subscriber_hash: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -36629,8 +36629,8 @@ function __c100(j: number): any {
         S.Struct({
           list_id: S.String.pipe(T.Label()),
           merge_id: S.String.pipe(T.Label()),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/lists/{list_id}/merge-fields/{merge_id}", code: 200 }),
         ),
@@ -36661,8 +36661,8 @@ function __c103(j: number): any {
       return S.suspend(() =>
         S.Struct({
           list_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
@@ -36691,8 +36691,8 @@ function __c104(j: number): any {
           list_id: S.String.pipe(T.Label()),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/lists/{list_id}/activity", code: 200 })),
       ).annotate({ identifier: "GetListRecentActivityRequest" });
     case 1:
@@ -36843,8 +36843,8 @@ function __c109(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/reports/{campaign_id}/locations", code: 200 })),
@@ -36879,8 +36879,8 @@ function __c110(j: number): any {
         S.Struct({
           store_id: S.String.pipe(T.Label()),
           order_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -36899,8 +36899,8 @@ function __c111(j: number): any {
           store_id: S.String.pipe(T.Label()),
           order_id: S.String.pipe(T.Label()),
           line_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -36917,8 +36917,8 @@ function __c112(j: number): any {
       return S.suspend(() =>
         S.Struct({
           page_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/landing-pages/{page_id}", code: 200 })),
       ).annotate({ identifier: "GetPageRequest" });
   }
@@ -36929,8 +36929,8 @@ function __c113(j: number): any {
       return S.suspend(() =>
         S.Struct({
           page_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/landing-pages/{page_id}/content", code: 200 })),
       ).annotate({ identifier: "GetPageContentRequest" });
     case 1:
@@ -36982,8 +36982,8 @@ function __c116(j: number): any {
           store_id: S.String.pipe(T.Label()),
           product_id: S.String.pipe(T.Label()),
           image_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -37001,8 +37001,8 @@ function __c117(j: number): any {
         S.Struct({
           store_id: S.String.pipe(T.Label()),
           product_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -37033,8 +37033,8 @@ function __c118(j: number): any {
           store_id: S.String.pipe(T.Label()),
           product_id: S.String.pipe(T.Label()),
           variant_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -37052,8 +37052,8 @@ function __c119(j: number): any {
         S.Struct({
           store_id: S.String.pipe(T.Label()),
           product_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -37084,8 +37084,8 @@ function __c120(j: number): any {
           store_id: S.String.pipe(T.Label()),
           promo_rule_id: S.String.pipe(T.Label()),
           promo_code_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -37103,8 +37103,8 @@ function __c121(j: number): any {
         S.Struct({
           store_id: S.String.pipe(T.Label()),
           promo_rule_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -37135,8 +37135,8 @@ function __c122(j: number): any {
         S.Struct({
           store_id: S.String.pipe(T.Label()),
           promo_rule_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -37183,8 +37183,8 @@ function __c125(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/", code: 200 })),
       ).annotate({ identifier: "GetRootRequest" });
     case 1:
@@ -37356,8 +37356,8 @@ function __c129(j: number): any {
         S.Struct({
           list_id: S.String.pipe(T.Label()),
           segment_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           include_cleaned: S.optional(S.Boolean.pipe(T.Query())),
           include_transactional: S.optional(S.Boolean.pipe(T.Query())),
           include_unsubscribed: S.optional(S.Boolean.pipe(T.Query())),
@@ -37374,8 +37374,8 @@ function __c130(j: number): any {
         S.Struct({
           list_id: S.String.pipe(T.Label()),
           segment_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           include_cleaned: S.optional(S.Boolean.pipe(T.Query())),
@@ -37407,8 +37407,8 @@ function __c131(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/campaigns/{campaign_id}/send-checklist", code: 200 }),
         ),
@@ -37440,8 +37440,8 @@ function __c132(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sms_campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/sms-campaigns/{sms_campaign_id}", code: 200 })),
       ).annotate({ identifier: "GetSmsCampaignRequest" });
   }
@@ -37452,8 +37452,8 @@ function __c133(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sms_campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/sms-campaigns/{sms_campaign_id}/content", code: 200 }),
         ),
@@ -37505,8 +37505,8 @@ function __c135(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/sms-campaigns", code: 200 })),
@@ -37529,8 +37529,8 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           store_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/ecommerce/stores/{store_id}", code: 200 })),
       ).annotate({ identifier: "GetStoreRequest" });
   }
@@ -37542,8 +37542,8 @@ function __c137(j: number): any {
         S.Struct({
           store_id: S.String.pipe(T.Label()),
           cart_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/ecommerce/stores/{store_id}/carts/{cart_id}", code: 200 }),
         ),
@@ -37556,8 +37556,8 @@ function __c138(j: number): any {
       return S.suspend(() =>
         S.Struct({
           store_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/ecommerce/stores/{store_id}/carts", code: 200 })),
@@ -37582,8 +37582,8 @@ function __c139(j: number): any {
         S.Struct({
           store_id: S.String.pipe(T.Label()),
           customer_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -37636,8 +37636,8 @@ function __c141(j: number): any {
       return S.suspend(() =>
         S.Struct({
           store_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           customer_id: S.optional(S.String.pipe(T.Query())),
@@ -37670,8 +37670,8 @@ function __c143(j: number): any {
         S.Struct({
           store_id: S.String.pipe(T.Label()),
           product_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -37688,8 +37688,8 @@ function __c144(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/reports/{campaign_id}/sub-reports", code: 200 })),
       ).annotate({ identifier: "GetSubReportsForCampaignRequest" });
     case 1:
@@ -37711,8 +37711,8 @@ function __c145(j: number): any {
           campaign_id: S.String.pipe(T.Label()),
           link_id: S.String.pipe(T.Label()),
           subscriber_hash: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -37750,8 +37750,8 @@ function __c147(j: number): any {
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
           subscriber_hash: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -37769,8 +37769,8 @@ function __c148(j: number): any {
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
           link_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -37812,8 +37812,8 @@ function __c150(j: number): any {
         S.Struct({
           survey_id: S.String.pipe(T.Label()),
           question_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           respondent_familiarity_is: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -37870,8 +37870,8 @@ function __c152(j: number): any {
         S.Struct({
           survey_id: S.String.pipe(T.Label()),
           question_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -37940,8 +37940,8 @@ function __c154(j: number): any {
       return S.suspend(() =>
         S.Struct({
           survey_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/reporting/surveys/{survey_id}/questions", code: 200 }),
         ),
@@ -38149,8 +38149,8 @@ function __c164(j: number): any {
       return S.suspend(() =>
         S.Struct({
           survey_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/reporting/surveys/{survey_id}", code: 200 })),
       ).annotate({ identifier: "GetSurveyReportRequest" });
   }
@@ -38180,8 +38180,8 @@ function __c166(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/reporting/surveys", code: 200 })),
@@ -38242,8 +38242,8 @@ function __c168(j: number): any {
       return S.suspend(() =>
         S.Struct({
           survey_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           answered_question: S.optional(S.Number.pipe(T.Query())),
           chose_answer: S.optional(S.String.pipe(T.Query())),
           respondent_familiarity_is: S.optional(S.String.pipe(T.Query())),
@@ -38278,8 +38278,8 @@ function __c169(j: number): any {
       return S.suspend(() =>
         S.Struct({
           template_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/templates/{template_id}", code: 200 })),
       ).annotate({ identifier: "GetTemplateRequest" });
   }
@@ -38290,8 +38290,8 @@ function __c170(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folder_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/template-folders/{folder_id}", code: 200 })),
       ).annotate({ identifier: "GetTemplateFolderRequest" });
   }
@@ -38301,8 +38301,8 @@ function __c171(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/template-folders", code: 200 })),
@@ -38314,8 +38314,8 @@ function __c172(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           created_by: S.optional(S.String.pipe(T.Query())),
@@ -38347,8 +38347,8 @@ function __c173(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/reports/{campaign_id}/unsubscribed", code: 200 })),
@@ -38392,8 +38392,8 @@ function __c175(j: number): any {
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
           subscriber_hash: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -38577,8 +38577,8 @@ function __c182(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/account-exports", code: 200 })),
@@ -38621,8 +38621,8 @@ function __c184(j: number): any {
       return S.suspend(() =>
         S.Struct({
           audience_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
@@ -38650,8 +38650,8 @@ function __c185(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/audiences", code: 200 })),
@@ -38672,8 +38672,8 @@ function __c186(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
@@ -38707,8 +38707,8 @@ function __c188(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folder_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
@@ -38760,8 +38760,8 @@ function __c192(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           created_by: S.optional(S.String.pipe(T.Query())),
@@ -38788,8 +38788,8 @@ function __c193(j: number): any {
         S.Struct({
           list_id: S.String.pipe(T.Label()),
           interest_category_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -38819,8 +38819,8 @@ function __c194(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           campaign_id: S.optional(S.String.pipe(T.Query())),
@@ -38845,8 +38845,8 @@ function __c195(j: number): any {
       return S.suspend(() =>
         S.Struct({
           store_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -38872,8 +38872,8 @@ function __c196(j: number): any {
       return S.suspend(() =>
         S.Struct({
           list_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
@@ -38905,8 +38905,8 @@ function __c197(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/ecommerce/stores", code: 200 })),
@@ -39451,8 +39451,8 @@ function __c220(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           query: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/search-campaigns", code: 200 })),
       ).annotate({ identifier: "SearchCampaignsRequest" });
@@ -39480,8 +39480,8 @@ function __c221(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           query: S.String.pipe(T.Query()),
           list_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/search-members", code: 200 })),
@@ -42891,8 +42891,8 @@ function __c378(j: number): any {
       return S.suspend(() =>
         S.Struct({
           export_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/account-exports/{export_id}", code: 200 })),
       ).annotate({ identifier: "GetAccountExportsRequest" });
   }
@@ -42903,8 +42903,8 @@ function __c379(j: number): any {
       return S.suspend(() =>
         S.Struct({
           outreach_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/facebook-ads/{outreach_id}", code: 200 })),
       ).annotate({ identifier: "GetAdRequest" });
   }
@@ -43089,8 +43089,8 @@ function __c382(j: number): any {
         S.Struct({
           sort_dir: S.optional(S.String.pipe(T.Query())),
           sort_field: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/landing-pages", code: 200 })),
       ).annotate({ identifier: "GetAllRequest" });
@@ -43111,8 +43111,8 @@ function __c383(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
@@ -43310,8 +43310,8 @@ function __c386(j: number): any {
         S.Struct({
           store_id: S.String.pipe(T.Label()),
           cart_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -43383,8 +43383,8 @@ function __c389(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           sort_field: S.optional(S.String.pipe(T.Query())),
@@ -43408,8 +43408,8 @@ function __c390(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           before_date_created: S.optional(S.String.pipe(T.Query())),
@@ -43451,8 +43451,8 @@ function __c391(j: number): any {
         S.Struct({
           store_id: S.String.pipe(T.Label()),
           order_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -43481,8 +43481,8 @@ function __c392(j: number): any {
       return S.suspend(() =>
         S.Struct({
           store_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           email_address: S.optional(S.String.pipe(T.Query())),
@@ -43509,8 +43509,8 @@ function __c393(j: number): any {
       return S.suspend(() =>
         S.Struct({
           store_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/ecommerce/stores/{store_id}/products", code: 200 })),
@@ -43545,8 +43545,8 @@ function __c395(j: number): any {
         S.Struct({
           audience_id: S.String.pipe(T.Label()),
           contact_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -43563,8 +43563,8 @@ function __c396(j: number): any {
       return S.suspend(() =>
         S.Struct({
           audience_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/audiences/{audience_id}", code: 200 })),
       ).annotate({ identifier: "GetAudienceIdRequest" });
   }
@@ -43594,8 +43594,8 @@ function __c398(j: number): any {
       return S.suspend(() =>
         S.Struct({
           app_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/authorized-apps/{app_id}", code: 200 })),
       ).annotate({ identifier: "GetAuthorizedAppRequest" });
   }
@@ -43619,8 +43619,8 @@ function __c400(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
-          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query())),
+          fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
+          exclude_fields: S.optional(__S(2592, __c162, 0).pipe(T.Query(), T.CommaDelimited())),
           count: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/authorized-apps", code: 200 })),

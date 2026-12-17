@@ -13951,14 +13951,12 @@ export type PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0Alg
   | "token_bucket";
 export type PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0KeysList =
   Array<string>;
-export type PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0ActionCase0 =
+export type PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0Action =
   | "log"
   | "challenge"
   | "deny"
-  | "rate_limit";
-export type PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0Action =
-  | PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0ActionCase0
-  | string;
+  | "rate_limit"
+  | (string & {});
 export interface PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0 {
   algo: PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0Algo | (string & {});
   window: number;
@@ -17359,7 +17357,7 @@ export type ClearPageIntegrityInventoryError =
   | Forbidden
   | NotFound
   | VercelOpError;
-/** Clear Page Integrity Inventory Clear all Page Integrity inventory resources for a project. */
+/** Clear Page Integrity Inventory Clear all Page Integrity inventory items for a project. Even if the inventory is already empty, this operation deletes saved `connect-src` normalization rules and disables blocking by switching enforcement to `report-only`. */
 export const clearPageIntegrityInventory: API.OperationMethod<
   ClearPageIntegrityInventoryRequest,
   ClearPageIntegrityInventoryResponse,
@@ -17586,7 +17584,7 @@ export const getPageIntegrityScriptSrcPreview: API.OperationMethod<
 }));
 
 export type GetSecurityFirewallConfigError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Returns activated WAF config Lists WAF configs for a project */
+/** Returns activated WAF config Lists WAF configs for a project. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists. */
 export const getSecurityFirewallConfig: API.OperationMethod<
   GetSecurityFirewallConfigRequest,
   GetSecurityFirewallConfigResponse,
@@ -17749,7 +17747,7 @@ export const listSuggestedScriptApprovalPatterns: API.OperationMethod<
 }));
 
 export type ListTeamFirewallConfigsError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Read Team Firewall Configuration List the team-scoped WAF config: returns the `active` and `draft` versions in a single call (the shape the editor consumes). Team-scoped mirror of list-firewall-config. */
+/** Read Team Firewall Configuration Lists WAF configs for a team. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists. */
 export const listTeamFirewallConfigs: API.OperationMethod<
   ListTeamFirewallConfigsRequest,
   ListTeamFirewallConfigsResponse,

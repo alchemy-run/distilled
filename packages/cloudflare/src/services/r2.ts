@@ -1980,12 +1980,12 @@ export interface PutObjectRequest {
   contentLength?: number | undefined;
   /** Storage class for this object. Overrides the bucket default. */
   cfR2StorageClass?: StorageClass | (string & {}) | undefined;
+  /** The object content -- sent verbatim as the request body. */
+  body?: RawBody | undefined;
   /** The key (name) to assign to the object. May contain slashes for path-like keys. Slashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded (i.e. `%2F`); other reserved characters should be percent-encoded as usual. */
   objectName: string;
   /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
   jurisdiction?: PutObjectRequestJurisdiction | (string & {}) | undefined;
-  /** The object content -- sent verbatim as the request body. */
-  body?: RawBody | undefined;
   /** MIME type stored with the object. */
   content_type?: string | undefined;
   /** Content disposition of the object. */
@@ -5035,9 +5035,9 @@ function __c63(j: number): any {
           contentType: S.optional(S.String.pipe(T.Header("Content-Type"))),
           contentLength: S.optional(S.Number.pipe(T.Header("Content-Length"))),
           cfR2StorageClass: S.optional(S.String.pipe(T.Header("cf-r2-storage-class"))),
+          body: S.optional(RawBody.pipe(T.HttpBody())),
           objectName: S.String.pipe(T.Label("object_name")),
           jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
-          body: S.optional(RawBody.pipe(T.HttpBody())),
           content_type: S.optional(S.String.pipe(T.Header("Content-Type"))),
           contentDisposition: S.optional(S.String.pipe(T.Header("Content-Disposition"))),
           contentEncoding: S.optional(S.String.pipe(T.Header("Content-Encoding"))),

@@ -135,12 +135,12 @@ export interface UrlNotification {
 }
 /** Summary of the most recent Indexing API notifications successfully received, for a given URL. */
 export interface UrlNotificationMetadata {
-  /** URL to which this metadata refers. */
-  url?: string | undefined;
   /** Latest notification received with type `URL_UPDATED`. */
   latestUpdate?: UrlNotification | undefined;
   /** Latest notification received with type `URL_REMOVED`. */
   latestRemove?: UrlNotification | undefined;
+  /** URL to which this metadata refers. */
+  url?: string | undefined;
 }
 export interface PublishUrlNotificationsRequest extends UrlNotification {
   /** Selector specifying which fields to include in a partial response. */
@@ -223,9 +223,9 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
           latestUpdate: S.optional(__S(2, __c1, 0)),
           latestRemove: S.optional(__S(2, __c1, 0)),
+          url: S.optional(S.String),
         }),
       ).annotate({ identifier: "UrlNotificationMetadata" });
   }

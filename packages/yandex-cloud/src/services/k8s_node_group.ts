@@ -46,10 +46,10 @@ export interface DiskSpec {
   /** Size of the disk, specified in bytes. */
   diskSize?: string | undefined;
 }
-export type IpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6";
+export type IpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6" | (string & {});
 export interface OneToOneNatSpec {
   /** IP version for the public IP address. */
-  ipVersion?: IpVersion | (string & {}) | undefined;
+  ipVersion?: IpVersion | undefined;
 }
 export interface DnsRecordSpec {
   /** FQDN (required). */
@@ -91,15 +91,20 @@ export interface PlacementPolicy {
 export type NodeTemplateNetworkSettingsType =
   | "TYPE_UNSPECIFIED"
   | "STANDARD"
-  | "SOFTWARE_ACCELERATED";
+  | "SOFTWARE_ACCELERATED"
+  | (string & {});
 export interface NodeTemplateNetworkSettings {
   /** Network type that specifies the network configuration for the node group instances. */
-  type?: NodeTemplateNetworkSettingsType | (string & {}) | undefined;
+  type?: NodeTemplateNetworkSettingsType | undefined;
 }
-export type NodeTemplateContainerRuntimeSettingsType = "TYPE_UNSPECIFIED" | "DOCKER" | "CONTAINERD";
+export type NodeTemplateContainerRuntimeSettingsType =
+  | "TYPE_UNSPECIFIED"
+  | "DOCKER"
+  | "CONTAINERD"
+  | (string & {});
 export interface NodeTemplateContainerRuntimeSettings {
   /** Type of container runtime. */
-  type?: NodeTemplateContainerRuntimeSettingsType | (string & {}) | undefined;
+  type?: NodeTemplateContainerRuntimeSettingsType | undefined;
 }
 export interface NodeTemplateContainerNetworkSettings {
   /** MTU (Maximum Transmission Unit) size for pod network interfaces. */
@@ -108,12 +113,13 @@ export interface NodeTemplateContainerNetworkSettings {
 export type GpuSettingsGpuEnvironment =
   | "GPU_ENVIRONMENT_UNSPECIFIED"
   | "RUNC_DRIVERS_CUDA"
-  | "RUNC";
+  | "RUNC"
+  | (string & {});
 export interface GpuSettings {
   /** GPU cluster id, that mk8s node will join. */
   gpuClusterId?: string | undefined;
   /** GPU environment configured on node. */
-  gpuEnvironment?: GpuSettingsGpuEnvironment | (string & {}) | undefined;
+  gpuEnvironment?: GpuSettingsGpuEnvironment | undefined;
 }
 export interface NodeTemplate {
   /** Name of the instance. In order to be unique it must contain at least on of instance unique placeholders: {instance.short_id} {instance.index} combination of {instance.zone_id} and {instance.index_in_zone} Example: my-instance-{instance.index} If not set, default is used: {instance_group.id}-{instance.short_id} It may also contain another placeholders, see metadata doc for full list. */
@@ -209,8 +215,9 @@ export type DayOfWeek =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
-export type DayOfWeekList = Array<DayOfWeek | (string & {})>;
+  | "SUNDAY"
+  | (string & {});
+export type DayOfWeekList = Array<DayOfWeek>;
 export interface DaysOfWeekMaintenanceWindow {
   /** Days of the week when automatic updates are allowed. */
   days?: DayOfWeekList | undefined;
@@ -244,14 +251,15 @@ export type TaintEffect =
   | "EFFECT_UNSPECIFIED"
   | "NO_SCHEDULE"
   | "PREFER_NO_SCHEDULE"
-  | "NO_EXECUTE";
+  | "NO_EXECUTE"
+  | (string & {});
 export interface Taint {
   /** The taint key to be applied to a node. */
   key?: string | undefined;
   /** The taint value corresponding to the taint key. */
   value?: string | undefined;
   /** The effect of the taint on pods that do not tolerate the taint. */
-  effect?: TaintEffect | (string & {}) | undefined;
+  effect?: TaintEffect | undefined;
 }
 export type TaintList = Array<Taint>;
 /** NodeGroupWorkloadIdentityFederation contains configuration for Workload Identity Federation. */
@@ -365,7 +373,8 @@ export type NodeGroupStatus =
   | "STOPPING"
   | "STOPPED"
   | "DELETING"
-  | "STARTING";
+  | "STARTING"
+  | (string & {});
 export interface VersionInfo {
   /** Current Kubernetes version, format: major.minor (e.g. 1.15). */
   currentVersion: string;
@@ -494,7 +503,8 @@ export type NodeStatus =
   | "READY"
   | "MISSING"
   | "STOPPED"
-  | "UNKNOWN";
+  | "UNKNOWN"
+  | (string & {});
 /** Node specification. */
 export interface NodeSpec {
   /** Node group specified resources. */

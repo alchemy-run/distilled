@@ -2811,6 +2811,7 @@ export interface EventView {
   Environment?: string | undefined;
   Measurements?: FloatKeyValueList | null | undefined;
   Tags?: StringKeyValueList | null | undefined;
+  RawResourceUrl?: string | undefined;
 }
 export interface SymbolicatedView {
   SymbolicationVersion?: number | undefined;
@@ -2947,6 +2948,7 @@ export interface ExplorationEventItem {
   EventProperties?: StringKeyValueList | null | undefined;
   ExceptionStacks?: ExplorationExceptionStackList | null | undefined;
   Tags?: StringKeyValueList | undefined;
+  RawResourceUrl?: string | undefined;
 }
 export type ExplorationEventItemList = Array<ExplorationEventItem>;
 export interface DescribeTDEMEventSearchResponse {
@@ -7910,6 +7912,7 @@ function __c31(j: number): any {
           Environment: S.optional(S.String),
           Measurements: S.optional(S.NullOr(__S(513, __c32, 1))),
           Tags: S.optional(S.NullOr(__S(531, __c33, 3))),
+          RawResourceUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventView" });
     case 4:
@@ -8142,6 +8145,7 @@ function __c36(j: number): any {
           EventProperties: S.optional(S.NullOr(__S(531, __c33, 3))),
           ExceptionStacks: S.optional(S.NullOr(__S(529, __c33, 1))),
           Tags: S.optional(__S(531, __c33, 3)),
+          RawResourceUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExplorationEventItem" });
     case 1:

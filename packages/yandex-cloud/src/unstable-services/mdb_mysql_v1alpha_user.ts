@@ -49,8 +49,9 @@ export type PermissionPrivilege =
   | "SELECT"
   | "SHOW_VIEW"
   | "TRIGGER"
-  | "UPDATE";
-export type PermissionPrivilegeList = Array<PermissionPrivilege | (string & {})>;
+  | "UPDATE"
+  | (string & {});
+export type PermissionPrivilegeList = Array<PermissionPrivilege>;
 export interface Permission {
   /** Name of the database that the permission grants access to. */
   databaseName?: string | undefined;

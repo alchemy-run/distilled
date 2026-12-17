@@ -45,4 +45,15 @@ export {
   rawResponseRootSymbol,
 } from "@distilled.cloud/core/protocol-rest";
 
-export { sse } from "./sse.ts";
+import { make as makeSse } from "@distilled.cloud/core/sse";
+
+/**
+ * The framing of a turn's Server-Sent Events (createResponse with `stream:
+ * true`, streamResponse): each event is one `AgentStreamEvent`, `{ event,
+ * data }`, and the stream ends after `response.completed` or
+ * `response.failed`, where the server closes it.
+ */
+export const sse = /*@__PURE__*/ makeSse({
+  envelope: true,
+  last: ["response.completed", "response.failed"],
+});

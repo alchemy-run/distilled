@@ -93,11 +93,11 @@
       "path": "./packages/discord/tsconfig.scripts.json"
     },
     {
-      "path": "./packages/expo-eas/tsconfig.json"
+      "path": "./packages/expo/tsconfig.json"
     },
-    { "path": "./packages/expo-eas/tsconfig.test.json" },
+    { "path": "./packages/expo/tsconfig.test.json" },
     {
-      "path": "./packages/expo-eas/tsconfig.scripts.json"
+      "path": "./packages/expo/tsconfig.scripts.json"
     },
     {
       "path": "./packages/fly-io/tsconfig.json"
@@ -124,6 +124,12 @@
     },
     {
       "path": "./packages/github/tsconfig.scripts.json"
+    },
+    {
+      "path": "./packages/gitlab/tsconfig.json"
+    },
+    {
+      "path": "./packages/gitlab/tsconfig.scripts.json"
     },
     {
       "path": "./packages/hashnode/tsconfig.json"
@@ -297,6 +303,12 @@
     },
     {
       "path": "./packages/adyen/tsconfig.scripts.json"
+    },
+    {
+      "path": "./packages/confluence/tsconfig.json"
+    },
+    {
+      "path": "./packages/confluence/tsconfig.scripts.json"
     },
     {
       "path": "./packages/convex/tsconfig.json"

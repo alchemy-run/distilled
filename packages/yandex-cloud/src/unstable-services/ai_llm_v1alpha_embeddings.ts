@@ -31,10 +31,11 @@ const TELEMETRY = {
 export type EmbeddingRequestEmbeddingType =
   | "EMBEDDING_TYPE_UNSPECIFIED"
   | "EMBEDDING_TYPE_QUERY"
-  | "EMBEDDING_TYPE_DOCUMENT";
+  | "EMBEDDING_TYPE_DOCUMENT"
+  | (string & {});
 export interface EmbeddingEmbeddingsRequest {
   /** The type of embedding to be generated. */
-  embeddingType?: EmbeddingRequestEmbeddingType | (string & {}) | undefined;
+  embeddingType?: EmbeddingRequestEmbeddingType | undefined;
   /** The name or identifier of the model to be used for embedding. Possible value for now: `general:embedding`. */
   model?: string | undefined;
   /** The input text for which the embedding is requested. */

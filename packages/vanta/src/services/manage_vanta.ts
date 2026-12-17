@@ -1570,6 +1570,7 @@ export type CreateComplianceFrameworkRequestStandard =
   | "hipaa"
   | "hitruste1"
   | "iso9001"
+  | "iso9001_2026"
   | "iso27001"
   | "iso27001_2022"
   | "iso27017"
@@ -1730,7 +1731,8 @@ export type ControlDomain =
   | "TECHNICAL"
   | "BASIC"
   | "DERIVED";
-export type FrameworkId =
+/** The framework's id, such as `soc2` or the id of a custom framework. The `FrameworkId` enum values are deprecated aliases that are still accepted. */
+export type FrameworkSectionFrameworkId =
   | "AU_E_8"
   | "AWS_FTR"
   | "CCPA"
@@ -1766,9 +1768,8 @@ export type FrameworkId =
   | "SOC_2"
   | "SOX_ITGC"
   | "UK_CYBER_ESSENTIALS"
-  | "US_DATA_PRIVACY";
-/** The framework's id, such as `soc2` or the id of a custom framework. The `FrameworkId` enum values are deprecated aliases that are still accepted. */
-export type FrameworkSectionFrameworkId = FrameworkId | string;
+  | "US_DATA_PRIVACY"
+  | (string & {});
 export interface FrameworkSection {
   /** The framework's id, such as `soc2` or the id of a custom framework. The `FrameworkId` enum values are deprecated aliases that are still accepted. */
   frameworkId: FrameworkSectionFrameworkId;
@@ -7931,6 +7932,7 @@ export type UpdateComplianceFrameworkRequestStandard =
   | "hipaa"
   | "hitruste1"
   | "iso9001"
+  | "iso9001_2026"
   | "iso27001"
   | "iso27001_2022"
   | "iso27017"
@@ -21661,7 +21663,7 @@ function __c317(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          frameworkId: S.Unknown,
+          frameworkId: S.String,
           sectionId: S.String,
         }),
       ).annotate({ identifier: "FrameworkSection" });

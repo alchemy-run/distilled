@@ -296,7 +296,7 @@ function __c4(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           saved_query_id: S.optional(S.String.pipe(T.Query())),
-          saved_query_ids: S.optional(__S(16, __c4, 0).pipe(T.Query())),
+          saved_query_ids: S.optional(__S(16, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
           status: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

@@ -3,9 +3,9 @@
  * server-streaming operations: the `framing` config of an
  * `API.makeStreaming` operation (see `StreamFraming` in core/protocol-rest).
  *
- * Each non-empty line is one frame. `.stream(input)` emits each line as the
- * server writes it, decoded as one element of the output's `items`; a plain
- * call reads the whole body and collects the lines. A line that is not JSON
+ * Each non-empty line is one frame. The operation's stream emits each line
+ * as the server writes it, decoded as one element of the output's `items`.
+ * A line that is not JSON
  * fails with the SDK's parse error. Only programs that call such an
  * operation bundle this module and `effect/Stream`.
  */

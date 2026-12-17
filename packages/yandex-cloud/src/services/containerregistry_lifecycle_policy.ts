@@ -29,7 +29,7 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type LifecyclePolicyStatus = "STATUS_UNSPECIFIED" | "ACTIVE" | "DISABLED";
+export type LifecyclePolicyStatus = "STATUS_UNSPECIFIED" | "ACTIVE" | "DISABLED" | (string & {});
 export interface LifecycleRule {
   /** Description of the lifecycle policy rule. */
   description?: string | undefined;
@@ -51,7 +51,7 @@ export interface CreateLifecyclePolicyRequest {
   /** Description of lifecycle policy. */
   description?: string | undefined;
   /** Status of the lifecycle policy. */
-  status?: LifecyclePolicyStatus | (string & {}) | undefined;
+  status?: LifecyclePolicyStatus | undefined;
   /** The rules of the lifecycle policy. */
   rules?: LifecycleRuleList | undefined;
 }
@@ -294,7 +294,7 @@ export interface UpdateLifecyclePolicyRequest {
   /** Description of lifecycle policy. */
   description?: string | undefined;
   /** Status of the lifecycle policy. */
-  status?: LifecyclePolicyStatus | (string & {}) | undefined;
+  status?: LifecyclePolicyStatus | undefined;
   /** The rules of the lifecycle policy. */
   rules?: LifecycleRuleList | undefined;
 }

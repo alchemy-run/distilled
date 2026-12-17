@@ -28,8 +28,8 @@
 	url = https://github.com/distilled-mirror/spec-mirror-discord.git
 	shallow = true
 	ignore = dirty
-[submodule "packages/expo-eas/specs/spec-mirror-expo-eas"]
-	path = packages/expo-eas/specs/spec-mirror-expo-eas
+[submodule "packages/expo/specs/spec-mirror-expo-eas"]
+	path = packages/expo/specs/spec-mirror-expo-eas
 	url = https://github.com/distilled-mirror/spec-mirror-expo-eas.git
 	shallow = true
 	ignore = dirty
@@ -801,5 +801,15 @@ shallow = true
 [submodule "packages/radar/specs/spec-mirror-radar"]
 	path = packages/radar/specs/spec-mirror-radar
 	url = https://github.com/distilled-mirror/spec-mirror-radar.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/gitlab/specs/spec-mirror-gitlab"]
+	path = packages/gitlab/specs/spec-mirror-gitlab
+	url = https://github.com/distilled-mirror/spec-mirror-gitlab.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/confluence/specs/spec-mirror-confluence"]
+	path = packages/confluence/specs/spec-mirror-confluence
+	url = https://github.com/distilled-mirror/spec-mirror-confluence.git
 	ignore = dirty
 	shallow = true

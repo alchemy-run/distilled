@@ -37,7 +37,11 @@ export interface BatchGenerateDownloadURLsRequest {
   thumbnailIds?: StringList | undefined;
 }
 /** Image format of a thumbnail. */
-export type ThumbnailDownloadURLImageFormat = "IMAGE_FORMAT_UNSPECIFIED" | "JPEG" | "WEBP";
+export type ThumbnailDownloadURLImageFormat =
+  | "IMAGE_FORMAT_UNSPECIFIED"
+  | "JPEG"
+  | "WEBP"
+  | (string & {});
 /** Represents a URL for a specific scaled version of a thumbnail image. */
 export interface ThumbnailDownloadURLScaledURL {
   /** URL for downloading this scaled version of the thumbnail. */

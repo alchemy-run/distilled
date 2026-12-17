@@ -140,6 +140,22 @@ describe("request encoding", () => {
     );
   });
 
+  test("{+name} reserved expansion keeps %XX escapes, so an escaped '/' is sent once", async () => {
+    const { calls, layer } = fakeGoogle();
+    await run(getProjectsLocationsSecrets({ name: "projects/p/secrets/a%2Fb%2fc d" }), layer);
+    expect(calls[0].url.pathname).toBe("/v1/projects/p/secrets/a%2Fb%2fc%20d");
+  });
+
+  test("{+name} refuses an escaped dot segment without sending a request", async () => {
+    const { calls, layer } = fakeGoogle();
+    const error = await runFlip(
+      getProjectsLocationsSecrets({ name: "projects/p/secrets/%2E%2e" }),
+      layer,
+    );
+    expect(error).toMatchObject({ _tag: "InvalidInput", member: "name" });
+    expect(calls).toHaveLength(0);
+  });
+
   test("plain {param} labels are fully percent-encoded, including '/'", async () => {
     const { calls, layer } = fakeGoogle();
     await run(getObjects({ bucket: "b", object: "dir/sub file.txt" }), layer);

@@ -101,8 +101,14 @@ export interface AddDashboardsNodeGroupResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type OpenSearchGroupRole = "GROUP_ROLE_UNSPECIFIED" | "DATA" | "MANAGER" | "WARM" | "INGEST";
-export type OpenSearchGroupRoleList = Array<OpenSearchGroupRole | (string & {})>;
+export type OpenSearchGroupRole =
+  | "GROUP_ROLE_UNSPECIFIED"
+  | "DATA"
+  | "MANAGER"
+  | "WARM"
+  | "INGEST"
+  | (string & {});
+export type OpenSearchGroupRoleList = Array<OpenSearchGroupRole>;
 /** Configuration of the host group. */
 export interface OpenSearchCreateSpecNodeGroup {
   /** Name of the group. */
@@ -173,7 +179,11 @@ export interface BackupClusterResponse {
   response?: unknown | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
-export type ClusterEnvironment = "ENVIRONMENT_UNSPECIFIED" | "PRODUCTION" | "PRESTABLE";
+export type ClusterEnvironment =
+  | "ENVIRONMENT_UNSPECIFIED"
+  | "PRODUCTION"
+  | "PRESTABLE"
+  | (string & {});
 export type OpenSearchCreateSpecNodeGroupList = Array<OpenSearchCreateSpecNodeGroup>;
 /** OpenSearch server configuration settings. */
 export interface OpenSearchConfig2 {
@@ -241,11 +251,12 @@ export type WeeklySnapshotScheduleWeekDay =
   | "THU"
   | "FRI"
   | "SAT"
-  | "SUN";
+  | "SUN"
+  | (string & {});
 /** Weekly based snapshot schedule */
 export interface WeeklySnapshotSchedule {
   /** Day of the week */
-  day?: WeeklySnapshotScheduleWeekDay | (string & {}) | undefined;
+  day?: WeeklySnapshotScheduleWeekDay | undefined;
   /** The hour of the day in UTC timezone at which the backup should be created. */
   hour?: string | undefined;
   /** The minute of the hour at which the backup should be created. */
@@ -325,11 +336,12 @@ export type WeeklyMaintenanceWindowWeekDay =
   | "THU"
   | "FRI"
   | "SAT"
-  | "SUN";
+  | "SUN"
+  | (string & {});
 /** A weekly maintenance window. */
 export interface WeeklyMaintenanceWindow {
   /** Day of the week. */
-  day?: WeeklyMaintenanceWindowWeekDay | (string & {}) | undefined;
+  day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in the UTC timezone. */
   hour?: string | undefined;
 }
@@ -350,7 +362,8 @@ export type DayOfWeek =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
+  | "SUNDAY"
+  | (string & {});
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are [google.type.Date](https://github.com/googleapis/googleapis/blob/master/google/type/date.proto) and [google.protobuf.Timestamp](https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/timestamp.proto). */
 export interface TimeOfDay {
   /** Hours of day in 24 hour format. Should be from 0 to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
@@ -364,7 +377,7 @@ export interface TimeOfDay {
 }
 export interface MaintenanceWindowSlot {
   /** Day of the week. */
-  day?: DayOfWeek | (string & {}) | undefined;
+  day?: DayOfWeek | undefined;
   /** Start time in UTC. */
   startTime?: TimeOfDay | undefined;
   /** Slot duration. */
@@ -394,7 +407,7 @@ export interface CreateClusterRequest {
   /** Custom labels for the OpenSearch cluster as `key:value` pairs. For example, `"project": "mvp"` or `"source": "dictionary"`. */
   labels?: StringMap | undefined;
   /** Deployment environment of the OpenSearch cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** OpenSearch cluster configuration. */
   configSpec?: ConfigCreateSpec | undefined;
   /** ID of the network to create the cluster in. */
@@ -701,7 +714,7 @@ export interface ClusterConfig {
   /** Cloud storage configuration. */
   cloudStorage?: CloudStorage | undefined;
 }
-export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
 /** Current state of the cluster. */
 export type ClusterStatus =
   | "STATUS_UNKNOWN"
@@ -711,7 +724,8 @@ export type ClusterStatus =
   | "UPDATING"
   | "STOPPING"
   | "STOPPED"
-  | "STARTING";
+  | "STARTING"
+  | (string & {});
 export interface MaintenanceOperation {
   /** The description of the operation. */
   info: string;
@@ -903,8 +917,8 @@ export interface ListHostsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
-export type HostType = "TYPE_UNSPECIFIED" | "OPENSEARCH" | "DASHBOARDS";
-export type HostHealth = "UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+export type HostType = "TYPE_UNSPECIFIED" | "OPENSEARCH" | "DASHBOARDS" | (string & {});
+export type HostHealth = "UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
 /** CPU usage of the host. */
 export interface HostCPUMetric {
   /** Time of the record. */
@@ -974,7 +988,8 @@ export interface ListHostsResponse {
 export type ListClusterLogsRequestServiceType =
   | "SERVICE_TYPE_UNSPECIFIED"
   | "OPENSEARCH"
-  | "DASHBOARDS";
+  | "DASHBOARDS"
+  | (string & {});
 export interface ListLogsRequest {
   /** ID of the OpenSearch cluster to request logs for. To get the OpenSearch cluster ID use a [ClusterService.List] request. */
   clusterId: string;
@@ -993,7 +1008,7 @@ export interface ListLogsRequest {
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. A field name. Currently filtering can be applied to the [LogRecord.logs.message.hostname] field. 2. A conditional operator. Can be either `=` or `!=` for single values, `IN` or `NOT IN` for lists of values. 3. A value. Must be 1-63 characters long and match the regular expression `^[a-z0-9.-]{1,61}$`. Examples of a filter: * `message.hostname='node1.db.cloud.yandex.net'`; * `message.error_severity IN ("ERROR", "FATAL", "PANIC") AND message.hostname = "node1.db.cloud.yandex.net"`. */
   filter?: string | undefined;
   /** Type of the service to request logs about. */
-  serviceType?: ListClusterLogsRequestServiceType | (string & {}) | undefined;
+  serviceType?: ListClusterLogsRequestServiceType | undefined;
   /** Order by specification as a JSON array of {field, order} objects. Supported fields: TIMESTAMP. Supported orders: ASC, DESC. Example: [{"field": "TIMESTAMP", "order": "DESC"}] */
   orderBy?: string | undefined;
 }
@@ -1076,12 +1091,13 @@ export type RescheduleMaintenanceRequestRescheduleType =
   | "RESCHEDULE_TYPE_UNSPECIFIED"
   | "IMMEDIATE"
   | "NEXT_AVAILABLE_WINDOW"
-  | "SPECIFIC_TIME";
+  | "SPECIFIC_TIME"
+  | (string & {});
 export interface RescheduleMaintenanceRequest {
   /** ID of the OpenSearch cluster to reschedule the maintenance operation for. To get the ID, use a [ClusterService.List] request. */
   clusterId: string;
   /** The type of the reschedule request. */
-  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | (string & {}) | undefined;
+  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | undefined;
   /** The time until which this maintenance operation should be delayed. The value should be ahead of the first time when the maintenance operation has been scheduled for no more than two weeks. The value can also point to a moment in the past if [reschedule_type.IMMEDIATE] reschedule type is selected. */
   delayedUntil?: string | undefined;
 }
@@ -1141,7 +1157,7 @@ export interface RestoreClusterRequest {
   /** Custom labels for the new OpenSearch cluster to be created from the backup as `key:value` pairs. Maximum 64 per resource. For example, "project": "mvp" or "source": "dictionary". */
   labels?: StringMap | undefined;
   /** Deployment environment of the new OpenSearch cluster to be created from the backup. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Configuration for the new OpenSearch cluster to be created from the backup. */
   configSpec?: ConfigCreateSpec | undefined;
   /** ID of the network to create the cluster in. */
@@ -1281,10 +1297,14 @@ export interface SwitchMasterResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

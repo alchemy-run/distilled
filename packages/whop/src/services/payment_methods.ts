@@ -41,7 +41,7 @@ export class BadRequest
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: Error400Body | string;
+  declare readonly body?: V1ErrorResponse | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -60,7 +60,7 @@ export class Forbidden
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: Error400Body | string;
+  declare readonly body?: V1ErrorResponse | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -79,44 +79,103 @@ export class NotFound
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: Error400Body | string;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
-export class UnprocessableEntity
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<UnprocessableEntity>()("UnprocessableEntity", {
-      code: S.Number,
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
-      ),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [{ status: 422 }],
-  )
-{
-  declare readonly code: number;
-  declare readonly message: string;
-  declare readonly body?: Error400Body | string;
+  declare readonly body?: V1ErrorResponse | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface DeletePaymentMethodRequest {
-  /** The unique identifier of the payment method to delete. */
+  /** The ID of the payment method, prefixed `payt_`. */
   id: string;
+  /** The member whose wallet to remove the payment method from, prefixed `mber_`. */
   member_id?: string | undefined;
-  account_id?: string | undefined;
 }
-export type DeletePaymentMethodResponse = boolean;
+export interface DeletePaymentMethodResponse {
+  /** Always true. */
+  deleted: boolean;
+  /** The ID of the deleted payment method. */
+  id: string;
+}
 export interface GetPaymentMethodRequest {
-  /** The unique identifier of the payment method. */
+  /** The ID of the payment method, prefixed `payt_`. */
   id: string;
+  /** The member whose wallet holds the payment method, prefixed `mber_`. Provide this or `account_id`, not both. */
   member_id?: string | undefined;
+  /** The account whose own wallet holds the payment method, prefixed `biz_`. Provide this or `member_id`, not both. */
   account_id?: string | undefined;
 }
-/** The colorway for dark surfaces. */
-export interface PaymentMethodCase0IconsCardDark {
+/** Possible card brands that a payment token can have */
+export type CardBrands =
+  | "mastercard"
+  | "visa"
+  | "amex"
+  | "discover"
+  | "unionpay"
+  | "jcb"
+  | "diners"
+  | "link"
+  | "troy"
+  | "visadankort"
+  | "visabancontact"
+  | "china_union_pay"
+  | "rupay"
+  | "jcbrupay"
+  | "elo"
+  | "maestro"
+  | "tarjeta_naranja"
+  | "cirrus"
+  | "nspk_mir"
+  | "verve"
+  | "ebt"
+  | "private_label"
+  | "local_brand"
+  | "uatp"
+  | "wexcard"
+  | "uzcard"
+  | "meeza"
+  | "hrg_store_card"
+  | "girocard"
+  | "fuel_card"
+  | "dankort"
+  | "carnet"
+  | "atm_card"
+  | "china_union_payuzcard"
+  | "codensa"
+  | "cabal"
+  | "hipercard"
+  | "jcblankapay"
+  | "cmi"
+  | "aura"
+  | "accel"
+  | "culiance"
+  | "nyce"
+  | "pulse"
+  | "star"
+  | "eftpos"
+  | "alelo"
+  | "edenred"
+  | "sodexo"
+  | "unknown";
+/** The funding types of a card */
+export type CardFundingTypes = "credit" | "debit" | "prepaid";
+export interface PaymentMethodCard {
+  /** The card network, such as `visa` or `mastercard`. Null when the network is not known. */
+  brand: CardBrands | null;
+  /** The expiration month of the card, from 1 to 12. Null when not available. */
+  exp_month: number | null;
+  /** The expiration year of the card. Null when not available. */
+  exp_year: number | null;
+  /** Whether the card is past its expiration month. An expired card cannot take a new charge. */
+  expired: boolean;
+  /** A stable identifier for the card. Two payment methods with the same fingerprint are the same card. Null when not available. */
+  fingerprint: string | null;
+  /** How the issuer funds the card. Null when the funding type is not known. */
+  funding_type: CardFundingTypes | null;
+  /** The last four digits of the card number. Null when not available. */
+  last4: string | null;
+  /** Whether 3D Secure verified the card, when it was saved or on a payment that used it. */
+  three_ds_verified: boolean;
+}
+export interface PaymentMethodIconFiles {
   /** Raster fallback at the shape's native size. */
   png_1x: string;
   /** Raster fallback at double density. */
@@ -126,27 +185,17 @@ export interface PaymentMethodCase0IconsCardDark {
   /** The vector file. Prefer this everywhere SVG renders. */
   svg: string;
 }
-/** The colorway for light surfaces. */
-export type PaymentMethodCase0IconsCardLight = PaymentMethodCase0IconsCardDark;
-/** The credit-card-proportioned tile (48x30). */
-export interface PaymentMethodCase0IconsCard {
+export interface PaymentMethodIconVariants {
   /** The colorway for dark surfaces. */
-  dark: PaymentMethodCase0IconsCardDark;
+  dark: PaymentMethodIconFiles;
   /** The colorway for light surfaces. */
-  light: PaymentMethodCase0IconsCardDark;
+  light: PaymentMethodIconFiles;
 }
-/** The colorway for dark surfaces. */
-export type PaymentMethodCase0IconsSquareDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodCase0IconsSquareLight = PaymentMethodCase0IconsCardDark;
-/** The square tile (32x32). */
-export type PaymentMethodCase0IconsSquare = PaymentMethodCase0IconsCard;
-/** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-export interface PaymentMethodCase0Icons {
+export interface PaymentMethodIcons {
   /** The credit-card-proportioned tile (48x30). */
-  card: PaymentMethodCase0IconsCard;
+  card: PaymentMethodIconVariants;
   /** The square tile (32x32). */
-  square: PaymentMethodCase0IconsCard;
+  square: PaymentMethodIconVariants;
 }
 /** The different types of payment methods that can be used. */
 export type PaymentMethodTypes =
@@ -288,466 +337,226 @@ export type PaymentMethodTypes =
   | "vipps"
   | "webpay"
   | "wechat_pay"
+  | "wero"
   | "whop_pay"
   | "yape"
   | "zip"
   | "coinflow"
   | "unknown";
-/** A saved payment method with no type-specific details available. */
-export interface PaymentMethodCase0 {
-  /** The time of the event in ISO 8601 UTC format with millisecond precision */
+/** The name of this payment method's schema. Always `CardPaymentMethod`. */
+export type CardPaymentMethodTypename = "CardPaymentMethod";
+export interface CardPaymentMethod {
+  /** The brand, last four digits, and expiration of the card. */
+  card: PaymentMethodCard;
+  /** When the payment method was saved, as an ISO 8601 timestamp. */
   created_at: string;
-  /** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-  icons: PaymentMethodCase0Icons;
-  /** Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID. */
-  id: string;
-  /** The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit). */
-  payment_method_type: PaymentMethodTypes;
-  /** The typename of this object */
-  typename: string;
-}
-/** Possible card brands that a payment token can have */
-export type CardBrands =
-  | "mastercard"
-  | "visa"
-  | "amex"
-  | "discover"
-  | "unionpay"
-  | "jcb"
-  | "diners"
-  | "link"
-  | "troy"
-  | "visadankort"
-  | "visabancontact"
-  | "china_union_pay"
-  | "rupay"
-  | "jcbrupay"
-  | "elo"
-  | "maestro"
-  | "tarjeta_naranja"
-  | "cirrus"
-  | "nspk_mir"
-  | "verve"
-  | "ebt"
-  | "private_label"
-  | "local_brand"
-  | "uatp"
-  | "wexcard"
-  | "uzcard"
-  | "meeza"
-  | "hrg_store_card"
-  | "girocard"
-  | "fuel_card"
-  | "dankort"
-  | "carnet"
-  | "atm_card"
-  | "china_union_payuzcard"
-  | "codensa"
-  | "cabal"
-  | "hipercard"
-  | "jcblankapay"
-  | "cmi"
-  | "aura"
-  | "accel"
-  | "culiance"
-  | "nyce"
-  | "pulse"
-  | "star"
-  | "eftpos"
-  | "alelo"
-  | "edenred"
-  | "sodexo"
-  | "unknown";
-/** The funding types of a card */
-export type CardFundingTypes = "credit" | "debit" | "prepaid";
-/** The card-specific details for this payment method, including brand, last four digits, and expiration. */
-export interface PaymentMethodCase1Card {
-  /** The card network (e.g., visa, mastercard, amex). Null if the brand could not be determined. */
-  brand: CardBrands | null;
-  /** The two-digit expiration month of the card (1-12). Null if not available. */
-  exp_month: number | null;
-  /** The two-digit expiration year of the card (e.g., 27 for 2027). Null if not available. */
-  exp_year: number | null;
-  /** Whether the card is past its expiration month. An expired card cannot take a new charge. */
-  expired: boolean;
-  /** A stable identifier for the underlying card. Two payment methods with the same fingerprint are the same card. Null if not available. */
-  fingerprint: string | null;
-  /** How the card is funded by the issuer. Null if the funding type could not be determined. */
-  funding_type: CardFundingTypes | null;
-  /** The last four digits of the card number. Null if not available. */
-  last4: string | null;
-  /** Whether this card was verified with 3D Secure, either when it was saved or on a payment that used it. */
-  three_ds_verified: boolean;
-}
-/** The colorway for dark surfaces. */
-export type PaymentMethodCase1IconsCardDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodCase1IconsCardLight = PaymentMethodCase0IconsCardDark;
-/** The credit-card-proportioned tile (48x30). */
-export type PaymentMethodCase1IconsCard = PaymentMethodCase0IconsCard;
-/** The colorway for dark surfaces. */
-export type PaymentMethodCase1IconsSquareDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodCase1IconsSquareLight = PaymentMethodCase0IconsCardDark;
-/** The square tile (32x32). */
-export type PaymentMethodCase1IconsSquare = PaymentMethodCase0IconsCard;
-/** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-export type PaymentMethodCase1Icons = PaymentMethodCase0Icons;
-/** A saved card payment method, including brand, last four digits, and expiration details. */
-export interface PaymentMethodCase1 {
-  /** The card-specific details for this payment method, including brand, last four digits, and expiration. */
-  card: PaymentMethodCase1Card;
-  /** The time of the event in ISO 8601 UTC format with millisecond precision */
-  created_at: string;
-  /** Whether this card has the payer identity document required by its payment provider. */
+  /** Whether the card has the payer identity document that its payment provider requires. */
   has_payer_document: boolean;
-  /** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-  icons: PaymentMethodCase0Icons;
-  /** Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID. */
+  /** Every rendition of the icon for this payment method. A saved card has the icon of its brand, such as Visa, and not the generic card icon. */
+  icons: PaymentMethodIcons;
+  /** The ID of the saved payment method, prefixed `payt_`. */
   id: string;
-  /** The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit). */
+  /** The type of payment method saved, such as `card` or `us_bank_account`. */
   payment_method_type: PaymentMethodTypes;
-  /** The typename of this object */
-  typename: string;
+  /** The name of this payment method's schema. Always `CardPaymentMethod`. */
+  typename: CardPaymentMethodTypename;
 }
-/** The colorway for dark surfaces. */
-export type PaymentMethodCase2IconsCardDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodCase2IconsCardLight = PaymentMethodCase0IconsCardDark;
-/** The credit-card-proportioned tile (48x30). */
-export type PaymentMethodCase2IconsCard = PaymentMethodCase0IconsCard;
-/** The colorway for dark surfaces. */
-export type PaymentMethodCase2IconsSquareDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodCase2IconsSquareLight = PaymentMethodCase0IconsCardDark;
-/** The square tile (32x32). */
-export type PaymentMethodCase2IconsSquare = PaymentMethodCase0IconsCard;
-/** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-export type PaymentMethodCase2Icons = PaymentMethodCase0Icons;
-/** The bank account-specific details for this payment method, including bank name and last four digits. */
-export interface PaymentMethodCase2UsBankAccount {
-  /** The type of bank account (e.g., checking, savings). */
+/** The name of this payment method's schema. Always `UsBankAccountPaymentMethod`. */
+export type UsBankAccountPaymentMethodTypename = "UsBankAccountPaymentMethod";
+export interface PaymentMethodUsBankAccount {
+  /** The type of bank account, such as `checking` or `savings`. Null when not available. */
   account_type: string | null;
-  /** The name of the financial institution holding the account. */
+  /** The name of the bank that holds the account. Null when not available. */
   bank_name: string | null;
-  /** The last four digits of the bank account number. */
+  /** The last four digits of the bank account number. Null when not available. */
   last4: string | null;
 }
-/** A saved US bank account payment method, including bank name, last four digits, and account type. */
-export interface PaymentMethodCase2 {
-  /** The time of the event in ISO 8601 UTC format with millisecond precision */
+export interface UsBankAccountPaymentMethod {
+  /** When the payment method was saved, as an ISO 8601 timestamp. */
   created_at: string;
-  /** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-  icons: PaymentMethodCase0Icons;
-  /** Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID. */
+  /** Every rendition of the icon for this payment method. A saved card has the icon of its brand, such as Visa, and not the generic card icon. */
+  icons: PaymentMethodIcons;
+  /** The ID of the saved payment method, prefixed `payt_`. */
   id: string;
-  /** The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit). */
+  /** The type of payment method saved, such as `card` or `us_bank_account`. */
   payment_method_type: PaymentMethodTypes;
-  /** The typename of this object */
-  typename: string;
-  /** The bank account-specific details for this payment method, including bank name and last four digits. */
-  us_bank_account: PaymentMethodCase2UsBankAccount;
+  /** The name of this payment method's schema. Always `UsBankAccountPaymentMethod`. */
+  typename: UsBankAccountPaymentMethodTypename;
+  /** The bank name, last four digits, and type of the bank account. */
+  us_bank_account: PaymentMethodUsBankAccount;
 }
-/** The Cash App-specific details for this payment method, including cashtag and buyer ID. */
-export interface PaymentMethodCase3Cashapp {
-  /** The unique and immutable identifier assigned by Cash App to the buyer. Null if not available. */
+export interface PaymentMethodCashapp {
+  /** The ID that Cash App gives the buyer. It does not change. Null when not available. */
   buyer_id: string | null;
-  /** The public cashtag handle of the buyer on Cash App. Null if not available. */
+  /** The public cashtag of the buyer on Cash App. Null when not available. */
   cashtag: string | null;
 }
-/** The colorway for dark surfaces. */
-export type PaymentMethodCase3IconsCardDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodCase3IconsCardLight = PaymentMethodCase0IconsCardDark;
-/** The credit-card-proportioned tile (48x30). */
-export type PaymentMethodCase3IconsCard = PaymentMethodCase0IconsCard;
-/** The colorway for dark surfaces. */
-export type PaymentMethodCase3IconsSquareDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodCase3IconsSquareLight = PaymentMethodCase0IconsCardDark;
-/** The square tile (32x32). */
-export type PaymentMethodCase3IconsSquare = PaymentMethodCase0IconsCard;
-/** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-export type PaymentMethodCase3Icons = PaymentMethodCase0Icons;
-/** A saved Cash App payment method, including the buyer's cashtag and unique identifier. */
-export interface PaymentMethodCase3 {
-  /** The Cash App-specific details for this payment method, including cashtag and buyer ID. */
-  cashapp: PaymentMethodCase3Cashapp;
-  /** The time of the event in ISO 8601 UTC format with millisecond precision */
+/** The name of this payment method's schema. Always `CashappPaymentMethod`. */
+export type CashappPaymentMethodTypename = "CashappPaymentMethod";
+export interface CashappPaymentMethod {
+  /** The cashtag and Cash App ID of the buyer. */
+  cashapp: PaymentMethodCashapp;
+  /** When the payment method was saved, as an ISO 8601 timestamp. */
   created_at: string;
-  /** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-  icons: PaymentMethodCase0Icons;
-  /** Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID. */
+  /** Every rendition of the icon for this payment method. A saved card has the icon of its brand, such as Visa, and not the generic card icon. */
+  icons: PaymentMethodIcons;
+  /** The ID of the saved payment method, prefixed `payt_`. */
   id: string;
-  /** The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit). */
+  /** The type of payment method saved, such as `card` or `us_bank_account`. */
   payment_method_type: PaymentMethodTypes;
-  /** The typename of this object */
-  typename: string;
+  /** The name of this payment method's schema. Always `CashappPaymentMethod`. */
+  typename: CashappPaymentMethodTypename;
 }
-/** The colorway for dark surfaces. */
-export type PaymentMethodCase4IconsCardDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodCase4IconsCardLight = PaymentMethodCase0IconsCardDark;
-/** The credit-card-proportioned tile (48x30). */
-export type PaymentMethodCase4IconsCard = PaymentMethodCase0IconsCard;
-/** The colorway for dark surfaces. */
-export type PaymentMethodCase4IconsSquareDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodCase4IconsSquareLight = PaymentMethodCase0IconsCardDark;
-/** The square tile (32x32). */
-export type PaymentMethodCase4IconsSquare = PaymentMethodCase0IconsCard;
-/** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-export type PaymentMethodCase4Icons = PaymentMethodCase0Icons;
-/** The iDEAL-specific details for this payment method, including bank name and BIC. */
-export interface PaymentMethodCase4Ideal {
-  /** The name of the customer's bank used for the iDEAL transaction. Null if not available. */
+export interface PaymentMethodIdeal {
+  /** The name of the buyer's bank. Null when not available. */
   bank: string | null;
-  /** The Bank Identifier Code (BIC/SWIFT) of the customer's bank. Null if not available. */
+  /** The bank identifier code (BIC) of the buyer's bank. Null when not available. */
   bic: string | null;
 }
-/** A saved iDEAL payment method, including the customer's bank name and BIC code. */
-export interface PaymentMethodCase4 {
-  /** The time of the event in ISO 8601 UTC format with millisecond precision */
+/** The name of this payment method's schema. Always `IdealPaymentMethod`. */
+export type IdealPaymentMethodTypename = "IdealPaymentMethod";
+export interface IdealPaymentMethod {
+  /** When the payment method was saved, as an ISO 8601 timestamp. */
   created_at: string;
-  /** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-  icons: PaymentMethodCase0Icons;
-  /** Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID. */
+  /** Every rendition of the icon for this payment method. A saved card has the icon of its brand, such as Visa, and not the generic card icon. */
+  icons: PaymentMethodIcons;
+  /** The ID of the saved payment method, prefixed `payt_`. */
   id: string;
-  /** The iDEAL-specific details for this payment method, including bank name and BIC. */
-  ideal: PaymentMethodCase4Ideal;
-  /** The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit). */
+  /** The bank and BIC of the buyer's iDEAL account. */
+  ideal: PaymentMethodIdeal;
+  /** The type of payment method saved, such as `card` or `us_bank_account`. */
   payment_method_type: PaymentMethodTypes;
-  /** The typename of this object */
-  typename: string;
+  /** The name of this payment method's schema. Always `IdealPaymentMethod`. */
+  typename: IdealPaymentMethodTypename;
 }
-/** The colorway for dark surfaces. */
-export type PaymentMethodCase5IconsCardDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodCase5IconsCardLight = PaymentMethodCase0IconsCardDark;
-/** The credit-card-proportioned tile (48x30). */
-export type PaymentMethodCase5IconsCard = PaymentMethodCase0IconsCard;
-/** The colorway for dark surfaces. */
-export type PaymentMethodCase5IconsSquareDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodCase5IconsSquareLight = PaymentMethodCase0IconsCardDark;
-/** The square tile (32x32). */
-export type PaymentMethodCase5IconsSquare = PaymentMethodCase0IconsCard;
-/** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-export type PaymentMethodCase5Icons = PaymentMethodCase0Icons;
-/** The SEPA Direct Debit-specific details for this payment method, including bank code and last four IBAN digits. */
-export interface PaymentMethodCase5SepaDebit {
-  /** The bank code of the financial institution associated with this SEPA account. Null if not available. */
+export interface PaymentMethodSepaDebit {
+  /** The code of the bank that holds the account. Null when not available. */
   bank_code: string | null;
-  /** The branch code of the financial institution associated with this SEPA account. Null if not available. */
+  /** The code of the bank branch that holds the account. Null when not available. */
   branch_code: string | null;
-  /** The two-letter ISO country code where the bank account is located. Null if not available. */
+  /** The country of the bank account, as an ISO 3166-1 alpha-2 code. Null when not available. */
   country: string | null;
-  /** The last four digits of the IBAN associated with this SEPA account. Null if not available. */
+  /** The last four digits of the IBAN. Null when not available. */
   last4: string | null;
 }
-/** A saved SEPA Direct Debit payment method, including the bank code, country, and last four IBAN digits. */
-export interface PaymentMethodCase5 {
-  /** The time of the event in ISO 8601 UTC format with millisecond precision */
+/** The name of this payment method's schema. Always `SepaDebitPaymentMethod`. */
+export type SepaDebitPaymentMethodTypename = "SepaDebitPaymentMethod";
+export interface SepaDebitPaymentMethod {
+  /** When the payment method was saved, as an ISO 8601 timestamp. */
   created_at: string;
-  /** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-  icons: PaymentMethodCase0Icons;
-  /** Represents a unique identifier that is Base64 obfuscated. It is often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"VXNlci0xMA=="`) or integer (such as `4`) input value will be accepted as an ID. */
+  /** Every rendition of the icon for this payment method. A saved card has the icon of its brand, such as Visa, and not the generic card icon. */
+  icons: PaymentMethodIcons;
+  /** The ID of the saved payment method, prefixed `payt_`. */
   id: string;
-  /** The type of payment instrument stored on file (e.g., card, us_bank_account, cashapp, ideal, sepa_debit). */
+  /** The type of payment method saved, such as `card` or `us_bank_account`. */
   payment_method_type: PaymentMethodTypes;
-  /** The SEPA Direct Debit-specific details for this payment method, including bank code and last four IBAN digits. */
-  sepa_debit: PaymentMethodCase5SepaDebit;
-  /** The typename of this object */
-  typename: string;
+  /** The bank codes, country, and last four IBAN digits of the account. */
+  sepa_debit: PaymentMethodSepaDebit;
+  /** The name of this payment method's schema. Always `SepaDebitPaymentMethod`. */
+  typename: SepaDebitPaymentMethodTypename;
 }
+/** The name of this payment method's schema. Always `BasePaymentMethod` for a type with no extra details. */
+export type BasePaymentMethodTypename = "BasePaymentMethod";
+export interface BasePaymentMethod {
+  /** When the payment method was saved, as an ISO 8601 timestamp. */
+  created_at: string;
+  /** Every rendition of the icon for this payment method. A saved card has the icon of its brand, such as Visa, and not the generic card icon. */
+  icons: PaymentMethodIcons;
+  /** The ID of the saved payment method, prefixed `payt_`. */
+  id: string;
+  /** The type of payment method saved, such as `card` or `us_bank_account`. */
+  payment_method_type: PaymentMethodTypes;
+  /** The name of this payment method's schema. Always `BasePaymentMethod` for a type with no extra details. */
+  typename: BasePaymentMethodTypename;
+}
+/** A saved payment method. `typename` picks the schema, and each type keeps its details under a key of its own, such as `card`. */
 export type PaymentMethod =
-  | PaymentMethodCase0
-  | PaymentMethodCase1
-  | PaymentMethodCase2
-  | PaymentMethodCase3
-  | PaymentMethodCase4
-  | PaymentMethodCase5;
+  | CardPaymentMethod
+  | UsBankAccountPaymentMethod
+  | CashappPaymentMethod
+  | IdealPaymentMethod
+  | SepaDebitPaymentMethod
+  | BasePaymentMethod;
 export type GetPaymentMethodResponse = PaymentMethod;
-/** The direction of the sort. */
-export type Direction = "asc" | "desc";
-/** How a payment method will be charged after the buyer leaves -- the same vocabulary as a confirmation token's setup_future_usage. */
-export type FutureUsageTypes = "off_session" | "on_session";
-/** Only return payment methods of these types. Pass the eligible `type` values from the payment method types catalogue so the list holds nothing the purchase cannot take. An empty list returns no payment methods. */
+export type ListPaymentMethodRequestFutureUsage = "off_session" | "on_session";
 export type ListPaymentMethodRequestPaymentMethodTypesList = Array<
   PaymentMethodTypes | (string & {})
 >;
-/** Only return cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are unaffected. */
 export type ListPaymentMethodRequestCardBrandsList = Array<CardBrands | (string & {})>;
-/** Only return cards funded this way. A card whose funding could not be determined is excluded, and payment methods that are not cards are unaffected. */
 export type ListPaymentMethodRequestCardFundingTypesList = Array<CardFundingTypes | (string & {})>;
+export type ListPaymentMethodRequestBillingAddressLevel = "full" | "minimal" | "none";
+export type ListPaymentMethodRequestOrder = "created_at";
+export type ListPaymentMethodRequestDirection = "asc" | "desc";
 export interface ListPaymentMethodRequest {
-  after?: string | undefined;
-  before?: string | undefined;
-  first?: number | undefined;
-  last?: number | undefined;
+  /** The member whose wallet to list, prefixed `mber_`. Provide this or `account_id`, not both. */
   member_id?: string | undefined;
-  direction?: Direction | (string & {}) | undefined;
-  created_before?: string | undefined;
-  created_after?: string | undefined;
-  future_usage?: FutureUsageTypes | (string & {}) | undefined;
-  payment_method_types?: ListPaymentMethodRequestPaymentMethodTypesList | undefined;
-  card_brands?: ListPaymentMethodRequestCardBrandsList | undefined;
-  card_funding_types?: ListPaymentMethodRequestCardFundingTypesList | undefined;
-  has_payer_document?: boolean | undefined;
-  expired?: boolean | undefined;
-  broken?: boolean | undefined;
+  /** The account whose own wallet to list, prefixed `biz_`. Provide this or `member_id`, not both. */
   account_id?: string | undefined;
+  /** Only payment methods saved before this ISO 8601 timestamp. */
+  created_before?: string | undefined;
+  /** Only payment methods saved after this ISO 8601 timestamp. */
+  created_after?: string | undefined;
+  /** Only payment methods that can be charged this way. `on_session` leaves out saved Apple Pay and Google Pay cards. They cannot be charged again while the buyer is present. `off_session` keeps every saved payment method. */
+  future_usage?: ListPaymentMethodRequestFutureUsage | (string & {}) | undefined;
+  /** Only payment methods of these types. Pass the eligible `type` values from the payment method types catalogue, so the list holds only methods the purchase can take. */
+  payment_method_types?: ListPaymentMethodRequestPaymentMethodTypesList | undefined;
+  /** Only cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are not filtered. */
+  card_brands?: ListPaymentMethodRequestCardBrandsList | undefined;
+  /** Only cards funded this way. A card with an unknown funding type is left out. Payment methods that are not cards are not filtered. */
+  card_funding_types?: ListPaymentMethodRequestCardFundingTypesList | undefined;
+  /** Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered. */
+  has_payer_document?: boolean | undefined;
+  /** Only cards whose saved billing address meets this level. Pass the `billing_address_collection` of the checkout session. `minimal` needs a country, and a postal code if the country uses postal codes. `full` also needs the complete address for that country. In a country where cards need no full billing address, `full` is the same as `minimal`. `none` keeps every card. Payment methods that are not cards are not filtered. */
+  billing_address_level?: ListPaymentMethodRequestBillingAddressLevel | (string & {}) | undefined;
+  /** Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards. */
+  expired?: boolean | undefined;
+  /** Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed. */
+  broken?: boolean | undefined;
+  /** The field to sort by. */
+  order?: ListPaymentMethodRequestOrder | (string & {}) | undefined;
+  /** The sort direction. */
+  direction?: ListPaymentMethodRequestDirection | (string & {}) | undefined;
+  /** Number of results to return from the start of the range. */
+  first?: number | undefined;
+  /** Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page. */
+  after?: string | undefined;
+  /** Number of results to return from the end of the range. */
+  last?: number | undefined;
+  /** Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page. */
+  before?: string | undefined;
 }
-/** The colorway for dark surfaces. */
-export type PaymentMethodListItemCase0IconsCardDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodListItemCase0IconsCardLight = PaymentMethodCase0IconsCardDark;
-/** The credit-card-proportioned tile (48x30). */
-export type PaymentMethodListItemCase0IconsCard = PaymentMethodCase0IconsCard;
-/** The colorway for dark surfaces. */
-export type PaymentMethodListItemCase0IconsSquareDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodListItemCase0IconsSquareLight = PaymentMethodCase0IconsCardDark;
-/** The square tile (32x32). */
-export type PaymentMethodListItemCase0IconsSquare = PaymentMethodCase0IconsCard;
-/** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-export type PaymentMethodListItemCase0Icons = PaymentMethodCase0Icons;
-/** A saved payment method with no type-specific details available. */
-export type PaymentMethodListItemCase0 = PaymentMethodCase0;
-/** The card-specific details for this payment method, including brand, last four digits, and expiration. */
-export type PaymentMethodListItemCase1Card = PaymentMethodCase1Card;
-/** The colorway for dark surfaces. */
-export type PaymentMethodListItemCase1IconsCardDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodListItemCase1IconsCardLight = PaymentMethodCase0IconsCardDark;
-/** The credit-card-proportioned tile (48x30). */
-export type PaymentMethodListItemCase1IconsCard = PaymentMethodCase0IconsCard;
-/** The colorway for dark surfaces. */
-export type PaymentMethodListItemCase1IconsSquareDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodListItemCase1IconsSquareLight = PaymentMethodCase0IconsCardDark;
-/** The square tile (32x32). */
-export type PaymentMethodListItemCase1IconsSquare = PaymentMethodCase0IconsCard;
-/** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-export type PaymentMethodListItemCase1Icons = PaymentMethodCase0Icons;
-/** A saved card payment method, including brand, last four digits, and expiration details. */
-export type PaymentMethodListItemCase1 = PaymentMethodCase1;
-/** The colorway for dark surfaces. */
-export type PaymentMethodListItemCase2IconsCardDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodListItemCase2IconsCardLight = PaymentMethodCase0IconsCardDark;
-/** The credit-card-proportioned tile (48x30). */
-export type PaymentMethodListItemCase2IconsCard = PaymentMethodCase0IconsCard;
-/** The colorway for dark surfaces. */
-export type PaymentMethodListItemCase2IconsSquareDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodListItemCase2IconsSquareLight = PaymentMethodCase0IconsCardDark;
-/** The square tile (32x32). */
-export type PaymentMethodListItemCase2IconsSquare = PaymentMethodCase0IconsCard;
-/** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-export type PaymentMethodListItemCase2Icons = PaymentMethodCase0Icons;
-/** The bank account-specific details for this payment method, including bank name and last four digits. */
-export type PaymentMethodListItemCase2UsBankAccount = PaymentMethodCase2UsBankAccount;
-/** A saved US bank account payment method, including bank name, last four digits, and account type. */
-export type PaymentMethodListItemCase2 = PaymentMethodCase2;
-/** The Cash App-specific details for this payment method, including cashtag and buyer ID. */
-export type PaymentMethodListItemCase3Cashapp = PaymentMethodCase3Cashapp;
-/** The colorway for dark surfaces. */
-export type PaymentMethodListItemCase3IconsCardDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodListItemCase3IconsCardLight = PaymentMethodCase0IconsCardDark;
-/** The credit-card-proportioned tile (48x30). */
-export type PaymentMethodListItemCase3IconsCard = PaymentMethodCase0IconsCard;
-/** The colorway for dark surfaces. */
-export type PaymentMethodListItemCase3IconsSquareDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodListItemCase3IconsSquareLight = PaymentMethodCase0IconsCardDark;
-/** The square tile (32x32). */
-export type PaymentMethodListItemCase3IconsSquare = PaymentMethodCase0IconsCard;
-/** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-export type PaymentMethodListItemCase3Icons = PaymentMethodCase0Icons;
-/** A saved Cash App payment method, including the buyer's cashtag and unique identifier. */
-export type PaymentMethodListItemCase3 = PaymentMethodCase3;
-/** The colorway for dark surfaces. */
-export type PaymentMethodListItemCase4IconsCardDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodListItemCase4IconsCardLight = PaymentMethodCase0IconsCardDark;
-/** The credit-card-proportioned tile (48x30). */
-export type PaymentMethodListItemCase4IconsCard = PaymentMethodCase0IconsCard;
-/** The colorway for dark surfaces. */
-export type PaymentMethodListItemCase4IconsSquareDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodListItemCase4IconsSquareLight = PaymentMethodCase0IconsCardDark;
-/** The square tile (32x32). */
-export type PaymentMethodListItemCase4IconsSquare = PaymentMethodCase0IconsCard;
-/** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-export type PaymentMethodListItemCase4Icons = PaymentMethodCase0Icons;
-/** The iDEAL-specific details for this payment method, including bank name and BIC. */
-export type PaymentMethodListItemCase4Ideal = PaymentMethodCase4Ideal;
-/** A saved iDEAL payment method, including the customer's bank name and BIC code. */
-export type PaymentMethodListItemCase4 = PaymentMethodCase4;
-/** The colorway for dark surfaces. */
-export type PaymentMethodListItemCase5IconsCardDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodListItemCase5IconsCardLight = PaymentMethodCase0IconsCardDark;
-/** The credit-card-proportioned tile (48x30). */
-export type PaymentMethodListItemCase5IconsCard = PaymentMethodCase0IconsCard;
-/** The colorway for dark surfaces. */
-export type PaymentMethodListItemCase5IconsSquareDark = PaymentMethodCase0IconsCardDark;
-/** The colorway for light surfaces. */
-export type PaymentMethodListItemCase5IconsSquareLight = PaymentMethodCase0IconsCardDark;
-/** The square tile (32x32). */
-export type PaymentMethodListItemCase5IconsSquare = PaymentMethodCase0IconsCard;
-/** Every rendition of the icon to display this payment method with. A saved card carries its brand's icon (Visa, Mastercard, ...) rather than the generic card art. */
-export type PaymentMethodListItemCase5Icons = PaymentMethodCase0Icons;
-/** The SEPA Direct Debit-specific details for this payment method, including bank code and last four IBAN digits. */
-export type PaymentMethodListItemCase5SepaDebit = PaymentMethodCase5SepaDebit;
-/** A saved SEPA Direct Debit payment method, including the bank code, country, and last four IBAN digits. */
-export type PaymentMethodListItemCase5 = PaymentMethodCase5;
+/** A saved payment method in a list. `typename` picks the schema, and each type keeps its details under a key of its own, such as `card`. */
 export type PaymentMethodListItem =
-  | PaymentMethodCase0
-  | PaymentMethodCase1
-  | PaymentMethodCase2
-  | PaymentMethodCase3
-  | PaymentMethodCase4
-  | PaymentMethodCase5;
-/** A list of nodes. */
+  | CardPaymentMethod
+  | UsBankAccountPaymentMethod
+  | CashappPaymentMethod
+  | IdealPaymentMethod
+  | SepaDebitPaymentMethod
+  | BasePaymentMethod;
 export type ListPaymentMethodResponseDataList = Array<PaymentMethodListItem>;
-/** Information about pagination in a connection. */
-export interface PageInfo {
-  /** When paginating forwards, the cursor to continue. */
+export interface ListPaymentMethodResponsePageInfo {
   end_cursor: string | null;
-  /** When paginating forwards, are there more items? */
   has_next_page: boolean;
-  /** When paginating backwards, are there more items? */
   has_previous_page: boolean;
-  /** When paginating backwards, the cursor to continue. */
   start_cursor: string | null;
 }
 export interface ListPaymentMethodResponse {
-  /** A list of nodes. */
   data: ListPaymentMethodResponseDataList;
-  /** Information to aid in pagination. */
-  page_info: PageInfo;
+  page_info: ListPaymentMethodResponsePageInfo;
 }
-export interface Error400BodyError {
-  /** A short string indicating the specific error code, e.g. 'parameter_missing', 'parameter_invalid', 'invalid_json' */
-  code?: string | null | undefined;
+export interface V1ErrorResponseError {
+  /** Machine-readable reason for this specific refusal, such as `bank_warning_not_acknowledged`. Only present when the error carries one. */
+  code?: string | undefined;
+  /** Human-readable error message. */
   message: string;
-  /** The parameter that caused the error, if applicable */
-  param?: string | null | undefined;
+  /** Machine-readable error code. */
   type: string;
 }
-export interface Error400Body {
-  error: Error400BodyError;
+export interface V1ErrorResponse {
+  error: V1ErrorResponseError;
 }
-export type DeletePaymentMethodError =
-  | BadRequest
-  | Forbidden
-  | NotFound
-  | UnprocessableEntity
-  | WhopOpError;
-/** Delete payment method Delete a saved payment method. Cannot delete a payment method attached to an active subscription. Required permissions: - `member:payment_methods:manage` */
+export type DeletePaymentMethodError = BadRequest | WhopOpError;
+/** Delete payment method Deletes a saved payment method. Pass `member_id` to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted. */
 export const deletePaymentMethod: API.OperationMethod<
   DeletePaymentMethodRequest,
   DeletePaymentMethodResponse,
@@ -756,7 +565,7 @@ export const deletePaymentMethod: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<DeletePaymentMethodRequest>,
   output: __S(9, __c1, 1) as any as S.Schema<DeletePaymentMethodResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  errors: [BadRequest],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
@@ -764,13 +573,8 @@ export const deletePaymentMethod: API.OperationMethod<
   span: "DeletePaymentMethod",
 }));
 
-export type GetPaymentMethodError =
-  | BadRequest
-  | Forbidden
-  | NotFound
-  | UnprocessableEntity
-  | WhopOpError;
-/** Retrieve payment method Retrieves a saved payment method from a member's wallet when you pass `member_id` or `account_id`, or from your own otherwise. Required permissions: - `member:payment_methods:read` */
+export type GetPaymentMethodError = NotFound | WhopOpError;
+/** Retrieve payment method Retrieves a saved payment method. Pass `member_id` or `account_id` to look in that wallet. Pass neither to look in your own saved payment methods. */
 export const getPaymentMethod: API.OperationMethod<
   GetPaymentMethodRequest,
   GetPaymentMethodResponse,
@@ -779,7 +583,7 @@ export const getPaymentMethod: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<GetPaymentMethodRequest>,
   output: __S(17, __c2, 1) as any as S.Schema<GetPaymentMethodResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
@@ -787,13 +591,8 @@ export const getPaymentMethod: API.OperationMethod<
   span: "GetPaymentMethod",
 }));
 
-export type ListPaymentMethodError =
-  | BadRequest
-  | Forbidden
-  | NotFound
-  | UnprocessableEntity
-  | WhopOpError;
-/** List payment methods Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither. Required permissions: - `member:payment_methods:read` */
+export type ListPaymentMethodError = BadRequest | Forbidden | WhopOpError;
+/** List payment methods Lists saved payment methods, newest first. Pass `member_id` for a member's wallet, or `account_id` for the account's own wallet. Pass neither to list your own saved payment methods. */
 export const listPaymentMethod: API.PaginatedOperationMethod<
   ListPaymentMethodRequest,
   ListPaymentMethodResponse,
@@ -804,7 +603,7 @@ export const listPaymentMethod: API.PaginatedOperationMethod<
   () => ({
     input: __S(25, __c3, 1) as any as S.Schema<ListPaymentMethodRequest>,
     output: __S(28, __c3, 4) as any as S.Schema<ListPaymentMethodResponse>,
-    errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+    errors: [BadRequest, Forbidden],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
     retry: Retry.Retry,
@@ -828,18 +627,17 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.NullOr(S.String)),
+          code: S.optional(S.String),
           message: S.String,
-          param: S.optional(S.NullOr(S.String)),
           type: S.String,
         }),
-      ).annotate({ identifier: "Error400BodyError" });
+      ).annotate({ identifier: "V1ErrorResponseError" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           error: __S(0, __c0, 0),
         }),
-      ).annotate({ identifier: "Error400Body" });
+      ).annotate({ identifier: "V1ErrorResponse" });
   }
 }
 function __c1(j: number): any {
@@ -849,13 +647,15 @@ function __c1(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           member_id: S.optional(S.String.pipe(T.Query())),
-          account_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/payment_methods/{id}", code: 200 })),
       ).annotate({ identifier: "DeletePaymentMethodRequest" });
     case 1:
-      return S.suspend(() => S.Boolean.pipe(T.RawResponseRoot())).annotate({
-        identifier: "DeletePaymentMethodResponse",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          deleted: S.Boolean,
+          id: S.String,
+        }),
+      ).annotate({ identifier: "DeletePaymentMethodResponse" });
   }
 }
 function __c2(j: number): any {
@@ -881,12 +681,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          after: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-          first: S.optional(S.Number.pipe(T.Query())),
-          last: S.optional(S.Number.pipe(T.Query())),
           member_id: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
+          account_id: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
           created_after: S.optional(S.String.pipe(T.Query())),
           future_usage: S.optional(S.String.pipe(T.Query())),
@@ -894,9 +690,15 @@ function __c3(j: number): any {
           card_brands: S.optional(__S(24, __c3, 0).pipe(T.Query())),
           card_funding_types: S.optional(__S(24, __c3, 0).pipe(T.Query())),
           has_payer_document: S.optional(S.Boolean.pipe(T.Query())),
+          billing_address_level: S.optional(S.String.pipe(T.Query())),
           expired: S.optional(S.Boolean.pipe(T.Query())),
           broken: S.optional(S.Boolean.pipe(T.Query())),
-          account_id: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          first: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          last: S.optional(S.Number.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/payment_methods", code: 200 })),
       ).annotate({ identifier: "ListPaymentMethodRequest" });
     case 2:
@@ -909,7 +711,7 @@ function __c3(j: number): any {
           has_previous_page: S.Boolean,
           start_cursor: S.NullOr(S.String),
         }),
-      ).annotate({ identifier: "PageInfo" });
+      ).annotate({ identifier: "ListPaymentMethodResponsePageInfo" });
     case 4:
       return S.suspend(() =>
         S.Struct({

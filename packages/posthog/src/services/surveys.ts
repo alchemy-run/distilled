@@ -2192,7 +2192,7 @@ function __c4(j: number): any {
           project_id: S.String.pipe(T.Label()),
           archived: S.optional(S.Boolean.pipe(T.Query())),
           created_by: S.optional(S.Number.pipe(T.Query())),
-          ids: S.optional(__S(320, __c20, 0).pipe(T.Query())),
+          ids: S.optional(__S(320, __c20, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
           linked_flag_id: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),

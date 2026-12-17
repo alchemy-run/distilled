@@ -142,10 +142,10 @@ export interface TimestampRange {
   before?: string | undefined;
 }
 export type StringList = Array<string>;
-export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT";
+export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT" | (string & {});
 export interface StringMatcher {
   values?: StringList | undefined;
-  op?: StringMatcherOperator | (string & {}) | undefined;
+  op?: StringMatcherOperator | undefined;
 }
 export interface EntryFilter {
   /** Filters entries by occurrence time. `after` is inclusive and `before` is exclusive. */

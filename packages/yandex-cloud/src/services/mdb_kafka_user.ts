@@ -39,13 +39,14 @@ export type PermissionAccessRole =
   | "ACCESS_ROLE_TOPIC_PRODUCER"
   | "ACCESS_ROLE_TOPIC_CONSUMER"
   | "ACCESS_ROLE_SCHEMA_READER"
-  | "ACCESS_ROLE_SCHEMA_WRITER";
+  | "ACCESS_ROLE_SCHEMA_WRITER"
+  | (string & {});
 export type StringList = Array<string>;
 export interface Permission {
   /** Name or prefix-pattern with wildcard for the topic that the permission grants access to. With roles SCHEMA_READER and SCHEMA_WRITER: string that contains set of schema registry subjects, separated by ';'. To get the topic name, make a [TopicService.List] request. */
   topicName?: string | undefined;
   /** Access role type to grant to the user. */
-  role?: PermissionAccessRole | (string & {}) | undefined;
+  role?: PermissionAccessRole | undefined;
   /** Lists hosts allowed for this permission. Only ip-addresses allowed as value of single host. When not defined, access from any host is allowed. Bare in mind that the same host might appear in multiple permissions at the same time, hence removing individual permission doesn't automatically restricts access from the [allow_hosts] of the permission. If the same host(s) is listed for another permission of the same principal/topic, the host(s) remains allowed. */
   allowHosts?: StringList | undefined;
 }

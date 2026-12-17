@@ -141,12 +141,13 @@ export class Unauthenticated
 export type BazelExecutionAuthMode =
   | "BAZEL_EXECUTION_AUTH_MODE_UNSPECIFIED"
   | "BAZEL_EXECUTION_AUTH_MODE_MTLS"
-  | "BAZEL_EXECUTION_AUTH_MODE_STATIC";
+  | "BAZEL_EXECUTION_AUTH_MODE_STATIC"
+  | (string & {});
 export interface EnsureClusterRequest {
   /** Stable identifier that disambiguates multiple parallel execution clusters for the same tenant. Used to derive the unique tags. Defaults to "default" when empty. Must be a valid DNS subdomain segment. */
   key?: string | undefined;
   /** Authentication mode the client intends to use. Determines which endpoints are returned. Defaults to mTLS when unset. */
-  authMode?: BazelExecutionAuthMode | (string & {}) | undefined;
+  authMode?: BazelExecutionAuthMode | undefined;
   /** When true, the returned response includes a remote asset endpoint suitable for use with bazel's `--experimental_remote_downloader`. The backing storage instance always serves the remote asset API; this flag only controls whether the endpoint is surfaced to the client. */
   enableRemoteAssetApi?: boolean | undefined;
 }
@@ -176,16 +177,17 @@ export interface EnsureClusterResponse {
 export type BazelStorageAccessMode =
   | "BAZEL_STORAGE_ACCESS_MODE_UNSPECIFIED"
   | "BAZEL_STORAGE_ACCESS_MODE_READ_ONLY"
-  | "BAZEL_STORAGE_ACCESS_MODE_READ_WRITE";
+  | "BAZEL_STORAGE_ACCESS_MODE_READ_WRITE"
+  | (string & {});
 export interface EnsureStorageClusterRequest {
   /** Stable identifier shared with the corresponding execution cluster. Defaults to "default" when empty. Must be a valid DNS subdomain segment. */
   key?: string | undefined;
   /** Authentication mode the client intends to use. Determines which endpoint is returned. Defaults to mTLS when unset. */
-  authMode?: BazelExecutionAuthMode | (string & {}) | undefined;
+  authMode?: BazelExecutionAuthMode | undefined;
   /** When true, the returned response includes a remote asset endpoint when the resolved storage access mode is read-write. */
   enableRemoteAssetApi?: boolean | undefined;
   /** Requested storage access. Read-write requires bazel/storage write access. Read-only requires bazel/storage read or write access. When unset, access is derived from the caller's permissions for backwards compatibility. */
-  accessMode?: BazelStorageAccessMode | (string & {}) | undefined;
+  accessMode?: BazelStorageAccessMode | undefined;
 }
 export interface EnsureStorageClusterResponse {
   /** gRPC endpoint clients use to reach the storage instance with the resolved access mode. Format: [protocol://]host:port */

@@ -30,6 +30,7 @@ export * as beyondcorp_v1alpha from "./beyondcorp_v1alpha.ts";
 export * as bigqueryconnection_v1beta1 from "./bigqueryconnection_v1beta1.ts";
 export * as billingbudgets_v1beta1 from "./billingbudgets_v1beta1.ts";
 export * as binaryauthorization_v1beta1 from "./binaryauthorization_v1beta1.ts";
+export * as businessprofilereviews_v1alpha from "./businessprofilereviews_v1alpha.ts";
 export * as ces_v1beta from "./ces_v1beta.ts";
 export * as checks_v1alpha from "./checks_v1alpha.ts";
 export * as cloudasset_v1beta1 from "./cloudasset_v1beta1.ts";

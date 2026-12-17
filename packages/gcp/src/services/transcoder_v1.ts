@@ -115,118 +115,174 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** Ad break. */
-export interface AdBreak {
-  /** Start time in seconds for the ad break, relative to the output file timeline. The default is `0s`. */
-  startTimeOffset?: string | undefined;
+/** Video cropping configuration for the input video. The cropped input video is scaled to match the output resolution. */
+export interface Crop {
+  /** The number of pixels to crop from the right. The default is 0. */
+  rightPixels?: number | undefined;
+  /** The number of pixels to crop from the bottom. The default is 0. */
+  bottomPixels?: number | undefined;
+  /** The number of pixels to crop from the top. The default is 0. */
+  topPixels?: number | undefined;
+  /** The number of pixels to crop from the left. The default is 0. */
+  leftPixels?: number | undefined;
 }
-export type AdBreakList = Array<AdBreak>;
-/** Configuration for AES-128 encryption. */
-export interface Aes128Encryption {}
-/** Playready configuration. */
-export type Playready = Aes128Encryption;
-/** Widevine configuration. */
-export type Widevine = Aes128Encryption;
-/** Fairplay configuration. */
-export type Fairplay = Aes128Encryption;
-/** Clearkey configuration. */
-export type Clearkey = Aes128Encryption;
-/** Defines configuration for DRM systems in use. */
-export interface DrmSystems {
-  /** Playready configuration. */
-  playready?: Aes128Encryption | undefined;
-  /** Widevine configuration. */
-  widevine?: Aes128Encryption | undefined;
-  /** Fairplay configuration. */
-  fairplay?: Aes128Encryption | undefined;
-  /** Clearkey configuration. */
-  clearkey?: Aes128Encryption | undefined;
+/** Bob Weaver Deinterlacing Filter Configuration. */
+export interface BwdifConfig {
+  /** The picture field parity assumed for the input interlaced video. The default is `auto`. Supported values: - `tff`: Assume the top field is first - `bff`: Assume the bottom field is first - `auto`: Enable automatic detection of field parity */
+  parity?: string | undefined;
+  /** Specifies the deinterlacing mode to adopt. The default is `send_frame`. Supported values: - `send_frame`: Output one frame for each frame - `send_field`: Output one frame for each field */
+  mode?: string | undefined;
+  /** Deinterlace all frames rather than just the frames identified as interlaced. The default is `false`. */
+  deinterlaceAllFrames?: boolean | undefined;
 }
-/** Configuration for MPEG Common Encryption (MPEG-CENC). */
-export interface MpegCommonEncryption {
-  /** Required. Specify the encryption scheme. Supported encryption schemes: - `cenc` - `cbcs` */
-  scheme?: string | undefined;
+/** Yet Another Deinterlacing Filter Configuration. */
+export interface YadifConfig {
+  /** Specifies the deinterlacing mode to adopt. The default is `send_frame`. Supported values: - `send_frame`: Output one frame for each frame - `send_field`: Output one frame for each field */
+  mode?: string | undefined;
+  /** Deinterlace all frames rather than just the frames identified as interlaced. The default is `false`. */
+  deinterlaceAllFrames?: boolean | undefined;
+  /** Disable spacial interlacing. The default is `false`. */
+  disableSpatialInterlacing?: boolean | undefined;
+  /** The picture field parity assumed for the input interlaced video. The default is `auto`. Supported values: - `tff`: Assume the top field is first - `bff`: Assume the bottom field is first - `auto`: Enable automatic detection of field parity */
+  parity?: string | undefined;
 }
-/** Configuration for SAMPLE-AES encryption. */
-export type SampleAesEncryption = Aes128Encryption;
-/** Configuration for secrets stored in Google Secret Manager. */
-export interface SecretManagerSource {
-  /** Required. The name of the Secret Version containing the encryption key in the following format: `projects/{project}/secrets/{secret_id}/versions/{version_number}` Note that only numbered versions are supported. Aliases like "latest" are not supported. */
-  secretVersion?: string | undefined;
+/** Deinterlace configuration for input video. */
+export interface Deinterlace {
+  /** Specifies the Bob Weaver Deinterlacing Filter Configuration. */
+  bwdif?: BwdifConfig | undefined;
+  /** Specifies the Yet Another Deinterlacing Filter Configuration. */
+  yadif?: YadifConfig | undefined;
 }
-/** Encryption settings. */
-export interface Encryption {
-  /** Configuration for AES-128 encryption. */
-  aes128?: Aes128Encryption | undefined;
-  /** Required. DRM system(s) to use; at least one must be specified. If a DRM system is omitted, it is considered disabled. */
-  drmSystems?: DrmSystems | undefined;
-  /** Required. Identifier for this set of encryption options. */
-  id?: string | undefined;
-  /** Configuration for MPEG Common Encryption (MPEG-CENC). */
-  mpegCenc?: MpegCommonEncryption | undefined;
-  /** Configuration for SAMPLE-AES encryption. */
-  sampleAes?: Aes128Encryption | undefined;
-  /** Keys are stored in Google Secret Manager. */
-  secretManagerKeySource?: SecretManagerSource | undefined;
+/** Denoise preprocessing configuration. **Note:** This configuration is not supported. */
+export interface Denoise {
+  /** Set strength of the denoise. Enter a value between 0 and 1. The higher the value, the smoother the image. 0 is no denoising. The default is 0. */
+  strength?: number | undefined;
+  /** Set the denoiser mode. The default is `standard`. Supported denoiser modes: - `standard` - `grain` */
+  tune?: string | undefined;
 }
-export type EncryptionList = Array<Encryption>;
-/** Sprite sheet configuration. */
-export interface SpriteSheet {
-  /** The maximum number of rows per sprite sheet. When the sprite sheet is full, a new sprite sheet is created. The default is 0, which indicates no maximum limit. */
-  rowCount?: number | undefined;
-  /** Starting from `0s`, create sprites at regular intervals. Specify the interval value in seconds. */
-  interval?: string | undefined;
-  /** Format type. The default is `jpeg`. Supported formats: - `jpeg` */
-  format?: string | undefined;
-  /** Total number of sprites. Create the specified number of sprites distributed evenly across the timeline of the output media. The default is 100. */
-  totalCount?: number | undefined;
-  /** The quality of the generated sprite sheet. Enter a value between 1 and 100, where 1 is the lowest quality and 100 is the highest quality. The default is 100. A high quality value corresponds to a low image data compression ratio. */
-  quality?: number | undefined;
-  /** Required. The width of sprite in pixels. Must be an even integer. To preserve the source aspect ratio, set the SpriteSheet.sprite_width_pixels field or the SpriteSheet.sprite_height_pixels field, but not both (the API will automatically calculate the missing field). For portrait videos that contain horizontal ASR and rotation metadata, provide the width, in pixels, per the horizontal ASR. The API calculates the height per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. */
-  spriteWidthPixels?: number | undefined;
-  /** Start time in seconds, relative to the output file timeline. Determines the first sprite to pick. The default is `0s`. */
-  startTimeOffset?: string | undefined;
-  /** End time in seconds, relative to the output file timeline. When `end_time_offset` is not specified, the sprites are generated until the end of the output file. */
-  endTimeOffset?: string | undefined;
-  /** The maximum number of sprites per row in a sprite sheet. The default is 0, which indicates no maximum limit. */
-  columnCount?: number | undefined;
-  /** Required. The height of sprite in pixels. Must be an even integer. To preserve the source aspect ratio, set the SpriteSheet.sprite_height_pixels field or the SpriteSheet.sprite_width_pixels field, but not both (the API will automatically calculate the missing field). For portrait videos that contain horizontal ASR and rotation metadata, provide the height, in pixels, per the horizontal ASR. The API calculates the width per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. */
-  spriteHeightPixels?: number | undefined;
-  /** Required. File name prefix for the generated sprite sheets. Each sprite sheet has an incremental 10-digit zero-padded suffix starting from 0 before the extension, such as `sprite_sheet0000000123.jpeg`. */
-  filePrefix?: string | undefined;
+/** Pad filter configuration for the input video. The padded input video is scaled after padding with black to match the output resolution. */
+export interface Pad {
+  /** The number of pixels to add to the bottom. The default is 0. */
+  bottomPixels?: number | undefined;
+  /** The number of pixels to add to the right. The default is 0. */
+  rightPixels?: number | undefined;
+  /** The number of pixels to add to the left. The default is 0. */
+  leftPixels?: number | undefined;
+  /** The number of pixels to add to the top. The default is 0. */
+  topPixels?: number | undefined;
 }
-export type SpriteSheetList = Array<SpriteSheet>;
+/** Deblock preprocessing configuration. **Note:** This configuration is not supported. */
+export interface Deblock {
+  /** Set strength of the deblocker. Enter a value between 0 and 1. The higher the value, the stronger the block removal. 0 is no deblocking. The default is 0. */
+  strength?: number | undefined;
+  /** Enable deblocker. The default is `false`. */
+  enabled?: boolean | undefined;
+}
+/** Audio preprocessing configuration. */
+export interface Audio {
+  /** Enable boosting high frequency components. The default is `false`. **Note:** This field is not supported. */
+  highBoost?: boolean | undefined;
+  /** Specify audio loudness normalization in loudness units relative to full scale (LUFS). Enter a value between -24 and 0 (the default), where: * -24 is the Advanced Television Systems Committee (ATSC A/85) standard * -23 is the EU R128 broadcast standard * -19 is the prior standard for online mono audio * -18 is the ReplayGain standard * -16 is the prior standard for stereo audio * -14 is the new online audio standard recommended by Spotify, as well as Amazon Echo * 0 disables normalization */
+  lufs?: number | undefined;
+  /** Enable boosting low frequency components. The default is `false`. **Note:** This field is not supported. */
+  lowBoost?: boolean | undefined;
+}
+/** Color preprocessing configuration. **Note:** This configuration is not supported. */
+export interface Color {
+  /** Control brightness of the video. Enter a value between -1 and 1, where -1 is minimum brightness and 1 is maximum brightness. 0 is no change. The default is 0. */
+  brightness?: number | undefined;
+  /** Control black and white contrast of the video. Enter a value between -1 and 1, where -1 is minimum contrast and 1 is maximum contrast. 0 is no change. The default is 0. */
+  contrast?: number | undefined;
+  /** Control color saturation of the video. Enter a value between -1 and 1, where -1 is fully desaturated and 1 is maximum saturation. 0 is no change. The default is 0. */
+  saturation?: number | undefined;
+}
+/** Preprocessing configurations. */
+export interface PreprocessingConfig {
+  /** Specify the video cropping configuration. */
+  crop?: Crop | undefined;
+  /** Specify the video deinterlace configuration. */
+  deinterlace?: Deinterlace | undefined;
+  /** Denoise preprocessing configuration. */
+  denoise?: Denoise | undefined;
+  /** Specify the video pad filter configuration. */
+  pad?: Pad | undefined;
+  /** Deblock preprocessing configuration. */
+  deblock?: Deblock | undefined;
+  /** Audio preprocessing configuration. */
+  audio?: Audio | undefined;
+  /** Color preprocessing configuration. */
+  color?: Color | undefined;
+}
 export type StringList = Array<string>;
-/** Edit atom. */
-export interface EditAtom {
-  /** End time in seconds for the atom, relative to the input file timeline. When `end_time_offset` is not specified, the `inputs` are used until the end of the atom. */
-  endTimeOffset?: string | undefined;
-  /** List of Input.key values identifying files that should be used in this atom. The listed `inputs` must have the same timeline. */
-  inputs?: StringList | undefined;
-  /** A unique key for this atom. Must be specified when using advanced mapping. */
-  key?: string | undefined;
-  /** Start time in seconds for the atom, relative to the input file timeline. The default is `0s`. */
-  startTimeOffset?: string | undefined;
+/** Track definition for the input asset. */
+export interface TrackDefinition {
+  /** Optional. Whether to automatically detect the languages present in the track. If true, the system will attempt to identify all the languages present in the track and populate the languages field. */
+  detectLanguages?: boolean | undefined;
+  /** The input track. */
+  inputTrack?: number | undefined;
+  /** Optional. A list of languages spoken in the input asset, represented by a BCP 47 language code, such as "en-US" or "sr-Latn". For more information, see https://www.unicode.org/reports/tr35/#Unicode_locale_identifier. */
+  languages?: StringList | undefined;
+  /** Output only. A list of languages detected in the input asset, represented by a BCP 47 language code, such as "en-US" or "sr-Latn". For more information, see https://www.unicode.org/reports/tr35/#Unicode_locale_identifier. This field is only populated if the detect_languages field is set to true. */
+  detectedLanguages?: StringList | undefined;
 }
-export type EditAtomList = Array<EditAtom>;
+export type TrackDefinitionList = Array<TrackDefinition>;
+/** Input attributes that provide additional information about the input asset. */
+export interface InputAttributes {
+  /** Optional. A list of track definitions for the input asset. */
+  trackDefinitions?: TrackDefinitionList | undefined;
+}
+/** Input asset. */
+export interface Input {
+  /** URI of the media. Input files must be at least 5 seconds in duration and stored in Cloud Storage (for example, `gs://bucket/inputs/file.mp4`). If empty, the value is populated from Job.input_uri. See [Supported input and output formats](https://cloud.google.com/transcoder/docs/concepts/supported-input-and-output-formats). */
+  uri?: string | undefined;
+  /** Preprocessing configurations. */
+  preprocessingConfig?: PreprocessingConfig | undefined;
+  /** Optional. Input Attributes. */
+  attributes?: InputAttributes | undefined;
+  /** A unique key for this input. Must be specified when using advanced mapping and edit lists. */
+  key?: string | undefined;
+}
+export type InputList = Array<Input>;
+export type DashConfigSegmentReferenceSchemeEnum =
+  | "SEGMENT_REFERENCE_SCHEME_UNSPECIFIED"
+  | "SEGMENT_LIST"
+  | "SEGMENT_TEMPLATE_NUMBER";
+/** `DASH` manifest configuration. */
+export interface DashConfig {
+  /** The segment reference scheme for a `DASH` manifest. The default is `SEGMENT_LIST`. */
+  segmentReferenceScheme?: DashConfigSegmentReferenceSchemeEnum | (string & {}) | undefined;
+}
+export type ManifestTypeEnum = "MANIFEST_TYPE_UNSPECIFIED" | "HLS" | "DASH";
+/** Manifest configuration. */
+export interface Manifest {
+  /** `DASH` manifest configuration. */
+  dash?: DashConfig | undefined;
+  /** The name of the generated file. The default is `manifest` with the extension suffix corresponding to the Manifest.type. */
+  fileName?: string | undefined;
+  /** Required. List of user supplied MuxStream.key values that should appear in this manifest. When Manifest.type is `HLS`, a media manifest with name MuxStream.key and `.m3u8` extension is generated for each element in this list. */
+  muxStreams?: StringList | undefined;
+  /** Required. Type of the manifest. */
+  type?: ManifestTypeEnum | (string & {}) | undefined;
+}
+export type ManifestList = Array<Manifest>;
+export type AnimationFadeFadeTypeEnum = "FADE_TYPE_UNSPECIFIED" | "FADE_IN" | "FADE_OUT";
 /** 2D normalized coordinates. Default: `{0.0, 0.0}` */
 export interface NormalizedCoordinate {
-  /** Normalized y coordinate. */
-  y?: number | undefined;
   /** Normalized x coordinate. */
   x?: number | undefined;
+  /** Normalized y coordinate. */
+  y?: number | undefined;
 }
-export type AnimationFadeFadeTypeEnum = "FADE_TYPE_UNSPECIFIED" | "FADE_IN" | "FADE_OUT";
 /** Display overlay object with fade animation. */
 export interface AnimationFade {
-  /** Normalized coordinates based on output video resolution. Valid values: `0.0`-`1.0`. `xy` is the upper-left coordinate of the overlay object. For example, use the x and y coordinates {0,0} to position the top-left corner of the overlay animation in the top-left corner of the output video. */
-  xy?: NormalizedCoordinate | undefined;
-  /** The time to start the fade animation, in seconds. Default: 0 */
-  startTimeOffset?: string | undefined;
   /** Required. Type of fade animation: `FADE_IN` or `FADE_OUT`. */
   fadeType?: AnimationFadeFadeTypeEnum | (string & {}) | undefined;
+  /** The time to start the fade animation, in seconds. Default: 0 */
+  startTimeOffset?: string | undefined;
   /** The time to end the fade animation, in seconds. Default: `start_time_offset` + 1s */
   endTimeOffset?: string | undefined;
+  /** Normalized coordinates based on output video resolution. Valid values: `0.0`-`1.0`. `xy` is the upper-left coordinate of the overlay object. For example, use the x and y coordinates {0,0} to position the top-left corner of the overlay animation in the top-left corner of the output video. */
+  xy?: NormalizedCoordinate | undefined;
 }
 /** Display static overlay object. */
 export interface AnimationStatic {
@@ -252,12 +308,12 @@ export interface Animation {
 export type AnimationList = Array<Animation>;
 /** Overlaid image. */
 export interface Image {
-  /** Target image opacity. Valid values are from `1.0` (solid, default) to `0.0` (transparent), exclusive. Set this to a value greater than `0.0`. */
-  alpha?: number | undefined;
-  /** Required. URI of the image in Cloud Storage. For example, `gs://bucket/inputs/image.png`. Only PNG and JPEG images are supported. */
-  uri?: string | undefined;
   /** Normalized image resolution, based on output video resolution. Valid values: `0.0`-`1.0`. To respect the original image aspect ratio, set either `x` or `y` to `0.0`. To use the original image resolution, set both `x` and `y` to `0.0`. */
   resolution?: NormalizedCoordinate | undefined;
+  /** Required. URI of the image in Cloud Storage. For example, `gs://bucket/inputs/image.png`. Only PNG and JPEG images are supported. */
+  uri?: string | undefined;
+  /** Target image opacity. Valid values are from `1.0` (solid, default) to `0.0` (transparent), exclusive. Set this to a value greater than `0.0`. */
+  alpha?: number | undefined;
 }
 /** Overlay configuration. */
 export interface Overlay {
@@ -267,209 +323,258 @@ export interface Overlay {
   image?: Image | undefined;
 }
 export type OverlayList = Array<Overlay>;
-export type H265CodecSettingsFrameRateConversionStrategyEnum =
-  | "FRAME_RATE_CONVERSION_STRATEGY_UNSPECIFIED"
-  | "DOWNSAMPLE"
-  | "DROP_DUPLICATE";
-/** Convert the input video to a High Dynamic Range 10 (HDR10) video. */
-export type H265ColorFormatHDR10 = Aes128Encryption;
-/** Convert the input video to a Hybrid Log Gamma (HLG) video. */
-export type H265ColorFormatHLG = Aes128Encryption;
-/** Convert the input video to a Standard Dynamic Range (SDR) video. */
-export type H265ColorFormatSDR = Aes128Encryption;
-/** H265 codec settings. */
-export interface H265CodecSettings {
-  /** Specifies whether an open Group of Pictures (GOP) structure should be allowed or not. The default is `false`. */
-  allowOpenGop?: boolean | undefined;
-  /** Size of the Video Buffering Verifier (VBV) buffer in bits. Must be greater than zero. The default is equal to `VideoStream.bitrate_bps`. */
-  vbvSizeBits?: number | undefined;
-  /** Specify the intensity of the adaptive quantizer (AQ). Must be between 0 and 1, where 0 disables the quantizer and 1 maximizes the quantizer. A higher value equals a lower bitrate but smoother image. The default is 0. */
-  aqStrength?: number | undefined;
-  /** Enforces the specified codec tune. The available options are [FFmpeg-compatible](https://trac.ffmpeg.org/wiki/Encode/H.265). Note that certain values for this field may cause the transcoder to override other fields you set in the `H265CodecSettings` message. */
-  tune?: string | undefined;
-  /** Optional. Frame rate conversion strategy for desired frame rate. The default is `DOWNSAMPLE`. */
-  frameRateConversionStrategy?:
-    | H265CodecSettingsFrameRateConversionStrategyEnum
-    | (string & {})
-    | undefined;
-  /** Optional. HDR10 color format setting for H265. */
-  hdr10?: Aes128Encryption | undefined;
-  /** Optional. HLG color format setting for H265. */
-  hlg?: Aes128Encryption | undefined;
-  /** Select the GOP size based on the specified frame count. Must be greater than zero. */
-  gopFrameCount?: number | undefined;
-  /** Optional. SDR color format setting for H265. */
-  sdr?: Aes128Encryption | undefined;
-  /** Required. The target video frame rate in frames per second (FPS). Must be less than or equal to 120. */
-  frameRate?: number | undefined;
-  /** Initial fullness of the Video Buffering Verifier (VBV) buffer in bits. Must be greater than zero. The default is equal to 90% of H265CodecSettings.vbv_size_bits. */
-  vbvFullnessBits?: number | undefined;
-  /** Enforces the specified codec preset. The default is `veryfast`. The available options are [FFmpeg-compatible](https://trac.ffmpeg.org/wiki/Encode/H.265). Note that certain values for this field may cause the transcoder to override other fields you set in the `H265CodecSettings` message. */
-  preset?: string | undefined;
-  /** The width of the video in pixels. Must be an even integer. When not specified, the width is adjusted to match the specified height and input aspect ratio. If both are omitted, the input width is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the width, in pixels, per the horizontal ASR. The API calculates the height per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. */
-  widthPixels?: number | undefined;
-  /** The number of consecutive B-frames. Must be greater than or equal to zero. Must be less than H265CodecSettings.gop_frame_count if set. The default is 0. */
-  bFrameCount?: number | undefined;
-  /** Use two-pass encoding strategy to achieve better video quality. H265CodecSettings.rate_control_mode must be `vbr`. The default is `false`. */
-  enableTwoPass?: boolean | undefined;
-  /** Required. The video bitrate in bits per second. The minimum value is 1,000. The maximum value is 800,000,000. */
-  bitrateBps?: number | undefined;
-  /** The height of the video in pixels. Must be an even integer. When not specified, the height is adjusted to match the specified width and input aspect ratio. If both are omitted, the input height is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the height, in pixels, per the horizontal ASR. The API calculates the width per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. */
-  heightPixels?: number | undefined;
-  /** Select the GOP size based on the specified duration. The default is `3s`. Note that `gopDuration` must be less than or equal to [`segmentDuration`](#SegmentSettings), and [`segmentDuration`](#SegmentSettings) must be divisible by `gopDuration`. */
-  gopDuration?: string | undefined;
-  /** Pixel format to use. The default is `yuv420p`. Supported pixel formats: - `yuv420p` pixel format - `yuv422p` pixel format - `yuv444p` pixel format - `yuv420p10` 10-bit HDR pixel format - `yuv422p10` 10-bit HDR pixel format - `yuv444p10` 10-bit HDR pixel format - `yuv420p12` 12-bit HDR pixel format - `yuv422p12` 12-bit HDR pixel format - `yuv444p12` 12-bit HDR pixel format */
-  pixelFormat?: string | undefined;
-  /** Enforces the specified codec profile. The following profiles are supported: * 8-bit profiles * `main` (default) * `main-intra` * `mainstillpicture` * 10-bit profiles * `main10` (default) * `main10-intra` * `main422-10` * `main422-10-intra` * `main444-10` * `main444-10-intra` * 12-bit profiles * `main12` (default) * `main12-intra` * `main422-12` * `main422-12-intra` * `main444-12` * `main444-12-intra` The available options are [FFmpeg-compatible](https://x265.readthedocs.io/). Note that certain values for this field may cause the transcoder to override other fields you set in the `H265CodecSettings` message. */
-  profile?: string | undefined;
-  /** Target CRF level. Must be between 10 and 36, where 10 is the highest quality and 36 is the most efficient compression. The default is 21. */
-  crfLevel?: number | undefined;
-  /** Specify the mode. The default is `vbr`. Supported rate control modes: - `vbr` - variable bitrate - `crf` - constant rate factor */
-  rateControlMode?: string | undefined;
-  /** Allow B-pyramid for reference frame selection. This may not be supported on all decoders. The default is `false`. */
-  bPyramid?: boolean | undefined;
+/** Configuration for secrets stored in Google Secret Manager. */
+export interface SecretManagerSource {
+  /** Required. The name of the Secret Version containing the encryption key in the following format: `projects/{project}/secrets/{secret_id}/versions/{version_number}` Note that only numbered versions are supported. Aliases like "latest" are not supported. */
+  secretVersion?: string | undefined;
 }
-/** Convert the input video to a Hybrid Log Gamma (HLG) video. */
-export type H264ColorFormatHLG = Aes128Encryption;
-/** Convert the input video to a Standard Dynamic Range (SDR) video. */
-export type H264ColorFormatSDR = Aes128Encryption;
-export type H264CodecSettingsFrameRateConversionStrategyEnum =
-  | "FRAME_RATE_CONVERSION_STRATEGY_UNSPECIFIED"
-  | "DOWNSAMPLE"
-  | "DROP_DUPLICATE";
-/** H264 codec settings. */
-export interface H264CodecSettings {
-  /** Required. The target video frame rate in frames per second (FPS). Must be less than or equal to 120. */
-  frameRate?: number | undefined;
-  /** Pixel format to use. The default is `yuv420p`. Supported pixel formats: - `yuv420p` pixel format - `yuv422p` pixel format - `yuv444p` pixel format - `yuv420p10` 10-bit HDR pixel format - `yuv422p10` 10-bit HDR pixel format - `yuv444p10` 10-bit HDR pixel format - `yuv420p12` 12-bit HDR pixel format - `yuv422p12` 12-bit HDR pixel format - `yuv444p12` 12-bit HDR pixel format */
-  pixelFormat?: string | undefined;
-  /** Specifies whether an open Group of Pictures (GOP) structure should be allowed or not. The default is `false`. */
-  allowOpenGop?: boolean | undefined;
-  /** Select the GOP size based on the specified duration. The default is `3s`. Note that `gopDuration` must be less than or equal to [`segmentDuration`](#SegmentSettings), and [`segmentDuration`](#SegmentSettings) must be divisible by `gopDuration`. */
-  gopDuration?: string | undefined;
-  /** Select the GOP size based on the specified frame count. Must be greater than zero. */
-  gopFrameCount?: number | undefined;
-  /** Optional. HLG color format setting for H264. */
-  hlg?: Aes128Encryption | undefined;
-  /** The number of consecutive B-frames. Must be greater than or equal to zero. Must be less than H264CodecSettings.gop_frame_count if set. The default is 0. */
-  bFrameCount?: number | undefined;
-  /** Optional. SDR color format setting for H264. */
-  sdr?: Aes128Encryption | undefined;
-  /** Target CRF level. Must be between 10 and 36, where 10 is the highest quality and 36 is the most efficient compression. The default is 21. */
-  crfLevel?: number | undefined;
-  /** Initial fullness of the Video Buffering Verifier (VBV) buffer in bits. Must be greater than zero. The default is equal to 90% of H264CodecSettings.vbv_size_bits. */
-  vbvFullnessBits?: number | undefined;
-  /** Allow B-pyramid for reference frame selection. This may not be supported on all decoders. The default is `false`. */
-  bPyramid?: boolean | undefined;
-  /** Specify the intensity of the adaptive quantizer (AQ). Must be between 0 and 1, where 0 disables the quantizer and 1 maximizes the quantizer. A higher value equals a lower bitrate but smoother image. The default is 0. */
-  aqStrength?: number | undefined;
-  /** Use two-pass encoding strategy to achieve better video quality. H264CodecSettings.rate_control_mode must be `vbr`. The default is `false`. */
-  enableTwoPass?: boolean | undefined;
-  /** The height of the video in pixels. Must be an even integer. When not specified, the height is adjusted to match the specified width and input aspect ratio. If both are omitted, the input height is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the height, in pixels, per the horizontal ASR. The API calculates the width per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. */
-  heightPixels?: number | undefined;
-  /** Enforces the specified codec profile. The following profiles are supported: * `baseline` * `main` * `high` (default) The available options are [FFmpeg-compatible](https://trac.ffmpeg.org/wiki/Encode/H.264#Tune). Note that certain values for this field may cause the transcoder to override other fields you set in the `H264CodecSettings` message. */
-  profile?: string | undefined;
-  /** Enforces the specified codec preset. The default is `veryfast`. The available options are [FFmpeg-compatible](https://trac.ffmpeg.org/wiki/Encode/H.264#Preset). Note that certain values for this field may cause the transcoder to override other fields you set in the `H264CodecSettings` message. */
-  preset?: string | undefined;
-  /** Size of the Video Buffering Verifier (VBV) buffer in bits. Must be greater than zero. The default is equal to H264CodecSettings.bitrate_bps. */
-  vbvSizeBits?: number | undefined;
-  /** The width of the video in pixels. Must be an even integer. When not specified, the width is adjusted to match the specified height and input aspect ratio. If both are omitted, the input width is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the width, in pixels, per the horizontal ASR. The API calculates the height per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. */
-  widthPixels?: number | undefined;
-  /** Optional. Frame rate conversion strategy for desired frame rate. The default is `DOWNSAMPLE`. */
-  frameRateConversionStrategy?:
-    | H264CodecSettingsFrameRateConversionStrategyEnum
-    | (string & {})
-    | undefined;
-  /** The entropy coder to use. The default is `cabac`. Supported entropy coders: - `cavlc` - `cabac` */
-  entropyCoder?: string | undefined;
-  /** Required. The video bitrate in bits per second. The minimum value is 1,000. The maximum value is 800,000,000. */
-  bitrateBps?: number | undefined;
-  /** Specify the mode. The default is `vbr`. Supported rate control modes: - `vbr` - variable bitrate - `crf` - constant rate factor */
-  rateControlMode?: string | undefined;
-  /** Enforces the specified codec tune. The available options are [FFmpeg-compatible](https://trac.ffmpeg.org/wiki/Encode/H.264#Tune). Note that certain values for this field may cause the transcoder to override other fields you set in the `H264CodecSettings` message. */
-  tune?: string | undefined;
+/** Configuration for SAMPLE-AES encryption. */
+export interface SampleAesEncryption {}
+/** Widevine configuration. */
+export type Widevine = SampleAesEncryption;
+/** Fairplay configuration. */
+export type Fairplay = SampleAesEncryption;
+/** Clearkey configuration. */
+export type Clearkey = SampleAesEncryption;
+/** Playready configuration. */
+export type Playready = SampleAesEncryption;
+/** Defines configuration for DRM systems in use. */
+export interface DrmSystems {
+  /** Widevine configuration. */
+  widevine?: SampleAesEncryption | undefined;
+  /** Fairplay configuration. */
+  fairplay?: SampleAesEncryption | undefined;
+  /** Clearkey configuration. */
+  clearkey?: SampleAesEncryption | undefined;
+  /** Playready configuration. */
+  playready?: SampleAesEncryption | undefined;
 }
-/** Convert the input video to a Hybrid Log Gamma (HLG) video. */
-export type Vp9ColorFormatHLG = Aes128Encryption;
+/** Configuration for MPEG Common Encryption (MPEG-CENC). */
+export interface MpegCommonEncryption {
+  /** Required. Specify the encryption scheme. Supported encryption schemes: - `cenc` - `cbcs` */
+  scheme?: string | undefined;
+}
+/** Configuration for AES-128 encryption. */
+export type Aes128Encryption = SampleAesEncryption;
+/** Encryption settings. */
+export interface Encryption {
+  /** Keys are stored in Google Secret Manager. */
+  secretManagerKeySource?: SecretManagerSource | undefined;
+  /** Configuration for SAMPLE-AES encryption. */
+  sampleAes?: SampleAesEncryption | undefined;
+  /** Required. DRM system(s) to use; at least one must be specified. If a DRM system is omitted, it is considered disabled. */
+  drmSystems?: DrmSystems | undefined;
+  /** Configuration for MPEG Common Encryption (MPEG-CENC). */
+  mpegCenc?: MpegCommonEncryption | undefined;
+  /** Required. Identifier for this set of encryption options. */
+  id?: string | undefined;
+  /** Configuration for AES-128 encryption. */
+  aes128?: SampleAesEncryption | undefined;
+}
+export type EncryptionList = Array<Encryption>;
 /** Convert the input video to a Standard Dynamic Range (SDR) video. */
-export type Vp9ColorFormatSDR = Aes128Encryption;
+export type Vp9ColorFormatSDR = SampleAesEncryption;
 export type Vp9CodecSettingsFrameRateConversionStrategyEnum =
   | "FRAME_RATE_CONVERSION_STRATEGY_UNSPECIFIED"
   | "DOWNSAMPLE"
   | "DROP_DUPLICATE";
+/** Convert the input video to a Hybrid Log Gamma (HLG) video. */
+export type Vp9ColorFormatHLG = SampleAesEncryption;
 /** VP9 codec settings. */
 export interface Vp9CodecSettings {
   /** Select the GOP size based on the specified duration. The default is `3s`. Note that `gopDuration` must be less than or equal to [`segmentDuration`](#SegmentSettings), and [`segmentDuration`](#SegmentSettings) must be divisible by `gopDuration`. */
   gopDuration?: string | undefined;
-  /** Optional. HLG color format setting for VP9. */
-  hlg?: Aes128Encryption | undefined;
-  /** Required. The video bitrate in bits per second. The minimum value is 1,000. The maximum value is 480,000,000. */
-  bitrateBps?: number | undefined;
-  /** Pixel format to use. The default is `yuv420p`. Supported pixel formats: - `yuv420p` pixel format - `yuv422p` pixel format - `yuv444p` pixel format - `yuv420p10` 10-bit HDR pixel format - `yuv422p10` 10-bit HDR pixel format - `yuv444p10` 10-bit HDR pixel format - `yuv420p12` 12-bit HDR pixel format - `yuv422p12` 12-bit HDR pixel format - `yuv444p12` 12-bit HDR pixel format */
-  pixelFormat?: string | undefined;
+  /** Required. The target video frame rate in frames per second (FPS). Must be less than or equal to 120. */
+  frameRate?: number | undefined;
   /** Optional. SDR color format setting for VP9. */
-  sdr?: Aes128Encryption | undefined;
-  /** Target CRF level. Must be between 10 and 36, where 10 is the highest quality and 36 is the most efficient compression. The default is 21. **Note:** This field is not supported. */
-  crfLevel?: number | undefined;
+  sdr?: SampleAesEncryption | undefined;
   /** Optional. Frame rate conversion strategy for desired frame rate. The default is `DOWNSAMPLE`. */
   frameRateConversionStrategy?:
     | Vp9CodecSettingsFrameRateConversionStrategyEnum
     | (string & {})
     | undefined;
-  /** The height of the video in pixels. Must be an even integer. When not specified, the height is adjusted to match the specified width and input aspect ratio. If both are omitted, the input height is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the height, in pixels, per the horizontal ASR. The API calculates the width per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. */
-  heightPixels?: number | undefined;
-  /** Specify the mode. The default is `vbr`. Supported rate control modes: - `vbr` - variable bitrate */
-  rateControlMode?: string | undefined;
-  /** Select the GOP size based on the specified frame count. Must be greater than zero. */
-  gopFrameCount?: number | undefined;
-  /** Required. The target video frame rate in frames per second (FPS). Must be less than or equal to 120. */
-  frameRate?: number | undefined;
+  /** Pixel format to use. The default is `yuv420p`. Supported pixel formats: - `yuv420p` pixel format - `yuv422p` pixel format - `yuv444p` pixel format - `yuv420p10` 10-bit HDR pixel format - `yuv422p10` 10-bit HDR pixel format - `yuv444p10` 10-bit HDR pixel format - `yuv420p12` 12-bit HDR pixel format - `yuv422p12` 12-bit HDR pixel format - `yuv444p12` 12-bit HDR pixel format */
+  pixelFormat?: string | undefined;
   /** Enforces the specified codec profile. The following profiles are supported: * `profile0` (default) * `profile1` * `profile2` * `profile3` The available options are [WebM-compatible](https://www.webmproject.org/vp9/profiles/). Note that certain values for this field may cause the transcoder to override other fields you set in the `Vp9CodecSettings` message. */
   profile?: string | undefined;
+  /** Select the GOP size based on the specified frame count. Must be greater than zero. */
+  gopFrameCount?: number | undefined;
+  /** Specify the mode. The default is `vbr`. Supported rate control modes: - `vbr` - variable bitrate */
+  rateControlMode?: string | undefined;
+  /** The height of the video in pixels. Must be an even integer. When not specified, the height is adjusted to match the specified width and input aspect ratio. If both are omitted, the input height is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the height, in pixels, per the horizontal ASR. The API calculates the width per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. */
+  heightPixels?: number | undefined;
   /** The width of the video in pixels. Must be an even integer. When not specified, the width is adjusted to match the specified height and input aspect ratio. If both are omitted, the input width is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the width, in pixels, per the horizontal ASR. The API calculates the height per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. */
   widthPixels?: number | undefined;
+  /** Target CRF level. Must be between 10 and 36, where 10 is the highest quality and 36 is the most efficient compression. The default is 21. **Note:** This field is not supported. */
+  crfLevel?: number | undefined;
+  /** Required. The video bitrate in bits per second. The minimum value is 1,000. The maximum value is 480,000,000. */
+  bitrateBps?: number | undefined;
+  /** Optional. HLG color format setting for VP9. */
+  hlg?: SampleAesEncryption | undefined;
+}
+export type H265CodecSettingsFrameRateConversionStrategyEnum =
+  | "FRAME_RATE_CONVERSION_STRATEGY_UNSPECIFIED"
+  | "DOWNSAMPLE"
+  | "DROP_DUPLICATE";
+/** Convert the input video to a Standard Dynamic Range (SDR) video. */
+export type H265ColorFormatSDR = SampleAesEncryption;
+/** Convert the input video to a High Dynamic Range 10 (HDR10) video. */
+export type H265ColorFormatHDR10 = SampleAesEncryption;
+/** Convert the input video to a Hybrid Log Gamma (HLG) video. */
+export type H265ColorFormatHLG = SampleAesEncryption;
+/** H265 codec settings. */
+export interface H265CodecSettings {
+  /** Select the GOP size based on the specified frame count. Must be greater than zero. */
+  gopFrameCount?: number | undefined;
+  /** Enforces the specified codec preset. The default is `veryfast`. The available options are [FFmpeg-compatible](https://trac.ffmpeg.org/wiki/Encode/H.265). Note that certain values for this field may cause the transcoder to override other fields you set in the `H265CodecSettings` message. */
+  preset?: string | undefined;
+  /** Specify the mode. The default is `vbr`. Supported rate control modes: - `vbr` - variable bitrate - `crf` - constant rate factor */
+  rateControlMode?: string | undefined;
+  /** Allow B-pyramid for reference frame selection. This may not be supported on all decoders. The default is `false`. */
+  bPyramid?: boolean | undefined;
+  /** Enforces the specified codec profile. The following profiles are supported: * 8-bit profiles * `main` (default) * `main-intra` * `mainstillpicture` * 10-bit profiles * `main10` (default) * `main10-intra` * `main422-10` * `main422-10-intra` * `main444-10` * `main444-10-intra` * 12-bit profiles * `main12` (default) * `main12-intra` * `main422-12` * `main422-12-intra` * `main444-12` * `main444-12-intra` The available options are [FFmpeg-compatible](https://x265.readthedocs.io/). Note that certain values for this field may cause the transcoder to override other fields you set in the `H265CodecSettings` message. */
+  profile?: string | undefined;
+  /** Required. The video bitrate in bits per second. The minimum value is 1,000. The maximum value is 800,000,000. */
+  bitrateBps?: number | undefined;
+  /** Size of the Video Buffering Verifier (VBV) buffer in bits. Must be greater than zero. The default is equal to `VideoStream.bitrate_bps`. */
+  vbvSizeBits?: number | undefined;
+  /** Optional. Frame rate conversion strategy for desired frame rate. The default is `DOWNSAMPLE`. */
+  frameRateConversionStrategy?:
+    | H265CodecSettingsFrameRateConversionStrategyEnum
+    | (string & {})
+    | undefined;
+  /** Use two-pass encoding strategy to achieve better video quality. H265CodecSettings.rate_control_mode must be `vbr`. The default is `false`. */
+  enableTwoPass?: boolean | undefined;
+  /** Enforces the specified codec tune. The available options are [FFmpeg-compatible](https://trac.ffmpeg.org/wiki/Encode/H.265). Note that certain values for this field may cause the transcoder to override other fields you set in the `H265CodecSettings` message. */
+  tune?: string | undefined;
+  /** Optional. SDR color format setting for H265. */
+  sdr?: SampleAesEncryption | undefined;
+  /** The width of the video in pixels. Must be an even integer. When not specified, the width is adjusted to match the specified height and input aspect ratio. If both are omitted, the input width is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the width, in pixels, per the horizontal ASR. The API calculates the height per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. */
+  widthPixels?: number | undefined;
+  /** Initial fullness of the Video Buffering Verifier (VBV) buffer in bits. Must be greater than zero. The default is equal to 90% of H265CodecSettings.vbv_size_bits. */
+  vbvFullnessBits?: number | undefined;
+  /** Specify the intensity of the adaptive quantizer (AQ). Must be between 0 and 1, where 0 disables the quantizer and 1 maximizes the quantizer. A higher value equals a lower bitrate but smoother image. The default is 0. */
+  aqStrength?: number | undefined;
+  /** The height of the video in pixels. Must be an even integer. When not specified, the height is adjusted to match the specified width and input aspect ratio. If both are omitted, the input height is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the height, in pixels, per the horizontal ASR. The API calculates the width per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. */
+  heightPixels?: number | undefined;
+  /** Specifies whether an open Group of Pictures (GOP) structure should be allowed or not. The default is `false`. */
+  allowOpenGop?: boolean | undefined;
+  /** Optional. HDR10 color format setting for H265. */
+  hdr10?: SampleAesEncryption | undefined;
+  /** Select the GOP size based on the specified duration. The default is `3s`. Note that `gopDuration` must be less than or equal to [`segmentDuration`](#SegmentSettings), and [`segmentDuration`](#SegmentSettings) must be divisible by `gopDuration`. */
+  gopDuration?: string | undefined;
+  /** The number of consecutive B-frames. Must be greater than or equal to zero. Must be less than H265CodecSettings.gop_frame_count if set. The default is 0. */
+  bFrameCount?: number | undefined;
+  /** Required. The target video frame rate in frames per second (FPS). Must be less than or equal to 120. */
+  frameRate?: number | undefined;
+  /** Pixel format to use. The default is `yuv420p`. Supported pixel formats: - `yuv420p` pixel format - `yuv422p` pixel format - `yuv444p` pixel format - `yuv420p10` 10-bit HDR pixel format - `yuv422p10` 10-bit HDR pixel format - `yuv444p10` 10-bit HDR pixel format - `yuv420p12` 12-bit HDR pixel format - `yuv422p12` 12-bit HDR pixel format - `yuv444p12` 12-bit HDR pixel format */
+  pixelFormat?: string | undefined;
+  /** Target CRF level. Must be between 10 and 36, where 10 is the highest quality and 36 is the most efficient compression. The default is 21. */
+  crfLevel?: number | undefined;
+  /** Optional. HLG color format setting for H265. */
+  hlg?: SampleAesEncryption | undefined;
+}
+/** Convert the input video to a Standard Dynamic Range (SDR) video. */
+export type H264ColorFormatSDR = SampleAesEncryption;
+export type H264CodecSettingsFrameRateConversionStrategyEnum =
+  | "FRAME_RATE_CONVERSION_STRATEGY_UNSPECIFIED"
+  | "DOWNSAMPLE"
+  | "DROP_DUPLICATE";
+/** Convert the input video to a Hybrid Log Gamma (HLG) video. */
+export type H264ColorFormatHLG = SampleAesEncryption;
+/** H264 codec settings. */
+export interface H264CodecSettings {
+  /** Pixel format to use. The default is `yuv420p`. Supported pixel formats: - `yuv420p` pixel format - `yuv422p` pixel format - `yuv444p` pixel format - `yuv420p10` 10-bit HDR pixel format - `yuv422p10` 10-bit HDR pixel format - `yuv444p10` 10-bit HDR pixel format - `yuv420p12` 12-bit HDR pixel format - `yuv422p12` 12-bit HDR pixel format - `yuv444p12` 12-bit HDR pixel format */
+  pixelFormat?: string | undefined;
+  /** The entropy coder to use. The default is `cabac`. Supported entropy coders: - `cavlc` - `cabac` */
+  entropyCoder?: string | undefined;
+  /** Optional. SDR color format setting for H264. */
+  sdr?: SampleAesEncryption | undefined;
+  /** Select the GOP size based on the specified duration. The default is `3s`. Note that `gopDuration` must be less than or equal to [`segmentDuration`](#SegmentSettings), and [`segmentDuration`](#SegmentSettings) must be divisible by `gopDuration`. */
+  gopDuration?: string | undefined;
+  /** Optional. Frame rate conversion strategy for desired frame rate. The default is `DOWNSAMPLE`. */
+  frameRateConversionStrategy?:
+    | H264CodecSettingsFrameRateConversionStrategyEnum
+    | (string & {})
+    | undefined;
+  /** Target CRF level. Must be between 10 and 36, where 10 is the highest quality and 36 is the most efficient compression. The default is 21. */
+  crfLevel?: number | undefined;
+  /** The number of consecutive B-frames. Must be greater than or equal to zero. Must be less than H264CodecSettings.gop_frame_count if set. The default is 0. */
+  bFrameCount?: number | undefined;
+  /** Enforces the specified codec preset. The default is `veryfast`. The available options are [FFmpeg-compatible](https://trac.ffmpeg.org/wiki/Encode/H.264#Preset). Note that certain values for this field may cause the transcoder to override other fields you set in the `H264CodecSettings` message. */
+  preset?: string | undefined;
+  /** Specify the intensity of the adaptive quantizer (AQ). Must be between 0 and 1, where 0 disables the quantizer and 1 maximizes the quantizer. A higher value equals a lower bitrate but smoother image. The default is 0. */
+  aqStrength?: number | undefined;
+  /** Select the GOP size based on the specified frame count. Must be greater than zero. */
+  gopFrameCount?: number | undefined;
+  /** Allow B-pyramid for reference frame selection. This may not be supported on all decoders. The default is `false`. */
+  bPyramid?: boolean | undefined;
+  /** Specifies whether an open Group of Pictures (GOP) structure should be allowed or not. The default is `false`. */
+  allowOpenGop?: boolean | undefined;
+  /** Enforces the specified codec tune. The available options are [FFmpeg-compatible](https://trac.ffmpeg.org/wiki/Encode/H.264#Tune). Note that certain values for this field may cause the transcoder to override other fields you set in the `H264CodecSettings` message. */
+  tune?: string | undefined;
+  /** Initial fullness of the Video Buffering Verifier (VBV) buffer in bits. Must be greater than zero. The default is equal to 90% of H264CodecSettings.vbv_size_bits. */
+  vbvFullnessBits?: number | undefined;
+  /** The height of the video in pixels. Must be an even integer. When not specified, the height is adjusted to match the specified width and input aspect ratio. If both are omitted, the input height is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the height, in pixels, per the horizontal ASR. The API calculates the width per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. */
+  heightPixels?: number | undefined;
+  /** The width of the video in pixels. Must be an even integer. When not specified, the width is adjusted to match the specified height and input aspect ratio. If both are omitted, the input width is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the width, in pixels, per the horizontal ASR. The API calculates the height per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. */
+  widthPixels?: number | undefined;
+  /** Optional. HLG color format setting for H264. */
+  hlg?: SampleAesEncryption | undefined;
+  /** Required. The video bitrate in bits per second. The minimum value is 1,000. The maximum value is 800,000,000. */
+  bitrateBps?: number | undefined;
+  /** Specify the mode. The default is `vbr`. Supported rate control modes: - `vbr` - variable bitrate - `crf` - constant rate factor */
+  rateControlMode?: string | undefined;
+  /** Required. The target video frame rate in frames per second (FPS). Must be less than or equal to 120. */
+  frameRate?: number | undefined;
+  /** Use two-pass encoding strategy to achieve better video quality. H264CodecSettings.rate_control_mode must be `vbr`. The default is `false`. */
+  enableTwoPass?: boolean | undefined;
+  /** Enforces the specified codec profile. The following profiles are supported: * `baseline` * `main` * `high` (default) The available options are [FFmpeg-compatible](https://trac.ffmpeg.org/wiki/Encode/H.264#Tune). Note that certain values for this field may cause the transcoder to override other fields you set in the `H264CodecSettings` message. */
+  profile?: string | undefined;
+  /** Size of the Video Buffering Verifier (VBV) buffer in bits. Must be greater than zero. The default is equal to H264CodecSettings.bitrate_bps. */
+  vbvSizeBits?: number | undefined;
 }
 /** Video stream resource. */
 export interface VideoStream {
+  /** VP9 codec settings. */
+  vp9?: Vp9CodecSettings | undefined;
   /** H265 codec settings. */
   h265?: H265CodecSettings | undefined;
   /** H264 codec settings. */
   h264?: H264CodecSettings | undefined;
-  /** VP9 codec settings. */
-  vp9?: Vp9CodecSettings | undefined;
 }
 /** The mapping for the JobConfig.edit_list atoms with audio EditAtom.inputs. */
 export interface AudioMapping {
-  /** Audio volume control in dB. Negative values decrease volume, positive values increase. The default is 0. */
-  gainDb?: number | undefined;
-  /** Required. The Input.key that identifies the input file. */
-  inputKey?: string | undefined;
-  /** Required. The zero-based index of the channel in the output audio stream. */
-  outputChannel?: number | undefined;
   /** Required. The zero-based index of the channel in the input audio stream. */
   inputChannel?: number | undefined;
   /** Required. The EditAtom.key that references the atom with audio inputs in the JobConfig.edit_list. */
   atomKey?: string | undefined;
+  /** Required. The zero-based index of the channel in the output audio stream. */
+  outputChannel?: number | undefined;
+  /** Required. The Input.key that identifies the input file. */
+  inputKey?: string | undefined;
+  /** Audio volume control in dB. Negative values decrease volume, positive values increase. The default is 0. */
+  gainDb?: number | undefined;
   /** Required. The zero-based index of the track in the input file. */
   inputTrack?: number | undefined;
 }
 export type AudioMappingList = Array<AudioMapping>;
 /** Audio stream resource. */
 export interface AudioStream {
-  /** Required. Audio bitrate in bits per second. Must be between 1 and 10,000,000. */
-  bitrateBps?: number | undefined;
-  /** The name for this particular audio stream that will be added to the HLS/DASH manifest. Not supported in MP4 files. */
-  displayName?: string | undefined;
-  /** The BCP-47 language code, such as `en-US` or `sr-Latn`. For more information, see https://www.unicode.org/reports/tr35/#Unicode_locale_identifier. Not supported in MP4 files. */
-  languageCode?: string | undefined;
   /** The audio sample rate in Hertz. The default is 48000 Hertz. */
   sampleRateHertz?: number | undefined;
-  /** A list of channel names specifying layout of the audio channels. This only affects the metadata embedded in the container headers, if supported by the specified format. The default is `["fl", "fr"]`. Supported channel names: - `fl` - Front left channel - `fr` - Front right channel - `sl` - Side left channel - `sr` - Side right channel - `fc` - Front center channel - `lfe` - Low frequency */
-  channelLayout?: StringList | undefined;
+  /** Required. Audio bitrate in bits per second. Must be between 1 and 10,000,000. */
+  bitrateBps?: number | undefined;
+  /** The BCP-47 language code, such as `en-US` or `sr-Latn`. For more information, see https://www.unicode.org/reports/tr35/#Unicode_locale_identifier. Not supported in MP4 files. */
+  languageCode?: string | undefined;
   /** The codec for this audio stream. The default is `aac`. Supported audio codecs: - `aac` - `aac-he` - `aac-he-v2` - `mp3` - `ac3` - `eac3` - `vorbis` */
   codec?: string | undefined;
+  /** The name for this particular audio stream that will be added to the HLS/DASH manifest. Not supported in MP4 files. */
+  displayName?: string | undefined;
   /** Number of audio channels. Must be between 1 and 6. The default is 2. */
   channelCount?: number | undefined;
+  /** A list of channel names specifying layout of the audio channels. This only affects the metadata embedded in the container headers, if supported by the specified format. The default is `["fl", "fr"]`. Supported channel names: - `fl` - Front left channel - `fr` - Front right channel - `sl` - Side left channel - `sr` - Side right channel - `fc` - Front center channel - `lfe` - Low frequency */
+  channelLayout?: StringList | undefined;
   /** The mapping for the JobConfig.edit_list atoms with audio EditAtom.inputs. */
   mapping?: AudioMappingList | undefined;
 }
@@ -477,184 +582,40 @@ export interface AudioStream {
 export interface TextMapping {
   /** Required. The EditAtom.key that references atom with text inputs in the JobConfig.edit_list. */
   atomKey?: string | undefined;
-  /** Required. The Input.key that identifies the input file. */
-  inputKey?: string | undefined;
   /** Required. The zero-based index of the track in the input file. */
   inputTrack?: number | undefined;
+  /** Required. The Input.key that identifies the input file. */
+  inputKey?: string | undefined;
 }
 export type TextMappingList = Array<TextMapping>;
 /** Encoding of a text stream. For example, closed captions or subtitles. */
 export interface TextStream {
   /** The mapping for the JobConfig.edit_list atoms with text EditAtom.inputs. */
   mapping?: TextMappingList | undefined;
-  /** The BCP-47 language code, such as `en-US` or `sr-Latn`. For more information, see https://www.unicode.org/reports/tr35/#Unicode_locale_identifier. Not supported in MP4 files. */
-  languageCode?: string | undefined;
   /** The codec for this text stream. The default is `webvtt`. Supported text codecs: - `srt` - `ttml` - `cea608` - `cea708` - `webvtt` */
   codec?: string | undefined;
+  /** The BCP-47 language code, such as `en-US` or `sr-Latn`. For more information, see https://www.unicode.org/reports/tr35/#Unicode_locale_identifier. Not supported in MP4 files. */
+  languageCode?: string | undefined;
   /** The name for this particular text stream that will be added to the HLS/DASH manifest. Not supported in MP4 files. */
   displayName?: string | undefined;
 }
 /** Encoding of an input file such as an audio, video, or text track. Elementary streams must be packaged before mapping and sharing between different output formats. */
 export interface ElementaryStream {
+  /** A unique key for this elementary stream. */
+  key?: string | undefined;
   /** Encoding of a video stream. */
   videoStream?: VideoStream | undefined;
   /** Encoding of an audio stream. */
   audioStream?: AudioStream | undefined;
-  /** A unique key for this elementary stream. */
-  key?: string | undefined;
   /** Encoding of a text stream. For example, closed captions or subtitles. */
   textStream?: TextStream | undefined;
 }
 export type ElementaryStreamList = Array<ElementaryStream>;
-export type DashConfigSegmentReferenceSchemeEnum =
-  | "SEGMENT_REFERENCE_SCHEME_UNSPECIFIED"
-  | "SEGMENT_LIST"
-  | "SEGMENT_TEMPLATE_NUMBER";
-/** `DASH` manifest configuration. */
-export interface DashConfig {
-  /** The segment reference scheme for a `DASH` manifest. The default is `SEGMENT_LIST`. */
-  segmentReferenceScheme?: DashConfigSegmentReferenceSchemeEnum | (string & {}) | undefined;
+/** `fmp4` container configuration. */
+export interface Fmp4Config {
+  /** Optional. Specify the codec tag string that will be used in the media bitstream. When not specified, the codec appropriate value is used. Supported H265 codec tags: - `hvc1` (default) - `hev1` */
+  codecTag?: string | undefined;
 }
-export type ManifestTypeEnum = "MANIFEST_TYPE_UNSPECIFIED" | "HLS" | "DASH";
-/** Manifest configuration. */
-export interface Manifest {
-  /** `DASH` manifest configuration. */
-  dash?: DashConfig | undefined;
-  /** Required. List of user supplied MuxStream.key values that should appear in this manifest. When Manifest.type is `HLS`, a media manifest with name MuxStream.key and `.m3u8` extension is generated for each element in this list. */
-  muxStreams?: StringList | undefined;
-  /** Required. Type of the manifest. */
-  type?: ManifestTypeEnum | (string & {}) | undefined;
-  /** The name of the generated file. The default is `manifest` with the extension suffix corresponding to the Manifest.type. */
-  fileName?: string | undefined;
-}
-export type ManifestList = Array<Manifest>;
-/** Color preprocessing configuration. **Note:** This configuration is not supported. */
-export interface Color {
-  /** Control color saturation of the video. Enter a value between -1 and 1, where -1 is fully desaturated and 1 is maximum saturation. 0 is no change. The default is 0. */
-  saturation?: number | undefined;
-  /** Control black and white contrast of the video. Enter a value between -1 and 1, where -1 is minimum contrast and 1 is maximum contrast. 0 is no change. The default is 0. */
-  contrast?: number | undefined;
-  /** Control brightness of the video. Enter a value between -1 and 1, where -1 is minimum brightness and 1 is maximum brightness. 0 is no change. The default is 0. */
-  brightness?: number | undefined;
-}
-/** Pad filter configuration for the input video. The padded input video is scaled after padding with black to match the output resolution. */
-export interface Pad {
-  /** The number of pixels to add to the right. The default is 0. */
-  rightPixels?: number | undefined;
-  /** The number of pixels to add to the left. The default is 0. */
-  leftPixels?: number | undefined;
-  /** The number of pixels to add to the top. The default is 0. */
-  topPixels?: number | undefined;
-  /** The number of pixels to add to the bottom. The default is 0. */
-  bottomPixels?: number | undefined;
-}
-/** Audio preprocessing configuration. */
-export interface Audio {
-  /** Enable boosting high frequency components. The default is `false`. **Note:** This field is not supported. */
-  highBoost?: boolean | undefined;
-  /** Specify audio loudness normalization in loudness units relative to full scale (LUFS). Enter a value between -24 and 0 (the default), where: * -24 is the Advanced Television Systems Committee (ATSC A/85) standard * -23 is the EU R128 broadcast standard * -19 is the prior standard for online mono audio * -18 is the ReplayGain standard * -16 is the prior standard for stereo audio * -14 is the new online audio standard recommended by Spotify, as well as Amazon Echo * 0 disables normalization */
-  lufs?: number | undefined;
-  /** Enable boosting low frequency components. The default is `false`. **Note:** This field is not supported. */
-  lowBoost?: boolean | undefined;
-}
-/** Denoise preprocessing configuration. **Note:** This configuration is not supported. */
-export interface Denoise {
-  /** Set strength of the denoise. Enter a value between 0 and 1. The higher the value, the smoother the image. 0 is no denoising. The default is 0. */
-  strength?: number | undefined;
-  /** Set the denoiser mode. The default is `standard`. Supported denoiser modes: - `standard` - `grain` */
-  tune?: string | undefined;
-}
-/** Video cropping configuration for the input video. The cropped input video is scaled to match the output resolution. */
-export interface Crop {
-  /** The number of pixels to crop from the left. The default is 0. */
-  leftPixels?: number | undefined;
-  /** The number of pixels to crop from the bottom. The default is 0. */
-  bottomPixels?: number | undefined;
-  /** The number of pixels to crop from the top. The default is 0. */
-  topPixels?: number | undefined;
-  /** The number of pixels to crop from the right. The default is 0. */
-  rightPixels?: number | undefined;
-}
-/** Yet Another Deinterlacing Filter Configuration. */
-export interface YadifConfig {
-  /** The picture field parity assumed for the input interlaced video. The default is `auto`. Supported values: - `tff`: Assume the top field is first - `bff`: Assume the bottom field is first - `auto`: Enable automatic detection of field parity */
-  parity?: string | undefined;
-  /** Disable spacial interlacing. The default is `false`. */
-  disableSpatialInterlacing?: boolean | undefined;
-  /** Deinterlace all frames rather than just the frames identified as interlaced. The default is `false`. */
-  deinterlaceAllFrames?: boolean | undefined;
-  /** Specifies the deinterlacing mode to adopt. The default is `send_frame`. Supported values: - `send_frame`: Output one frame for each frame - `send_field`: Output one frame for each field */
-  mode?: string | undefined;
-}
-/** Bob Weaver Deinterlacing Filter Configuration. */
-export interface BwdifConfig {
-  /** Deinterlace all frames rather than just the frames identified as interlaced. The default is `false`. */
-  deinterlaceAllFrames?: boolean | undefined;
-  /** Specifies the deinterlacing mode to adopt. The default is `send_frame`. Supported values: - `send_frame`: Output one frame for each frame - `send_field`: Output one frame for each field */
-  mode?: string | undefined;
-  /** The picture field parity assumed for the input interlaced video. The default is `auto`. Supported values: - `tff`: Assume the top field is first - `bff`: Assume the bottom field is first - `auto`: Enable automatic detection of field parity */
-  parity?: string | undefined;
-}
-/** Deinterlace configuration for input video. */
-export interface Deinterlace {
-  /** Specifies the Yet Another Deinterlacing Filter Configuration. */
-  yadif?: YadifConfig | undefined;
-  /** Specifies the Bob Weaver Deinterlacing Filter Configuration. */
-  bwdif?: BwdifConfig | undefined;
-}
-/** Deblock preprocessing configuration. **Note:** This configuration is not supported. */
-export interface Deblock {
-  /** Enable deblocker. The default is `false`. */
-  enabled?: boolean | undefined;
-  /** Set strength of the deblocker. Enter a value between 0 and 1. The higher the value, the stronger the block removal. 0 is no deblocking. The default is 0. */
-  strength?: number | undefined;
-}
-/** Preprocessing configurations. */
-export interface PreprocessingConfig {
-  /** Color preprocessing configuration. */
-  color?: Color | undefined;
-  /** Specify the video pad filter configuration. */
-  pad?: Pad | undefined;
-  /** Audio preprocessing configuration. */
-  audio?: Audio | undefined;
-  /** Denoise preprocessing configuration. */
-  denoise?: Denoise | undefined;
-  /** Specify the video cropping configuration. */
-  crop?: Crop | undefined;
-  /** Specify the video deinterlace configuration. */
-  deinterlace?: Deinterlace | undefined;
-  /** Deblock preprocessing configuration. */
-  deblock?: Deblock | undefined;
-}
-/** Track definition for the input asset. */
-export interface TrackDefinition {
-  /** Output only. A list of languages detected in the input asset, represented by a BCP 47 language code, such as "en-US" or "sr-Latn". For more information, see https://www.unicode.org/reports/tr35/#Unicode_locale_identifier. This field is only populated if the detect_languages field is set to true. */
-  detectedLanguages?: StringList | undefined;
-  /** Optional. A list of languages spoken in the input asset, represented by a BCP 47 language code, such as "en-US" or "sr-Latn". For more information, see https://www.unicode.org/reports/tr35/#Unicode_locale_identifier. */
-  languages?: StringList | undefined;
-  /** The input track. */
-  inputTrack?: number | undefined;
-  /** Optional. Whether to automatically detect the languages present in the track. If true, the system will attempt to identify all the languages present in the track and populate the languages field. */
-  detectLanguages?: boolean | undefined;
-}
-export type TrackDefinitionList = Array<TrackDefinition>;
-/** Input attributes that provide additional information about the input asset. */
-export interface InputAttributes {
-  /** Optional. A list of track definitions for the input asset. */
-  trackDefinitions?: TrackDefinitionList | undefined;
-}
-/** Input asset. */
-export interface Input {
-  /** Preprocessing configurations. */
-  preprocessingConfig?: PreprocessingConfig | undefined;
-  /** Optional. Input Attributes. */
-  attributes?: InputAttributes | undefined;
-  /** A unique key for this input. Must be specified when using advanced mapping and edit lists. */
-  key?: string | undefined;
-  /** URI of the media. Input files must be at least 5 seconds in duration and stored in Cloud Storage (for example, `gs://bucket/inputs/file.mp4`). If empty, the value is populated from Job.input_uri. See [Supported input and output formats](https://cloud.google.com/transcoder/docs/concepts/supported-input-and-output-formats). */
-  uri?: string | undefined;
-}
-export type InputList = Array<Input>;
 /** Segment settings for `ts`, `fmp4` and `vtt`. */
 export interface SegmentSettings {
   /** Required. Create an individual segment file. The default is `false`. */
@@ -662,66 +623,103 @@ export interface SegmentSettings {
   /** Duration of the segments in seconds. The default is `6.0s`. Note that `segmentDuration` must be greater than or equal to [`gopDuration`](#videostream), and `segmentDuration` must be divisible by [`gopDuration`](#videostream). */
   segmentDuration?: string | undefined;
 }
-/** `fmp4` container configuration. */
-export interface Fmp4Config {
-  /** Optional. Specify the codec tag string that will be used in the media bitstream. When not specified, the codec appropriate value is used. Supported H265 codec tags: - `hvc1` (default) - `hev1` */
-  codecTag?: string | undefined;
-}
 /** Multiplexing settings for output stream. */
 export interface MuxStream {
+  /** Optional. `fmp4` container configuration. */
+  fmp4?: Fmp4Config | undefined;
+  /** Segment settings for `ts`, `fmp4` and `vtt`. */
+  segmentSettings?: SegmentSettings | undefined;
+  /** A unique key for this multiplexed stream. */
+  key?: string | undefined;
   /** The name of the generated file. The default is MuxStream.key with the extension suffix corresponding to the MuxStream.container. Individual segments also have an incremental 10-digit zero-padded suffix starting from 0 before the extension, such as `mux_stream0000000123.ts`. */
   fileName?: string | undefined;
+  /** Identifier of the encryption configuration to use. If omitted, output will be unencrypted. */
+  encryptionId?: string | undefined;
   /** List of ElementaryStream.key values multiplexed in this stream. */
   elementaryStreams?: StringList | undefined;
   /** The container format. The default is `mp4` Supported streaming formats: - `ts` - `fmp4`- the corresponding file extension is `.m4s` Supported standalone file formats: - `mp4` - `mp3` - `ogg` - `vtt` See also: [Supported input and output formats](https://cloud.google.com/transcoder/docs/concepts/supported-input-and-output-formats) */
   container?: string | undefined;
-  /** Segment settings for `ts`, `fmp4` and `vtt`. */
-  segmentSettings?: SegmentSettings | undefined;
-  /** Identifier of the encryption configuration to use. If omitted, output will be unencrypted. */
-  encryptionId?: string | undefined;
-  /** A unique key for this multiplexed stream. */
-  key?: string | undefined;
-  /** Optional. `fmp4` container configuration. */
-  fmp4?: Fmp4Config | undefined;
 }
 export type MuxStreamList = Array<MuxStream>;
-/** A Pub/Sub destination. */
-export interface PubsubDestination {
-  /** The name of the Pub/Sub topic to publish job completion notification to. For example: `projects/{project}/topics/{topic}`. */
-  topic?: string | undefined;
+/** Edit atom. */
+export interface EditAtom {
+  /** Start time in seconds for the atom, relative to the input file timeline. The default is `0s`. */
+  startTimeOffset?: string | undefined;
+  /** A unique key for this atom. Must be specified when using advanced mapping. */
+  key?: string | undefined;
+  /** End time in seconds for the atom, relative to the input file timeline. When `end_time_offset` is not specified, the `inputs` are used until the end of the atom. */
+  endTimeOffset?: string | undefined;
+  /** List of Input.key values identifying files that should be used in this atom. The listed `inputs` must have the same timeline. */
+  inputs?: StringList | undefined;
 }
+export type EditAtomList = Array<EditAtom>;
 /** Location of output file(s) in a Cloud Storage bucket. */
 export interface Output {
   /** URI for the output file(s). For example, `gs://my-bucket/outputs/`. Must be a directory and not a top-level bucket. If empty, the value is populated from Job.output_uri. See [Supported input and output formats](https://cloud.google.com/transcoder/docs/concepts/supported-input-and-output-formats). */
   uri?: string | undefined;
 }
+/** A Pub/Sub destination. */
+export interface PubsubDestination {
+  /** The name of the Pub/Sub topic to publish job completion notification to. For example: `projects/{project}/topics/{topic}`. */
+  topic?: string | undefined;
+}
+/** Sprite sheet configuration. */
+export interface SpriteSheet {
+  /** The quality of the generated sprite sheet. Enter a value between 1 and 100, where 1 is the lowest quality and 100 is the highest quality. The default is 100. A high quality value corresponds to a low image data compression ratio. */
+  quality?: number | undefined;
+  /** End time in seconds, relative to the output file timeline. When `end_time_offset` is not specified, the sprites are generated until the end of the output file. */
+  endTimeOffset?: string | undefined;
+  /** Required. The width of sprite in pixels. Must be an even integer. To preserve the source aspect ratio, set the SpriteSheet.sprite_width_pixels field or the SpriteSheet.sprite_height_pixels field, but not both (the API will automatically calculate the missing field). For portrait videos that contain horizontal ASR and rotation metadata, provide the width, in pixels, per the horizontal ASR. The API calculates the height per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. */
+  spriteWidthPixels?: number | undefined;
+  /** Starting from `0s`, create sprites at regular intervals. Specify the interval value in seconds. */
+  interval?: string | undefined;
+  /** The maximum number of rows per sprite sheet. When the sprite sheet is full, a new sprite sheet is created. The default is 0, which indicates no maximum limit. */
+  rowCount?: number | undefined;
+  /** Start time in seconds, relative to the output file timeline. Determines the first sprite to pick. The default is `0s`. */
+  startTimeOffset?: string | undefined;
+  /** Format type. The default is `jpeg`. Supported formats: - `jpeg` */
+  format?: string | undefined;
+  /** The maximum number of sprites per row in a sprite sheet. The default is 0, which indicates no maximum limit. */
+  columnCount?: number | undefined;
+  /** Total number of sprites. Create the specified number of sprites distributed evenly across the timeline of the output media. The default is 100. */
+  totalCount?: number | undefined;
+  /** Required. The height of sprite in pixels. Must be an even integer. To preserve the source aspect ratio, set the SpriteSheet.sprite_height_pixels field or the SpriteSheet.sprite_width_pixels field, but not both (the API will automatically calculate the missing field). For portrait videos that contain horizontal ASR and rotation metadata, provide the height, in pixels, per the horizontal ASR. The API calculates the width per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. */
+  spriteHeightPixels?: number | undefined;
+  /** Required. File name prefix for the generated sprite sheets. Each sprite sheet has an incremental 10-digit zero-padded suffix starting from 0 before the extension, such as `sprite_sheet0000000123.jpeg`. */
+  filePrefix?: string | undefined;
+}
+export type SpriteSheetList = Array<SpriteSheet>;
+/** Ad break. */
+export interface AdBreak {
+  /** Start time in seconds for the ad break, relative to the output file timeline. The default is `0s`. */
+  startTimeOffset?: string | undefined;
+}
+export type AdBreakList = Array<AdBreak>;
 /** Job configuration */
 export interface JobConfig {
-  /** List of ad breaks. Specifies where to insert ad break tags in the output manifests. */
-  adBreaks?: AdBreakList | undefined;
-  /** List of encryption configurations for the content. Each configuration has an ID. Specify this ID in the MuxStream.encryption_id field to indicate the configuration to use for that `MuxStream` output. */
-  encryptions?: EncryptionList | undefined;
-  /** List of output sprite sheets. Spritesheets require at least one VideoStream in the Jobconfig. */
-  spriteSheets?: SpriteSheetList | undefined;
-  /** List of edit atoms. Defines the ultimate timeline of the resulting file or manifest. */
-  editList?: EditAtomList | undefined;
-  /** List of overlays on the output video, in descending Z-order. */
-  overlays?: OverlayList | undefined;
-  /** List of elementary streams. */
-  elementaryStreams?: ElementaryStreamList | undefined;
-  /** List of output manifests. */
-  manifests?: ManifestList | undefined;
   /** List of input assets stored in Cloud Storage. */
   inputs?: InputList | undefined;
+  /** List of output manifests. */
+  manifests?: ManifestList | undefined;
+  /** List of overlays on the output video, in descending Z-order. */
+  overlays?: OverlayList | undefined;
+  /** List of encryption configurations for the content. Each configuration has an ID. Specify this ID in the MuxStream.encryption_id field to indicate the configuration to use for that `MuxStream` output. */
+  encryptions?: EncryptionList | undefined;
+  /** List of elementary streams. */
+  elementaryStreams?: ElementaryStreamList | undefined;
   /** List of multiplexing settings for output streams. */
   muxStreams?: MuxStreamList | undefined;
-  /** Destination on Pub/Sub. */
-  pubsubDestination?: PubsubDestination | undefined;
+  /** List of edit atoms. Defines the ultimate timeline of the resulting file or manifest. */
+  editList?: EditAtomList | undefined;
   /** Output configuration. */
   output?: Output | undefined;
+  /** Destination on Pub/Sub. */
+  pubsubDestination?: PubsubDestination | undefined;
+  /** List of output sprite sheets. Spritesheets require at least one VideoStream in the Jobconfig. */
+  spriteSheets?: SpriteSheetList | undefined;
+  /** List of ad breaks. Specifies where to insert ad break tags in the output manifests. */
+  adBreaks?: AdBreakList | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
-export type JobOptimizationEnum = "OPTIMIZATION_STRATEGY_UNSPECIFIED" | "AUTODETECT" | "DISABLED";
 export type JobModeEnum =
   | "PROCESSING_MODE_UNSPECIFIED"
   | "PROCESSING_MODE_INTERACTIVE"
@@ -730,13 +728,15 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
+export type JobOptimizationEnum = "OPTIMIZATION_STRATEGY_UNSPECIFIED" | "AUTODETECT" | "DISABLED";
+export type StringMap = { [key: string]: string | undefined };
 export type JobStateEnum =
   | "PROCESSING_STATE_UNSPECIFIED"
   | "PENDING"
@@ -745,36 +745,36 @@ export type JobStateEnum =
   | "FAILED";
 /** Transcoding job resource. */
 export interface Job {
-  /** Input only. Specify the `input_uri` to populate empty `uri` fields in each element of `Job.config.inputs` or `JobTemplate.config.inputs` when using template. URI of the media. Input files must be at least 5 seconds in duration and stored in Cloud Storage (for example, `gs://bucket/inputs/file.mp4`). See [Supported input and output formats](https://cloud.google.com/transcoder/docs/concepts/supported-input-and-output-formats). */
-  inputUri?: string | undefined;
   /** The configuration for this job. */
   config?: JobConfig | undefined;
-  /** The labels associated with this job. You can use these to organize and group your jobs. */
-  labels?: StringMap | undefined;
-  /** Output only. The time the transcoding started. */
-  startTime?: string | undefined;
-  /** Optional. The optimization strategy of the job. The default is `AUTODETECT`. */
-  optimization?: JobOptimizationEnum | (string & {}) | undefined;
-  /** Input only. Specify the `output_uri` to populate an empty `Job.config.output.uri` or `JobTemplate.config.output.uri` when using template. URI for the output file(s). For example, `gs://my-bucket/outputs/`. See [Supported input and output formats](https://cloud.google.com/transcoder/docs/concepts/supported-input-and-output-formats). */
-  outputUri?: string | undefined;
-  /** Output only. The time the job was created. */
-  createTime?: string | undefined;
-  /** The resource name of the job. Format: `projects/{project_number}/locations/{location}/jobs/{job}` */
-  name?: string | undefined;
-  /** Job time to live value in days, which will be effective after job completion. Job should be deleted automatically after the given TTL. Enter a value between 1 and 90. The default is 30. */
-  ttlAfterCompletionDays?: number | undefined;
-  /** The processing mode of the job. The default is `PROCESSING_MODE_INTERACTIVE`. */
-  mode?: JobModeEnum | (string & {}) | undefined;
   /** Optional. Insert silence and duplicate frames when timestamp gaps are detected in a given stream. */
   fillContentGaps?: boolean | undefined;
+  /** The processing priority of a batch job. This field can only be set for batch mode jobs. The default value is 0. This value cannot be negative. Higher values correspond to higher priorities for the job. */
+  batchModePriority?: number | undefined;
+  /** Input only. Specify the `template_id` to use for populating `Job.config`. The default is `preset/web-hd`, which is the only supported preset. User defined JobTemplate: `{job_template_id}` */
+  templateId?: string | undefined;
+  /** Input only. Specify the `output_uri` to populate an empty `Job.config.output.uri` or `JobTemplate.config.output.uri` when using template. URI for the output file(s). For example, `gs://my-bucket/outputs/`. See [Supported input and output formats](https://cloud.google.com/transcoder/docs/concepts/supported-input-and-output-formats). */
+  outputUri?: string | undefined;
+  /** Output only. The time the transcoding started. */
+  startTime?: string | undefined;
+  /** The processing mode of the job. The default is `PROCESSING_MODE_INTERACTIVE`. */
+  mode?: JobModeEnum | (string & {}) | undefined;
+  /** The resource name of the job. Format: `projects/{project_number}/locations/{location}/jobs/{job}` */
+  name?: string | undefined;
   /** Output only. The time the transcoding finished. */
   endTime?: string | undefined;
   /** Output only. An error object that describes the reason for the failure. This property is always present when ProcessingState is `FAILED`. */
   error?: Status | undefined;
-  /** Input only. Specify the `template_id` to use for populating `Job.config`. The default is `preset/web-hd`, which is the only supported preset. User defined JobTemplate: `{job_template_id}` */
-  templateId?: string | undefined;
-  /** The processing priority of a batch job. This field can only be set for batch mode jobs. The default value is 0. This value cannot be negative. Higher values correspond to higher priorities for the job. */
-  batchModePriority?: number | undefined;
+  /** Optional. The optimization strategy of the job. The default is `AUTODETECT`. */
+  optimization?: JobOptimizationEnum | (string & {}) | undefined;
+  /** Job time to live value in days, which will be effective after job completion. Job should be deleted automatically after the given TTL. Enter a value between 1 and 90. The default is 30. */
+  ttlAfterCompletionDays?: number | undefined;
+  /** Input only. Specify the `input_uri` to populate empty `uri` fields in each element of `Job.config.inputs` or `JobTemplate.config.inputs` when using template. URI of the media. Input files must be at least 5 seconds in duration and stored in Cloud Storage (for example, `gs://bucket/inputs/file.mp4`). See [Supported input and output formats](https://cloud.google.com/transcoder/docs/concepts/supported-input-and-output-formats). */
+  inputUri?: string | undefined;
+  /** The labels associated with this job. You can use these to organize and group your jobs. */
+  labels?: StringMap | undefined;
+  /** Output only. The time the job was created. */
+  createTime?: string | undefined;
   /** Output only. The current state of the job. */
   state?: JobStateEnum | (string & {}) | undefined;
 }
@@ -788,10 +788,10 @@ export interface CreateProjectsLocationsJobsRequest extends Job {
 export interface JobTemplate {
   /** The resource name of the job template. Format: `projects/{project_number}/locations/{location}/jobTemplates/{job_template}` */
   name?: string | undefined;
-  /** The configuration for this template. */
-  config?: JobConfig | undefined;
   /** The labels associated with this job template. You can use these to organize and group your job templates. */
   labels?: StringMap | undefined;
+  /** The configuration for this template. */
+  config?: JobConfig | undefined;
 }
 export interface CreateProjectsLocationsJobTemplatesRequest extends JobTemplate {
   /** Selector specifying which fields to include in a partial response. */
@@ -814,10 +814,10 @@ export interface Empty {}
 export interface DeleteProjectsLocationsJobTemplatesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** If set to true, and the job template is not found, the request will succeed but no action will be taken on the server. */
-  allowMissing?: boolean | undefined;
   /** Required. The name of the job template to delete. `projects/{project}/locations/{location}/jobTemplates/{job_template}` */
   name: string;
+  /** If set to true, and the job template is not found, the request will succeed but no action will be taken on the server. */
+  allowMissing?: boolean | undefined;
 }
 export interface GetProjectsLocationsJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -834,40 +834,40 @@ export interface GetProjectsLocationsJobTemplatesRequest {
 export interface ListProjectsLocationsJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The filter expression, following the syntax outlined in https://google.aip.dev/160. */
-  filter?: string | undefined;
-  /** The `next_page_token` value returned from a previous List request, if any. */
-  pageToken?: string | undefined;
-  /** The maximum number of items to return. */
-  pageSize?: number | undefined;
   /** One or more fields to compare and use to sort the output. See https://google.aip.dev/132#ordering. */
   orderBy?: string | undefined;
   /** Required. Format: `projects/{project}/locations/{location}` */
   parent: string;
-}
-export type JobList = Array<Job>;
-/** Response message for `TranscoderService.ListJobs`. */
-export interface ListJobsResponse {
-  /** List of jobs in the specified region. */
-  jobs?: JobList | undefined;
-  /** The pagination token. */
-  nextPageToken?: string | undefined;
-  /** List of regions that could not be reached. */
-  unreachable?: StringList | undefined;
-}
-export interface ListProjectsLocationsJobTemplatesRequest {
-  /** Selector specifying which fields to include in a partial response. */
-  fields?: string | undefined;
   /** The filter expression, following the syntax outlined in https://google.aip.dev/160. */
   filter?: string | undefined;
   /** The maximum number of items to return. */
   pageSize?: number | undefined;
   /** The `next_page_token` value returned from a previous List request, if any. */
   pageToken?: string | undefined;
+}
+export type JobList = Array<Job>;
+/** Response message for `TranscoderService.ListJobs`. */
+export interface ListJobsResponse {
+  /** List of regions that could not be reached. */
+  unreachable?: StringList | undefined;
+  /** The pagination token. */
+  nextPageToken?: string | undefined;
+  /** List of jobs in the specified region. */
+  jobs?: JobList | undefined;
+}
+export interface ListProjectsLocationsJobTemplatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** One or more fields to compare and use to sort the output. See https://google.aip.dev/132#ordering. */
   orderBy?: string | undefined;
+  /** The maximum number of items to return. */
+  pageSize?: number | undefined;
+  /** The `next_page_token` value returned from a previous List request, if any. */
+  pageToken?: string | undefined;
   /** Required. The parent location from which to retrieve the collection of job templates. Format: `projects/{project}/locations/{location}` */
   parent: string;
+  /** The filter expression, following the syntax outlined in https://google.aip.dev/160. */
+  filter?: string | undefined;
 }
 export type JobTemplateList = Array<JobTemplate>;
 /** Response message for `TranscoderService.ListJobTemplates`. */
@@ -1058,11 +1058,11 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1076,9 +1076,9 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          jobs: S.optional(__S(1, __c0, 1)),
+          unreachable: S.optional(__S(138, __c4, 10)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(137, __c4, 9)),
+          jobs: S.optional(__S(1, __c0, 1)),
         }),
       ).annotate({ identifier: "ListJobsResponse" });
   }
@@ -1089,11 +1089,11 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1109,7 +1109,7 @@ function __c1(j: number): any {
         S.Struct({
           jobTemplates: S.optional(__S(33, __c1, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(137, __c4, 9)),
+          unreachable: S.optional(__S(138, __c4, 10)),
         }),
       ).annotate({ identifier: "ListJobTemplatesResponse" });
   }
@@ -1137,7 +1137,7 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "Aes128Encryption" });
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "SampleAesEncryption" });
   }
 }
 function __c4(j: number): any {
@@ -1145,303 +1145,60 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startTimeOffset: S.optional(S.String),
+          rightPixels: S.optional(S.Number),
+          bottomPixels: S.optional(S.Number),
+          topPixels: S.optional(S.Number),
+          leftPixels: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "AdBreak" });
+      ).annotate({ identifier: "Crop" });
     case 1:
-      return S.Array(__S(128, __c4, 0));
+      return S.suspend(() =>
+        S.Struct({
+          parity: S.optional(S.String),
+          mode: S.optional(S.String),
+          deinterlaceAllFrames: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "BwdifConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          playready: S.optional(__S(96, __c3, 0)),
-          widevine: S.optional(__S(96, __c3, 0)),
-          fairplay: S.optional(__S(96, __c3, 0)),
-          clearkey: S.optional(__S(96, __c3, 0)),
+          mode: S.optional(S.String),
+          deinterlaceAllFrames: S.optional(S.Boolean),
+          disableSpatialInterlacing: S.optional(S.Boolean),
+          parity: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DrmSystems" });
+      ).annotate({ identifier: "YadifConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          scheme: S.optional(S.String),
+          bwdif: S.optional(__S(129, __c4, 1)),
+          yadif: S.optional(__S(130, __c4, 2)),
         }),
-      ).annotate({ identifier: "MpegCommonEncryption" });
+      ).annotate({ identifier: "Deinterlace" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          secretVersion: S.optional(S.String),
+          strength: S.optional(S.Number),
+          tune: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SecretManagerSource" });
+      ).annotate({ identifier: "Denoise" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          aes128: S.optional(__S(96, __c3, 0)),
-          drmSystems: S.optional(__S(130, __c4, 2)),
-          id: S.optional(S.String),
-          mpegCenc: S.optional(__S(131, __c4, 3)),
-          sampleAes: S.optional(__S(96, __c3, 0)),
-          secretManagerKeySource: S.optional(__S(132, __c4, 4)),
-        }),
-      ).annotate({ identifier: "Encryption" });
-    case 6:
-      return S.Array(__S(133, __c4, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          rowCount: S.optional(S.Number),
-          interval: S.optional(S.String),
-          format: S.optional(S.String),
-          totalCount: S.optional(S.Number),
-          quality: S.optional(S.Number),
-          spriteWidthPixels: S.optional(S.Number),
-          startTimeOffset: S.optional(S.String),
-          endTimeOffset: S.optional(S.String),
-          columnCount: S.optional(S.Number),
-          spriteHeightPixels: S.optional(S.Number),
-          filePrefix: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SpriteSheet" });
-    case 8:
-      return S.Array(__S(135, __c4, 7));
-    case 9:
-      return S.Array(S.String);
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          endTimeOffset: S.optional(S.String),
-          inputs: S.optional(__S(137, __c4, 9)),
-          key: S.optional(S.String),
-          startTimeOffset: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EditAtom" });
-    case 11:
-      return S.Array(__S(138, __c4, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          y: S.optional(S.Number),
-          x: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "NormalizedCoordinate" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          xy: S.optional(__S(140, __c4, 12)),
-          startTimeOffset: S.optional(S.String),
-          fadeType: S.optional(S.String),
-          endTimeOffset: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AnimationFade" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          xy: S.optional(__S(140, __c4, 12)),
-          startTimeOffset: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AnimationStatic" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          animationFade: S.optional(__S(141, __c4, 13)),
-          animationStatic: S.optional(__S(142, __c4, 14)),
-          animationEnd: S.optional(__S(128, __c4, 0)),
-        }),
-      ).annotate({ identifier: "Animation" });
-    case 16:
-      return S.Array(__S(143, __c4, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          alpha: S.optional(S.Number),
-          uri: S.optional(S.String),
-          resolution: S.optional(__S(140, __c4, 12)),
-        }),
-      ).annotate({ identifier: "Image" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          animations: S.optional(__S(144, __c4, 16)),
-          image: S.optional(__S(145, __c4, 17)),
-        }),
-      ).annotate({ identifier: "Overlay" });
-    case 19:
-      return S.Array(__S(146, __c4, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          allowOpenGop: S.optional(S.Boolean),
-          vbvSizeBits: S.optional(S.Number),
-          aqStrength: S.optional(S.Number),
-          tune: S.optional(S.String),
-          frameRateConversionStrategy: S.optional(S.String),
-          hdr10: S.optional(__S(96, __c3, 0)),
-          hlg: S.optional(__S(96, __c3, 0)),
-          gopFrameCount: S.optional(S.Number),
-          sdr: S.optional(__S(96, __c3, 0)),
-          frameRate: S.optional(S.Number),
-          vbvFullnessBits: S.optional(S.Number),
-          preset: S.optional(S.String),
-          widthPixels: S.optional(S.Number),
-          bFrameCount: S.optional(S.Number),
-          enableTwoPass: S.optional(S.Boolean),
-          bitrateBps: S.optional(S.Number),
-          heightPixels: S.optional(S.Number),
-          gopDuration: S.optional(S.String),
-          pixelFormat: S.optional(S.String),
-          profile: S.optional(S.String),
-          crfLevel: S.optional(S.Number),
-          rateControlMode: S.optional(S.String),
-          bPyramid: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "H265CodecSettings" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          frameRate: S.optional(S.Number),
-          pixelFormat: S.optional(S.String),
-          allowOpenGop: S.optional(S.Boolean),
-          gopDuration: S.optional(S.String),
-          gopFrameCount: S.optional(S.Number),
-          hlg: S.optional(__S(96, __c3, 0)),
-          bFrameCount: S.optional(S.Number),
-          sdr: S.optional(__S(96, __c3, 0)),
-          crfLevel: S.optional(S.Number),
-          vbvFullnessBits: S.optional(S.Number),
-          bPyramid: S.optional(S.Boolean),
-          aqStrength: S.optional(S.Number),
-          enableTwoPass: S.optional(S.Boolean),
-          heightPixels: S.optional(S.Number),
-          profile: S.optional(S.String),
-          preset: S.optional(S.String),
-          vbvSizeBits: S.optional(S.Number),
-          widthPixels: S.optional(S.Number),
-          frameRateConversionStrategy: S.optional(S.String),
-          entropyCoder: S.optional(S.String),
-          bitrateBps: S.optional(S.Number),
-          rateControlMode: S.optional(S.String),
-          tune: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "H264CodecSettings" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          gopDuration: S.optional(S.String),
-          hlg: S.optional(__S(96, __c3, 0)),
-          bitrateBps: S.optional(S.Number),
-          pixelFormat: S.optional(S.String),
-          sdr: S.optional(__S(96, __c3, 0)),
-          crfLevel: S.optional(S.Number),
-          frameRateConversionStrategy: S.optional(S.String),
-          heightPixels: S.optional(S.Number),
-          rateControlMode: S.optional(S.String),
-          gopFrameCount: S.optional(S.Number),
-          frameRate: S.optional(S.Number),
-          profile: S.optional(S.String),
-          widthPixels: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Vp9CodecSettings" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          h265: S.optional(__S(148, __c4, 20)),
-          h264: S.optional(__S(149, __c4, 21)),
-          vp9: S.optional(__S(150, __c4, 22)),
-        }),
-      ).annotate({ identifier: "VideoStream" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          gainDb: S.optional(S.Number),
-          inputKey: S.optional(S.String),
-          outputChannel: S.optional(S.Number),
-          inputChannel: S.optional(S.Number),
-          atomKey: S.optional(S.String),
-          inputTrack: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AudioMapping" });
-    case 25:
-      return S.Array(__S(152, __c4, 24));
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          bitrateBps: S.optional(S.Number),
-          displayName: S.optional(S.String),
-          languageCode: S.optional(S.String),
-          sampleRateHertz: S.optional(S.Number),
-          channelLayout: S.optional(__S(137, __c4, 9)),
-          codec: S.optional(S.String),
-          channelCount: S.optional(S.Number),
-          mapping: S.optional(__S(153, __c4, 25)),
-        }),
-      ).annotate({ identifier: "AudioStream" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          atomKey: S.optional(S.String),
-          inputKey: S.optional(S.String),
-          inputTrack: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "TextMapping" });
-    case 28:
-      return S.Array(__S(155, __c4, 27));
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          mapping: S.optional(__S(156, __c4, 28)),
-          languageCode: S.optional(S.String),
-          codec: S.optional(S.String),
-          displayName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TextStream" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          videoStream: S.optional(__S(151, __c4, 23)),
-          audioStream: S.optional(__S(154, __c4, 26)),
-          key: S.optional(S.String),
-          textStream: S.optional(__S(157, __c4, 29)),
-        }),
-      ).annotate({ identifier: "ElementaryStream" });
-    case 31:
-      return S.Array(__S(158, __c4, 30));
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          segmentReferenceScheme: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DashConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          dash: S.optional(__S(160, __c5, 0)),
-          muxStreams: S.optional(__S(137, __c4, 9)),
-          type: S.optional(S.String),
-          fileName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Manifest" });
-    case 2:
-      return S.Array(__S(161, __c5, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          saturation: S.optional(S.Number),
-          contrast: S.optional(S.Number),
-          brightness: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Color" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
+          bottomPixels: S.optional(S.Number),
           rightPixels: S.optional(S.Number),
           leftPixels: S.optional(S.Number),
           topPixels: S.optional(S.Number),
-          bottomPixels: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Pad" });
-    case 5:
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          strength: S.optional(S.Number),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "Deblock" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           highBoost: S.optional(S.Boolean),
@@ -1449,146 +1206,389 @@ function __c5(j: number): any {
           lowBoost: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Audio" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          strength: S.optional(S.Number),
-          tune: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Denoise" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          leftPixels: S.optional(S.Number),
-          bottomPixels: S.optional(S.Number),
-          topPixels: S.optional(S.Number),
-          rightPixels: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Crop" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          parity: S.optional(S.String),
-          disableSpatialInterlacing: S.optional(S.Boolean),
-          deinterlaceAllFrames: S.optional(S.Boolean),
-          mode: S.optional(S.String),
+          brightness: S.optional(S.Number),
+          contrast: S.optional(S.Number),
+          saturation: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "YadifConfig" });
+      ).annotate({ identifier: "Color" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          deinterlaceAllFrames: S.optional(S.Boolean),
-          mode: S.optional(S.String),
-          parity: S.optional(S.String),
+          crop: S.optional(__S(128, __c4, 0)),
+          deinterlace: S.optional(__S(131, __c4, 3)),
+          denoise: S.optional(__S(132, __c4, 4)),
+          pad: S.optional(__S(133, __c4, 5)),
+          deblock: S.optional(__S(134, __c4, 6)),
+          audio: S.optional(__S(135, __c4, 7)),
+          color: S.optional(__S(136, __c4, 8)),
         }),
-      ).annotate({ identifier: "BwdifConfig" });
+      ).annotate({ identifier: "PreprocessingConfig" });
     case 10:
-      return S.suspend(() =>
-        S.Struct({
-          yadif: S.optional(__S(168, __c5, 8)),
-          bwdif: S.optional(__S(169, __c5, 9)),
-        }),
-      ).annotate({ identifier: "Deinterlace" });
+      return S.Array(S.String);
     case 11:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          strength: S.optional(S.Number),
+          detectLanguages: S.optional(S.Boolean),
+          inputTrack: S.optional(S.Number),
+          languages: S.optional(__S(138, __c4, 10)),
+          detectedLanguages: S.optional(__S(138, __c4, 10)),
         }),
-      ).annotate({ identifier: "Deblock" });
+      ).annotate({ identifier: "TrackDefinition" });
     case 12:
-      return S.suspend(() =>
-        S.Struct({
-          color: S.optional(__S(163, __c5, 3)),
-          pad: S.optional(__S(164, __c5, 4)),
-          audio: S.optional(__S(165, __c5, 5)),
-          denoise: S.optional(__S(166, __c5, 6)),
-          crop: S.optional(__S(167, __c5, 7)),
-          deinterlace: S.optional(__S(170, __c5, 10)),
-          deblock: S.optional(__S(171, __c5, 11)),
-        }),
-      ).annotate({ identifier: "PreprocessingConfig" });
+      return S.Array(__S(139, __c4, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          detectedLanguages: S.optional(__S(137, __c4, 9)),
-          languages: S.optional(__S(137, __c4, 9)),
-          inputTrack: S.optional(S.Number),
-          detectLanguages: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "TrackDefinition" });
-    case 14:
-      return S.Array(__S(173, __c5, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          trackDefinitions: S.optional(__S(174, __c5, 14)),
+          trackDefinitions: S.optional(__S(140, __c4, 12)),
         }),
       ).annotate({ identifier: "InputAttributes" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+          preprocessingConfig: S.optional(__S(137, __c4, 9)),
+          attributes: S.optional(__S(141, __c4, 13)),
+          key: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Input" });
+    case 15:
+      return S.Array(__S(142, __c4, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          preprocessingConfig: S.optional(__S(172, __c5, 12)),
-          attributes: S.optional(__S(175, __c5, 15)),
-          key: S.optional(S.String),
-          uri: S.optional(S.String),
+          segmentReferenceScheme: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Input" });
+      ).annotate({ identifier: "DashConfig" });
     case 17:
-      return S.Array(__S(176, __c5, 16));
+      return S.suspend(() =>
+        S.Struct({
+          dash: S.optional(__S(144, __c4, 16)),
+          fileName: S.optional(S.String),
+          muxStreams: S.optional(__S(138, __c4, 10)),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Manifest" });
     case 18:
+      return S.Array(__S(145, __c4, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          x: S.optional(S.Number),
+          y: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "NormalizedCoordinate" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          fadeType: S.optional(S.String),
+          startTimeOffset: S.optional(S.String),
+          endTimeOffset: S.optional(S.String),
+          xy: S.optional(__S(147, __c4, 19)),
+        }),
+      ).annotate({ identifier: "AnimationFade" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          xy: S.optional(__S(147, __c4, 19)),
+          startTimeOffset: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AnimationStatic" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          startTimeOffset: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AnimationEnd" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          animationFade: S.optional(__S(148, __c4, 20)),
+          animationStatic: S.optional(__S(149, __c4, 21)),
+          animationEnd: S.optional(__S(150, __c4, 22)),
+        }),
+      ).annotate({ identifier: "Animation" });
+    case 24:
+      return S.Array(__S(151, __c4, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          resolution: S.optional(__S(147, __c4, 19)),
+          uri: S.optional(S.String),
+          alpha: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Image" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          animations: S.optional(__S(152, __c4, 24)),
+          image: S.optional(__S(153, __c4, 25)),
+        }),
+      ).annotate({ identifier: "Overlay" });
+    case 27:
+      return S.Array(__S(154, __c4, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          secretVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SecretManagerSource" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          widevine: S.optional(__S(96, __c3, 0)),
+          fairplay: S.optional(__S(96, __c3, 0)),
+          clearkey: S.optional(__S(96, __c3, 0)),
+          playready: S.optional(__S(96, __c3, 0)),
+        }),
+      ).annotate({ identifier: "DrmSystems" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          scheme: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MpegCommonEncryption" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          secretManagerKeySource: S.optional(__S(156, __c4, 28)),
+          sampleAes: S.optional(__S(96, __c3, 0)),
+          drmSystems: S.optional(__S(157, __c4, 29)),
+          mpegCenc: S.optional(__S(158, __c4, 30)),
+          id: S.optional(S.String),
+          aes128: S.optional(__S(96, __c3, 0)),
+        }),
+      ).annotate({ identifier: "Encryption" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(159, __c4, 31));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          gopDuration: S.optional(S.String),
+          frameRate: S.optional(S.Number),
+          sdr: S.optional(__S(96, __c3, 0)),
+          frameRateConversionStrategy: S.optional(S.String),
+          pixelFormat: S.optional(S.String),
+          profile: S.optional(S.String),
+          gopFrameCount: S.optional(S.Number),
+          rateControlMode: S.optional(S.String),
+          heightPixels: S.optional(S.Number),
+          widthPixels: S.optional(S.Number),
+          crfLevel: S.optional(S.Number),
+          bitrateBps: S.optional(S.Number),
+          hlg: S.optional(__S(96, __c3, 0)),
+        }),
+      ).annotate({ identifier: "Vp9CodecSettings" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          gopFrameCount: S.optional(S.Number),
+          preset: S.optional(S.String),
+          rateControlMode: S.optional(S.String),
+          bPyramid: S.optional(S.Boolean),
+          profile: S.optional(S.String),
+          bitrateBps: S.optional(S.Number),
+          vbvSizeBits: S.optional(S.Number),
+          frameRateConversionStrategy: S.optional(S.String),
+          enableTwoPass: S.optional(S.Boolean),
+          tune: S.optional(S.String),
+          sdr: S.optional(__S(96, __c3, 0)),
+          widthPixels: S.optional(S.Number),
+          vbvFullnessBits: S.optional(S.Number),
+          aqStrength: S.optional(S.Number),
+          heightPixels: S.optional(S.Number),
+          allowOpenGop: S.optional(S.Boolean),
+          hdr10: S.optional(__S(96, __c3, 0)),
+          gopDuration: S.optional(S.String),
+          bFrameCount: S.optional(S.Number),
+          frameRate: S.optional(S.Number),
+          pixelFormat: S.optional(S.String),
+          crfLevel: S.optional(S.Number),
+          hlg: S.optional(__S(96, __c3, 0)),
+        }),
+      ).annotate({ identifier: "H265CodecSettings" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          pixelFormat: S.optional(S.String),
+          entropyCoder: S.optional(S.String),
+          sdr: S.optional(__S(96, __c3, 0)),
+          gopDuration: S.optional(S.String),
+          frameRateConversionStrategy: S.optional(S.String),
+          crfLevel: S.optional(S.Number),
+          bFrameCount: S.optional(S.Number),
+          preset: S.optional(S.String),
+          aqStrength: S.optional(S.Number),
+          gopFrameCount: S.optional(S.Number),
+          bPyramid: S.optional(S.Boolean),
+          allowOpenGop: S.optional(S.Boolean),
+          tune: S.optional(S.String),
+          vbvFullnessBits: S.optional(S.Number),
+          heightPixels: S.optional(S.Number),
+          widthPixels: S.optional(S.Number),
+          hlg: S.optional(__S(96, __c3, 0)),
+          bitrateBps: S.optional(S.Number),
+          rateControlMode: S.optional(S.String),
+          frameRate: S.optional(S.Number),
+          enableTwoPass: S.optional(S.Boolean),
+          profile: S.optional(S.String),
+          vbvSizeBits: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "H264CodecSettings" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          vp9: S.optional(__S(161, __c5, 1)),
+          h265: S.optional(__S(162, __c5, 2)),
+          h264: S.optional(__S(163, __c5, 3)),
+        }),
+      ).annotate({ identifier: "VideoStream" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          inputChannel: S.optional(S.Number),
+          atomKey: S.optional(S.String),
+          outputChannel: S.optional(S.Number),
+          inputKey: S.optional(S.String),
+          gainDb: S.optional(S.Number),
+          inputTrack: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AudioMapping" });
+    case 6:
+      return S.Array(__S(165, __c5, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          sampleRateHertz: S.optional(S.Number),
+          bitrateBps: S.optional(S.Number),
+          languageCode: S.optional(S.String),
+          codec: S.optional(S.String),
+          displayName: S.optional(S.String),
+          channelCount: S.optional(S.Number),
+          channelLayout: S.optional(__S(138, __c4, 10)),
+          mapping: S.optional(__S(166, __c5, 6)),
+        }),
+      ).annotate({ identifier: "AudioStream" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          atomKey: S.optional(S.String),
+          inputTrack: S.optional(S.Number),
+          inputKey: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TextMapping" });
+    case 9:
+      return S.Array(__S(168, __c5, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          mapping: S.optional(__S(169, __c5, 9)),
+          codec: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TextStream" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          videoStream: S.optional(__S(164, __c5, 4)),
+          audioStream: S.optional(__S(167, __c5, 7)),
+          textStream: S.optional(__S(170, __c5, 10)),
+        }),
+      ).annotate({ identifier: "ElementaryStream" });
+    case 12:
+      return S.Array(__S(171, __c5, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          codecTag: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Fmp4Config" });
+    case 14:
       return S.suspend(() =>
         S.Struct({
           individualSegments: S.optional(S.Boolean),
           segmentDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "SegmentSettings" });
-    case 19:
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          codecTag: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Fmp4Config" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          fileName: S.optional(S.String),
-          elementaryStreams: S.optional(__S(137, __c4, 9)),
-          container: S.optional(S.String),
-          segmentSettings: S.optional(__S(178, __c5, 18)),
-          encryptionId: S.optional(S.String),
+          fmp4: S.optional(__S(173, __c5, 13)),
+          segmentSettings: S.optional(__S(174, __c5, 14)),
           key: S.optional(S.String),
-          fmp4: S.optional(__S(179, __c5, 19)),
+          fileName: S.optional(S.String),
+          encryptionId: S.optional(S.String),
+          elementaryStreams: S.optional(__S(138, __c4, 10)),
+          container: S.optional(S.String),
         }),
       ).annotate({ identifier: "MuxStream" });
-    case 21:
-      return S.Array(__S(180, __c5, 20));
-    case 22:
+    case 16:
+      return S.Array(__S(175, __c5, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          topic: S.optional(S.String),
+          startTimeOffset: S.optional(S.String),
+          key: S.optional(S.String),
+          endTimeOffset: S.optional(S.String),
+          inputs: S.optional(__S(138, __c4, 10)),
         }),
-      ).annotate({ identifier: "PubsubDestination" });
-    case 23:
+      ).annotate({ identifier: "EditAtom" });
+    case 18:
+      return S.Array(__S(177, __c5, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "Output" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          topic: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PubsubDestination" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          quality: S.optional(S.Number),
+          endTimeOffset: S.optional(S.String),
+          spriteWidthPixels: S.optional(S.Number),
+          interval: S.optional(S.String),
+          rowCount: S.optional(S.Number),
+          startTimeOffset: S.optional(S.String),
+          format: S.optional(S.String),
+          columnCount: S.optional(S.Number),
+          totalCount: S.optional(S.Number),
+          spriteHeightPixels: S.optional(S.Number),
+          filePrefix: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SpriteSheet" });
+    case 22:
+      return S.Array(__S(181, __c5, 21));
+    case 23:
+      return S.Array(__S(150, __c4, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          adBreaks: S.optional(__S(129, __c4, 1)),
-          encryptions: S.optional(__S(134, __c4, 6)),
-          spriteSheets: S.optional(__S(136, __c4, 8)),
-          editList: S.optional(__S(139, __c4, 11)),
-          overlays: S.optional(__S(147, __c4, 19)),
-          elementaryStreams: S.optional(__S(159, __c4, 31)),
-          manifests: S.optional(__S(162, __c5, 2)),
-          inputs: S.optional(__S(177, __c5, 17)),
-          muxStreams: S.optional(__S(181, __c5, 21)),
-          pubsubDestination: S.optional(__S(182, __c5, 22)),
-          output: S.optional(__S(183, __c5, 23)),
+          inputs: S.optional(__S(143, __c4, 15)),
+          manifests: S.optional(__S(146, __c4, 18)),
+          overlays: S.optional(__S(155, __c4, 27)),
+          encryptions: S.optional(__S(160, __c5, 0)),
+          elementaryStreams: S.optional(__S(172, __c5, 12)),
+          muxStreams: S.optional(__S(176, __c5, 16)),
+          editList: S.optional(__S(178, __c5, 18)),
+          output: S.optional(__S(179, __c5, 19)),
+          pubsubDestination: S.optional(__S(180, __c5, 20)),
+          spriteSheets: S.optional(__S(182, __c5, 22)),
+          adBreaks: S.optional(__S(183, __c5, 23)),
         }),
       ).annotate({ identifier: "JobConfig" });
     case 25:
@@ -1604,29 +1604,29 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
-          code: S.optional(S.Number),
           details: S.optional(__S(193, __c6, 1)),
+          code: S.optional(S.Number),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          inputUri: S.optional(S.String),
           config: S.optional(__S(184, __c5, 24)),
-          labels: S.optional(__S(185, __c5, 25)),
-          startTime: S.optional(S.String),
-          optimization: S.optional(S.String),
-          outputUri: S.optional(S.String),
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          ttlAfterCompletionDays: S.optional(S.Number),
-          mode: S.optional(S.String),
           fillContentGaps: S.optional(S.Boolean),
+          batchModePriority: S.optional(S.Number),
+          templateId: S.optional(S.String),
+          outputUri: S.optional(S.String),
+          startTime: S.optional(S.String),
+          mode: S.optional(S.String),
+          name: S.optional(S.String),
           endTime: S.optional(S.String),
           error: S.optional(__S(194, __c6, 2)),
-          templateId: S.optional(S.String),
-          batchModePriority: S.optional(S.Number),
+          optimization: S.optional(S.String),
+          ttlAfterCompletionDays: S.optional(S.Number),
+          inputUri: S.optional(S.String),
+          labels: S.optional(__S(185, __c5, 25)),
+          createTime: S.optional(S.String),
           state: S.optional(S.String),
         }),
       ).annotate({ identifier: "Job" });
@@ -1659,8 +1659,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          config: S.optional(__S(184, __c5, 24)),
           labels: S.optional(__S(185, __c5, 25)),
+          config: S.optional(__S(184, __c5, 24)),
         }),
       ).annotate({ identifier: "JobTemplate" });
   }
@@ -1689,8 +1689,8 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",

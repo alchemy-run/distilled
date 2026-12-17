@@ -29,7 +29,8 @@ export type IdentityProviderType =
   | "IDENTITY_PROVIDER_TYPE_UNSPECIFIED"
   | "IDENTITY_PROVIDER_TYPE_GITHUB"
   | "IDENTITY_PROVIDER_TYPE_SAML"
-  | "IDENTITY_PROVIDER_TYPE_GOOGLE_OAUTH";
+  | "IDENTITY_PROVIDER_TYPE_GOOGLE_OAUTH"
+  | (string & {});
 export interface ListTokensResponseToken {
   tokenId: string;
   createdAt: number;

@@ -579,6 +579,23 @@ export interface UserSocialLink {
   website: UserSocialLinkWebsite;
 }
 export type UserSocialLinksList = Array<UserSocialLink>;
+/** Why Whop suspended the user's account. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise, when the account is not suspended, or when the suspension has no current code. */
+export type UserSuspensionCode =
+  | "fraudulent_activity"
+  | "unauthorized_payments"
+  | "previous_fraud_suspension"
+  | "prohibited_business_category"
+  | "unverifiable_business"
+  | "unverifiable_fulfillment"
+  | "sanctions"
+  | "unsupported_jurisdiction"
+  | "prohibited_content"
+  | "intellectual_property_infringement"
+  | "scamming_or_deceptive_practices"
+  | "excessive_dispute_rate"
+  | "tax_authority_order"
+  | "platform_request"
+  | "former_employee";
 export interface Money {
   /** The amount in major units, as an exact decimal string. For example, `"10.00"` is ten dollars. It is a string so that no float rounds it in transit. */
   amount: string;
@@ -749,6 +766,10 @@ export interface User {
   social_links: UserSocialLinksList;
   /** The user's state or region, derived from their IP address. `null` when unknown or the user turned off location sharing. */
   state: string | null;
+  /** Whether Whop suspended the user's account. The API refuses most writes from a suspended user. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise. */
+  suspended: boolean | null;
+  /** Why Whop suspended the user's account. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise, when the account is not suspended, or when the suspension has no current code. */
+  suspension_code: UserSuspensionCode | null;
   /** Total USD value of the user's personal holdings in `balances`, across those with known exchange rates. Computed only on the self view (retrieved with the reserved id `me`) for callers with balance-read scope; `null` otherwise, when `include_balance=false`, or when the balance source is unavailable. */
   total_usd: string | null;
   /** The trading account address, a snapshot of its margin and open positions, and its WebSocket subscriptions. Opt in with `include_trading=true` when retrieving `me`. `null` otherwise, without trading permission, or without an Ethereum wallet. */
@@ -829,17 +850,17 @@ export type AccountFeeRegion =
 /** Where the regional rate in effect comes from: `default` is the platform rate, `custom` a rate negotiated for this account, and `inherited` a rate negotiated by the platform this account is connected to. */
 export type AccountFeeRegionalRateSource = "default" | "custom" | "inherited";
 export interface AccountFeeRegionalRate {
-  /** The platform rate for this region before custom or inherited pricing is applied. */
+  /** The platform rate for this region before custom or inherited pricing applies. Components that depend on the payout destination are `null`. */
   default: AccountFeeRate;
-  /** The amount charged per event in effect. `null` when the fee has no fixed component. */
+  /** The amount charged per event in effect. `null` when unavailable or when the payout destination sets the amount. */
   fixed: Money | null;
   /** The highest regional rate the caller may set. `null` when the fee is not adjustable or the caller is not capped. */
   maximum: AccountFeeRate | null;
   /** The lowest regional rate the caller may set, present only when the fee is adjustable. */
   minimum: AccountFeeRate | null;
-  /** The percentage of the transaction in effect, where `2` means 2%. `null` when the fee has no percentage component. */
+  /** The percentage of the transaction in effect, where `2` means 2%. `null` when unavailable or when the payout destination sets the rate. */
   percentage: number | null;
-  /** The regional rate that takes effect when this account's custom rate is cleared, including inherited pricing. */
+  /** The regional rate that takes effect after you clear the custom rate. Components that depend on the payout destination are `null`. */
   reset: AccountFeeRate;
   /** Where the regional rate in effect comes from: `default` is the platform rate, `custom` a rate negotiated for this account, and `inherited` a rate negotiated by the platform this account is connected to. */
   source: AccountFeeRegionalRateSource | null;
@@ -2680,6 +2701,8 @@ function __c30(j: number): any {
           profile_picture: __S(945, __c29, 17),
           social_links: __S(952, __c29, 24),
           state: S.NullOr(S.String),
+          suspended: S.NullOr(S.Boolean),
+          suspension_code: S.NullOr(S.String),
           total_usd: S.NullOr(S.String),
           trading: S.NullOr(__S(965, __c30, 5)),
           username: S.String,

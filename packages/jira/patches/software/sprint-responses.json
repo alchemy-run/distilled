@@ -1,0 +1,139 @@
+{
+  "description": "The Jira Software spec defines `SprintBean` but points no operation at it: `getSprint`, `createSprint`, `updateSprint`, `partiallyUpdateSprint` and `getAllSprints` document their 200/201 response only as an `example` string with no `schema`, so convert gives them no output (`{}`). Atlassian's reference (https://developer.atlassian.com/cloud/jira/software/rest/api-group-sprint/, https://developer.atlassian.com/cloud/jira/software/rest/api-group-board/#api-rest-agile-1-0-board-boardid-sprint-get) and the spec's own examples return a sprint (`id`, `self`, `state`, `name`, `startDate`, `endDate`, `completeDate`, `originBoardId`, `goal`, the members of `SprintBean`), and for `getAllSprints` a page `{ isLast, maxResults, startAt, total, values: [sprint] }`. This adds `Sprint` from `SprintBean` and points those five outputs at it.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira.software#Sprint",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "The ID of the sprint."
+            }
+          },
+          "self": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The URL of the sprint."
+            }
+          },
+          "state": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The state of the sprint: `future`, `active` or `closed`."
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The name of the sprint."
+            }
+          },
+          "startDate": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "When the sprint starts (ISO 8601). Absent on a future sprint with no start date."
+            }
+          },
+          "endDate": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "When the sprint ends (ISO 8601). Absent on a future sprint with no end date."
+            }
+          },
+          "completeDate": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "When the sprint was completed (ISO 8601). Only on a closed sprint."
+            }
+          },
+          "createdDate": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "When the sprint was created (ISO 8601)."
+            }
+          },
+          "originBoardId": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "The ID of the board the sprint was created on."
+            }
+          },
+          "goal": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The goal of the sprint."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "A sprint: the spec's `SprintBean`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira.software#GetAllSprintsResponseValuesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.atlassian.jira.software#Sprint"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira.software#GetAllSprintsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "isLast": {
+            "target": "smithy.api#Boolean"
+          },
+          "maxResults": {
+            "target": "smithy.api#Integer"
+          },
+          "startAt": {
+            "target": "smithy.api#Integer"
+          },
+          "total": {
+            "target": "smithy.api#Integer"
+          },
+          "values": {
+            "target": "com.atlassian.jira.software#GetAllSprintsResponseValuesList"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.atlassian.jira.software#GetAllSprints/output/target",
+      "value": "com.atlassian.jira.software#GetAllSprintsResponse"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.atlassian.jira.software#GetSprint/output/target",
+      "value": "com.atlassian.jira.software#Sprint"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.atlassian.jira.software#CreateSprint/output/target",
+      "value": "com.atlassian.jira.software#Sprint"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.atlassian.jira.software#UpdateSprint/output/target",
+      "value": "com.atlassian.jira.software#Sprint"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.atlassian.jira.software#PartiallyUpdateSprint/output/target",
+      "value": "com.atlassian.jira.software#Sprint"
+    }
+  ]
+}

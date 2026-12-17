@@ -143,7 +143,11 @@ export interface GetBatchRequest {
   episodeIds?: StringList | undefined;
 }
 /** Visibility status of the episode. */
-export type EpisodeVisibilityStatus = "VISIBILITY_STATUS_UNSPECIFIED" | "PUBLISHED" | "UNPUBLISHED";
+export type EpisodeVisibilityStatus =
+  | "VISIBILITY_STATUS_UNSPECIFIED"
+  | "PUBLISHED"
+  | "UNPUBLISHED"
+  | (string & {});
 /** Represents public access rights for an episode. When this access type is set, the episode is publicly accessible via direct link. */
 export type EpisodePublicAccessRights = EpisodePublicAccessParams;
 /** Represents access rights controlled by URL signatures. When this access type is set, the episode is accessible only via properly signed temporary link. */
@@ -227,7 +231,7 @@ export interface GetManifestsRequest {
   episodeId: string;
 }
 /** Manifest format supported by the platform. */
-export type ManifestManifestType = "MANIFEST_TYPE_UNSPECIFIED" | "DASH" | "HLS";
+export type ManifestManifestType = "MANIFEST_TYPE_UNSPECIFIED" | "DASH" | "HLS" | (string & {});
 /** Represents a streaming manifest file that defines how video content is delivered. Manifests contain information about available video qualities, audio tracks, and other metadata needed by video players to stream content efficiently. Manifests and its url MUST not be cached. The player MUST request a fresh manifest every time playback starts. */
 export interface Manifest {
   /** URL where the manifest file can be accessed. */

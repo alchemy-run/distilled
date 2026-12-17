@@ -858,9 +858,9 @@
       }
     }
   },
-  "expo-eas": {
+  "expo": {
     "graphql": {
-      "pkg": "expo-eas",
+      "pkg": "expo",
       "imports": {
         "Credentials": "pkg:credentials",
         "Eas": "pkg:index",

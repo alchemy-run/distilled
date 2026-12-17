@@ -147,7 +147,8 @@ export type CheckRunConclusion =
   | "cancelled"
   | "skipped"
   | "timed_out"
-  | "action_required";
+  | "action_required"
+  | "stale";
 export interface CheckRunOutput {
   title: string | null;
   summary: string | null;

@@ -162,6 +162,7 @@ export type GetPaperResponseLinkedModelsItemAvailableInferenceProvidersItemProvi
 export type GetPaperResponseLinkedModelsItemAvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"

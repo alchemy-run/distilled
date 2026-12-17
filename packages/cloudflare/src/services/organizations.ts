@@ -838,12 +838,8 @@ export interface ListOrganizationsRequestContaining {
   /** Filter the list of organizations to the ones that contain this particular organization. */
   organization?: string | undefined;
 }
-export type ListOrganizationsRequestParentIdNull = "null";
 /** Filter the list of organizations to the ones that are a sub-organization of the specified organization. "null" is a valid value to provide for this parameter. It means "where an organization has no parent (i.e. it is a 'root' organization)." */
-export type ListOrganizationsRequestParentId =
-  | string
-  | ListOrganizationsRequestParentIdNull
-  | (string & {});
+export type ListOrganizationsRequestParentId = "null" | (string & {});
 export interface ListOrganizationsRequestParent {
   /** Filter the list of organizations to the ones that are a sub-organization of the specified organization. "null" is a valid value to provide for this parameter. It means "where an organization has no parent (i.e. it is a 'root' organization)." */
   id?: ListOrganizationsRequestParentId | undefined;
@@ -1309,8 +1305,8 @@ export const listOrganizations: API.PaginatedOperationMethod<
   Organization
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(60, __c7, 4) as any as S.Schema<ListOrganizationsRequest>,
-    output: __S(63, __c7, 7) as any as S.Schema<ListOrganizationsResponse>,
+    input: __S(59, __c7, 3) as any as S.Schema<ListOrganizationsRequest>,
+    output: __S(62, __c7, 6) as any as S.Schema<ListOrganizationsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1607,20 +1603,18 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "ListOrganizationsRequestContaining" });
     case 1:
-      return S.Union([S.String, S.String]);
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(__S(57, __c7, 1)),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOrganizationsRequestParent" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           email: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOrganizationsRequestMember" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(__S(184, __c23, 0).pipe(T.Query())),
@@ -1630,13 +1624,13 @@ function __c7(j: number): any {
           pageSize: S.optional(S.Number.pipe(T.Query("page_size"))),
           name: S.optional(__S(32, __c4, 0).pipe(T.DeepQuery("name"))),
           containing: S.optional(__S(56, __c7, 0).pipe(T.DeepQuery("containing"))),
-          parent: S.optional(__S(58, __c7, 2).pipe(T.DeepQuery("parent"))),
-          member: S.optional(__S(59, __c7, 3).pipe(T.DeepQuery("member"))),
+          parent: S.optional(__S(57, __c7, 1).pipe(T.DeepQuery("parent"))),
+          member: S.optional(__S(58, __c7, 2).pipe(T.DeepQuery("member"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/organizations", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListOrganizationsRequest" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           createTime: S.String.pipe(T.Body("create_time")),
@@ -1647,12 +1641,12 @@ function __c7(j: number): any {
           profile: S.optional(S.NullOr(__S(171, __c21, 3))),
         }),
       ).annotate({ identifier: "Organization" });
+    case 5:
+      return S.Array(__S(60, __c7, 4));
     case 6:
-      return S.Array(__S(61, __c7, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
-          result: __S(62, __c7, 6).pipe(T.EnvelopePayload()),
+          result: __S(61, __c7, 5).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListOrganizationsResponse" });

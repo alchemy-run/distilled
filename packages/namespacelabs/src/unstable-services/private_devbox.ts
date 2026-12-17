@@ -166,23 +166,24 @@ export interface Features {
 export type VersionControlSpecCheckoutMethod =
   | "CHECKOUT_METHOD_UNSPECIFIED"
   | "CHECKOUT_METHOD_GIT_CLONE"
-  | "CHECKOUT_METHOD_GIT_SNAPSHOT_UNPACK";
+  | "CHECKOUT_METHOD_GIT_SNAPSHOT_UNPACK"
+  | (string & {});
 export interface VersionControlSpecGitRepositorySpec {
   repository?: string | undefined;
   /** Branch, tag, or commit SHA to check out. When empty, the repository's default branch is used. */
   ref?: string | undefined;
-  checkoutMethod?: VersionControlSpecCheckoutMethod | (string & {}) | undefined;
+  checkoutMethod?: VersionControlSpecCheckoutMethod | undefined;
 }
 export type VersionControlSpecGitRepositorySpecList = Array<VersionControlSpecGitRepositorySpec>;
 export interface VersionControlSpec {
   gitRepository?: string | undefined;
   /** Branch, tag, or commit SHA to check out. When empty, the repository's default branch is used. */
   ref?: string | undefined;
-  checkoutMethod?: VersionControlSpecCheckoutMethod | (string & {}) | undefined;
+  checkoutMethod?: VersionControlSpecCheckoutMethod | undefined;
   /** WIP: multi-repo support that will deprecate fields above. Not yet ready! */
   repositories?: VersionControlSpecGitRepositorySpecList | undefined;
 }
-export type AccessMode = "ACCESS_MODE_UNSPECIFIED" | "USER_PRIVATE" | "TENANT_WIDE";
+export type AccessMode = "ACCESS_MODE_UNSPECIFIED" | "USER_PRIVATE" | "TENANT_WIDE" | (string & {});
 export interface BlueprintSpecSessionSpec {
   name?: string | undefined;
   emoji?: string | undefined;
@@ -226,14 +227,18 @@ export interface NetworkPolicySpec {
   /** If set, apply the reusable workspace egress policy identified by tag. Mutually exclusive with egress_domains. */
   egressPolicy?: NetworkPolicySpecEgressPolicy | undefined;
 }
-export type PortSpecKind = "KIND_UNSPECIFIED" | "KIND_PORT_FORWARD" | "KIND_HTTP_INGRESS";
+export type PortSpecKind =
+  | "KIND_UNSPECIFIED"
+  | "KIND_PORT_FORWARD"
+  | "KIND_HTTP_INGRESS"
+  | (string & {});
 export interface PortSpec {
   /** Optional. */
   name?: string | undefined;
   /** Must be 1-65535 and not use a Namespace-reserved port. */
   number?: number | undefined;
   /** KIND_UNSPECIFIED is invalid when persisted. */
-  kind?: PortSpecKind | (string & {}) | undefined;
+  kind?: PortSpecKind | undefined;
 }
 export type PortSpecList = Array<PortSpec>;
 export interface ResolvableValue {
@@ -255,7 +260,8 @@ export interface HttpCallbackEndpoint {
 export type PersistenceMode =
   | "PERSISTENCE_MODE_UNSPECIFIED"
   | "PERSISTENCE_MODE_WORKSPACE"
-  | "PERSISTENCE_MODE_WHOLE_SYSTEM";
+  | "PERSISTENCE_MODE_WHOLE_SYSTEM"
+  | (string & {});
 export interface ServiceSpecCwd {
   absolute?: string | undefined;
   workspaceRelative?: string | undefined;
@@ -274,10 +280,11 @@ export type ServiceSpecList = Array<ServiceSpec>;
 export type WorkloadTokenSpecAccessLevel =
   | "ACCESS_LEVEL_UNSPECIFIED"
   | "ACCESS_LEVEL_RESTRICTED"
-  | "ACCESS_LEVEL_PERMISSIVE";
+  | "ACCESS_LEVEL_PERMISSIVE"
+  | (string & {});
 export interface WorkloadTokenSpec {
   /** Tenant policy may restrict this selection at launch. */
-  accessLevel?: WorkloadTokenSpecAccessLevel | (string & {}) | undefined;
+  accessLevel?: WorkloadTokenSpecAccessLevel | undefined;
 }
 export interface ActivateRequestExperimentalDevinOutposts {
   connectToken?: Redacted.Redacted<string> | undefined;
@@ -322,7 +329,7 @@ export interface CreateRequest2 {
   /** If set, passed as the initial AgentRuntimeConfiguration.busy_ensure_minimum_duration at activation time. */
   busyEnsureMinimumDuration?: string | undefined;
   /** If unset, defaults to DevboxDefaults.access_mode. */
-  accessMode?: AccessMode | (string & {}) | undefined;
+  accessMode?: AccessMode | undefined;
   /** Additional terminal sessions to create at startup. */
   sessions?: BlueprintSpecSessionSpecList | undefined;
   /** Integrations to enable on the backing instance (e.g. Tailscale). */
@@ -344,7 +351,7 @@ export interface CreateRequest2 {
   initScript?: string | undefined;
   /** Receives lifecycle events for every compute instance backing this devbox. */
   instanceEventCallback?: HttpCallbackEndpoint | undefined;
-  persistenceMode?: PersistenceMode | (string & {}) | undefined;
+  persistenceMode?: PersistenceMode | undefined;
   services?: ServiceSpecList | undefined;
   workloadToken?: WorkloadTokenSpec | undefined;
   activate?: boolean | undefined;
@@ -388,7 +395,7 @@ export interface BlueprintSpecUserOrUid {
   uid?: number | undefined;
   user?: string | undefined;
 }
-export type BlueprintSpecInitSystem = "INIT_SYSTEM_UNKNOWN" | "SYSTEMD";
+export type BlueprintSpecInitSystem = "INIT_SYSTEM_UNKNOWN" | "SYSTEMD" | (string & {});
 export interface BlueprintSpec {
   remoteUser?: string | undefined;
   shell?: string | undefined;
@@ -410,7 +417,7 @@ export interface BlueprintSpec {
   /** Terminal sessions to create at startup. */
   sessions?: BlueprintSpecSessionSpecList | undefined;
   /** The init system the image runs as PID 1. */
-  initSystem?: BlueprintSpecInitSystem | (string & {}) | undefined;
+  initSystem?: BlueprintSpecInitSystem | undefined;
 }
 export interface DevBoxResolvedImage {
   id: string;
@@ -482,7 +489,8 @@ export interface DevBox {
 export type AcquireLeaseResponseLeaseOutcome =
   | "LEASE_OUTCOME_UNSPECIFIED"
   | "LEASE_OUTCOME_CREATED"
-  | "LEASE_OUTCOME_REUSED";
+  | "LEASE_OUTCOME_REUSED"
+  | (string & {});
 export interface AcquireLeaseResponse {
   devbox?: DevBox | undefined;
   /** Set if activated. */
@@ -543,7 +551,7 @@ export interface CreateRequest {
   /** If set, passed as the initial AgentRuntimeConfiguration.busy_ensure_minimum_duration at activation time. */
   busyEnsureMinimumDuration?: string | undefined;
   /** If unset, defaults to DevboxDefaults.access_mode. */
-  accessMode?: AccessMode | (string & {}) | undefined;
+  accessMode?: AccessMode | undefined;
   /** Additional terminal sessions to create at startup. */
   sessions?: BlueprintSpecSessionSpecList | undefined;
   /** Integrations to enable on the backing instance (e.g. Tailscale). */
@@ -565,7 +573,7 @@ export interface CreateRequest {
   initScript?: string | undefined;
   /** Receives lifecycle events for every compute instance backing this devbox. */
   instanceEventCallback?: HttpCallbackEndpoint | undefined;
-  persistenceMode?: PersistenceMode | (string & {}) | undefined;
+  persistenceMode?: PersistenceMode | undefined;
   services?: ServiceSpecList | undefined;
   workloadToken?: WorkloadTokenSpec | undefined;
   activate?: boolean | undefined;
@@ -605,7 +613,8 @@ export type DevboxTemplateSpecType =
   | "TYPE_GENERAL"
   | "TYPE_MANAGED_BY_CLAUDE"
   | "TYPE_MANAGED_BY_CURSOR"
-  | "TYPE_MANAGED_BY_DEVIN";
+  | "TYPE_MANAGED_BY_DEVIN"
+  | (string & {});
 export interface DevboxTemplateSpec {
   /** Immutable; 1-63 letters, digits or hyphens; must not start or end with a hyphen. */
   name?: string | undefined;
@@ -621,14 +630,14 @@ export interface DevboxTemplateSpec {
   experimental?: DevboxTemplateSpecExperimental | undefined;
   /** Optional human-readable description. */
   description?: string | undefined;
-  accessMode?: AccessMode | (string & {}) | undefined;
+  accessMode?: AccessMode | undefined;
   features?: Features | undefined;
   ports?: PortSpecList | undefined;
-  type?: DevboxTemplateSpecType | (string & {}) | undefined;
+  type?: DevboxTemplateSpecType | undefined;
   sessions?: BlueprintSpecSessionSpecList | undefined;
   /** Script to run once when a devbox created from this template is first initialized. */
   initScript?: string | undefined;
-  persistenceMode?: PersistenceMode | (string & {}) | undefined;
+  persistenceMode?: PersistenceMode | undefined;
   services?: ServiceSpecList | undefined;
   /** Overrides the image's privileged setting. Unset uses the image default. */
   privileged?: boolean | undefined;
@@ -660,7 +669,7 @@ export interface CreateBlueprintResponse {
 }
 export interface CreateFromBlueprintRequestOverrides {
   site?: string | undefined;
-  accessMode?: AccessMode | (string & {}) | undefined;
+  accessMode?: AccessMode | undefined;
 }
 export interface CreateFromBlueprintRequest {
   name?: string | undefined;
@@ -749,7 +758,7 @@ export interface DescribeImageRequest {
   name?: string | undefined;
   id?: string | undefined;
 }
-export type ImageFlag = "FLAG_UNKNOWN" | "NAMESPACE_MANAGED" | "FLAG_DEPRECATED";
+export type ImageFlag = "FLAG_UNKNOWN" | "NAMESPACE_MANAGED" | "FLAG_DEPRECATED" | (string & {});
 export type ImageFlagList = Array<ImageFlag>;
 export interface ImageSource {
   dockerfile?: string | undefined;
@@ -830,7 +839,7 @@ export interface DevboxDefaults {
   imageName?: string | undefined;
   versionControl?: VersionControlSpec | undefined;
   busyEnsureMinimumDuration?: string | undefined;
-  accessMode?: AccessMode | (string & {}) | undefined;
+  accessMode?: AccessMode | undefined;
   integrations?: Integrations | undefined;
   enabledFeatures?: StringList | undefined;
   /** Default persistent volume size in GB applied to new devboxes when the create request doesn't specify a size. Capped at the tenant policy's maximum_volume_size_gb. 0 means use the system default. */
@@ -892,24 +901,31 @@ export interface InspectImageResponse {
   /** Sites for which this image has been optimized. */
   optimizedSites: StringList;
 }
-export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT";
+export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT" | (string & {});
 export interface StringMatcher {
   values?: StringList | undefined;
-  op?: StringMatcherOperator | (string & {}) | undefined;
+  op?: StringMatcherOperator | undefined;
 }
 export type ListRequestOrderBy =
   | "ORDER_BY_UNKNOWN"
   | "ORDER_BY_LAST_USED_AT"
-  | "ORDER_BY_CREATED_AT";
+  | "ORDER_BY_CREATED_AT"
+  | (string & {});
 export type ListRequestEphemeralFilter =
   | "EPHEMERAL_FILTER_UNKNOWN"
   | "EPHEMERAL_FILTER_ONLY_EPHEMERAL"
-  | "EPHEMERAL_FILTER_ONLY_NON_EPHEMERAL";
-export type LabelFilterEntryLabelFilterOp = "UNKNOWN" | "EQUAL" | "NOT_EQUAL" | "EXIST";
+  | "EPHEMERAL_FILTER_ONLY_NON_EPHEMERAL"
+  | (string & {});
+export type LabelFilterEntryLabelFilterOp =
+  | "UNKNOWN"
+  | "EQUAL"
+  | "NOT_EQUAL"
+  | "EXIST"
+  | (string & {});
 export interface LabelFilterEntry {
   name?: string | undefined;
   value?: string | undefined;
-  op?: LabelFilterEntryLabelFilterOp | (string & {}) | undefined;
+  op?: LabelFilterEntryLabelFilterOp | undefined;
 }
 export type LabelFilterEntryList = Array<LabelFilterEntry>;
 export interface ListRequestLabelFilter {
@@ -925,9 +941,9 @@ export interface ListRequest {
   matchImageName?: StringMatcher | undefined;
   /** Filter by the image ref (e.g. repository@digest). */
   matchImageRef?: StringMatcher | undefined;
-  orderBy?: ListRequestOrderBy | (string & {}) | undefined;
+  orderBy?: ListRequestOrderBy | undefined;
   /** Filter by whether the devbox is ephemeral. If unset (UNKNOWN), both ephemeral and non-ephemeral devboxes are returned. */
-  matchEphemeral?: ListRequestEphemeralFilter | (string & {}) | undefined;
+  matchEphemeral?: ListRequestEphemeralFilter | undefined;
   /** The maximum number of entries to return. If 0 and `pagination_cursor` is unset, all matching devboxes are returned in a single response (the legacy behavior) and `pagination_cursor` in the response is never set. If > 0, the server returns at most `max_entries` and sets `pagination_cursor` in the response if more results exist. */
   maxEntries?: string | undefined;
   /** Only return devboxes that match every filter. A filter matches when any of its predicates match. NOT_EQUAL matches when the label is absent. Filters with no predicates are invalid. */
@@ -942,11 +958,12 @@ export interface ListResponse {
 export type ListBlueprintsRequestOrderBy =
   | "ORDER_BY_UNKNOWN"
   | "ORDER_BY_CREATED_AT"
-  | "ORDER_BY_UPDATED_AT";
+  | "ORDER_BY_UPDATED_AT"
+  | (string & {});
 export interface ListBlueprintsRequest {
   /** Cursor from a previous response, to continue reading results. */
   paginationCursor?: string | undefined;
-  orderBy?: ListBlueprintsRequestOrderBy | (string & {}) | undefined;
+  orderBy?: ListBlueprintsRequestOrderBy | undefined;
   /** Maximum entries to return. Defaults to 100 if unset (0). */
   maxEntries?: string | undefined;
 }
@@ -988,10 +1005,13 @@ export type IntegrationList = Array<Integration>;
 export interface ListIntegrationsResponse {
   integrations: IntegrationList;
 }
-export type ListSnapshotsRequestOrderBy = "ORDER_BY_UNKNOWN" | "ORDER_BY_CREATED_AT_DESC";
+export type ListSnapshotsRequestOrderBy =
+  | "ORDER_BY_UNKNOWN"
+  | "ORDER_BY_CREATED_AT_DESC"
+  | (string & {});
 export interface ListSnapshotsRequest {
   idOrName?: string | undefined;
-  orderBy?: ListSnapshotsRequestOrderBy | (string & {}) | undefined;
+  orderBy?: ListSnapshotsRequestOrderBy | undefined;
 }
 export interface PersistentVolumeSnapshot {
   /** The unique identifier of this snapshot. */
@@ -1024,11 +1044,12 @@ export interface ListSnapshotsResponse {
 export type ListTemplatesRequestOrderBy =
   | "ORDER_BY_UNKNOWN"
   | "ORDER_BY_CREATED_AT"
-  | "ORDER_BY_UPDATED_AT";
+  | "ORDER_BY_UPDATED_AT"
+  | (string & {});
 export interface ListTemplatesRequest {
   /** Cursor from a previous response, to continue reading results. */
   paginationCursor?: string | undefined;
-  orderBy?: ListTemplatesRequestOrderBy | (string & {}) | undefined;
+  orderBy?: ListTemplatesRequestOrderBy | undefined;
   /** Maximum entries to return. Defaults to 100 if unset (0). */
   maxEntries?: string | undefined;
 }

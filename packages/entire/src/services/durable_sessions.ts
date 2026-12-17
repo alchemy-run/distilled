@@ -75,6 +75,18 @@ export interface DurableSessionTeamWire {
 }
 /** Teams on the session's list; their members who are inside the organization have access. Always empty on a personal session. */
 export type DurableSessionWireTeamsList = Array<DurableSessionTeamWire>;
+export interface DurableSessionWireTrigger {
+  /** Stable resource key within the product. */
+  key: string;
+  /** Product namespace within this owner. */
+  product: string;
+  /** Last accepted event sequence, initially zero. */
+  sequence: number;
+  /** Waiting for the harness to acknowledge cancellation. Resume is blocked until this clears. */
+  stop_pending: boolean;
+  /** No new execution until explicitly resumed. History is still available. */
+  stopped: boolean;
+}
 export interface DurableSessionWire {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
@@ -93,6 +105,7 @@ export interface DurableSessionWire {
   scope: DurableSessionWireScopeList | null;
   /** Teams on the session's list; their members who are inside the organization have access. Always empty on a personal session. */
   teams: DurableSessionWireTeamsList | null;
+  trigger?: DurableSessionWireTrigger | undefined;
 }
 export interface AddDurableSessionTeamRequest {
   /** The session's ULID. */
@@ -117,9 +130,32 @@ export interface CreateDurableSessionRequest {
   /** Projects and repos the session may reach, at most 20. The caller must have access to each. */
   scope?: CreateDurableSessionRequestScopeList | null | undefined;
 }
+export interface DismissDurableSessionSandboxRequest {
+  /** The session's ULID. */
+  session_id: string;
+  /** Copy the workspace's JSON etag value verbatim, including quotes. Only that workspace can be dismissed. Weak or nonmatching values return 412 when a workspace is bound. */
+  ifMatch: string;
+}
+export interface DismissDurableSessionSandboxResponse {}
 export interface GetDurableSessionRequest {
   /** The session's ULID. */
   session_id: string;
+}
+export interface GetDurableSessionSandboxRequest {
+  /** The session's ULID. */
+  session_id: string;
+}
+/** Workspace state: none (not provisioned), running, paused (compute stopped), expired (workspace no longer available), or busy (an operation is in progress). */
+export type DurableSandboxWireState = "none" | "running" | "paused" | "expired" | "busy";
+export interface DurableSandboxWire {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** Opaque strong workspace validator, when a workspace is bound. Copy this JSON value verbatim, including quotes, to If-Match to dismiss that workspace. */
+  etag?: string | undefined;
+  /** When the workspace expires, if known. */
+  expires_at?: string | undefined;
+  /** Workspace state: none (not provisioned), running, paused (compute stopped), expired (workspace no longer available), or busy (an operation is in progress). */
+  state: DurableSandboxWireState;
 }
 export interface GetDurableSessionTurnRequest {
   /** The session's ULID. */
@@ -127,7 +163,7 @@ export interface GetDurableSessionTurnRequest {
   /** The turn's ULID. */
   turn_id: string;
 }
-/** pending while the reply is generated; succeeded with a reply; failed with an error_code. */
+/** pending while the reply is awaited; succeeded with a reply; failed with an error_code. */
 export type UserChatTurnWireStatus = "pending" | "succeeded" | "failed";
 export interface UserChatTurnWire {
   /** A URL to the JSON Schema for this object. */
@@ -138,15 +174,15 @@ export interface UserChatTurnWire {
   completed_at?: string | undefined;
   /** When the account sent the prompt. */
   created_at: string;
-  /** Why no reply was produced: model_error, usage_cap, empty_reply or interrupted. Present when status is failed. */
+  /** Why no reply was produced: model_error, empty_reply, sandbox_expired, sandbox_start_failed, session_stopped or interrupted. Only interrupted turns may resume with the same Idempotency-Key. Dismiss an expired workspace before requesting a fresh one. */
   error_code?: string | undefined;
   /** The turn's ULID. */
   id: string;
   /** What the account sent. */
   prompt: string;
-  /** The model's reply as plain text. Present when status is succeeded. */
+  /** The agent's reply as plain text. Present when status is succeeded. */
   reply?: string | undefined;
-  /** pending while the reply is generated; succeeded with a reply; failed with an error_code. */
+  /** pending while the reply is awaited; succeeded with a reply; failed with an error_code. */
   status: UserChatTurnWireStatus;
 }
 export interface ListDurableSessionsRequest {
@@ -183,6 +219,21 @@ export interface UserChatListOutputBody {
   /** Newest first. */
   turns: UserChatListOutputBodyTurnsList | null;
 }
+export interface NotifyDurableSessionRequest {
+  session_id: string;
+  /** Stable ID unique within this session. Keep it and sequence unchanged on retry. */
+  event_id: string;
+  /** Message from the product, at most 8000 characters. */
+  prompt: string;
+  /** Use workspace tools for this turn. */
+  sandbox?: boolean | undefined;
+  /** Next position in the product event stream, starting at 1. Only stop may skip positions. */
+  sequence: number;
+}
+export interface PauseDurableSessionSandboxRequest {
+  /** The session's ULID. */
+  session_id: string;
+}
 export interface RemoveDurableSessionPersonRequest {
   /** The session's ULID. */
   session_id: string;
@@ -205,13 +256,56 @@ export interface ReplaceDurableSessionScopeRequest {
   /** The whole new scope, at most 20 items; an empty list removes every item. */
   scope: ReplaceDurableSessionScopeRequestScopeList | null;
 }
+export interface ResumeDurableSessionRequest {
+  session_id: string;
+  /** Stable ID unique within this session. Keep it and sequence unchanged on retry. */
+  event_id: string;
+  /** Next position in the product event stream, starting at 1. Only stop may skip positions. */
+  sequence: number;
+}
+export interface ResumeDurableSessionSandboxRequest {
+  /** The session's ULID. */
+  session_id: string;
+}
 export interface SendDurableSessionTurnRequest {
   /** The session's ULID. */
   session_id: string;
-  /** Required. Reuse it, with the same prompt, to retry a send: the retry returns the turn the first attempt started and starts no other. The same key with a different prompt returns 409. Scoped to the account and the session; it does not expire. */
+  /** Required. Reuse it with the same prompt and sandbox option to retry a send. A different prompt or sandbox option returns 409. Scoped to the account and the session; it does not expire. */
   idempotencyKey?: string | undefined;
   /** The message, at most 8000 characters. */
   prompt: string;
+  /** Use a workspace for this turn, creating one if none is attached. If omitted or false, this turn does not use a workspace. */
+  sandbox?: boolean | undefined;
+}
+/** user for a personal session owned by the caller; org for an organization's session. */
+export type SpawnDurableSessionRequestOwnerType = "user" | "org";
+export interface SpawnDurableSessionRequestOwner {
+  /** The organization's ULID, for type org. Omitted for type user. */
+  id?: string | undefined;
+  /** user for a personal session owned by the caller; org for an organization's session. */
+  type: SpawnDurableSessionRequestOwnerType | (string & {});
+}
+/** Projects and repositories the caller can grant the session access to. */
+export type SpawnDurableSessionRequestScopeList = Array<DurableSessionScopeItemWire>;
+export interface SpawnDurableSessionRequest {
+  /** Stable resource key within the product. Visible to session participants. */
+  key: string;
+  owner: SpawnDurableSessionRequestOwner;
+  /** Product namespace within this owner. */
+  product: string;
+  /** Projects and repositories the caller can grant the session access to. */
+  scope?: SpawnDurableSessionRequestScopeList | null | undefined;
+}
+export interface StartDurableSessionSandboxRequest {
+  /** The session's ULID. */
+  session_id: string;
+}
+export interface StopDurableSessionRequest {
+  session_id: string;
+  /** Stable ID unique within this session. Keep it and sequence unchanged on retry. */
+  event_id: string;
+  /** Next position in the product event stream, starting at 1. Only stop may skip positions. */
+  sequence: number;
 }
 export type AddDurableSessionPersonError = EntireOpError;
 /** Add a person to a durable session Adds a person to a durable session; adding someone already on it changes nothing. On a personal session only its owner can; on an organization's session anyone whose access is ok can. The caller must have access to everything in the scope (403 durable_session_scope_no_access; an owner or admin who lacks part of it narrows the scope first). The person must have access to everything in the scope (409 durable_session_person_lacks_scope) and, on an organization's session, be inside the organization (a member, or granted on one of its projects or repos) (409 durable_session_person_not_in_org). A session holds at most 50 added people (409 durable_session_full). 409 durable_session_changed means the scope changed meanwhile; send it again. */
@@ -222,7 +316,7 @@ export const addDurableSessionPerson: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AddDurableSessionPersonRequest>,
-  output: __S(14, __c1, 6) as any as S.Schema<DurableSessionWire>,
+  output: __S(15, __c1, 7) as any as S.Schema<DurableSessionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -240,7 +334,7 @@ export const addDurableSessionTeam: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<AddDurableSessionTeamRequest>,
-  output: __S(14, __c1, 6) as any as S.Schema<DurableSessionWire>,
+  output: __S(15, __c1, 7) as any as S.Schema<DurableSessionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -257,14 +351,32 @@ export const createDurableSession: API.OperationMethod<
   CreateDurableSessionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(33, __c4, 1) as any as S.Schema<CreateDurableSessionRequest>,
-  output: __S(14, __c1, 6) as any as S.Schema<DurableSessionWire>,
+  input: __S(104, __c13, 0) as any as S.Schema<CreateDurableSessionRequest>,
+  output: __S(15, __c1, 7) as any as S.Schema<DurableSessionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDurableSession",
+}));
+
+export type DismissDurableSessionSandboxError = EntireOpError;
+/** Dismiss a durable session's sandbox Discards the workspace without deleting the conversation. Only the personal session's owner or an administrator of the owning organization can dismiss it, even after losing access to its scoped projects or repos. Requires the workspace's ETag in If-Match so a stale retry cannot discard a replacement workspace. */
+export const dismissDurableSessionSandbox: API.OperationMethod<
+  DismissDurableSessionSandboxRequest,
+  DismissDurableSessionSandboxResponse,
+  DismissDurableSessionSandboxError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(120, __c15, 0) as any as S.Schema<DismissDurableSessionSandboxRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<DismissDurableSessionSandboxResponse>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DismissDurableSessionSandbox",
 }));
 
 export type GetDurableSessionError = EntireOpError;
@@ -275,14 +387,32 @@ export const getDurableSession: API.OperationMethod<
   GetDurableSessionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetDurableSessionRequest>,
-  output: __S(14, __c1, 6) as any as S.Schema<DurableSessionWire>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetDurableSessionRequest>,
+  output: __S(15, __c1, 7) as any as S.Schema<DurableSessionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDurableSession",
+}));
+
+export type GetDurableSessionSandboxError = EntireOpError;
+/** Get a durable session's sandbox status Reads workspace state and any known expiry without starting or resuming compute. Requires access ok (403 durable_session_locked otherwise). */
+export const getDurableSessionSandbox: API.OperationMethod<
+  GetDurableSessionSandboxRequest,
+  DurableSandboxWire,
+  GetDurableSessionSandboxError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(144, __c18, 0) as any as S.Schema<GetDurableSessionSandboxRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<DurableSandboxWire>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDurableSessionSandbox",
 }));
 
 export type GetDurableSessionTurnError = EntireOpError;
@@ -293,8 +423,8 @@ export const getDurableSessionTurn: API.OperationMethod<
   GetDurableSessionTurnError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetDurableSessionTurnRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<UserChatTurnWire>,
+  input: __S(160, __c20, 0) as any as S.Schema<GetDurableSessionTurnRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<UserChatTurnWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -313,8 +443,8 @@ export const listDurableSessions: API.PaginatedOperationMethod<
   DurableSessionWire
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c8, 0) as any as S.Schema<ListDurableSessionsRequest>,
-    output: __S(66, __c8, 2) as any as S.Schema<DurableSessionListOutputBody>,
+    input: __S(176, __c22, 0) as any as S.Schema<ListDurableSessionsRequest>,
+    output: __S(178, __c22, 2) as any as S.Schema<DurableSessionListOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -341,8 +471,8 @@ export const listDurableSessionTurns: API.PaginatedOperationMethod<
   UserChatTurnWire
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(72, __c9, 0) as any as S.Schema<ListDurableSessionTurnsRequest>,
-    output: __S(74, __c9, 2) as any as S.Schema<UserChatListOutputBody>,
+    input: __S(184, __c23, 0) as any as S.Schema<ListDurableSessionTurnsRequest>,
+    output: __S(186, __c23, 2) as any as S.Schema<UserChatListOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -359,6 +489,42 @@ export const listDurableSessionTurns: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type NotifyDurableSessionError = EntireOpError;
+/** Deliver a product event as a turn The owner or an organization admin sends the next numbered event. Returns 202 and the turn location. Retry with the same event ID, sequence and payload after a lost response or busy session. An interrupted notification blocks later turns until the original author retries it, the workspace binding is invalidated or the session is stopped. A retry can replace an incomplete initial checkout, never one that was ready. Out-of-order or stopped sessions return 409. Notifications do not implicitly resume a stopped session. */
+export const notifyDurableSession: API.OperationMethod<
+  NotifyDurableSessionRequest,
+  UserChatTurnWire,
+  NotifyDurableSessionError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c24, 0) as any as S.Schema<NotifyDurableSessionRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<UserChatTurnWire>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "NotifyDurableSession",
+}));
+
+export type PauseDurableSessionSandboxError = EntireOpError;
+/** Pause a durable session's sandbox Stops workspace compute while preserving the filesystem. Requires access ok (403 durable_session_locked otherwise). */
+export const pauseDurableSessionSandbox: API.OperationMethod<
+  PauseDurableSessionSandboxRequest,
+  DurableSandboxWire,
+  PauseDurableSessionSandboxError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<PauseDurableSessionSandboxRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<DurableSandboxWire>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PauseDurableSessionSandbox",
+}));
+
 export type RemoveDurableSessionPersonError = EntireOpError;
 /** Remove a person from a durable session Removes a person from a durable session and answers 204, also when they were not on it. On a personal session only its owner removes people (403 for anyone else) and cannot be removed (409); on an organization's session anyone whose access is ok removes anyone. Anyone else on the session who lacks access to part of the scope is refused with 403 durable_session_locked; the owner and the organization's admins are not. An organization admin keeps access to its sessions whether or not they were added. */
 export const removeDurableSessionPerson: API.OperationMethod<
@@ -367,8 +533,8 @@ export const removeDurableSessionPerson: API.OperationMethod<
   RemoveDurableSessionPersonError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<RemoveDurableSessionPersonRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<RemoveDurableSessionPersonResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<RemoveDurableSessionPersonRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<RemoveDurableSessionPersonResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -385,8 +551,8 @@ export const removeDurableSessionTeam: API.OperationMethod<
   RemoveDurableSessionTeamError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<RemoveDurableSessionTeamRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<RemoveDurableSessionTeamResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<RemoveDurableSessionTeamRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<RemoveDurableSessionTeamResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -396,15 +562,15 @@ export const removeDurableSessionTeam: API.OperationMethod<
 }));
 
 export type ReplaceDurableSessionScopeError = EntireOpError;
-/** Replace a durable session's scope Replaces a durable session's whole scope; a repo is named by its global id, repo_ followed by a ULID. On a personal session only its owner can; on an organization's session anyone whose access is ok can. The caller must have access to every item (403 durable_session_scope_no_access), and every person in the session to every item being added (409 durable_session_scope_excludes_person, naming them); on an organization's session, its admins and anyone no longer inside the organization are not counted. People on the session only through a team are not checked; any who cannot reach an added item are locked out until they can. 409 durable_session_changed means the people or the scope changed meanwhile; read the session and send it again. */
+/** Replace a durable session's scope Replaces a durable session's whole scope; a repo is named by its global id, repo_ followed by a ULID. On a personal session only its owner can; on an organization's session anyone whose access is ok can. The caller must have access to every item (403 durable_session_scope_no_access), and every person in the session to every item being added (409 durable_session_scope_excludes_person, naming them); on an organization's session, its admins and anyone no longer inside the organization are not counted. People on the session only through a team are not checked; any who cannot reach an added item are locked out until they can. An attached workspace is updated in place, briefly resuming paused compute if necessary. Unchanged repos keep their edits. Because copies can survive outside the removed directory, using the same workspace still requires pull access to removed repositories. Local work in a removed repo or a conflicting checkout path blocks the update (409 sandbox_dirty). Resolve it first. Retry an interrupted update with the same scope (409 sandbox_scope_pending for a different update). Dismiss an expired workspace first (409 sandbox_expired). 409 durable_session_changed means the people or the scope changed meanwhile; read the session and send it again. */
 export const replaceDurableSessionScope: API.OperationMethod<
   ReplaceDurableSessionScopeRequest,
   DurableSessionWire,
   ReplaceDurableSessionScopeError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<ReplaceDurableSessionScopeRequest>,
-  output: __S(14, __c1, 6) as any as S.Schema<DurableSessionWire>,
+  input: __S(48, __c6, 0) as any as S.Schema<ReplaceDurableSessionScopeRequest>,
+  output: __S(15, __c1, 7) as any as S.Schema<DurableSessionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -413,22 +579,112 @@ export const replaceDurableSessionScope: API.OperationMethod<
   span: "ReplaceDurableSessionScope",
 }));
 
+export type ResumeDurableSessionError = EntireOpError;
+/** Reactivate a stopped session without starting compute The owner or an organization admin reactivates a spawned session at the next sequence after stop. Access and billing admission are checked again. The conversation remains intact and the next sandbox turn starts with a fresh workspace. */
+export const resumeDurableSession: API.OperationMethod<
+  ResumeDurableSessionRequest,
+  DurableSessionWire,
+  ResumeDurableSessionError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c7, 0) as any as S.Schema<ResumeDurableSessionRequest>,
+  output: __S(15, __c1, 7) as any as S.Schema<DurableSessionWire>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ResumeDurableSession",
+}));
+
+export type ResumeDurableSessionSandboxError = EntireOpError;
+/** Resume a durable session's sandbox Restarts compute from the saved workspace filesystem, not the previous processes. Requires access to previously checked-out repos (403 sandbox_access_denied). The caller must still have access to the whole scope even as personal owner or organization admin; the session's payer must be able to pay. */
+export const resumeDurableSessionSandbox: API.OperationMethod<
+  ResumeDurableSessionSandboxRequest,
+  DurableSandboxWire,
+  ResumeDurableSessionSandboxError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c8, 0) as any as S.Schema<ResumeDurableSessionSandboxRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<DurableSandboxWire>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ResumeDurableSessionSandbox",
+}));
+
 export type SendDurableSessionTurnError = EntireOpError;
-/** Send a message to a durable session Sends a message to a durable session as the caller and returns 202 with the pending turn, which records the caller as its author; the reply is generated from the session's earlier answered turns, by everyone, and stored even if the client disconnects. Behaves as sending to /me/chat/turns does: Idempotency-Key is required, one turn is pending per session at a time (409 chat_turn_pending), and a new message is refused with 403 and a billing_ code when the session's owner (the account for a personal session, the organization for an org session) cannot pay, or with 503 when that cannot be checked. Requires access ok (403 durable_session_locked). */
+/** Send a message to a durable session Sends a message to a durable session as the caller and returns 202 with the pending turn, which records the caller as its author; the agent answers it in the session's one conversation, which holds the earlier messages by everyone, and the reply is stored even if the client disconnects. Behaves as sending to /me/chat/turns does: Idempotency-Key is required, a retry answers an interrupted turn again, one turn is pending per session at a time (409 chat_turn_pending), a workspace operation in progress blocks new sends (409 sandbox_busy), and a new message is refused with 403 and a billing_ code when the session's owner (the account for a personal session, the organization for an org session) cannot pay, or with 503 when that cannot be checked or the agent cannot answer now. Requires access ok (403 durable_session_locked). Sandbox turns require access to previously checked-out repos as well (403 sandbox_access_denied). */
 export const sendDurableSessionTurn: API.OperationMethod<
   SendDurableSessionTurnRequest,
   UserChatTurnWire,
   SendDurableSessionTurnError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<SendDurableSessionTurnRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<UserChatTurnWire>,
+  input: __S(72, __c9, 0) as any as S.Schema<SendDurableSessionTurnRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<UserChatTurnWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SendDurableSessionTurn",
+}));
+
+export type SpawnDurableSessionError = EntireOpError;
+/** Spawn a durable session for a product key Create a session once per owner, product and key. The caller must be the personal owner or an organization admin. Retries with the original scope return the same session in its current state, including when stopped. Spawn never wakes a session. */
+export const spawnDurableSession: API.OperationMethod<
+  SpawnDurableSessionRequest,
+  DurableSessionWire,
+  SpawnDurableSessionError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(80, __c10, 0) as any as S.Schema<SpawnDurableSessionRequest>,
+  output: __S(15, __c1, 7) as any as S.Schema<DurableSessionWire>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SpawnDurableSession",
+}));
+
+export type StartDurableSessionSandboxError = EntireOpError;
+/** Start a durable session's sandbox Starts the session's workspace without provisioning a second workspace on retry. The caller must have access to the whole scope even as personal owner or organization admin; the session's payer must be able to pay. */
+export const startDurableSessionSandbox: API.OperationMethod<
+  StartDurableSessionSandboxRequest,
+  DurableSandboxWire,
+  StartDurableSessionSandboxError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(88, __c11, 0) as any as S.Schema<StartDurableSessionSandboxRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<DurableSandboxWire>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StartDurableSessionSandbox",
+}));
+
+export type StopDurableSessionError = EntireOpError;
+/** Stop execution and discard the workspace without deleting history The owner or an organization admin stops a spawned session, cancels pending work and discards its sandbox including uncommitted edits. A stop may skip undelivered sequence numbers. No new work is accepted until explicit resume. History is retained. If stop_pending is true the harness cancellation is retried in the background. */
+export const stopDurableSession: API.OperationMethod<
+  StopDurableSessionRequest,
+  DurableSessionWire,
+  StopDurableSessionError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c12, 0) as any as S.Schema<StopDurableSessionRequest>,
+  output: __S(15, __c1, 7) as any as S.Schema<DurableSessionWire>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StopDurableSession",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -484,6 +740,16 @@ function __c1(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          key: S.String,
+          product: S.String,
+          sequence: S.Number,
+          stop_pending: S.Boolean,
+          stopped: S.Boolean,
+        }),
+      ).annotate({ identifier: "DurableSessionWireTrigger" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           access: S.String,
           created_at: S.String,
@@ -493,6 +759,7 @@ function __c1(j: number): any {
           people: S.NullOr(__S(10, __c1, 2)),
           scope: S.NullOr(__S(11, __c1, 3)),
           teams: S.NullOr(__S(13, __c1, 5)),
+          trigger: S.optional(__S(14, __c1, 6)),
         }),
       ).annotate({ identifier: "DurableSessionWire" });
   }
@@ -520,17 +787,172 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           session_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/durable/sessions/{session_id}/sandbox/pause",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PauseDurableSessionSandboxRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          account_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/v1/durable/sessions/{session_id}/people/{account_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RemoveDurableSessionPersonRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          team_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/v1/durable/sessions/{session_id}/teams/{team_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RemoveDurableSessionTeamRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          scope: S.NullOr(__S(11, __c1, 3)),
+        }).pipe(
+          T.Http({ method: "PUT", uri: "/api/v1/durable/sessions/{session_id}/scope", code: 200 }),
+        ),
+      ).annotate({ identifier: "ReplaceDurableSessionScopeRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          event_id: S.String,
+          sequence: S.Number,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/durable/sessions/{session_id}/resume",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ResumeDurableSessionRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/durable/sessions/{session_id}/sandbox/resume",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ResumeDurableSessionSandboxRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
           prompt: S.String,
+          sandbox: S.optional(S.Boolean),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v1/durable/sessions/{session_id}/turns", code: 200 }),
         ),
       ).annotate({ identifier: "SendDurableSessionTurnRequest" });
   }
 }
-function __c4(j: number): any {
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          owner: __S(112, __c14, 0),
+          product: S.String,
+          scope: S.optional(S.NullOr(__S(11, __c1, 3))),
+        }).pipe(T.Http({ method: "POST", uri: "/api/v1/durable/sessions/spawn", code: 200 })),
+      ).annotate({ identifier: "SpawnDurableSessionRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/durable/sessions/{session_id}/sandbox/start",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "StartDurableSessionSandboxRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          event_id: S.String,
+          sequence: S.Number,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/api/v1/durable/sessions/{session_id}/stop", code: 200 }),
+        ),
+      ).annotate({ identifier: "StopDurableSessionRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          owner: __S(112, __c14, 0),
+          scope: S.optional(S.NullOr(__S(11, __c1, 3))),
+        }).pipe(T.Http({ method: "POST", uri: "/api/v1/durable/sessions", code: 200 })),
+      ).annotate({ identifier: "CreateDurableSessionRequest" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -539,19 +961,34 @@ function __c4(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "CreateDurableSessionRequestOwner" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-          owner: __S(32, __c4, 0),
-          scope: S.optional(S.NullOr(__S(11, __c1, 3))),
-        }).pipe(T.Http({ method: "POST", uri: "/api/v1/durable/sessions", code: 200 })),
-      ).annotate({ identifier: "CreateDurableSessionRequest" });
   }
 }
-function __c5(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          ifMatch: S.String.pipe(T.Header("If-Match")),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/v1/durable/sessions/{session_id}/sandbox",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DismissDurableSessionSandboxRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "DismissDurableSessionSandboxResponse",
+      });
+  }
+}
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -561,7 +998,36 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetDurableSessionRequest" });
   }
 }
-function __c6(j: number): any {
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v1/durable/sessions/{session_id}/sandbox",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDurableSessionSandboxRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          etag: S.optional(S.String),
+          expires_at: S.optional(S.String),
+          state: S.String,
+        }),
+      ).annotate({ identifier: "DurableSandboxWire" });
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -578,7 +1044,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetDurableSessionTurnRequest" });
   }
 }
-function __c7(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -596,7 +1062,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "UserChatTurnWire" });
   }
 }
-function __c8(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -606,18 +1072,18 @@ function __c8(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/durable/sessions", code: 200 })),
       ).annotate({ identifier: "ListDurableSessionsRequest" });
     case 1:
-      return S.Array(__S(14, __c1, 6));
+      return S.Array(__S(15, __c1, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           next_cursor: S.optional(S.String),
-          sessions: S.NullOr(__S(65, __c8, 1)),
+          sessions: S.NullOr(__S(177, __c22, 1)),
         }),
       ).annotate({ identifier: "DurableSessionListOutputBody" });
   }
 }
-function __c9(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -630,70 +1096,35 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "ListDurableSessionTurnsRequest" });
     case 1:
-      return S.Array(__S(56, __c7, 0));
+      return S.Array(__S(168, __c21, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           next_cursor: S.optional(S.String),
-          turns: S.NullOr(__S(73, __c9, 1)),
+          turns: S.NullOr(__S(185, __c23, 1)),
         }),
       ).annotate({ identifier: "UserChatListOutputBody" });
   }
 }
-function __c10(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           session_id: S.String.pipe(T.Label()),
-          account_id: S.String.pipe(T.Label()),
+          event_id: S.String,
+          prompt: S.String,
+          sandbox: S.optional(S.Boolean),
+          sequence: S.Number,
         }).pipe(
           T.Http({
-            method: "DELETE",
-            uri: "/api/v1/durable/sessions/{session_id}/people/{account_id}",
+            method: "POST",
+            uri: "/api/v1/durable/sessions/{session_id}/notify",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "RemoveDurableSessionPersonRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "RemoveDurableSessionPersonResponse",
-      });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          session_id: S.String.pipe(T.Label()),
-          team_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/v1/durable/sessions/{session_id}/teams/{team_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RemoveDurableSessionTeamRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          session_id: S.String.pipe(T.Label()),
-          scope: S.NullOr(__S(11, __c1, 3)),
-        }).pipe(
-          T.Http({ method: "PUT", uri: "/api/v1/durable/sessions/{session_id}/scope", code: 200 }),
-        ),
-      ).annotate({ identifier: "ReplaceDurableSessionScopeRequest" });
+      ).annotate({ identifier: "NotifyDurableSessionRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

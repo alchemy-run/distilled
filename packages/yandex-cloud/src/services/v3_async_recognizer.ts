@@ -32,11 +32,11 @@ export interface DeleteRecognitionRequest {
   operationId?: string | undefined;
 }
 export interface DeleteRecognitionResponse {}
-export type RawAudioAudioEncoding = "AUDIO_ENCODING_UNSPECIFIED" | "LINEAR16_PCM";
+export type RawAudioAudioEncoding = "AUDIO_ENCODING_UNSPECIFIED" | "LINEAR16_PCM" | (string & {});
 /** RAW Audio format spec (no container to infer type). Used in AudioFormat options. */
 export interface RawAudio {
   /** Type of audio encoding. */
-  audioEncoding?: RawAudioAudioEncoding | (string & {}) | undefined;
+  audioEncoding?: RawAudioAudioEncoding | undefined;
   /** PCM sample rate. */
   sampleRateHertz?: string | undefined;
   /** PCM channel count. Currently only single channel audio is supported in real-time recognition. */
@@ -46,11 +46,12 @@ export type ContainerAudioContainerAudioType =
   | "CONTAINER_AUDIO_TYPE_UNSPECIFIED"
   | "WAV"
   | "OGG_OPUS"
-  | "MP3";
+  | "MP3"
+  | (string & {});
 /** Audio with fixed type in container. Used in AudioFormat options. */
 export interface ContainerAudio {
   /** Type of audio container. */
-  containerAudioType?: ContainerAudioContainerAudioType | (string & {}) | undefined;
+  containerAudioType?: ContainerAudioContainerAudioType | undefined;
 }
 /** Audio format options. */
 export interface AudioFormatOptions {
@@ -63,37 +64,41 @@ export interface AudioFormatOptions {
 export type TextNormalizationOptionsTextNormalization =
   | "TEXT_NORMALIZATION_UNSPECIFIED"
   | "TEXT_NORMALIZATION_ENABLED"
-  | "TEXT_NORMALIZATION_DISABLED";
+  | "TEXT_NORMALIZATION_DISABLED"
+  | (string & {});
 export type TextNormalizationOptionsPhoneFormattingMode =
   | "PHONE_FORMATTING_MODE_UNSPECIFIED"
-  | "PHONE_FORMATTING_MODE_DISABLED";
+  | "PHONE_FORMATTING_MODE_DISABLED"
+  | (string & {});
 /** Options for post-processing text results. The normalization levels depend on the settings and the language. For detailed information, see [documentation](/docs/speechkit/stt/normalization). */
 export interface TextNormalizationOptions {
   /** Text normalization mode. */
-  textNormalization?: TextNormalizationOptionsTextNormalization | (string & {}) | undefined;
+  textNormalization?: TextNormalizationOptionsTextNormalization | undefined;
   /** Profanity filter (default: false). */
   profanityFilter?: boolean | undefined;
   /** Rewrite text in literature style (default: false). */
   literatureText?: boolean | undefined;
   /** Define phone formatting mode */
-  phoneFormattingMode?: TextNormalizationOptionsPhoneFormattingMode | (string & {}) | undefined;
+  phoneFormattingMode?: TextNormalizationOptionsPhoneFormattingMode | undefined;
 }
 export type LanguageRestrictionOptionsLanguageRestrictionType =
   | "LANGUAGE_RESTRICTION_TYPE_UNSPECIFIED"
   | "WHITELIST"
-  | "BLACKLIST";
+  | "BLACKLIST"
+  | (string & {});
 export type StringList = Array<string>;
 /** Type of restriction for the list of languages expected in the incoming audio. */
 export interface LanguageRestrictionOptions {
   /** Language restriction type. All of these restrictions are used by the model as guidelines, not as strict rules. The language is recognized for each sentence. If a sentence has phrases in different languages, all of them will be transcribed in the most probable language. */
-  restrictionType?: LanguageRestrictionOptionsLanguageRestrictionType | (string & {}) | undefined;
+  restrictionType?: LanguageRestrictionOptionsLanguageRestrictionType | undefined;
   /** The list of [language codes](/docs/speechkit/stt/models) to restrict recognition in the case of an auto model. */
   languageCode?: StringList | undefined;
 }
 export type RecognitionModelOptionsAudioProcessingType =
   | "AUDIO_PROCESSING_TYPE_UNSPECIFIED"
   | "REAL_TIME"
-  | "FULL_DATA";
+  | "FULL_DATA"
+  | (string & {});
 export interface RecognitionModelOptions {
   /** Sets the recognition model for the cloud version of SpeechKit. For `Recognizer.RecognizeStreaming`, possible values are `general`, `general:rc`, `general:deprecated`. For `AsyncRecognizer.RecognizeFile`, possible values are `general`, `general:rc`, `general:deprecated`, `deferred-general`, `deferred-general:rc`, and `deferred-general:deprecated`. The model is ignored for SpeechKit Hybrid. */
   model?: string | undefined;
@@ -104,17 +109,16 @@ export interface RecognitionModelOptions {
   /** Possible languages in audio. */
   languageRestriction?: LanguageRestrictionOptions | undefined;
   /** For `Recognizer.RecognizeStreaming`, defines the audio data processing mode. Default is `REAL_TIME`. For `AsyncRecognizer.RecognizeFile`, this field is ignored. */
-  audioProcessingType?: RecognitionModelOptionsAudioProcessingType | (string & {}) | undefined;
+  audioProcessingType?: RecognitionModelOptionsAudioProcessingType | undefined;
 }
 /** Type of recognition classifier trigger. */
 export type RecognitionClassifierTriggerType =
   | "TRIGGER_TYPE_UNSPECIFIED"
   | "ON_UTTERANCE"
   | "ON_FINAL"
-  | "ON_PARTIAL";
-export type RecognitionClassifierTriggerTypeList = Array<
-  RecognitionClassifierTriggerType | (string & {})
->;
+  | "ON_PARTIAL"
+  | (string & {});
+export type RecognitionClassifierTriggerTypeList = Array<RecognitionClassifierTriggerType>;
 export interface RecognitionClassifier {
   /** Classifier name */
   classifier?: string | undefined;
@@ -152,10 +156,11 @@ export interface SpeechAnalysisOptions {
 export type SpeakerLabelingOptionsSpeakerLabeling =
   | "SPEAKER_LABELING_UNSPECIFIED"
   | "SPEAKER_LABELING_ENABLED"
-  | "SPEAKER_LABELING_DISABLED";
+  | "SPEAKER_LABELING_DISABLED"
+  | (string & {});
 export interface SpeakerLabelingOptions {
   /** Specifies the execution of speaker labeling. */
-  speakerLabeling?: SpeakerLabelingOptionsSpeakerLabeling | (string & {}) | undefined;
+  speakerLabeling?: SpeakerLabelingOptionsSpeakerLabeling | undefined;
 }
 /** Represents the expected structure of the model's response using a JSON Schema. */
 export interface JsonSchema {

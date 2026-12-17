@@ -4570,7 +4570,7 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mandateId: S.String.pipe(T.Label()),
-          addresses: __S(384, __c24, 0).pipe(T.Query()),
+          addresses: __S(384, __c24, 0).pipe(T.Query(), T.CommaDelimited()),
           network: S.optional(S.String.pipe(T.Query())),
           asset: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4769,7 +4769,7 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Query()),
-          vaultIds: S.optional(__S(384, __c24, 0).pipe(T.Query())),
+          vaultIds: S.optional(__S(384, __c24, 0).pipe(T.Query(), T.CommaDelimited())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/lend/positions", code: 200 })),

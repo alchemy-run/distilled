@@ -883,6 +883,7 @@ export interface GetBucketKeysResponse {
   data: GetBucketKeysResponseDataList;
   pagination: GetBucketKeysResponsePagination;
 }
+export type GetBucketsRequestBranchId = "unassigned" | (string & {});
 export interface GetBucketsRequest {
   /** Cursor for pagination */
   cursor?: string | undefined;
@@ -892,7 +893,7 @@ export interface GetBucketsRequest {
   projectId?: string | undefined;
   /** Declared identity of the resource, unique within its branch. Set by the tool that declares the resource. */
   logicalId?: string | undefined;
-  branchId?: string | undefined;
+  branchId?: GetBucketsRequestBranchId | undefined;
   branchGitName?: string | undefined;
 }
 export type GetBucketsResponseDataItemProject = CreateBucketResponseDataProject;
@@ -937,7 +938,7 @@ export interface GetConnectionResponse {
 export interface GetConnectionsRequest {
   /** Cursor for pagination */
   cursor?: string | undefined;
-  /** Limit for pagination */
+  /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
   databaseId?: string | undefined;
 }
@@ -1090,7 +1091,7 @@ export interface GetDatabaseConnectionsRequest {
   databaseId: string;
   /** Cursor for pagination */
   cursor?: string | undefined;
-  /** Limit for pagination */
+  /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
 }
 export type GetDatabaseConnectionsResponseDataItemKind = "postgres" | "accelerate";
@@ -1124,16 +1125,17 @@ export interface GetDatabaseConnectionsResponse {
   data: GetDatabaseConnectionsResponseDataList;
   pagination: GetBucketKeysResponsePagination;
 }
+export type GetDatabasesRequestBranchId = "unassigned" | (string & {});
 export interface GetDatabasesRequest {
   /** Cursor for pagination */
   cursor?: string | undefined;
-  /** Limit for pagination */
+  /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
   /** Filter databases by project ID */
   projectId?: string | undefined;
   /** Declared identity of the resource, unique within its branch. Set by the tool that declares the resource. */
   logicalId?: string | undefined;
-  branchId?: string | undefined;
+  branchId?: GetDatabasesRequestBranchId | undefined;
   branchGitName?: string | undefined;
 }
 export type GetDatabasesResponseDataItemStatus =
@@ -1254,7 +1256,7 @@ export interface GetIntegrationResponse {
 export interface GetIntegrationsRequest {
   /** Cursor for pagination */
   cursor?: string | undefined;
-  /** Limit for pagination */
+  /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
   workspaceId: string;
 }
@@ -1321,7 +1323,7 @@ export interface GetProjectDatabasesRequest {
   projectId: string;
   /** Cursor for pagination */
   cursor?: string | undefined;
-  /** Limit for pagination */
+  /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
 }
 export type GetProjectDatabasesResponseDataItemStatus =
@@ -1393,7 +1395,7 @@ export interface GetProjectDatabasesResponse {
 export interface GetProjectsRequest {
   /** Cursor for pagination */
   cursor?: string | undefined;
-  /** Limit for pagination */
+  /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
   logicalId?: string | undefined;
 }
@@ -1461,7 +1463,7 @@ export interface GetWorkspaceIntegrationsRequest {
   workspaceId: string;
   /** Cursor for pagination */
   cursor?: string | undefined;
-  /** Limit for pagination */
+  /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
 }
 export type GetWorkspaceIntegrationsResponseDataItemScopesList = Array<string>;
@@ -1486,7 +1488,7 @@ export interface GetWorkspaceIntegrationsResponse {
 export interface GetWorkspacesRequest {
   /** Cursor for pagination */
   cursor?: string | undefined;
-  /** Limit for pagination */
+  /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
 }
 export type GetWorkspacesResponseDataItem = GetWorkspaceResponseData;
@@ -2148,7 +2150,7 @@ export const getConnection: API.OperationMethod<
   span: "GetConnection",
 }));
 
-export type GetConnectionsError = BadRequest | PrismaOpError;
+export type GetConnectionsError = BadRequest | UnprocessableEntity | PrismaOpError;
 /** List connections Returns all connections the actor has access to, with optional database filter. */
 export const getConnections: API.OperationMethod<
   GetConnectionsRequest,
@@ -2158,7 +2160,7 @@ export const getConnections: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c28, 0) as any as S.Schema<GetConnectionsRequest>,
   output: __S(232, __c29, 0) as any as S.Schema<GetConnectionsResponse>,
-  errors: [BadRequest],
+  errors: [BadRequest, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,
@@ -2247,7 +2249,7 @@ export const getDatabaseConnections: API.OperationMethod<
   span: "GetDatabaseConnections",
 }));
 
-export type GetDatabasesError = BadRequest | Forbidden | PrismaOpError;
+export type GetDatabasesError = BadRequest | Forbidden | UnprocessableEntity | PrismaOpError;
 /** List databases Returns all databases the token has access to. Optionally filter by project ID. */
 export const getDatabases: API.OperationMethod<
   GetDatabasesRequest,
@@ -2257,7 +2259,7 @@ export const getDatabases: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c34, 0) as any as S.Schema<GetDatabasesRequest>,
   output: __S(276, __c34, 4) as any as S.Schema<GetDatabasesResponse>,
-  errors: [BadRequest, Forbidden],
+  errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,
@@ -2301,7 +2303,7 @@ export const getIntegration: API.OperationMethod<
   span: "GetIntegration",
 }));
 
-export type GetIntegrationsError = BadRequest | PrismaOpError;
+export type GetIntegrationsError = BadRequest | UnprocessableEntity | PrismaOpError;
 /** Get list of integrations Returns integrations filtered by workspace ID. */
 export const getIntegrations: API.OperationMethod<
   GetIntegrationsRequest,
@@ -2311,7 +2313,7 @@ export const getIntegrations: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(304, __c38, 0) as any as S.Schema<GetIntegrationsRequest>,
   output: __S(313, __c39, 1) as any as S.Schema<GetIntegrationsResponse>,
-  errors: [BadRequest],
+  errors: [BadRequest, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,
@@ -2369,7 +2371,7 @@ export const getProjectDatabases: API.OperationMethod<
   span: "GetProjectDatabases",
 }));
 
-export type GetProjectsError = BadRequest | PrismaOpError;
+export type GetProjectsError = BadRequest | UnprocessableEntity | PrismaOpError;
 /** Get list of projects Returns the list of projects the token has access to. */
 export const getProjects: API.OperationMethod<
   GetProjectsRequest,
@@ -2379,7 +2381,7 @@ export const getProjects: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(360, __c45, 0) as any as S.Schema<GetProjectsRequest>,
   output: __S(362, __c45, 2) as any as S.Schema<GetProjectsResponse>,
-  errors: [BadRequest],
+  errors: [BadRequest, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,
@@ -2481,7 +2483,7 @@ export const getWorkspaceIntegrations: API.OperationMethod<
   span: "GetWorkspaceIntegrations",
 }));
 
-export type GetWorkspacesError = BadRequest | PrismaOpError;
+export type GetWorkspacesError = BadRequest | UnprocessableEntity | PrismaOpError;
 /** Get list of workspaces Returns the list of workspaces the current token can access. */
 export const getWorkspaces: API.OperationMethod<
   GetWorkspacesRequest,
@@ -2491,7 +2493,7 @@ export const getWorkspaces: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c52, 0) as any as S.Schema<GetWorkspacesRequest>,
   output: __S(418, __c52, 2) as any as S.Schema<GetWorkspacesResponse>,
-  errors: [BadRequest],
+  errors: [BadRequest, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,

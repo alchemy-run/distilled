@@ -35,7 +35,8 @@ export type SnapshotStatus =
   | "SNAPSHOT_STATUS_UNSPECIFIED"
   | "SNAPSHOT_STATUS_PENDING"
   | "SNAPSHOT_STATUS_COMPLETE"
-  | "SNAPSHOT_STATUS_FAILED";
+  | "SNAPSHOT_STATUS_FAILED"
+  | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 export interface SnapshotMetadata {
   snapshotId: string;

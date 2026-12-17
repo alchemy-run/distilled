@@ -1105,7 +1105,7 @@ function __c15(j: number): any {
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           search: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
-          scopes: S.optional(__S(12, __c3, 0).pipe(T.Query())),
+          scopes: S.optional(__S(12, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
         })
           .pipe(
             T.Http({

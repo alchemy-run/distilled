@@ -4,7 +4,7 @@
  * OAuth2 token response.
  */
 
-import { invalidLabel } from "@distilled.cloud/core/protocol-http";
+import { checkLabel } from "@distilled.cloud/core/protocol-http";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
@@ -147,14 +147,13 @@ export const iamCredentials = <A>(
   >,
 ): Effect.Effect<A & object, GCPCredentialsError, HttpClient.HttpClient> =>
   Effect.gen(function* () {
-    if (
-      invalidLabel("serviceAccountEmail", serviceAccountEmail) !== undefined ||
-      String(serviceAccountEmail).includes("/")
-    ) {
-      return yield* new GCPCredentialsError({
-        message: `The service account ${JSON.stringify(String(serviceAccountEmail))} cannot be a URL path segment.`,
-      });
-    }
+    const notASegment = new GCPCredentialsError({
+      message: `The service account ${JSON.stringify(String(serviceAccountEmail))} cannot be a URL path segment.`,
+    });
+    if (String(serviceAccountEmail).includes("/")) return yield* notASegment;
+    yield* checkLabel("serviceAccountEmail", serviceAccountEmail).pipe(
+      Effect.mapError(() => notASegment),
+    );
     let status: number | undefined;
     const client = HttpClient.tap(yield* HttpClient.HttpClient, (response) =>
       Effect.sync(() => {

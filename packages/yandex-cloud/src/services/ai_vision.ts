@@ -32,7 +32,8 @@ export type FeatureType =
   | "TEXT_DETECTION"
   | "CLASSIFICATION"
   | "FACE_DETECTION"
-  | "IMAGE_COPY_SEARCH";
+  | "IMAGE_COPY_SEARCH"
+  | (string & {});
 export interface FeatureClassificationConfig {
   /** Model to use for image classification. */
   model?: string | undefined;
@@ -46,7 +47,7 @@ export interface FeatureTextDetectionConfig {
 }
 export interface Feature {
   /** Type of requested feature. */
-  type?: FeatureType | (string & {}) | undefined;
+  type?: FeatureType | undefined;
   /** Required for the `CLASSIFICATION` type. Specifies configuration for the classification feature. */
   classificationConfig?: FeatureClassificationConfig | undefined;
   /** Required for the `TEXT_DETECTION` type. Specifies configuration for the text detection (OCR) feature. */

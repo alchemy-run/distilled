@@ -145,9 +145,15 @@ export class ValidationException
   ).pipe(C.withBadRequestError) {}
 export type Sbom = unknown;
 export type OutputFormat = "CYCLONE_DX_1_5" | "INSPECTOR" | "INSPECTOR_ALT" | (string & {});
+export type Truncated = boolean;
+export type ScanDuplicates = boolean;
+export type UseVendorAdvisories = boolean;
 export interface ScanSbomRequest {
   sbom: any;
   outputFormat?: OutputFormat | undefined;
+  truncated?: boolean | undefined;
+  scanDuplicates?: boolean | undefined;
+  useVendorAdvisories?: boolean | undefined;
 }
 export interface ScanSbomResponse {
   sbom?: any | undefined;
@@ -172,9 +178,13 @@ export type ScanSbomError =
   | ValidationException
   | CommonErrors;
 /**
- * Scans a provided CycloneDX 1.5 SBOM and reports on any vulnerabilities discovered in that SBOM. You can generate compatible SBOMs for your resources using the Amazon Inspector SBOM generator.
+ * Scans a provided CycloneDX 1.5 SBOM and reports on any discovered vulnerabilities. You can generate compatible SBOMs for resources using the Amazon Inspector SBOM generator.
  *
- * The output of this action reports NVD and CVSS scores when NVD and CVSS scores are available. Because the output reports both scores, you might notice a discrepency between them. However, you can triage the severity of either score depending on the vendor of your choosing.
+ * The output of this action reports NVD and CVSS scores when NVD and CVSS scores are available. Because the output reports both scores, you might notice a discrepency between them. However, you can triage the severity of either score depending on your chosen vendor.
+ *
+ * This action supports a maximum of 5,000 components per request and supports a maximum response size of 10MB (compressed or uncompressed).
+ *
+ * For information about the operating systems this API supports, see Supported operating systems: Amazon Inspector Scans in the *Amazon Inspector User Guide*.
  */
 export const scanSbom: API.OperationMethod<
   ScanSbomRequest & RegionInput,
@@ -213,9 +223,13 @@ function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ sbom: S.Any, outputFormat: S.optional(S.String) }).pipe(
-          T.all(T.Http({ method: "POST", uri: "/scan/sbom" }), svc, auth, proto, ver, rules),
-        ),
+        S.Struct({
+          sbom: S.Any,
+          outputFormat: S.optional(S.String),
+          truncated: S.optional(S.Boolean),
+          scanDuplicates: S.optional(S.Boolean),
+          useVendorAdvisories: S.optional(S.Boolean),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/scan/sbom" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ScanSbomRequest" });
     case 1:
       return S.suspend(() => S.Struct({ sbom: S.optional(S.Any) })).annotate({

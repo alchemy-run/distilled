@@ -68,7 +68,7 @@ export interface GetBackupRequest {
   backupId: string;
 }
 export type StringList = Array<string>;
-export type BackupBackupType = "BACKUP_TYPE_UNSPECIFIED" | "AUTOMATED" | "MANUAL";
+export type BackupBackupType = "BACKUP_TYPE_UNSPECIFIED" | "AUTOMATED" | "MANUAL" | (string & {});
 export interface GetBackupResponse {
   /** ID of the backup. */
   id: string;

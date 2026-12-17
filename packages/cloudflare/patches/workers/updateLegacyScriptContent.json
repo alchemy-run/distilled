@@ -16,6 +16,9 @@
         },
         {
           "target": "com.cloudflare.workers#ScriptModuleNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers#ScriptStartupCpuLimitExceeded"
         }
       ]
     },

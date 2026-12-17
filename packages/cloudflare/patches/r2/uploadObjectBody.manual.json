@@ -25,11 +25,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.r2#PutObject/traits/smithy.api#http/bodyMediaType",
-      "value": "application/octet-stream"
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.cloudflare.r2#PutObjectRequest/members/content_disposition",
       "value": {
         "target": "smithy.api#String",

@@ -33,7 +33,7 @@ export interface GetLastRequest {
   /** ID of the Image to get last finished ScanResult. */
   imageId: string;
 }
-export type ScanResultStatus = "STATUS_UNSPECIFIED" | "RUNNING" | "READY" | "ERROR";
+export type ScanResultStatus = "STATUS_UNSPECIFIED" | "RUNNING" | "READY" | "ERROR" | (string & {});
 /** A VulnerabilityStats resource. */
 export interface VulnerabilityStats {
   /** Count of CRITICAL vulnerabilities. */
@@ -148,7 +148,8 @@ export type VulnerabilitySeverity =
   | "MEDIUM"
   | "LOW"
   | "NEGLIGIBLE"
-  | "UNDEFINED";
+  | "UNDEFINED"
+  | (string & {});
 /** A Vulnerability resource. */
 export interface Vulnerability {
   /** Details of vulnerability depending on type. Only `package` vulnerability is supported at the moment. */

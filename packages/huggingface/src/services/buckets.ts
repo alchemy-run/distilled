@@ -192,7 +192,7 @@ export interface DuplicateXetFilesRequestTarget {
 }
 export interface DuplicateXetFilesRequestFilesItem {
   xetHash: string;
-  sha256: string;
+  sha256?: string | undefined;
   filename?: string | undefined;
 }
 export type DuplicateXetFilesRequestFilesList = Array<DuplicateXetFilesRequestFilesItem>;
@@ -205,8 +205,8 @@ export interface DuplicateXetFilesRequest {
 export interface DuplicateXetFilesResponseFailedItem {
   /** Xet content hash of the file that failed */
   xetHash: string;
-  /** sha256 of the file that failed */
-  sha256: string;
+  /** sha256 of the file that failed, if given */
+  sha256?: string | undefined;
   /** Error message */
   error: string;
 }
@@ -1152,7 +1152,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           xetHash: S.String,
-          sha256: S.String,
+          sha256: S.optional(S.String),
           filename: S.optional(S.String),
         }),
       ).annotate({ identifier: "DuplicateXetFilesRequestFilesItem" });
@@ -1177,7 +1177,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           xetHash: S.String,
-          sha256: S.String,
+          sha256: S.optional(S.String),
           error: S.String,
         }),
       ).annotate({ identifier: "DuplicateXetFilesResponseFailedItem" });

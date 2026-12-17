@@ -35,7 +35,7 @@ export interface GetByResourceIDRequest {
   /** ID of the subscription */
   instanceId?: string | undefined;
 }
-export type LockState = "STATE_UNSPECIFIED" | "UNLOCKED" | "LOCKED" | "DELETED";
+export type LockState = "STATE_UNSPECIFIED" | "UNLOCKED" | "LOCKED" | "DELETED" | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 /** ExternalSubscription contains details of a subscription managed by an external provider and linked to a License Manager subscription instance. */
 export interface ExternalSubscription {

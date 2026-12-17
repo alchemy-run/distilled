@@ -6078,7 +6078,7 @@ function __c33(j: number): any {
           siteId: S.String.pipe(T.Label()),
           offset: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(__S(534, __c33, 6).pipe(T.Query())),
+          filter: S.optional(__S(534, __c33, 6).pipe(T.Query(), T.QueryParams())),
           console: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "GET", uri: "/v1/sites/{siteId}/device-tags", code: 200 })),
       ).annotate({ identifier: "GetDeviceTagPageRequest" });

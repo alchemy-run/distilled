@@ -25,7 +25,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type AnthropicBetaCase1 =
+/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
+export type AnthropicBeta =
   | "computer-use-2024-10-22"
   | "computer-use-2025-01-24"
   | "output-128k-2025-02-19"
@@ -89,9 +90,8 @@ export type AnthropicBetaCase1 =
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
   | "platform-efs-attestation-2026-11-05"
-  | "user-profiles-billing-2026-10-01";
-/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
-export type AnthropicBeta = string | AnthropicBetaCase1;
+  | "user-profiles-billing-2026-10-01"
+  | (string & {});
 /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ArchiveAgentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveAgentRequest {
@@ -105,7 +105,24 @@ export interface ArchiveAgentRequest {
   anthropicWorkspaceId?: string | undefined;
 }
 /** The model that will power your agent. See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. */
-export type BetaManagedAgentsModel = unknown | string;
+export type BetaManagedAgentsModel =
+  | "claude-fable-5-2"
+  | "claude-haiku-5-5"
+  | "claude-sonnet-5-5"
+  | "claude-opus-5-5"
+  | "claude-fable-5-1"
+  | "claude-sonnet-5"
+  | "claude-fable-5"
+  | "claude-opus-5"
+  | "claude-opus-4-8"
+  | "claude-opus-4-7"
+  | "claude-opus-4-6"
+  | "claude-sonnet-4-6"
+  | "claude-haiku-4-5"
+  | "claude-haiku-4-5-20251001"
+  | "claude-opus-4-5"
+  | "claude-opus-4-5-20251101"
+  | (string & {});
 export type BetaManagedAgentsSpeed = "standard" | "fast";
 /** Low effort. Favors latency over reasoning depth. */
 export interface BetaManagedAgentsEffortLow {
@@ -1109,11 +1126,11 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.Unknown,
+          id: S.String,
           speed: S.optional(S.String),
           effort: S.optional(S.Unknown),
           inference_geo: S.optional(S.String),

@@ -8573,7 +8573,7 @@ function __c21(j: number): any {
           where: S.optional(S.String.pipe(T.Query())),
           marker: S.optional(S.String.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          include: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
           xMsClientRequestId: S.optional(S.String.pipe(T.Header("x-ms-client-request-id"))),
         }).pipe(
           T.Http({
@@ -10183,7 +10183,7 @@ function __c58(j: number): any {
           prefix: S.optional(S.String.pipe(T.Query())),
           marker: S.optional(S.String.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          include: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
           startFrom: S.optional(S.String.pipe(T.Query())),
           timeout: S.optional(S.Number.pipe(T.Query())),
           xMsClientRequestId: S.optional(S.String.pipe(T.Header("x-ms-client-request-id"))),
@@ -10320,7 +10320,7 @@ function __c60(j: number): any {
           prefix: S.optional(S.String.pipe(T.Query())),
           marker: S.optional(S.String.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          include: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
           timeout: S.optional(S.Number.pipe(T.Query())),
           startFrom: S.optional(S.String.pipe(T.Query())),
           endBefore: S.optional(S.String.pipe(T.Query())),
@@ -10369,7 +10369,7 @@ function __c62(j: number): any {
           delimiter: S.String.pipe(T.Query()),
           marker: S.optional(S.String.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          include: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
           startFrom: S.optional(S.String.pipe(T.Query())),
           timeout: S.optional(S.Number.pipe(T.Query())),
           xMsClientRequestId: S.optional(S.String.pipe(T.Header("x-ms-client-request-id"))),
@@ -10436,7 +10436,7 @@ function __c63(j: number): any {
           delimiter: S.String.pipe(T.Query()),
           marker: S.optional(S.String.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          include: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
           timeout: S.optional(S.Number.pipe(T.Query())),
           startFrom: S.optional(S.String.pipe(T.Query())),
           endBefore: S.optional(S.String.pipe(T.Query())),
@@ -10468,7 +10468,7 @@ function __c64(j: number): any {
           prefix: S.optional(S.String.pipe(T.Query())),
           marker: S.optional(S.String.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          include: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
           timeout: S.optional(S.Number.pipe(T.Query())),
           xMsClientRequestId: S.optional(S.String.pipe(T.Header("x-ms-client-request-id"))),
         }).pipe(
@@ -10853,7 +10853,7 @@ function __c73(j: number): any {
           where: S.optional(S.String.pipe(T.Query())),
           marker: S.optional(S.String.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          include: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
           xMsClientRequestId: S.optional(S.String.pipe(T.Header("x-ms-client-request-id"))),
         }).pipe(
           T.Http({

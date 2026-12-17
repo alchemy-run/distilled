@@ -103,7 +103,13 @@ export interface GetLogGroupRequest {
   logGroupId: string;
 }
 /** Possible log group statuses. */
-export type LogGroupStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING" | "ERROR";
+export type LogGroupStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "ERROR"
+  | (string & {});
 export interface GetLogGroupResponse {
   /** Log group ID. */
   id: string;
@@ -290,10 +296,14 @@ export interface StatsLogGroupResponse {
   /** Amount of records in log group. */
   records: string;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

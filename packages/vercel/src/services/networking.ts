@@ -454,10 +454,7 @@ export interface UpdateStaticIpsResponseBodyItemAws {
   securityGroupId?: string | undefined;
   subnetIds: UpdateStaticIpsResponseBodyItemAwsSubnetIdsList;
 }
-export type UpdateStaticIpsResponseBodyItemEnvIdCase1 = "preview" | "production";
-export type UpdateStaticIpsResponseBodyItemEnvId =
-  | string
-  | UpdateStaticIpsResponseBodyItemEnvIdCase1;
+export type UpdateStaticIpsResponseBodyItemEnvId = "preview" | "production" | (string & {});
 export interface UpdateStaticIpsResponseBodyItem {
   aws?: UpdateStaticIpsResponseBodyItemAws | undefined;
   buildsEnabled: boolean;
@@ -1032,7 +1029,7 @@ function __c10(j: number): any {
           connectConfigurationId: S.String,
           createdAt: S.Number,
           dc: S.optional(S.String),
-          envId: S.Unknown,
+          envId: S.String,
           passive: S.Boolean,
           updatedAt: S.Number,
         }),

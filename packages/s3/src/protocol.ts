@@ -61,9 +61,9 @@ import { type PresignSettings, Presigning } from "./client/presigning.ts";
 import {
   ErrorDocument,
   loadHandler,
-  serializeFailure,
   type LazyHandler,
   type ProtocolHandler,
+  type SerializeError,
 } from "./client/protocol.ts";
 import { makeRequestBuilder } from "./client/request-builder.ts";
 import type { Request } from "./client/request.ts";
@@ -76,7 +76,7 @@ import {
 import type { Response } from "./client/response.ts";
 import * as Credentials from "./credentials.ts";
 import * as Endpoint from "./endpoint.ts";
-import { EndpointError, type ParseError } from "./errors.ts";
+import { EndpointError } from "./errors.ts";
 import * as Region from "./region.ts";
 import { dnsSuffix } from "./rules-engine/aws-functions.ts";
 import { makeEndpointResolver } from "./rules-engine/endpoint-resolver.ts";
@@ -628,9 +628,7 @@ const stampRetryAfter = <E>(error: E): E => {
  */
 interface Plan {
   readonly protocol: ProtocolHandler;
-  readonly build: (
-    input: unknown,
-  ) => Request | Effect.Effect<Request, ParseError | InvalidInput | SdkError>;
+  readonly build: (input: unknown) => Effect.Effect<Request, SerializeError>;
   readonly decodeText:
     | ((context: Context.Context<any>, response: Response, text: string) => Decoded | ErrorDocument)
     | undefined;
@@ -695,7 +693,7 @@ const encodeWith = <A, E, R>(
           fWith,
         );
       }
-      // BRAINSTORM: endpoint rules + SigV4 as one debug span.
+      // Endpoint rules + SigV4 as one debug span.
       return Effect.flatMap(
         Telemetry.phase(
           context,
@@ -719,31 +717,12 @@ const encodeWith = <A, E, R>(
       );
     });
   // Serialize the input (protocol serializer + annotation middleware)
-  if (traceDebug) {
-    // BRAINSTORM: serialization as its own debug span.
-    return Effect.flatMap(
-      Telemetry.phase(
-        context,
-        "aws.serialize",
-        Effect.suspend(() => {
-          try {
-            const r = plan.build(input);
-            return Effect.isEffect(r) ? r : Effect.succeed(r);
-          } catch (e) {
-            return serializeFailure(prepared.operationName, e);
-          }
-        }),
-      ),
-      sendSigned,
-    );
-  }
-  let request: Request | Effect.Effect<Request, ParseError | InvalidInput | SdkError>;
-  try {
-    request = plan.build(input);
-  } catch (e) {
-    return serializeFailure(prepared.operationName, e);
-  }
-  return Effect.isEffect(request) ? Effect.flatMap(request, sendSigned) : sendSigned(request);
+  const request = plan.build(input);
+  return Effect.flatMap(
+    // Serialization as its own debug span.
+    traceDebug ? Telemetry.phase(context, "aws.serialize", request) : request,
+    sendSigned,
+  );
 };
 
 /**

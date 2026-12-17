@@ -166,6 +166,8 @@ export interface GetProjectBoxesResponseDaemonsItemConfig {
   image: GetProjectBoxesResponseDaemonsItemConfigImage;
   instances: GetProjectBoxesResponseDaemonsItemConfigInstances;
   livenessProbe?: GetProjectBoxesResponseDaemonsItemConfigLivenessProbe | undefined;
+  /** ID of the perimeter the daemon runs in. Absent when it runs in none. */
+  perimeter?: string | undefined;
   resources: GetProjectBoxesResponseDaemonsItemConfigResources;
   terminationGracePeriodSeconds?: number | undefined;
 }
@@ -422,6 +424,7 @@ function __c0(j: number): any {
           image: __S(2, __c0, 2),
           instances: S.Unknown,
           livenessProbe: S.optional(__S(6, __c0, 6)),
+          perimeter: S.optional(S.String),
           resources: __S(8, __c0, 8),
           terminationGracePeriodSeconds: S.optional(S.Number),
         }),

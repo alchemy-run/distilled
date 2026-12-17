@@ -79,7 +79,7 @@ export interface ListAuditLogRequest {
   newestCursor?: AuditLogCursor | undefined;
 }
 export interface AuditLogActor {
-  /** "user", "service_user", "oauth_grant" or "system" */
+  /** "user", "service_user", "oauth_grant", "oidc_trust" or "system" */
   type: string;
   id: string;
   /** Display or service user name; OAuth authorizing user's name. Empty if unresolved. */

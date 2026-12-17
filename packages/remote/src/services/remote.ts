@@ -1611,7 +1611,7 @@ export interface TimeoffDocumentParams {
 /** Timeoff days params */
 export interface TimeoffDaysParams {
   day?: string | undefined;
-  /** The hours taken off on this day. When the employee's work schedule decides the day, leave it out to book the scheduled time. Hours above the scheduled time are rejected, and a day with no scheduled time books 0. */
+  /** The hours taken off on this day. When the employee's work schedule decides the day, leave it out to use the applicable leave policy's hours and counting rules for each requested date. Hours above that day's limit are rejected, and a day with no scheduled time books 0. */
   hours?: number | undefined;
 }
 export type CreateEmployeeTimeoffRequestTimeoffDaysList = Array<TimeoffDaysParams>;
@@ -3836,14 +3836,14 @@ export type WebhookTriggerBillingParamsDocumentType =
   | "supplemental_service_credit_note"
   | "prefunding_credit_note"
   | "reconciliation_credit_note"
-  | "contractor_management_invoice"
   | "eor_reserve_invoice"
-  | "cor_service_invoice"
+  | "eor_reserve_credit_note"
+  | "contractor_management_invoice"
+  | "payroll_service_invoice"
   | "credit_note"
   | "peo_service_invoice"
-  | "eor_reserve_credit_note"
-  | "payroll_service_invoice"
   | "remote_plan_invoice"
+  | "cor_service_invoice"
   | "peo_payroll_invoice";
 export type WebhookTriggerBillingParamsEventType = "billing_document.issued";
 export interface WebhookTriggerBillingParams {
@@ -4715,21 +4715,21 @@ export interface GetBillingDocumentPdfRequest {
 }
 export interface GetBillingDocumentPdfResponse {}
 export type GetBillingDocumentsRequestType =
-  | "contractor_management_invoice"
-  | "eor_reserve_invoice"
-  | "cor_service_invoice"
-  | "supplemental_service_credit_note"
   | "reconciliation_invoice"
-  | "credit_note"
-  | "prefunding_invoice"
-  | "peo_service_invoice"
+  | "supplemental_service_credit_note"
+  | "eor_reserve_invoice"
   | "eor_reserve_credit_note"
+  | "contractor_management_invoice"
+  | "prefunding_credit_note"
   | "payroll_service_invoice"
+  | "credit_note"
+  | "reconciliation_credit_note"
+  | "peo_service_invoice"
   | "supplemental_service_invoice"
   | "remote_plan_invoice"
-  | "peo_payroll_invoice"
-  | "reconciliation_credit_note"
-  | "prefunding_credit_note";
+  | "prefunding_invoice"
+  | "cor_service_invoice"
+  | "peo_payroll_invoice";
 export interface GetBillingDocumentsRequest {
   /** The month for the billing documents (in ISO-8601 format) */
   period?: string | undefined;
@@ -4741,21 +4741,21 @@ export interface GetBillingDocumentsRequest {
   page_size?: number | undefined;
 }
 export type BillingDocumentsResponseDataBillingDocumentsItemBillingDocumentType =
-  | "contractor_management_invoice"
-  | "eor_reserve_invoice"
-  | "cor_service_invoice"
-  | "supplemental_service_credit_note"
   | "reconciliation_invoice"
-  | "credit_note"
-  | "prefunding_invoice"
-  | "peo_service_invoice"
+  | "supplemental_service_credit_note"
+  | "eor_reserve_invoice"
   | "eor_reserve_credit_note"
+  | "contractor_management_invoice"
+  | "prefunding_credit_note"
   | "payroll_service_invoice"
+  | "credit_note"
+  | "reconciliation_credit_note"
+  | "peo_service_invoice"
   | "supplemental_service_invoice"
   | "remote_plan_invoice"
-  | "peo_payroll_invoice"
-  | "reconciliation_credit_note"
-  | "prefunding_credit_note";
+  | "prefunding_invoice"
+  | "cor_service_invoice"
+  | "peo_payroll_invoice";
 export interface BillingDocumentsResponseDataBillingDocumentsItem {
   /** The entity issuing the billing document. Null if not applicable. */
   bill_from?: string | null | undefined;
@@ -4925,8 +4925,8 @@ export type AccountsAssignedRolesItemDataScope =
   | "rps"
   | "secondary_reports"
   | "direct_reports"
-  | "direct_and_indirect_reports"
   | "employment_countries"
+  | "direct_and_indirect_reports"
   | "employment_departments"
   | "employment_company_structure_nodes"
   | "onboarding_reports"
@@ -4997,6 +4997,8 @@ export type BulkEmploymentImportJobReuploadModesItem =
 export type BulkEmploymentImportJobReuploadModesList =
   Array<BulkEmploymentImportJobReuploadModesItem>;
 export type BulkEmploymentImportJobErrorsList = Array<string>;
+/** File types this uploader accepts as an upload, as lowercase extensions without the dot (for example, csv, xlsx). Only an uploader that sets its own list refuses any other type, with a 422 that names these; an uploader without one publishes the default list and refuses nothing by type. */
+export type BulkEmploymentImportJobAcceptedFileTypesList = Array<string>;
 /** `only_unmapped_columns`: the line had values only in columns that are not matched to a field, so it gave no row and those values were dropped. */
 export type ImportJobFileSkippedLinesItemReason = "only_unmapped_columns";
 export interface ImportJobFileSkippedLinesItem {
@@ -5095,6 +5097,8 @@ export interface BulkEmploymentImportJob {
   /** * `draft` - **Deprecated**, the import job data has been uploaded and the job created, but not yet started * `uploaded` - **Deprecated**, replaced by the `draft` status * `in_progress` - Data is actively being imported * `finished` - The import job has finished processing * `failed` - The import job has failed completely, nothing has been imported */
   status: BulkEmploymentImportJobStatus;
   updated_at: string;
+  /** True when the job failed because a submit job stopped before it reported all of its rows, so those rows were marked as not confirmed as processed. False otherwise, for example when the uploader reported the rows as refused, or for a job that failed before Tiger recorded this. */
+  submission_stopped?: boolean | undefined;
   name: string;
   id: string;
   /** True while a merge, append or replace file uploaded from review waits for its columns to be matched, outside an upload session. A replace waits there only while the `bulk_uploader_reupload_modes` feature flag is on. `cancel-reupload` then takes the job back to review with its rows, status, column mapping and `last_reupload_summary` as they were (it is refused while the job is `in_progress`). */
@@ -5108,6 +5112,8 @@ export interface BulkEmploymentImportJob {
   /** How a re-uploaded CSV may be applied to this uploader's existing rows. The uploader lists them with `reupload_modes` in its config, and an empty list means none is offered. While the `bulk_uploader_reupload_modes` flag is off only `replace` is listed. */
   reupload_modes?: BulkEmploymentImportJobReuploadModesList | undefined;
   errors?: BulkEmploymentImportJobErrorsList | undefined;
+  /** File types this uploader accepts as an upload, as lowercase extensions without the dot (for example, csv, xlsx). Only an uploader that sets its own list refuses any other type, with a 422 that names these; an uploader without one publishes the default list and refuses nothing by type. */
+  accepted_file_types?: BulkEmploymentImportJobAcceptedFileTypesList | undefined;
   /** The files added to the job, in order. Empty for a job that has no files yet. Only on a single job's response, not in lists. */
   files?: BulkEmploymentImportJobFilesList | undefined;
   /** Metadata only Remote sets for the import job, for example whether it is a self-serve job */
@@ -5118,10 +5124,14 @@ export interface BulkEmploymentImportJob {
   reupload_unmatched_identifiers?:
     | BulkEmploymentImportJobReuploadUnmatchedIdentifiersList
     | undefined;
+  /** True while the job's validation has stopped with an error (`status` `failed` at `stage` `validation`), outside an upload session. `retry-validation` then validates every row again with the same file and column mapping, and clears the job's errors. */
+  can_retry_validation?: boolean | undefined;
   /** The most files this job takes. One for a job that takes a single file. Only on a single job's response, not in lists. */
   max_files?: number | undefined;
   /** The number of rows that failed to be processed */
   failed_count: number;
+  /** False when the user lacks the permission the uploader asks for on `reupload-csv`: the endpoint answers 403 (404 for an admin) to them, so a client should not offer a re-upload. It is the same permission check as the endpoint's. It does not cover the extra checks that read the job's metadata, such as a legal entity restriction. */
+  can_reupload?: boolean | undefined;
   finished_at: string | null;
   /** The total number of rows to import */
   total_count: number;
@@ -5216,6 +5226,8 @@ export interface ImportJobRowsResponseDataAggregates {
     | ImportJobRowsResponseDataAggregatesLockedFieldOverwrite
     | null
     | undefined;
+  /** Bulk Statement of Work error rows with a reserve-only marker, across the whole job. Pagination and row filters do not change this count; the estimate may be withheld. */
+  paid_reserve_exceeded?: number | undefined;
   /** Distinct team members across the complete import job, counted once even when they are split across several table records. `needs_changes` and `ready_to_submit` are mutually exclusive; `successfully_assigned` and `failed_to_assign` are subsets of `ready_to_submit`. The counts describe the job as of `job_stage`: the same rows count as needing changes before submission and as failed to assign afterwards. */
   team_member_counts?: ImportJobRowsResponseDataAggregatesTeamMemberCounts | undefined;
   [key: string]: unknown;
@@ -6011,7 +6023,7 @@ export interface ContractorInvoicePayment {
 }
 /** Entity responsible for paying the SWIFT fee. Only present when processing_fee is set. */
 export type ContractorInvoiceProcessingFeePayer = "company" | "contractor";
-/** Current record state. - `enqueued`: An outstanding payment is enqueued to complete the invoice payment. - `externally_paid`: The invoice was paid outside the platform and the employer reported that the contractor was paid. - `issued`: This invoice has been uploaded by the contractor. - `in_review`: This invoice has been uploaded by the contractor and is in the process of review by Remote. This is only expected for Contractor of Record invoices. - `paid_out`: This invoice has been paid out to contractor. This is the final expected stage of a contractor invoice. - `pay_out_failed`: There were issues paying out to the contractor. This is usually caused by a balance issue, an issue with the contractor's bank account, or another type error that comes from payment partner. - `pending_payment`: An outstanding payment has been created for this invoice and is awaiting the company payment before payout begins. - `processing`: The invoice is being processed for pay out. This status should only exist for a few seconds. - `rejected`: This invoice has been rejected by the the company or Remote support team, when requested by customers. It cannot be rejected if it's already paid. - `rejected_by_remote`: This invoice has been rejected by Remote during the Contractor of Record approval process. - `funds_returned`: A pay out was successfully attempted for the invoice, but the funds were rejected by the contractor's bank, either due to incorrect details or some other reason. - `manual_payout`: The invoice is not supported by our automated systems and must instead be manually paid by internal Remote teams. - `blocked`: The invoice is marked as blocked. It will not be paid out. */
+/** Current record state. - `enqueued`: An outstanding payment is enqueued to complete the invoice payment. - `externally_paid`: The invoice was paid outside the platform and the employer reported that the contractor was paid. - `issued`: This invoice has been uploaded by the contractor. - `in_review`: This invoice has been uploaded by the contractor and is in the process of review by Remote. This is only expected for Contractor of Record invoices. - `paid_out`: This invoice has been paid out to contractor. This is the final expected stage of a contractor invoice. - `pay_out_failed`: There were issues paying out to the contractor. This is usually caused by a balance issue, an issue with the contractor's bank account, or another type error that comes from payment partner. - `pending_payment`: An outstanding payment has been created for this invoice and is awaiting the company payment before payout begins. - `processing`: The invoice is being processed for pay out. This status should only exist for a few seconds. - `rejected`: This invoice has been rejected by the the company or Remote support team, when requested by customers. It cannot be rejected if it's already paid. - `rejected_by_remote`: This invoice has been rejected by Remote during the Contractor of Record approval process. - `funds_returned`: A pay out was successfully attempted for the invoice, but the funds were rejected by the contractor's bank, either due to incorrect details or some other reason. - `manual_payout`: The invoice is not supported by our automated systems and must instead be manually paid by internal Remote teams. - `blocked`: The invoice is marked as blocked. It will not be paid out. - `refund_processing`: The funds for this invoice are being refunded to the company, because its pay out failed or the funds were returned, it was rejected after the company paid, or an earlier refund failed or came back. The invoice will not be paid out. - `refunded`: The funds for this invoice were refunded to the company. The invoice will not be paid out. - `refund_failed`: The refund to the company failed. The funds are still with Remote and Remote's team will follow up. - `refund_returned`: The refund was returned to Remote by the company's bank. The funds are back with Remote and Remote's team will follow up. */
 export type ContractorInvoiceStatus =
   | "issued"
   | "draft"
@@ -6030,7 +6042,11 @@ export type ContractorInvoiceStatus =
   | "manual_payout"
   | "paid_out"
   | "pay_out_failed"
-  | "funds_returned";
+  | "funds_returned"
+  | "refund_processing"
+  | "refunded"
+  | "refund_failed"
+  | "refund_returned";
 /** Contractor Invoice */
 export interface ContractorInvoice {
   /** Overall amount that is calculated by summing all invoice items. */
@@ -6936,8 +6952,8 @@ export interface EmployeeFederalTaxesResponse {
 }
 export interface GetEmployeeIncentivesRequest {}
 export interface GetEmployeeLeavePoliciesRequest {}
-/** The type of leave a time off record or leave policy represents. Responses may return any of these values. The set is a superset of the values accepted when creating a time off record (see `TimeoffType`): employments on the newer leave-type model can hold leave types that are not bookable by name. */
-export type LeavePolicyDetailsLeavePolicyVariantIdCase1 =
+/** The ID of the leave policy variant */
+export type LeavePolicyDetailsLeavePolicyVariantId =
   | "time_off"
   | "sick_leave"
   | "public_holiday"
@@ -6985,11 +7001,8 @@ export type LeavePolicyDetailsLeavePolicyVariantIdCase1 =
   | "business_trip_eu"
   | "business_trip_non_eu"
   | "training"
-  | "sustainable_employability";
-/** The ID of the leave policy variant */
-export type LeavePolicyDetailsLeavePolicyVariantId =
-  | string
-  | LeavePolicyDetailsLeavePolicyVariantIdCase1;
+  | "sustainable_employability"
+  | (string & {});
 /** Leave Policy Details */
 export interface LeavePolicyDetails {
   custom: boolean;
@@ -7074,8 +7087,8 @@ export interface LeavePolicySummaryBooked {
 export type LeavePolicySummaryCurrentEntitlement =
   | UnlimitedDaysandHoursResponse
   | LimitedDaysandHoursResponse;
-/** The type of leave a time off record or leave policy represents. Responses may return any of these values. The set is a superset of the values accepted when creating a time off record (see `TimeoffType`): employments on the newer leave-type model can hold leave types that are not bookable by name. */
-export type EmployeeLeavePolicyLeavePolicyVariantIdCase1 =
+/** The ID of the leave policy variant */
+export type EmployeeLeavePolicyLeavePolicyVariantId =
   | "time_off"
   | "sick_leave"
   | "public_holiday"
@@ -7123,11 +7136,8 @@ export type EmployeeLeavePolicyLeavePolicyVariantIdCase1 =
   | "business_trip_eu"
   | "business_trip_non_eu"
   | "training"
-  | "sustainable_employability";
-/** The ID of the leave policy variant */
-export type EmployeeLeavePolicyLeavePolicyVariantId =
-  | string
-  | EmployeeLeavePolicyLeavePolicyVariantIdCase1;
+  | "sustainable_employability"
+  | (string & {});
 export type EmployeeLeavePolicyUnit = "days" | "hours" | "unlimited";
 /** Leave Policy abstraction representation for the employee */
 export interface EmployeeLeavePolicy {
@@ -9331,7 +9341,7 @@ export interface EmployeeDetails {
   net_pay: EmployeeDetailsBaseSalary;
   /** Any other payroll components not categorized as salary, benefits, expenses, or incentives. Amount in cents. */
   other: EmployeeDetailsBaseSalary;
-  /** The unique identifier of the employee's payslip for this payroll run. Null when the payroll run is still in `preparing` or `processing` status and payslips have not yet been generated. */
+  /** The unique identifier of the employee's payslip for this payroll run. Null when the payroll run is still in `preparing` or `processing` status and payslips have not yet been generated. For a test payroll (type `parallel`), the ID is returned, but `GET /v1/payslips` does not return the payslip and the payslip download endpoints answer 404, except when role data scopes apply and the user the token acts for has no access to the legal entity of the payroll run. */
   payslip_id: string | null;
   /** The total cost to the employer for this employee in this payroll run, including salary, benefits, employer contributions, expenses, and incentives. Amount in cents. */
   total_cost: EmployeeDetailsBaseSalary;
@@ -9346,7 +9356,7 @@ export type PayrollRunStatus =
   | "finalized"
   | "waiting_for_customer_approval"
   | "rejected";
-/** The type of payroll run. - `main`: The regular recurring payroll for the period. - `one_off`: An ad-hoc payroll run outside the regular cycle, typically for off-cycle payments. - `pro_forma`: A simulated payroll run used for cost estimation purposes. Not actually processed. - `tax_documents`: A payroll run for generating tax-related documents only. - `year_end_reports`: A year-end run holding employees' year-end tax documents (e.g. T4, RL-1). - `employer_year_end_reports`: A year-end run holding company-level reports for the employer to review and approve. Global Payroll only. - `expenses`: A payroll run dedicated to reimbursing approved expenses. - `parallel`: A supplementary payroll run that runs alongside the main payroll for the same period. */
+/** The type of payroll run. - `main`: The regular recurring payroll for the period. - `one_off`: An ad-hoc payroll run outside the regular cycle, typically for off-cycle payments. - `pro_forma`: A simulated payroll run used for cost estimation purposes. Not actually processed. - `tax_documents`: A payroll run for generating tax-related documents only. - `year_end_reports`: A year-end run holding employees' year-end tax documents (e.g. T4, RL-1). - `employer_year_end_reports`: A year-end run holding company-level reports for the employer to review and approve. Global Payroll only. - `expenses`: A payroll run dedicated to reimbursing approved expenses. - `parallel`: A test payroll that runs alongside the main payroll for the same period. Its payslips are not available through the `/v1/payslips` endpoints, except when role data scopes apply and the user the token acts for has no access to the legal entity of the payroll run. */
 export type PayrollRunType =
   | "main"
   | "one_off"
@@ -9385,7 +9395,7 @@ export interface PayrollRun {
   status: PayrollRunStatus;
   /** The total cost of this payroll run across all employees, including salaries, benefits, employer contributions, expenses, and incentives. Amount in cents. */
   total_payroll_cost: number;
-  /** The type of payroll run. - `main`: The regular recurring payroll for the period. - `one_off`: An ad-hoc payroll run outside the regular cycle, typically for off-cycle payments. - `pro_forma`: A simulated payroll run used for cost estimation purposes. Not actually processed. - `tax_documents`: A payroll run for generating tax-related documents only. - `year_end_reports`: A year-end run holding employees' year-end tax documents (e.g. T4, RL-1). - `employer_year_end_reports`: A year-end run holding company-level reports for the employer to review and approve. Global Payroll only. - `expenses`: A payroll run dedicated to reimbursing approved expenses. - `parallel`: A supplementary payroll run that runs alongside the main payroll for the same period. */
+  /** The type of payroll run. - `main`: The regular recurring payroll for the period. - `one_off`: An ad-hoc payroll run outside the regular cycle, typically for off-cycle payments. - `pro_forma`: A simulated payroll run used for cost estimation purposes. Not actually processed. - `tax_documents`: A payroll run for generating tax-related documents only. - `year_end_reports`: A year-end run holding employees' year-end tax documents (e.g. T4, RL-1). - `employer_year_end_reports`: A year-end run holding company-level reports for the employer to review and approve. Global Payroll only. - `expenses`: A payroll run dedicated to reimbursing approved expenses. - `parallel`: A test payroll that runs alongside the main payroll for the same period. Its payslips are not available through the `/v1/payslips` endpoints, except when role data scopes apply and the user the token acts for has no access to the legal entity of the payroll run. */
   type?: PayrollRunType | undefined;
 }
 /** Response containing a single payroll run with full details including cost totals and employee breakdowns. */
@@ -9439,7 +9449,7 @@ export type MinimalPayrollRunStatus =
   | "finalized"
   | "waiting_for_customer_approval"
   | "rejected";
-/** The type of payroll run. - `main`: Regular recurring payroll. - `one_off`: Ad-hoc off-cycle payment. - `pro_forma`: Simulated run for cost estimation. - `tax_documents`: Tax document generation only. - `year_end_reports`: Year-end run holding employees' year-end tax documents. - `employer_year_end_reports`: Year-end run holding company-level reports for the employer to review and approve. Global Payroll only. - `expenses`: Dedicated expense reimbursement run. - `parallel`: Supplementary run alongside the main payroll. */
+/** The type of payroll run. - `main`: Regular recurring payroll. - `one_off`: Ad-hoc off-cycle payment. - `pro_forma`: Simulated run for cost estimation. - `tax_documents`: Tax document generation only. - `year_end_reports`: Year-end run holding employees' year-end tax documents. - `employer_year_end_reports`: Year-end run holding company-level reports for the employer to review and approve. Global Payroll only. - `expenses`: Dedicated expense reimbursement run. - `parallel`: Test payroll alongside the main payroll. Its payslips are not available through the `/v1/payslips` endpoints, except when role data scopes apply and the user the token acts for has no access to the legal entity of the payroll run. */
 export type MinimalPayrollRunType =
   | "main"
   | "one_off"
@@ -9464,7 +9474,7 @@ export interface MinimalPayrollRun {
   status: MinimalPayrollRunStatus;
   /** The total cost of this payroll run across all employees. Amount in cents. */
   total_payroll_cost: number;
-  /** The type of payroll run. - `main`: Regular recurring payroll. - `one_off`: Ad-hoc off-cycle payment. - `pro_forma`: Simulated run for cost estimation. - `tax_documents`: Tax document generation only. - `year_end_reports`: Year-end run holding employees' year-end tax documents. - `employer_year_end_reports`: Year-end run holding company-level reports for the employer to review and approve. Global Payroll only. - `expenses`: Dedicated expense reimbursement run. - `parallel`: Supplementary run alongside the main payroll. */
+  /** The type of payroll run. - `main`: Regular recurring payroll. - `one_off`: Ad-hoc off-cycle payment. - `pro_forma`: Simulated run for cost estimation. - `tax_documents`: Tax document generation only. - `year_end_reports`: Year-end run holding employees' year-end tax documents. - `employer_year_end_reports`: Year-end run holding company-level reports for the employer to review and approve. Global Payroll only. - `expenses`: Dedicated expense reimbursement run. - `parallel`: Test payroll alongside the main payroll. Its payslips are not available through the `/v1/payslips` endpoints, except when role data scopes apply and the user the token acts for has no access to the legal entity of the payroll run. */
   type: MinimalPayrollRunType;
 }
 /** List of payroll runs matching the query filters. */
@@ -11944,8 +11954,8 @@ export type ResourceErrorResponseMessageCode =
   | "resource_not_found"
   | "resource_restricted"
   | "resource_invalid_state"
-  | "parameter_value_unknown"
   | "request_body_empty"
+  | "parameter_value_unknown"
   | "request_internal_server_error"
   | "parameter_one_of_required_missing"
   | "parameter_too_many"
@@ -14169,7 +14179,7 @@ export const getBenefitRenewalRequestSchema: API.OperationMethod<
 }));
 
 export type GetBillingDocumentError = BadRequest | NotFound | UnprocessableEntity | RemoteOpError;
-/** Show Billing Document. Requires a token issued via the authorization_code grant (company_manager role) -- not usable with a client_credentials (integration) token. Shows a billing document details. Please contact api-support@remote.com to request access to this endpoint. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
+/** Show Billing Document. Requires a token issued via the authorization_code grant (company_manager role) -- not usable with a client_credentials (integration) token. Shows a billing document details. A company manager whose role is limited to assigned billing legal entities only sees documents billed to those entities; any other document returns 404. Please contact api-support@remote.com to request access to this endpoint. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
 export const getBillingDocument: API.OperationMethod<
   GetBillingDocumentRequest,
   BillingDocumentResponse,
@@ -14191,7 +14201,7 @@ export type GetBillingDocumentBreakdownError =
   | NotFound
   | UnprocessableEntity
   | RemoteOpError;
-/** Get Billing Document Breakdown. Requires a token issued via the authorization_code grant (company_manager role) -- not usable with a client_credentials (integration) token. Get billing document breakdown ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
+/** Get Billing Document Breakdown. Requires a token issued via the authorization_code grant (company_manager role) -- not usable with a client_credentials (integration) token. Get billing document breakdown. A company manager whose role is limited to assigned billing legal entities only sees documents billed to those entities; any other document returns 404. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
 export const getBillingDocumentBreakdown: API.OperationMethod<
   GetBillingDocumentBreakdownRequest,
   BillingDocumentBreakdownResponse,
@@ -14209,7 +14219,7 @@ export const getBillingDocumentBreakdown: API.OperationMethod<
 }));
 
 export type GetBillingDocumentPdfError = NotFound | UnprocessableEntity | RemoteOpError;
-/** Download a billing document PDF Downloads a billing document PDF ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
+/** Download a billing document PDF Downloads a billing document PDF. A company manager whose role is limited to assigned billing legal entities only sees documents billed to those entities; any other document returns 404. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
 export const getBillingDocumentPdf: API.OperationMethod<
   GetBillingDocumentPdfRequest,
   GetBillingDocumentPdfResponse,
@@ -16519,7 +16529,7 @@ export type GetPayslipDownloadError =
   | NotFound
   | UnprocessableEntity
   | RemoteOpError;
-/** Download a payslip file Given a Payslip ID, downloads the payslip file as raw bytes. Payslips are usually PDFs; the `Content-Type` header gives the file's type. The user the token acts for must have one role that can view payroll, open files and open payslip files, even when your integration doesn't enforce role permissions; otherwise the request answers 403. A payslip of an employee outside the data scope of every role that holds those permissions answers 404. It is important to note that each country has a different payslip format and they are not authored by Remote. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
+/** Download a payslip file Given a Payslip ID, downloads the payslip file as raw bytes. Payslips are usually PDFs; the `Content-Type` header gives the file's type. The user the token acts for must have one role that can view payroll, open files and open payslip files, even when your integration doesn't enforce role permissions; otherwise the request answers 403. A payslip of an employee outside the data scope of every role that holds those permissions answers 404. A payslip of a test payroll (payroll run type `parallel`) answers 404. Exception: if the user the token acts for has no access to the legal entity of the payroll run, the payslip can be served. It is important to note that each country has a different payslip format and they are not authored by Remote. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
 export const getPayslipDownload: API.OperationMethod<
   GetPayslipDownloadRequest,
   GetPayslipDownloadResponse,
@@ -16537,7 +16547,7 @@ export const getPayslipDownload: API.OperationMethod<
 }));
 
 export type GetPayslipPdfError = BadRequest | NotFound | UnprocessableEntity | RemoteOpError;
-/** Download a payslip as a base64 data URI Given a Payslip ID, downloads a payslip. It is important to note that each country has a different payslip format and they are not authored by Remote. The response body is text, not the file's bytes: a data URI such as `data:application/pdf;base64,` followed by the base64-encoded file. Strip the prefix and decode the rest to get the file. To get the file's bytes directly, use `GET /v1/payslips/{payslip_id}/download`. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
+/** Download a payslip as a base64 data URI Given a Payslip ID, downloads a payslip. It is important to note that each country has a different payslip format and they are not authored by Remote. The response body is text, not the file's bytes: a data URI such as `data:application/pdf;base64,` followed by the base64-encoded file. Strip the prefix and decode the rest to get the file. To get the file's bytes directly, use `GET /v1/payslips/{payslip_id}/download`. A payslip of a test payroll (payroll run type `parallel`) answers 404. Exception: if your integration enforces role data scopes and the user the token acts for has no access to the legal entity of the payroll run, the payslip can be served. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
 export const getPayslipPdf: API.OperationMethod<
   GetPayslipPdfRequest,
   GetPayslipPdfResponse,
@@ -16555,7 +16565,7 @@ export const getPayslipPdf: API.OperationMethod<
 }));
 
 export type GetPayslipsError = BadRequest | NotFound | UnprocessableEntity | RemoteOpError;
-/** List payslips Lists all payslips belonging to a company. Can also filter for a single employment belonging to that company. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
+/** List payslips Lists all payslips belonging to a company. Can also filter for a single employment belonging to that company. Payslips of test payrolls (payroll run type `parallel`) are not returned. Exception: if your integration enforces role data scopes and the user the token acts for has no access to the legal entity of the payroll run, a payslip of a test payroll can be returned. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
 export const getPayslips: API.OperationMethod<
   GetPayslipsRequest,
   ListPayslipsResponse,
@@ -18163,7 +18173,7 @@ export type PutEmploymentContractDetailsError =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Update contract details Updates employment's contract details. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. Returns 403 while the employee's data is frozen, before job-title checks or any writes. API callers have no freeze bypass. A job title eligibility check verdict is required before contract details can be submitted. Run `POST /api/eor/v2/employments/{employment_id}/job-title-eligibility-check` first and send the `check_id` it returns as `additional_job_title_eligibility_check_slug`. A missing verdict, or one recorded against a different job title or role answer, is rejected -- the check is never evaluated as part of this request. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Update contract details Updates employment's contract details. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. Returns 403 while the employee's data is frozen, before job-title checks or any writes. API callers have no freeze bypass. EOR contract details support corrections in `created`, `job_title_review`, and `eligibility_check`. Review-state corrections require no reserve or invitation progress and no remaining pre-hire hold. Locked states return 422 regardless of `contract_details_json_schema_version`; a correction does not clear manual review. A job title eligibility check verdict is required before contract details can be submitted. Run `POST /api/eor/v2/employments/{employment_id}/job-title-eligibility-check` first and send the `check_id` it returns as `additional_job_title_eligibility_check_slug`. A missing verdict, or one recorded against a different job title or role answer, is rejected -- the check is never evaluated as part of this request. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const putEmploymentContractDetails: API.OperationMethod<
   PutEmploymentContractDetailsRequest,
   EmploymentDetailsOnlyResponse,
@@ -18928,6 +18938,7 @@ function __c14(j: number): any {
           json_schema_params: S.optional(__S(453, __c14, 5)),
           status: S.String,
           updated_at: S.String,
+          submission_stopped: S.optional(S.Boolean),
           name: S.String,
           id: S.String,
           can_cancel_reupload: S.optional(S.Boolean),
@@ -18937,12 +18948,15 @@ function __c14(j: number): any {
           inserted_by: S.Unknown,
           reupload_modes: S.optional(__S(11200, __c350, 0)),
           errors: S.optional(__S(0, __c0, 0)),
+          accepted_file_types: S.optional(__S(0, __c0, 0)),
           files: S.optional(__S(457, __c14, 9)),
           server_metadata: S.optional(S.Unknown),
           multi_file: S.optional(S.Boolean),
           reupload_unmatched_identifiers: S.optional(__S(0, __c0, 0)),
+          can_retry_validation: S.optional(S.Boolean),
           max_files: S.optional(S.Number),
           failed_count: S.Number,
+          can_reupload: S.optional(S.Boolean),
           finished_at: S.NullOr(S.String),
           total_count: S.Number,
           metadata: S.Unknown,
@@ -19014,6 +19028,7 @@ function __c15(j: number): any {
             employing_legal_entities: S.optional(__S(482, __c15, 2)),
             employing_legal_entity_counts: S.optional(__S(483, __c15, 3)),
             locked_field_overwrite: S.optional(S.NullOr(__S(484, __c15, 4))),
+            paid_reserve_exceeded: S.optional(S.Number),
             team_member_counts: S.optional(__S(485, __c15, 5)),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -21301,7 +21316,7 @@ function __c103(j: number): any {
       return S.suspend(() =>
         S.Struct({
           custom: S.Boolean,
-          leave_policy_variant_id: S.Unknown,
+          leave_policy_variant_id: S.String,
           name: S.String,
           uses_accrual_as_balance: S.optional(S.Boolean),
         }),
@@ -21343,7 +21358,7 @@ function __c105(j: number): any {
       return S.suspend(() =>
         S.Struct({
           description: S.NullOr(S.String),
-          leave_policy_variant_id: S.Unknown,
+          leave_policy_variant_id: S.String,
           leave_type: S.String,
           name: S.String,
           unit: S.String,
@@ -22767,7 +22782,7 @@ function __c145(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(11200, __c350, 0).pipe(T.Query())),
+          status: S.optional(__S(11200, __c350, 0).pipe(T.Query(), T.CommaDelimited())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/expenses", code: 200 })),

@@ -128,72 +128,6 @@ export interface CancelProjectsLocationsOperationsRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export type StringMap = { [key: string]: string | undefined };
-export type CloudSqlInstanceEditionEnum =
-  | "EDITION_UNSPECIFIED"
-  | "EDITION_ENTERPRISE"
-  | "EDITION_ENTERPRISE_PLUS"
-  | "EDITION_DEVELOPER";
-/** Settings for CloudSQL instance configuration. */
-export interface CloudSqlInstance {
-  /** Output only. [Output only] The Cloud SQL instance edition. */
-  edition?: CloudSqlInstanceEditionEnum | (string & {}) | undefined;
-  /** Required. Name of the CloudSQL instance, in the format: ``` projects/{project}/locations/{location}/instances/{instance} ``` */
-  instance?: string | undefined;
-}
-export type AlloyDbInstanceEditionEnum =
-  | "EDITION_UNSPECIFIED"
-  | "EDITION_ENTERPRISE"
-  | "EDITION_ENTERPRISE_PLUS"
-  | "EDITION_DEVELOPER";
-/** Settings for AlloyDB instance configuration. */
-export interface AlloyDbInstance {
-  /** Output only. [Output only] The AlloyDB instance edition. */
-  edition?: AlloyDbInstanceEditionEnum | (string & {}) | undefined;
-  /** Required. Name of the AlloyDB instance, in the format: ``` projects/{project}/locations/{location}/clusters/{cluster}/instances/{instance} ``` */
-  instance?: string | undefined;
-}
-export type PostgreSqlSchemaValidationEnum =
-  | "SQL_SCHEMA_VALIDATION_UNSPECIFIED"
-  | "NONE"
-  | "STRICT"
-  | "COMPATIBLE";
-export type PostgreSqlSchemaMigrationEnum =
-  | "SQL_SCHEMA_MIGRATION_UNSPECIFIED"
-  | "MIGRATE_COMPATIBLE";
-/** Settings for PostgreSQL data source. */
-export interface PostgreSql {
-  /** Optional. User-configured PostgreSQL schema. Defaults to "public" if not specified. */
-  schema?: string | undefined;
-  /** Cloud SQL configurations. */
-  cloudSql?: CloudSqlInstance | undefined;
-  /** No Postgres data source is linked. If set, don't allow `database` and `schema_validation` to be configured. */
-  unlinked?: boolean | undefined;
-  /** AlloyDB configurations. */
-  alloydb?: AlloyDbInstance | undefined;
-  /** Optional. Configure how much PostgreSQL schema validation to perform against the live database before deploying the FDC schema. */
-  schemaValidation?: PostgreSqlSchemaValidationEnum | (string & {}) | undefined;
-  /** Output only. Ephemeral is true if this SQL Connect service is served from temporary in-memory emulation of Postgres. While Cloud SQL is being provisioned, the SQL Connect service provides the ephemeral service to help developers get started. Once the Cloud SQL is provisioned, SQL Connect service will transfer its data on a best-effort basis to the Cloud SQL instance. WARNING: Ephemeral data sources will expire after 24 hour. The data will be lost if they aren't transferred to the Cloud SQL instance. WARNING: When `ephemeral=true`, mutations to the database are not guaranteed to be durably persisted, even if an OK status code is returned. All or parts of the data may be lost or reverted to earlier versions. */
-  ephemeral?: boolean | undefined;
-  /** Required. Name of the PostgreSQL database. */
-  database?: string | undefined;
-  /** Optional. Configure how to perform automatic PostgreSQL schema migration before deploying the FDC schema. This is an additive-only operation. */
-  schemaMigration?: PostgreSqlSchemaMigrationEnum | (string & {}) | undefined;
-}
-/** Settings for HTTP GraphQL server webhook. */
-export interface HttpGraphql {
-  /** Optional. Timeout duration for the HTTP request. */
-  timeout?: string | undefined;
-  /** Required. The endpoint of the HTTP GraphQL server. */
-  uri?: string | undefined;
-}
-/** A data source that backs Firebase SQL Connect services. */
-export interface Datasource {
-  /** PostgreSQL configurations. */
-  postgresql?: PostgreSql | undefined;
-  /** HTTP GraphQL server webhook configurations. */
-  httpGraphql?: HttpGraphql | undefined;
-}
-export type DatasourceList = Array<Datasource>;
 /** Individual files. */
 export interface File {
   /** Required. The file's textual content. */
@@ -207,32 +141,6 @@ export interface Source {
   /** Required. The files that comprise the source set. */
   files?: FileList | undefined;
 }
-/** The application schema of a Firebase SQL Connect service. */
-export interface Firebasedataconnect_Schema {
-  /** Output only. [Output only] Update time stamp. */
-  updateTime?: string | undefined;
-  /** Output only. A field that if true, indicates that the system is working to compile and deploy the schema. */
-  reconciling?: boolean | undefined;
-  /** Optional. Stores small amounts of arbitrary data. */
-  annotations?: StringMap | undefined;
-  /** Output only. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. [AIP-154](https://google.aip.dev/154) */
-  etag?: string | undefined;
-  /** Optional. Labels as key value pairs. */
-  labels?: StringMap | undefined;
-  /** Output only. [Output only] Create time stamp. */
-  createTime?: string | undefined;
-  /** Required. The data sources linked in the schema. */
-  datasources?: DatasourceList | undefined;
-  /** Optional. Mutable human-readable name. 63 character limit. */
-  displayName?: string | undefined;
-  /** Output only. System-assigned, unique identifier. */
-  uid?: string | undefined;
-  /** Required. The source files that comprise the application schema. */
-  source?: Source | undefined;
-  /** Identifier. The relative resource name of the schema, in the format: ``` projects/{project}/locations/{location}/services/{service}/schemas/{schema} ``` Right now, the only supported schema is "main". */
-  name?: string | undefined;
-}
-export type Firebasedataconnect_SchemaList = Array<Firebasedataconnect_Schema>;
 /** Client caching settings of a connector. */
 export interface ClientCache {
   /** Optional. A field that, if true, enables stricter validation on the connector source code to make sure the operation response shapes are suitable for client-side caching. This can include additional errors and warnings. For example, using the same alias for different fields is disallowed, as it may cause conflicts or confusion with normalized caching. (This field is off by default for compatibility, but enabling it is highly recommended to catch common caching pitfalls.) */
@@ -242,60 +150,152 @@ export interface ClientCache {
 }
 /** Connector consists of a set of operations, i.e. queries and mutations. */
 export interface Connector {
-  /** Output only. A field that if true, indicates that the system is working to compile and deploy the connector. */
-  reconciling?: boolean | undefined;
-  /** Output only. System-assigned, unique identifier. */
-  uid?: string | undefined;
+  /** Optional. Labels as key value pairs. */
+  labels?: StringMap | undefined;
   /** Identifier. The relative resource name of the connector, in the format: ``` projects/{project}/locations/{location}/services/{service}/connectors/{connector} ``` */
   name?: string | undefined;
-  /** Output only. [Output only] Update time stamp. */
-  updateTime?: string | undefined;
-  /** Optional. Labels as key value pairs. */
-  labels?: StringMap | undefined;
-  /** Optional. Stores small amounts of arbitrary data. */
-  annotations?: StringMap | undefined;
-  /** Output only. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. [AIP-154](https://google.aip.dev/154) */
-  etag?: string | undefined;
-  /** Required. The source files that comprise the connector. */
-  source?: Source | undefined;
-  /** Output only. [Output only] Create time stamp. */
-  createTime?: string | undefined;
-  /** Optional. The client cache settings of the connector. */
-  clientCache?: ClientCache | undefined;
-  /** Optional. Mutable human-readable name. 63 character limit. */
-  displayName?: string | undefined;
-}
-export type ConnectorList = Array<Connector>;
-/** A Firebase SQL Connect service. */
-export interface Service {
-  /** Output only. [Output only] Update time stamp. */
-  updateTime?: string | undefined;
   /** Output only. System-assigned, unique identifier. */
   uid?: string | undefined;
+  /** Output only. [Output only] Create time stamp. */
+  createTime?: string | undefined;
+  /** Output only. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. [AIP-154](https://google.aip.dev/154) */
+  etag?: string | undefined;
+  /** Output only. A field that if true, indicates that the system is working to compile and deploy the connector. */
+  reconciling?: boolean | undefined;
+  /** Optional. Stores small amounts of arbitrary data. */
+  annotations?: StringMap | undefined;
+  /** Required. The source files that comprise the connector. */
+  source?: Source | undefined;
+  /** Output only. [Output only] Update time stamp. */
+  updateTime?: string | undefined;
+  /** Optional. Mutable human-readable name. 63 character limit. */
+  displayName?: string | undefined;
+  /** Optional. The client cache settings of the connector. */
+  clientCache?: ClientCache | undefined;
+}
+export type ConnectorList = Array<Connector>;
+/** Settings for HTTP GraphQL server webhook. */
+export interface HttpGraphql {
+  /** Optional. Timeout duration for the HTTP request. */
+  timeout?: string | undefined;
+  /** Required. The endpoint of the HTTP GraphQL server. */
+  uri?: string | undefined;
+}
+export type CloudSqlInstanceEditionEnum =
+  | "EDITION_UNSPECIFIED"
+  | "EDITION_ENTERPRISE"
+  | "EDITION_ENTERPRISE_PLUS"
+  | "EDITION_DEVELOPER";
+/** Settings for CloudSQL instance configuration. */
+export interface CloudSqlInstance {
+  /** Output only. [Output only] The Cloud SQL instance edition. */
+  edition?: CloudSqlInstanceEditionEnum | (string & {}) | undefined;
+  /** Required. Name of the CloudSQL instance, in the format: ``` projects/{project}/locations/{location}/instances/{instance} ``` */
+  instance?: string | undefined;
+}
+export type PostgreSqlSchemaValidationEnum =
+  | "SQL_SCHEMA_VALIDATION_UNSPECIFIED"
+  | "NONE"
+  | "STRICT"
+  | "COMPATIBLE";
+export type PostgreSqlSchemaMigrationEnum =
+  | "SQL_SCHEMA_MIGRATION_UNSPECIFIED"
+  | "MIGRATE_COMPATIBLE";
+export type AlloyDbInstanceEditionEnum =
+  | "EDITION_UNSPECIFIED"
+  | "EDITION_ENTERPRISE"
+  | "EDITION_ENTERPRISE_PLUS"
+  | "EDITION_DEVELOPER";
+/** Settings for AlloyDB instance configuration. */
+export interface AlloyDbInstance {
+  /** Output only. [Output only] The AlloyDB instance edition. */
+  edition?: AlloyDbInstanceEditionEnum | (string & {}) | undefined;
+  /** Required. Name of the AlloyDB instance, in the format: ``` projects/{project}/locations/{location}/clusters/{cluster}/instances/{instance} ``` */
+  instance?: string | undefined;
+}
+/** Settings for PostgreSQL data source. */
+export interface PostgreSql {
+  /** Required. Name of the PostgreSQL database. */
+  database?: string | undefined;
+  /** Output only. Ephemeral is true if this SQL Connect service is served from temporary in-memory emulation of Postgres. While Cloud SQL is being provisioned, the SQL Connect service provides the ephemeral service to help developers get started. Once the Cloud SQL is provisioned, SQL Connect service will transfer its data on a best-effort basis to the Cloud SQL instance. WARNING: Ephemeral data sources will expire after 24 hour. The data will be lost if they aren't transferred to the Cloud SQL instance. WARNING: When `ephemeral=true`, mutations to the database are not guaranteed to be durably persisted, even if an OK status code is returned. All or parts of the data may be lost or reverted to earlier versions. */
+  ephemeral?: boolean | undefined;
+  /** Optional. User-configured PostgreSQL schema. Defaults to "public" if not specified. */
+  schema?: string | undefined;
+  /** Cloud SQL configurations. */
+  cloudSql?: CloudSqlInstance | undefined;
+  /** No Postgres data source is linked. If set, don't allow `database` and `schema_validation` to be configured. */
+  unlinked?: boolean | undefined;
+  /** Optional. Configure how much PostgreSQL schema validation to perform against the live database before deploying the FDC schema. */
+  schemaValidation?: PostgreSqlSchemaValidationEnum | (string & {}) | undefined;
+  /** Optional. Configure how to perform automatic PostgreSQL schema migration before deploying the FDC schema. This is an additive-only operation. */
+  schemaMigration?: PostgreSqlSchemaMigrationEnum | (string & {}) | undefined;
+  /** AlloyDB configurations. */
+  alloydb?: AlloyDbInstance | undefined;
+}
+/** A data source that backs Firebase SQL Connect services. */
+export interface Datasource {
+  /** HTTP GraphQL server webhook configurations. */
+  httpGraphql?: HttpGraphql | undefined;
+  /** PostgreSQL configurations. */
+  postgresql?: PostgreSql | undefined;
+}
+export type DatasourceList = Array<Datasource>;
+/** The application schema of a Firebase SQL Connect service. */
+export interface Firebasedataconnect_Schema {
   /** Optional. Labels as key value pairs. */
   labels?: StringMap | undefined;
-  /** Output only. A field that if true, indicates that the system is working update the service. */
+  /** Output only. System-assigned, unique identifier. */
+  uid?: string | undefined;
+  /** Identifier. The relative resource name of the schema, in the format: ``` projects/{project}/locations/{location}/services/{service}/schemas/{schema} ``` Right now, the only supported schema is "main". */
+  name?: string | undefined;
+  /** Output only. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. [AIP-154](https://google.aip.dev/154) */
+  etag?: string | undefined;
+  /** Optional. Mutable human-readable name. 63 character limit. */
+  displayName?: string | undefined;
+  /** Output only. [Output only] Create time stamp. */
+  createTime?: string | undefined;
+  /** Required. The data sources linked in the schema. */
+  datasources?: DatasourceList | undefined;
+  /** Required. The source files that comprise the application schema. */
+  source?: Source | undefined;
+  /** Optional. Stores small amounts of arbitrary data. */
+  annotations?: StringMap | undefined;
+  /** Output only. A field that if true, indicates that the system is working to compile and deploy the schema. */
   reconciling?: boolean | undefined;
-  /** Optional. The list of schemas in this service. Schemas returned in this collection are a summary view. Authoritative lifecycle metadata and entity tags are omitted from embedded representations. Call `GetSchema` to retrieve the complete resource. */
-  schemas?: Firebasedataconnect_SchemaList | undefined;
+  /** Output only. [Output only] Update time stamp. */
+  updateTime?: string | undefined;
+}
+export type Firebasedataconnect_SchemaList = Array<Firebasedataconnect_Schema>;
+/** A Firebase SQL Connect service. */
+export interface Service {
   /** Optional. Stores small amounts of arbitrary data. */
   annotations?: StringMap | undefined;
   /** Output only. The list of connectors in this service. Connectors returned in this collection are a summary view. Authoritative lifecycle metadata and entity tags are omitted from embedded representations. Call `GetConnector` to retrieve the complete resource. */
   connectors?: ConnectorList | undefined;
-  /** Optional. Input only. The GraphQL source files like `dataconnect.yaml` and `*.gql`. */
-  graphqlSource?: Source | undefined;
-  /** Optional. Input only. Deprecated: Use `sql_source` or `graphql_source` instead. The source files for service, schemas, and connectors. */
-  source?: Source | undefined;
-  /** Optional. Mutable human-readable name. 63 character limit. */
-  displayName?: string | undefined;
+  /** Output only. [Output only] Update time stamp. */
+  updateTime?: string | undefined;
   /** Optional. Input only. The SQL source files like `*.sql` for deploying a PostgREST service. */
   sqlSource?: Source | undefined;
+  /** Optional. Input only. The GraphQL source files like `dataconnect.yaml` and `*.gql`. */
+  graphqlSource?: Source | undefined;
   /** Output only. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. [AIP-154](https://google.aip.dev/154) */
   etag?: string | undefined;
-  /** Output only. [Output only] Create time stamp. */
-  createTime?: string | undefined;
+  /** Output only. System-assigned, unique identifier. */
+  uid?: string | undefined;
   /** Identifier. The relative resource name of the Firebase SQL Connect service, in the format: ``` projects/{project}/locations/{location}/services/{service} ``` Note that the service ID is specific to Firebase SQL Connect and does not correspond to any of the instance IDs of the underlying data source connections. */
   name?: string | undefined;
+  /** Output only. A field that if true, indicates that the system is working update the service. */
+  reconciling?: boolean | undefined;
+  /** Optional. Labels as key value pairs. */
+  labels?: StringMap | undefined;
+  /** Output only. [Output only] Create time stamp. */
+  createTime?: string | undefined;
+  /** Optional. Input only. Deprecated: Use `sql_source` or `graphql_source` instead. The source files for service, schemas, and connectors. */
+  source?: Source | undefined;
+  /** Optional. The list of schemas in this service. Schemas returned in this collection are a summary view. Authoritative lifecycle metadata and entity tags are omitted from embedded representations. Call `GetSchema` to retrieve the complete resource. */
+  schemas?: Firebasedataconnect_SchemaList | undefined;
+  /** Optional. Mutable human-readable name. 63 character limit. */
+  displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsServicesRequest extends Service {
   /** Selector specifying which fields to include in a partial response. */
@@ -313,12 +313,12 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
@@ -326,36 +326,36 @@ export interface Operation {
   error?: Status | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
 }
 export interface CreateProjectsLocationsServicesConnectorsRequest extends Connector {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. If set, validate the request and preview the Connector, but do not actually create it. */
   validateOnly?: boolean | undefined;
-  /** Required. Value for parent. */
-  parent: string;
   /** Required. The ID to use for the connector, which will become the final component of the connector's resource name. */
   connectorId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. Value for parent. */
+  parent: string;
 }
 export interface CreateProjectsLocationsServicesSchemasRequest extends Firebasedataconnect_Schema {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Value for parent. */
-  parent: string;
-  /** Optional. If set, validate the request and preview the Schema, but do not actually update it. */
-  validateOnly?: boolean | undefined;
   /** Required. The ID to use for the schema, which will become the final component of the schema's resource name. Currently, only `main` is supported and any other schema ID will result in an error. */
   schemaId?: string | undefined;
+  /** Optional. If set, validate the request and preview the Schema, but do not actually update it. */
+  validateOnly?: boolean | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. Value for parent. */
+  parent: string;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -366,50 +366,50 @@ export interface DeleteProjectsLocationsOperationsRequest {
 export interface DeleteProjectsLocationsServicesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. If set to true, any child resources (i.e. Schema, SchemaRevisions, Connectors, and ConnectorRevisions) will also be deleted. Otherwise, the request will only work if the Service has no child resources. */
-  force?: boolean | undefined;
-  /** Required. The name of the service to delete, in the format: ``` projects/{project}/locations/{location}/services/{service} ``` */
-  name: string;
-  /** Optional. The etag of the Service. If this is provided, it must match the server's etag. */
-  etag?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. If set, validate the request and preview the Service, but do not actually delete it. */
   validateOnly?: boolean | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Optional. If true and the Service is not found, the request will succeed but no action will be taken on the server. */
   allowMissing?: boolean | undefined;
+  /** Optional. The etag of the Service. If this is provided, it must match the server's etag. */
+  etag?: string | undefined;
+  /** Required. The name of the service to delete, in the format: ``` projects/{project}/locations/{location}/services/{service} ``` */
+  name: string;
+  /** Optional. If set to true, any child resources (i.e. Schema, SchemaRevisions, Connectors, and ConnectorRevisions) will also be deleted. Otherwise, the request will only work if the Service has no child resources. */
+  force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsServicesConnectorsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. If set to true, any child resources (i.e. ConnectorRevisions) will also be deleted. Otherwise, the request will only work if the Connector has no child resources. */
+  force?: boolean | undefined;
   /** Optional. If true and the Connector is not found, the request will succeed but no action will be taken on the server. */
   allowMissing?: boolean | undefined;
   /** Optional. If set, validate the request and preview the Connector, but do not actually delete it. */
   validateOnly?: boolean | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The name of the connector to delete, in the format: ``` projects/{project}/locations/{location}/services/{service}/connectors/{connector} ``` */
   name: string;
   /** Optional. The etag of the Connector. If this is provided, it must match the server's etag. */
   etag?: string | undefined;
-  /** Optional. If set to true, any child resources (i.e. ConnectorRevisions) will also be deleted. Otherwise, the request will only work if the Connector has no child resources. */
-  force?: boolean | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsServicesSchemasRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. If true and the Schema is not found, the request will succeed but no action will be taken on the server. */
-  allowMissing?: boolean | undefined;
-  /** Required. The name of the schema to delete, in the format: ``` projects/{project}/locations/{location}/services/{service}/schemas/{schema} ``` */
-  name: string;
   /** Optional. The etag of the Schema. If this is provided, it must match the server's etag. */
   etag?: string | undefined;
+  /** Optional. If true and the Schema is not found, the request will succeed but no action will be taken on the server. */
+  allowMissing?: boolean | undefined;
   /** Optional. If set to true, any child resources (i.e. SchemaRevisions) will also be deleted. */
   force?: boolean | undefined;
   /** Optional. If set, validate the request and preview the Schema, but do not actually delete it. */
   validateOnly?: boolean | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The name of the schema to delete, in the format: ``` projects/{project}/locations/{location}/services/{service}/schemas/{schema} ``` */
+  name: string;
 }
 /** Impersonation configures the Firebase Auth context to impersonate. */
 export interface Impersonation {
@@ -427,14 +427,14 @@ export interface GraphqlRequestExtensions {
 }
 /** The GraphQL request to Firebase SQL Connect. It strives to match the GraphQL over HTTP spec. https://github.com/graphql/graphql-over-http/blob/main/spec/GraphQLOverHTTP.md#post */
 export interface GraphqlRequest {
-  /** Required. The GraphQL query document source. */
-  query?: string | undefined;
-  /** Optional. The name of the GraphQL operation name. Required only if `query` contains multiple operations. See https://graphql.org/learn/queries/#operation-name. */
-  operationName?: string | undefined;
-  /** Optional. Values for GraphQL variables provided in this request. */
-  variables?: DocumentMap | undefined;
   /** Optional. Additional GraphQL request information. */
   extensions?: GraphqlRequestExtensions | undefined;
+  /** Optional. Values for GraphQL variables provided in this request. */
+  variables?: DocumentMap | undefined;
+  /** Optional. The name of the GraphQL operation name. Required only if `query` contains multiple operations. See https://graphql.org/learn/queries/#operation-name. */
+  operationName?: string | undefined;
+  /** Required. The GraphQL query document source. */
+  query?: string | undefined;
 }
 export interface ExecuteGraphqlProjectsLocationsServicesRequest extends GraphqlRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -442,18 +442,18 @@ export interface ExecuteGraphqlProjectsLocationsServicesRequest extends GraphqlR
   /** Required. The relative resource name of Firebase SQL Connect service, in the format: ``` projects/{project}/locations/{location}/services/{service} ``` */
   name: string;
 }
-export type DocumentList = Array<unknown>;
 export type StringList = Array<string>;
+export type DocumentList = Array<unknown>;
 /** SQL Connect specific properties for a path under response.data. */
 export interface DataConnectProperties {
-  /** A single Entity ID. Set if the path points to a single entity. */
-  entityId?: string | undefined;
+  /** A list of Entity IDs. Set if the path points to an array of entities. An ID is present for each element of the array at the corresponding index. */
+  entityIds?: StringList | undefined;
   /** The server-suggested duration before data under path is considered stale. */
   maxAge?: string | undefined;
   /** The path under response.data where the rest of the fields apply. Each element may be a string (field name) or number (array index). The root of response.data is denoted by the empty list `[]`. */
   path?: DocumentList | undefined;
-  /** A list of Entity IDs. Set if the path points to an array of entities. An ID is present for each element of the array at the corresponding index. */
-  entityIds?: StringList | undefined;
+  /** A single Entity ID. Set if the path points to a single entity. */
+  entityId?: string | undefined;
 }
 export type DataConnectPropertiesList = Array<DataConnectProperties>;
 /** GraphqlResponseExtensions contains additional information of `GraphqlResponse` or `ExecuteQueryResponse`. */
@@ -471,12 +471,6 @@ export interface Workaround {
   replace?: string | undefined;
 }
 export type WorkaroundList = Array<Workaround>;
-export type GraphqlErrorExtensionsWarningLevelEnum =
-  | "WARNING_LEVEL_UNKNOWN"
-  | "LOG_ONLY"
-  | "INTERACTIVE_ACK"
-  | "REQUIRE_ACK"
-  | "REQUIRE_FORCE";
 export type GraphqlErrorExtensionsCodeEnum =
   | "OK"
   | "CANCELLED"
@@ -495,18 +489,24 @@ export type GraphqlErrorExtensionsCodeEnum =
   | "INTERNAL"
   | "UNAVAILABLE"
   | "DATA_LOSS";
+export type GraphqlErrorExtensionsWarningLevelEnum =
+  | "WARNING_LEVEL_UNKNOWN"
+  | "LOG_ONLY"
+  | "INTERACTIVE_ACK"
+  | "REQUIRE_ACK"
+  | "REQUIRE_FORCE";
 /** GraphqlErrorExtensions contains additional information of `GraphqlError`. */
 export interface GraphqlErrorExtensions {
   /** Workarounds provide suggestions to address the compile errors or warnings. */
   workarounds?: WorkaroundList | undefined;
-  /** The source file name where the error occurred. Included only for `UpdateSchema` and `UpdateConnector`, it corresponds to `File.path` of the provided `Source`. */
-  file?: string | undefined;
-  /** Warning level describes the severity and required action to suppress this warning when Firebase CLI run into it. */
-  warningLevel?: GraphqlErrorExtensionsWarningLevelEnum | undefined;
-  /** Maps to canonical gRPC codes. If not specified, it represents `Code.INTERNAL`. */
-  code?: GraphqlErrorExtensionsCodeEnum | undefined;
   /** More detailed error message to assist debugging. It contains application business logic that are inappropriate to leak publicly. In the emulator, SQL Connect API always includes it to assist local development and debugging. In the backend, ConnectorService always hides it. GraphqlService without impersonation always include it. GraphqlService with impersonation includes it only if explicitly opted-in with `include_debug_details` in `GraphqlRequestExtensions`. */
   debugDetails?: string | undefined;
+  /** The source file name where the error occurred. Included only for `UpdateSchema` and `UpdateConnector`, it corresponds to `File.path` of the provided `Source`. */
+  file?: string | undefined;
+  /** Maps to canonical gRPC codes. If not specified, it represents `Code.INTERNAL`. */
+  code?: GraphqlErrorExtensionsCodeEnum | undefined;
+  /** Warning level describes the severity and required action to suppress this warning when Firebase CLI run into it. */
+  warningLevel?: GraphqlErrorExtensionsWarningLevelEnum | undefined;
 }
 /** SourceLocation references a location in a GraphQL source. */
 export interface SourceLocation {
@@ -518,24 +518,24 @@ export interface SourceLocation {
 export type SourceLocationList = Array<SourceLocation>;
 /** GraphqlError conforms to the GraphQL error spec. https://spec.graphql.org/draft/#sec-Errors Firebase SQL Connect API surfaces `GraphqlError` in various APIs: - Upon compile error, `UpdateSchema` and `UpdateConnector` return Code.Invalid_Argument with a list of `GraphqlError` in error details. - Upon query compile error, `ExecuteGraphql`, `ExecuteGraphqlRead` and `IntrospectGraphql` return Code.OK with a list of `GraphqlError` in response body. - Upon query execution error, `ExecuteGraphql`, `ExecuteGraphqlRead`, `ExecuteMutation`, `ExecuteQuery`, `IntrospectGraphql`, `ImpersonateQuery` and `ImpersonateMutation` all return Code.OK with a list of `GraphqlError` in response body. */
 export interface GraphqlError {
-  /** The result field which could not be populated due to error. Clients can use path to identify whether a null result is intentional or caused by a runtime error. It should be a list of string or index from the root of GraphQL query document. */
-  path?: DocumentList | undefined;
-  /** Additional error information. */
-  extensions?: GraphqlErrorExtensions | undefined;
   /** The detailed error message. The message should help developer understand the underlying problem without leaking internal data. */
   message?: string | undefined;
+  /** Additional error information. */
+  extensions?: GraphqlErrorExtensions | undefined;
   /** The source locations where the error occurred. Locations should help developers and toolings identify the source of error quickly. Included in admin endpoints (`ExecuteGraphql`, `ExecuteGraphqlRead`, `IntrospectGraphql`, `ImpersonateQuery`, `ImpersonateMutation`, `UpdateSchema` and `UpdateConnector`) to reference the provided GraphQL GQL document. Omitted in `ExecuteMutation` and `ExecuteQuery` since the caller shouldn't have access access the underlying GQL source. */
   locations?: SourceLocationList | undefined;
+  /** The result field which could not be populated due to error. Clients can use path to identify whether a null result is intentional or caused by a runtime error. It should be a list of string or index from the root of GraphQL query document. */
+  path?: DocumentList | undefined;
 }
 export type GraphqlErrorList = Array<GraphqlError>;
 /** The GraphQL response from Firebase SQL Connect. It strives to match the GraphQL over HTTP spec. Note: Firebase SQL Connect always responds with `Content-Type: application/json`. https://github.com/graphql/graphql-over-http/blob/main/spec/GraphQLOverHTTP.md#body */
 export interface GraphqlResponse {
+  /** The result of the execution of the requested operation. If an error was raised before execution begins, the data entry should not be present in the result. (a request error: https://spec.graphql.org/draft/#sec-Errors.Request-Errors) If an error was raised during the execution that prevented a valid response, the data entry in the response should be null. (a field error: https://spec.graphql.org/draft/#sec-Errors.Error-Result-Format) */
+  data?: DocumentMap | undefined;
   /** Additional response information. It conforms to https://spec.graphql.org/draft/#sec-Extensions . */
   extensions?: GraphqlResponseExtensions | undefined;
   /** Errors of this response. If the data entry in the response is not present, the errors entry must be present. It conforms to https://spec.graphql.org/draft/#sec-Errors . */
   errors?: GraphqlErrorList | undefined;
-  /** The result of the execution of the requested operation. If an error was raised before execution begins, the data entry should not be present in the result. (a request error: https://spec.graphql.org/draft/#sec-Errors.Request-Errors) If an error was raised during the execution that prevented a valid response, the data entry in the response should be null. (a field error: https://spec.graphql.org/draft/#sec-Errors.Error-Result-Format) */
-  data?: DocumentMap | undefined;
 }
 export interface ExecuteGraphqlReadProjectsLocationsServicesRequest extends GraphqlRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -545,10 +545,10 @@ export interface ExecuteGraphqlReadProjectsLocationsServicesRequest extends Grap
 }
 /** The ExecuteMutation request to Firebase SQL Connect. */
 export interface ExecuteMutationRequest {
-  /** Required. The name of the GraphQL operation name. Required because all Connector operations must be named. See https://graphql.org/learn/queries/#operation-name. */
-  operationName?: string | undefined;
   /** Optional. Values for GraphQL variables provided in this request. */
   variables?: DocumentMap | undefined;
+  /** Required. The name of the GraphQL operation name. Required because all Connector operations must be named. See https://graphql.org/learn/queries/#operation-name. */
+  operationName?: string | undefined;
 }
 export interface ExecuteMutationProjectsLocationsServicesConnectorsRequest extends ExecuteMutationRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -558,19 +558,19 @@ export interface ExecuteMutationProjectsLocationsServicesConnectorsRequest exten
 }
 /** The ExecuteMutation response from Firebase SQL Connect. */
 export interface ExecuteMutationResponse {
-  /** The result of executing the requested operation. */
-  data?: DocumentMap | undefined;
-  /** Errors of this response. */
-  errors?: GraphqlErrorList | undefined;
   /** Additional response information. */
   extensions?: GraphqlResponseExtensions | undefined;
+  /** Errors of this response. */
+  errors?: GraphqlErrorList | undefined;
+  /** The result of executing the requested operation. */
+  data?: DocumentMap | undefined;
 }
 /** The ExecuteQuery request to Firebase SQL Connect. */
 export interface ExecuteQueryRequest {
-  /** Optional. Values for GraphQL variables provided in this request. */
-  variables?: DocumentMap | undefined;
   /** Required. The name of the GraphQL operation name. Required because all Connector operations must be named. See https://graphql.org/learn/queries/#operation-name. */
   operationName?: string | undefined;
+  /** Optional. Values for GraphQL variables provided in this request. */
+  variables?: DocumentMap | undefined;
 }
 export interface ExecuteQueryProjectsLocationsServicesConnectorsRequest extends ExecuteQueryRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -602,10 +602,10 @@ export interface GenerateQueryProjectsLocationsServicesRequest extends GenerateQ
 }
 /** A chunk of code. */
 export interface CodeChunk {
-  /** Required. The code content string. */
-  code?: string | undefined;
   /** Optional. Specifies the language if we expand support beyond GraphQL (e.g., SQL or JSON) The standard is BCP-47 language code. */
   languageCode?: string | undefined;
+  /** Required. The code content string. */
+  code?: string | undefined;
 }
 /** A chunk of conversational text. */
 export interface TextChunk {
@@ -626,10 +626,10 @@ export type GenerationStatusStateEnum =
   | "COMPLETED";
 /** Represents the progress of the server side generation request. */
 export interface GenerationStatus {
-  /** Output only. A message providing more details about the state. */
-  message?: string | undefined;
   /** Output only. The state of generation. */
   state?: GenerationStatusStateEnum | undefined;
+  /** Output only. A message providing more details about the state. */
+  message?: string | undefined;
 }
 /** Output for streaming generate query requests */
 export interface GenerateQueryResponse {
@@ -651,10 +651,10 @@ export interface GenerateSchemaProjectsLocationsServicesRequest extends Generate
 }
 /** Output for streaming generate schema requests */
 export interface GenerateSchemaResponse {
-  /** Essential for providing responsive UI feedback (e.g., a spinner or "Analyzing schema..." step). */
-  status?: GenerationStatus | undefined;
   /** The content from the current conversational turn. */
   part?: Part | undefined;
+  /** Essential for providing responsive UI feedback (e.g., a spinner or "Analyzing schema..." step). */
+  status?: GenerationStatus | undefined;
 }
 export interface GetProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -664,16 +664,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -701,10 +701,10 @@ export interface GetProjectsLocationsServicesSchemasRequest {
 }
 /** The Impersonate request to Firebase SQL Connect. */
 export interface ImpersonateRequest {
-  /** Required. The name of the GraphQL operation name. Required because all Connector operations must be named. See https://graphql.org/learn/queries/#operation-name. */
-  operationName?: string | undefined;
   /** Optional. Values for GraphQL variables provided in this request. */
   variables?: DocumentMap | undefined;
+  /** Required. The name of the GraphQL operation name. Required because all Connector operations must be named. See https://graphql.org/learn/queries/#operation-name. */
+  operationName?: string | undefined;
   /** Optional. Additional GraphQL request information. */
   extensions?: GraphqlRequestExtensions | undefined;
 }
@@ -729,16 +729,16 @@ export interface IntrospectGraphqlProjectsLocationsServicesRequest extends Graph
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -751,87 +751,87 @@ export interface ListLocationsResponse {
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
 }
 export interface ListProjectsLocationsServicesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
-  /** Required. Value of parent. */
-  parent: string;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListServices` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListServices` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
+  /** Required. Value of parent. */
+  parent: string;
 }
 export type ServiceList = Array<Service>;
 /** Message for response to listing Services. */
 export interface ListServicesResponse {
+  /** The list of Services. */
+  services?: ServiceList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
-  /** The list of Services. */
-  services?: ServiceList | undefined;
 }
 export interface ListProjectsLocationsServicesConnectorsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. A page token, received from a previous `ListConnectors` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListConnectors` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. Hint for how to order the results. */
+  orderBy?: string | undefined;
+  /** Required. Value of parent. */
+  parent: string;
   /** Optional. Filtering results. */
   filter?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListConnectors` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListConnectors` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Required. Value of parent. */
-  parent: string;
-  /** Optional. Hint for how to order the results. */
-  orderBy?: string | undefined;
 }
 /** Message for response to listing Connectors. By default, `connectors.source` will not be included in the response. To specify the fields included in the response, the response field mask can be provided by using the query parameter `$fields` or the header `X-Goog-FieldMask`. */
 export interface ListConnectorsResponse {
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** The list of Connectors. */
   connectors?: ConnectorList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsServicesSchemasRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token, received from a previous `ListSchemas` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSchemas` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListSchemas` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSchemas` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Optional. Filtering results. */
   filter?: string | undefined;
-  /** Optional. Hint for how to order the results. */
-  orderBy?: string | undefined;
   /** Required. Value of parent. */
   parent: string;
+  /** Optional. Hint for how to order the results. */
+  orderBy?: string | undefined;
 }
 /** Message for response to listing Schemas. By default, `schemas.source` will not be included in the response. To specify the fields included in the response, the response field mask can be provided by using the query parameter `$fields` or the header `X-Goog-FieldMask`. */
 export interface ListSchemasResponse {
@@ -846,10 +846,10 @@ export interface ListSchemasResponse {
 export interface MigrationStep {
   /** Required. Raw multi-statement SQL script. The backend splits it into individual statements before execution; callers do not pre-split. Required whenever the request executes or records DDL, which is every publicly available execution mode; omitting it returns INVALID_ARGUMENT. */
   sql?: string | undefined;
-  /** Optional. Monotonic 14-digit UTC timestamp (YYYYMMDDHHMMSS), matching the timestamp prefix of the developer's migration filename. Constrained to `^[0-9]{14}$`. - When specified (file migrations): If `version` is already recorded in `firebasesql.schema_migrations`, the backend verifies that `sql` matches the recorded statements and skips execution. If `version` is unapplied, the backend validates `version > MAX(applied_version)` and records the value unchanged, so the ledger row and the on-disk filename stay identical. - When omitted (Console/ad-hoc): Backend auto-generates a 14-digit UTC timestamp. */
-  version?: string | undefined;
   /** Optional. Descriptive migration label (e.g. "create_accounts_table"). If omitted, defaults to "adhoc". */
   name?: string | undefined;
+  /** Optional. Monotonic 14-digit UTC timestamp (YYYYMMDDHHMMSS), matching the timestamp prefix of the developer's migration filename. Constrained to `^[0-9]{14}$`. - When specified (file migrations): If `version` is already recorded in `firebasesql.schema_migrations`, the backend verifies that `sql` matches the recorded statements and skips execution. If `version` is unapplied, the backend validates `version > MAX(applied_version)` and records the value unchanged, so the ledger row and the on-disk filename stay identical. - When omitted (Console/ad-hoc): Backend auto-generates a 14-digit UTC timestamp. */
+  version?: string | undefined;
 }
 export type MigrationStepList = Array<MigrationStep>;
 export type MigrateSchemaRequestExecutionModeEnum =
@@ -861,10 +861,10 @@ export type MigrateSchemaRequestExecutionModeEnum =
 export interface MigrateSchemaRequest {
   /** Required. Ordered migration steps from `./sql/migrations/` (or a single ad-hoc step). Backend compares submitted versions against `firebasesql.schema_migrations`: already-applied steps are verified for SQL immutability and skipped, while unapplied steps (`version > MAX(applied_version)`) are executed. All unapplied transactional steps in a single request execute atomically within one database transaction (BEGIN ... COMMIT): either every unapplied step commits and is recorded in the ledger, or the entire request rolls back. An unapplied step containing CREATE INDEX CONCURRENTLY or DROP INDEX CONCURRENTLY cannot be mixed with other unapplied steps and must be the sole unapplied step executed in the request. */
   migrationSteps?: MigrationStepList | undefined;
-  /** Optional. Execution mode controlling DDL execution and ledger recording. Defaults to EXECUTE_AND_RECORD. */
-  executionMode?: MigrateSchemaRequestExecutionModeEnum | (string & {}) | undefined;
   /** Optional. When true, runs preflight validation (syntax, applied-step immutability, sequence ordering, CONCURRENTLY isolation, and SAVEPOINT catalog checks) without committing mutations to the database. */
   validateOnly?: boolean | undefined;
+  /** Optional. Execution mode controlling DDL execution and ledger recording. Defaults to EXECUTE_AND_RECORD. */
+  executionMode?: MigrateSchemaRequestExecutionModeEnum | (string & {}) | undefined;
 }
 export interface MigrateProjectsLocationsServicesSchemasRequest extends MigrateSchemaRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -875,30 +875,30 @@ export interface MigrateProjectsLocationsServicesSchemasRequest extends MigrateS
 export interface PatchProjectsLocationsServicesRequest extends Omit<Service, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Identifier. The relative resource name of the Firebase SQL Connect service, in the format: ``` projects/{project}/locations/{location}/services/{service} ``` Note that the service ID is specific to Firebase SQL Connect and does not correspond to any of the instance IDs of the underlying data source connections. */
+  name: string;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Service resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
   /** Optional. If true and the Service is not found, a new Service will be created. In this case, `update_mask` is ignored. */
   allowMissing?: boolean | undefined;
   /** Optional. If set, validate the request and preview the Service, but do not actually update it. */
   validateOnly?: boolean | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Identifier. The relative resource name of the Firebase SQL Connect service, in the format: ``` projects/{project}/locations/{location}/services/{service} ``` Note that the service ID is specific to Firebase SQL Connect and does not correspond to any of the instance IDs of the underlying data source connections. */
-  name: string;
 }
 export interface PatchProjectsLocationsServicesConnectorsRequest extends Omit<Connector, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. The relative resource name of the connector, in the format: ``` projects/{project}/locations/{location}/services/{service}/connectors/{connector} ``` */
-  name: string;
-  /** Optional. If set, validate the request and preview the Connector, but do not actually update it. */
-  validateOnly?: boolean | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. If true and the Connector is not found, a new Connector will be created. In this case, `update_mask` is ignored. */
   allowMissing?: boolean | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Connector resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Optional. If set, validate the request and preview the Connector, but do not actually update it. */
+  validateOnly?: boolean | undefined;
+  /** Identifier. The relative resource name of the connector, in the format: ``` projects/{project}/locations/{location}/services/{service}/connectors/{connector} ``` */
+  name: string;
 }
 export interface PatchProjectsLocationsServicesSchemasRequest extends Omit<
   Firebasedataconnect_Schema,
@@ -906,25 +906,25 @@ export interface PatchProjectsLocationsServicesSchemasRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Schema resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
-  /** Identifier. The relative resource name of the schema, in the format: ``` projects/{project}/locations/{location}/services/{service}/schemas/{schema} ``` Right now, the only supported schema is "main". */
-  name: string;
-  /** Optional. If set, validate the request and preview the Schema, but do not actually update it. */
-  validateOnly?: boolean | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Optional. If true and the Schema is not found, a new Schema will be created. In this case, `update_mask` is ignored. */
   allowMissing?: boolean | undefined;
+  /** Optional. If set, validate the request and preview the Schema, but do not actually update it. */
+  validateOnly?: boolean | undefined;
+  /** Identifier. The relative resource name of the schema, in the format: ``` projects/{project}/locations/{location}/services/{service}/schemas/{schema} ``` Right now, the only supported schema is "main". */
+  name: string;
 }
 /** Message that represents an arbitrary HTTP body. It should only be used for payload formats that can't be represented as JSON, such as raw binary or an HTML page. This message can be used both in streaming and non-streaming API methods in the request as well as the response. It can be used as a top-level request field, which is convenient if one wants to extract parameters from either the URL or HTTP template into the request fields and also want access to the raw HTTP body. Example: message GetResourceRequest { // A unique request id. string request_id = 1; // The raw HTTP body is bound to this field. google.api.HttpBody http_body = 2; } service ResourceService { rpc GetResource(GetResourceRequest) returns (google.api.HttpBody); rpc UpdateResource(google.api.HttpBody) returns (google.protobuf.Empty); } Example with streaming methods: service CaldavService { rpc GetCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); rpc UpdateCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); } Use of this type only changes how the request and response bodies are handled, all other features will continue to work unchanged. */
 export interface HttpBody {
   /** The HTTP Content-Type header value specifying the content type of the body. */
   contentType?: string | undefined;
-  /** The HTTP request/response body as raw binary. */
-  data?: string | undefined;
   /** Application specific response metadata. Must be set in the first response for streaming APIs. */
   extensions?: DocumentMapList | undefined;
+  /** The HTTP request/response body as raw binary. */
+  data?: string | undefined;
 }
 export interface PostgrestCallFunctionProjectsLocationsServicesPostgrestRpcRequest extends HttpBody {
   /** Selector specifying which fields to include in a partial response. */
@@ -937,42 +937,42 @@ export interface PostgrestCallFunctionProjectsLocationsServicesPostgrestRpcReque
 export interface PostgrestDeleteProjectsLocationsServicesPostgrestRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource name of the service, in the format: `projects/{project}/locations/{location}/services/{service}` */
-  firebasedataconnectService: string;
   /** Required. The name of the table to delete from. */
   firebasedataconnectTable: string;
+  /** Required. The resource name of the service, in the format: `projects/{project}/locations/{location}/services/{service}` */
+  firebasedataconnectService: string;
 }
 export interface PostgrestInsertProjectsLocationsServicesPostgrestRequest extends HttpBody {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the table to insert into. */
-  firebasedataconnectTable: string;
   /** Required. The resource name of the service, in the format: `projects/{project}/locations/{location}/services/{service}` */
   firebasedataconnectService: string;
+  /** Required. The name of the table to insert into. */
+  firebasedataconnectTable: string;
 }
 export interface PostgrestQueryFunctionProjectsLocationsServicesPostgrestRpcRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource name of the service, in the format: `projects/{project}/locations/{location}/services/{service}` */
-  firebasedataconnectService: string;
   /** Required. The name of the database function. */
   firebasedataconnectFunction: string;
+  /** Required. The resource name of the service, in the format: `projects/{project}/locations/{location}/services/{service}` */
+  firebasedataconnectService: string;
 }
 export interface PostgrestSelectProjectsLocationsServicesPostgrestRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource name of the service, in the format: `projects/{project}/locations/{location}/services/{service}` */
-  firebasedataconnectService: string;
   /** Required. The name of the table to select from. */
   firebasedataconnectTable: string;
+  /** Required. The resource name of the service, in the format: `projects/{project}/locations/{location}/services/{service}` */
+  firebasedataconnectService: string;
 }
 export interface PostgrestUpdateProjectsLocationsServicesPostgrestRequest extends HttpBody {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the table to update. */
-  firebasedataconnectTable: string;
   /** Required. The resource name of the service, in the format: `projects/{project}/locations/{location}/services/{service}` */
   firebasedataconnectService: string;
+  /** Required. The name of the table to update. */
+  firebasedataconnectTable: string;
 }
 export interface PostgrestUpsertProjectsLocationsServicesPostgrestRequest extends HttpBody {
   /** Selector specifying which fields to include in a partial response. */
@@ -995,8 +995,8 @@ export const cancelProjectsLocationsOperations: API.OperationMethod<
   CancelProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
-  output: __S(640, __c40, 0) as any as S.Schema<Empty>,
+  input: __S(608, __c38, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1018,8 +1018,8 @@ export const createProjectsLocationsServices: API.OperationMethod<
   CreateProjectsLocationsServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<CreateProjectsLocationsServicesRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<Operation>,
+  input: __S(672, __c42, 0) as any as S.Schema<CreateProjectsLocationsServicesRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1041,8 +1041,8 @@ export const createProjectsLocationsServicesConnectors: API.OperationMethod<
   CreateProjectsLocationsServicesConnectorsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<CreateProjectsLocationsServicesConnectorsRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<Operation>,
+  input: __S(848, __c53, 0) as any as S.Schema<CreateProjectsLocationsServicesConnectorsRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1064,8 +1064,8 @@ export const createProjectsLocationsServicesSchemas: API.OperationMethod<
   CreateProjectsLocationsServicesSchemasError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<CreateProjectsLocationsServicesSchemasRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<Operation>,
+  input: __S(864, __c54, 0) as any as S.Schema<CreateProjectsLocationsServicesSchemasRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1087,8 +1087,8 @@ export const deleteProjectsLocationsOperations: API.OperationMethod<
   DeleteProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
-  output: __S(640, __c40, 0) as any as S.Schema<Empty>,
+  input: __S(880, __c55, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1110,8 +1110,8 @@ export const deleteProjectsLocationsServices: API.OperationMethod<
   DeleteProjectsLocationsServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<DeleteProjectsLocationsServicesRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<Operation>,
+  input: __S(896, __c56, 0) as any as S.Schema<DeleteProjectsLocationsServicesRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1134,7 +1134,7 @@ export const deleteProjectsLocationsServicesConnectors: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteProjectsLocationsServicesConnectorsRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<Operation>,
+  output: __S(801, __c50, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1157,7 +1157,7 @@ export const deleteProjectsLocationsServicesSchemas: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<DeleteProjectsLocationsServicesSchemasRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<Operation>,
+  output: __S(801, __c50, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1230,7 +1230,7 @@ export const executeMutationProjectsLocationsServicesConnectors: API.OperationMe
     __c8,
     1,
   ) as any as S.Schema<ExecuteMutationProjectsLocationsServicesConnectorsRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<ExecuteMutationResponse>,
+  output: __S(130, __c8, 2) as any as S.Schema<ExecuteMutationResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1253,11 +1253,11 @@ export const executeQueryProjectsLocationsServicesConnectors: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    161,
-    __c10,
+    145,
+    __c9,
     1,
   ) as any as S.Schema<ExecuteQueryProjectsLocationsServicesConnectorsRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<ExecuteQueryResponse>,
+  output: __S(146, __c9, 2) as any as S.Schema<ExecuteQueryResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1279,8 +1279,8 @@ export const generateQueryProjectsLocationsServices: API.OperationMethod<
   GenerateQueryProjectsLocationsServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(177, __c11, 1) as any as S.Schema<GenerateQueryProjectsLocationsServicesRequest>,
-  output: __S(178, __c11, 2) as any as S.Schema<GenerateQueryResponse>,
+  input: __S(161, __c10, 1) as any as S.Schema<GenerateQueryProjectsLocationsServicesRequest>,
+  output: __S(180, __c11, 4) as any as S.Schema<GenerateQueryResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1302,8 +1302,8 @@ export const generateSchemaProjectsLocationsServices: API.OperationMethod<
   GenerateSchemaProjectsLocationsServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(209, __c13, 1) as any as S.Schema<GenerateSchemaProjectsLocationsServicesRequest>,
-  output: __S(210, __c13, 2) as any as S.Schema<GenerateSchemaResponse>,
+  input: __S(193, __c12, 1) as any as S.Schema<GenerateSchemaProjectsLocationsServicesRequest>,
+  output: __S(180, __c11, 4) as any as S.Schema<GenerateSchemaResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1320,8 +1320,8 @@ export const getProjectsLocations: API.OperationMethod<
   GetProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetProjectsLocationsRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<Location>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetProjectsLocationsRequest>,
+  output: __S(224, __c14, 0) as any as S.Schema<Location>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1338,8 +1338,8 @@ export const getProjectsLocationsOperations: API.OperationMethod<
   GetProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<Operation>,
+  input: __S(240, __c15, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1356,8 +1356,8 @@ export const getProjectsLocationsServices: API.OperationMethod<
   GetProjectsLocationsServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<GetProjectsLocationsServicesRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Service>,
+  input: __S(256, __c16, 0) as any as S.Schema<GetProjectsLocationsServicesRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<Service>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1374,8 +1374,8 @@ export const getProjectsLocationsServicesConnectors: API.OperationMethod<
   GetProjectsLocationsServicesConnectorsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetProjectsLocationsServicesConnectorsRequest>,
-  output: __S(753, __c47, 1) as any as S.Schema<Connector>,
+  input: __S(272, __c17, 0) as any as S.Schema<GetProjectsLocationsServicesConnectorsRequest>,
+  output: __S(737, __c46, 1) as any as S.Schema<Connector>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1392,8 +1392,8 @@ export const getProjectsLocationsServicesSchemas: API.OperationMethod<
   GetProjectsLocationsServicesSchemasError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetProjectsLocationsServicesSchemasRequest>,
-  output: __S(853, __c53, 5) as any as S.Schema<Firebasedataconnect_Schema>,
+  input: __S(288, __c18, 0) as any as S.Schema<GetProjectsLocationsServicesSchemasRequest>,
+  output: __S(837, __c52, 5) as any as S.Schema<Firebasedataconnect_Schema>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1416,8 +1416,8 @@ export const impersonateMutationProjectsLocationsServicesConnectors: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    320,
-    __c20,
+    304,
+    __c19,
     0,
   ) as any as S.Schema<ImpersonateMutationProjectsLocationsServicesConnectorsRequest>,
   output: __S(82, __c5, 2) as any as S.Schema<GraphqlResponse>,
@@ -1443,8 +1443,8 @@ export const impersonateQueryProjectsLocationsServicesConnectors: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    352,
-    __c22,
+    336,
+    __c21,
     0,
   ) as any as S.Schema<ImpersonateQueryProjectsLocationsServicesConnectorsRequest>,
   output: __S(82, __c5, 2) as any as S.Schema<GraphqlResponse>,
@@ -1469,7 +1469,7 @@ export const introspectGraphqlProjectsLocationsServices: API.OperationMethod<
   IntrospectGraphqlProjectsLocationsServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<IntrospectGraphqlProjectsLocationsServicesRequest>,
+  input: __S(352, __c22, 0) as any as S.Schema<IntrospectGraphqlProjectsLocationsServicesRequest>,
   output: __S(82, __c5, 2) as any as S.Schema<GraphqlResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -1488,8 +1488,8 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListLocationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<ListProjectsLocationsRequest>,
-  output: __S(386, __c24, 2) as any as S.Schema<ListLocationsResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<ListProjectsLocationsRequest>,
+  output: __S(370, __c23, 2) as any as S.Schema<ListLocationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1508,8 +1508,8 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOperationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
-  output: __S(402, __c25, 2) as any as S.Schema<ListOperationsResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
+  output: __S(386, __c24, 2) as any as S.Schema<ListOperationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1528,8 +1528,8 @@ export const listProjectsLocationsServices: API.PaginatedOperationMethod<
   GcpOpContext,
   ListServicesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<ListProjectsLocationsServicesRequest>,
-  output: __S(418, __c26, 2) as any as S.Schema<ListServicesResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<ListProjectsLocationsServicesRequest>,
+  output: __S(402, __c25, 2) as any as S.Schema<ListServicesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1548,8 +1548,8 @@ export const listProjectsLocationsServicesConnectors: API.PaginatedOperationMeth
   GcpOpContext,
   ListConnectorsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<ListProjectsLocationsServicesConnectorsRequest>,
-  output: __S(433, __c27, 1) as any as S.Schema<ListConnectorsResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<ListProjectsLocationsServicesConnectorsRequest>,
+  output: __S(417, __c26, 1) as any as S.Schema<ListConnectorsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1568,8 +1568,8 @@ export const listProjectsLocationsServicesSchemas: API.PaginatedOperationMethod<
   GcpOpContext,
   ListSchemasResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<ListProjectsLocationsServicesSchemasRequest>,
-  output: __S(449, __c28, 1) as any as S.Schema<ListSchemasResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<ListProjectsLocationsServicesSchemasRequest>,
+  output: __S(433, __c27, 1) as any as S.Schema<ListSchemasResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1592,8 +1592,8 @@ export const migrateProjectsLocationsServicesSchemas: API.OperationMethod<
   MigrateProjectsLocationsServicesSchemasError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(467, __c29, 3) as any as S.Schema<MigrateProjectsLocationsServicesSchemasRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<Operation>,
+  input: __S(451, __c28, 3) as any as S.Schema<MigrateProjectsLocationsServicesSchemasRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1615,8 +1615,8 @@ export const patchProjectsLocationsServices: API.OperationMethod<
   PatchProjectsLocationsServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<PatchProjectsLocationsServicesRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<Operation>,
+  input: __S(464, __c29, 0) as any as S.Schema<PatchProjectsLocationsServicesRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1638,8 +1638,8 @@ export const patchProjectsLocationsServicesConnectors: API.OperationMethod<
   PatchProjectsLocationsServicesConnectorsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<PatchProjectsLocationsServicesConnectorsRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<Operation>,
+  input: __S(480, __c30, 0) as any as S.Schema<PatchProjectsLocationsServicesConnectorsRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1661,8 +1661,8 @@ export const patchProjectsLocationsServicesSchemas: API.OperationMethod<
   PatchProjectsLocationsServicesSchemasError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<PatchProjectsLocationsServicesSchemasRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<Operation>,
+  input: __S(496, __c31, 0) as any as S.Schema<PatchProjectsLocationsServicesSchemasRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1685,11 +1685,11 @@ export const postgrestCallFunctionProjectsLocationsServicesPostgrestRpc: API.Ope
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    528,
-    __c33,
+    512,
+    __c32,
     0,
   ) as any as S.Schema<PostgrestCallFunctionProjectsLocationsServicesPostgrestRpcRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<HttpBody>,
+  output: __S(528, __c33, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1712,11 +1712,11 @@ export const postgrestDeleteProjectsLocationsServicesPostgrest: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    560,
-    __c35,
+    544,
+    __c34,
     0,
   ) as any as S.Schema<PostgrestDeleteProjectsLocationsServicesPostgrestRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<HttpBody>,
+  output: __S(528, __c33, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1739,11 +1739,11 @@ export const postgrestInsertProjectsLocationsServicesPostgrest: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    576,
-    __c36,
+    560,
+    __c35,
     0,
   ) as any as S.Schema<PostgrestInsertProjectsLocationsServicesPostgrestRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<HttpBody>,
+  output: __S(528, __c33, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1764,11 +1764,11 @@ export const postgrestQueryFunctionProjectsLocationsServicesPostgrestRpc: API.Op
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    592,
-    __c37,
+    576,
+    __c36,
     0,
   ) as any as S.Schema<PostgrestQueryFunctionProjectsLocationsServicesPostgrestRpcRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<HttpBody>,
+  output: __S(528, __c33, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1789,11 +1789,11 @@ export const postgrestSelectProjectsLocationsServicesPostgrest: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    608,
-    __c38,
+    592,
+    __c37,
     0,
   ) as any as S.Schema<PostgrestSelectProjectsLocationsServicesPostgrestRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<HttpBody>,
+  output: __S(528, __c33, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1816,11 +1816,11 @@ export const postgrestUpdateProjectsLocationsServicesPostgrest: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    656,
-    __c41,
+    640,
+    __c40,
     0,
   ) as any as S.Schema<PostgrestUpdateProjectsLocationsServicesPostgrestRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<HttpBody>,
+  output: __S(528, __c33, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1843,11 +1843,11 @@ export const postgrestUpsertProjectsLocationsServicesPostgrest: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    672,
-    __c42,
+    656,
+    __c41,
     0,
   ) as any as S.Schema<PostgrestUpsertProjectsLocationsServicesPostgrestRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<HttpBody>,
+  output: __S(528, __c33, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1863,12 +1863,12 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          force: S.optional(S.Boolean.pipe(T.Query())),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
-          force: S.optional(S.Boolean.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1885,12 +1885,12 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
+          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1928,10 +1928,10 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          entityId: S.optional(S.String),
+          entityIds: S.optional(__S(64, __c4, 0)),
           maxAge: S.optional(S.String),
           path: S.optional(__S(48, __c3, 0)),
-          entityIds: S.optional(__S(64, __c4, 0)),
+          entityId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataConnectProperties" });
     case 2:
@@ -1956,10 +1956,10 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           workarounds: S.optional(__S(53, __c3, 5)),
-          file: S.optional(S.String),
-          warningLevel: S.optional(S.String),
-          code: S.optional(S.String),
           debugDetails: S.optional(S.String),
+          file: S.optional(S.String),
+          code: S.optional(S.String),
+          warningLevel: S.optional(S.String),
         }),
       ).annotate({ identifier: "GraphqlErrorExtensions" });
     case 7:
@@ -1974,10 +1974,10 @@ function __c3(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(__S(48, __c3, 0)),
-          extensions: S.optional(__S(54, __c3, 6)),
           message: S.optional(S.String),
+          extensions: S.optional(__S(54, __c3, 6)),
           locations: S.optional(__S(56, __c3, 8)),
+          path: S.optional(__S(48, __c3, 0)),
         }),
       ).annotate({ identifier: "GraphqlError" });
     case 10:
@@ -1997,7 +1997,7 @@ function __c5(j: number): any {
         S.Struct({
           includeDebugDetails: S.optional(S.Boolean),
           unauthenticated: S.optional(S.Boolean),
-          authClaims: S.optional(__S(800, __c50, 0)),
+          authClaims: S.optional(__S(784, __c49, 0)),
         }),
       ).annotate({ identifier: "Impersonation" });
     case 1:
@@ -2009,9 +2009,9 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          data: S.optional(__S(784, __c49, 0)),
           extensions: S.optional(__S(51, __c3, 3)),
           errors: S.optional(__S(58, __c3, 10)),
-          data: S.optional(__S(800, __c50, 0)),
         }),
       ).annotate({ identifier: "GraphqlResponse" });
   }
@@ -2021,10 +2021,10 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String),
-          operationName: S.optional(S.String),
-          variables: S.optional(__S(800, __c50, 0)),
           extensions: S.optional(__S(81, __c5, 1)),
+          variables: S.optional(__S(784, __c49, 0)),
+          operationName: S.optional(S.String),
+          query: S.optional(S.String),
         }),
       ).annotate({ identifier: "GraphqlRequest" });
   }
@@ -2054,8 +2054,8 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          variables: S.optional(__S(784, __c49, 0)),
           operationName: S.optional(S.String),
-          variables: S.optional(__S(800, __c50, 0)),
         }),
       ).annotate({ identifier: "ExecuteMutationRequest" });
     case 1:
@@ -2074,6 +2074,14 @@ function __c8(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ExecuteMutationProjectsLocationsServicesConnectorsRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          extensions: S.optional(__S(51, __c3, 3)),
+          errors: S.optional(__S(58, __c3, 10)),
+          data: S.optional(__S(784, __c49, 0)),
+        }),
+      ).annotate({ identifier: "ExecuteMutationResponse" });
   }
 }
 function __c9(j: number): any {
@@ -2081,26 +2089,14 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(800, __c50, 0)),
-          errors: S.optional(__S(58, __c3, 10)),
-          extensions: S.optional(__S(51, __c3, 3)),
-        }),
-      ).annotate({ identifier: "ExecuteMutationResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          variables: S.optional(__S(800, __c50, 0)),
           operationName: S.optional(S.String),
+          variables: S.optional(__S(784, __c49, 0)),
         }),
       ).annotate({ identifier: "ExecuteQueryRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(160, __c10, 0),
+          __S(144, __c9, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -2113,21 +2109,29 @@ function __c10(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ExecuteQueryProjectsLocationsServicesConnectorsRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(784, __c49, 0)),
+          errors: S.optional(__S(58, __c3, 10)),
+          extensions: S.optional(__S(51, __c3, 3)),
+        }),
+      ).annotate({ identifier: "ExecuteQueryResponse" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           prompt: S.optional(S.String),
-          schemas: S.optional(__S(704, __c44, 0)),
+          schemas: S.optional(__S(688, __c43, 0)),
         }),
       ).annotate({ identifier: "GenerateQueryRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(176, __c11, 0),
+          __S(160, __c10, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -2140,22 +2144,15 @@ function __c11(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GenerateQueryProjectsLocationsServicesRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          part: S.optional(__S(194, __c12, 2)),
-          status: S.optional(__S(195, __c12, 3)),
-        }),
-      ).annotate({ identifier: "GenerateQueryResponse" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
           languageCode: S.optional(S.String),
+          code: S.optional(S.String),
         }),
       ).annotate({ identifier: "CodeChunk" });
     case 1:
@@ -2167,20 +2164,27 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          codeChunk: S.optional(__S(192, __c12, 0)),
-          textChunk: S.optional(__S(193, __c12, 1)),
+          codeChunk: S.optional(__S(176, __c11, 0)),
+          textChunk: S.optional(__S(177, __c11, 1)),
         }),
       ).annotate({ identifier: "Part" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
           state: S.optional(S.String),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "GenerationStatus" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          part: S.optional(__S(178, __c11, 2)),
+          status: S.optional(__S(179, __c11, 3)),
+        }),
+      ).annotate({ identifier: "GenerateQueryResponse" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2191,7 +2195,7 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(208, __c13, 0),
+          __S(192, __c12, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -2204,16 +2208,9 @@ function __c13(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GenerateSchemaProjectsLocationsServicesRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.optional(__S(195, __c12, 3)),
-          part: S.optional(__S(194, __c12, 2)),
-        }),
-      ).annotate({ identifier: "GenerateSchemaResponse" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2230,21 +2227,21 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsRequest" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          labels: S.optional(__S(768, __c48, 0)),
-          locationId: S.optional(S.String),
-          metadata: S.optional(__S(800, __c50, 0)),
           displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          metadata: S.optional(__S(784, __c49, 0)),
+          locationId: S.optional(S.String),
+          labels: S.optional(__S(752, __c47, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2261,7 +2258,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsOperationsRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2278,7 +2275,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsServicesRequest" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2295,7 +2292,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsServicesConnectorsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2312,12 +2309,12 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsServicesSchemasRequest" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(336, __c21, 0),
+          __S(320, __c20, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -2332,24 +2329,24 @@ function __c20(j: number): any {
       ).annotate({ identifier: "ImpersonateMutationProjectsLocationsServicesConnectorsRequest" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          variables: S.optional(__S(784, __c49, 0)),
           operationName: S.optional(S.String),
-          variables: S.optional(__S(800, __c50, 0)),
           extensions: S.optional(__S(81, __c5, 1)),
         }),
       ).annotate({ identifier: "ImpersonateRequest" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(336, __c21, 0),
+          __S(320, __c20, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -2364,7 +2361,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ImpersonateQueryProjectsLocationsServicesConnectorsRequest" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2384,17 +2381,17 @@ function __c23(j: number): any {
       ).annotate({ identifier: "IntrospectGraphqlProjectsLocationsServicesRequest" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(64, __c4, 0).pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(64, __c4, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2404,27 +2401,27 @@ function __c24(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRequest" });
     case 1:
-      return S.Array(__S(240, __c15, 0));
+      return S.Array(__S(224, __c14, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          locations: S.optional(__S(385, __c24, 1)),
+          locations: S.optional(__S(369, __c23, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2434,28 +2431,28 @@ function __c25(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsOperationsRequest" });
     case 1:
-      return S.Array(__S(817, __c51, 1));
+      return S.Array(__S(801, __c50, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(401, __c25, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(64, __c4, 0)),
+          operations: S.optional(__S(385, __c24, 1)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2465,28 +2462,28 @@ function __c26(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsServicesRequest" });
     case 1:
-      return S.Array(__S(736, __c46, 0));
+      return S.Array(__S(720, __c45, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          services: S.optional(__S(401, __c25, 1)),
           unreachable: S.optional(__S(64, __c4, 0)),
           nextPageToken: S.optional(S.String),
-          services: S.optional(__S(417, __c26, 1)),
         }),
       ).annotate({ identifier: "ListServicesResponse" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2498,24 +2495,24 @@ function __c27(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          connectors: S.optional(__S(720, __c45, 0)),
-          unreachable: S.optional(__S(64, __c4, 0)),
           nextPageToken: S.optional(S.String),
+          connectors: S.optional(__S(704, __c44, 0)),
+          unreachable: S.optional(__S(64, __c4, 0)),
         }),
       ).annotate({ identifier: "ListConnectorsResponse" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2529,35 +2526,35 @@ function __c28(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(64, __c4, 0)),
-          schemas: S.optional(__S(704, __c44, 0)),
+          schemas: S.optional(__S(688, __c43, 0)),
         }),
       ).annotate({ identifier: "ListSchemasResponse" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sql: S.optional(S.String),
-          version: S.optional(S.String),
           name: S.optional(S.String),
+          version: S.optional(S.String),
         }),
       ).annotate({ identifier: "MigrationStep" });
     case 1:
-      return S.Array(__S(464, __c29, 0));
+      return S.Array(__S(448, __c28, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          migrationSteps: S.optional(__S(465, __c29, 1)),
-          executionMode: S.optional(S.String),
+          migrationSteps: S.optional(__S(449, __c28, 1)),
           validateOnly: S.optional(S.Boolean),
+          executionMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "MigrateSchemaRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(466, __c29, 2),
+          __S(450, __c28, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -2572,19 +2569,19 @@ function __c29(j: number): any {
       ).annotate({ identifier: "MigrateProjectsLocationsServicesSchemasRequest" });
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(736, __c46, 0),
+          __S(720, __c45, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2596,19 +2593,19 @@ function __c30(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsServicesRequest" });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(753, __c47, 1),
+          __S(737, __c46, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2620,19 +2617,19 @@ function __c31(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsServicesConnectorsRequest" });
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(853, __c53, 5),
+          __S(837, __c52, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2644,12 +2641,12 @@ function __c32(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsServicesSchemasRequest" });
   }
 }
-function __c33(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(544, __c34, 0),
+          __S(528, __c33, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             firebasedataconnectFunction: S.String.pipe(T.Label()),
@@ -2667,26 +2664,26 @@ function __c33(j: number): any {
       });
   }
 }
-function __c34(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           contentType: S.optional(S.String),
+          extensions: S.optional(__S(816, __c51, 0)),
           data: S.optional(S.String),
-          extensions: S.optional(__S(832, __c52, 0)),
         }),
       ).annotate({ identifier: "HttpBody" });
   }
 }
-function __c35(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          firebasedataconnectService: S.String.pipe(T.Label()),
           firebasedataconnectTable: S.String.pipe(T.Label()),
+          firebasedataconnectService: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2697,16 +2694,16 @@ function __c35(j: number): any {
       ).annotate({ identifier: "PostgrestDeleteProjectsLocationsServicesPostgrestRequest" });
   }
 }
-function __c36(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(544, __c34, 0),
+          __S(528, __c33, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            firebasedataconnectTable: S.String.pipe(T.Label()),
             firebasedataconnectService: S.String.pipe(T.Label()),
+            firebasedataconnectTable: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2718,14 +2715,14 @@ function __c36(j: number): any {
       ).annotate({ identifier: "PostgrestInsertProjectsLocationsServicesPostgrestRequest" });
   }
 }
-function __c37(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          firebasedataconnectService: S.String.pipe(T.Label()),
           firebasedataconnectFunction: S.String.pipe(T.Label()),
+          firebasedataconnectService: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2738,14 +2735,14 @@ function __c37(j: number): any {
       });
   }
 }
-function __c38(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          firebasedataconnectService: S.String.pipe(T.Label()),
           firebasedataconnectTable: S.String.pipe(T.Label()),
+          firebasedataconnectService: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2756,14 +2753,14 @@ function __c38(j: number): any {
       ).annotate({ identifier: "PostgrestSelectProjectsLocationsServicesPostgrestRequest" });
   }
 }
-function __c39(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(640, __c40, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(624, __c39, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2774,22 +2771,22 @@ function __c39(j: number): any {
       ).annotate({ identifier: "CancelProjectsLocationsOperationsRequest" });
   }
 }
-function __c40(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "CancelOperationRequest" });
   }
 }
-function __c41(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(544, __c34, 0),
+          __S(528, __c33, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            firebasedataconnectTable: S.String.pipe(T.Label()),
             firebasedataconnectService: S.String.pipe(T.Label()),
+            firebasedataconnectTable: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2801,12 +2798,12 @@ function __c41(j: number): any {
       ).annotate({ identifier: "PostgrestUpdateProjectsLocationsServicesPostgrestRequest" });
   }
 }
-function __c42(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(544, __c34, 0),
+          __S(528, __c33, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             firebasedataconnectService: S.String.pipe(T.Label()),
@@ -2822,12 +2819,12 @@ function __c42(j: number): any {
       ).annotate({ identifier: "PostgrestUpsertProjectsLocationsServicesPostgrestRequest" });
   }
 }
-function __c43(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(736, __c46, 0),
+          __S(720, __c45, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2845,42 +2842,42 @@ function __c43(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsServicesRequest" });
   }
 }
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(837, __c52, 5));
+  }
+}
 function __c44(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(853, __c53, 5));
+      return S.Array(__S(737, __c46, 1));
   }
 }
 function __c45(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(753, __c47, 1));
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
+          annotations: S.optional(__S(752, __c47, 0)),
+          connectors: S.optional(__S(704, __c44, 0)),
           updateTime: S.optional(S.String),
-          uid: S.optional(S.String),
-          labels: S.optional(__S(768, __c48, 0)),
-          reconciling: S.optional(S.Boolean),
-          schemas: S.optional(__S(704, __c44, 0)),
-          annotations: S.optional(__S(768, __c48, 0)),
-          connectors: S.optional(__S(720, __c45, 0)),
-          graphqlSource: S.optional(__S(786, __c49, 2)),
-          source: S.optional(__S(786, __c49, 2)),
-          displayName: S.optional(S.String),
-          sqlSource: S.optional(__S(786, __c49, 2)),
+          sqlSource: S.optional(__S(770, __c48, 2)),
+          graphqlSource: S.optional(__S(770, __c48, 2)),
           etag: S.optional(S.String),
-          createTime: S.optional(S.String),
+          uid: S.optional(S.String),
           name: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
+          labels: S.optional(__S(752, __c47, 0)),
+          createTime: S.optional(S.String),
+          source: S.optional(__S(770, __c48, 2)),
+          schemas: S.optional(__S(688, __c43, 0)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Service" });
   }
 }
-function __c47(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2892,28 +2889,28 @@ function __c47(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          reconciling: S.optional(S.Boolean),
-          uid: S.optional(S.String),
+          labels: S.optional(__S(752, __c47, 0)),
           name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          labels: S.optional(__S(768, __c48, 0)),
-          annotations: S.optional(__S(768, __c48, 0)),
-          etag: S.optional(S.String),
-          source: S.optional(__S(786, __c49, 2)),
+          uid: S.optional(S.String),
           createTime: S.optional(S.String),
-          clientCache: S.optional(__S(752, __c47, 0)),
+          etag: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
+          annotations: S.optional(__S(752, __c47, 0)),
+          source: S.optional(__S(770, __c48, 2)),
+          updateTime: S.optional(S.String),
           displayName: S.optional(S.String),
+          clientCache: S.optional(__S(736, __c46, 0)),
         }),
       ).annotate({ identifier: "Connector" });
   }
 }
-function __c48(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c49(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2923,117 +2920,117 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "File" });
     case 1:
-      return S.Array(__S(784, __c49, 0));
+      return S.Array(__S(768, __c48, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          files: S.optional(__S(785, __c49, 1)),
+          files: S.optional(__S(769, __c48, 1)),
         }),
       ).annotate({ identifier: "Source" });
   }
 }
-function __c50(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c51(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(832, __c52, 0)),
           code: S.optional(S.Number),
           message: S.optional(S.String),
+          details: S.optional(__S(816, __c51, 0)),
         }),
       ).annotate({ identifier: "Status" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(816, __c51, 0)),
-          metadata: S.optional(__S(800, __c50, 0)),
-          response: S.optional(__S(800, __c50, 0)),
-          name: S.optional(S.String),
+          error: S.optional(__S(800, __c50, 0)),
+          metadata: S.optional(__S(784, __c49, 0)),
           done: S.optional(S.Boolean),
+          response: S.optional(__S(784, __c49, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Operation" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(784, __c49, 0));
   }
 }
 function __c52(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(800, __c50, 0));
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          edition: S.optional(S.String),
-          instance: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CloudSqlInstance" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          schema: S.optional(S.String),
-          cloudSql: S.optional(__S(848, __c53, 0)),
-          unlinked: S.optional(S.Boolean),
-          alloydb: S.optional(__S(848, __c53, 0)),
-          schemaValidation: S.optional(S.String),
-          ephemeral: S.optional(S.Boolean),
-          database: S.optional(S.String),
-          schemaMigration: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PostgreSql" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           timeout: S.optional(S.String),
           uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "HttpGraphql" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          edition: S.optional(S.String),
+          instance: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudSqlInstance" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          database: S.optional(S.String),
+          ephemeral: S.optional(S.Boolean),
+          schema: S.optional(S.String),
+          cloudSql: S.optional(__S(833, __c52, 1)),
+          unlinked: S.optional(S.Boolean),
+          schemaValidation: S.optional(S.String),
+          schemaMigration: S.optional(S.String),
+          alloydb: S.optional(__S(833, __c52, 1)),
+        }),
+      ).annotate({ identifier: "PostgreSql" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          postgresql: S.optional(__S(849, __c53, 1)),
-          httpGraphql: S.optional(__S(850, __c53, 2)),
+          httpGraphql: S.optional(__S(832, __c52, 0)),
+          postgresql: S.optional(__S(834, __c52, 2)),
         }),
       ).annotate({ identifier: "Datasource" });
     case 4:
-      return S.Array(__S(851, __c53, 3));
+      return S.Array(__S(835, __c52, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
-          annotations: S.optional(__S(768, __c48, 0)),
-          etag: S.optional(S.String),
-          labels: S.optional(__S(768, __c48, 0)),
-          createTime: S.optional(S.String),
-          datasources: S.optional(__S(852, __c53, 4)),
-          displayName: S.optional(S.String),
+          labels: S.optional(__S(752, __c47, 0)),
           uid: S.optional(S.String),
-          source: S.optional(__S(786, __c49, 2)),
           name: S.optional(S.String),
+          etag: S.optional(S.String),
+          displayName: S.optional(S.String),
+          createTime: S.optional(S.String),
+          datasources: S.optional(__S(836, __c52, 4)),
+          source: S.optional(__S(770, __c48, 2)),
+          annotations: S.optional(__S(752, __c47, 0)),
+          reconciling: S.optional(S.Boolean),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Firebasedataconnect_Schema" });
   }
 }
-function __c54(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(753, __c47, 1),
+          __S(737, __c46, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             connectorId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3045,18 +3042,18 @@ function __c54(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsServicesConnectorsRequest" });
   }
 }
-function __c55(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(853, __c53, 5),
+          __S(837, __c52, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             schemaId: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3068,7 +3065,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsServicesSchemasRequest" });
   }
 }
-function __c56(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3085,18 +3082,18 @@ function __c56(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsOperationsRequest" });
   }
 }
-function __c57(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          force: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          etag: S.optional(S.String.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+          etag: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",

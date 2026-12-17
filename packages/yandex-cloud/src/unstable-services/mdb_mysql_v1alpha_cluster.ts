@@ -100,7 +100,11 @@ export interface BackupClusterResponse {
   response?: unknown | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
-export type ClusterEnvironment = "ENVIRONMENT_UNSPECIFIED" | "PRODUCTION" | "PRESTABLE";
+export type ClusterEnvironment =
+  | "ENVIRONMENT_UNSPECIFIED"
+  | "PRODUCTION"
+  | "PRESTABLE"
+  | (string & {});
 /** Options and structure of `MysqlConfig5_7` reflects MySQL 5.7 configuration file */
 export interface MysqlConfig5_7 {
   /** Size of the InnoDB buffer pool used for caching table and index data. For details, see [MySQL documentation for the parameter](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size). */
@@ -163,8 +167,9 @@ export type PermissionPrivilege =
   | "SELECT"
   | "SHOW_VIEW"
   | "TRIGGER"
-  | "UPDATE";
-export type PermissionPrivilegeList = Array<PermissionPrivilege | (string & {})>;
+  | "UPDATE"
+  | (string & {});
+export type PermissionPrivilegeList = Array<PermissionPrivilege>;
 export interface Permission {
   /** Name of the database that the permission grants access to. */
   databaseName?: string | undefined;
@@ -191,7 +196,7 @@ export interface CreateClusterRequest {
   /** Custom labels for the MySQL cluster as `key:value` pairs. Maximum 64 per resource. For example, "project": "mvp" or "source": "dictionary". */
   labels?: StringMap | undefined;
   /** Deployment environment of the MySQL cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Configuration and resources for hosts that should be created for the MySQL cluster. */
   configSpec?: ConfigSpec | undefined;
   /** Descriptions of databases to be created in the MySQL cluster. */
@@ -305,7 +310,7 @@ export interface ClusterConfig {
   /** Time to start the daily backup, in the UTC timezone. */
   backupWindowStart?: TimeOfDay | undefined;
 }
-export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
 export type ClusterStatus =
   | "STATUS_UNKNOWN"
   | "CREATING"
@@ -314,7 +319,8 @@ export type ClusterStatus =
   | "UPDATING"
   | "STOPPING"
   | "STOPPED"
-  | "STARTING";
+  | "STARTING"
+  | (string & {});
 export interface GetClusterResponse {
   /** ID of the MySQL cluster. This ID is assigned by Managed Service for MySQL at creation time. */
   id: string;
@@ -419,10 +425,15 @@ export interface ListHostsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
-export type HostRole = "ROLE_UNKNOWN" | "MASTER" | "REPLICA";
-export type HostHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
-export type ServiceType = "TYPE_UNSPECIFIED" | "MYSQL_ERROR" | "MYSQL_GENERAL" | "MYSQL_SLOW_QUERY";
-export type ServiceHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD";
+export type HostRole = "ROLE_UNKNOWN" | "MASTER" | "REPLICA" | (string & {});
+export type HostHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
+export type ServiceType =
+  | "TYPE_UNSPECIFIED"
+  | "MYSQL_ERROR"
+  | "MYSQL_GENERAL"
+  | "MYSQL_SLOW_QUERY"
+  | (string & {});
+export type ServiceHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | (string & {});
 export interface Service {
   /** Type of the service provided by the host. */
   type: ServiceType;
@@ -457,14 +468,17 @@ export interface ListHostsResponse {
   /** This token allows you to get the next page of results for list requests. If the number of results is larger than [ListClusterHostsRequest.page_size], use the [next_page_token] as the value for the [ListClusterHostsRequest.page_token] query parameter in the next list request. Each subsequent list request will have its own [next_page_token] to continue paging through the results. */
   nextPageToken: string;
 }
-export type ListClusterLogsRequestServiceType = "SERVICE_TYPE_UNSPECIFIED" | "MYSQL";
+export type ListClusterLogsRequestServiceType =
+  | "SERVICE_TYPE_UNSPECIFIED"
+  | "MYSQL"
+  | (string & {});
 export interface ListLogsRequest {
   /** ID of the MySQL cluster to request logs for. To get the MySQL cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** Columns from the logs table to request. If no columns are specified, entire log records are returned. */
   columnFilter?: StringList | undefined;
   /** Type of the service to request logs about. */
-  serviceType?: ListClusterLogsRequestServiceType | (string & {}) | undefined;
+  serviceType?: ListClusterLogsRequestServiceType | undefined;
   /** Start timestamp for the logs request. */
   fromTime?: string | undefined;
   /** End timestamp for the logs request. */
@@ -537,7 +551,7 @@ export interface RestoreClusterRequest {
   /** Custom labels for the MySQL cluster as `key:value` pairs. Maximum 64 per resource. For example, "project": "mvp" or "source": "dictionary". */
   labels?: StringMap | undefined;
   /** Deployment environment of the new MySQL cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Configuration for the MySQL cluster to be created. */
   configSpec?: ConfigSpec | undefined;
   /** Configurations for MySQL hosts that should be added to the cluster that is being created from the backup. */

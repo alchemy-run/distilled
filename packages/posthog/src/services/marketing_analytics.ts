@@ -228,8 +228,11 @@ export interface CohortPropertyFilter {
   type?: string | undefined;
   value?: number | undefined;
 }
-export type DurationType = "duration" | "active_seconds" | "inactive_seconds";
-export type RecordingPropertyFilterKey = DurationType | string;
+export type RecordingPropertyFilterKey =
+  | "duration"
+  | "active_seconds"
+  | "inactive_seconds"
+  | (string & {});
 export type RecordingPropertyFilterValueCase0Item = string | number | boolean;
 export type RecordingPropertyFilterValueCase0List = Array<RecordingPropertyFilterValueCase0Item>;
 export type RecordingPropertyFilterValue =
@@ -1946,8 +1949,7 @@ export interface HogQLQueryModifiers {
   /** Serve filters on the stored session-entry attribution properties (`$channel_type`, `$entry_utm_*`, `$entry_referring_domain`) by recomputing the value from the session's first pageview. Resolved server-side; not intended to be set by clients. */
   webAnalyticsFirstPageviewFilters?: boolean | null | undefined;
 }
-export type MarketingAnalyticsOrderByEnum = "ASC" | "DESC";
-export type MarketingAnalyticsTableQueryOrderByItemItem = string | MarketingAnalyticsOrderByEnum;
+export type MarketingAnalyticsTableQueryOrderByItemItem = "ASC" | "DESC" | (string & {});
 export type MarketingAnalyticsTableQueryOrderByItemList =
   Array<MarketingAnalyticsTableQueryOrderByItemItem>;
 export type MarketingAnalyticsTableQueryOrderByList =
@@ -2634,8 +2636,8 @@ export const createMarketingAnalyticsTestMapping: API.OperationMethod<
   CreateMarketingAnalyticsTestMappingError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<CreateMarketingAnalyticsTestMappingRequest>,
-  output: __S(353, __c11, 1) as any as S.Schema<CreateMarketingAnalyticsTestMappingResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<CreateMarketingAnalyticsTestMappingRequest>,
+  output: __S(385, __c12, 1) as any as S.Schema<CreateMarketingAnalyticsTestMappingResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2656,11 +2658,11 @@ export const deleteMarketingAnalyticsConversionGoalDestroy: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    384,
-    __c12,
+    416,
+    __c13,
     0,
   ) as any as S.Schema<DeleteMarketingAnalyticsConversionGoalDestroyRequest>,
-  output: __S(417, __c13, 1) as any as S.Schema<ConversionGoalWriteResponse>,
+  output: __S(449, __c14, 1) as any as S.Schema<ConversionGoalWriteResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2677,8 +2679,8 @@ export const getMarketingAnalyticsConversionGoal: API.OperationMethod<
   GetMarketingAnalyticsConversionGoalError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<GetMarketingAnalyticsConversionGoalRequest>,
-  output: __S(482, __c15, 2) as any as S.Schema<ConversionGoalsListResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<GetMarketingAnalyticsConversionGoalRequest>,
+  output: __S(514, __c16, 2) as any as S.Schema<ConversionGoalsListResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2696,11 +2698,11 @@ export const getMarketingAnalyticsConversionRecommendation: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    512,
-    __c16,
+    544,
+    __c17,
     0,
   ) as any as S.Schema<GetMarketingAnalyticsConversionRecommendationRequest>,
-  output: __S(549, __c17, 5) as any as S.Schema<ConversionRecommendationState>,
+  output: __S(581, __c18, 5) as any as S.Schema<ConversionRecommendationState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2717,8 +2719,8 @@ export const getMarketingAnalyticsDataSource: API.OperationMethod<
   GetMarketingAnalyticsDataSourceError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetMarketingAnalyticsDataSourceRequest>,
-  output: __S(610, __c19, 2) as any as S.Schema<DataSourceHealthResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<GetMarketingAnalyticsDataSourceRequest>,
+  output: __S(642, __c20, 2) as any as S.Schema<DataSourceHealthResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2735,8 +2737,8 @@ export const getMarketingAnalyticsDiagnose: API.OperationMethod<
   GetMarketingAnalyticsDiagnoseError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetMarketingAnalyticsDiagnoseRequest>,
-  output: __S(680, __c21, 8) as any as S.Schema<MarketingDiagnosticResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetMarketingAnalyticsDiagnoseRequest>,
+  output: __S(712, __c22, 8) as any as S.Schema<MarketingDiagnosticResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2753,8 +2755,8 @@ export const getMarketingAnalyticsExplainConversionGoal: API.OperationMethod<
   GetMarketingAnalyticsExplainConversionGoalError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetMarketingAnalyticsExplainConversionGoalRequest>,
-  output: __S(708, __c22, 4) as any as S.Schema<GoalExplanation>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetMarketingAnalyticsExplainConversionGoalRequest>,
+  output: __S(740, __c23, 4) as any as S.Schema<GoalExplanation>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2844,7 +2846,7 @@ export const getMarketingAnalyticsUtmAudit: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<GetMarketingAnalyticsUtmAuditRequest>,
-  output: __S(138, __c4, 10) as any as S.Schema<UtmAuditResponse>,
+  output: __S(137, __c4, 9) as any as S.Schema<UtmAuditResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2860,8 +2862,8 @@ export const listMarketingAnalyticsConversionRecordings: API.OperationMethod<
   ListMarketingAnalyticsConversionRecordingsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(201, __c6, 9) as any as S.Schema<ListMarketingAnalyticsConversionRecordingsRequest>,
-  output: __S(202, __c6, 10) as any as S.Schema<ConversionRecordingsResponse>,
+  input: __S(232, __c7, 8) as any as S.Schema<ListMarketingAnalyticsConversionRecordingsRequest>,
+  output: __S(233, __c7, 9) as any as S.Schema<ConversionRecordingsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2878,8 +2880,8 @@ export const marketingAnalyticsApplySetupOpsCreate: API.OperationMethod<
   MarketingAnalyticsApplySetupOpsCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<MarketingAnalyticsApplySetupOpsCreateRequest>,
-  output: __S(225, __c7, 1) as any as S.Schema<ApplySetupOpsResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<MarketingAnalyticsApplySetupOpsCreateRequest>,
+  output: __S(257, __c8, 1) as any as S.Schema<ApplySetupOpsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2899,8 +2901,8 @@ export const marketingAnalyticsConversionGoalsCreateCreate: API.OperationMethod<
   MarketingAnalyticsConversionGoalsCreateCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<MarketingAnalyticsConversionGoalsCreateCreateRequest>,
-  output: __S(417, __c13, 1) as any as S.Schema<ConversionGoalWriteResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<MarketingAnalyticsConversionGoalsCreateCreateRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<ConversionGoalWriteResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2922,11 +2924,11 @@ export const marketingAnalyticsConversionGoalsUpdatePartialUpdate: API.Operation
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    288,
-    __c9,
+    320,
+    __c10,
     0,
   ) as any as S.Schema<MarketingAnalyticsConversionGoalsUpdatePartialUpdateRequest>,
-  output: __S(417, __c13, 1) as any as S.Schema<ConversionGoalWriteResponse>,
+  output: __S(449, __c14, 1) as any as S.Schema<ConversionGoalWriteResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2944,11 +2946,11 @@ export const marketingAnalyticsConversionRecommendationsStartCreate: API.Operati
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    320,
-    __c10,
+    352,
+    __c11,
     0,
   ) as any as S.Schema<MarketingAnalyticsConversionRecommendationsStartCreateRequest>,
-  output: __S(549, __c17, 5) as any as S.Schema<ConversionRecommendationState>,
+  output: __S(581, __c18, 5) as any as S.Schema<ConversionRecommendationState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2984,9 +2986,9 @@ function __c0(j: number): any {
           confidence: S.Number,
           title: S.String,
           evidence: S.String,
-          unlocks: __S(576, __c18, 0),
+          unlocks: __S(608, __c19, 0),
           apply: S.Unknown,
-          also_recommended: __S(736, __c23, 0),
+          also_recommended: __S(768, __c24, 0),
           safe_to_batch: S.Boolean,
           rank_score: S.Number,
           integration: S.NullOr(S.String),
@@ -3004,7 +3006,7 @@ function __c0(j: number): any {
           capability: S.String,
           status: S.String,
           explanation: S.String,
-          blocked_by: __S(576, __c18, 0),
+          blocked_by: __S(608, __c19, 0),
         }),
       ).annotate({ identifier: "CapabilityReadiness" });
     case 4:
@@ -3015,7 +3017,7 @@ function __c0(j: number): any {
           source_scanned_at: S.NullOr(S.String),
           suggestions: __S(2, __c0, 2),
           readiness: __S(4, __c0, 4),
-          degraded: __S(576, __c18, 0),
+          degraded: __S(608, __c19, 0),
           truncated: S.Boolean,
           summary: S.String,
         }),
@@ -3037,7 +3039,7 @@ function __c1(j: number): any {
         ),
       ).annotate({ identifier: "GetMarketingAnalyticsSourceValidationRequest" });
     case 1:
-      return S.Record(S.String, __S(576, __c18, 0));
+      return S.Record(S.String, __S(608, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3070,7 +3072,7 @@ function __c2(j: number): any {
           distinct_users_30d: S.Number,
           pct_with_utm_source: S.Number,
           pct_with_utm_campaign: S.Number,
-          top_utm_sources: __S(768, __c24, 0),
+          top_utm_sources: __S(800, __c25, 0),
           is_already_a_goal: S.Boolean,
           suggestion_score: S.Number,
           suggestion_reason: S.String,
@@ -3122,7 +3124,7 @@ function __c3(j: number): any {
           integration: S.String,
           integration_display_name: S.String,
           suggested_clean_name: S.String,
-          raw_campaign_values: __S(576, __c18, 0),
+          raw_campaign_values: __S(608, __c19, 0),
           confidence: S.Number,
           method: S.String,
           reason: S.String,
@@ -3175,7 +3177,7 @@ function __c3(j: number): any {
           total_unmatched_events_in_window: S.Number,
           total_events_with_utm_in_window: S.Number,
           lookback_days_used: S.Number,
-          notes: __S(576, __c18, 0),
+          notes: __S(608, __c19, 0),
         }),
       ).annotate({ identifier: "UtmMappingSuggestionsResponse" });
   }
@@ -3206,8 +3208,6 @@ function __c4(j: number): any {
     case 2:
       return S.Array(__S(129, __c4, 1));
     case 3:
-      return S.Array(S.String);
-    case 4:
       return S.suspend(() =>
         S.Struct({
           field: S.String,
@@ -3215,15 +3215,15 @@ function __c4(j: number): any {
           kind: S.String,
           message: S.String,
           alternative_sources: __S(130, __c4, 2),
-          shared_with_integrations: __S(576, __c18, 0),
+          shared_with_integrations: __S(608, __c19, 0),
           missing_source_count: S.Number,
-          suggested_actions: __S(131, __c4, 3),
+          suggested_actions: __S(160, __c5, 0),
           mapping_candidate: S.String,
         }),
       ).annotate({ identifier: "UtmIssue" });
+    case 4:
+      return S.Array(__S(131, __c4, 3));
     case 5:
-      return S.Array(__S(132, __c4, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           campaign_name: S.String,
@@ -3234,12 +3234,12 @@ function __c4(j: number): any {
           impressions: S.Number,
           has_utm_events: S.Boolean,
           event_count: S.Number,
-          issues: __S(133, __c4, 5),
+          issues: __S(132, __c4, 4),
         }),
       ).annotate({ identifier: "CampaignAuditResult" });
+    case 6:
+      return S.Array(__S(133, __c4, 5));
     case 7:
-      return S.Array(__S(134, __c4, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
           utm_campaign: S.String,
@@ -3250,22 +3250,28 @@ function __c4(j: number): any {
           matched_campaign: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "UtmEvent" });
+    case 8:
+      return S.Array(__S(135, __c4, 7));
     case 9:
-      return S.Array(__S(136, __c4, 8));
-    case 10:
       return S.suspend(() =>
         S.Struct({
           total_campaigns: S.Number,
           campaigns_with_issues: S.Number,
           campaigns_without_issues: S.Number,
           total_spend_at_risk: S.Number,
-          results: __S(135, __c4, 7),
-          all_utm_events: __S(137, __c4, 9),
+          results: __S(134, __c4, 6),
+          all_utm_events: __S(136, __c4, 8),
         }),
       ).annotate({ identifier: "UtmAuditResponse" });
   }
 }
 function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3281,7 +3287,7 @@ function __c5(j: number): any {
         S.Struct({
           date_from: S.optional(S.NullOr(S.String)),
           date_to: S.optional(S.NullOr(S.String)),
-          daysOfWeek: S.optional(S.NullOr(__S(161, __c5, 1))),
+          daysOfWeek: S.optional(S.NullOr(__S(193, __c6, 1))),
           excludeIncompletePeriods: S.optional(S.NullOr(S.Boolean)),
           explicitDate: S.optional(S.NullOr(S.Boolean)),
         }),
@@ -3290,7 +3296,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           includeNonIntegrated: S.optional(S.NullOr(S.Boolean)),
-          integrationSourceIds: S.optional(S.NullOr(__S(576, __c18, 0))),
+          integrationSourceIds: S.optional(S.NullOr(__S(608, __c19, 0))),
         }),
       ).annotate({ identifier: "IntegrationFilter" });
     case 4:
@@ -3303,19 +3309,19 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "CustomBotCondition" });
     case 5:
-      return S.Array(__S(164, __c5, 4));
+      return S.Array(__S(196, __c6, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           category: S.optional(S.NullOr(S.String)),
           combiner: S.String,
           id: S.String,
-          items: __S(165, __c5, 5),
+          items: __S(197, __c6, 5),
           name: S.String,
         }),
       ).annotate({ identifier: "CustomBotRule" });
     case 7:
-      return S.Array(__S(166, __c5, 6));
+      return S.Array(__S(198, __c6, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -3326,18 +3332,18 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "CustomChannelCondition" });
     case 9:
-      return S.Array(__S(168, __c5, 8));
+      return S.Array(__S(200, __c6, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           channel_type: S.optional(S.String),
           combiner: S.optional(S.String),
           id: S.optional(S.String),
-          items: S.optional(__S(169, __c5, 9)),
+          items: S.optional(__S(201, __c6, 9)),
         }),
       ).annotate({ identifier: "CustomChannelRule" });
     case 11:
-      return S.Array(__S(170, __c5, 10));
+      return S.Array(__S(202, __c6, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -3348,7 +3354,7 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "DataWarehouseEventsModifier" });
     case 13:
-      return S.Array(__S(172, __c5, 12));
+      return S.Array(__S(204, __c6, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -3356,11 +3362,11 @@ function __c5(j: number): any {
           bounceRatePageViewMode: S.optional(S.NullOr(S.String)),
           convertToProjectTimezone: S.optional(S.NullOr(S.Boolean)),
           cookielessTrafficIsRegular: S.optional(S.NullOr(S.Boolean)),
-          customBotDefinitions: S.optional(S.NullOr(__S(167, __c5, 7))),
-          customChannelTypeRules: S.optional(S.NullOr(__S(171, __c5, 11))),
-          dataWarehouseEventsModifiers: S.optional(S.NullOr(__S(173, __c5, 13))),
+          customBotDefinitions: S.optional(S.NullOr(__S(199, __c6, 7))),
+          customChannelTypeRules: S.optional(S.NullOr(__S(203, __c6, 11))),
+          dataWarehouseEventsModifiers: S.optional(S.NullOr(__S(205, __c6, 13))),
           debug: S.optional(S.NullOr(S.Boolean)),
-          forceClickhouseDataSkippingIndexes: S.optional(S.NullOr(__S(576, __c18, 0))),
+          forceClickhouseDataSkippingIndexes: S.optional(S.NullOr(__S(608, __c19, 0))),
           formatCsvAllowDoubleQuotes: S.optional(S.NullOr(S.Boolean)),
           ignoreUnreadColumnSkipIndexes: S.optional(S.NullOr(S.Boolean)),
           inCohortVia: S.optional(S.NullOr(S.String)),
@@ -3399,12 +3405,10 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "HogQLQueryModifiers" });
     case 15:
-      return S.Array(S.Unknown);
+      return S.Array(__S(160, __c5, 0));
     case 16:
-      return S.Array(__S(175, __c5, 15));
-    case 17:
       return S.Array(S.Unknown);
-    case 18:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           active_cpu_time: S.optional(S.Number),
@@ -3414,7 +3418,7 @@ function __c5(j: number): any {
           time_elapsed: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ClickhouseQueryProgress" });
-    case 19:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           actionable: S.Boolean,
@@ -3427,28 +3431,28 @@ function __c5(j: number): any {
           message: S.String,
         }),
       ).annotate({ identifier: "QueryScanWarning" });
+    case 19:
+      return S.Array(__S(210, __c6, 18));
     case 20:
-      return S.Array(__S(179, __c5, 19));
-    case 21:
       return S.suspend(() =>
         S.Struct({
           assistant_prompt: S.optional(S.NullOr(S.String)),
-          findings: __S(180, __c5, 20),
+          findings: __S(211, __c6, 19),
           project_share: S.optional(S.NullOr(S.Number)),
           range_share: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "QueryScanAnalysis" });
-    case 22:
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          analysis: S.optional(S.NullOr(__S(181, __c5, 21))),
+          analysis: S.optional(S.NullOr(__S(212, __c6, 20))),
           analysis_requested: S.optional(S.NullOr(S.Boolean)),
           duration_ms: S.Number,
           killed: S.optional(S.NullOr(S.Boolean)),
           rows_read: S.Number,
         }),
       ).annotate({ identifier: "QueryScanSummary" });
-    case 23:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           budget_remaining_bytes: S.optional(S.NullOr(S.Number)),
@@ -3463,18 +3467,18 @@ function __c5(j: number): any {
           expiration_time: S.optional(S.NullOr(S.String)),
           id: S.optional(S.String),
           insight_id: S.optional(S.NullOr(S.Number)),
-          labels: S.optional(S.NullOr(__S(576, __c18, 0))),
+          labels: S.optional(S.NullOr(__S(608, __c19, 0))),
           pickup_time: S.optional(S.NullOr(S.String)),
           query_async: S.optional(S.Boolean),
-          query_progress: S.optional(S.NullOr(__S(178, __c5, 18))),
-          query_scan: S.optional(S.NullOr(__S(182, __c5, 22))),
+          query_progress: S.optional(S.NullOr(__S(209, __c6, 17))),
+          query_scan: S.optional(S.NullOr(__S(213, __c6, 21))),
           results: S.optional(S.Unknown),
           start_time: S.optional(S.NullOr(S.String)),
           task_id: S.optional(S.NullOr(S.String)),
           team_id: S.optional(S.Number),
         }),
       ).annotate({ identifier: "QueryStatus" });
-    case 24:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           date_from: S.optional(S.String),
@@ -3482,7 +3486,7 @@ function __c5(j: number): any {
           read_from: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResolvedDateRangeResponse" });
-    case 25:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           changeFromPreviousPct: S.optional(S.NullOr(S.Number)),
@@ -3494,27 +3498,27 @@ function __c5(j: number): any {
           value: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "MarketingAnalyticsItem" });
+    case 25:
+      return S.Array(__S(216, __c6, 24));
     case 26:
-      return S.Array(__S(185, __c5, 25));
+      return S.Array(__S(217, __c6, 25));
     case 27:
-      return S.Array(__S(186, __c5, 26));
-    case 28:
       return S.suspend(() =>
         S.Struct({
           denominator: S.optional(S.NullOr(S.Number)),
           numerator: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SamplingRate" });
-    case 29:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           k: S.optional(S.String),
           t: S.optional(S.Number),
         }),
       ).annotate({ identifier: "QueryTiming" });
+    case 29:
+      return S.Array(__S(220, __c6, 28));
     case 30:
-      return S.Array(__S(189, __c5, 29));
-    case 31:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -3523,13 +3527,13 @@ function __c5(j: number): any {
           uses_history_table: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "DataWarehouseSourceUsage" });
+    case 31:
+      return S.Array(__S(222, __c6, 30));
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(191, __c5, 31));
-    case 1:
       return S.suspend(() =>
         S.Struct({
           can_act: S.Boolean,
@@ -3540,43 +3544,43 @@ function __c6(j: number): any {
           view_name: S.String,
         }),
       ).annotate({ identifier: "WarehouseSuggestionNote" });
+    case 1:
+      return S.Array(__S(224, __c7, 0));
     case 2:
-      return S.Array(__S(193, __c6, 1));
-    case 3:
       return S.Array(S.Unknown);
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          columns: S.optional(S.NullOr(__S(736, __c23, 0))),
+          columns: S.optional(S.NullOr(__S(768, __c24, 0))),
           dataComputedAt: S.optional(S.NullOr(S.String)),
           error: S.optional(S.NullOr(S.String)),
           hasMore: S.optional(S.NullOr(S.Boolean)),
           hogql: S.optional(S.NullOr(S.String)),
           latestDayComputedAt: S.optional(S.NullOr(S.String)),
           limit: S.optional(S.NullOr(S.Number)),
-          modifiers: S.optional(S.NullOr(__S(174, __c5, 14))),
+          modifiers: S.optional(S.NullOr(__S(206, __c6, 14))),
           offset: S.optional(S.NullOr(S.Number)),
           precomputeNotReady: S.optional(S.NullOr(S.Boolean)),
-          query_status: S.optional(S.NullOr(__S(183, __c5, 23))),
-          resolved_compare_date_range: S.optional(S.NullOr(__S(184, __c5, 24))),
-          resolved_date_range: S.optional(S.NullOr(__S(184, __c5, 24))),
-          results: S.optional(__S(187, __c5, 27)),
-          samplingRate: S.optional(S.NullOr(__S(188, __c5, 28))),
-          timings: S.optional(S.NullOr(__S(190, __c5, 30))),
-          types: S.optional(S.NullOr(__S(736, __c23, 0))),
-          used_data_warehouse_sources: S.optional(S.NullOr(__S(192, __c6, 0))),
-          warehouse_suggestions: S.optional(S.NullOr(__S(194, __c6, 2))),
-          warnings: S.optional(S.NullOr(__S(195, __c6, 3))),
+          query_status: S.optional(S.NullOr(__S(214, __c6, 22))),
+          resolved_compare_date_range: S.optional(S.NullOr(__S(215, __c6, 23))),
+          resolved_date_range: S.optional(S.NullOr(__S(215, __c6, 23))),
+          results: S.optional(__S(218, __c6, 26)),
+          samplingRate: S.optional(S.NullOr(__S(219, __c6, 27))),
+          timings: S.optional(S.NullOr(__S(221, __c6, 29))),
+          types: S.optional(S.NullOr(__S(768, __c24, 0))),
+          used_data_warehouse_sources: S.optional(S.NullOr(__S(223, __c6, 31))),
+          warehouse_suggestions: S.optional(S.NullOr(__S(225, __c7, 1))),
+          warnings: S.optional(S.NullOr(__S(226, __c7, 2))),
         }),
       ).annotate({ identifier: "MarketingAnalyticsTableQueryResponse" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
-          forceSamplingRate: S.optional(S.NullOr(__S(188, __c5, 28))),
+          forceSamplingRate: S.optional(S.NullOr(__S(219, __c6, 27))),
         }),
       ).annotate({ identifier: "WebAnalyticsSampling" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.NullOr(S.String)),
@@ -3585,50 +3589,50 @@ function __c6(j: number): any {
           scene: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "QueryLogTags" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           useDimensionalTables: S.optional(S.NullOr(S.Boolean)),
           useDimensionalTopKPaths: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "WebAnalyticsQueryModifiers" });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           aggregation_group_type_index: S.optional(S.NullOr(S.Number)),
-          compareFilter: S.optional(S.NullOr(__S(160, __c5, 0))),
+          compareFilter: S.optional(S.NullOr(__S(192, __c6, 0))),
           conversionGoal: S.optional(S.NullOr(S.Unknown)),
           dataColorTheme: S.optional(S.NullOr(S.Number)),
-          dateRange: S.optional(S.NullOr(__S(162, __c5, 2))),
+          dateRange: S.optional(S.NullOr(__S(194, __c6, 2))),
           doPathCleaning: S.optional(S.NullOr(S.Boolean)),
           draftConversionGoal: S.optional(S.NullOr(S.Unknown)),
           drillDownLevel: S.optional(S.NullOr(S.String)),
           filterTestAccounts: S.optional(S.NullOr(S.Boolean)),
           includeRevenue: S.optional(S.NullOr(S.Boolean)),
-          integrationFilter: S.optional(S.NullOr(__S(163, __c5, 3))),
+          integrationFilter: S.optional(S.NullOr(__S(195, __c6, 3))),
           interval: S.optional(S.NullOr(S.String)),
           kind: S.optional(S.String),
           limit: S.optional(S.NullOr(S.Number)),
-          modifiers: S.optional(S.NullOr(__S(174, __c5, 14))),
+          modifiers: S.optional(S.NullOr(__S(206, __c6, 14))),
           offset: S.optional(S.NullOr(S.Number)),
-          orderBy: S.optional(S.NullOr(__S(176, __c5, 16))),
-          properties: S.optional(__S(177, __c5, 17)),
-          response: S.optional(S.NullOr(__S(196, __c6, 4))),
-          sampling: S.optional(S.NullOr(__S(197, __c6, 5))),
+          orderBy: S.optional(S.NullOr(__S(207, __c6, 15))),
+          properties: S.optional(__S(208, __c6, 16)),
+          response: S.optional(S.NullOr(__S(227, __c7, 3))),
+          sampling: S.optional(S.NullOr(__S(228, __c7, 4))),
           samplingFactor: S.optional(S.NullOr(S.Number)),
-          select: S.optional(S.NullOr(__S(576, __c18, 0))),
-          tags: S.optional(S.NullOr(__S(198, __c6, 6))),
+          select: S.optional(S.NullOr(__S(608, __c19, 0))),
+          tags: S.optional(S.NullOr(__S(229, __c7, 5))),
           useSessionsTable: S.optional(S.NullOr(S.Boolean)),
           version: S.optional(S.NullOr(S.Number)),
-          webQueryModifiers: S.optional(S.NullOr(__S(199, __c6, 7))),
+          webQueryModifiers: S.optional(S.NullOr(__S(230, __c7, 6))),
         }),
       ).annotate({ identifier: "MarketingAnalyticsTableQuery" });
-    case 9:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           client_query_id: S.optional(S.String),
-          source: __S(200, __c6, 8),
+          source: __S(231, __c7, 7),
           goal_id: S.String,
           group: S.String,
           source_name: S.optional(S.String),
@@ -3643,23 +3647,23 @@ function __c6(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListMarketingAnalyticsConversionRecordingsRequest" });
-    case 10:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          session_ids: __S(576, __c18, 0),
+          session_ids: __S(608, __c19, 0),
           has_more: S.Boolean,
           preparing: S.Boolean,
         }),
       ).annotate({ identifier: "ConversionRecordingsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          ops: __S(736, __c23, 0),
+          ops: __S(768, __c24, 0),
           source: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -3672,14 +3676,14 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          applied: __S(736, __c23, 0),
-          undo_ops: __S(736, __c23, 0),
+          applied: __S(768, __c24, 0),
+          undo_ops: __S(768, __c24, 0),
           marketing_analytics_config: S.Unknown,
         }),
       ).annotate({ identifier: "ApplySetupOpsResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3696,7 +3700,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "MarketingAnalyticsConversionGoalsCreateCreateRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3714,7 +3718,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "MarketingAnalyticsConversionGoalsUpdatePartialUpdateRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3731,7 +3735,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "MarketingAnalyticsConversionRecommendationsStartCreateRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3751,7 +3755,7 @@ function __c11(j: number): any {
       });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3768,7 +3772,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteMarketingAnalyticsConversionGoalDestroyRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -3776,12 +3780,12 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           goal: S.Unknown,
-          conversion_goals: __S(416, __c13, 0),
+          conversion_goals: __S(448, __c14, 0),
         }),
       ).annotate({ identifier: "ConversionGoalWriteResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3797,7 +3801,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetMarketingAnalyticsConversionGoalRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3819,11 +3823,11 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "ConversionGoalSummary" });
     case 1:
-      return S.Array(__S(480, __c15, 0));
+      return S.Array(__S(512, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          goals: __S(481, __c15, 1),
+          goals: __S(513, __c16, 1),
           attribution_window_days: S.Number,
           attribution_mode: S.String,
           has_misconfigured: S.Boolean,
@@ -3831,7 +3835,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ConversionGoalsListResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3847,7 +3851,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetMarketingAnalyticsConversionRecommendationRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3873,8 +3877,8 @@ function __c17(j: number): any {
           description: S.optional(S.String),
           count: S.optional(S.NullOr(S.Number)),
           distinct_users: S.optional(S.NullOr(S.Number)),
-          numeric_properties: S.optional(__S(576, __c18, 0)),
-          property_names: S.optional(__S(576, __c18, 0)),
+          numeric_properties: S.optional(__S(608, __c19, 0)),
+          property_names: S.optional(__S(608, __c19, 0)),
           already_configured: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ConversionCandidate" });
@@ -3885,39 +3889,39 @@ function __c17(j: number): any {
           name: S.String,
           reason: S.String,
           intent: S.String,
-          questions: __S(576, __c18, 0),
-          candidate: __S(545, __c17, 1),
+          questions: __S(608, __c19, 0),
+          candidate: __S(577, __c18, 1),
           amount_property: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ConversionRecommendation" });
     case 3:
-      return S.Array(__S(546, __c17, 2));
+      return S.Array(__S(578, __c18, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          recommendations: S.optional(__S(547, __c17, 3)),
-          limitations: S.optional(__S(576, __c18, 0)),
+          recommendations: S.optional(__S(579, __c18, 3)),
+          limitations: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "ConversionRecommendationResults" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           generation_disabled_reason: S.NullOr(S.String),
-          latest_run: S.NullOr(__S(544, __c17, 0)),
-          result_run: S.NullOr(__S(544, __c17, 0)),
-          results: __S(548, __c17, 4),
+          latest_run: S.NullOr(__S(576, __c18, 0)),
+          result_run: S.NullOr(__S(576, __c18, 0)),
+          results: __S(580, __c18, 4),
           can_generate: S.Boolean,
         }),
       ).annotate({ identifier: "ConversionRecommendationState" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3933,19 +3937,19 @@ function __c19(j: number): any {
         ),
       ).annotate({ identifier: "GetMarketingAnalyticsDataSourceRequest" });
     case 1:
-      return S.Array(__S(642, __c20, 2));
+      return S.Array(__S(674, __c21, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          integrations: __S(609, __c19, 1),
+          integrations: __S(641, __c20, 1),
           has_any_data: S.Boolean,
           overall_status: S.String,
-          issues_summary: __S(576, __c18, 0),
+          issues_summary: __S(608, __c19, 0),
         }),
       ).annotate({ identifier: "DataSourceHealthResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3958,7 +3962,7 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "RequiredTableStatus" });
     case 1:
-      return S.Array(__S(640, __c20, 0));
+      return S.Array(__S(672, __c21, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3972,9 +3976,9 @@ function __c20(j: number): any {
           rows_last_24h: S.Number,
           rows_last_7d: S.Number,
           sources_map_present: S.Boolean,
-          schema_columns_mapped: __S(576, __c18, 0),
-          schema_columns_required_missing: __S(576, __c18, 0),
-          required_tables: __S(641, __c20, 1),
+          schema_columns_mapped: __S(608, __c19, 0),
+          schema_columns_required_missing: __S(608, __c19, 0),
+          required_tables: __S(673, __c21, 1),
           settings_url: S.String,
           schemas_url: S.NullOr(S.String),
           diagnosis: S.String,
@@ -3983,7 +3987,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DataSourceHealthEntry" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4009,7 +4013,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "UnmatchedUtmSample" });
     case 2:
-      return S.Array(__S(673, __c21, 1));
+      return S.Array(__S(705, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4020,7 +4024,7 @@ function __c21(j: number): any {
           events_unmatched_likely_yours_last_7d: S.Number,
           last_event_with_matching_utm_at: S.NullOr(S.String),
           matched_pct: S.Number,
-          sample_unmatched_utm_sources: __S(674, __c21, 2),
+          sample_unmatched_utm_sources: __S(706, __c22, 2),
           events_matched_paid_last_7d: S.Number,
           events_matched_tagged_medium_last_7d: S.Number,
         }),
@@ -4035,7 +4039,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "RecommendedAction" });
     case 5:
-      return S.Array(__S(676, __c21, 4));
+      return S.Array(__S(708, __c22, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -4044,26 +4048,26 @@ function __c21(j: number): any {
           display_name: S.String,
           overall_status: S.String,
           diagnosis: S.String,
-          data_source: S.optional(S.NullOr(__S(642, __c20, 2))),
-          attribution: S.optional(S.NullOr(__S(675, __c21, 3))),
-          recommended_actions: __S(677, __c21, 5),
+          data_source: S.optional(S.NullOr(__S(674, __c21, 2))),
+          attribution: S.optional(S.NullOr(__S(707, __c22, 3))),
+          recommended_actions: __S(709, __c22, 5),
         }),
       ).annotate({ identifier: "IntegrationDiagnostic" });
     case 7:
-      return S.Array(__S(678, __c21, 6));
+      return S.Array(__S(710, __c22, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          integrations: __S(679, __c21, 7),
+          integrations: __S(711, __c22, 7),
           overall_status: S.String,
           summary: S.String,
-          conversion_goals: S.optional(S.NullOr(__S(482, __c15, 2))),
-          recommended_actions: __S(677, __c21, 5),
+          conversion_goals: S.optional(S.NullOr(__S(514, __c16, 2))),
+          recommended_actions: __S(709, __c22, 5),
         }),
       ).annotate({ identifier: "MarketingDiagnosticResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4099,38 +4103,38 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "GoalEventSample" });
     case 3:
-      return S.Array(__S(706, __c22, 2));
+      return S.Array(__S(738, __c23, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           conversion_goal_id: S.String,
           goal_name: S.String,
           kind: S.String,
-          period: __S(705, __c22, 1),
+          period: __S(737, __c23, 1),
           total_count: S.Number,
           integrated_count: S.NullOr(S.Number),
           events_without_utm_source: S.NullOr(S.Number),
           events_with_unmatched_utm_source: S.NullOr(S.Number),
           non_integrated_count: S.NullOr(S.Number),
-          by_event: __S(768, __c24, 0),
-          by_utm_source: __S(768, __c24, 0),
-          by_matched_integration: __S(768, __c24, 0),
-          samples: __S(707, __c22, 3),
-          notes: __S(576, __c18, 0),
+          by_event: __S(800, __c25, 0),
+          by_utm_source: __S(800, __c25, 0),
+          by_matched_integration: __S(800, __c25, 0),
+          samples: __S(739, __c23, 3),
+          notes: __S(608, __c19, 0),
         }),
       ).annotate({ identifier: "GoalExplanation" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
   }
 }
 function __c24(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(736, __c23, 0));
+      return S.Array(S.Unknown);
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(768, __c24, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

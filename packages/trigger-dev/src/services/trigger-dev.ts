@@ -6152,7 +6152,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(560, __c70, 0).pipe(T.Query())),
+          page: S.optional(__S(560, __c70, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/bulk-actions", code: 200 })),
       ).annotate({ identifier: "ListBulkActionsV1Request" });
     case 1:
@@ -6346,8 +6346,8 @@ function __c77(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(560, __c70, 0).pipe(T.Query())),
-          filter: S.optional(__S(616, __c77, 0).pipe(T.Query())),
+          page: S.optional(__S(560, __c70, 0).pipe(T.Query(), T.DeepObject())),
+          filter: S.optional(__S(616, __c77, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/errors", code: 200 })),
       ).annotate({ identifier: "ListErrorsV1Request" });
     case 2:
@@ -6431,8 +6431,8 @@ function __c80(j: number): any {
       return S.suspend(() =>
         S.Struct({
           projectRef: S.String.pipe(T.Label()),
-          page: S.optional(__S(560, __c70, 0).pipe(T.Query())),
-          filter: S.optional(__S(640, __c80, 0).pipe(T.Query())),
+          page: S.optional(__S(560, __c70, 0).pipe(T.Query(), T.DeepObject())),
+          filter: S.optional(__S(640, __c80, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/projects/{projectRef}/runs", code: 200 })),
       ).annotate({ identifier: "ListProjectRunsV1Request" });
   }
@@ -6612,8 +6612,8 @@ function __c85(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(560, __c70, 0).pipe(T.Query())),
-          filter: S.optional(__S(680, __c85, 0).pipe(T.Query())),
+          page: S.optional(__S(560, __c70, 0).pipe(T.Query(), T.DeepObject())),
+          filter: S.optional(__S(680, __c85, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/runs", code: 200 })),
       ).annotate({ identifier: "ListRunsV1Request" });
   }
@@ -6662,8 +6662,8 @@ function __c87(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(560, __c70, 0).pipe(T.Query())),
-          filter: S.optional(__S(697, __c87, 1).pipe(T.Query())),
+          page: S.optional(__S(560, __c70, 0).pipe(T.Query(), T.DeepObject())),
+          filter: S.optional(__S(697, __c87, 1).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/sessions", code: 200 })),
       ).annotate({ identifier: "ListSessionsV1Request" });
     case 3:

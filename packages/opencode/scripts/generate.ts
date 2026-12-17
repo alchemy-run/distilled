@@ -14,6 +14,7 @@
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { streamsSseEvents } from "@distilled.cloud/dev/codegen/members";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
@@ -60,7 +61,11 @@ const opencodeSpec: SdkSpec = {
     },
   },
 
+  // `GET /api/event` and the session log answer Server-Sent Events, read as
+  // streaming operations (`serverStreaming` in scripts/convert.ts).
+  streams: true,
   operationDecl: {
+    extraConfig: (ctx) => (streamsSseEvents(ctx.op.def.traits) ? ["framing: T.sseEvents"] : []),
     contextType: "OpencodeOpContext",
     commonErrorType: "OpencodeOpError",
     serviceErrors: "OpencodeServiceErrors",

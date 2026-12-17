@@ -362,10 +362,13 @@ export interface CompareObjectItem {
   Views?: CompareViewItemList | null | undefined;
 }
 export type CompareObjectItemList = Array<CompareObjectItem>;
+export type CompareKeyValuePairOpt = KeyValuePairOption;
+export type CompareKeyValuePairOptList = Array<KeyValuePairOption>;
 export interface CompareObject {
   ObjectMode: string;
   ObjectItems?: CompareObjectItemList | undefined;
   AdvancedObjects?: StringList | null | undefined;
+  ExtraAttr?: CompareKeyValuePairOptList | undefined;
 }
 export interface CompareOptions {
   Method?: string | undefined;
@@ -5998,6 +6001,7 @@ function __c83(j: number): any {
           ObjectMode: S.String,
           ObjectItems: S.optional(__S(2663, __c83, 7)),
           AdvancedObjects: S.optional(S.NullOr(__S(128, __c4, 0))),
+          ExtraAttr: S.optional(__S(97, __c3, 1)),
         }),
       ).annotate({ identifier: "CompareObject" });
   }

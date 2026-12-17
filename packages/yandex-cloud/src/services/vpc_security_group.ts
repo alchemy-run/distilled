@@ -30,7 +30,11 @@ const TELEMETRY = {
 } as const;
 
 export type StringMap = { [key: string]: string | undefined };
-export type SecurityGroupRuleDirection = "DIRECTION_UNSPECIFIED" | "INGRESS" | "EGRESS";
+export type SecurityGroupRuleDirection =
+  | "DIRECTION_UNSPECIFIED"
+  | "INGRESS"
+  | "EGRESS"
+  | (string & {});
 export interface PortRange {
   /** The lowest port in the range. The value must be between 0 and 65535. */
   fromPort?: string | undefined;
@@ -50,7 +54,7 @@ export interface SecurityGroupRuleSpec {
   /** Rule labels as `` key:value `` pairs. Each map key must match the regular expression: `[a-z][-_./\\@0-9a-z]*`. Each map value must match the regular expression: `[-_./\\@0-9a-z]*`. The length of each map key must be between 1 and 63. The length of each map value must be less than or equal to 63. The number of elements must be less than or equal to 64. */
   labels?: StringMap | undefined;
   /** The direction of network traffic allowed by this rule. This field is required. */
-  direction?: SecurityGroupRuleDirection | (string & {}) | undefined;
+  direction?: SecurityGroupRuleDirection | undefined;
   /** The range of ports that allow traffic to pass through. Null value means any port. */
   ports?: PortRange | undefined;
   /** Protocol name. */
@@ -142,7 +146,8 @@ export type SecurityGroupStatus =
   | "CREATING"
   | "ACTIVE"
   | "UPDATING"
-  | "DELETING";
+  | "DELETING"
+  | (string & {});
 export interface SecurityGroupRule {
   /** ID of the rule. */
   id: string;

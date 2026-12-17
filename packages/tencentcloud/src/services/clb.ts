@@ -343,6 +343,7 @@ export interface CreateClsLogSetResponse {
 export interface TierItem {
   Models: StringList;
   TierName: string;
+  TierDescription?: string | undefined;
 }
 export type TierItemList = Array<TierItem>;
 export interface IntentRouterDecisionModelConfig {
@@ -355,6 +356,7 @@ export interface CreateIntentRouterRequest {
   Tiers: TierItemList;
   RouterDescribe?: string | undefined;
   DecisionModelConfig?: IntentRouterDecisionModelConfig | undefined;
+  DecisionThreshold?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1401,6 +1403,7 @@ export interface DescribeIntentRoutersRequest {
 export interface IntentRouterTierItem {
   Models?: StringList | undefined;
   TierName?: string | undefined;
+  TierDescription?: string | undefined;
 }
 export type IntentRouterTierItemList = Array<IntentRouterTierItem>;
 export interface IntentRouterItem {
@@ -1412,6 +1415,7 @@ export interface IntentRouterItem {
   Tiers?: IntentRouterTierItemList | undefined;
   DecisionModelConfig?: IntentRouterDecisionModelConfig | undefined;
   UpdatedTime?: string | undefined;
+  DecisionThreshold?: number | undefined;
 }
 export type IntentRouterItemList = Array<IntentRouterItem>;
 export interface DescribeIntentRoutersResponse {
@@ -2908,6 +2912,7 @@ export interface ModifyIntentRouterAttributeRequest {
   RouterDescribe?: string | undefined;
   Tiers?: TierItemList | undefined;
   DecisionModelConfig?: IntentRouterDecisionModelConfig | undefined;
+  DecisionThreshold?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -6834,6 +6839,7 @@ function __c30(j: number): any {
           RouterDescribe: S.optional(S.String),
           Tiers: S.optional(__S(1329, __c83, 1)),
           DecisionModelConfig: S.optional(__S(1344, __c84, 0)),
+          DecisionThreshold: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -7918,6 +7924,7 @@ function __c82(j: number): any {
           Tiers: __S(1329, __c83, 1),
           RouterDescribe: S.optional(S.String),
           DecisionModelConfig: S.optional(__S(1344, __c84, 0)),
+          DecisionThreshold: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "clb", version: "2018-03-17", action: "CreateIntentRouter" })),
       ).annotate({ identifier: "CreateIntentRouterRequest" });
@@ -7937,6 +7944,7 @@ function __c83(j: number): any {
         S.Struct({
           Models: __S(32, __c2, 0),
           TierName: S.String,
+          TierDescription: S.optional(S.String),
         }),
       ).annotate({ identifier: "TierItem" });
     case 1:
@@ -9774,6 +9782,7 @@ function __c158(j: number): any {
         S.Struct({
           Models: S.optional(__S(32, __c2, 0)),
           TierName: S.optional(S.String),
+          TierDescription: S.optional(S.String),
         }),
       ).annotate({ identifier: "IntentRouterTierItem" });
     case 2:
@@ -9789,6 +9798,7 @@ function __c158(j: number): any {
           Tiers: S.optional(__S(2530, __c158, 2)),
           DecisionModelConfig: S.optional(__S(1344, __c84, 0)),
           UpdatedTime: S.optional(S.String),
+          DecisionThreshold: S.optional(S.Number),
         }),
       ).annotate({ identifier: "IntentRouterItem" });
     case 4:

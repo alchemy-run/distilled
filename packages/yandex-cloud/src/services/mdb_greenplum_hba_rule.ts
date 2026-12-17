@@ -32,13 +32,20 @@ export type HBARuleConnectionType =
   | "CONNECTION_TYPE_UNSPECIFIED"
   | "HOST"
   | "HOSTSSL"
-  | "HOSTNOSSL";
-export type HBARuleAuthMethod = "AUTH_METHOD_UNSPECIFIED" | "MD5" | "LDAP" | "REJECT" | "IAM";
+  | "HOSTNOSSL"
+  | (string & {});
+export type HBARuleAuthMethod =
+  | "AUTH_METHOD_UNSPECIFIED"
+  | "MD5"
+  | "LDAP"
+  | "REJECT"
+  | "IAM"
+  | (string & {});
 export interface HBARule {
   /** Priority of the Greenplum® cluster rule. */
   priority?: string | undefined;
   /** Connection type of the Greenplum® cluster rule. */
-  connectionType?: HBARuleConnectionType | (string & {}) | undefined;
+  connectionType?: HBARuleConnectionType | undefined;
   /** Specifies which database names this record matches. */
   database?: string | undefined;
   /** Specifies which database role names this user matches. */
@@ -46,7 +53,7 @@ export interface HBARule {
   /** Specifies the client machine addresses that this record matches. */
   address?: string | undefined;
   /** Specifies the authentication method to use when a connection matches this record. https://gpdb.docs.pivotal.io/6-6/security-guide/topics/Authenticate.html */
-  authMethod?: HBARuleAuthMethod | (string & {}) | undefined;
+  authMethod?: HBARuleAuthMethod | undefined;
 }
 export interface CreateHBARuleRequest {
   /** ID of the Greenplum cluster. To get the Greenplum cluster ID use a [ClusterService.List] request. */

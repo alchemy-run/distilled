@@ -35,12 +35,12 @@ export interface PushRule {
   /** Turns off scan rule. */
   disabled?: boolean | undefined;
 }
-export type ScheduledRuleIntervalUnit = "INTERVAL_UNIT_UNSPECIFIED" | "DAYS";
+export type ScheduledRuleIntervalUnit = "INTERVAL_UNIT_UNSPECIFIED" | "DAYS" | (string & {});
 export interface ScheduledRule {
   /** Amount of time units for the scan interval. */
   amount?: string | undefined;
   /** Unit for the scan interval. */
-  intervalUnit?: ScheduledRuleIntervalUnit | (string & {}) | undefined;
+  intervalUnit?: ScheduledRuleIntervalUnit | undefined;
   /** List of paths that are scanned with rule. Child paths are included into parent node. "*" - means all artifacts in registry */
   paths?: StringList | undefined;
   /** Turns off scan rule. */

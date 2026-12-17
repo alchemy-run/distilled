@@ -3910,6 +3910,7 @@ export interface TopicInfo {
   IsSourceFrom?: boolean | undefined;
   BillingMode?: number | undefined;
   NewBillingMode?: number | undefined;
+  EnableClsAuditLog?: boolean | undefined;
 }
 export type TopicInfoList = Array<TopicInfo>;
 export interface DescribeTopicsResponse {
@@ -12391,6 +12392,7 @@ function __c102(j: number): any {
           IsSourceFrom: S.optional(S.Boolean),
           BillingMode: S.optional(S.Number),
           NewBillingMode: S.optional(S.Number),
+          EnableClsAuditLog: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TopicInfo" });
     case 2:

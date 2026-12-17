@@ -1431,8 +1431,7 @@ export interface CommonQueryDslRandomScoreFunction {
 }
 /** Specifies any named parameters that are passed into the script as variables. Use parameters instead of hard-coded values to decrease compilation time. */
 export type CommonInlineScriptCase1ParamsMap = { [key: string]: unknown | undefined };
-export type CommonBuiltinScriptLanguage = "expression" | "java" | "mustache" | "painless";
-export type CommonScriptLanguage = CommonBuiltinScriptLanguage | string;
+export type CommonScriptLanguage = "expression" | "java" | "mustache" | "painless" | (string & {});
 export type CommonInlineScriptCase1OptionsMap = { [key: string]: string | undefined };
 export interface CommonInlineScriptCase1 {
   /** Specifies any named parameters that are passed into the script as variables. Use parameters instead of hard-coded values to decrease compilation time. */
@@ -1975,6 +1974,7 @@ export interface CommonQueryDslKnnQuery {
   method_parameters?: CommonQueryDslKnnQueryMethodParametersMap | undefined;
   rescore?: CommonQueryDslKnnQueryRescore | undefined;
   expand_nested_docs?: boolean | undefined;
+  ignore_unmapped?: boolean | undefined;
 }
 export type CommonQueryDslQueryContainerKnnMap = {
   [key: string]: CommonQueryDslKnnQuery | undefined;
@@ -2435,7 +2435,8 @@ export interface CommonQueryDslScriptScoreQuery {
 }
 /** Array of fields you wish to search. Accepts wildcard expressions. You also can boost relevance scores for matches to particular fields using a caret (`^`) notation. Defaults to the `index.query.default_field index` setting, which has a default value of `*`. */
 export type CommonQueryDslSimpleQueryStringQueryFieldsList = Array<string>;
-export type CommonQueryDslSimpleQueryStringFlag =
+/** Query flags can be either a single flag or a combination of flags (e.g. `OR|AND|PREFIX`). */
+export type CommonQueryDslSimpleQueryStringFlags =
   | "ALL"
   | "AND"
   | "ESCAPE"
@@ -2448,9 +2449,8 @@ export type CommonQueryDslSimpleQueryStringFlag =
   | "PRECEDENCE"
   | "PREFIX"
   | "SLOP"
-  | "WHITESPACE";
-/** Query flags can be either a single flag or a combination of flags (e.g. `OR|AND|PREFIX`). */
-export type CommonQueryDslSimpleQueryStringFlags = CommonQueryDslSimpleQueryStringFlag | string;
+  | "WHITESPACE"
+  | (string & {});
 export interface CommonQueryDslSimpleQueryStringQuery {
   /** Floating point number used to decrease or increase the relevance scores of the query. Boost values are relative to the default value of 1.0. A boost value between 0 and 1.0 decreases the relevance score. A value greater than 1.0 increases the relevance score. */
   boost?: number | undefined;
@@ -7936,6 +7936,8 @@ export interface CommonAnalysisSynonymGraphTokenFilter {
   expand?: boolean | undefined;
   format?: CommonAnalysisSynonymFormat | (string & {}) | undefined;
   lenient?: boolean | undefined;
+  /** The name of the analyzer used to parse the synonym rules instead of the filter's own analysis chain. Built-in and plugin-provided analyzers are supported; analyzers defined in the index settings are supported starting with OpenSearch 3.6. An unresolved name falls back to the filter's analysis chain. */
+  synonym_analyzer?: string | undefined;
   synonyms?: CommonAnalysisSynonymGraphTokenFilterSynonymsList | undefined;
   synonyms_path?: string | undefined;
   tokenizer?: string | undefined;
@@ -7949,6 +7951,8 @@ export interface CommonAnalysisSynonymTokenFilter {
   expand?: boolean | undefined;
   format?: CommonAnalysisSynonymFormat | (string & {}) | undefined;
   lenient?: boolean | undefined;
+  /** The name of the analyzer used to parse the synonym rules instead of the filter's own analysis chain. Built-in and plugin-provided analyzers are supported; analyzers defined in the index settings are supported starting with OpenSearch 3.6. An unresolved name falls back to the filter's analysis chain. */
+  synonym_analyzer?: string | undefined;
   synonyms?: CommonAnalysisSynonymTokenFilterSynonymsList | undefined;
   synonyms_path?: string | undefined;
   tokenizer?: string | undefined;
@@ -18202,6 +18206,31 @@ export interface IngestCommonUrlDecodeProcessor {
   target_field?: string | undefined;
 }
 /** Handle failures for the processor. */
+export type IngestCommonUriPartsProcessorOnFailureList = Array<IngestCommonProcessorContainer>;
+/** Parses a URI and writes its parts to `target_field`: `original`, `scheme`, `domain`, `port`, `path`, `extension`, `query`, `fragment`, `user_info`, `username` and `password`. A part that is absent or empty is omitted. `port` is an integer, every other part is a string, and for an IPv6 host `domain` keeps its brackets. `path`, `query`, `fragment`, `user_info`, `username` and `password` are not percent-decoded. */
+export interface IngestCommonUriPartsProcessor {
+  /** Description of the processor. Useful for describing the purpose of the processor or its configuration. */
+  description?: string | undefined;
+  /** Conditionally execute the processor. */
+  if?: string | undefined;
+  /** Ignore failures for the processor. */
+  ignore_failure?: boolean | undefined;
+  /** Handle failures for the processor. */
+  on_failure?: IngestCommonUriPartsProcessorOnFailureList | undefined;
+  /** Identifier for the processor. Useful for debugging and metrics. */
+  tag?: string | undefined;
+  /** The field that contains the URI. The processor fails if the field is missing or `null` (unless `ignore_missing` is `true`), or if the value is not a string, is empty, is not a valid URI, is an opaque URI such as `mailto:`, or has a port above 65535. */
+  field: string;
+  /** If `true` and `field` does not exist or is `null`, the processor quietly exits without modifying the document. */
+  ignore_missing?: boolean | undefined;
+  /** If `true`, the processor copies the URI as it was given to `<target_field>.original`. */
+  keep_original?: boolean | undefined;
+  /** If `true`, the processor removes `field` after it parses the URI. The pipeline cannot be created if `field` is the same as `target_field` or is nested in it. */
+  remove_if_successful?: boolean | undefined;
+  /** The field that receives the parts of the URI. The processor replaces an existing value of this field. */
+  target_field?: string | undefined;
+}
+/** Handle failures for the processor. */
 export type IngestCommonBytesProcessorOnFailureList = Array<IngestCommonProcessorContainer>;
 export interface IngestCommonBytesProcessor {
   /** Description of the processor. Useful for describing the purpose of the processor or its configuration. */
@@ -18292,6 +18321,21 @@ export interface IngestCommonDropProcessor {
   tag?: string | undefined;
 }
 /** Handle failures for the processor. */
+export type IngestCommonTerminateProcessorOnFailureList = Array<IngestCommonProcessorContainer>;
+/** Ends the pipeline that it runs in: the processors that follow it in that pipeline are skipped, and the document is indexed as if the pipeline had finished. Unlike `drop`, the document is not discarded, and unlike `fail`, this is not an error. A pipeline that called this one with the `pipeline` processor carries on, and the `final_pipeline` of the index still runs. Inside a `foreach` processor, the loop still finishes all its iterations before the pipeline ends. */
+export interface IngestCommonTerminateProcessor {
+  /** Description of the processor. Useful for describing the purpose of the processor or its configuration. */
+  description?: string | undefined;
+  /** Conditionally execute the processor. */
+  if?: string | undefined;
+  /** Ignore failures for the processor. */
+  ignore_failure?: boolean | undefined;
+  /** Handle failures for the processor. */
+  on_failure?: IngestCommonTerminateProcessorOnFailureList | undefined;
+  /** Identifier for the processor. Useful for debugging and metrics. */
+  tag?: string | undefined;
+}
+/** Handle failures for the processor. */
 export type IngestCommonCircleProcessorOnFailureList = Array<IngestCommonProcessorContainer>;
 export type IngestCommonShapeType = "geo_shape" | "xy_shape";
 export interface IngestCommonCircleProcessor {
@@ -18332,6 +18376,8 @@ export interface IngestCommonTextEmbeddingProcessor {
   /** Contains key-value pairs that specify the mapping of a text field to a vector field. */
   field_map: IngestCommonTextEmbeddingProcessorFieldMapMap;
   batch_size?: number | undefined;
+  /** Whether to skip generating an embedding when the target field already exists and the source text has not changed. Default is false. */
+  skip_existing?: boolean | undefined;
 }
 /** Handle failures for the processor. */
 export type IngestCommonSparseEncodingProcessorOnFailureList =
@@ -18353,6 +18399,8 @@ export interface IngestCommonSparseEncodingProcessor {
   /** Contains key-value pairs that specify the mapping of a text field to a sparse vector field. */
   field_map: IngestCommonSparseEncodingProcessorFieldMapMap;
   batch_size?: number | undefined;
+  /** Whether to skip generating sparse vectors when the target field already exists and the source text has not changed. Default is false. */
+  skip_existing?: boolean | undefined;
 }
 /** Handle failures for the processor. */
 export type IngestCommonTextImageEmbeddingProcessorOnFailureList =
@@ -18375,6 +18423,8 @@ export interface IngestCommonTextImageEmbeddingProcessor {
   model_id: string;
   /** Contains key-value pairs that specify the mapping of text/image fields to a vector field. */
   field_map: IngestCommonTextImageEmbeddingProcessorFieldMapMap;
+  /** Whether to skip generating an embedding when the target field already exists and the mapped text and image fields have not changed. Default is false. */
+  skip_existing?: boolean | undefined;
 }
 /** Handle failures for the processor. */
 export type IngestCommonTextChunkingProcessorOnFailureList = Array<IngestCommonProcessorContainer>;
@@ -18442,11 +18492,13 @@ export interface IngestCommonProcessorContainer {
   trim?: IngestCommonTrimProcessor | undefined;
   uppercase?: IngestCommonUppercaseProcessor | undefined;
   urldecode?: IngestCommonUrlDecodeProcessor | undefined;
+  uri_parts?: IngestCommonUriPartsProcessor | undefined;
   bytes?: IngestCommonBytesProcessor | undefined;
   dissect?: IngestCommonDissectProcessor | undefined;
   set_security_user?: IngestCommonSetSecurityUserProcessor | undefined;
   pipeline?: IngestCommonPipelineProcessor | undefined;
   drop?: IngestCommonDropProcessor | undefined;
+  terminate?: IngestCommonTerminateProcessor | undefined;
   circle?: IngestCommonCircleProcessor | undefined;
   text_embedding?: IngestCommonTextEmbeddingProcessor | undefined;
   sparse_encoding?: IngestCommonSparseEncodingProcessor | undefined;
@@ -37647,7 +37699,7 @@ export const clusterDescribeSettings: API.OperationMethod<
   span: "ClusterDescribeSettings",
 }));
 
-export type ClusterExistsComponentTemplateError = OpenSearchOpError;
+export type ClusterExistsComponentTemplateError = NotFound | OpenSearchOpError;
 /** Returns information about whether a particular component template exist. */
 export const clusterExistsComponentTemplate: API.OperationMethod<
   ClusterExistsComponentTemplateRequest,
@@ -37657,7 +37709,7 @@ export const clusterExistsComponentTemplate: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21696, __c678, 0) as any as S.Schema<ClusterExistsComponentTemplateRequest>,
   output: __S(23776, __c743, 0) as any as S.Schema<ClusterExistsComponentTemplateResponse>,
-  errors: [],
+  errors: [NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
   retry: Retry.Retry,
@@ -39271,7 +39323,7 @@ export const indicesExistsAliasByName: API.OperationMethod<
   span: "IndicesExistsAliasByName",
 }));
 
-export type IndicesExistsIndexTemplateError = OpenSearchOpError;
+export type IndicesExistsIndexTemplateError = NotFound | OpenSearchOpError;
 /** Returns information about whether a particular index template exists. */
 export const indicesExistsIndexTemplate: API.OperationMethod<
   IndicesExistsIndexTemplateRequest,
@@ -39281,7 +39333,7 @@ export const indicesExistsIndexTemplate: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2208, __c69, 0) as any as S.Schema<IndicesExistsIndexTemplateRequest>,
   output: __S(23776, __c743, 0) as any as S.Schema<IndicesExistsIndexTemplateResponse>,
-  errors: [],
+  errors: [NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
   retry: Retry.Retry,
@@ -39289,7 +39341,7 @@ export const indicesExistsIndexTemplate: API.OperationMethod<
   span: "IndicesExistsIndexTemplate",
 }));
 
-export type IndicesExistsTemplateError = OpenSearchOpError;
+export type IndicesExistsTemplateError = NotFound | OpenSearchOpError;
 /** Returns information about whether a particular index template exists. */
 export const indicesExistsTemplate: API.OperationMethod<
   IndicesExistsTemplateRequest,
@@ -39299,7 +39351,7 @@ export const indicesExistsTemplate: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2240, __c70, 0) as any as S.Schema<IndicesExistsTemplateRequest>,
   output: __S(23776, __c743, 0) as any as S.Schema<IndicesExistsTemplateResponse>,
-  errors: [],
+  errors: [NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
   retry: Retry.Retry,
@@ -49785,7 +49837,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lang: S.Unknown,
+          lang: S.String,
           options: S.optional(__S(23904, __c747, 0)),
           source: S.String,
         }),
@@ -49895,7 +49947,7 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           contexts: __S(32, __c1, 0),
-          language: S.Unknown,
+          language: S.String,
         }),
       ).annotate({ identifier: "CoreGetScriptLanguagesLanguageContext" });
     case 2:
@@ -53761,7 +53813,7 @@ function __c175(j: number): any {
 function __c176(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5666, __c177, 2)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5667, __c177, 3)));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -53888,7 +53940,7 @@ function __c176(j: number): any {
           tag: S.optional(S.String),
           field: S.String,
           ignore_missing: S.optional(S.Boolean),
-          processor: S.suspend(() => __S(5666, __c177, 2)),
+          processor: S.suspend(() => __S(5667, __c177, 3)),
         }),
       ).annotate({ identifier: "IngestCommonForeachProcessor" });
     case 10:
@@ -54091,13 +54143,28 @@ function __c176(j: number): any {
           ignore_failure: S.optional(S.Boolean),
           on_failure: S.optional(__S(5632, __c176, 0)),
           tag: S.optional(S.String),
+          field: S.String,
+          ignore_missing: S.optional(S.Boolean),
+          keep_original: S.optional(S.Boolean),
+          remove_if_successful: S.optional(S.Boolean),
+          target_field: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IngestCommonUriPartsProcessor" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          if: S.optional(S.String),
+          ignore_failure: S.optional(S.Boolean),
+          on_failure: S.optional(__S(5632, __c176, 0)),
+          tag: S.optional(S.String),
           append_separator: S.optional(S.String),
           field: S.String,
           ignore_missing: S.optional(S.Boolean),
           pattern: S.String,
         }),
       ).annotate({ identifier: "IngestCommonDissectProcessor" });
-    case 24:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
@@ -54109,7 +54176,7 @@ function __c176(j: number): any {
           properties: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "IngestCommonSetSecurityUserProcessor" });
-    case 25:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
@@ -54121,7 +54188,7 @@ function __c176(j: number): any {
           ignore_missing_pipeline: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IngestCommonPipelineProcessor" });
-    case 26:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
@@ -54131,7 +54198,7 @@ function __c176(j: number): any {
           tag: S.optional(S.String),
         }),
       ).annotate({ identifier: "IngestCommonDropProcessor" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
@@ -54146,19 +54213,6 @@ function __c176(j: number): any {
           target_field: S.optional(S.String),
         }),
       ).annotate({ identifier: "IngestCommonCircleProcessor" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          if: S.optional(S.String),
-          ignore_failure: S.optional(S.Boolean),
-          on_failure: S.optional(__S(5632, __c176, 0)),
-          tag: S.optional(S.String),
-          model_id: S.String,
-          field_map: __S(23904, __c747, 0),
-          batch_size: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "IngestCommonTextEmbeddingProcessor" });
     case 29:
       return S.suspend(() =>
         S.Struct({
@@ -54169,9 +54223,24 @@ function __c176(j: number): any {
           tag: S.optional(S.String),
           model_id: S.String,
           field_map: __S(23904, __c747, 0),
+          batch_size: S.optional(S.Number),
+          skip_existing: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "IngestCommonTextEmbeddingProcessor" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          if: S.optional(S.String),
+          ignore_failure: S.optional(S.Boolean),
+          on_failure: S.optional(__S(5632, __c176, 0)),
+          tag: S.optional(S.String),
+          model_id: S.String,
+          field_map: __S(23904, __c747, 0),
+          skip_existing: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IngestCommonTextImageEmbeddingProcessor" });
-    case 30:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           token_limit: S.optional(S.Number),
@@ -54180,13 +54249,6 @@ function __c176(j: number): any {
           max_chunk_limit: S.optional(S.Number),
         }),
       ).annotate({ identifier: "IngestCommonFixedTokenLengthChunkingAlgorithm" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          delimiter: S.optional(S.String),
-          max_chunk_limit: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "IngestCommonDelimiterChunkingAlgorithm" });
   }
 }
 function __c177(j: number): any {
@@ -54194,11 +54256,18 @@ function __c177(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fixed_token_length: S.optional(__S(5662, __c176, 30)),
-          delimiter: S.optional(__S(5663, __c176, 31)),
+          delimiter: S.optional(S.String),
+          max_chunk_limit: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "IngestCommonDelimiterChunkingAlgorithm" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          fixed_token_length: S.optional(__S(5663, __c176, 31)),
+          delimiter: S.optional(__S(5664, __c177, 0)),
         }),
       ).annotate({ identifier: "IngestCommonChunkingAlgorithm" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
@@ -54206,12 +54275,12 @@ function __c177(j: number): any {
           ignore_failure: S.optional(S.Boolean),
           on_failure: S.optional(__S(5632, __c176, 0)),
           tag: S.optional(S.String),
-          algorithm: __S(5664, __c177, 0),
+          algorithm: __S(5665, __c177, 1),
           field_map: __S(23904, __c747, 0),
           max_chunk_limit: S.optional(S.Number),
         }),
       ).annotate({ identifier: "IngestCommonTextChunkingProcessor" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           attachment: S.optional(__S(5633, __c176, 1)),
@@ -54240,20 +54309,22 @@ function __c177(j: number): any {
           trim: S.optional(__S(5649, __c176, 17)),
           uppercase: S.optional(__S(5649, __c176, 17)),
           urldecode: S.optional(__S(5649, __c176, 17)),
+          uri_parts: S.optional(__S(5655, __c176, 23)),
           bytes: S.optional(__S(5649, __c176, 17)),
-          dissect: S.optional(__S(5655, __c176, 23)),
-          set_security_user: S.optional(__S(5656, __c176, 24)),
-          pipeline: S.optional(__S(5657, __c176, 25)),
-          drop: S.optional(__S(5658, __c176, 26)),
-          circle: S.optional(__S(5659, __c176, 27)),
-          text_embedding: S.optional(__S(5660, __c176, 28)),
-          sparse_encoding: S.optional(__S(5660, __c176, 28)),
-          text_image_embedding: S.optional(__S(5661, __c176, 29)),
-          text_chunking: S.optional(__S(5665, __c177, 1)),
+          dissect: S.optional(__S(5656, __c176, 24)),
+          set_security_user: S.optional(__S(5657, __c176, 25)),
+          pipeline: S.optional(__S(5658, __c176, 26)),
+          drop: S.optional(__S(5659, __c176, 27)),
+          terminate: S.optional(__S(5659, __c176, 27)),
+          circle: S.optional(__S(5660, __c176, 28)),
+          text_embedding: S.optional(__S(5661, __c176, 29)),
+          sparse_encoding: S.optional(__S(5661, __c176, 29)),
+          text_image_embedding: S.optional(__S(5662, __c176, 30)),
+          text_chunking: S.optional(__S(5666, __c177, 2)),
         }),
       ).annotate({ identifier: "IngestCommonProcessorContainer" });
-    case 3:
-      return S.Array(__S(5666, __c177, 2));
+    case 4:
+      return S.Array(__S(5667, __c177, 3));
   }
 }
 function __c178(j: number): any {
@@ -54268,8 +54339,8 @@ function __c179(j: number): any {
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
-          on_failure: S.optional(__S(5667, __c177, 3)),
-          processors: S.optional(__S(5667, __c177, 3)),
+          on_failure: S.optional(__S(5668, __c177, 4)),
+          processors: S.optional(__S(5668, __c177, 4)),
           version: S.optional(S.Number),
           _meta: S.optional(__S(9312, __c291, 0)),
         }),
@@ -54464,8 +54535,8 @@ function __c187(j: number): any {
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           _meta: S.optional(__S(9312, __c291, 0)),
           description: S.optional(S.String),
-          on_failure: S.optional(__S(5667, __c177, 3)),
-          processors: S.optional(__S(5667, __c177, 3)),
+          on_failure: S.optional(__S(5668, __c177, 4)),
+          processors: S.optional(__S(5668, __c177, 4)),
           version: S.optional(S.Number),
         }).pipe(T.Http({ method: "PUT", uri: "/_ingest/pipeline/{id}", code: 200 })),
       ).annotate({ identifier: "IngestPutPipelineRequest" });
@@ -73271,6 +73342,7 @@ function __c752(j: number): any {
           method_parameters: S.optional(__S(9312, __c291, 0)),
           rescore: S.optional(S.Unknown),
           expand_nested_docs: S.optional(S.Boolean),
+          ignore_unmapped: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CommonQueryDslKnnQuery" });
     case 12:
@@ -73510,7 +73582,7 @@ function __c753(j: number): any {
           auto_generate_synonyms_phrase_query: S.optional(S.Boolean),
           default_operator: S.optional(S.String),
           fields: S.optional(__S(32, __c1, 0)),
-          flags: S.optional(S.Unknown),
+          flags: S.optional(S.String),
           fuzzy_max_expansions: S.optional(S.Number),
           fuzzy_prefix_length: S.optional(S.Number),
           fuzzy_transpositions: S.optional(S.Boolean),
@@ -77320,7 +77392,7 @@ function __c879(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nodes: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodes: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           timeout: S.optional(S.String.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           human: S.optional(S.Boolean.pipe(T.Query())),
@@ -78070,7 +78142,7 @@ function __c907(j: number): any {
       return S.suspend(() =>
         S.Struct({
           node: S.optional(S.String.pipe(T.Query())),
-          nodes: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodes: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           timeout: S.optional(S.String.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           human: S.optional(S.Boolean.pipe(T.Query())),

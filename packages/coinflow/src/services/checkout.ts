@@ -896,37 +896,13 @@ export interface TokenRedeem {
   type: TokenRedeemType;
   destination: string;
 }
-export type DecentRedeemType = "decent";
-/** Amount of the token on the destination chain you will be receiving */
-export interface DecentRedeemCost {
-  /** Whether or not the token is the native token for the chain (ex: Ethereum - ETH, Polygon - POL). If native dstToken should be the 0 address (0x00...) */
-  isNative: boolean;
-  /** This is the raw amount of the token ex: 50000000000000n */
-  amount: string;
-}
-/** If your contract exists on a chain supported by Decent, pass this object in order to call it. */
-export interface DecentRedeem {
-  /** Whether the UI should wait for the transaction to be sent and the hash to be returned. */
-  waitForHash?: boolean | undefined;
-  type: DecentRedeemType;
-  /** ID of the destination chain you will be using Find your chain ID here: https://chainlist.org/ */
-  dstChainId: number;
-  /** Address on that chain of the token you will be receiving */
-  dstToken: Redacted.Redacted<string>;
-  /** The contract address which will be called on the destination chain */
-  contractAddress: string;
-  contractData: string;
-  /** Amount of the token on the destination chain you will be receiving */
-  cost: DecentRedeemCost;
-}
 /** (EVM only) if you want to execute an EVM transaction on a successful purchase, you can pass a transaction request here. Gas fees for the transaction will be automatically calculated and added to the total charged to the customer. Optionally the merchant can opt to pay for these gas fees. */
 export type EvmTransactionData =
   | SafeMintRedeem
   | ReturnedTokenIdRedeem
   | KnownTokenIdRedeem
   | NormalRedeem
-  | TokenRedeem
-  | DecentRedeem;
+  | TokenRedeem;
 export type OrderType =
   | "one_time_purchase"
   | "recurring_subscription"
@@ -1069,11 +1045,8 @@ export interface AccountFundingTransaction {
 }
 /** A value representing the card's type of payment. Optional: Apple omits this field (or sends an empty string) for cards it does not classify, including some Amex corporate/commercial cards. Treat a missing value as unknown rather than assuming a funding type. */
 export type ApplePayPaymentTokenPaymentMethodType = "" | "debit" | "credit" | "prepaid" | "store";
-export type ApplePayPaymentTokenPaymentMethodNetwork1 = "Visa";
 /** A string, suitable for display, that is the name of the payment network backing the card. */
-export type ApplePayPaymentTokenPaymentMethodNetwork =
-  | string
-  | ApplePayPaymentTokenPaymentMethodNetwork1;
+export type ApplePayPaymentTokenPaymentMethodNetwork = "Visa" | (string & {});
 /** Information about the card used in the transaction. */
 export interface ApplePayPaymentTokenPaymentMethod {
   /** A value representing the card's type of payment. Optional: Apple omits this field (or sends an empty string) for cards it does not classify, including some Amex corporate/commercial cards. Treat a missing value as unknown rather than assuming a funding type. */
@@ -2464,6 +2437,8 @@ export interface IbanPaymentDetails {
   address: PickAddressExcludeKeyofAddressState;
   accountHolderName: string;
   reference?: string | undefined;
+  /** The payer must use this account holder name and reference exactly, or the deposit is held. */
+  exactPayeeDetails?: boolean | undefined;
 }
 export interface IbanTokenCheckoutRequest {
   userLocation?: IUserLocation | undefined;
@@ -4227,7 +4202,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          network: S.Unknown,
+          network: S.String,
           displayName: S.String,
         }),
       ).annotate({ identifier: "ApplePayPaymentTokenPaymentMethod" });
@@ -5273,6 +5248,7 @@ function __c37(j: number): any {
           address: __S(592, __c37, 0),
           accountHolderName: S.String,
           reference: S.optional(S.String),
+          exactPayeeDetails: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IbanPaymentDetails" });
   }

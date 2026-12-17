@@ -40,7 +40,7 @@ export type BlameRunCheckpointIdsList = Array<string>;
 export interface BlameRun {
   start_line: number;
   end_line: number;
-  /** 40-character hex commit SHA */
+  /** Full hex commit id. 40 characters in a SHA-1 repository, 64 in a SHA-256 one. */
   sha: string;
   author: string;
   timestamp: number;
@@ -197,6 +197,7 @@ export interface ResolveResult {
   external: ResolveResultExternalList;
 }
 export type SearchCodeRequestRepoList = Array<string>;
+export type SearchCodeRequestProjectList = Array<string>;
 export interface SearchCodeRequest {
   /** Search query */
   q: string;
@@ -204,6 +205,8 @@ export interface SearchCodeRequest {
   org_id?: string | undefined;
   /** Repository ID(s) to search in */
   repo?: SearchCodeRequestRepoList | undefined;
+  /** Project ULID(s), case-insensitive, at most 10. Narrows the search to repos in any of these projects that the caller can read; with `repo`, only repos inside the projects count. A blank value, a slug, or more than 10 values is a 400. */
+  project?: SearchCodeRequestProjectList | undefined;
   /** Maximum results to return */
   max_results?: number | undefined;
   /** Enable case-sensitive matching (default is case-insensitive) */
@@ -243,6 +246,7 @@ export interface SearchResponse {
   results: SearchResponseResultsList;
 }
 export type SearchCodeStreamRequestRepoList = Array<string>;
+export type SearchCodeStreamRequestProjectList = Array<string>;
 export interface SearchCodeStreamRequest {
   /** Search query */
   q: string;
@@ -250,6 +254,8 @@ export interface SearchCodeStreamRequest {
   org_id?: string | undefined;
   /** Repository ID(s) to search in */
   repo?: SearchCodeStreamRequestRepoList | undefined;
+  /** Project ULID(s), case-insensitive, at most 10. Narrows the search to repos in any of these projects that the caller can read; with `repo`, only repos inside the projects count. A blank value, a slug, or more than 10 values is a 400. */
+  project?: SearchCodeStreamRequestProjectList | undefined;
   /** Maximum hits emitted across all frames */
   max_results?: number | undefined;
   /** Maximum distinct files across all emitted hits; also the early-stop bound for the search itself */
@@ -259,11 +265,14 @@ export interface SearchCodeStreamRequest {
 }
 export interface SearchCodeStreamResponse {}
 export type SearchFuzzyRequestRepoList = Array<string>;
+export type SearchFuzzyRequestProjectList = Array<string>;
 export interface SearchFuzzyRequest {
   /** Search query */
   q: string;
   org_id?: string | undefined;
   repo?: SearchFuzzyRequestRepoList | undefined;
+  /** Project ULID(s), case-insensitive, at most 10. Narrows the search to repos in any of these projects that the caller can read; with `repo`, only repos inside the projects count. A blank value, a slug, or more than 10 values is a 400. */
+  project?: SearchFuzzyRequestProjectList | undefined;
   max_results?: number | undefined;
   /** Search symbols instead of file paths */
   symbols?: boolean | undefined;
@@ -587,6 +596,7 @@ function __c4(j: number): any {
           q: S.String.pipe(T.Query()),
           org_id: S.optional(S.String.pipe(T.Query())),
           repo: S.optional(__S(8, __c1, 0).pipe(T.Query())),
+          project: S.optional(__S(8, __c1, 0).pipe(T.Query())),
           max_results: S.optional(S.Number.pipe(T.Query())),
           symbols: S.optional(S.Boolean.pipe(T.Query())),
           kind: S.optional(S.String.pipe(T.Query())),
@@ -798,6 +808,7 @@ function __c12(j: number): any {
           q: S.String.pipe(T.Query()),
           org_id: S.optional(S.String.pipe(T.Query())),
           repo: S.optional(__S(8, __c1, 0).pipe(T.Query())),
+          project: S.optional(__S(8, __c1, 0).pipe(T.Query())),
           max_results: S.optional(S.Number.pipe(T.Query())),
           case_sensitive: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/search/api/search", code: 200 })),
@@ -856,6 +867,7 @@ function __c13(j: number): any {
           q: S.String.pipe(T.Query()),
           org_id: S.optional(S.String.pipe(T.Query())),
           repo: S.optional(__S(8, __c1, 0).pipe(T.Query())),
+          project: S.optional(__S(8, __c1, 0).pipe(T.Query())),
           max_results: S.optional(S.Number.pipe(T.Query())),
           max_files: S.optional(S.Number.pipe(T.Query())),
           case_sensitive: S.optional(S.Boolean.pipe(T.Query())),

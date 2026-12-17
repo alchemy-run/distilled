@@ -5789,6 +5789,8 @@ export interface PendingSubscriptionUpdate {
   discount_id: string | null;
   /** Whether the subscription's current discount will be removed. */
   discount_unset: boolean;
+  /** ID of the catalog migration that scheduled this update. `null` if the update wasn't scheduled by a catalog migration. */
+  catalog_migration_id: string | null;
 }
 export interface CustomerSubscription {
   /** Creation timestamp of the object. */
@@ -11005,6 +11007,7 @@ export type Scope =
   | "email"
   | "user:read"
   | "user:write"
+  | "identity_tokens:write"
   | "organizations:read"
   | "organizations:write"
   | "custom_fields:read"
@@ -11247,8 +11250,8 @@ export type Oauth2RevokeTokenRequestTokenTypeHint = "access_token" | "refresh_to
 export interface Oauth2RevokeTokenRequest {
   token: Redacted.Redacted<string>;
   token_type_hint?: Oauth2RevokeTokenRequestTokenTypeHint | (string & {}) | null | undefined;
-  client_id: string;
-  client_secret: Redacted.Redacted<string>;
+  client_id?: string | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
 }
 export type Oauth2RevokeTokenResponse = unknown;
 export interface Oauth2UserinfoRequest {}
@@ -12244,6 +12247,8 @@ export interface OrganizationFeatureSettings {
   merchant_migration_enabled?: boolean | undefined;
   /** If this organization can manage its configuration from a declarative config document. */
   config_as_code_enabled?: boolean | undefined;
+  /** If changes to this organization's products, benefits and meters create new versions, published as catalogs. Config as code implies it. */
+  catalog_versioning_enabled?: boolean | undefined;
   /** If this organization's metered usage is billed from the reducer instead of the legacy billing entries. */
   reducer_billing_enabled?: boolean | undefined;
   /** If this organization can use unique aggregation meters with reducer billing. */
@@ -13777,6 +13782,11 @@ export type SubscriptionsListRequestCustomerCancellationReasonCase1List = Array<
 export type SubscriptionsListRequestCustomerCancellationReason =
   | CustomerCancellationReason
   | SubscriptionsListRequestCustomerCancellationReasonCase1List;
+export type SubscriptionsListRequestCatalogMigrationIdCase1List = Array<string>;
+/** Filter by the catalog migration that scheduled the subscription's product change, whether the change is pending or already applied. */
+export type SubscriptionsListRequestCatalogMigrationId =
+  | string
+  | SubscriptionsListRequestCatalogMigrationIdCase1List;
 export type SubscriptionSortProperty =
   | "customer"
   | "-customer"
@@ -13828,6 +13838,8 @@ export interface SubscriptionsListRequest {
   started_before?: string | undefined;
   /** Filter by customer name, email or external ID, or a subscription or customer ID. */
   query?: string | undefined;
+  /** Filter by the catalog migration that scheduled the subscription's product change, whether the change is pending or already applied. */
+  catalog_migration_id?: SubscriptionsListRequestCatalogMigrationId | undefined;
   /** Page number, defaults to 1. */
   page?: number | undefined;
   /** Size of a page, defaults to 10. Maximum is 100. */
@@ -13853,6 +13865,8 @@ export type SubscriptionUpdateBaseMetadataMap = {
 };
 /** Determine how to handle the proration billing. If not provided, will use the default organization setting. */
 export type SubscriptionUpdateBaseProrationBehavior = SubscriptionProrationBehavior | string;
+/** Set or extend the trial period of the subscription. If set to `now`, the trial will end immediately and the first billing cycle will be charged synchronously. The subscription remains trialing if the payment fails. */
+export type SubscriptionUpdateBaseTrialEnd = "now" | (string & {});
 export interface SubscriptionUpdateBase {
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: SubscriptionUpdateBaseMetadataMap | undefined;
@@ -13865,7 +13879,7 @@ export interface SubscriptionUpdateBase {
   /** Update the subscription to apply a new discount. If set to `null`, the discount will be removed. The change will be applied on the next billing cycle. */
   discount_id?: string | null | undefined;
   /** Set or extend the trial period of the subscription. If set to `now`, the trial will end immediately and the first billing cycle will be charged synchronously. The subscription remains trialing if the payment fails. */
-  trial_end?: string | undefined;
+  trial_end?: SubscriptionUpdateBaseTrialEnd | undefined;
 }
 /** Determine how to handle the proration billing. If not provided, will use the default organization setting. */
 export type SubscriptionUpdateSeatsProrationBehavior = SubscriptionProrationBehavior | string;
@@ -18890,7 +18904,7 @@ function __c30(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/events/", code: 200 })),
       ).annotate({ identifier: "EventsListRequest" });
     case 1:
@@ -19431,7 +19445,7 @@ function __c57(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/meters/", code: 200 })),
       ).annotate({ identifier: "MetersListRequest" });
     case 1:
@@ -19458,7 +19472,7 @@ function __c58(j: number): any {
           customer_id: S.optional(S.Unknown.pipe(T.Query())),
           external_customer_id: S.optional(S.Unknown.pipe(T.Query())),
           customer_aggregation_function: S.optional(S.String.pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/meters/{id}/quantities", code: 200 })),
       ).annotate({ identifier: "MetersQuantitiesRequest" });
     case 1:
@@ -19935,8 +19949,8 @@ function __c71(j: number): any {
         S.Struct({
           token: S.String.pipe(T.SensitiveValue({})),
           token_type_hint: S.optional(S.NullOr(S.String)),
-          client_id: S.String,
-          client_secret: S.String.pipe(T.SensitiveValue({})),
+          client_id: S.optional(S.String),
+          client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/oauth2/revoke", code: 200 })),
       ).annotate({ identifier: "Oauth2RevokeTokenRequest" });
   }
@@ -20166,7 +20180,7 @@ function __c81(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/orders/", code: 200 })),
       ).annotate({ identifier: "OrdersListRequest" });
     case 1:
@@ -20367,6 +20381,7 @@ function __c92(j: number): any {
           dispute_auto_accept_enabled: S.optional(S.Boolean),
           merchant_migration_enabled: S.optional(S.Boolean),
           config_as_code_enabled: S.optional(S.Boolean),
+          catalog_versioning_enabled: S.optional(S.Boolean),
           reducer_billing_enabled: S.optional(S.Boolean),
           reducer_unique_meters_enabled: S.optional(S.Boolean),
         }),
@@ -20686,7 +20701,7 @@ function __c106(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/benefits/", code: 200 })),
       ).annotate({ identifier: "BenefitsListRequest" });
     case 1:
@@ -20729,7 +20744,7 @@ function __c109(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/products/", code: 200 })),
       ).annotate({ identifier: "ProductsListRequest" });
     case 1:
@@ -20982,10 +20997,11 @@ function __c118(j: number): any {
           started_after: S.optional(S.String.pipe(T.Query())),
           started_before: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
+          catalog_migration_id: S.optional(S.Unknown.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/", code: 200 })),
       ).annotate({ identifier: "SubscriptionsListRequest" });
     case 1:
@@ -23303,6 +23319,7 @@ function __c224(j: number): any {
           units: S.NullOr(S.Number),
           discount_id: S.NullOr(S.String),
           discount_unset: S.Boolean,
+          catalog_migration_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PendingSubscriptionUpdate" });
   }
@@ -23678,7 +23695,7 @@ function __c252(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/customers/", code: 200 })),
       ).annotate({ identifier: "CustomersListRequest" });
     case 1:

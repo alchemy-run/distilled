@@ -146,7 +146,7 @@ export interface Organization {
   /** The Buildkite organization UUID. */
   orgUuid: string;
 }
-export type PermissionsType = "PERMISSIONS_TYPE_UNKNOWN" | "DEFAULT" | "CUSTOM";
+export type PermissionsType = "PERMISSIONS_TYPE_UNKNOWN" | "DEFAULT" | "CUSTOM" | (string & {});
 export type StringList = Array<string>;
 /** Defines a permission grant on a resource. Permissions are used to restrict what a token is allowed to do. See https://namespace.so/docs/security/permissions for a list of available resource types and actions. */
 export interface Permission {
@@ -159,7 +159,7 @@ export interface Permission {
 }
 export type PermissionList = Array<Permission>;
 export interface Permissions {
-  permissionsType?: PermissionsType | (string & {}) | undefined;
+  permissionsType?: PermissionsType | undefined;
   /** Ignored unless permissions_type is CUSTOM. */
   workloadPermissions?: PermissionList | undefined;
 }
@@ -176,23 +176,25 @@ export type HttpHeaderList = Array<HttpHeader>;
 export type OpenTelemetrySettingsOTLPProtocol =
   | "OTLP_PROTOCOL_UNSPECIFIED"
   | "OTLP_PROTOCOL_GRPC"
-  | "OTLP_PROTOCOL_HTTP_PROTOBUF";
+  | "OTLP_PROTOCOL_HTTP_PROTOBUF"
+  | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 export interface OpenTelemetrySettings {
   otlpEndpoint?: string | undefined;
   /** Headers to be passed to the OTel collector. Example: {name: "Authorization", value_from: {from_secret_id: "sec_abcdefg"}} with sec_abcdefg containing the value "Bearer <token>". Many providers also support additional or custom headers. */
   headers?: HttpHeaderList | undefined;
   /** Defaults to GRPC unless HTTP_PROTOBUF is specified. */
-  otlpProtocol?: OpenTelemetrySettingsOTLPProtocol | (string & {}) | undefined;
+  otlpProtocol?: OpenTelemetrySettingsOTLPProtocol | undefined;
   /** Additional key-value pairs to be used as resource attributes. */
   resourceAttributes?: StringMap | undefined;
 }
 export type CacheVolumeSettingsCacheVolumeCommit =
   | "CACHE_VOLUME_COMMIT_UNSPECIFIED"
   | "CACHE_VOLUME_COMMIT_DEFAULT"
-  | "CACHE_VOLUME_COMMIT_NEVER";
+  | "CACHE_VOLUME_COMMIT_NEVER"
+  | (string & {});
 export interface CacheVolumeSettings {
-  commit?: CacheVolumeSettingsCacheVolumeCommit | (string & {}) | undefined;
+  commit?: CacheVolumeSettingsCacheVolumeCommit | undefined;
 }
 export interface QueueSettings {
   /** Workload permissions for all instances running jobs for this queue. */

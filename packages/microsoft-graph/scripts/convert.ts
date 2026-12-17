@@ -376,53 +376,6 @@ const finishModel = (model: any, pageable: ReadonlySet<string>): number => {
   return paginated;
 };
 
-/** Generate maps it to `T.CommaDelimited()`. */
-const COMMA_DELIMITED_TRAIT = "com.microsoft.graph#commaDelimited";
-
-/**
- * Array query parameters by name, each with whether every declaration of it
- * is `style: form, explode: false` -- one comma-joined value
- * (`$select=id,appId`). Graph rejects the key repeated per element.
- */
-const commaDelimitedQueries = (() => {
-  const explodeByName = new Map<string, Set<boolean>>();
-  const resolve = (node: any): any =>
-    typeof node?.$ref === "string"
-      ? fullSpec.components?.parameters?.[node.$ref.split("/").at(-1)]
-      : node;
-  for (const pathItem of Object.values<any>(fullSpec.paths ?? {})) {
-    for (const method of HTTP_METHODS) {
-      const op = pathItem?.[method];
-      if (!op) continue;
-      for (const raw of [...(pathItem.parameters ?? []), ...(op.parameters ?? [])]) {
-        const param = resolve(raw);
-        if (param?.in !== "query" || param.schema?.type !== "array") continue;
-        const set = explodeByName.get(param.name) ?? new Set<boolean>();
-        set.add(param.explode === false);
-        explodeByName.set(param.name, set);
-      }
-    }
-  }
-  return new Set(
-    [...explodeByName]
-      .filter(([, values]) => values.size === 1 && values.has(true))
-      .map(([n]) => n),
-  );
-})();
-
-/** Stamp the comma-delimited trait on the list query members the spec joins. */
-const stampCommaDelimited = (model: any): void => {
-  for (const shape of Object.values<any>(model.shapes)) {
-    if (shape.type !== "structure") continue;
-    for (const member of Object.values<any>(shape.members ?? {})) {
-      const query = member.traits?.["smithy.api#httpQuery"];
-      if (typeof query !== "string" || !commaDelimitedQueries.has(query)) continue;
-      if (model.shapes[member.target]?.type !== "list") continue;
-      member.traits[COMMA_DELIMITED_TRAIT] = {};
-    }
-  }
-};
-
 clearModels(outDir);
 
 let written = 0;
@@ -465,7 +418,6 @@ for (const group of [...buckets.keys()].sort()) {
   const opCount = Object.values(model.shapes).filter((s: any) => s.type === "operation").length;
   if (opCount === 0) continue; // all-deprecated bucket
   totalPaginated += finishModel(model, pageable);
-  stampCommaDelimited(model);
   writeModel(path.join(outDir, `${group}.json`), model);
   written++;
   totalOps += opCount;

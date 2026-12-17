@@ -3435,7 +3435,7 @@ export interface ConnectionConnectedAccountsPurpose {
 }
 /** Configure the connection to be used as a Requesting Application for Cross App Access. */
 export interface CrossAppAccessRequestingApp {
-  /** Set to `true` to enable the connection as a Requesting Application for Cross App Access. On `oidc` connections this requires `options.type` to be `back_channel`. Setting `false` is always accepted, so the role can be turned off even if the tenant or connection no longer supports it. */
+  /** Set to `true` to enable the connection as a Requesting Application for Cross App Access. On `oidc` connections this requires `options.type` to be `back_channel`. On `samlp` connections with `options.oidc_metadata`, this requires `options.oidc_metadata.token_endpoint`. Setting `false` is always accepted, so the role can be turned off even if the tenant or connection no longer supports it. */
   active: boolean;
 }
 /** Set to `enabled` to accept ID-JAGs from this connection's identity provider to issue access tokens to other connected applications. */
@@ -5437,8 +5437,7 @@ export interface FormNodeCoordinates {
   x: number;
   y: number;
 }
-export type FormEndingNodeId = "$ending";
-export type FormNodePointer = string | FormEndingNodeId;
+export type FormNodePointer = "$ending" | (string & {});
 export interface FormFlowConfig {
   flow_id: string;
   next_node?: FormNodePointer | undefined;
@@ -6124,6 +6123,7 @@ export type LogStreamFilterGroupNameEnum =
   | "agent_gateway.authentication.fail"
   | "agent_gateway.operation.fail"
   | "agent_gateway.operation.success"
+  | "experiment.notification"
   | "other";
 export interface LogStreamFilter {
   type?: LogStreamFilterTypeEnum | (string & {}) | undefined;
@@ -7091,9 +7091,8 @@ export interface CreateRoleRequest {
   /** The ID of the organization that owns this role. Required when type is "organization". */
   owner_id?: string | undefined;
 }
-export type SystemRoleOwnerId = "auth0";
 /** The id of the entity that owns this role: an organization id, or "auth0" for Auth0-managed System Roles. */
-export type RoleOwnerId = string | SystemRoleOwnerId;
+export type RoleOwnerId = "auth0" | (string & {});
 export interface CreateRoleResponseContent {
   /** ID for this role. */
   id?: string | undefined;
@@ -8390,8 +8389,7 @@ export interface GetAllRenderingRequest {
   /** Rendering mode to filter by */
   rendering_mode?: AculRenderingModeEnum | (string & {}) | undefined;
 }
-/** Static context values */
-export type AculContextEnum =
+export type AculContextConfigurationItem =
   | "branding.settings"
   | "branding.themes.default"
   | "country_codes"
@@ -8410,8 +8408,8 @@ export type AculContextEnum =
   | "untrusted_data.authorization_params.ui_locales"
   | "user.organizations"
   | "transaction.custom_domain.domain"
-  | "experiment";
-export type AculContextConfigurationItem = AculContextEnum | string;
+  | "experiment"
+  | (string & {});
 /** Context values to make available */
 export type AculContextConfiguration = Array<AculContextConfigurationItem>;
 /** Attributes of the HTML tag. See <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes"> MDN documentation</a> for valid attributes. */
@@ -12735,7 +12733,7 @@ export type ListRolePermissionsResponseContent =
   | ListRolePermissionsOffsetPaginatedResponseContent;
 export type GetRolePermissionResponse = ListRolePermissionsResponseContent;
 /** Filter organization-level roles by owner ID. Use an organization ID to filter that organization's roles, or "auth0" to retrieve Auth0-managed System Roles. Required when type is "organization". */
-export type RoleOwnerIdFilter = string | SystemRoleOwnerId;
+export type RoleOwnerIdFilter = "auth0" | (string & {});
 export interface GetRolesRequest {
   /** Number of results per page. Defaults to 50. */
   per_page?: number | undefined;
@@ -31318,11 +31316,11 @@ function __c230(j: number): any {
             prompt: S.optional(S.String),
             screen: S.optional(S.String),
             rendering_mode: S.optional(S.String),
-            context_configuration: S.optional(S.NullOr(__S(7392, __c231, 0))),
+            context_configuration: S.optional(S.NullOr(__S(13856, __c433, 0))),
             default_head_tags_disabled: S.optional(S.NullOr(S.Boolean)),
             use_page_template: S.optional(S.NullOr(S.Boolean)),
-            head_tags: S.optional(S.NullOr(__S(7394, __c231, 2))),
-            filters: S.optional(S.NullOr(__S(7398, __c231, 6))),
+            head_tags: S.optional(S.NullOr(__S(7393, __c231, 1))),
+            filters: S.optional(S.NullOr(__S(7397, __c231, 5))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -31341,8 +31339,6 @@ function __c230(j: number): any {
 function __c231(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -31353,21 +31349,21 @@ function __c231(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "AculHeadTag" });
+    case 1:
+      return S.Array(__S(7392, __c231, 0));
     case 2:
-      return S.Array(__S(7393, __c231, 1));
+      return S.Array(S.Unknown);
     case 3:
       return S.Array(S.Unknown);
     case 4:
       return S.Array(S.Unknown);
     case 5:
-      return S.Array(S.Unknown);
-    case 6:
       return S.suspend(() =>
         S.Struct({
           match_type: S.optional(S.String),
-          clients: S.optional(__S(7395, __c231, 3)),
-          organizations: S.optional(__S(7396, __c231, 4)),
-          domains: S.optional(__S(7397, __c231, 5)),
+          clients: S.optional(__S(7394, __c231, 2)),
+          organizations: S.optional(__S(7395, __c231, 3)),
+          domains: S.optional(__S(7396, __c231, 4)),
         }),
       ).annotate({ identifier: "AculFilters" });
   }
@@ -31468,7 +31464,7 @@ function __c239(j: number): any {
           include_totals: S.optional(S.Boolean.pipe(T.Query())),
           name_filter: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
-          owner_id: S.optional(S.Unknown.pipe(T.Query())),
+          owner_id: S.optional(S.String.pipe(T.Query())),
           from: S.optional(S.String.pipe(T.Query())),
           take: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/roles", code: 200 })),
@@ -32107,7 +32103,7 @@ function __c274(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           type: S.optional(S.String),
-          owner_id: S.optional(S.Unknown),
+          owner_id: S.optional(S.String),
           sources: S.optional(__S(13856, __c433, 0)),
         }),
       ).annotate({ identifier: "UserEffectivePermissionRoleSourceResponseContent" });
@@ -32491,11 +32487,11 @@ function __c292(j: number): any {
           prompt: S.String,
           screen: S.String,
           rendering_mode: S.optional(S.String),
-          context_configuration: S.optional(S.NullOr(__S(7392, __c231, 0))),
+          context_configuration: S.optional(S.NullOr(__S(13856, __c433, 0))),
           default_head_tags_disabled: S.optional(S.NullOr(S.Boolean)),
           use_page_template: S.optional(S.NullOr(S.Boolean)),
-          head_tags: S.optional(S.NullOr(__S(7394, __c231, 2))),
-          filters: S.optional(S.NullOr(__S(7398, __c231, 6))),
+          head_tags: S.optional(S.NullOr(__S(7393, __c231, 1))),
+          filters: S.optional(S.NullOr(__S(7397, __c231, 5))),
         }),
       ).annotate({ identifier: "AculConfigsItem" });
     case 1:
@@ -32765,11 +32761,11 @@ function __c306(j: number): any {
           prompt: S.String.pipe(T.Label()),
           screen: S.String.pipe(T.Label()),
           rendering_mode: S.optional(S.String),
-          context_configuration: S.optional(S.NullOr(__S(7392, __c231, 0))),
+          context_configuration: S.optional(S.NullOr(__S(13856, __c433, 0))),
           default_head_tags_disabled: S.optional(S.NullOr(S.Boolean)),
           use_page_template: S.optional(S.NullOr(S.Boolean)),
-          head_tags: S.optional(S.NullOr(__S(7394, __c231, 2))),
-          filters: S.optional(S.NullOr(__S(7398, __c231, 6))),
+          head_tags: S.optional(S.NullOr(__S(7393, __c231, 1))),
+          filters: S.optional(S.NullOr(__S(7397, __c231, 5))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -32783,11 +32779,11 @@ function __c306(j: number): any {
         S.StructWithRest(
           S.Struct({
             rendering_mode: S.optional(S.String),
-            context_configuration: S.optional(S.NullOr(__S(7392, __c231, 0))),
+            context_configuration: S.optional(S.NullOr(__S(13856, __c433, 0))),
             default_head_tags_disabled: S.optional(S.NullOr(S.Boolean)),
             use_page_template: S.optional(S.NullOr(S.Boolean)),
-            head_tags: S.optional(S.NullOr(__S(7394, __c231, 2))),
-            filters: S.optional(S.NullOr(__S(7398, __c231, 6))),
+            head_tags: S.optional(S.NullOr(__S(7393, __c231, 1))),
+            filters: S.optional(S.NullOr(__S(7397, __c231, 5))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -37156,7 +37152,7 @@ function __c464(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hidden_fields: S.optional(__S(14854, __c464, 6)),
-          next_node: S.optional(S.Unknown),
+          next_node: S.optional(S.String),
           coordinates: S.optional(__S(14851, __c464, 3)),
         }),
       ).annotate({ identifier: "FormStartNode" });
@@ -37742,7 +37738,7 @@ function __c487(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           type: S.optional(S.String),
-          owner_id: S.optional(S.Unknown),
+          owner_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateRoleResponseContent" });
   }
