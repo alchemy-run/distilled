@@ -2519,177 +2519,6 @@ export interface BetaManagedAgentsSendSessionEvents {
   /** Sent events */
   data?: BetaManagedAgentsSendSessionEventsDataList | undefined;
 }
-export type BetaManagedAgentsEventDeltaType = "agent.message" | "agent.thinking";
-export type StreamSessionEventsRequestEventDeltasList = Array<
-  BetaManagedAgentsEventDeltaType | (string & {})
->;
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
-export type StreamSessionEventsRequestAnthropicBetaList = Array<AnthropicBeta>;
-export interface StreamSessionEventsRequest {
-  session_id: string;
-  /** When set, this connection also receives streaming deltas (`event_start`, `event_delta`) while an event is being produced, before the event itself arrives. Deltas are best-effort; when the final event is produced it carries the complete content. A model request that ends early (an error or interrupt) produces no final event -- its terminal `span.model_request_end` closes the preview. Accepts one or more event types to preview and may be repeated: `agent.message` streams `content_delta` fragments; `agent.thinking` is start-only -- a signal that the agent has begun extended thinking, concluded by the `agent.thinking` event itself. Only previews of the requested event types are sent. */
-  event_deltas__?: StreamSessionEventsRequestEventDeltasList | undefined;
-  /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
-  anthropicVersion?: string | undefined;
-  /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
-  anthropicBeta?: StreamSessionEventsRequestAnthropicBetaList | undefined;
-  /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
-  anthropicWorkspaceId?: string | undefined;
-}
-export interface BetaManagedAgentsEventStartEventAgentMessagePreview {
-  type: string;
-  /** The id the buffered agent.message will carry if it is emitted. Matches the event_id on this preview's event_delta events. */
-  id: string;
-}
-export interface BetaManagedAgentsEventStartEventAgentThinkingPreview {
-  type: string;
-  /** The id the buffered agent.thinking will carry if it is emitted. Start-only -- no event_delta events follow. */
-  id: string;
-}
-export type BetaManagedAgentsEventStartEventEvent =
-  | BetaManagedAgentsEventStartEventAgentMessagePreview
-  | BetaManagedAgentsEventStartEventAgentThinkingPreview;
-/** Opens a preview of a buffered event. Carries the previewed event's type and id only. Followed by zero or more event_delta events with the same event id, normally concluded by the buffered event carrying that id. If the producing model request ends without that event (an error or interrupt mid-stream), its terminal span.model_request_end closes the preview. Only sent on stream connections that opt in via event_deltas; never appears in event history. */
-export interface BetaManagedAgentsEventStartEvent {
-  type: string;
-  /** The previewed event's type and id. The event type determines which delta types the preview's event_delta events carry: agent.message events stream content_delta fragments; agent.thinking previews are start-only -- no deltas follow, and the buffered agent.thinking with the same id concludes them. */
-  event: BetaManagedAgentsEventStartEventEvent;
-}
-export interface BetaManagedAgentsEventDeltaEventContentDelta {
-  type: string;
-  /** Which entry in the previewed event's content array this fragment lands in. Insert content as that entry when the index is new; append to the existing entry otherwise. */
-  index?: number | undefined;
-  /** A partial element of the content array at index, typed like the element itself -- the same shape the buffered agent.message carries in content. */
-  content: BetaManagedAgentsTextBlock;
-}
-/** An incremental update to an event that is still being streamed. Deltas are best-effort and may stop early; when the buffered event with id == event_id is produced it carries the complete content. A model request that ends early (an error or interrupt) produces no buffered event -- its terminal span.model_request_end closes the preview. Only sent on stream connections that opt in via event_deltas; never appears in event history. */
-export interface BetaManagedAgentsEventDeltaEvent {
-  type: string;
-  /** The id of the event being previewed. Matches event.id on the corresponding event_start and the buffered event that reconciles the preview. */
-  event_id: string;
-  /** One fragment of the previewed event. The delta type is named for the previewed event's field it streams into: agent.message events stream content_delta fragments, each a partial element of the content array. */
-  delta: BetaManagedAgentsEventDeltaEventContentDelta;
-}
-/** Server-sent event in the session stream. */
-export type BetaManagedAgentsStreamSessionEvents =
-  | BetaManagedAgentsUserMessageEvent
-  | BetaManagedAgentsUserInterruptEvent
-  | BetaManagedAgentsUserToolConfirmationEvent
-  | BetaManagedAgentsUserCustomToolResultEvent
-  | BetaManagedAgentsAgentCustomToolUseEvent
-  | BetaManagedAgentsAgentMessageEvent
-  | BetaManagedAgentsAgentThinkingEvent
-  | BetaManagedAgentsAgentMcpToolUseEvent
-  | BetaManagedAgentsAgentMcpToolResultEvent
-  | BetaManagedAgentsAgentToolUseEvent
-  | BetaManagedAgentsAgentToolResultEvent
-  | BetaManagedAgentsAgentThreadMessageReceivedEvent
-  | BetaManagedAgentsAgentThreadMessageSentEvent
-  | BetaManagedAgentsAgentThreadContextCompactedEvent
-  | BetaManagedAgentsSessionErrorEvent
-  | BetaManagedAgentsSessionStatusRescheduledEvent
-  | BetaManagedAgentsSessionStatusRescheduledEvent
-  | BetaManagedAgentsSessionStatusIdleEvent
-  | BetaManagedAgentsSessionStatusRescheduledEvent
-  | BetaManagedAgentsSessionThreadCreatedEvent
-  | BetaManagedAgentsSpanOutcomeEvaluationStartEvent
-  | BetaManagedAgentsSpanOutcomeEvaluationEndEvent
-  | BetaManagedAgentsSpanModelRequestStartEvent
-  | BetaManagedAgentsSpanModelRequestEndEvent
-  | BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent
-  | BetaManagedAgentsUserDefineOutcomeEvent
-  | BetaManagedAgentsSessionDeletedEvent
-  | BetaManagedAgentsSessionThreadStatusRunningEvent
-  | BetaManagedAgentsSessionThreadStatusIdleEvent
-  | BetaManagedAgentsSessionThreadStatusTerminatedEvent
-  | BetaManagedAgentsUserToolResultEvent
-  | BetaManagedAgentsSessionThreadStatusRescheduledEvent
-  | BetaManagedAgentsSessionUpdatedEvent
-  | BetaManagedAgentsEventStartEvent
-  | BetaManagedAgentsEventDeltaEvent
-  | BetaManagedAgentsSystemMessageEvent
-  | BetaManagedAgentsSessionUsageEvent
-  | BetaManagedAgentsWorkflowRunCreatedEvent
-  | BetaManagedAgentsWorkflowRunStatusEndedEvent
-  | BetaManagedAgentsWorkflowRunPhaseStartedEvent
-  | BetaManagedAgentsWorkflowRunPhaseEndedEvent
-  | BetaManagedAgentsWorkflowRunStatusRunningEvent
-  | BetaManagedAgentsWorkflowRunStatusRunningEvent
-  | BetaManagedAgentsWorkflowRunErrorEvent;
-export type BetaStreamSessionEventsResponseItems = Array<BetaManagedAgentsStreamSessionEvents>;
-export interface StreamSessionEventsResponse {
-  /** Every event of the stream, in order, as the server wrote them. */
-  items: BetaStreamSessionEventsResponseItems;
-}
-export type StreamSessionThreadEventsRequestEventDeltasList = Array<
-  BetaManagedAgentsEventDeltaType | (string & {})
->;
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
-export type StreamSessionThreadEventsRequestAnthropicBetaList = Array<AnthropicBeta>;
-export interface StreamSessionThreadEventsRequest {
-  session_id: string;
-  thread_id: string;
-  /** When set, this connection also receives streaming deltas (`event_start`, `event_delta`) while an event is being produced, before the event itself arrives. Deltas are best-effort; when the final event is produced it carries the complete content. A model request that ends early (an error or interrupt) produces no final event -- its terminal `span.model_request_end` closes the preview. Accepts one or more event types to preview and may be repeated: `agent.message` streams `content_delta` fragments; `agent.thinking` is start-only -- a signal that the agent has begun extended thinking, concluded by the `agent.thinking` event itself. Only previews of the requested event types are sent. */
-  event_deltas__?: StreamSessionThreadEventsRequestEventDeltasList | undefined;
-  /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
-  anthropicVersion?: string | undefined;
-  /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
-  anthropicBeta?: StreamSessionThreadEventsRequestAnthropicBetaList | undefined;
-  /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
-  anthropicWorkspaceId?: string | undefined;
-}
-/** Server-sent event in a single thread's stream. */
-export type BetaManagedAgentsStreamSessionThreadEvents =
-  | BetaManagedAgentsUserMessageEvent
-  | BetaManagedAgentsUserInterruptEvent
-  | BetaManagedAgentsUserToolConfirmationEvent
-  | BetaManagedAgentsUserCustomToolResultEvent
-  | BetaManagedAgentsAgentCustomToolUseEvent
-  | BetaManagedAgentsAgentMessageEvent
-  | BetaManagedAgentsAgentThinkingEvent
-  | BetaManagedAgentsAgentMcpToolUseEvent
-  | BetaManagedAgentsAgentMcpToolResultEvent
-  | BetaManagedAgentsAgentToolUseEvent
-  | BetaManagedAgentsAgentToolResultEvent
-  | BetaManagedAgentsAgentThreadMessageReceivedEvent
-  | BetaManagedAgentsAgentThreadMessageSentEvent
-  | BetaManagedAgentsAgentThreadContextCompactedEvent
-  | BetaManagedAgentsSessionErrorEvent
-  | BetaManagedAgentsSessionStatusRescheduledEvent
-  | BetaManagedAgentsSessionStatusRescheduledEvent
-  | BetaManagedAgentsSessionStatusIdleEvent
-  | BetaManagedAgentsSessionStatusRescheduledEvent
-  | BetaManagedAgentsSessionThreadCreatedEvent
-  | BetaManagedAgentsSpanOutcomeEvaluationStartEvent
-  | BetaManagedAgentsSpanOutcomeEvaluationEndEvent
-  | BetaManagedAgentsSpanModelRequestStartEvent
-  | BetaManagedAgentsSpanModelRequestEndEvent
-  | BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent
-  | BetaManagedAgentsUserDefineOutcomeEvent
-  | BetaManagedAgentsSessionDeletedEvent
-  | BetaManagedAgentsSessionThreadStatusRunningEvent
-  | BetaManagedAgentsSessionThreadStatusIdleEvent
-  | BetaManagedAgentsSessionThreadStatusTerminatedEvent
-  | BetaManagedAgentsUserToolResultEvent
-  | BetaManagedAgentsSessionThreadStatusRescheduledEvent
-  | BetaManagedAgentsSessionUpdatedEvent
-  | BetaManagedAgentsEventStartEvent
-  | BetaManagedAgentsEventDeltaEvent
-  | BetaManagedAgentsSystemMessageEvent
-  | BetaManagedAgentsSessionUsageEvent
-  | BetaManagedAgentsWorkflowRunCreatedEvent
-  | BetaManagedAgentsWorkflowRunStatusEndedEvent
-  | BetaManagedAgentsWorkflowRunPhaseStartedEvent
-  | BetaManagedAgentsWorkflowRunPhaseEndedEvent
-  | BetaManagedAgentsWorkflowRunStatusRunningEvent
-  | BetaManagedAgentsWorkflowRunStatusRunningEvent
-  | BetaManagedAgentsWorkflowRunErrorEvent;
-export type BetaStreamSessionThreadEventsResponseItems =
-  Array<BetaManagedAgentsStreamSessionThreadEvents>;
-export interface StreamSessionThreadEventsResponse {
-  /** Every event of the stream, in order, as the server wrote them. */
-  items: BetaStreamSessionThreadEventsResponseItems;
-}
 /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type UpdateSessionRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type UpdateSessionRequestMetadataMap = { [key: string]: string | null | undefined };
@@ -2790,8 +2619,8 @@ export const archiveSessionThread: API.OperationMethod<
   ArchiveSessionThreadError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<ArchiveSessionThreadRequest>,
-  output: __S(258, __c16, 2) as any as S.Schema<BetaManagedAgentsSessionThread>,
+  input: __S(208, __c13, 0) as any as S.Schema<ArchiveSessionThreadRequest>,
+  output: __S(226, __c14, 2) as any as S.Schema<BetaManagedAgentsSessionThread>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2808,7 +2637,7 @@ export const createSession: API.OperationMethod<
   CreateSessionError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(274, __c17, 2) as any as S.Schema<CreateSessionRequest>,
+  input: __S(242, __c15, 2) as any as S.Schema<CreateSessionRequest>,
   output: __S(93, __c5, 13) as any as S.Schema<BetaManagedAgentsSession>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -2826,8 +2655,8 @@ export const deleteSession: API.OperationMethod<
   DeleteSessionError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<DeleteSessionRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<BetaManagedAgentsDeletedSession>,
+  input: __S(256, __c16, 0) as any as S.Schema<DeleteSessionRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<BetaManagedAgentsDeletedSession>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2844,8 +2673,8 @@ export const deleteSessionResource: API.OperationMethod<
   DeleteSessionResourceError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<DeleteSessionResourceRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<BetaManagedAgentsDeleteSessionResource>,
+  input: __S(288, __c18, 0) as any as S.Schema<DeleteSessionResourceRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<BetaManagedAgentsDeleteSessionResource>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2862,7 +2691,7 @@ export const getSession: API.OperationMethod<
   GetSessionError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetSessionRequest>,
+  input: __S(304, __c19, 0) as any as S.Schema<GetSessionRequest>,
   output: __S(93, __c5, 13) as any as S.Schema<BetaManagedAgentsSession>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -2880,8 +2709,8 @@ export const getSessionResource: API.OperationMethod<
   GetSessionResourceError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetSessionResourceRequest>,
-  output: __S(353, __c22, 1) as any as S.Schema<GetSessionResourceResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<GetSessionResourceRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<GetSessionResourceResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2898,8 +2727,8 @@ export const getSessionThread: API.OperationMethod<
   GetSessionThreadError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<GetSessionThreadRequest>,
-  output: __S(258, __c16, 2) as any as S.Schema<BetaManagedAgentsSessionThread>,
+  input: __S(336, __c21, 0) as any as S.Schema<GetSessionThreadRequest>,
+  output: __S(226, __c14, 2) as any as S.Schema<BetaManagedAgentsSessionThread>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2918,8 +2747,8 @@ export const listSessionEvents: API.PaginatedOperationMethod<
   BetaManagedAgentsSessionEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c24, 0) as any as S.Schema<ListSessionEventsRequest>,
-    output: __S(401, __c25, 1) as any as S.Schema<BetaManagedAgentsListSessionEvents>,
+    input: __S(352, __c22, 0) as any as S.Schema<ListSessionEventsRequest>,
+    output: __S(369, __c23, 1) as any as S.Schema<BetaManagedAgentsListSessionEvents>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -3006,7 +2835,7 @@ export const listSessionThreadEvents: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(128, __c8, 0) as any as S.Schema<ListSessionThreadEventsRequest>,
-    output: __S(401, __c25, 1) as any as S.Schema<BetaManagedAgentsListSessionThreadEvents>,
+    output: __S(369, __c23, 1) as any as S.Schema<BetaManagedAgentsListSessionThreadEvents>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -3071,44 +2900,6 @@ export const sendSessionEvents: API.OperationMethod<
   span: "SendSessionEvents",
 }));
 
-export type StreamSessionEventsError = AnthropicOpError;
-/** Stream Events */
-export const streamSessionEvents: API.StreamingOperationMethod<
-  StreamSessionEventsRequest,
-  StreamSessionEventsResponse,
-  StreamSessionEventsError,
-  AnthropicOpContext
-> = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<StreamSessionEventsRequest>,
-  output: __S(178, __c11, 2) as any as S.Schema<StreamSessionEventsResponse>,
-  errors: [],
-  serviceErrors: AnthropicServiceErrors,
-  protocol: AnthropicProtocol,
-  retry: Retry.Retry,
-  framing: T.sse,
-  telemetry: TELEMETRY,
-  span: "StreamSessionEvents",
-}));
-
-export type StreamSessionThreadEventsError = AnthropicOpError;
-/** Stream Session Thread Events */
-export const streamSessionThreadEvents: API.StreamingOperationMethod<
-  StreamSessionThreadEventsRequest,
-  StreamSessionThreadEventsResponse,
-  StreamSessionThreadEventsError,
-  AnthropicOpContext
-> = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<StreamSessionThreadEventsRequest>,
-  output: __S(194, __c12, 2) as any as S.Schema<StreamSessionThreadEventsResponse>,
-  errors: [],
-  serviceErrors: AnthropicServiceErrors,
-  protocol: AnthropicProtocol,
-  retry: Retry.Retry,
-  framing: T.sse,
-  telemetry: TELEMETRY,
-  span: "StreamSessionThreadEvents",
-}));
-
 export type UpdateSessionError = AnthropicOpError;
 /** Update Session */
 export const updateSession: API.OperationMethod<
@@ -3117,7 +2908,7 @@ export const updateSession: API.OperationMethod<
   UpdateSessionError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(211, __c13, 3) as any as S.Schema<UpdateSessionRequest>,
+  input: __S(179, __c11, 3) as any as S.Schema<UpdateSessionRequest>,
   output: __S(93, __c5, 13) as any as S.Schema<BetaManagedAgentsSession>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -3135,8 +2926,8 @@ export const updateSessionResource: API.OperationMethod<
   UpdateSessionResourceError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<UpdateSessionResourceRequest>,
-  output: __S(225, __c14, 1) as any as S.Schema<UpdateSessionResourceResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<UpdateSessionResourceRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<UpdateSessionResourceResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3438,7 +3229,7 @@ function __c9(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/sessions/{session_id}/threads", code: 200 })),
       ).annotate({ identifier: "ListSessionThreadsRequest" });
     case 1:
-      return S.Array(__S(258, __c16, 2));
+      return S.Array(__S(226, __c14, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3475,66 +3266,13 @@ function __c10(j: number): any {
 function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          session_id: S.String.pipe(T.Label()),
-          event_deltas__: S.optional(__S(16, __c1, 0).pipe(T.Query("event_deltas[]"))),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
-          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/sessions/{session_id}/events/stream", code: 200 }),
-        ),
-      ).annotate({ identifier: "StreamSessionEventsRequest" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(177, __c11, 1),
-        }),
-      ).annotate({ identifier: "StreamSessionEventsResponse" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          session_id: S.String.pipe(T.Label()),
-          thread_id: S.String.pipe(T.Label()),
-          event_deltas__: S.optional(__S(16, __c1, 0).pipe(T.Query("event_deltas[]"))),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
-          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/sessions/{session_id}/threads/{thread_id}/stream",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "StreamSessionThreadEventsRequest" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(193, __c12, 1),
-        }),
-      ).annotate({ identifier: "StreamSessionThreadEventsResponse" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tools: S.optional(__S(208, __c13, 0)),
+          tools: S.optional(__S(176, __c11, 0)),
           mcp_servers: S.optional(__S(85, __c5, 5)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsSessionAgentUpdate" });
@@ -3546,15 +3284,15 @@ function __c13(j: number): any {
           anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           title: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(209, __c13, 1))),
+          metadata: S.optional(S.NullOr(__S(177, __c11, 1))),
           vault_ids: S.optional(__S(82, __c5, 2)),
-          agent: S.optional(__S(210, __c13, 2)),
+          agent: S.optional(__S(178, __c11, 2)),
           budget: S.optional(S.NullOr(__S(92, __c5, 12))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/sessions/{session_id}", code: 200 })),
       ).annotate({ identifier: "UpdateSessionRequest" });
   }
 }
-function __c14(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3579,7 +3317,7 @@ function __c14(j: number): any {
       });
   }
 }
-function __c15(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3599,7 +3337,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ArchiveSessionThreadRequest" });
   }
 }
-function __c16(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3634,13 +3372,13 @@ function __c16(j: number): any {
           created_at: S.String,
           updated_at: S.String,
           archived_at: S.NullOr(S.String),
-          usage: S.NullOr(__S(256, __c16, 0)),
-          stats: S.NullOr(__S(257, __c16, 1)),
+          usage: S.NullOr(__S(224, __c14, 0)),
+          stats: S.NullOr(__S(225, __c14, 1)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsSessionThread" });
   }
 }
-function __c17(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -3656,16 +3394,16 @@ function __c17(j: number): any {
           environment_id: S.String,
           title: S.optional(S.NullOr(S.String)),
           metadata: S.optional(__S(80, __c5, 0)),
-          resources: S.optional(__S(272, __c17, 0)),
+          resources: S.optional(__S(240, __c15, 0)),
           vault_ids: S.optional(__S(82, __c5, 2)),
-          initial_events: S.optional(__S(273, __c17, 1)),
+          initial_events: S.optional(__S(241, __c15, 1)),
           budget: S.optional(__S(92, __c5, 12)),
           async_tools: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/v1/sessions", code: 200 })),
       ).annotate({ identifier: "CreateSessionRequest" });
   }
 }
-function __c18(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3678,7 +3416,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteSessionRequest" });
   }
 }
-function __c19(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3689,7 +3427,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "BetaManagedAgentsDeletedSession" });
   }
 }
-function __c20(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3709,7 +3447,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteSessionResourceRequest" });
   }
 }
-function __c21(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3722,7 +3460,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetSessionRequest" });
   }
 }
-function __c22(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3746,7 +3484,7 @@ function __c22(j: number): any {
       });
   }
 }
-function __c23(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3766,7 +3504,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetSessionThreadRequest" });
   }
 }
-function __c24(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3787,14 +3525,14 @@ function __c24(j: number): any {
       ).annotate({ identifier: "ListSessionEventsRequest" });
   }
 }
-function __c25(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(400, __c25, 0),
+          data: __S(368, __c23, 0),
           next_page: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsListSessionEvents" });
