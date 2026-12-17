@@ -34,13 +34,22 @@ export interface VolumeMount {
   subPath?: string | undefined;
 }
 export type VolumeMountList = Array<VolumeMount>;
-export type NetworkAccessNetworkAccessType = "UNSPECIFIED" | "OPEN" | "BLOCKED" | "ALLOWLIST";
+export type NetworkAccessNetworkAccessType =
+  | "UNSPECIFIED"
+  | "OPEN"
+  | "BLOCKED"
+  | "ALLOWLIST"
+  | (string & {});
 export interface NetworkAccess {
-  networkAccessType?: NetworkAccessNetworkAccessType | (string & {}) | undefined;
+  networkAccessType?: NetworkAccessNetworkAccessType | undefined;
   allowedCidrs?: StringList | undefined;
   allowedDomains?: StringList | undefined;
 }
-export type PTYInfoPTYType = "PTY_TYPE_UNSPECIFIED" | "PTY_TYPE_FUNCTION" | "PTY_TYPE_SHELL";
+export type PTYInfoPTYType =
+  | "PTY_TYPE_UNSPECIFIED"
+  | "PTY_TYPE_FUNCTION"
+  | "PTY_TYPE_SHELL"
+  | (string & {});
 export interface PTYInfo {
   /** Soon deprecated */
   enabled?: boolean | undefined;
@@ -49,7 +58,7 @@ export interface PTYInfo {
   envTerm?: string | undefined;
   envColorterm?: string | undefined;
   envTermProgram?: string | undefined;
-  ptyType?: PTYInfoPTYType | (string & {}) | undefined;
+  ptyType?: PTYInfoPTYType | undefined;
   noTerminateOnIdleStdin?: boolean | undefined;
 }
 export interface StringMap2 {
@@ -107,7 +116,8 @@ export type GenericResultGenericStatus =
   | "GENERIC_STATUS_IDLE_TIMEOUT"
   | "GENERIC_STATUS_MEMORY_MANAGER_EVICTION"
   | "GENERIC_STATUS_MEMORY_THRASHING_EVICTION"
-  | "GENERIC_STATUS_KERNEL_OOM_KILL";
+  | "GENERIC_STATUS_KERNEL_OOM_KILL"
+  | (string & {});
 /** Used for both tasks and function outputs */
 export interface GenericResult {
   /** Status of the task or function output. */
@@ -156,11 +166,12 @@ export interface SandboxStdinWriteV2Request {
 export interface SandboxStdinWriteV2Response {}
 export type SandboxStdioFileDescriptor =
   | "SANDBOX_STDIO_FILE_DESCRIPTOR_STDOUT"
-  | "SANDBOX_STDIO_FILE_DESCRIPTOR_STDERR";
+  | "SANDBOX_STDIO_FILE_DESCRIPTOR_STDERR"
+  | (string & {});
 export interface SandboxStdioReadV2Request {
   taskId?: string | undefined;
   offset?: string | undefined;
-  fileDescriptor?: SandboxStdioFileDescriptor | (string & {}) | undefined;
+  fileDescriptor?: SandboxStdioFileDescriptor | undefined;
 }
 export interface SandboxStdioReadV2Response {
   data: string;
@@ -187,7 +198,8 @@ export interface TaskExecPollRequest {
 /** Why Modal ended a command. A reason a client doesn't know counts as UNSPECIFIED. */
 export type TaskExecStopReason =
   | "TASK_EXEC_STOP_REASON_UNSPECIFIED"
-  | "TASK_EXEC_STOP_REASON_TASK_SHUTDOWN";
+  | "TASK_EXEC_STOP_REASON_TASK_SHUTDOWN"
+  | (string & {});
 export interface TaskExecPollResponse {
   /** The exit code of the command. */
   code?: number | undefined;
@@ -198,11 +210,13 @@ export interface TaskExecPollResponse {
 }
 export type TaskExecStdoutConfig =
   | "TASK_EXEC_STDOUT_CONFIG_DEVNULL"
-  | "TASK_EXEC_STDOUT_CONFIG_PIPE";
+  | "TASK_EXEC_STDOUT_CONFIG_PIPE"
+  | (string & {});
 export type TaskExecStderrConfig =
   | "TASK_EXEC_STDERR_CONFIG_DEVNULL"
   | "TASK_EXEC_STDERR_CONFIG_PIPE"
-  | "TASK_EXEC_STDERR_CONFIG_STDOUT";
+  | "TASK_EXEC_STDERR_CONFIG_STDOUT"
+  | (string & {});
 export interface TaskExecStartRequest {
   /** The ID of the task to execute the command in. */
   taskId?: string | undefined;
@@ -211,9 +225,9 @@ export interface TaskExecStartRequest {
   /** Command arguments to execute. */
   commandArgs?: StringList | undefined;
   /** Configures how the stdout of the command will be handled. */
-  stdoutConfig?: TaskExecStdoutConfig | (string & {}) | undefined;
+  stdoutConfig?: TaskExecStdoutConfig | undefined;
   /** Configures how the stderr of the command will be handled. */
-  stderrConfig?: TaskExecStderrConfig | (string & {}) | undefined;
+  stderrConfig?: TaskExecStderrConfig | undefined;
   /** Timeout in seconds for the exec'd command to exit. If the command does not exit within this duration, the command will be killed. This is NOT the timeout for the ExecStartRequest RPC to complete. */
   timeoutSecs?: number | undefined;
   /** Working directory for the command. */
@@ -258,7 +272,8 @@ export interface TaskExecStdinWriteRequest {
 export interface TaskExecStdinWriteResponse {}
 export type TaskExecStdioFileDescriptor =
   | "TASK_EXEC_STDIO_FILE_DESCRIPTOR_STDOUT"
-  | "TASK_EXEC_STDIO_FILE_DESCRIPTOR_STDERR";
+  | "TASK_EXEC_STDIO_FILE_DESCRIPTOR_STDERR"
+  | (string & {});
 export interface TaskExecStdioReadRequest {
   /** The ID of the task running the exec'd command. */
   taskId?: string | undefined;
@@ -267,7 +282,7 @@ export interface TaskExecStdioReadRequest {
   /** The offset to start reading from. This is used to resume reading from the last read position if the connection is closed and reopened. */
   offset?: string | undefined;
   /** Which file descriptor to read from. */
-  fileDescriptor?: TaskExecStdioFileDescriptor | (string & {}) | undefined;
+  fileDescriptor?: TaskExecStdioFileDescriptor | undefined;
 }
 export interface TaskExecStdioReadResponse {
   /** The data read from the file descriptor. */

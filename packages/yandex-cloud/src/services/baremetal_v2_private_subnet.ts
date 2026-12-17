@@ -36,7 +36,8 @@ export type PrivateSubnetState =
   | "READY"
   | "UPDATING"
   | "DELETING"
-  | "ERROR";
+  | "ERROR"
+  | (string & {});
 /** Represents a DNS server specified either by an IP address or by a Cloud DNS inbound endpoint. */
 export interface DnsServer {
   /** Manual DNS server IP address. */
@@ -86,7 +87,7 @@ export interface PrivateSubnet {
   /** Optional description of the private subnet. */
   description?: string | undefined;
   /** State of the private subnet. */
-  state?: PrivateSubnetState | (string & {}) | undefined;
+  state?: PrivateSubnetState | undefined;
   /** ID of the hardware pool that the private subnet belongs to. */
   hardwarePoolId?: string | undefined;
   /** Optional VRF options for the private subnet. If missing, the private subnet will be unrouted, i.e. it will lack a DHCP server and routing capabilities between this subnet and other private subnets. */

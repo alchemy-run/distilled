@@ -59,7 +59,8 @@ export type StoragePartitionType =
   | "EXT4"
   | "SWAP"
   | "EXT3"
-  | "XFS";
+  | "XFS"
+  | (string & {});
 export interface StoragePartition {
   /** Partition type. */
   type: StoragePartitionType;
@@ -70,7 +71,7 @@ export interface StoragePartition {
 }
 export type StoragePartitionList = Array<StoragePartition>;
 /** Disk drive type. */
-export type DiskDriveType = "DISK_DRIVE_TYPE_UNSPECIFIED" | "HDD" | "SSD" | "NVME";
+export type DiskDriveType = "DISK_DRIVE_TYPE_UNSPECIFIED" | "HDD" | "SSD" | "NVME" | (string & {});
 /** Disk. */
 export interface Disk {
   /** ID of the disk. */
@@ -81,7 +82,7 @@ export interface Disk {
   sizeBytes: string;
 }
 /** RaidType represents different RAID configurations. */
-export type RaidType = "RAID_TYPE_UNSPECIFIED" | "RAID0" | "RAID1" | "RAID10";
+export type RaidType = "RAID_TYPE_UNSPECIFIED" | "RAID0" | "RAID1" | "RAID10" | (string & {});
 export type DiskList = Array<Disk>;
 /** RAID storage. */
 export interface Raid {

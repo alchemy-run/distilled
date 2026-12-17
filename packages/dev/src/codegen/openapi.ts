@@ -54,7 +54,7 @@ import {
   QUERY_PARAMS_TRAIT,
   RAW_RESPONSE_TRAIT,
 } from "./generator.ts";
-import { ADDITIONAL_PROPERTIES_TRAIT, SERVER_STREAMING_TRAIT } from "./members.ts";
+import { ADDITIONAL_PROPERTIES_TRAIT, OPEN_ENUM_TRAIT, SERVER_STREAMING_TRAIT } from "./members.ts";
 import {
   isMechanicalOperationId,
   isVerbatimRouteId,
@@ -1127,6 +1127,33 @@ const typeOf = (def: any): string | undefined => {
   return undefined;
 };
 
+const stringEnumMembers = (values: readonly string[]): Record<string, any> => {
+  const members: Record<string, any> = {};
+  for (const lit of values) {
+    let mn = enumMemberName(lit);
+    let k = 2;
+    while (mn in members) mn = `${enumMemberName(lit)}_${k++}`;
+    members[mn] = {
+      target: PRELUDE.Unit,
+      traits: { "smithy.api#enumValue": lit },
+    };
+  }
+  return members;
+};
+
+const stringBranchLiterals = (ctx: Ctx, branch: any): readonly string[] | undefined => {
+  const r = deref(ctx, branch);
+  if (!r || typeof r !== "object") return undefined;
+  if (typeof r.const === "string") return [r.const];
+  if (Array.isArray(r.enum)) {
+    return r.enum.length > 0 && r.enum.every((v: unknown) => typeof v === "string")
+      ? r.enum
+      : undefined;
+  }
+  if (r.const !== undefined || r.oneOf || r.anyOf || r.allOf) return undefined;
+  return typeOf(r) === "string" && !(ctx.binaryTypes && r.format === "binary") ? [] : undefined;
+};
+
 // ============================================================================
 // Schema conversion
 // ============================================================================
@@ -1278,6 +1305,24 @@ const convertSchema = (
       while (mn in members) mn = `${memberIdent(branchName)}_${k++}`;
       members[mn] = { target: r.target };
     });
+    const literals = real.map((b) => stringBranchLiterals(ctx, b));
+    if (
+      literals.every((l) => l !== undefined) &&
+      literals.some((l) => l.length === 0) &&
+      literals.some((l) => l.length > 0)
+    ) {
+      return {
+        target: emit(
+          {
+            type: "enum",
+            members: stringEnumMembers([...new Set(literals.flat())]),
+            traits: { ...docTraits, [OPEN_ENUM_TRAIT]: {} },
+          },
+          hint,
+        ),
+        nullable,
+      };
+    }
     const targets = Object.values(members);
     if (targets.length === 1) {
       return inline((targets[0] as any).target, nullable);
@@ -1329,20 +1374,8 @@ const convertSchema = (
     if (values.some((v: unknown) => v === null)) nullable = true;
     if (values.length === 0) return inline(PRELUDE.Document, true);
     if (values.every((v: unknown) => typeof v === "string")) {
-      const members: Record<string, any> = {};
-      const used = new Set<string>();
-      for (const lit of values as string[]) {
-        let mn = enumMemberName(lit);
-        let k = 2;
-        while (used.has(mn)) mn = `${enumMemberName(lit)}_${k++}`;
-        used.add(mn);
-        members[mn] = {
-          target: PRELUDE.Unit,
-          traits: { "smithy.api#enumValue": lit },
-        };
-      }
       return {
-        target: emit({ type: "enum", members, traits: docTraits }, hint),
+        target: emit({ type: "enum", members: stringEnumMembers(values), traits: docTraits }, hint),
         nullable,
       };
     }

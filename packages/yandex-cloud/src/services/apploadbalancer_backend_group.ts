@@ -30,11 +30,16 @@ const TELEMETRY = {
 } as const;
 
 /** A load balancing mode resource. For details about the concept, see [documentation](/docs/application-load-balancer/concepts/backend-group#balancing-mode). */
-export type LoadBalancingMode = "ROUND_ROBIN" | "RANDOM" | "LEAST_REQUEST" | "MAGLEV_HASH";
+export type LoadBalancingMode =
+  | "ROUND_ROBIN"
+  | "RANDOM"
+  | "LEAST_REQUEST"
+  | "MAGLEV_HASH"
+  | (string & {});
 /** A load balancing configuration resource. */
 export interface LoadBalancingConfig {
   /** Load balancing mode for the backend. For details about load balancing modes, see [documentation](/docs/application-load-balancer/concepts/backend-group#balancing-mode). */
-  mode?: LoadBalancingMode | (string & {}) | undefined;
+  mode?: LoadBalancingMode | undefined;
   /** Threshold for panic mode. If percentage of healthy backends in the group drops below threshold, panic mode will be activated and traffic will be routed to all backends, regardless of their health check status. This helps to avoid overloading healthy backends. For details about panic mode, see [documentation](/docs/application-load-balancer/concepts/backend-group#panic-mode). If the value is `0`, panic mode will never be activated and traffic is routed only to healthy backends at all times. Default value: `0`. */
   panicThreshold?: string | undefined;
   /** Percentage of traffic that a load balancer node sends to healthy backends in its availability zone. The rest is divided equally between other zones. For details about zone-aware routing, see [documentation](/docs/application-load-balancer/concepts/backend-group#locality). If there are no healthy backends in an availability zone, all the traffic is divided between other zones. If [strict_locality] is `true`, the specified value is ignored. A load balancer node sends all the traffic within its availability zone, regardless of backends' health. Default value: `0`. */

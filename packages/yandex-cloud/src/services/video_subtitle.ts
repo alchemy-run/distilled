@@ -118,12 +118,17 @@ export interface GetSubtitleRequest {
   subtitleId: string;
 }
 /** Current processing status of the subtitle. */
-export type SubtitleSubtitleStatus = "SUBTITLE_STATUS_UNSPECIFIED" | "WAIT_UPLOADING" | "UPLOADED";
+export type SubtitleSubtitleStatus =
+  | "SUBTITLE_STATUS_UNSPECIFIED"
+  | "WAIT_UPLOADING"
+  | "UPLOADED"
+  | (string & {});
 /** Source type representing how the subtitle was created or obtained. */
 export type SubtitleSubtitleSourceType =
   | "SUBTITLE_SOURCE_TYPE_UNSPECIFIED"
   | "MANUAL"
-  | "GENERATED";
+  | "GENERATED"
+  | (string & {});
 export interface GetSubtitleResponse {
   /** Unique identifier of the subtitle track. */
   id: string;

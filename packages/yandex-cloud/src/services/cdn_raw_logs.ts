@@ -107,7 +107,8 @@ export type RawLogsStatus =
   | "RAW_LOGS_STATUS_NOT_ACTIVATED"
   | "RAW_LOGS_STATUS_OK"
   | "RAW_LOGS_STATUS_FAILED"
-  | "RAW_LOGS_STATUS_PENDING";
+  | "RAW_LOGS_STATUS_PENDING"
+  | (string & {});
 export interface GetRawLogsResponse {
   /** Raw logs status. */
   status: RawLogsStatus;

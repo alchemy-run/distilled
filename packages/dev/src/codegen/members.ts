@@ -16,6 +16,8 @@ import { oneLine } from "./naming.ts";
  */
 export const ADDITIONAL_PROPERTIES_TRAIT = "com.distilled.openapi#additionalProperties";
 
+export const OPEN_ENUM_TRAIT = "com.distilled.codegen#openEnum";
+
 /**
  * Smithy 2.0 `@default`: the value a member has when the wire leaves it out.
  * A response always carries such a member (proto3 fields without presence).

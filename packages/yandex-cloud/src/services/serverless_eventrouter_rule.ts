@@ -126,7 +126,8 @@ export type TargetStatus =
   | "DISABLED"
   | "RESOURCE_NOT_FOUND"
   | "PERMISSION_DENIED"
-  | "SUBJECT_NOT_FOUND";
+  | "SUBJECT_NOT_FOUND"
+  | (string & {});
 export interface Target {
   yds?: YdsTarget | undefined;
   ymq?: YmqTarget | undefined;
@@ -142,7 +143,7 @@ export interface Target {
   /** Dead letter queue. */
   deadLetterQueue?: PutQueueMessage | undefined;
   /** Status of the target. */
-  status?: TargetStatus | (string & {}) | undefined;
+  status?: TargetStatus | undefined;
 }
 export type TargetList = Array<Target>;
 export interface CreateRuleRequest {
@@ -273,7 +274,8 @@ export type RuleStatus =
   | "ENABLED"
   | "UPDATING"
   | "DISABLED"
-  | "DELETING";
+  | "DELETING"
+  | (string & {});
 export interface GetRuleResponse {
   /** ID of the rule. */
   id: string;
@@ -439,10 +441,14 @@ export interface SetAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

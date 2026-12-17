@@ -32,14 +32,15 @@ const TELEMETRY = {
 export type StaticRouteRedistributionType =
   | "REDISTRIBUTION_TYPE_UNSPECIFIED"
   | "DISABLED"
-  | "ENABLED";
+  | "ENABLED"
+  | (string & {});
 export interface StaticRoute {
   /** Destination network CIDR block. */
   destinationCidr?: string | undefined;
   /** Next hop host IP address. */
   nextHopIpAddress?: string | undefined;
   /** Redistribution type. */
-  redistributionType?: StaticRouteRedistributionType | (string & {}) | undefined;
+  redistributionType?: StaticRouteRedistributionType | undefined;
 }
 export type StaticRouteList = Array<StaticRoute>;
 export type StringMap = { [key: string]: string | undefined };
@@ -113,7 +114,7 @@ export interface GetVrfRequest {
   /** ID of the VRF to return. To get the VRF ID, use a [VrfService.List] request. */
   vrfId: string;
 }
-export type VrfStatus = "STATUS_UNSPECIFIED" | "ACTIVE" | "UPDATING";
+export type VrfStatus = "STATUS_UNSPECIFIED" | "ACTIVE" | "UPDATING" | (string & {});
 export interface GetVrfResponse {
   /** ID of the VRF. */
   id: string;

@@ -1999,6 +1999,7 @@ export interface GetServiceDomainsResponse {
   data: GetServiceDomainsResponseDataList;
   pagination: GetProjectBranchUrlsResponsePagination;
 }
+export type GetServicesRequestBranchId = "unassigned" | (string & {});
 export interface GetServicesRequest {
   /** Cursor for pagination */
   cursor?: string | undefined;
@@ -2007,7 +2008,7 @@ export interface GetServicesRequest {
   projectId?: string | undefined;
   /** Declared identity of the resource, unique within its branch. Set by the tool that declares the resource. */
   logicalId?: string | undefined;
-  branchId?: string | undefined;
+  branchId?: GetServicesRequestBranchId | undefined;
   branchGitName?: string | undefined;
 }
 export type GetServicesResponseDataItemRegion = CreateServiceResponseDataRegion;

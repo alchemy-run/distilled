@@ -177,7 +177,8 @@ export type SnapshotScheduleStatus =
   | "ACTIVE"
   | "INACTIVE"
   | "DELETING"
-  | "UPDATING";
+  | "UPDATING"
+  | (string & {});
 export interface GetSnapshotScheduleResponse {
   /** ID of the snapshot schedule. */
   id: string;
@@ -240,14 +241,24 @@ export interface ListDisksRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListSnapshotScheduleDisksResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
-export type DiskStatus = "STATUS_UNSPECIFIED" | "CREATING" | "READY" | "ERROR" | "DELETING";
+export type DiskStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "ERROR"
+  | "DELETING"
+  | (string & {});
 export interface DiskPlacementPolicy {
   /** Placement group ID. */
   placementGroupId: string;
   placementGroupPartition: string;
 }
 /** PCI topology of the instance. */
-export type PCITopology = "PCI_TOPOLOGY_UNSPECIFIED" | "PCI_TOPOLOGY_V1" | "PCI_TOPOLOGY_V2";
+export type PCITopology =
+  | "PCI_TOPOLOGY_UNSPECIFIED"
+  | "PCI_TOPOLOGY_V1"
+  | "PCI_TOPOLOGY_V2"
+  | (string & {});
 /** A first hardware generation, by default compatible with all legacy images. Allows switching to PCI_TOPOLOGY_V2 and back. */
 export interface LegacyHardwareFeatures {
   /** PCI topology of the instance. */
@@ -362,7 +373,13 @@ export interface ListSnapshotsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListSnapshotScheduleOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
-export type SnapshotStatus = "STATUS_UNSPECIFIED" | "CREATING" | "READY" | "ERROR" | "DELETING";
+export type SnapshotStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "ERROR"
+  | "DELETING"
+  | (string & {});
 /** A Snapshot resource. For more information, see [Snapshots](/docs/compute/concepts/snapshot). */
 export interface Snapshot {
   /** ID of the snapshot. */
@@ -468,10 +485,14 @@ export interface SetAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

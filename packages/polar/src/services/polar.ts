@@ -13865,6 +13865,8 @@ export type SubscriptionUpdateBaseMetadataMap = {
 };
 /** Determine how to handle the proration billing. If not provided, will use the default organization setting. */
 export type SubscriptionUpdateBaseProrationBehavior = SubscriptionProrationBehavior | string;
+/** Set or extend the trial period of the subscription. If set to `now`, the trial will end immediately and the first billing cycle will be charged synchronously. The subscription remains trialing if the payment fails. */
+export type SubscriptionUpdateBaseTrialEnd = "now" | (string & {});
 export interface SubscriptionUpdateBase {
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: SubscriptionUpdateBaseMetadataMap | undefined;
@@ -13877,7 +13879,7 @@ export interface SubscriptionUpdateBase {
   /** Update the subscription to apply a new discount. If set to `null`, the discount will be removed. The change will be applied on the next billing cycle. */
   discount_id?: string | null | undefined;
   /** Set or extend the trial period of the subscription. If set to `now`, the trial will end immediately and the first billing cycle will be charged synchronously. The subscription remains trialing if the payment fails. */
-  trial_end?: string | undefined;
+  trial_end?: SubscriptionUpdateBaseTrialEnd | undefined;
 }
 /** Determine how to handle the proration billing. If not provided, will use the default organization setting. */
 export type SubscriptionUpdateSeatsProrationBehavior = SubscriptionProrationBehavior | string;

@@ -70,7 +70,8 @@ export type ProxyIpStatus =
   | "PROXY_IP_STATUS_CREATING"
   | "PROXY_IP_STATUS_ONLINE"
   | "PROXY_IP_STATUS_TERMINATED"
-  | "PROXY_IP_STATUS_UNHEALTHY";
+  | "PROXY_IP_STATUS_UNHEALTHY"
+  | (string & {});
 export interface ProxyIp {
   proxyIp: string;
   status: ProxyIpStatus;

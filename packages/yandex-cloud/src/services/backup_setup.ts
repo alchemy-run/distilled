@@ -32,11 +32,12 @@ export type GetAgentInstallCommandRequestAgentInstallCommandType =
   | "AGENT_INSTALL_BASH_EXTERNAL_VM"
   | "AGENT_INSTALL_BASH_EXTERNAL_SERVER"
   | "AGENT_INSTALL_POWERSHELL_EXTERNAL_VM"
-  | "AGENT_INSTALL_POWERSHELL_EXTERNAL_SERVER";
+  | "AGENT_INSTALL_POWERSHELL_EXTERNAL_SERVER"
+  | (string & {});
 export type StringList = Array<string>;
 export interface GetAgentInstallCommandRequest {
   folderId?: string | undefined;
-  type?: GetAgentInstallCommandRequestAgentInstallCommandType | (string & {}) | undefined;
+  type?: GetAgentInstallCommandRequestAgentInstallCommandType | undefined;
   policyIds?: StringList | undefined;
 }
 export interface GetAgentInstallCommandResponse {

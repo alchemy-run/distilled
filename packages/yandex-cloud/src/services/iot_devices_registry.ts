@@ -107,7 +107,8 @@ export type LogLevelLevel =
   | "INFO"
   | "WARN"
   | "ERROR"
-  | "FATAL";
+  | "FATAL"
+  | (string & {});
 export interface LogOptions {
   /** Entry should be written to log group resolved by ID. */
   logGroupId?: string | undefined;
@@ -116,7 +117,7 @@ export interface LogOptions {
   /** Is logging from registry disabled. */
   disabled?: boolean | undefined;
   /** Minimum log entry level. See [LogLevel.Level] for details. */
-  minLevel?: LogLevelLevel | (string & {}) | undefined;
+  minLevel?: LogLevelLevel | undefined;
 }
 export interface CreateRegistryRequest {
   /** ID of the folder to create a registry in. To get a folder ID, make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
@@ -284,7 +285,13 @@ export interface GetByNameRequest {
   /** Name of the registry to return. To get a registry Name make a [RegistryService.List] request. */
   registryName?: string | undefined;
 }
-export type RegistryStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING" | "DISABLED";
+export type RegistryStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "DISABLED"
+  | (string & {});
 export interface GetByNameResponse {
   /** ID of the registry. */
   id: string;

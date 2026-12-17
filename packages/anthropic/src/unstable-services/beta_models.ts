@@ -25,7 +25,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type AnthropicBetaCase1 =
+/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
+export type AnthropicBeta =
   | "computer-use-2024-10-22"
   | "computer-use-2025-01-24"
   | "output-128k-2025-02-19"
@@ -89,9 +90,8 @@ export type AnthropicBetaCase1 =
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
   | "platform-efs-attestation-2026-11-05"
-  | "user-profiles-billing-2026-10-01";
-/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
-export type AnthropicBeta = string | AnthropicBetaCase1;
+  | "user-profiles-billing-2026-10-01"
+  | (string & {});
 /** Optional header to specify the beta version(s) you want to use. */
 export type GetModelRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetModelRequest {
@@ -286,8 +286,8 @@ export const listModels: API.PaginatedOperationMethod<
   BetaModelInfo
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(33, __c2, 1) as any as S.Schema<ListModelsRequest>,
-    output: __S(35, __c2, 3) as any as S.Schema<BetaListResponseModelInfo>,
+    input: __S(32, __c2, 0) as any as S.Schema<ListModelsRequest>,
+    output: __S(34, __c2, 2) as any as S.Schema<BetaListResponseModelInfo>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -323,7 +323,7 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Array(S.String);
     case 1:
       return S.Array(S.String);
     case 2:
@@ -422,25 +422,23 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           before_id: S.optional(S.String.pipe(T.Query())),
           after_id: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          lifecycle__: S.optional(__S(32, __c2, 0).pipe(T.Query("lifecycle[]"))),
+          lifecycle__: S.optional(__S(16, __c1, 0).pipe(T.Query("lifecycle[]"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/models", code: 200 })),
       ).annotate({ identifier: "ListModelsRequest" });
-    case 2:
+    case 1:
       return S.Array(__S(26, __c1, 10));
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(34, __c2, 2),
+          data: __S(33, __c2, 1),
           first_id: S.NullOr(S.String),
           has_more: S.Boolean,
           last_id: S.NullOr(S.String),

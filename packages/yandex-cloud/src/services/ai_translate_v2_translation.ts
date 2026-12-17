@@ -55,7 +55,7 @@ export interface ListLanguagesResponse {
   /** List of supported languages. */
   languages: LanguageList;
 }
-export type TranslateRequestFormat = "FORMAT_UNSPECIFIED" | "PLAIN_TEXT" | "HTML";
+export type TranslateRequestFormat = "FORMAT_UNSPECIFIED" | "PLAIN_TEXT" | "HTML" | (string & {});
 export interface GlossaryPair {
   /** Text in the source language. */
   sourceText?: string | undefined;
@@ -79,7 +79,7 @@ export interface TranslateTranslationRequest {
   /** The target language to translate the text. Most languages are specified in [ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1) format (for example, `` ru ``), but the field are not limited to it. */
   targetLanguageCode?: string | undefined;
   /** Format of the text to be translated. */
-  format?: TranslateRequestFormat | (string & {}) | undefined;
+  format?: TranslateRequestFormat | undefined;
   /** Array of the strings to translate. The maximum total length of all strings is 10000 characters. */
   texts?: StringList | undefined;
   /** ID of the folder to which you have access. Required for authorization with a [user account](https://yandex.cloud/docs/iam/concepts/users/accounts). Do not specify this field if you make the request on behalf of a [service account](https://yandex.cloud/docs/iam/concepts/users/accounts#sa). */

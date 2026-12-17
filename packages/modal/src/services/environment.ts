@@ -91,21 +91,23 @@ export interface EnvironmentSettings {
 export type EnvironmentType =
   | "ENVIRONMENT_TYPE_UNSPECIFIED"
   | "ENVIRONMENT_TYPE_PUBLIC"
-  | "ENVIRONMENT_TYPE_MODAL_ADMINISTERED";
+  | "ENVIRONMENT_TYPE_MODAL_ADMINISTERED"
+  | (string & {});
 export type EnvironmentRole =
   | "ENVIRONMENT_ROLE_UNSPECIFIED"
   | "ENVIRONMENT_ROLE_VIEWER"
   | "ENVIRONMENT_ROLE_CONTRIBUTOR"
   | "ENVIRONMENT_ROLE_NO_ACCESS"
   | "ENVIRONMENT_ROLE_MODAL_ADMINISTERED_OBSERVER"
-  | "ENVIRONMENT_ROLE_CUSTOM";
+  | "ENVIRONMENT_ROLE_CUSTOM"
+  | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 export interface CreateEnvironmentRequest {
   name?: string | undefined;
   isManaged?: boolean | undefined;
   settings?: EnvironmentSettings | undefined;
-  environmentType?: EnvironmentType | (string & {}) | undefined;
-  defaultMemberRole?: EnvironmentRole | (string & {}) | undefined;
+  environmentType?: EnvironmentType | undefined;
+  defaultMemberRole?: EnvironmentRole | undefined;
   /** String representation; parsed when the enum is unspecified. */
   defaultMemberRoleStr?: string | undefined;
   experimentalOptions?: StringMap | undefined;
@@ -144,7 +146,8 @@ export type MemberRole =
   | "MEMBER_ROLE_UNSPECIFIED"
   | "MEMBER_ROLE_USER"
   | "MEMBER_ROLE_MANAGER"
-  | "MEMBER_ROLE_OWNER";
+  | "MEMBER_ROLE_OWNER"
+  | (string & {});
 export interface EnvironmentGetManagedResponsePrincipalEnvRole {
   userId: string;
   serviceUserId: string;
@@ -170,10 +173,11 @@ export type ObjectCreationType =
   | "OBJECT_CREATION_TYPE_CREATE_FAIL_IF_EXISTS"
   | "OBJECT_CREATION_TYPE_CREATE_OVERWRITE_IF_EXISTS"
   | "OBJECT_CREATION_TYPE_ANONYMOUS_OWNED_BY_APP"
-  | "OBJECT_CREATION_TYPE_EPHEMERAL";
+  | "OBJECT_CREATION_TYPE_EPHEMERAL"
+  | (string & {});
 export interface EnvironmentGetOrCreateRequest {
   deploymentName?: string | undefined;
-  objectCreationType?: ObjectCreationType | (string & {}) | undefined;
+  objectCreationType?: ObjectCreationType | undefined;
 }
 export interface EnvironmentMetadata {
   name: string;
@@ -230,13 +234,13 @@ export interface EnvironmentSetBudgetRequest {
 export interface EnvironmentSetBudgetResponse {}
 export interface EnvironmentSetDefaultMemberRoleRequest {
   environmentId?: string | undefined;
-  defaultMemberRole?: EnvironmentRole | (string & {}) | undefined;
+  defaultMemberRole?: EnvironmentRole | undefined;
 }
 export interface EnvironmentSetDefaultMemberRoleResponse {}
 export interface EnvironmentSetManagedRequest {
   environmentId?: string | undefined;
   managed?: boolean | undefined;
-  defaultMemberRole?: EnvironmentRole | (string & {}) | undefined;
+  defaultMemberRole?: EnvironmentRole | undefined;
 }
 export interface EnvironmentSetManagedResponse {}
 export interface ListEnvironmentRequest {}
@@ -278,7 +282,7 @@ export interface SetEnvironmentRoleRequest {
   environmentId?: string | undefined;
   userId?: string | undefined;
   serviceUserId?: string | undefined;
-  role?: EnvironmentRole | (string & {}) | undefined;
+  role?: EnvironmentRole | undefined;
   /** String representation from the CLI; parsed when role is unspecified */
   roleStr?: string | undefined;
   serviceUserName?: string | undefined;
@@ -293,17 +297,15 @@ export type EnvironmentBlockUnauthenticatedResources =
   | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_UNSPECIFIED"
   | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_INHERIT"
   | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_BLOCK"
-  | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_ALLOW";
+  | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_ALLOW"
+  | (string & {});
 export interface UpdateEnvironmentRequest {
   currentName?: string | undefined;
   name?: string | undefined;
   webSuffix?: string | undefined;
   maxConcurrentTasks?: number | undefined;
   maxConcurrentGpus?: number | undefined;
-  blockUnauthenticatedResources?:
-    | EnvironmentBlockUnauthenticatedResources
-    | (string & {})
-    | undefined;
+  blockUnauthenticatedResources?: EnvironmentBlockUnauthenticatedResources | undefined;
   imageBuilderVersion?: string | undefined;
 }
 export interface UpdateEnvironmentResponse {

@@ -143,8 +143,8 @@ export interface TenantPolicyExpirationPolicy {
   /** The point in time at which the tenant expires. If not set (or explicitly cleared), the tenant does not expire. */
   expiresAt?: string | undefined;
 }
-export type TenantFeature = "TENANT_FEATURE_UNSPECIFIED" | "BAZEL";
-export type TenantFeatureList = Array<TenantFeature | (string & {})>;
+export type TenantFeature = "TENANT_FEATURE_UNSPECIFIED" | "BAZEL" | (string & {});
+export type TenantFeatureList = Array<TenantFeature>;
 export interface TenantPolicy {
   /** A unique identifier that represents this policy. If none is provided, one will be generated. */
   id?: string | undefined;

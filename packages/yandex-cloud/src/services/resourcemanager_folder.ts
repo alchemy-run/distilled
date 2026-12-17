@@ -132,7 +132,12 @@ export interface GetFolderRequest {
   /** ID of the Folder resource to return. To get the folder ID, use a [FolderService.List] request. */
   folderId: string;
 }
-export type FolderStatus = "STATUS_UNSPECIFIED" | "ACTIVE" | "DELETING" | "PENDING_DELETION";
+export type FolderStatus =
+  | "STATUS_UNSPECIFIED"
+  | "ACTIVE"
+  | "DELETING"
+  | "PENDING_DELETION"
+  | (string & {});
 export interface GetFolderResponse {
   /** ID of the folder. */
   id: string;
@@ -316,10 +321,14 @@ export interface UnbindAccessPolicyResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

@@ -108,7 +108,12 @@ export interface GetDiskPlacementGroupRequest {
   /** ID of the placement group to return. To get the placement group ID, use [DiskPlacementGroupService.List] request. The length must be less than or equal to 50. This field is required. */
   diskPlacementGroupId: string;
 }
-export type DiskPlacementGroupStatus = "STATUS_UNSPECIFIED" | "CREATING" | "READY" | "DELETING";
+export type DiskPlacementGroupStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "DELETING"
+  | (string & {});
 export interface GetDiskPlacementGroupResponse {
   /** ID of the placement group. */
   id: string;
@@ -211,14 +216,24 @@ export interface ListDisksRequest {
   pageToken?: string | undefined;
 }
 export type StringList = Array<string>;
-export type DiskStatus = "STATUS_UNSPECIFIED" | "CREATING" | "READY" | "ERROR" | "DELETING";
+export type DiskStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "ERROR"
+  | "DELETING"
+  | (string & {});
 export interface DiskPlacementPolicy {
   /** Placement group ID. */
   placementGroupId: string;
   placementGroupPartition: string;
 }
 /** PCI topology of the instance. */
-export type PCITopology = "PCI_TOPOLOGY_UNSPECIFIED" | "PCI_TOPOLOGY_V1" | "PCI_TOPOLOGY_V2";
+export type PCITopology =
+  | "PCI_TOPOLOGY_UNSPECIFIED"
+  | "PCI_TOPOLOGY_V1"
+  | "PCI_TOPOLOGY_V2"
+  | (string & {});
 /** A first hardware generation, by default compatible with all legacy images. Allows switching to PCI_TOPOLOGY_V2 and back. */
 export interface LegacyHardwareFeatures {
   /** PCI topology of the instance. */
@@ -351,10 +366,14 @@ export interface SetAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

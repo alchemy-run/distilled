@@ -142,7 +142,8 @@ export type PrivateConnectionStatus =
   | "CREATING"
   | "UPDATING"
   | "DELETING"
-  | "ACTIVE";
+  | "ACTIVE"
+  | (string & {});
 export interface GetPrivateConnectionResponse {
   /** ID of the privateConnection. */
   id: string;

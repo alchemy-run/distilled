@@ -30,12 +30,13 @@ const TELEMETRY = {
 } as const;
 
 /** VRF lifecycle state. */
-export type VrfState = "STATE_UNSPECIFIED" | "ACTIVE" | "UPDATING";
+export type VrfState = "STATE_UNSPECIFIED" | "ACTIVE" | "UPDATING" | (string & {});
 /** Controls whether the static route is announced outside the BareMetal VRF. */
 export type StaticRouteRedistributionType =
   | "REDISTRIBUTION_TYPE_UNSPECIFIED"
   | "DISABLED"
-  | "ENABLED";
+  | "ENABLED"
+  | (string & {});
 /** A static route entry in a VRF. */
 export interface StaticRoute {
   /** Destination network CIDR block. */
@@ -43,7 +44,7 @@ export interface StaticRoute {
   /** Next hop host IP address. */
   nextHopIpAddress?: string | undefined;
   /** Redistribution type. */
-  redistributionType?: StaticRouteRedistributionType | (string & {}) | undefined;
+  redistributionType?: StaticRouteRedistributionType | undefined;
 }
 export type StaticRouteList = Array<StaticRoute>;
 export type StringMap = { [key: string]: string | undefined };
@@ -60,7 +61,7 @@ export interface Vrf {
   /** Optional description of the VRF. */
   description?: string | undefined;
   /** State of the VRF. */
-  state?: VrfState | (string & {}) | undefined;
+  state?: VrfState | undefined;
   /** Static routes. */
   staticRoutes?: StaticRouteList | undefined;
   /** Creation timestamp. */

@@ -158,7 +158,7 @@ export interface CreationAttempt {
   /** Set if creating an instance failed on this attempt. */
   error: string;
 }
-export type ReservationStatus = "UNKNOWN" | "PENDING" | "FULFILLED" | "EXPIRED";
+export type ReservationStatus = "UNKNOWN" | "PENDING" | "FULFILLED" | "EXPIRED" | (string & {});
 export interface DescribeReservationResponse {
   reservationId: string;
   reservationMetadata?: ReserveInstanceResponseReservationMetadata | undefined;
@@ -217,8 +217,9 @@ export interface InstanceShape {
 export type CreateInstanceRequestFeature =
   | "FEATURE_UNKNOWN"
   | "FEATURE_KUBERNETES"
-  | "FEATURE_KUBERNETES_INGRESS_MANAGER";
-export type CreateInstanceRequestFeatureList = Array<CreateInstanceRequestFeature | (string & {})>;
+  | "FEATURE_KUBERNETES_INGRESS_MANAGER"
+  | (string & {});
+export type CreateInstanceRequestFeatureList = Array<CreateInstanceRequestFeature>;
 export interface CreateInstanceRequestFeatureConfiguration {
   /** If set, also runs a single-node Kubernetes in this instance. Must be set to a specific Kubernetes major+minor version, e.g. "1.26" or "1.28". */
   enableKubernetesVersion?: string | undefined;
@@ -228,10 +229,10 @@ export interface CreateInstanceRequestFeatureConfiguration {
   kubernetesMaxPods?: number | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
-export type DeadlineOp = "UNKNOWN" | "ABSOLUTE" | "RELATIVE" | "DEFAULT";
+export type DeadlineOp = "UNKNOWN" | "ABSOLUTE" | "RELATIVE" | "DEFAULT" | (string & {});
 /** Describes how to replace an instance's deadline when it starts. */
 export interface Deadline {
-  op?: DeadlineOp | (string & {}) | undefined;
+  op?: DeadlineOp | undefined;
   /** Required when op is ABSOLUTE. */
   absolute?: string | undefined;
   /** Required when op is RELATIVE. */
@@ -247,7 +248,13 @@ export interface EnvironmentVariable {
   fromSecretId?: string | undefined;
 }
 export type EnvironmentVariableList = Array<EnvironmentVariable>;
-export type ContainerPortProto = "PROTO_UNKNOWN" | "HTTP" | "TCP" | "H2C" | "TLS_PASSTHROUGH";
+export type ContainerPortProto =
+  | "PROTO_UNKNOWN"
+  | "HTTP"
+  | "TCP"
+  | "H2C"
+  | "TLS_PASSTHROUGH"
+  | (string & {});
 export interface HttpMatchRuleHttpMatch {
   /** If empty, matches any method. */
   method?: StringList | undefined;
@@ -266,10 +273,11 @@ export type HttpMatchRuleList = Array<HttpMatchRule>;
 export type IngressClientAuthentication =
   | "INGRESS_CLIENT_AUTHENTICATION_UNSPECIFIED"
   | "INGRESS_CLIENT_AUTHENTICATION_NONE"
-  | "INGRESS_CLIENT_AUTHENTICATION_MTLS";
+  | "INGRESS_CLIENT_AUTHENTICATION_MTLS"
+  | (string & {});
 export interface ContainerPort {
   /** The protocol the port being expose uses. Must be set. If the protocol is set to `HTTP` or `H2C` then the platform exposes the port using a HTTPS-terminating reverse proxy, which then communicates using cleartext HTTP/1.1 or HTTP/2 respectively with the container. If the protocol is `TCP` then the platform terminates TLS and proxies the resulting TCP stream. Client authentication is configured separately. If the protocol is `TLS_PASSTHROUGH`, the platform routes the encrypted stream using SNI and the container terminates TLS. TLS passthrough ports must be declared during instance creation. Example: `HTTP` */
-  proto?: ContainerPortProto | (string & {}) | undefined;
+  proto?: ContainerPortProto | undefined;
   /** The port the container is listening on. For example, if exposing a HTTP server, with `proto=HTTP`, the port the http server is listening on. Example: `3000` */
   containerPort?: number | undefined;
   /** If a name is provided, it is used to generate the Internet-facing server name used to access this port. If it's not provided, a random id is used. */
@@ -277,10 +285,10 @@ export interface ContainerPort {
   /** A set of rules that configure the ingress when accessing this exported port. Only settable with `proto` is `HTTP`. */
   httpMatchRule?: HttpMatchRuleList | undefined;
   /** Configures client authentication when `proto` is `TCP`. MTLS is incompatible with TLS_PASSTHROUGH, where NONE and UNSPECIFIED have equivalent behavior. Must not be set for HTTP or H2C. TCP defaults to requiring mTLS. TCP ports without client authentication must be declared during instance creation. */
-  clientAuthentication?: IngressClientAuthentication | (string & {}) | undefined;
+  clientAuthentication?: IngressClientAuthentication | undefined;
 }
 export type ContainerPortList = Array<ContainerPort>;
-export type ContainerRequestNetwork = "NETWORK_UNKNOWN" | "BRIDGE" | "HOST";
+export type ContainerRequestNetwork = "NETWORK_UNKNOWN" | "BRIDGE" | "HOST" | (string & {});
 export interface ContainerRequestExperimentalFeaturesHostMount {
   hostPath?: string | undefined;
   containerPath?: string | undefined;
@@ -338,7 +346,11 @@ export interface ContainerRequestExperimentalFeatures {
   /** Add a process supervisor. */
   useInit?: boolean | undefined;
 }
-export type VolumeRequestPersistencyKind = "PERSISTENCY_UNKNOWN" | "PERSISTENT" | "CACHE";
+export type VolumeRequestPersistencyKind =
+  | "PERSISTENCY_UNKNOWN"
+  | "PERSISTENT"
+  | "CACHE"
+  | (string & {});
 export interface VolumeRequest {
   /** The absolute path where the volume is mounted inside the instance. */
   mountPoint?: string | undefined;
@@ -347,14 +359,18 @@ export interface VolumeRequest {
   /** The requested size of the volume in megabytes. */
   sizeMb?: string | undefined;
   /** The persistency kind of the volume. */
-  persistencyKind?: VolumeRequestPersistencyKind | (string & {}) | undefined;
+  persistencyKind?: VolumeRequestPersistencyKind | undefined;
   /** If set, initializes the volume from the specified snapshot. Only supported for PERSISTENT volumes. If set on a CACHE volume, the request will fail. For persistent volumes, a new snapshot is created starting from the specified snapshot ID. */
   fromSnapshotId?: string | undefined;
   /** The filesystem to use for a CACHE volume. Supported values are "ext4" and "xfs" on Linux, and "apfs" and "apfs-asif" on macOS. If unset, the operating system default is used. XFS requires linux/amd64 and enrollment in the instance.cache_volumes.xfs experiment; requests for XFS are rejected when it is disabled. APFS ASIF requires enrollment in the instance.cache_volumes.apfs_asif experiment; requests for it are rejected when it is disabled. This field is not supported for PERSISTENT volumes. */
   filesystem?: string | undefined;
 }
 export type VolumeRequestList = Array<VolumeRequest>;
-export type ContainerRequestWorkloadType = "WORKLOAD_TYPE_UNKNOWN" | "JOB" | "SERVICE";
+export type ContainerRequestWorkloadType =
+  | "WORKLOAD_TYPE_UNKNOWN"
+  | "JOB"
+  | "SERVICE"
+  | (string & {});
 /** A volume that gets mounted into arbitrary paths within the container namespace. Always read only. */
 export interface ContainerRequestSidecarVolume {
   /** Optional name for the sidecar volume. */
@@ -393,7 +409,7 @@ export interface ContainerRequest {
   /** A set of container ports to make available through the public ingress. */
   exportPorts?: ContainerPortList | undefined;
   /** By default containers run in a bridge network, with NAT. This allows containers to listen on arbitrary ports without requiring coordination. The container can be run in the instance networking by specifying `HOST`. */
-  network?: ContainerRequestNetwork | (string & {}) | undefined;
+  network?: ContainerRequestNetwork | undefined;
   /** A list of experimental features to enable in this container. */
   experimental?: ContainerRequestExperimentalFeatures | undefined;
   /** Run the container with all capabilities. */
@@ -401,18 +417,18 @@ export interface ContainerRequest {
   /** A set of volumes to be attached to this container. */
   volumes?: VolumeRequestList | undefined;
   /** When a container terminates, the instance where it runs in will also terminate. If the workload type is set to `service`, the instance will always be marked as failed, regardless of the exit code of the container. */
-  workloadType?: ContainerRequestWorkloadType | (string & {}) | undefined;
+  workloadType?: ContainerRequestWorkloadType | undefined;
   /** A set of volumes that get mounted into the container at the specified paths. These volumes are always read-only. */
   sidecarVolumes?: ContainerRequestSidecarVolumeList | undefined;
 }
 export type ContainerRequestList = Array<ContainerRequest>;
-export type IngressMode = "MODE_UNKNOWN" | "HTTP" | "TCP" | "TLS_PASSTHROUGH";
+export type IngressMode = "MODE_UNKNOWN" | "HTTP" | "TCP" | "TLS_PASSTHROUGH" | (string & {});
 /** Describes a platform-managed, Internet-facing endpoint that routes traffic to a service running inside an instance. Use CreateInstanceRequest.ingresses for ports exposed directly by the instance, including native applications on platforms such as macOS. Use ContainerRequest.export_ports for ports owned by containers. Traffic and TLS boundaries: ``` HTTP [client] --HTTPS------> [Namespace ingress] --HTTP--> [backend] TCP [client] --TLS/mTLS---> [Namespace ingress] --TCP---> [backend] TLS [client] --TLS (routed by SNI, not terminated)------> [backend] ``` Each generated server name routes only to its declared instance and port; no other instance ports are exposed by that ingress. In HTTP and TCP modes, TLS terminates at Namespace and the ingress-to-backend protocol is cleartext HTTP or TCP. TLS passthrough preserves end-to-end encryption: Namespace uses the SNI hostname for routing but does not terminate TLS. HTTP requests require a valid Namespace bearer token with access to the instance by default. HttpMatchRule can explicitly make matching requests unauthenticated. TCP defaults to requiring a Namespace-issued mTLS client certificate with access to the instance; NONE allows any TLS client to connect. In TLS passthrough mode the backend is responsible for server and client authentication. */
 export interface Ingress {
   /** The name used to generate the Internet-facing server name. */
   name?: string | undefined;
   /** The ingress behavior. Must be set. */
-  mode?: IngressMode | (string & {}) | undefined;
+  mode?: IngressMode | undefined;
   /** The port the instance is listening on. */
   port?: number | undefined;
   /** HTTP routing and authentication rules. Only supported in HTTP mode. */
@@ -420,10 +436,10 @@ export interface Ingress {
   /** Routes all first-level subdomains of the instance wildcard domain to this ingress. Requires the instance wildcard domain to be enabled via experimental.enable_wildcard_domain. Only supported in HTTP mode and mutually exclusive with name. */
   wildcard?: boolean | undefined;
   /** Configures client authentication in TCP mode. MTLS is incompatible with TLS_PASSTHROUGH, where the backend terminates and authenticates TLS; NONE and UNSPECIFIED have equivalent behavior in passthrough mode. Must not be set in HTTP mode. TCP defaults to requiring mTLS. */
-  clientAuthentication?: IngressClientAuthentication | (string & {}) | undefined;
+  clientAuthentication?: IngressClientAuthentication | undefined;
 }
 export type IngressList = Array<Ingress>;
-export type ApplicationRequestWorkloadType = "WORKLOAD_TYPE_UNKNOWN" | "JOB";
+export type ApplicationRequestWorkloadType = "WORKLOAD_TYPE_UNKNOWN" | "JOB" | (string & {});
 export interface ApplicationRequestExperimentalFeatures {
   /** Array of log file patterns to retain. Globbing is supported. */
   includeLogs?: StringList | undefined;
@@ -443,7 +459,7 @@ export interface ApplicationRequest {
   /** A set of environment values to be used as the container's environment. These set of environment variables are added in addition to a system-specified set of environment variables. Example: `{"FOOBAR": "1"}` Can also refer to different source values, e.g. secrets. */
   envVars?: EnvironmentVariableList | undefined;
   /** When a container terminates, the instance where it runs in will also terminate. If the workload type is set to `service`, the instance will always be marked as failed, regardless of the exit code of the container. */
-  workloadType?: ApplicationRequestWorkloadType | (string & {}) | undefined;
+  workloadType?: ApplicationRequestWorkloadType | undefined;
   /** A list of experimental features to enable in this container. */
   experimental?: ApplicationRequestExperimentalFeatures | undefined;
 }
@@ -469,7 +485,7 @@ export interface CreateInstanceRequestExperimentalFeaturesTlsBackedPort {
   /** If this is false, TLS is used in passthrough mode. */
   terminateTls?: boolean | undefined;
   /** Only applies when terminate_tls is true. Defaults to mTLS. */
-  clientAuthentication?: IngressClientAuthentication | (string & {}) | undefined;
+  clientAuthentication?: IngressClientAuthentication | undefined;
 }
 export type CreateInstanceRequestExperimentalFeaturesTlsBackedPortList =
   Array<CreateInstanceRequestExperimentalFeaturesTlsBackedPort>;
@@ -626,8 +642,19 @@ export interface Permission {
   actions?: StringList | undefined;
 }
 export type PermissionList = Array<Permission>;
-export type EgressPolicySpecMode = "MODE_UNKNOWN" | "DISABLED" | "ALLOW_ALL" | "ADVISORY" | "BLOCK";
-export type EgressPolicySpecRuleRuleOp = "RULE_OP_UNKNOWN" | "ALLOW" | "PROXY" | "INJECT";
+export type EgressPolicySpecMode =
+  | "MODE_UNKNOWN"
+  | "DISABLED"
+  | "ALLOW_ALL"
+  | "ADVISORY"
+  | "BLOCK"
+  | (string & {});
+export type EgressPolicySpecRuleRuleOp =
+  | "RULE_OP_UNKNOWN"
+  | "ALLOW"
+  | "PROXY"
+  | "INJECT"
+  | (string & {});
 export interface EgressPolicySpecMatcher {
   matchDomains?: StringList | undefined;
 }
@@ -642,7 +669,8 @@ export interface EgressPolicySpecInjectOptsFromEndpoint {
 export type EgressPolicySpecInjectOptsResolutionPolicy =
   | "RESOLUTION_POLICY_UNKNOWN"
   | "RESOLUTION_POLICY_ONCE"
-  | "RESOLUTION_POLICY_WHEN_STALE";
+  | "RESOLUTION_POLICY_WHEN_STALE"
+  | (string & {});
 export interface EgressPolicySpecInjectOpts {
   headerName?: string | undefined;
   /** Exactly one value source must be set. */
@@ -651,10 +679,10 @@ export interface EgressPolicySpecInjectOpts {
   value?: string | undefined;
   /** Fetches the value to inject from an HTTP endpoint using GET. */
   fromEndpoint?: EgressPolicySpecInjectOptsFromEndpoint | undefined;
-  resolutionPolicy?: EgressPolicySpecInjectOptsResolutionPolicy | (string & {}) | undefined;
+  resolutionPolicy?: EgressPolicySpecInjectOptsResolutionPolicy | undefined;
 }
 export interface EgressPolicySpecRule {
-  op?: EgressPolicySpecRuleRuleOp | (string & {}) | undefined;
+  op?: EgressPolicySpecRuleRuleOp | undefined;
   matcher?: EgressPolicySpecMatcher | undefined;
   allow?: EgressPolicySpecAllowOpts | undefined;
   proxy?: EgressPolicySpecProxyOpts | undefined;
@@ -662,7 +690,7 @@ export interface EgressPolicySpecRule {
 }
 export type EgressPolicySpecRuleList = Array<EgressPolicySpecRule>;
 export interface EgressPolicySpec {
-  mode?: EgressPolicySpecMode | (string & {}) | undefined;
+  mode?: EgressPolicySpecMode | undefined;
   /** Enables HTTP and HTTPS interception for PROXY and INJECT rules. */
   deepPacketInspection?: boolean | undefined;
   /** Rules applied in order to outbound connections. */

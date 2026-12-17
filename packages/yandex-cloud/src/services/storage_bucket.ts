@@ -43,18 +43,20 @@ export type ACLGrantPermission =
   | "PERMISSION_WRITE"
   | "PERMISSION_WRITE_ACP"
   | "PERMISSION_READ"
-  | "PERMISSION_READ_ACP";
+  | "PERMISSION_READ_ACP"
+  | (string & {});
 export type ACLGrantGrantType =
   | "GRANT_TYPE_UNSPECIFIED"
   | "GRANT_TYPE_ACCOUNT"
   | "GRANT_TYPE_ALL_AUTHENTICATED_USERS"
-  | "GRANT_TYPE_ALL_USERS";
+  | "GRANT_TYPE_ALL_USERS"
+  | (string & {});
 /** A grant resource, used to specify the permission granted and the grantee. */
 export interface ACLGrant {
   /** Permission granted by the grant. */
-  permission?: ACLGrantPermission | (string & {}) | undefined;
+  permission?: ACLGrantPermission | undefined;
   /** The grantee type for the grant. */
-  grantType?: ACLGrantGrantType | (string & {}) | undefined;
+  grantType?: ACLGrantGrantType | undefined;
   /** ID of the account who is a grantee. Required when the [grant_type] is `GRANT_TYPE_ACCOUNT`. */
   granteeId?: string | undefined;
 }
@@ -85,7 +87,8 @@ export type Versioning =
   | "VERSIONING_UNSPECIFIED"
   | "VERSIONING_DISABLED"
   | "VERSIONING_ENABLED"
-  | "VERSIONING_SUSPENDED";
+  | "VERSIONING_SUSPENDED"
+  | (string & {});
 export type StringList = Array<string>;
 export interface BucketAllowedPrivateEndpoints {
   /** if true, private endpoints white list check is enabled even if private_endpoints list is empty */
@@ -199,7 +202,7 @@ export interface CreateBucketRequest {
   /** Configuration for bucket's encryption. For details, see [documentation](/docs/storage/concepts/encryption). */
   encryption?: Encryption | undefined;
   /** Bucket versioning status. For details, see [documentation](/docs/storage/concepts/versioning). */
-  versioning?: Versioning | (string & {}) | undefined;
+  versioning?: Versioning | undefined;
   /** Configuration for bucket's allowed private endpoints. requires permission s3:PutBucketAllowedPrivateEndpoints */
   allowedPrivateEndpoints?: BucketAllowedPrivateEndpoints | undefined;
   /** An option to disable static key auth for a bucket. requires permission s3:UpdateBucketStaticKeyAuthSettings */
@@ -238,12 +241,15 @@ export interface CreateBucketResponse {
   response?: unknown | undefined;
 }
 /** Output format. */
-export type InventoryConfigurationInventoryBucketDestinationFormat = "FORMAT_UNSPECIFIED" | "CSV";
+export type InventoryConfigurationInventoryBucketDestinationFormat =
+  | "FORMAT_UNSPECIFIED"
+  | "CSV"
+  | (string & {});
 export interface InventoryConfigurationInventoryBucketDestination {
   /** Bucket where inventory results will be published. */
   bucket?: string | undefined;
   /** Specifies the output format of the inventory results. */
-  format?: InventoryConfigurationInventoryBucketDestinationFormat | (string & {}) | undefined;
+  format?: InventoryConfigurationInventoryBucketDestinationFormat | undefined;
   /** The prefix that is prepended to all inventory results. */
   prefix?: string | undefined;
 }
@@ -255,15 +261,17 @@ export interface InventoryConfigurationInventoryDestination {
 export type InventoryConfigurationIncludedObjectVersions =
   | "INCLUDED_OBJECT_VERSIONS_UNSPECIFIED"
   | "ALL"
-  | "CURRENT";
+  | "CURRENT"
+  | (string & {});
 /** Types of generation frequency */
 export type InventoryConfigurationInventoryScheduleFrequency =
   | "FREQUENCY_UNSPECIFIED"
   | "DAILY"
-  | "WEEKLY";
+  | "WEEKLY"
+  | (string & {});
 export interface InventoryConfigurationInventorySchedule {
   /** Specifies how frequently inventory results are produced. */
-  frequency?: InventoryConfigurationInventoryScheduleFrequency | (string & {}) | undefined;
+  frequency?: InventoryConfigurationInventoryScheduleFrequency | undefined;
 }
 export interface InventoryConfigurationInventoryFilter {
   /** The prefix that an object must have to be included in the inventory results. */
@@ -284,17 +292,16 @@ export type InventoryConfigurationOptionalField =
   | "CHECKSUM_ALGORITHM"
   | "OBJECT_ACCESS_CONTROL_LIST"
   | "OBJECT_OWNER"
-  | "INTELLIGENT_TIERING_ACCESS_TIER";
-export type InventoryConfigurationOptionalFieldList = Array<
-  InventoryConfigurationOptionalField | (string & {})
->;
+  | "INTELLIGENT_TIERING_ACCESS_TIER"
+  | (string & {});
+export type InventoryConfigurationOptionalFieldList = Array<InventoryConfigurationOptionalField>;
 export interface InventoryConfiguration {
   /** The ID used to identify the inventory configuration. */
   id?: string | undefined;
   /** Contains information about where to publish the inventory results. */
   destination?: InventoryConfigurationInventoryDestination | undefined;
   /** Object versions to include in the inventory list. */
-  includedObjectVersions?: InventoryConfigurationIncludedObjectVersions | (string & {}) | undefined;
+  includedObjectVersions?: InventoryConfigurationIncludedObjectVersions | undefined;
   /** Specifies whether the inventory is enabled. */
   isEnabled?: boolean | undefined;
   /** Specifies the schedule for generating inventory results. */
@@ -406,12 +413,17 @@ export interface DeleteInventoryConfigurationResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type GetBucketRequestView = "VIEW_UNSPECIFIED" | "VIEW_BASIC" | "VIEW_ACL" | "VIEW_FULL";
+export type GetBucketRequestView =
+  | "VIEW_UNSPECIFIED"
+  | "VIEW_BASIC"
+  | "VIEW_ACL"
+  | "VIEW_FULL"
+  | (string & {});
 export interface GetBucketRequest {
   /** Name of the bucket to return. To get the bucket name, make a [BucketService.List] request. */
   name: string;
   /** Scope of information about the bucket to return. Access to scopes is managed via [Identity and Access Management roles](/docs/storage/security), bucket [ACL](/docs/storage/concepts/acl) and [policies](/docs/storage/concepts/policy). */
-  view?: GetBucketRequestView | (string & {}) | undefined;
+  view?: GetBucketRequestView | undefined;
 }
 /** List of HTTP methods that are allowed by the CORS rule. When a client sends a CORS-preflight `options` request with the `Access-Control-Request-Method` header (see S3-compatible API reference](/docs/storage/s3/api-ref/object/options)), the specified method is checked against the list of the allowed methods. If there is a match, all the allowed methods are listed in the `Access-Control-Allow-Methods` header of the response. */
 export type CorsRuleMethod =
@@ -420,8 +432,9 @@ export type CorsRuleMethod =
   | "METHOD_HEAD"
   | "METHOD_POST"
   | "METHOD_PUT"
-  | "METHOD_DELETE";
-export type CorsRuleMethodList = Array<CorsRuleMethod | (string & {})>;
+  | "METHOD_DELETE"
+  | (string & {});
+export type CorsRuleMethodList = Array<CorsRuleMethod>;
 /** A CORS rule resource. For details about the concept, see [documentation](/docs/storage/concepts/cors). */
 export interface CorsRule {
   /** ID of the CORS rule. */
@@ -438,11 +451,15 @@ export interface CorsRule {
   maxAgeSeconds?: string | undefined;
 }
 export type CorsRuleList = Array<CorsRule>;
-export type WebsiteSettingsProtocol = "PROTOCOL_UNSPECIFIED" | "PROTOCOL_HTTP" | "PROTOCOL_HTTPS";
+export type WebsiteSettingsProtocol =
+  | "PROTOCOL_UNSPECIFIED"
+  | "PROTOCOL_HTTP"
+  | "PROTOCOL_HTTPS"
+  | (string & {});
 /** A configuration resource for redirecting all requests sent to the website. */
 export interface WebsiteSettingsScheme {
   /** Scheme of the redirect URI. */
-  protocol?: WebsiteSettingsProtocol | (string & {}) | undefined;
+  protocol?: WebsiteSettingsProtocol | undefined;
   /** Hostname of the redirect URI. */
   hostname?: string | undefined;
 }
@@ -458,7 +475,7 @@ export interface WebsiteSettingsRedirect {
   /** HTTP status code of the redirect response. Default value: `"301"`. */
   httpRedirectCode?: string | undefined;
   /** Scheme of the redirect URI. */
-  protocol?: WebsiteSettingsProtocol | (string & {}) | undefined;
+  protocol?: WebsiteSettingsProtocol | undefined;
   /** Substitution for the prefix of the object key specified in [Condition.key_prefix_equals]. At most one of [replace_key_prefix_with] and [replace_key_with] can be specified. */
   replaceKeyPrefixWith?: string | undefined;
   /** New object key. At most one of [replace_key_with] and [replace_key_prefix_with] can be specified. */
@@ -486,12 +503,14 @@ export interface WebsiteSettings {
 export type ObjectLockObjectLockStatus =
   | "OBJECT_LOCK_STATUS_UNSPECIFIED"
   | "OBJECT_LOCK_STATUS_DISABLED"
-  | "OBJECT_LOCK_STATUS_ENABLED";
+  | "OBJECT_LOCK_STATUS_ENABLED"
+  | (string & {});
 /** Lock type */
 export type ObjectLockDefaultRetentionMode =
   | "MODE_UNSPECIFIED"
   | "MODE_GOVERNANCE"
-  | "MODE_COMPLIANCE";
+  | "MODE_COMPLIANCE"
+  | (string & {});
 /** Default lock configuration for added objects */
 export interface ObjectLockDefaultRetention {
   /** Number of days for locking */
@@ -499,12 +518,12 @@ export interface ObjectLockDefaultRetention {
   /** Number of years for locking */
   years?: string | undefined;
   /** Mode */
-  mode?: ObjectLockDefaultRetentionMode | (string & {}) | undefined;
+  mode?: ObjectLockDefaultRetentionMode | undefined;
 }
 /** A resource for Object Lock configuration of a bucket. For details about the concept, see [documentation](/docs/storage/concepts/object-lock). */
 export interface ObjectLock {
   /** Status */
-  status?: ObjectLockObjectLockStatus | (string & {}) | undefined;
+  status?: ObjectLockObjectLockStatus | undefined;
   /** Default retention */
   defaultRetention?: ObjectLockDefaultRetention | undefined;
 }
@@ -564,7 +583,8 @@ export interface GetHTTPSConfigRequest {
 export type HTTPSConfigSourceType =
   | "SOURCE_TYPE_UNSPECIFIED"
   | "SOURCE_TYPE_SELF_MANAGED"
-  | "SOURCE_TYPE_MANAGED_BY_CERTIFICATE_MANAGER";
+  | "SOURCE_TYPE_MANAGED_BY_CERTIFICATE_MANAGER"
+  | (string & {});
 export interface GetHTTPSConfigResponse {
   /** Name of the bucket. */
   name: string;
@@ -837,10 +857,14 @@ export interface SetHTTPSConfigResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -887,7 +911,7 @@ export interface UpdateBucketRequest {
   /** Configuration for hosting a static website in the bucket. For details, see [documentation](/docs/storage/concepts/hosting). */
   websiteSettings?: WebsiteSettings | undefined;
   /** Bucket versioning status. For details, see [documentation](/docs/storage/concepts/versioning). */
-  versioning?: Versioning | (string & {}) | undefined;
+  versioning?: Versioning | undefined;
   /** List of object lifecycle rules for the bucket. For details, see [documentation](/docs/storage/concepts/lifecycles). */
   lifecycleRules?: LifecycleRuleList | undefined;
   /** Bucket policies that set permissions for actions with the bucket, its objects, and groups of objects. For details, see [documentation](/docs/storage/concepts/policy). */

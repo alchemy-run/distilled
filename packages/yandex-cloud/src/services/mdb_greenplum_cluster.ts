@@ -66,7 +66,11 @@ export interface BackupClusterResponse {
 }
 export type StringMap = { [key: string]: string | undefined };
 /** Deployment environment. */
-export type ClusterEnvironment = "ENVIRONMENT_UNSPECIFIED" | "PRODUCTION" | "PRESTABLE";
+export type ClusterEnvironment =
+  | "ENVIRONMENT_UNSPECIFIED"
+  | "PRODUCTION"
+  | "PRESTABLE"
+  | (string & {});
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are [google.type.Date](https://github.com/googleapis/googleapis/blob/master/google/type/date.proto) and [google.protobuf.Timestamp](https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/timestamp.proto). */
 export interface TimeOfDay {
   /** Hours of day in 24 hour format. Should be from 0 to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
@@ -137,11 +141,12 @@ export type WeeklyMaintenanceWindowWeekDay =
   | "THU"
   | "FRI"
   | "SAT"
-  | "SUN";
+  | "SUN"
+  | (string & {});
 /** A weekly maintenance window. */
 export interface WeeklyMaintenanceWindow {
   /** Day of the week. */
-  day?: WeeklyMaintenanceWindowWeekDay | (string & {}) | undefined;
+  day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in the UTC timezone. */
   hour?: string | undefined;
 }
@@ -151,8 +156,19 @@ export interface MaintenanceWindow {
   /** A weekly maintenance window. */
   weeklyMaintenanceWindow?: WeeklyMaintenanceWindow | undefined;
 }
-export type LogStatement = "LOG_STATEMENT_UNSPECIFIED" | "NONE" | "DDL" | "MOD" | "ALL";
-export type LogErrorVerbosity = "LOG_ERROR_VERBOSITY_UNSPECIFIED" | "TERSE" | "DEFAULT" | "VERBOSE";
+export type LogStatement =
+  | "LOG_STATEMENT_UNSPECIFIED"
+  | "NONE"
+  | "DDL"
+  | "MOD"
+  | "ALL"
+  | (string & {});
+export type LogErrorVerbosity =
+  | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
+  | "TERSE"
+  | "DEFAULT"
+  | "VERBOSE"
+  | (string & {});
 export type LogLevelMessage =
   | "LOG_LEVEL_MESSAGE_UNSPECIFIED"
   | "DEBUG5"
@@ -165,13 +181,15 @@ export type LogLevelMessage =
   | "WARNING"
   | "ERROR"
   | "FATAL"
-  | "PANIC";
+  | "PANIC"
+  | (string & {});
 /** Specifies the mode for triggering automatic statistics collection with ANALYZE. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_autostats_mode */
 export type GPAutostatsMode =
   | "GP_AUTOSTATS_MODE_UNSPECIFIED"
   | "GP_AUTOSTATS_MODE_NONE"
   | "GP_AUTOSTATS_MODE_ON_CHANGE"
-  | "GP_AUTOSTATS_MODE_ON_NO_STATS";
+  | "GP_AUTOSTATS_MODE_ON_NO_STATS"
+  | (string & {});
 export interface GreenplumConfig6 {
   /** Maximum number of inbound connections on master segment */
   maxConnections?: string | undefined;
@@ -190,7 +208,7 @@ export interface GreenplumConfig6 {
   /** Sets the maximum memory limit for a query. Helps avoid out-of-memory errors on a segment host during query processing as a result of setting statement_mem too high. Taking into account the configuration of a single segment host, calculate max_statement_mem as follows: (seghost_physical_memory) / (average_number_concurrent_queries) When changing both max_statement_mem and statement_mem, max_statement_mem must be changed first, or listed first in the postgresql.conf file. https://greenplum.docs.pivotal.io/6-19/ref_guide/config_params/guc-list.html#max_statement_mem Default value is 2097152000 (2000MB) */
   maxStatementMem?: string | undefined;
   /** Controls which SQL statements are logged. DDL logs all data definition commands like CREATE, ALTER, and DROP commands. MOD logs all DDL statements, plus INSERT, UPDATE, DELETE, TRUNCATE, and COPY FROM. PREPARE and EXPLAIN ANALYZE statements are also logged if their contained command is of an appropriate type. https://docs.greenplum.org/6-5/ref_guide/config_params/guc-list.html#log_statement Default value is ddl */
-  logStatement?: LogStatement | (string & {}) | undefined;
+  logStatement?: LogStatement | undefined;
   /** https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_add_column_inherits_table_setting */
   gpAddColumnInheritsTableSetting?: boolean | undefined;
   /** This outputs a line to the server log detailing each successful connection. Some client programs, like psql, attempt to connect twice while determining if a password is required, so duplicate "connection received" messages do not always indicate a problem. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#log_connections */
@@ -200,11 +218,11 @@ export interface GreenplumConfig6 {
   /** By default, connection log messages only show the IP address of the connecting host. Turning on this option causes logging of the host name as well. Note that depending on your host name resolution setup this might impose a non-negligible performance penalty. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#log_hostname */
   logHostname?: boolean | undefined;
   /** Controls the amount of detail written in the server log for each message that is logged. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#log_error_verbosity */
-  logErrorVerbosity?: LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: LogErrorVerbosity | undefined;
   /** Logs the statement and its duration on a single log line if its duration is greater than or equal to the specified number of milliseconds. Setting this to 0 will print all statements and their durations. -1 deactivates the feature. For example, if you set it to 250 then all SQL statements that run 250ms or longer will be logged. Enabling this option can be useful in tracking down unoptimized queries in your applications. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#log_min_duration_statement */
   logMinDurationStatement?: string | undefined;
   /** Controls which message levels are written to the server log. Each level includes all the levels that follow it. The later the level, the fewer messages are sent to the log. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#log_min_messages */
-  logMinMessages?: LogLevelMessage | (string & {}) | undefined;
+  logMinMessages?: LogLevelMessage | undefined;
   /** For each query, write total performance statistics of the query parser, planner, and executor to the server log. This is a crude profiling instrument. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#log_statement_stats */
   logStatementStats?: boolean | undefined;
   /** Sets the amount of memory a Greenplum Database master instance uses for shared memory buffers. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#shared_buffers */
@@ -234,7 +252,7 @@ export interface GreenplumConfig6 {
   /** Specifies the total maximum uncompressed size of a query execution plan multiplied by the number of Motion operators (slices) in the plan. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_max_plan_size */
   gpMaxPlanSize?: string | undefined;
   /** Specifies the mode for triggering automatic statistics collection after DML. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_autostats_mode */
-  gpAutostatsMode?: GPAutostatsMode | (string & {}) | undefined;
+  gpAutostatsMode?: GPAutostatsMode | undefined;
   /** Specifies the threshold for automatic statistics collection when gp_autostats_mode is set to on_change. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_autostats_on_change_threshold */
   gpAutostatsOnChangeThreshold?: string | undefined;
   /** Identifies the maximum percentage of system memory resources to allocate to resource groups on each Greenplum Database segment node. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_resource_group_memory_limit */
@@ -260,7 +278,7 @@ export interface DBMSConfig {
   /** Sets the maximum memory limit for a query. Helps avoid out-of-memory errors on a segment host during query processing as a result of setting statement_mem too high. Taking into account the configuration of a single segment host, calculate max_statement_mem as follows: (seghost_physical_memory) / (average_number_concurrent_queries) When changing both max_statement_mem and statement_mem, max_statement_mem must be changed first, or listed first in the postgresql.conf file. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/7/greenplum-database/ref_guide-config_params-guc-list.html#max_statement_mem Default value is 2097152000 (2000MB) */
   maxStatementMem?: string | undefined;
   /** Controls which SQL statements are logged. DDL logs all data definition commands like CREATE, ALTER, and DROP commands. MOD logs all DDL statements, plus INSERT, UPDATE, DELETE, TRUNCATE, and COPY FROM. PREPARE and EXPLAIN ANALYZE statements are also logged if their contained command is of an appropriate type. https://www.postgresql.org/docs/14/runtime-config-logging.html#GUC-LOG-STATEMENT Default value is ddl */
-  logStatement?: LogStatement | (string & {}) | undefined;
+  logStatement?: LogStatement | undefined;
   /** This outputs a line to the server log detailing each successful connection. Some client programs, like psql, attempt to connect twice while determining if a password is required, so duplicate "connection received" messages do not always indicate a problem. https://www.postgresql.org/docs/14/runtime-config-logging.html#GUC-LOG-CONNECTIONS */
   logConnections?: boolean | undefined;
   /** This outputs a line in the server log at termination of a client session, and includes the duration of the session. https://www.postgresql.org/docs/14/runtime-config-logging.html#GUC-LOG-DISCONNECTIONS */
@@ -268,11 +286,11 @@ export interface DBMSConfig {
   /** By default, connection log messages only show the IP address of the connecting host. Turning on this option causes logging of the host name as well. Note that depending on your host name resolution setup this might impose a non-negligible performance penalty. https://www.postgresql.org/docs/14/runtime-config-logging.html#GUC-LOG-HOSTNAME */
   logHostname?: boolean | undefined;
   /** Controls the amount of detail written in the server log for each message that is logged. https://www.postgresql.org/docs/14/runtime-config-logging.html#GUC-LOG-ERROR-VERBOSITY */
-  logErrorVerbosity?: LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: LogErrorVerbosity | undefined;
   /** Logs the statement and its duration on a single log line if its duration is greater than or equal to the specified number of milliseconds. Setting this to 0 will print all statements and their durations. -1 deactivates the feature. For example, if you set it to 250 then all SQL statements that run 250ms or longer will be logged. Enabling this option can be useful in tracking down unoptimized queries in your applications. https://www.postgresql.org/docs/14/runtime-config-logging.html#GUC-LOG-MIN-DURATION-STATEMENT */
   logMinDurationStatement?: string | undefined;
   /** Controls which message levels are written to the server log. Each level includes all the levels that follow it. The later the level, the fewer messages are sent to the log. https://www.postgresql.org/docs/14/runtime-config-logging.html#GUC-LOG-MIN-MESSAGES */
-  logMinMessages?: LogLevelMessage | (string & {}) | undefined;
+  logMinMessages?: LogLevelMessage | undefined;
   /** For each query, write total performance statistics of the query parser, planner, and executor to the server log. This is a crude profiling instrument. https://www.postgresql.org/docs/14/runtime-config-statistics.html#RUNTIME-CONFIG-STATISTICS-MONITOR */
   logStatementStats?: boolean | undefined;
   /** Sets the amount of memory a Cloudberry Database coordinator instance uses for shared memory buffers. https://www.postgresql.org/docs/14/runtime-config-resource.html#GUC-SHARED-BUFFERS */
@@ -302,7 +320,7 @@ export interface DBMSConfig {
   /** Specifies the total maximum uncompressed size of a query execution plan multiplied by the number of Motion operators (slices) in the plan. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_max_plan_size */
   gpMaxPlanSize?: string | undefined;
   /** Specifies the mode for triggering automatic statistics collection after DML. https://cloudberry.apache.org/docs/performance/update-stats-using-analyze#configure-automatic-statistics-collection */
-  gpAutostatsMode?: GPAutostatsMode | (string & {}) | undefined;
+  gpAutostatsMode?: GPAutostatsMode | undefined;
   /** Specifies the threshold for automatic statistics collection when gp_autostats_mode is set to on_change. https://cloudberry.apache.org/docs/performance/update-stats-using-analyze#configure-automatic-statistics-collection */
   gpAutostatsOnChangeThreshold?: string | undefined;
   /** Identifies the maximum percentage of system memory resources to allocate to resource groups on each Greenplum Database segment node. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_resource_group_memory_limit */
@@ -312,10 +330,14 @@ export interface DBMSConfig {
   /** Sets the number of bytes reserved to store the text of the currently executing command. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#track_activity_query_size */
   trackActivityQuerySize?: string | undefined;
 }
-export type ConnectionPoolerConfigPoolMode = "POOL_MODE_UNSPECIFIED" | "SESSION" | "TRANSACTION";
+export type ConnectionPoolerConfigPoolMode =
+  | "POOL_MODE_UNSPECIFIED"
+  | "SESSION"
+  | "TRANSACTION"
+  | (string & {});
 export interface ConnectionPoolerConfig {
   /** Odyssey® route [server pool mode](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool). Default is session mode. */
-  mode?: ConnectionPoolerConfigPoolMode | (string & {}) | undefined;
+  mode?: ConnectionPoolerConfigPoolMode | undefined;
   /** Odyssey® server [pool size](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_size). The number of servers in the server pool. Clients are placed in a wait queue when all servers are busy. Set to zero to disable the limit. */
   size?: string | undefined;
   /** Odyssey® [client pool idle timeout](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_client_idle_timeout), in seconds. Drop stale client connection after this much seconds of idleness, which is not in transaction. Set to zero to disable. */
@@ -420,10 +442,11 @@ export type DayOfWeek =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
+  | "SUNDAY"
+  | (string & {});
 export interface MaintenanceWindowSlot {
   /** Day of the week. */
-  day?: DayOfWeek | (string & {}) | undefined;
+  day?: DayOfWeek | undefined;
   /** Start time in UTC. */
   startTime?: TimeOfDay | undefined;
   /** Slot duration. */
@@ -467,7 +490,7 @@ export interface CreateClusterRequest {
   /** Custom labels for the Greenplum® cluster as `key:value` pairs. For example, `"project":"mvp"` or `"source":"dictionary"`. */
   labels?: StringMap | undefined;
   /** Deployment environment of the Greenplum® cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Greenplum® cluster configuration. */
   config?: GreenplumConfig | undefined;
   /** Configuration of the Greenplum® master subcluster. */
@@ -615,7 +638,13 @@ export interface SegmentSubclusterConfig {
   /** Computational resources allocated to Greenplum® segment subcluster hosts. */
   resources?: Resources | undefined;
 }
-export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | "UNBALANCED";
+export type ClusterHealth =
+  | "HEALTH_UNKNOWN"
+  | "ALIVE"
+  | "DEAD"
+  | "DEGRADED"
+  | "UNBALANCED"
+  | (string & {});
 export type ClusterStatus =
   | "STATUS_UNKNOWN"
   | "CREATING"
@@ -624,7 +653,8 @@ export type ClusterStatus =
   | "UPDATING"
   | "STOPPING"
   | "STOPPED"
-  | "STARTING";
+  | "STARTING"
+  | (string & {});
 export interface MaintenanceOperation {
   /** The description of the operation. */
   info: string;
@@ -777,8 +807,16 @@ export interface ListBackupsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterBackupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
-export type BackupBackupCreationType = "BACKUP_CREATION_TYPE_UNSPECIFIED" | "AUTOMATED" | "MANUAL";
-export type BackupBackupMethod = "BACKUP_METHOD_UNSPECIFIED" | "BASE" | "INCREMENTAL";
+export type BackupBackupCreationType =
+  | "BACKUP_CREATION_TYPE_UNSPECIFIED"
+  | "AUTOMATED"
+  | "MANUAL"
+  | (string & {});
+export type BackupBackupMethod =
+  | "BACKUP_METHOD_UNSPECIFIED"
+  | "BASE"
+  | "INCREMENTAL"
+  | (string & {});
 export interface Backup {
   /** Required. ID of the backup. */
   id: string;
@@ -894,14 +932,15 @@ export type ListClusterLogsRequestServiceType =
   | "SERVICE_TYPE_UNSPECIFIED"
   | "GREENPLUM"
   | "GREENPLUM_POOLER"
-  | "GREENPLUM_PXF";
+  | "GREENPLUM_PXF"
+  | (string & {});
 export interface ListLogsRequest {
   /** ID of the Greenplum® cluster to request logs for. To get the Greenplum® cluster ID, use a [ClusterService.List] request. */
   clusterId: string;
   /** Columns from log table to request. If no columns are specified, entire log records are returned. */
   columnFilter?: StringList | undefined;
   /** Type of the service to request logs about. */
-  serviceType?: ListClusterLogsRequestServiceType | (string & {}) | undefined;
+  serviceType?: ListClusterLogsRequestServiceType | undefined;
   /** Start timestamp for the logs request. */
   fromTime?: string | undefined;
   /** End timestamp for the logs request. */
@@ -936,8 +975,8 @@ export interface ListMasterHostsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
-export type HostType = "TYPE_UNSPECIFIED" | "MASTER" | "REPLICA" | "SEGMENT";
-export type HostHealth = "UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | "UNBALANCED";
+export type HostType = "TYPE_UNSPECIFIED" | "MASTER" | "REPLICA" | "SEGMENT" | (string & {});
+export type HostHealth = "UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | "UNBALANCED" | (string & {});
 /** A Greenplum® cluster host resource. */
 export interface Host {
   /** Name of the Greenplum® host. The host name is assigned by the platform at creation time and cannot be changed, 1-63 characters long. The name is unique across all MDB hosts that exist on the platform, as it defines the FQDN of the host. */
@@ -1044,12 +1083,13 @@ export type RescheduleMaintenanceRequestRescheduleType =
   | "RESCHEDULE_TYPE_UNSPECIFIED"
   | "IMMEDIATE"
   | "NEXT_AVAILABLE_WINDOW"
-  | "SPECIFIC_TIME";
+  | "SPECIFIC_TIME"
+  | (string & {});
 export interface RescheduleMaintenanceRequest {
   /** Required. ID of the Greenplum cluster to maintenance reschedule. */
   clusterId: string;
   /** Required. The type of reschedule request. */
-  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | (string & {}) | undefined;
+  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | undefined;
   /** The time for SPECIFIC_TIME reschedule. Limited by two weeks since first time scheduled. */
   delayedUntil?: string | undefined;
 }
@@ -1099,7 +1139,7 @@ export interface RestoreClusterRequest {
   /** Custom labels for the Greenplum® cluster as `key:value` pairs. For example, "project":"mvp" or "source":"dictionary". */
   labels?: StringMap | undefined;
   /** Deployment environment of the Greenplum® cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Greenplum® cluster config. */
   config?: GreenplumRestoreConfig | undefined;
   /** Resources of the Greenplum® master subcluster. */
@@ -1231,10 +1271,14 @@ export interface StopClusterResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

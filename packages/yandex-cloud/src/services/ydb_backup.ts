@@ -67,7 +67,13 @@ export interface GetBackupRequest {
   backupId: string;
 }
 /** id of backup */
-export type BackupStatus = "STATUS_UNSPECIFIED" | "CREATING" | "READY" | "ERROR" | "CANCELLED";
+export type BackupStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "ERROR"
+  | "CANCELLED"
+  | (string & {});
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are [google.type.Date](https://github.com/googleapis/googleapis/blob/master/google/type/date.proto) and [google.protobuf.Timestamp](https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/timestamp.proto). */
 export interface TimeOfDay {
   /** Hours of day in 24 hour format. Should be from 0 to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
@@ -91,7 +97,8 @@ export type DayOfWeek =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
+  | "SUNDAY"
+  | (string & {});
 export type DayOfWeekList = Array<DayOfWeek>;
 export interface DaysOfWeekBackupSchedule {
   days: DayOfWeekList;
@@ -115,7 +122,7 @@ export interface BackupSchedule {
   nextExecuteTime?: string | undefined;
 }
 export type StringList = Array<string>;
-export type BackupSettingsType = "TYPE_UNSPECIFIED" | "SYSTEM" | "USER";
+export type BackupSettingsType = "TYPE_UNSPECIFIED" | "SYSTEM" | "USER" | (string & {});
 export type BackupSettingsStorageClass =
   | "STORAGE_CLASS_UNSPECIFIED"
   | "STANDARD"
@@ -125,7 +132,8 @@ export type BackupSettingsStorageClass =
   | "INTELLIGENT_TIERING"
   | "GLACIER"
   | "DEEP_ARCHIVE"
-  | "OUTPOSTS";
+  | "OUTPOSTS"
+  | (string & {});
 export interface BackupSettings {
   /** name of backup settings */
   name: string;
@@ -142,7 +150,7 @@ export interface BackupSettings {
   type: BackupSettingsType;
   storageClass: BackupSettingsStorageClass;
 }
-export type BackupType = "TYPE_UNSPECIFIED" | "SYSTEM" | "USER";
+export type BackupType = "TYPE_UNSPECIFIED" | "SYSTEM" | "USER" | (string & {});
 export interface GetBackupResponse {
   id: string;
   /** human readable backup name. */

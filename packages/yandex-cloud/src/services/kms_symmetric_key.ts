@@ -73,7 +73,8 @@ export type SymmetricAlgorithm =
   | "AES_192"
   | "AES_256"
   | "AES_256_HSM"
-  | "GOST_R_3412_2015_K";
+  | "GOST_R_3412_2015_K"
+  | (string & {});
 export interface CreateSymmetricKeyRequest {
   /** ID of the folder to create a symmetric KMS key in. */
   folderId?: string | undefined;
@@ -84,7 +85,7 @@ export interface CreateSymmetricKeyRequest {
   /** Custom labels for the symmetric KMS key as `key:value` pairs. Maximum 64 per key. For example, `"project": "mvp"` or `"source": "dictionary"`. */
   labels?: StringMap | undefined;
   /** Encryption algorithm to be used with a new key version, generated with the next rotation. */
-  defaultAlgorithm?: SymmetricAlgorithm | (string & {}) | undefined;
+  defaultAlgorithm?: SymmetricAlgorithm | undefined;
   /** Interval between automatic rotations. To disable automatic rotation, don't include this field in the creation request. */
   rotationPeriod?: string | undefined;
   /** Flag that inhibits deletion of the symmetric KMS key */
@@ -138,13 +139,19 @@ export interface GetSymmetricKeyRequest {
   /** ID of the symmetric KMS key to return. To get the ID of a symmetric KMS key use a [SymmetricKeyService.List] request. */
   keyId: string;
 }
-export type SymmetricKeyStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "INACTIVE";
+export type SymmetricKeyStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "INACTIVE"
+  | (string & {});
 /** Possible version status. */
 export type SymmetricKeyVersionStatus =
   | "STATUS_UNSPECIFIED"
   | "ACTIVE"
   | "SCHEDULED_FOR_DESTRUCTION"
-  | "DESTROYED";
+  | "DESTROYED"
+  | (string & {});
 /** Symmetric KMS key version: metadata about actual cryptographic data. */
 export interface SymmetricKeyVersion {
   /** ID of the key version. */
@@ -417,10 +424,14 @@ export interface SetPrimaryVersionResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -461,11 +472,11 @@ export interface UpdateSymmetricKeyRequest {
   /** New description for the symmetric KMS key. */
   description?: string | undefined;
   /** New status for the symmetric KMS key. Using the [SymmetricKeyService.Update] method you can only set ACTIVE or INACTIVE status. */
-  status?: SymmetricKeyStatus | (string & {}) | undefined;
+  status?: SymmetricKeyStatus | undefined;
   /** Custom labels for the symmetric KMS key as `key:value` pairs. Maximum 64 per key. */
   labels?: StringMap | undefined;
   /** Default encryption algorithm to be used with new versions of the symmetric KMS key. */
-  defaultAlgorithm?: SymmetricAlgorithm | (string & {}) | undefined;
+  defaultAlgorithm?: SymmetricAlgorithm | undefined;
   /** Time period between automatic symmetric KMS key rotations. */
   rotationPeriod?: string | undefined;
   /** Flag that inhibits deletion of the symmetric KMS key */

@@ -30,7 +30,7 @@ const TELEMETRY = {
 } as const;
 
 export type StringList = Array<string>;
-export type AttributeFilterCombineWith = "COMBINE_WITH_UNSPECIFIED" | "AND" | "OR";
+export type AttributeFilterCombineWith = "COMBINE_WITH_UNSPECIFIED" | "AND" | "OR" | (string & {});
 export type AttributeFilterRuleOperator =
   | "OPERATOR_UNSPECIFIED"
   | "EQUALS"
@@ -42,13 +42,14 @@ export type AttributeFilterRuleOperator =
   | "CONTAINS"
   | "NOT_CONTAINS"
   | "IS_NULL"
-  | "IS_NOT_NULL";
+  | "IS_NOT_NULL"
+  | (string & {});
 /** A comparison against a source attribute. AD/DRSR comparisons are case-insensitive and do not trim whitespace. Null attributes do not match positive or negative string operators. For multivalued LDAP attributes, positive operators require at least one matching value; negative operators require a present attribute with no matching values. */
 export interface AttributeFilterRule {
   /** Exact name of a supported AD/DRSR agent model field, or a native LDAP attribute name. No aliases or name conversions are applied. */
   field?: string | undefined;
   /** Comparison operator. */
-  operator?: AttributeFilterRuleOperator | (string & {}) | undefined;
+  operator?: AttributeFilterRuleOperator | undefined;
   /** Comparison value. An empty or omitted value means no comparison value. Must be nonempty for string operators and empty for IS_NULL and IS_NOT_NULL. Characters such as '*', '(' and ')' are literals, not LDAP filter or regular expression syntax. */
   value?: string | undefined;
 }
@@ -56,7 +57,7 @@ export type AttributeFilterRuleList = Array<AttributeFilterRule>;
 /** Attribute rules for one object type. Nested expressions are not supported. */
 export interface AttributeFilter {
   /** Logical operator used to combine all rules. */
-  combineWith?: AttributeFilterCombineWith | (string & {}) | undefined;
+  combineWith?: AttributeFilterCombineWith | undefined;
   /** Rules to evaluate. A configured filter must contain between 1 and 50 rules. */
   rules?: AttributeFilterRuleList | undefined;
 }
@@ -74,7 +75,11 @@ export interface SynchronizationFilter {
   userAttributesFilter?: AttributeFilter | undefined;
 }
 /** Behavior when removing users during synchronization. */
-export type RemoveUserBehavior = "REMOVE_USER_BEHAVIOR_UNSPECIFIED" | "REMOVE" | "BLOCK";
+export type RemoveUserBehavior =
+  | "REMOVE_USER_BEHAVIOR_UNSPECIFIED"
+  | "REMOVE"
+  | "BLOCK"
+  | (string & {});
 /** Target attributes for user mapping. */
 export type UserTargetAttribute =
   | "USER_TARGET_ATTRIBUTE_UNSPECIFIED"
@@ -87,39 +92,46 @@ export type UserTargetAttribute =
   | "COMPANY_NAME"
   | "JOB_TITLE"
   | "DEPARTMENT"
-  | "EMPLOYEE_ID";
+  | "EMPLOYEE_ID"
+  | (string & {});
 /** Type of attribute mapping. */
 export type MappingType =
   | "MAPPING_TYPE_UNSPECIFIED"
   | "DIRECT"
   | "EMPTY"
-  | "DIRECT_ARBITRARY_ATTRIBUTE";
+  | "DIRECT_ARBITRARY_ATTRIBUTE"
+  | (string & {});
 /** User attribute mapping configuration. */
 export interface UserAttributeMapping {
   /** Source attribute name. */
   source?: string | undefined;
   /** Target attribute to map to. */
-  target?: UserTargetAttribute | (string & {}) | undefined;
+  target?: UserTargetAttribute | undefined;
   /** Type of mapping. */
-  type?: MappingType | (string & {}) | undefined;
+  type?: MappingType | undefined;
 }
 export type UserAttributeMappingList = Array<UserAttributeMapping>;
 /** Target attributes for group mapping. */
-export type GroupTargetAttribute = "GROUP_TARGET_ATTRIBUTE_UNSPECIFIED" | "NAME" | "DESCRIPTION";
+export type GroupTargetAttribute =
+  | "GROUP_TARGET_ATTRIBUTE_UNSPECIFIED"
+  | "NAME"
+  | "DESCRIPTION"
+  | (string & {});
 /** Group attribute mapping configuration. */
 export interface GroupAttributeMapping {
   /** Source attribute name. */
   source?: string | undefined;
   /** Target attribute to map to. */
-  target?: GroupTargetAttribute | (string & {}) | undefined;
+  target?: GroupTargetAttribute | undefined;
   /** Type of mapping. */
-  type?: MappingType | (string & {}) | undefined;
+  type?: MappingType | undefined;
 }
 export type GroupAttributeMappingList = Array<GroupAttributeMapping>;
 /** Delta synchronization mode for generic LDAP source. */
 export type LdapDeltaSyncMode =
   | "LDAP_DELTA_SYNC_MODE_UNSPECIFIED"
-  | "LDAP_DELTA_SYNC_MODE_FULL_SYNC";
+  | "LDAP_DELTA_SYNC_MODE_FULL_SYNC"
+  | (string & {});
 /** All fields must be provided to set up generic LDAP source. */
 export interface CreateLdapSettingsRequest {
   /** Name of the LDAP attribute that holds the unique entry identifier. */
@@ -139,7 +151,7 @@ export interface CreateLdapSettingsRequest {
   /** Name of the LDAP attribute the agent writes the new password to during password writeback. */
   passwordAttribute?: Redacted.Redacted<string> | undefined;
   /** Delta synchronization mode. */
-  deltaSyncMode?: LdapDeltaSyncMode | (string & {}) | undefined;
+  deltaSyncMode?: LdapDeltaSyncMode | undefined;
   /** Enables the AD-extension matching rule 1.2.840.113556.1.4.1941 for the group-DN membership filter. */
   useRecursiveMembershipFilter?: boolean | undefined;
 }
@@ -151,7 +163,7 @@ export interface CreateSynchronizationSettingsRequest {
   /** Domain replacement configuration. */
   replacementDomain?: string | undefined;
   /** Behavior when removing users. */
-  removeUserBehavior?: RemoveUserBehavior | (string & {}) | undefined;
+  removeUserBehavior?: RemoveUserBehavior | undefined;
   /** Interval between synchronization runs. */
   synchronizationInterval?: string | undefined;
   /** Whether users can be captured during synchronization. */
@@ -227,12 +239,13 @@ export type SessionType =
   | "AD_SYNC"
   | "AD_PASSWORD_HASH"
   | "AD_USER_CONTROL"
-  | "LDAP_SYNC";
+  | "LDAP_SYNC"
+  | (string & {});
 export interface GetReplicationTokenRequest {
   /** ID of the subject container. */
   subjectContainerId?: string | undefined;
   /** Type of synchronization session. */
-  sessionType?: SessionType | (string & {}) | undefined;
+  sessionType?: SessionType | undefined;
 }
 export interface GetReplicationTokenResponse {
   /** Replication token value. */
@@ -295,10 +308,11 @@ export interface GetSynchronizationSettingsResponse {
 export type AttributesFlavor =
   | "ATTRIBUTES_FLAVOR_UNSPECIFIED"
   | "ACTIVE_DIRECTORY"
-  | "GENERIC_LDAP";
+  | "GENERIC_LDAP"
+  | (string & {});
 export interface ListSupportedAttributesRequest {
   /** Flavor of attributes to list. */
-  flavor?: AttributesFlavor | (string & {}) | undefined;
+  flavor?: AttributesFlavor | undefined;
 }
 /** Source attribute configuration. */
 export interface SourceAttributes {
@@ -360,7 +374,7 @@ export interface SetReplicationTokenRequest {
   /** Replication token value. */
   replicationToken?: Redacted.Redacted<string> | undefined;
   /** Type of synchronization session. */
-  sessionType?: SessionType | (string & {}) | undefined;
+  sessionType?: SessionType | undefined;
 }
 export interface SetReplicationTokenResponse {
   /** ID of the operation. */
@@ -391,7 +405,7 @@ export interface UpdateSynchronizationSettingsRequest {
   /** Domain replacement configuration. */
   replacementDomain?: string | undefined;
   /** Behavior when removing users. */
-  removeUserBehavior?: RemoveUserBehavior | (string & {}) | undefined;
+  removeUserBehavior?: RemoveUserBehavior | undefined;
   /** Interval between synchronization runs. */
   synchronizationInterval?: string | undefined;
   /** Whether users can be captured during synchronization. */

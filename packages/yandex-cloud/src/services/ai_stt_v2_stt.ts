@@ -31,9 +31,10 @@ export type RecognitionSpecAudioEncoding =
   | "AUDIO_ENCODING_UNSPECIFIED"
   | "LINEAR16_PCM"
   | "OGG_OPUS"
-  | "MP3";
+  | "MP3"
+  | (string & {});
 export interface RecognitionSpec {
-  audioEncoding?: RecognitionSpecAudioEncoding | (string & {}) | undefined;
+  audioEncoding?: RecognitionSpecAudioEncoding | undefined;
   /** 8000, 16000, 48000 only for pcm */
   sampleRateHertz?: string | undefined;
   /** code in BCP-47 */

@@ -35,15 +35,21 @@ export type CaptchaComplexity =
   | "EASY"
   | "MEDIUM"
   | "HARD"
-  | "FORCE_HARD";
+  | "FORCE_HARD"
+  | (string & {});
 /** Captcha's basic check type, see [Task types / Main task](/docs/smartcaptcha/concepts/tasks#main-task). */
-export type CaptchaPreCheckType = "CAPTCHA_PRE_CHECK_TYPE_UNSPECIFIED" | "CHECKBOX" | "SLIDER";
+export type CaptchaPreCheckType =
+  | "CAPTCHA_PRE_CHECK_TYPE_UNSPECIFIED"
+  | "CHECKBOX"
+  | "SLIDER"
+  | (string & {});
 /** Additional task, see [Task types / Additional task](/docs/smartcaptcha/concepts/tasks#additional-task). */
 export type CaptchaChallengeType =
   | "CAPTCHA_CHALLENGE_TYPE_UNSPECIFIED"
   | "IMAGE_TEXT"
   | "SILHOUETTES"
-  | "KALEIDOSCOPE";
+  | "KALEIDOSCOPE"
+  | (string & {});
 /** StringMatcher object. */
 export interface ConditionStringMatcher {
   /** Exact match condition. */
@@ -143,11 +149,11 @@ export interface OverrideVariant {
   /** Optional description of the rule. 0-512 characters long. */
   description?: string | undefined;
   /** Complexity of the captcha. */
-  complexity?: CaptchaComplexity | (string & {}) | undefined;
+  complexity?: CaptchaComplexity | undefined;
   /** Basic check type of the captcha. */
-  preCheckType?: CaptchaPreCheckType | (string & {}) | undefined;
+  preCheckType?: CaptchaPreCheckType | undefined;
   /** Additional task type of the captcha. */
-  challengeType?: CaptchaChallengeType | (string & {}) | undefined;
+  challengeType?: CaptchaChallengeType | undefined;
 }
 export type OverrideVariantList = Array<OverrideVariant>;
 export type StringMap = { [key: string]: string | undefined };
@@ -159,15 +165,15 @@ export interface CreateCaptchaRequest {
   /** List of allowed host names, see [Domain validation](/docs/smartcaptcha/concepts/domain-validation). */
   allowedSites?: StringList | undefined;
   /** Complexity of the captcha. */
-  complexity?: CaptchaComplexity | (string & {}) | undefined;
+  complexity?: CaptchaComplexity | undefined;
   /** JSON with variables to define the captcha appearance. For more details see generated JSON in cloud console. */
   styleJson?: string | undefined;
   /** Turn off host name check, see [Domain validation](/docs/smartcaptcha/concepts/domain-validation). */
   turnOffHostnameCheck?: boolean | undefined;
   /** Basic check type of the captcha. */
-  preCheckType?: CaptchaPreCheckType | (string & {}) | undefined;
+  preCheckType?: CaptchaPreCheckType | undefined;
   /** Additional task type of the captcha. */
-  challengeType?: CaptchaChallengeType | (string & {}) | undefined;
+  challengeType?: CaptchaChallengeType | undefined;
   /** List of security rules. */
   securityRules?: SecurityRuleList | undefined;
   /** Determines whether captcha is protected from being deleted. */
@@ -357,15 +363,15 @@ export interface UpdateCaptchaRequest {
   /** List of allowed host names, see [Domain validation](/docs/smartcaptcha/concepts/domain-validation). */
   allowedSites?: StringList | undefined;
   /** Complexity of the captcha. */
-  complexity?: CaptchaComplexity | (string & {}) | undefined;
+  complexity?: CaptchaComplexity | undefined;
   /** JSON with variables to define the captcha appearance. For more details see generated JSON in cloud console. */
   styleJson?: string | undefined;
   /** Turn off host name check, see [Domain validation](/docs/smartcaptcha/concepts/domain-validation). */
   turnOffHostnameCheck?: boolean | undefined;
   /** Basic check type of the captcha. */
-  preCheckType?: CaptchaPreCheckType | (string & {}) | undefined;
+  preCheckType?: CaptchaPreCheckType | undefined;
   /** Additional task type of the captcha. */
-  challengeType?: CaptchaChallengeType | (string & {}) | undefined;
+  challengeType?: CaptchaChallengeType | undefined;
   /** List of security rules. */
   securityRules?: SecurityRuleList | undefined;
   /** Determines whether captcha is protected from being deleted. */

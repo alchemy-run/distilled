@@ -50,8 +50,9 @@ export type PermissionPrivilege =
   | "SHOW_VIEW"
   | "TRIGGER"
   | "UPDATE"
-  | "REFERENCES";
-export type PermissionPrivilegeList = Array<PermissionPrivilege | (string & {})>;
+  | "REFERENCES"
+  | (string & {});
+export type PermissionPrivilegeList = Array<PermissionPrivilege>;
 export interface Permission {
   /** Name of the database that the permission grants access to. */
   databaseName?: string | undefined;
@@ -66,8 +67,9 @@ export type GlobalPermission =
   | "PROCESS"
   | "FLUSH_OPTIMIZER_COSTS"
   | "SHOW_ROUTINE"
-  | "MDB_ADMIN";
-export type GlobalPermissionList = Array<GlobalPermission | (string & {})>;
+  | "MDB_ADMIN"
+  | (string & {});
+export type GlobalPermissionList = Array<GlobalPermission>;
 export interface ConnectionLimits {
   /** The maximum permitted number of user questions per hour. */
   maxQuestionsPerHour?: string | undefined;
@@ -84,12 +86,14 @@ export type AuthPlugin =
   | "CACHING_SHA2_PASSWORD"
   | "SHA256_PASSWORD"
   | "MYSQL_NO_LOGIN"
-  | "MDB_IAMPROXY_AUTH";
+  | "MDB_IAMPROXY_AUTH"
+  | (string & {});
 export type DeletionProtectionMode =
   | "DELETION_PROTECTION_MODE_UNSPECIFIED"
   | "DELETION_PROTECTION_MODE_DISABLED"
   | "DELETION_PROTECTION_MODE_ENABLED"
-  | "DELETION_PROTECTION_MODE_INHERITED";
+  | "DELETION_PROTECTION_MODE_INHERITED"
+  | (string & {});
 /** A message representing Connection Manager integration details and settings for a user in a cluster. */
 export interface UserConnectionManager {
   /** ID of the Connection Manager connection corresponding to the user. Ignored if specified in update requests. */
@@ -111,11 +115,11 @@ export interface UserSpec {
   /** Set of user connection limits. */
   connectionLimits?: ConnectionLimits | undefined;
   /** User authentication plugin. */
-  authenticationPlugin?: AuthPlugin | (string & {}) | undefined;
+  authenticationPlugin?: AuthPlugin | undefined;
   /** Generate password using Connection Manager. */
   generatePassword?: boolean | undefined;
   /** Deletion Protection inhibits deletion of the user Default value: `DELETION_PROTECTION_MODE_DISABLED` (protection is disabled) */
-  deletionProtectionMode?: DeletionProtectionMode | (string & {}) | undefined;
+  deletionProtectionMode?: DeletionProtectionMode | undefined;
   /** Connection Manager Connection and settings associated with user */
   userConnectionManager?: UserConnectionManager | undefined;
 }
@@ -320,11 +324,11 @@ export interface UpdateUserRequest {
   /** Set of changed user connection limits. */
   connectionLimits?: ConnectionLimits | undefined;
   /** New user authentication plugin. */
-  authenticationPlugin?: AuthPlugin | (string & {}) | undefined;
+  authenticationPlugin?: AuthPlugin | undefined;
   /** Generate password using Connection Manager. */
   generatePassword?: boolean | undefined;
   /** Deletion Protection inhibits deletion of the user Default value: `DELETION_PROTECTION_MODE_DISABLED` (protection is disabled) */
-  deletionProtectionMode?: DeletionProtectionMode | (string & {}) | undefined;
+  deletionProtectionMode?: DeletionProtectionMode | undefined;
 }
 export interface UpdateUserResponse {
   /** ID of the operation. */

@@ -59,7 +59,8 @@ export type RejectedUsageRecordReason =
   | "INVALID_SKU_ID"
   | "INVALID_PRODUCT_ID"
   | "INVALID_QUANTITY"
-  | "INVALID_ID";
+  | "INVALID_ID"
+  | (string & {});
 export interface RejectedUsageRecord {
   /** Unique identifier of the usage record (UUID format). */
   uuid: string;

@@ -28,12 +28,13 @@ export type ObjectSuggestRequestObjectSuggestKind =
   | "OBJECT_SUGGEST_KIND_UNSPECIFIED"
   | "OBJECT_SUGGEST_KIND_APP"
   | "OBJECT_SUGGEST_KIND_FUNCTION"
-  | "OBJECT_SUGGEST_KIND_SERVER";
+  | "OBJECT_SUGGEST_KIND_SERVER"
+  | (string & {});
 export interface ObjectSuggestRequest {
   /** Empty selects the workspace's default environment. */
   environmentName?: string | undefined;
   /** Required; UNSPECIFIED is invalid. */
-  kind?: ObjectSuggestRequestObjectSuggestKind | (string & {}) | undefined;
+  kind?: ObjectSuggestRequestObjectSuggestKind | undefined;
   /** The reference exactly as typed. For Functions and Servers this may be an APP_NAME/OBJECT_NAME reference or a reference with an incorrect separator. */
   query?: string | undefined;
   /** Maximum number of suggestions. Zero defaults to 3; values above 10 are capped at 10. */

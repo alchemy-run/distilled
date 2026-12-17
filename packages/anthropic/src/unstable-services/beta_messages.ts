@@ -27,7 +27,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type AnthropicBetaCase1 =
+/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
+export type AnthropicBeta =
   | "computer-use-2024-10-22"
   | "computer-use-2025-01-24"
   | "output-128k-2025-02-19"
@@ -91,9 +92,8 @@ export type AnthropicBetaCase1 =
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
   | "platform-efs-attestation-2026-11-05"
-  | "user-profiles-billing-2026-10-01";
-/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
-export type AnthropicBeta = string | AnthropicBetaCase1;
+  | "user-profiles-billing-2026-10-01"
+  | (string & {});
 /** Optional header to specify the beta version(s) you want to use. */
 export type CancelMessageBatchRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface CancelMessageBatchRequest {
@@ -1544,7 +1544,27 @@ export interface BetaWebFetchTool20260318 {
 }
 export type BetaAdvisorTool20260301AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 /** The model that will complete your prompt. See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. */
-export type Model = unknown | string;
+export type Model =
+  | "claude-fable-5-2"
+  | "claude-mythos-5-2"
+  | "claude-haiku-5-5"
+  | "claude-sonnet-5-5"
+  | "claude-fable-5-1"
+  | "claude-opus-5-5"
+  | "claude-mythos-5-1"
+  | "claude-sonnet-5"
+  | "claude-fable-5"
+  | "claude-mythos-5"
+  | "claude-opus-5"
+  | "claude-opus-4-8"
+  | "claude-opus-4-7"
+  | "claude-opus-4-6"
+  | "claude-sonnet-4-6"
+  | "claude-haiku-4-5"
+  | "claude-haiku-4-5-20251001"
+  | "claude-opus-4-5"
+  | "claude-opus-4-5-20251101"
+  | (string & {});
 export interface BetaAdvisorTool20260301 {
   allowed_callers?: BetaAdvisorTool20260301AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -3236,7 +3256,7 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Array(S.String);
   }
 }
 function __c2(j: number): any {
@@ -3285,7 +3305,7 @@ function __c3(j: number): any {
           context_management: S.optional(S.NullOr(__S(133, __c4, 5))),
           mcp_servers: S.optional(__S(136, __c4, 8)),
           messages: __S(138, __c4, 10),
-          model: S.Unknown,
+          model: S.String,
           output_config: S.optional(__S(141, __c4, 13)),
           output_format: S.optional(S.NullOr(__S(139, __c4, 11))),
           speed: S.optional(S.NullOr(S.String)),
@@ -3400,7 +3420,7 @@ function __c5(j: number): any {
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicUserProfileId: S.optional(S.String.pipe(T.Header("anthropic-user-profile-id"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          model: S.Unknown,
+          model: S.String,
           messages: __S(138, __c4, 10),
           billing_policy: S.optional(S.NullOr(__S(128, __c4, 0))),
           cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
@@ -3526,7 +3546,7 @@ function __c5(j: number): any {
           type: S.String,
           role: S.String,
           content: __S(161, __c5, 1),
-          model: S.Unknown,
+          model: S.String,
           stop_reason: S.NullOr(S.String),
           stop_sequence: S.NullOr(S.String),
           stop_details: S.NullOr(__S(162, __c5, 2)),
@@ -3562,7 +3582,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          model: S.Unknown,
+          model: S.String,
           messages: __S(138, __c4, 10),
           billing_policy: S.optional(S.NullOr(__S(128, __c4, 0))),
           cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),

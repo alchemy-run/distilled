@@ -32,7 +32,8 @@ const TELEMETRY = {
 export type ExtensionType =
   | "EXTENSION_TYPE_UNSPECIFIED"
   | "EXTENSION_TYPE_SYNONYMS"
-  | "EXTENSION_TYPE_STOPWORDS";
+  | "EXTENSION_TYPE_STOPWORDS"
+  | (string & {});
 export interface ExtensionSpec {
   /** Name of the extension. */
   name?: string | undefined;
@@ -41,7 +42,7 @@ export interface ExtensionSpec {
   /** Flag indicating whether the extension is disabled. */
   disabled?: boolean | undefined;
   /** Extension type */
-  type?: ExtensionType | (string & {}) | undefined;
+  type?: ExtensionType | undefined;
 }
 export interface CreateExtensionRequest {
   /** Required. ID of the cluster. */

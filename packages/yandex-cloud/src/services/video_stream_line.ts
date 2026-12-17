@@ -30,7 +30,12 @@ const TELEMETRY = {
 } as const;
 
 /** Specifies which input source will be used for stream processing. */
-export type LineInputSource = "LINE_INPUT_SOURCE_UNSPECIFIED" | "ANY" | "MAIN" | "BACKUP";
+export type LineInputSource =
+  | "LINE_INPUT_SOURCE_UNSPECIFIED"
+  | "ANY"
+  | "MAIN"
+  | "BACKUP"
+  | (string & {});
 /** Parameters for creating an RTMP push input type stream line. */
 export interface RTMPPushParams {}
 /** Parameters for creating an RTMP pull input type stream line. */
@@ -120,7 +125,7 @@ export interface CreateStreamLineRequest {
   /** Line title. */
   title?: string | undefined;
   /** Specifies which input source (main or backup) should be used. Default is LINE_INPUT_SOURCE_MAIN if not specified. */
-  inputSource?: LineInputSource | (string & {}) | undefined;
+  inputSource?: LineInputSource | undefined;
   /** RTMP push input type. */
   rtmpPush?: RTMPPushParams | undefined;
   /** RTMP pull input type. */
@@ -256,7 +261,11 @@ export interface SRTPullInput {
 /** Represents a manual line type where the stream control is handled manually. This means that stream start/stop actions are performed by the user. */
 export type ManualLine = RTMPPushParams;
 /** Status of an automatic stream line. Indicates whether the automatic line is active or deactivated. */
-export type AutoLineAutoLineStatus = "AUTO_LINE_STATUS_UNSPECIFIED" | "DEACTIVATED" | "ACTIVE";
+export type AutoLineAutoLineStatus =
+  | "AUTO_LINE_STATUS_UNSPECIFIED"
+  | "DEACTIVATED"
+  | "ACTIVE"
+  | (string & {});
 /** Represents an automatic line type where the stream control is handled automatically. */
 export interface AutoLine {
   /** The status of the automatic line. */
@@ -428,7 +437,7 @@ export interface UpdateStreamLineRequest {
   /** Line title. */
   title?: string | undefined;
   /** Specifies which input source (main or backup) should be used. */
-  inputSource?: LineInputSource | (string & {}) | undefined;
+  inputSource?: LineInputSource | undefined;
   /** RTMP push input type. */
   rtmpPush?: RTMPPushParams | undefined;
   /** RTMP pull input type. */

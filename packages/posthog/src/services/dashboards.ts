@@ -600,8 +600,11 @@ export interface EventMetadataPropertyFilter {
   type?: string | undefined;
   value?: EventMetadataPropertyFilterValue | null | undefined;
 }
-export type DurationType = "duration" | "active_seconds" | "inactive_seconds";
-export type RecordingPropertyFilterKey = DurationType | string;
+export type RecordingPropertyFilterKey =
+  | "duration"
+  | "active_seconds"
+  | "inactive_seconds"
+  | (string & {});
 export type RecordingPropertyFilterValueCase0Item = string | number | boolean;
 export type RecordingPropertyFilterValueCase0List = Array<RecordingPropertyFilterValueCase0Item>;
 export type RecordingPropertyFilterValue =
@@ -4647,7 +4650,7 @@ export interface Response15 {
   warnings?: Response15WarningsList | null | undefined;
 }
 export type Response16ColumnsList = Array<string>;
-export type AIEventType =
+export type LLMTraceEventEvent =
   | "$ai_generation"
   | "$ai_embedding"
   | "$ai_span"
@@ -4659,8 +4662,8 @@ export type AIEventType =
   | "$ai_trace_summary"
   | "$ai_generation_summary"
   | "$ai_trace_clusters"
-  | "$ai_generation_clusters";
-export type LLMTraceEventEvent = AIEventType | string;
+  | "$ai_generation_clusters"
+  | (string & {});
 export type LLMTraceEventPropertiesMap = { [key: string]: unknown | undefined };
 export type LLMSentimentMessageScoresMap = { [key: string]: number | undefined };
 export interface LLMSentimentMessage {
@@ -7281,8 +7284,7 @@ export interface IntegrationFilter {
   /** Selected integration source IDs to filter by (e.g., table IDs or source map IDs) */
   integrationSourceIds?: IntegrationFilterIntegrationSourceIdsList | null | undefined;
 }
-export type MarketingAnalyticsOrderByEnum = "ASC" | "DESC";
-export type MarketingAnalyticsTableQueryOrderByItemItem = string | MarketingAnalyticsOrderByEnum;
+export type MarketingAnalyticsTableQueryOrderByItemItem = "ASC" | "DESC" | (string & {});
 export type MarketingAnalyticsTableQueryOrderByItemList =
   Array<MarketingAnalyticsTableQueryOrderByItemItem>;
 export type MarketingAnalyticsTableQueryOrderByList =
@@ -7579,7 +7581,13 @@ export interface ErrorTrackingQueryResponse {
   warnings?: ErrorTrackingQueryResponseWarningsList | null | undefined;
 }
 /** Filter by issue status. */
-export type ErrorTrackingQueryStatus = ErrorTrackingIssueStatus | string;
+export type ErrorTrackingQueryStatus =
+  | "archived"
+  | "active"
+  | "resolved"
+  | "pending_release"
+  | "suppressed"
+  | (string & {});
 export interface ErrorTrackingQuery {
   assignee?: ErrorTrackingIssueAssignee | null | undefined;
   /** Date range to filter results. */

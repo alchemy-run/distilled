@@ -116,7 +116,8 @@ export type QuotaRequestStatus =
   | "PROCESSING"
   | "PROCESSED"
   | "CANCELED"
-  | "DELETING";
+  | "DELETING"
+  | (string & {});
 export type QuotaRequestQuotaLimitStatus =
   | "STATUS_UNSPECIFIED"
   | "PENDING"
@@ -124,7 +125,8 @@ export type QuotaRequestQuotaLimitStatus =
   | "PARTIAL_APPROVED"
   | "APPROVED"
   | "REJECTED"
-  | "CANCELED";
+  | "CANCELED"
+  | (string & {});
 export interface QuotaRequestQuotaLimit {
   /** ID of the quota. */
   quotaId: string;

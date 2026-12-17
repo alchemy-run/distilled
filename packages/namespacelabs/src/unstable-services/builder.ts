@@ -174,9 +174,9 @@ export interface EnsureBuildInstanceRequest {
   experimental?: EnsureBuildInstanceRequestExperimentalFeatures | undefined;
 }
 /** Describes how the connection to a builder endpoint is encapsulated. */
-export type Encapsulation = "ENCAPSULATION_UNKNOWN" | "NONE" | "WEBSOCKET_TCPPROXY";
+export type Encapsulation = "ENCAPSULATION_UNKNOWN" | "NONE" | "WEBSOCKET_TCPPROXY" | (string & {});
 /** Describes which authentication method a builder endpoint requires. */
-export type Authentication = "AUTHENTICATION_UNKNOWN" | "BEARER_TOKEN" | "MTLS";
+export type Authentication = "AUTHENTICATION_UNKNOWN" | "BEARER_TOKEN" | "MTLS" | (string & {});
 export interface EnsureBuildInstanceResponse {
   /** The compute instance ID backing the builder. */
   instanceId: string;
@@ -262,7 +262,7 @@ export interface GetBuilderUsageResponse {
 export interface GetBuildRecordRequest {
   buildRef?: string | undefined;
 }
-export type BuildRecordStatus = "STATUS_UNKNOWN" | "SUCCEEDED" | "FAILED";
+export type BuildRecordStatus = "STATUS_UNKNOWN" | "SUCCEEDED" | "FAILED" | (string & {});
 export interface BuildMachine {
   /** The compute instance ID that hosted this build. */
   instanceId: string;

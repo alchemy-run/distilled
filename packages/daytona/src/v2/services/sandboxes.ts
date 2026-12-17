@@ -797,10 +797,10 @@ export class StaleSecretsRevision
 
 /** Environment variables defined when the sandbox is created. */
 export type CreateGpuSandboxRequestEnvMap = { [key: string]: string | undefined };
+/** One GPU type slug: a `GpuType` value, or another type the platform accepts. */
+export type GpuTypeSelectorCase0 = "gb10" | "h100" | (string & {});
 /** A GPU type the platform offers: `gb10` (an NVIDIA DGX Spark, the whole host) or `h100` (NVIDIA H100). More types may be added: `gpu_type` also accepts, and a sandbox's `gpu_type` may report, a type that is not listed here. */
 export type GpuType = "gb10" | "h100";
-/** One GPU type slug: a `GpuType` value, or another type the platform accepts. */
-export type GpuTypeSelectorCase0 = GpuType | string;
 export type GpuTypeSelectorCase1Case0List = Array<GpuType | (string & {})>;
 export type GpuTypeSelectorCase1Case1List = Array<string>;
 /** GPU type slugs in order of preference: `GpuType` values, or other types the platform accepts. */
@@ -1231,7 +1231,7 @@ export interface DesktopSettings {
   resolution: DesktopResolution;
 }
 /** The GPU type the sandbox was placed on, for example `h100`, or `gb10` for a DGX Spark. With a `gpu_type` preference list, this is the type the sandbox got. Absent for a sandbox without GPUs, and while a GPU sandbox's type is not known: before it is placed on a machine (again, after a placement is undone), or when its machine reports no GPU type. */
-export type SandboxGpuType = GpuType | string;
+export type SandboxGpuType = "gb10" | "h100" | (string & {});
 /** The source platform and resource ID of an imported resource. */
 export interface ImportedFrom {
   /** The resource's ID on the source platform. */
@@ -1614,7 +1614,7 @@ export interface SearchSandboxesRequest {
   region?: string | undefined;
 }
 /** The GPU type the sandbox was placed on, for example `h100`, or `gb10` for a DGX Spark. With a `gpu_type` preference list, this is the type the sandbox got. Absent for a sandbox without GPUs, and while a GPU sandbox's type is not known: before it is placed on a machine (again, after a placement is undone), or when its machine reports no GPU type. */
-export type SandboxListItemGpuType = GpuType | string;
+export type SandboxListItemGpuType = "gb10" | "h100" | (string & {});
 /** User-defined sandbox labels. */
 export type SandboxListItemLabelsMap = { [key: string]: string | undefined };
 /** Port assignments reported for the sandbox. */
@@ -3363,7 +3363,7 @@ function __c23(j: number): any {
           error: S.optional(S.NullOr(S.String)),
           forked_from: S.optional(S.NullOr(S.String)),
           gpu_count: S.optional(S.NullOr(S.Number)),
-          gpu_type: S.optional(S.Unknown),
+          gpu_type: S.optional(S.String),
           id: S.String,
           image: S.optional(S.NullOr(__S(48, __c6, 0))),
           image_build_id: S.optional(S.NullOr(S.String)),
@@ -3706,7 +3706,7 @@ function __c41(j: number): any {
           error: S.optional(S.NullOr(S.String)),
           forked_from: S.optional(S.NullOr(S.String)),
           gpu_count: S.optional(S.NullOr(S.Number)),
-          gpu_type: S.optional(S.Unknown),
+          gpu_type: S.optional(S.String),
           id: S.String,
           image: S.optional(S.NullOr(__S(48, __c6, 0))),
           image_build_id: S.optional(S.NullOr(S.String)),

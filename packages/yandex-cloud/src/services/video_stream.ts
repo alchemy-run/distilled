@@ -152,7 +152,8 @@ export type StreamStreamStatus =
   | "PREPARING"
   | "READY"
   | "ONAIR"
-  | "FINISHED";
+  | "FINISHED"
+  | (string & {});
 /** Represents an on-demand stream type. This type of stream must be started and finished explicitly by the user. It begins broadcasting immediately when a video signal is detected. */
 export type OnDemand = OnDemandParams;
 /** Represents a scheduled stream type. This type of stream starts and finishes automatically at specified time. */
