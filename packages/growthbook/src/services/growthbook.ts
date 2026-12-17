@@ -865,7 +865,7 @@ export interface DashboardBlockInputCase12ConfigDatasetValuesItemRowFiltersItem 
 }
 export type DashboardBlockInputCase12ConfigDatasetValuesItemRowFiltersList =
   Array<DashboardBlockInputCase12ConfigDatasetValuesItemRowFiltersItem>;
-/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
 export type DashboardBlockInputCase12ConfigDatasetValuesItemShowAs =
   | "total"
   | "per_unit"
@@ -878,21 +878,43 @@ export interface DashboardBlockInputCase12ConfigDatasetValuesItem {
   metricId: string;
   unit: string | null;
   denominatorUnit: string | null;
-  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
   showAs?: DashboardBlockInputCase12ConfigDatasetValuesItemShowAs | (string & {}) | undefined;
 }
 export type DashboardBlockInputCase12ConfigDatasetValuesList =
   Array<DashboardBlockInputCase12ConfigDatasetValuesItem>;
-export interface ExplorationPopulation {
+export interface ExplorationPopulationCase0 {
   /** ID of the saved Population */
   populationId: string;
-  /** Identifier type that defines population membership. Every metric's unit must match it, and the Population must support it. */
+  /** Identifier type that defines population membership. Every metric's unit must match it, and the population must support it. */
   unit: string;
 }
+/** Limit members to these variations. Omit to include all */
+export type ExplorationPopulationCase1StepsItemSourceVariationIdsList = Array<string>;
+export interface ExplorationPopulationCase1StepsItemSource {
+  type: string;
+  experimentId: string;
+  /** Index of the experiment phase. Omit to follow the latest phase */
+  phase?: number | undefined;
+  /** Limit members to these variations. Omit to include all */
+  variationIds?: ExplorationPopulationCase1StepsItemSourceVariationIdsList | undefined;
+}
+export interface ExplorationPopulationCase1StepsItem {
+  source: ExplorationPopulationCase1StepsItemSource;
+}
+/** An ad-hoc population definition. Currently limited to one experiment exposure step. */
+export type ExplorationPopulationCase1StepsList = Array<ExplorationPopulationCase1StepsItem>;
+export interface ExplorationPopulationCase1 {
+  /** An ad-hoc population definition. Currently limited to one experiment exposure step. */
+  steps: ExplorationPopulationCase1StepsList;
+  /** Identifier type that defines population membership. Every metric's unit must match it, and the population must support it. */
+  unit: string;
+}
+export type ExplorationPopulation = ExplorationPopulationCase0 | ExplorationPopulationCase1;
 export interface DashboardBlockInputCase12ConfigDataset {
   type: string;
   values: DashboardBlockInputCase12ConfigDatasetValuesList;
-  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
+  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
   population?: ExplorationPopulation | undefined;
 }
 export interface DashboardBlockInputCase12Config {
@@ -2671,7 +2693,7 @@ export interface DashboardBlockCase12ConfigDatasetValuesItemRowFiltersItem {
 }
 export type DashboardBlockCase12ConfigDatasetValuesItemRowFiltersList =
   Array<DashboardBlockCase12ConfigDatasetValuesItemRowFiltersItem>;
-/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
 export type DashboardBlockCase12ConfigDatasetValuesItemShowAs =
   | "total"
   | "per_unit"
@@ -2684,7 +2706,7 @@ export interface DashboardBlockCase12ConfigDatasetValuesItem {
   metricId: string;
   unit: string | null;
   denominatorUnit: string | null;
-  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
   showAs?: DashboardBlockCase12ConfigDatasetValuesItemShowAs | undefined;
 }
 export type DashboardBlockCase12ConfigDatasetValuesList =
@@ -2692,7 +2714,7 @@ export type DashboardBlockCase12ConfigDatasetValuesList =
 export interface DashboardBlockCase12ConfigDataset {
   type: string;
   values: DashboardBlockCase12ConfigDatasetValuesList;
-  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
+  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
   population?: ExplorationPopulation | undefined;
 }
 export interface DashboardBlockCase12Config {
@@ -4712,6 +4734,8 @@ export interface FactTableColumnInput {
   alwaysInlineFilter?: boolean | undefined;
   /** Value -> additional column to prompt for when a metric filters this column to that value, e.g. {"Page View": "path", "Modal Open": "properties.modalType"}. Requires alwaysInlineFilter. */
   conditionalInlineFilters?: FactTableColumnInputConditionalInlineFiltersMap | undefined;
+  /** Never query or store top values for this column, for example for a primary key or personal data. Turning it on deletes the stored top values. When unset, the default applies: off for the event id and IP columns of a managed warehouse, on otherwise. Set to false to keep them on. */
+  disableTopValues?: boolean | undefined;
   deleted?: boolean | undefined;
   /** Whether this column can be used for auto slice analysis. This is an enterprise feature. */
   isAutoSliceColumn?: boolean | undefined;
@@ -7309,7 +7333,7 @@ export interface CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesItem
 }
 export type CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesItemRowFiltersList =
   Array<CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesItemRowFiltersItem>;
-/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
 export type CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesItemShowAs =
   | "total"
   | "per_unit"
@@ -7322,7 +7346,7 @@ export interface CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesItem
   metricId: string;
   unit: string | null;
   denominatorUnit: string | null;
-  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
   showAs?:
     | CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesItemShowAs
     | (string & {})
@@ -7333,7 +7357,7 @@ export type CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesList =
 export interface CreateDashboardV2RequestBlocksItemCase12ConfigDataset {
   type: string;
   values: CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesList;
-  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
+  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
   population?: ExplorationPopulation | undefined;
 }
 export interface CreateDashboardV2RequestBlocksItemCase12Config {
@@ -9261,7 +9285,7 @@ export interface DashboardBlocksItemCase12ConfigDatasetValuesItemRowFiltersItem 
 }
 export type DashboardBlocksItemCase12ConfigDatasetValuesItemRowFiltersList =
   Array<DashboardBlocksItemCase12ConfigDatasetValuesItemRowFiltersItem>;
-/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
 export type DashboardBlocksItemCase12ConfigDatasetValuesItemShowAs =
   | "total"
   | "per_unit"
@@ -9274,7 +9298,7 @@ export interface DashboardBlocksItemCase12ConfigDatasetValuesItem {
   metricId: string;
   unit: string | null;
   denominatorUnit: string | null;
-  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
   showAs?: DashboardBlocksItemCase12ConfigDatasetValuesItemShowAs | undefined;
 }
 export type DashboardBlocksItemCase12ConfigDatasetValuesList =
@@ -9282,7 +9306,7 @@ export type DashboardBlocksItemCase12ConfigDatasetValuesList =
 export interface DashboardBlocksItemCase12ConfigDataset {
   type: string;
   values: DashboardBlocksItemCase12ConfigDatasetValuesList;
-  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
+  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
   population?: ExplorationPopulation | undefined;
 }
 export interface DashboardBlocksItemCase12Config {
@@ -10766,7 +10790,7 @@ export interface CreateDataSourceResponse {
 export interface CreateDataSourceDimensionSettingsRequestDimensionsItemCase0AssignmentQueriesItemCase0 {
   /** The assignment query's id */
   id: string;
-  /** Use the dimension's most common values from a refresh of this assignment query. Saving a refresh updates every `topValues` exposure dimension of the query */
+  /** Use the dimension's most common values from a refresh of this assignment query. Saving a refresh updates every `topValues` Exposure Dimension of the query */
   valuesSource: string;
   /** The finished refresh to save. Leave out to save the assignment query's latest finished refresh; if none has finished, the saved values are kept */
   runId?: string | undefined;
@@ -10800,7 +10824,7 @@ export interface CreateDataSourceDimensionSettingsRequestDimensionsItemCase0 {
 }
 export interface CreateDataSourceDimensionSettingsRequestDimensionsItemCase1 {
   type: string;
-  /** The SQL dimension's id */
+  /** The SQL Dimension's id */
   dimensionId: string;
   precompute: boolean;
 }
@@ -10848,7 +10872,7 @@ export interface DimensionSettingsDimensionsItemCase0AssignmentQueriesItem {
 export type DimensionSettingsDimensionsItemCase0AssignmentQueriesList =
   Array<DimensionSettingsDimensionsItemCase0AssignmentQueriesItem>;
 export interface DimensionSettingsDimensionsItemCase0 {
-  /** An exposure dimension: a column of assignment queries */
+  /** An Exposure Dimension: a column of assignment queries */
   type: string;
   /** The column name */
   column: string;
@@ -10858,24 +10882,24 @@ export interface DimensionSettingsDimensionsItemCase0 {
   assignmentQueries: DimensionSettingsDimensionsItemCase0AssignmentQueriesList;
 }
 export interface DimensionSettingsDimensionsItemCase1 {
-  /** A SQL dimension */
+  /** A SQL Dimension */
   type: string;
-  /** The SQL dimension's id */
+  /** The SQL Dimension's id */
   dimensionId: string;
-  /** The SQL dimension's name. Read-only */
+  /** The SQL Dimension's name. Read-only */
   name: string;
-  /** The identifier type the SQL dimension is keyed on. Read-only */
+  /** The identifier type the SQL Dimension is keyed on. Read-only */
   identifierType: string;
-  /** Whether every experiment on the Data Source gets this dimension's breakdown with each results update. Requires a Data Source with Pipeline Mode, and at most 3 SQL dimensions per identifier type can be pre-computed. */
+  /** Whether every experiment on the Data Source gets this dimension's breakdown with each results update. Requires a Data Source with Pipeline Mode, and at most 3 SQL Dimensions per identifier type can be pre-computed. */
   precompute: boolean;
 }
 export type DimensionSettingsDimensionsItem =
   | DimensionSettingsDimensionsItemCase0
   | DimensionSettingsDimensionsItemCase1;
-/** Every exposure dimension of the Data Source's assignment queries, then every SQL dimension on it */
+/** Every Exposure Dimension of the Data Source's assignment queries, then every SQL Dimension on it */
 export type DimensionSettingsDimensionsList = Array<DimensionSettingsDimensionsItem>;
 export interface DimensionSettings {
-  /** Every exposure dimension of the Data Source's assignment queries, then every SQL dimension on it */
+  /** Every Exposure Dimension of the Data Source's assignment queries, then every SQL Dimension on it */
   dimensions: DimensionSettingsDimensionsList;
 }
 export interface Warnings {
@@ -10885,14 +10909,14 @@ export interface Warnings {
   assignmentQueryId: string;
   message: string;
 }
-/** Effects of this change worth checking, such as an exposure dimension that won't be pre-computed or post-stratified on an assignment query because it has no values there. The change is still saved. Empty when there are none */
+/** Effects of this change worth checking, such as an Exposure Dimension that won't be pre-computed or post-stratified on an assignment query because it has no values there. The change is still saved. Empty when there are none */
 export type CreateDataSourceDimensionSettingsResponseWarningsList = Array<Warnings>;
 export interface CreateDataSourceDimensionSettingsResponse {
   /** The settings after the change, or what they would be on a dry run */
   dimensionSettings: DimensionSettings;
   /** True when this was a dry run and nothing was saved */
   dryRun: boolean;
-  /** Effects of this change worth checking, such as an exposure dimension that won't be pre-computed or post-stratified on an assignment query because it has no values there. The change is still saved. Empty when there are none */
+  /** Effects of this change worth checking, such as an Exposure Dimension that won't be pre-computed or post-stratified on an assignment query because it has no values there. The change is still saved. Empty when there are none */
   warnings: CreateDataSourceDimensionSettingsResponseWarningsList;
 }
 export interface CreateDataSourceInformationSchemaRefreshRequest {
@@ -11239,7 +11263,7 @@ export interface CreateExperimentRequestCustomMetricSlicesItem {
 /** Custom slices that apply to ALL applicable metrics in the experiment */
 export type CreateExperimentRequestCustomMetricSlicesList =
   Array<CreateExperimentRequestCustomMetricSlicesItem>;
-/** SQL dimension IDs pre-computed on every update, with timeseries data. Requires the datasource to have pipeline mode enabled. Used instead of the Data Source's pre-computed SQL dimensions while `overridePrecomputedUnitDimensions` is true. If a request leaves `overridePrecomputedUnitDimensions` out, a non-empty list sets it to true. */
+/** SQL Dimension IDs pre-computed on every update, with timeseries data. Requires the datasource to have pipeline mode enabled. Used instead of the Data Source's pre-computed SQL Dimensions while `overridePrecomputedUnitDimensions` is true. If a request leaves `overridePrecomputedUnitDimensions` out, a non-empty list sets it to true. */
 export type CreateExperimentRequestPrecomputedUnitDimensionIdsList = Array<string>;
 export type CreateExperimentRequestStatusUpdateScheduleStopAfterUnit = "hours" | "days";
 /** Relative end offset. Deferred: resolved to a concrete `stopAt` at the experiment's actual start (or off `dateStarted` when already running). */
@@ -11356,9 +11380,9 @@ export interface CreateExperimentRequest {
   customFields?: CreateExperimentRequestCustomFieldsMap | undefined;
   /** Custom slices that apply to ALL applicable metrics in the experiment */
   customMetricSlices?: CreateExperimentRequestCustomMetricSlicesList | undefined;
-  /** SQL dimension IDs pre-computed on every update, with timeseries data. Requires the datasource to have pipeline mode enabled. Used instead of the Data Source's pre-computed SQL dimensions while `overridePrecomputedUnitDimensions` is true. If a request leaves `overridePrecomputedUnitDimensions` out, a non-empty list sets it to true. */
+  /** SQL Dimension IDs pre-computed on every update, with timeseries data. Requires the datasource to have pipeline mode enabled. Used instead of the Data Source's pre-computed SQL Dimensions while `overridePrecomputedUnitDimensions` is true. If a request leaves `overridePrecomputedUnitDimensions` out, a non-empty list sets it to true. */
   precomputedUnitDimensionIds?: CreateExperimentRequestPrecomputedUnitDimensionIdsList | undefined;
-  /** Whether `precomputedUnitDimensionIds` replaces the SQL dimensions the Data Source pre-computes for every experiment. When false, the Data Source's are used. */
+  /** Whether `precomputedUnitDimensionIds` replaces the SQL Dimensions the Data Source pre-computes for every experiment. When false, the Data Source's are used. */
   overridePrecomputedUnitDimensions?: boolean | undefined;
   /** Scheduled start/end for an experiment. All fields optional; the end may be an absolute `stopAt` or a deferred relative `stopAfter`, but not both. */
   statusUpdateSchedule?: CreateExperimentRequestStatusUpdateSchedule | undefined;
@@ -11615,7 +11639,7 @@ export interface Experiment {
   /** Custom slices that apply to ALL applicable metrics in the experiment */
   customMetricSlices?: ExperimentCustomMetricSlicesList | undefined;
   precomputedUnitDimensionIds?: ExperimentPrecomputedUnitDimensionIdsList | undefined;
-  /** Whether `precomputedUnitDimensionIds` replaces the SQL dimensions the Data Source pre-computes for every experiment. */
+  /** Whether `precomputedUnitDimensionIds` replaces the SQL Dimensions the Data Source pre-computes for every experiment. */
   overridePrecomputedUnitDimensions?: boolean | undefined;
   /** ID of the default dashboard for this experiment. */
   defaultDashboardId?: string | undefined;
@@ -11852,7 +11876,7 @@ export interface ExperimentWithEnhancedStatus {
   precomputedUnitDimensionIds?:
     | ExperimentWithEnhancedStatusPrecomputedUnitDimensionIdsList
     | undefined;
-  /** Whether `precomputedUnitDimensionIds` replaces the SQL dimensions the Data Source pre-computes for every experiment. */
+  /** Whether `precomputedUnitDimensionIds` replaces the SQL Dimensions the Data Source pre-computes for every experiment. */
   overridePrecomputedUnitDimensions?: boolean | undefined;
   /** ID of the default dashboard for this experiment. */
   defaultDashboardId?: string | undefined;
@@ -11897,7 +11921,7 @@ export interface CreateExperimentSnapshotRequest {
   id: string;
   /** Set to "schedule" if you want this request to trigger notifications and other events as if it were a scheduled update. Defaults to manual. */
   triggeredBy?: CreateExperimentSnapshotRequestTriggeredBy | (string & {}) | undefined;
-  /** Dimension to break results down by. For Unit Dimensions, use the dimension id (e.g. "dim_abc123"). For Experiment Dimensions, use "exp:<dimensionName>" (e.g. "exp:country"). Built-in pre-exposure dimensions include "pre:date" and, when configured, "pre:activation". Use "cutoff:<ISO datetime>" (e.g. "cutoff:2026-01-15T00:12:00.000Z") to split units by whether they were first exposed before or after the cutoff; it must fall within the phase dates. Use "combo:<dimA>::<dimB>" (e.g. "combo:exp:country::dim_abc123") to break down by the intersection of two dimensions, each an Experiment Dimension or Unit Dimension id; values beyond the top 20 combined slices are merged into "(other)". Omit this field to create a standard snapshot. */
+  /** Dimension to break results down by. For SQL Dimensions, use the dimension id (e.g. "dim_abc123"). For Exposure Dimensions, use "exp:<dimensionName>" (e.g. "exp:country"). Built-in pre-Exposure Dimensions include "pre:date" and, when configured, "pre:activation". Use "cutoff:<ISO datetime>" (e.g. "cutoff:2026-01-15T00:12:00.000Z") to split units by whether they were first exposed before or after the cutoff; it must fall within the phase dates. Use "combo:<dimA>::<dimB>" (e.g. "combo:exp:country::dim_abc123") to break down by the intersection of two dimensions, each an Exposure Dimension or SQL Dimension id; values beyond the top 20 combined slices are merged into "(other)". Omit this field to create a standard snapshot. */
   dimension?: string | undefined;
   /** Zero-based phase index to snapshot, where 0 is the first experiment phase. Defaults to the latest phase. */
   phase?: number | undefined;
@@ -12349,6 +12373,8 @@ export interface FactTableColumn {
   alwaysInlineFilter?: boolean | undefined;
   /** Value -> additional column to prompt for when a metric filters this column to that value, e.g. {"Page View": "path", "Modal Open": "properties.modalType"}. Requires alwaysInlineFilter. */
   conditionalInlineFilters?: FactTableColumnConditionalInlineFiltersMap | undefined;
+  /** Never query or store top values for this column, for example for a primary key or personal data. Turning it on deletes the stored top values. When unset, the default applies: off for the event id and IP columns of a managed warehouse, on otherwise. Set to false to keep them on. */
+  disableTopValues?: boolean | undefined;
   deleted?: boolean | undefined;
   /** Whether this column can be used for auto slice analysis. This is an enterprise feature. */
   isAutoSliceColumn?: boolean | undefined;
@@ -13108,6 +13134,7 @@ export interface Organization {
 export interface CreateOrganizationResponse {
   organization: Organization;
 }
+/** Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source and every fact table must be in each of these Projects, or in all Projects */
 export type CreatePopulationRequestProjectsList = Array<string>;
 /** Identifier types the Population can be joined on. Every step's fact table must support all of them */
 export type CreatePopulationRequestUserIdTypesList = Array<string>;
@@ -13161,6 +13188,7 @@ export interface CreatePopulationRequest {
   description?: string | undefined;
   /** The userId or email address of the owner. If an email address is provided, it will be used to look up the userId of the matching organization member. If an ID is provided, it will be validated as existing in the organization. When omitted, it defaults to the requesting member: a personal access token's owner, or the member an organization API key assumes. An organization API key acting as itself must send it, or the request fails with a 400. */
   owner?: string | undefined;
+  /** Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source and every fact table must be in each of these Projects, or in all Projects */
   projects?: CreatePopulationRequestProjectsList | undefined;
   /** Id of the Data Source */
   datasource: string;
@@ -18894,6 +18922,8 @@ export interface AnalyticsExplorationResultRowsItemValuesItem {
   metricId: string;
   numerator: number | null;
   denominator: number | null;
+  /** **Beta** -- this field is new and may change in backwards-incompatible ways. The value to divide by the row's `populationCount`, when that isn't `numerator`. Present for an experiment exposure population grouped by date, where `populationCount` grows with each date: the value's running total since each member's first exposure, up to this row's date. */
+  populationNumerator?: number | null | undefined;
 }
 export type AnalyticsExplorationResultRowsItemValuesList =
   Array<AnalyticsExplorationResultRowsItemValuesItem>;
@@ -18934,10 +18964,20 @@ export interface AnalyticsExplorationResultRowsItem {
 export type AnalyticsExplorationResultRowsList = Array<AnalyticsExplorationResultRowsItem>;
 export type AnalyticsExplorationResultRawRowsItemMap = { [key: string]: unknown | undefined };
 export type AnalyticsExplorationResultRawRowsList = Array<AnalyticsExplorationResultRawRowsItemMap>;
+/** **Beta** -- this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted. */
+export interface AnalyticsExplorationResultPopulationPhase {
+  index: number;
+  name: string;
+  startDate: string;
+  /** Null while the phase is still running */
+  endDate: string | null;
+}
 export interface AnalyticsExplorationResult {
   rows: AnalyticsExplorationResultRowsList;
   rawRows?: AnalyticsExplorationResultRawRowsList | undefined;
   truncated?: boolean | undefined;
+  /** **Beta** -- this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted. */
+  populationPhase?: AnalyticsExplorationResultPopulationPhase | undefined;
 }
 export type AnalyticsExplorationConfigCase0DimensionsItemCase0DateGranularity =
   | "auto"
@@ -19093,7 +19133,7 @@ export interface AnalyticsExplorationConfigCase0DatasetValuesItemRowFiltersItem 
 }
 export type AnalyticsExplorationConfigCase0DatasetValuesItemRowFiltersList =
   Array<AnalyticsExplorationConfigCase0DatasetValuesItemRowFiltersItem>;
-/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
 export type AnalyticsExplorationConfigCase0DatasetValuesItemShowAs =
   | "total"
   | "per_unit"
@@ -19106,7 +19146,7 @@ export interface AnalyticsExplorationConfigCase0DatasetValuesItem {
   metricId: string;
   unit: string | null;
   denominatorUnit: string | null;
-  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
   showAs?: AnalyticsExplorationConfigCase0DatasetValuesItemShowAs | undefined;
 }
 export type AnalyticsExplorationConfigCase0DatasetValuesList =
@@ -19114,7 +19154,7 @@ export type AnalyticsExplorationConfigCase0DatasetValuesList =
 export interface AnalyticsExplorationConfigCase0Dataset {
   type: string;
   values: AnalyticsExplorationConfigCase0DatasetValuesList;
-  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
+  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
   population?: ExplorationPopulation | undefined;
 }
 export interface AnalyticsExplorationConfigCase0 {
@@ -22277,10 +22317,15 @@ export type PostDataSourceExplorationResponseExplorationResultRawRowsItemMap = {
 };
 export type PostDataSourceExplorationResponseExplorationResultRawRowsList =
   Array<PostDataSourceExplorationResponseExplorationResultRawRowsItemMap>;
+/** **Beta** -- this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted. */
+export type PostDataSourceExplorationResponseExplorationResultPopulationPhase =
+  AnalyticsExplorationResultPopulationPhase;
 export interface PostDataSourceExplorationResponseExplorationResult {
   rows: PostDataSourceExplorationResponseExplorationResultRowsList;
   rawRows?: PostDataSourceExplorationResponseExplorationResultRawRowsList | undefined;
   truncated?: boolean | undefined;
+  /** **Beta** -- this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted. */
+  populationPhase?: AnalyticsExplorationResultPopulationPhase | undefined;
 }
 export type PostDataSourceExplorationResponseExplorationConfigDimensionsItemCase0DateGranularity =
   | "auto"
@@ -23185,10 +23230,15 @@ export type PostFactTableExplorationResponseExplorationResultRawRowsItemMap = {
 };
 export type PostFactTableExplorationResponseExplorationResultRawRowsList =
   Array<PostFactTableExplorationResponseExplorationResultRawRowsItemMap>;
+/** **Beta** -- this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted. */
+export type PostFactTableExplorationResponseExplorationResultPopulationPhase =
+  AnalyticsExplorationResultPopulationPhase;
 export interface PostFactTableExplorationResponseExplorationResult {
   rows: PostFactTableExplorationResponseExplorationResultRowsList;
   rawRows?: PostFactTableExplorationResponseExplorationResultRawRowsList | undefined;
   truncated?: boolean | undefined;
+  /** **Beta** -- this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted. */
+  populationPhase?: AnalyticsExplorationResultPopulationPhase | undefined;
 }
 export type PostFactTableExplorationResponseExplorationConfigDimensionsItemCase0DateGranularity =
   | "auto"
@@ -24686,10 +24736,15 @@ export type PostFunnelExplorationResponseExplorationResultRawRowsItemMap = {
 };
 export type PostFunnelExplorationResponseExplorationResultRawRowsList =
   Array<PostFunnelExplorationResponseExplorationResultRawRowsItemMap>;
+/** **Beta** -- this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted. */
+export type PostFunnelExplorationResponseExplorationResultPopulationPhase =
+  AnalyticsExplorationResultPopulationPhase;
 export interface PostFunnelExplorationResponseExplorationResult {
   rows: PostFunnelExplorationResponseExplorationResultRowsList;
   rawRows?: PostFunnelExplorationResponseExplorationResultRawRowsList | undefined;
   truncated?: boolean | undefined;
+  /** **Beta** -- this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted. */
+  populationPhase?: AnalyticsExplorationResultPopulationPhase | undefined;
 }
 export type PostFunnelExplorationResponseExplorationConfigDimensionsItemCase0DateGranularity =
   | "auto"
@@ -25168,10 +25223,15 @@ export type PostJourneyExplorationResponseExplorationResultRawRowsItemMap = {
 };
 export type PostJourneyExplorationResponseExplorationResultRawRowsList =
   Array<PostJourneyExplorationResponseExplorationResultRawRowsItemMap>;
+/** **Beta** -- this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted. */
+export type PostJourneyExplorationResponseExplorationResultPopulationPhase =
+  AnalyticsExplorationResultPopulationPhase;
 export interface PostJourneyExplorationResponseExplorationResult {
   rows: PostJourneyExplorationResponseExplorationResultRowsList;
   rawRows?: PostJourneyExplorationResponseExplorationResultRawRowsList | undefined;
   truncated?: boolean | undefined;
+  /** **Beta** -- this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted. */
+  populationPhase?: AnalyticsExplorationResultPopulationPhase | undefined;
 }
 export type PostJourneyExplorationResponseExplorationConfigDimensionsItemCase0DateGranularity =
   | "auto"
@@ -25700,7 +25760,7 @@ export interface PostMetricExplorationRequestDatasetValuesItemRowFiltersItem {
 }
 export type PostMetricExplorationRequestDatasetValuesItemRowFiltersList =
   Array<PostMetricExplorationRequestDatasetValuesItemRowFiltersItem>;
-/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
 export type PostMetricExplorationRequestDatasetValuesItemShowAs =
   | "total"
   | "per_unit"
@@ -25713,7 +25773,7 @@ export interface PostMetricExplorationRequestDatasetValuesItem {
   metricId: string;
   unit: string | null;
   denominatorUnit: string | null;
-  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
   showAs?: PostMetricExplorationRequestDatasetValuesItemShowAs | (string & {}) | undefined;
 }
 export type PostMetricExplorationRequestDatasetValuesList =
@@ -25721,7 +25781,7 @@ export type PostMetricExplorationRequestDatasetValuesList =
 export interface PostMetricExplorationRequestDataset {
   type: string;
   values: PostMetricExplorationRequestDatasetValuesList;
-  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
+  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
   population?: ExplorationPopulation | undefined;
 }
 export interface PostMetricExplorationRequest {
@@ -25789,10 +25849,15 @@ export type PostMetricExplorationResponseExplorationResultRawRowsItemMap = {
 };
 export type PostMetricExplorationResponseExplorationResultRawRowsList =
   Array<PostMetricExplorationResponseExplorationResultRawRowsItemMap>;
+/** **Beta** -- this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted. */
+export type PostMetricExplorationResponseExplorationResultPopulationPhase =
+  AnalyticsExplorationResultPopulationPhase;
 export interface PostMetricExplorationResponseExplorationResult {
   rows: PostMetricExplorationResponseExplorationResultRowsList;
   rawRows?: PostMetricExplorationResponseExplorationResultRawRowsList | undefined;
   truncated?: boolean | undefined;
+  /** **Beta** -- this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted. */
+  populationPhase?: AnalyticsExplorationResultPopulationPhase | undefined;
 }
 export type PostMetricExplorationResponseExplorationConfigDimensionsItemCase0DateGranularity =
   | "auto"
@@ -25958,7 +26023,7 @@ export interface PostMetricExplorationResponseExplorationConfigDatasetValuesItem
 }
 export type PostMetricExplorationResponseExplorationConfigDatasetValuesItemRowFiltersList =
   Array<PostMetricExplorationResponseExplorationConfigDatasetValuesItemRowFiltersItem>;
-/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
 export type PostMetricExplorationResponseExplorationConfigDatasetValuesItemShowAs =
   | "total"
   | "per_unit"
@@ -25971,7 +26036,7 @@ export interface PostMetricExplorationResponseExplorationConfigDatasetValuesItem
   metricId: string;
   unit: string | null;
   denominatorUnit: string | null;
-  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
   showAs?: PostMetricExplorationResponseExplorationConfigDatasetValuesItemShowAs | undefined;
 }
 export type PostMetricExplorationResponseExplorationConfigDatasetValuesList =
@@ -25979,7 +26044,7 @@ export type PostMetricExplorationResponseExplorationConfigDatasetValuesList =
 export interface PostMetricExplorationResponseExplorationConfigDataset {
   type: string;
   values: PostMetricExplorationResponseExplorationConfigDatasetValuesList;
-  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
+  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
   population?: ExplorationPopulation | undefined;
 }
 export interface PostMetricExplorationResponseExplorationConfig {
@@ -26259,10 +26324,15 @@ export type PostSqlExplorationResponseExplorationResultRawRowsItemMap = {
 };
 export type PostSqlExplorationResponseExplorationResultRawRowsList =
   Array<PostSqlExplorationResponseExplorationResultRawRowsItemMap>;
+/** **Beta** -- this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted. */
+export type PostSqlExplorationResponseExplorationResultPopulationPhase =
+  AnalyticsExplorationResultPopulationPhase;
 export interface PostSqlExplorationResponseExplorationResult {
   rows: PostSqlExplorationResponseExplorationResultRowsList;
   rawRows?: PostSqlExplorationResponseExplorationResultRawRowsList | undefined;
   truncated?: boolean | undefined;
+  /** **Beta** -- this field is new and may change in backwards-incompatible ways. The experiment phase the population's members were exposed in. Only present for an experiment exposure population. Events after the phase's end date aren't counted. */
+  populationPhase?: AnalyticsExplorationResultPopulationPhase | undefined;
 }
 export type PostSqlExplorationResponseExplorationConfigDimensionsItemCase0DateGranularity =
   | "auto"
@@ -26492,14 +26562,14 @@ export interface PostSqlExplorationResponse {
   /** Present when `exploration` is null, explaining why no result was returned. */
   message?: string | undefined;
 }
-/** The assignment queries whose exposure dimensions to refresh */
+/** The assignment queries whose Exposure Dimensions to refresh */
 export type PostTopValuesRefreshRequestAssignmentQueryIdsList = Array<string>;
 export interface PostTopValuesRefreshRequest {
   /** The id of the Data Source */
   id: string;
-  /** The assignment queries whose exposure dimensions to refresh */
+  /** The assignment queries whose Exposure Dimensions to refresh */
   assignmentQueryIds: PostTopValuesRefreshRequestAssignmentQueryIdsList;
-  /** Save each refresh's values to the `topValues` exposure dimensions of its assignment query when it succeeds. Exposure dimensions with `custom` values are left alone. Defaults to false, which saves nothing */
+  /** Save each refresh's values to the `topValues` Exposure Dimensions of its assignment query when it succeeds. Exposure Dimensions with `custom` values are left alone. Defaults to false, which saves nothing */
   applyWhenFinished?: boolean | undefined;
 }
 /** One refresh per assignment query, in the order requested */
@@ -30332,7 +30402,7 @@ export interface UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesI
 }
 export type UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesItemRowFiltersList =
   Array<UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesItemRowFiltersItem>;
-/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
 export type UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesItemShowAs =
   | "total"
   | "per_unit"
@@ -30345,7 +30415,7 @@ export interface UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesI
   metricId: string;
   unit: string | null;
   denominatorUnit: string | null;
-  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
   showAs?:
     | UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesItemShowAs
     | (string & {})
@@ -30356,7 +30426,7 @@ export type UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesList =
 export interface UpdateDashboardRequestBlocksItemCase1Case12ConfigDataset {
   type: string;
   values: UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesList;
-  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
+  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
   population?: ExplorationPopulation | undefined;
 }
 export interface UpdateDashboardRequestBlocksItemCase1Case12Config {
@@ -32306,7 +32376,7 @@ export interface UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesI
 }
 export type UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesItemRowFiltersList =
   Array<UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesItemRowFiltersItem>;
-/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+/** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
 export type UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesItemShowAs =
   | "total"
   | "per_unit"
@@ -32319,7 +32389,7 @@ export interface UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesI
   metricId: string;
   unit: string | null;
   denominatorUnit: string | null;
-  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
+  /** How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics without a population only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). On a mean metric, `per_unit` and `per_population_member` are read as each other when a population is or isn't set. Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`). */
   showAs?:
     | UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesItemShowAs
     | (string & {})
@@ -32330,7 +32400,7 @@ export type UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesList =
 export interface UpdateDashboardRequestBlocksItemCase2Case12ConfigDataset {
   type: string;
   values: UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesList;
-  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
+  /** **Beta** -- this field is new and may change in backwards-incompatible ways. A saved Population, or an ad-hoc population definition, applied to every metric in the request. Only proportion and mean metrics are supported, a saved Population's metrics must be on its Fact Table, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible. */
   population?: ExplorationPopulation | undefined;
 }
 export interface UpdateDashboardRequestBlocksItemCase2Case12Config {
@@ -33915,12 +33985,12 @@ export interface UpdateExperimentRequestStatusUpdateSchedule {
   /** End-of-experiment automation applied at the scheduled end. Required whenever a `stopAt` or `stopAfter` is set (any mode, including `notify`). */
   scheduledStopPlan?: ScheduledStopPlan | undefined;
 }
-/** SQL dimension IDs pre-computed on every update, with timeseries data. Requires the datasource to have pipeline mode enabled. Used instead of the Data Source's pre-computed SQL dimensions while `overridePrecomputedUnitDimensions` is true. If a request leaves `overridePrecomputedUnitDimensions` out, a non-empty list sets it to true. */
+/** SQL Dimension IDs pre-computed on every update, with timeseries data. Requires the datasource to have pipeline mode enabled. Used instead of the Data Source's pre-computed SQL Dimensions while `overridePrecomputedUnitDimensions` is true. If a request leaves `overridePrecomputedUnitDimensions` out, a non-empty list sets it to true. */
 export type UpdateExperimentRequestPrecomputedUnitDimensionIdsList = Array<string>;
 export interface UpdateExperimentRequest {
   /** The id of the requested resource */
   id: string;
-  /** Changing it needs an `assignmentQueryId` from the new one, and drops the metrics, segment and unit dimensions that aren't from it. */
+  /** Changing it needs an `assignmentQueryId` from the new one, and drops the metrics, segment and SQL Dimensions that aren't from it. */
   datasourceId?: string | undefined;
   /** The assignment query, grouping its ID with the identifier type analyzed on. Mutually exclusive with the deprecated `assignmentQueryId`. */
   assignmentQuery?: BulkImportExperimentTemplatesRequestTemplatesItemDataExposureQuery | undefined;
@@ -34016,9 +34086,9 @@ export interface UpdateExperimentRequest {
   /** Custom slices that apply to ALL applicable metrics in the experiment */
   customMetricSlices?: UpdateExperimentRequestCustomMetricSlicesList | undefined;
   statusUpdateSchedule?: UpdateExperimentRequestStatusUpdateSchedule | null | undefined;
-  /** SQL dimension IDs pre-computed on every update, with timeseries data. Requires the datasource to have pipeline mode enabled. Used instead of the Data Source's pre-computed SQL dimensions while `overridePrecomputedUnitDimensions` is true. If a request leaves `overridePrecomputedUnitDimensions` out, a non-empty list sets it to true. */
+  /** SQL Dimension IDs pre-computed on every update, with timeseries data. Requires the datasource to have pipeline mode enabled. Used instead of the Data Source's pre-computed SQL Dimensions while `overridePrecomputedUnitDimensions` is true. If a request leaves `overridePrecomputedUnitDimensions` out, a non-empty list sets it to true. */
   precomputedUnitDimensionIds?: UpdateExperimentRequestPrecomputedUnitDimensionIdsList | undefined;
-  /** Whether `precomputedUnitDimensionIds` replaces the SQL dimensions the Data Source pre-computes for every experiment. When false, the Data Source's are used. */
+  /** Whether `precomputedUnitDimensionIds` replaces the SQL Dimensions the Data Source pre-computes for every experiment. When false, the Data Source's are used. */
   overridePrecomputedUnitDimensions?: boolean | undefined;
   /** Set to true to acknowledge the warnings listed in a blocked response and continue. This covers experiment guards, locked dependents, references affected by an archive, and ramp template metrics a rule's identifier can't analyze. When the organization treats schema failures as warnings, it also covers schema and invariant warnings. It never bypasses a rejected Custom Hook. On revision publish endpoints, it can also force-publish an out-of-date draft when the caller has Bypass draft approvals access. Only set this when a person has explicitly asked you to. If a check blocks you, stop and ask a person instead of working around it. */
   ignoreWarnings?: boolean | undefined;
@@ -35310,6 +35380,7 @@ export interface UpdateMetricGroupRequest {
 export interface UpdateMetricGroupResponse {
   metricGroup: MetricGroup;
 }
+/** Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source and every fact table must be in each of these Projects, or in all Projects */
 export type UpdatePopulationRequestProjectsList = Array<string>;
 /** Identifier types the Population can be joined on. Every step's fact table must support all of them */
 export type UpdatePopulationRequestUserIdTypesList = Array<string>;
@@ -35359,6 +35430,7 @@ export interface UpdatePopulationRequest {
   id: string;
   name?: string | undefined;
   description?: string | undefined;
+  /** Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source and every fact table must be in each of these Projects, or in all Projects */
   projects?: UpdatePopulationRequestProjectsList | undefined;
   /** Identifier types the Population can be joined on. Every step's fact table must support all of them */
   userIdTypes?: UpdatePopulationRequestUserIdTypesList | undefined;
@@ -37004,7 +37076,7 @@ export const createDataSource: API.OperationMethod<
 }));
 
 export type CreateDataSourceDimensionSettingsError = BadRequest | GrowthBookOpError;
-/** Change a Data Source's dimension settings Sets pre-compute for exposure and SQL dimensions, and the values of exposure dimensions per assignment query, in one call. Everything merges: anything not listed keeps its current value. Values are applied before pre-compute. An exposure dimension's first values on an assignment query turn its pre-compute on, unless it was turned off, so an explicit `precompute: false` in the same request wins. The first request that sets `precompute` on an exposure dimension saves the Data Source's settings, even when the flag matches the current one. After that, pre-compute flags are no longer derived from saved values. For now, post-stratification follows pre-compute and values: an exposure dimension is post-stratified on an assignment query when it's pre-computed and has values there. Results of running experiments change at their next update. Every problem is checked before anything is saved. If any change can't be made, nothing is saved and one 400 lists each problem by field. */
+/** Change a Data Source's dimension settings Sets pre-compute for Exposure and SQL Dimensions, and the values of Exposure Dimensions per assignment query, in one call. Everything merges: anything not listed keeps its current value. Values are applied before pre-compute. An Exposure Dimension's first values on an assignment query turn its pre-compute on, unless it was turned off, so an explicit `precompute: false` in the same request wins. The first request that sets `precompute` on an Exposure Dimension saves the Data Source's settings, even when the flag matches the current one. After that, pre-compute flags are no longer derived from saved values. For now, post-stratification follows pre-compute and values: an Exposure Dimension is post-stratified on an assignment query when it's pre-computed and has values there. Results of running experiments change at their next update. Every problem is checked before anything is saved. If any change can't be made, nothing is saved and one 400 lists each problem by field. */
 export const createDataSourceDimensionSettings: API.OperationMethod<
   CreateDataSourceDimensionSettingsRequest,
   CreateDataSourceDimensionSettingsResponse,
@@ -39738,7 +39810,7 @@ export const getDataSource: API.OperationMethod<
 }));
 
 export type GetDataSourceDimensionSettingsError = GrowthBookOpError;
-/** Get a Data Source's dimension settings Lists every exposure dimension and SQL dimension on the Data Source and whether each is pre-computed. For exposure dimensions it also lists the values and post-stratification on each assignment query. Until the settings are first saved, they are derived from saved values: an exposure dimension with values is pre-computed and post-stratified, unless the Data Source has too many dimension values to pre-compute them all. */
+/** Get a Data Source's dimension settings Lists every Exposure Dimension and SQL Dimension on the Data Source and whether each is pre-computed. For Exposure Dimensions it also lists the values and post-stratification on each assignment query. Until the settings are first saved, they are derived from saved values: an Exposure Dimension with values is pre-computed and post-stratified, unless the Data Source has too many dimension values to pre-compute them all. */
 export const getDataSourceDimensionSettings: API.OperationMethod<
   GetDataSourceDimensionSettingsRequest,
   GetDataSourceDimensionSettingsResponse,
@@ -40916,7 +40988,7 @@ export const getTeam: API.OperationMethod<
 }));
 
 export type GetTopValuesRunError = GrowthBookOpError;
-/** Get a Top Values refresh Returns a refresh's status and, once it has succeeded, the most common values it found for each exposure dimension. Poll until `status` is no longer `running`. */
+/** Get a Top Values refresh Returns a refresh's status and, once it has succeeded, the most common values it found for each Exposure Dimension. Poll until `status` is no longer `running`. */
 export const getTopValuesRun: API.OperationMethod<
   GetTopValuesRunRequest,
   GetTopValuesRunResponse,
@@ -42995,8 +43067,8 @@ export const postMetricExploration: API.OperationMethod<
   PostMetricExplorationError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12517, __c391, 5) as any as S.Schema<PostMetricExplorationRequest>,
-  output: __S(12524, __c391, 12) as any as S.Schema<PostMetricExplorationResponse>,
+  input: __S(12516, __c391, 4) as any as S.Schema<PostMetricExplorationRequest>,
+  output: __S(12523, __c391, 11) as any as S.Schema<PostMetricExplorationResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -43024,7 +43096,7 @@ export const postSqlExploration: API.OperationMethod<
 }));
 
 export type PostTopValuesRefreshError = BadRequest | GrowthBookOpError;
-/** Start Top Values refreshes Starts one warehouse query per assignment query. Each finds the most common values of every exposure dimension on that assignment query over the last 14 days. Poll each returned refresh until it finishes. If a refresh of an assignment query is already running, that refresh is returned instead of starting another. Every assignment query is checked first. If any can't be refreshed, none are started, and one 400 lists each problem by field. A refresh that passes the checks but fails to start is returned with status `failed` and its `error`; the others still run. */
+/** Start Top Values refreshes Starts one warehouse query per assignment query. Each finds the most common values of every Exposure Dimension on that assignment query over the last 14 days. Poll each returned refresh until it finishes. If a refresh of an assignment query is already running, that refresh is returned instead of starting another. Every assignment query is checked first. If any can't be refreshed, none are started, and one 400 lists each problem by field. A refresh that passes the checks but fails to start is returned with status `failed` and its `error`; the others still run. */
 export const postTopValuesRefresh: API.OperationMethod<
   PostTopValuesRefreshRequest,
   PostTopValuesRefreshResponse,
@@ -48237,6 +48309,7 @@ function __c152(j: number): any {
           description: S.optional(S.String),
           alwaysInlineFilter: S.optional(S.Boolean),
           conditionalInlineFilters: S.optional(__S(736, __c23, 0)),
+          disableTopValues: S.optional(S.Boolean),
           deleted: S.optional(S.Boolean),
           isAutoSliceColumn: S.optional(S.Boolean),
           autoSlices: S.optional(__S(32, __c1, 0)),
@@ -50201,6 +50274,7 @@ function __c239(j: number): any {
           rows: __S(7650, __c239, 2),
           rawRows: S.optional(__S(7685, __c240, 5)),
           truncated: S.optional(S.Boolean),
+          populationPhase: S.optional(__S(7686, __c240, 6)),
         }),
       ).annotate({ identifier: "AnalyticsExplorationResult" });
     case 4:
@@ -50238,6 +50312,7 @@ function __c240(j: number): any {
           metricId: S.String,
           numerator: S.NullOr(S.Number),
           denominator: S.NullOr(S.Number),
+          populationNumerator: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "AnalyticsExplorationResultRowsItemValuesItem" });
     case 2:
@@ -50254,6 +50329,15 @@ function __c240(j: number): any {
       return S.Array(__S(7683, __c240, 3));
     case 5:
       return S.Array(__S(160, __c5, 0));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          index: S.Number,
+          name: S.String,
+          startDate: S.String,
+          endDate: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "AnalyticsExplorationResultPopulationPhase" });
   }
 }
 function __c241(j: number): any {
@@ -52980,6 +53064,7 @@ function __c358(j: number): any {
           rows: __S(11460, __c358, 4),
           rawRows: S.optional(__S(7685, __c240, 5)),
           truncated: S.optional(S.Boolean),
+          populationPhase: S.optional(__S(7686, __c240, 6)),
         }),
       ).annotate({ identifier: "PostDataSourceExplorationResponseExplorationResult" });
     case 6:
@@ -53171,6 +53256,7 @@ function __c363(j: number): any {
           rows: __S(11620, __c363, 4),
           rawRows: S.optional(__S(7685, __c240, 5)),
           truncated: S.optional(S.Boolean),
+          populationPhase: S.optional(__S(7686, __c240, 6)),
         }),
       ).annotate({ identifier: "PostFactTableExplorationResponseExplorationResult" });
     case 6:
@@ -53750,6 +53836,7 @@ function __c387(j: number): any {
           rows: __S(12390, __c387, 6),
           rawRows: S.optional(__S(7685, __c240, 5)),
           truncated: S.optional(S.Boolean),
+          populationPhase: S.optional(__S(7686, __c240, 6)),
         }),
       ).annotate({ identifier: "PostFunnelExplorationResponseExplorationResult" });
     case 8:
@@ -53865,6 +53952,7 @@ function __c388(j: number): any {
           rows: __S(12424, __c388, 8),
           rawRows: S.optional(__S(7685, __c240, 5)),
           truncated: S.optional(S.Boolean),
+          populationPhase: S.optional(__S(7686, __c240, 6)),
         }),
       ).annotate({ identifier: "PostJourneyExplorationResponseExplorationResult" });
     case 10:
@@ -54009,37 +54097,30 @@ function __c391(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          populationId: S.String,
-          unit: S.String,
-        }),
-      ).annotate({ identifier: "ExplorationPopulation" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           type: S.String,
           values: __S(12513, __c391, 1),
-          population: S.optional(__S(12514, __c391, 2)),
+          population: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "DashboardBlockInputCase12ConfigDataset" });
-    case 4:
+    case 3:
       return S.Array(S.Unknown);
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           cache: S.optional(S.String.pipe(T.Query())),
           datasource: S.String,
-          dimensions: __S(12516, __c391, 4),
+          dimensions: __S(12515, __c391, 3),
           chartType: S.String,
           dateRange: __S(14144, __c442, 0),
           showAs: S.optional(S.String),
           chartSettings: S.optional(__S(11488, __c359, 0)),
           type: S.String,
-          dataset: __S(12515, __c391, 3),
+          dataset: __S(12514, __c391, 2),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/product-analytics/metric-exploration", code: 200 }),
         ),
       ).annotate({ identifier: "PostMetricExplorationRequest" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           dimensions: __S(7680, __c240, 0),
@@ -54049,32 +54130,33 @@ function __c391(j: number): any {
           journey: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "PostMetricExplorationResponseExplorationResultRowsItem" });
+    case 6:
+      return S.Array(__S(12517, __c391, 5));
     case 7:
-      return S.Array(__S(12518, __c391, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
-          rows: __S(12519, __c391, 7),
+          rows: __S(12518, __c391, 6),
           rawRows: S.optional(__S(7685, __c240, 5)),
           truncated: S.optional(S.Boolean),
+          populationPhase: S.optional(__S(7686, __c240, 6)),
         }),
       ).annotate({ identifier: "PostMetricExplorationResponseExplorationResult" });
-    case 9:
+    case 8:
       return S.Array(S.Unknown);
-    case 10:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           datasource: S.String,
-          dimensions: __S(12521, __c391, 9),
+          dimensions: __S(12520, __c391, 8),
           chartType: S.String,
           dateRange: __S(14144, __c442, 0),
           showAs: S.optional(S.String),
           chartSettings: S.optional(__S(11488, __c359, 0)),
           type: S.String,
-          dataset: __S(12515, __c391, 3),
+          dataset: __S(12514, __c391, 2),
         }),
       ).annotate({ identifier: "PostMetricExplorationResponseExplorationConfig" });
-    case 11:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -54085,14 +54167,14 @@ function __c391(j: number): any {
           dateStart: S.String,
           dateEnd: S.String,
           error: S.optional(S.NullOr(S.String)),
-          result: __S(12520, __c391, 8),
-          config: __S(12522, __c391, 10),
+          result: __S(12519, __c391, 7),
+          config: __S(12521, __c391, 9),
         }),
       ).annotate({ identifier: "PostMetricExplorationResponseExploration" });
-    case 12:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          exploration: S.NullOr(__S(12523, __c391, 11)),
+          exploration: S.NullOr(__S(12522, __c391, 10)),
           query: S.NullOr(__S(21024, __c657, 0)),
           explorationUrl: S.optional(S.String),
           message: S.optional(S.String),
@@ -54149,6 +54231,7 @@ function __c392(j: number): any {
           rows: __S(12548, __c392, 4),
           rawRows: S.optional(__S(7685, __c240, 5)),
           truncated: S.optional(S.Boolean),
+          populationPhase: S.optional(__S(7686, __c240, 6)),
         }),
       ).annotate({ identifier: "PostSqlExplorationResponseExplorationResult" });
     case 6:
@@ -59402,6 +59485,7 @@ function __c611(j: number): any {
           description: S.optional(S.String),
           alwaysInlineFilter: S.optional(S.Boolean),
           conditionalInlineFilters: S.optional(__S(736, __c23, 0)),
+          disableTopValues: S.optional(S.Boolean),
           deleted: S.optional(S.Boolean),
           isAutoSliceColumn: S.optional(S.Boolean),
           autoSlices: S.optional(__S(32, __c1, 0)),
