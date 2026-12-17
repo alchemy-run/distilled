@@ -182,27 +182,34 @@ export const authHeaders = Effect.gen(function* () {
  * `.../consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion`;
  * encoding that `%` again (`%252F`) addresses another resource.
  */
-const encodeReservedLabel = (member: string, value: unknown): string | InvalidInput => {
+const encodeReservedLabel = Effect.fnUntraced(function* (member: string, value: unknown) {
   const refused = invalidLabel(member, value, true);
-  if (refused) return refused;
+  if (refused) return yield* refused;
   const segments = String(value).replace(/^\/+/, "").split("/");
   // A URL parser reads `%2e` as `.`, so an escaped dot segment moves up a level too.
   if (segments.some((s) => /^(\.|%2e){1,2}$/i.test(s))) {
-    return new InvalidInput({
+    return yield* new InvalidInput({
       member,
       message: `Input member ${member} cannot be ${JSON.stringify(String(value))}: as a path label it would address another resource`,
     });
   }
-  return segments
-    .map((segment) =>
-      segment
-        .split(/(%[0-9A-Fa-f]{2})/)
-        // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws only on a lone surrogate, which `invalidLabel` refused above
-        .map((part, i) => (i % 2 === 1 ? part : encodeURIComponent(part)))
-        .join(""),
-    )
-    .join("/");
-};
+  return yield* Effect.try({
+    try: () =>
+      segments
+        .map((segment) =>
+          segment
+            .split(/(%[0-9A-Fa-f]{2})/)
+            .map((part, i) => (i % 2 === 1 ? part : encodeURIComponent(part)))
+            .join(""),
+        )
+        .join("/"),
+    catch: (cause) =>
+      new InvalidInput({
+        member,
+        message: `Input member ${member} cannot be ${JSON.stringify(String(value))}: ${String(cause)}`,
+      }),
+  });
+});
 
 /** The file of a resumable session opened without it (`./resumable-upload.ts`). */
 export interface SessionFile {
@@ -250,7 +257,7 @@ export const build = (
         // (`encodeReservedLabel`). Plain `{name}` is fully encoded.
         const greedy = uri.includes(`{+${token}}`);
         const label = greedy
-          ? encodeReservedLabel(String(prop.name), value)
+          ? yield* encodeReservedLabel(String(prop.name), value)
           : encodeLabel(String(prop.name), value);
         if (typeof label !== "string") return yield* Effect.fail(label);
         uri = uri.replace(greedy ? `{+${token}}` : `{${token}}`, () => label);
