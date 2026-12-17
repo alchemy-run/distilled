@@ -7498,7 +7498,18 @@ export interface TypesBulkIndexByScrollFailure {
   index: string;
   status: number;
 }
-export type TypesBulkByPaginatedSearchFailure = TypesBulkIndexByScrollFailure | TypesShardFailure;
+/** A search failure of a delete by query, reindex or update by query request. The `index`, `node` and `shard` properties are absent when the failure has no shard information. */
+export interface TypesPaginatedSearchFailure {
+  index?: string | undefined;
+  node?: string | undefined;
+  reason: TypesErrorCause;
+  shard?: number | undefined;
+  /** The HTTP status code of the failure. */
+  status: number;
+}
+export type TypesBulkByPaginatedSearchFailure =
+  | TypesBulkIndexByScrollFailure
+  | TypesPaginatedSearchFailure;
 /** Any failures encountered during the reindex. If non-empty, the reindex ended because of these failures. */
 export type TypesReindexTaskResultFailuresList = Array<TypesBulkByPaginatedSearchFailure>;
 /** The final result of a completed reindex operation, as stored in the task result. This is the serialized form of `BulkByScrollResponse`. */
@@ -13804,7 +13815,7 @@ export interface TypesMappingDenseVectorProperty {
   index?: boolean | undefined;
   /** An optional section that configures the kNN indexing algorithm. The HNSW algorithm has two internal parameters that influence how the data structure is built. These can be adjusted to improve the accuracy of results, at the expense of slower indexing speed. This parameter can only be specified when `index` is `true`. */
   index_options?: TypesMappingDenseVectorIndexOptions | undefined;
-  /** The vector similarity metric to use in kNN search. Documents are ranked by their vector field's similarity to the query vector. The `_score` of each document will be derived from the similarity, in a way that ensures scores are positive and that a larger score corresponds to a higher ranking. Defaults to `l2_norm` when `element_type` is `bit` otherwise defaults to `cosine`. `bit` vectors only support `l2_norm` as their similarity metric. This parameter can only be specified when `index` is `true`. */
+  /** The vector similarity metric to use in kNN search. Documents are ranked by their vector field's similarity to the query vector. The `_score` of each document will be derived from the similarity, in a way that ensures scores are positive and that a larger score corresponds to a higher ranking. Defaults to: - `l2_norm` when `element_type` is `bit`. - `dot_product` when `element_type` is `byte` and the index type is `bbq_disk`. - `cosine` otherwise. `bit` vectors only support `l2_norm` as their similarity metric. `byte` vectors with the `bbq_disk` index type do not support `cosine`. This parameter can only be specified when `index` is `true`. */
   similarity?: TypesMappingDenseVectorSimilarity | (string & {}) | undefined;
 }
 /** Metadata about the field. */
@@ -17389,8 +17400,11 @@ export interface EnrichGetPolicyRequest {
   master_timeout?: TypesDuration | undefined;
 }
 export interface EnrichTypesPolicy {
+  /** The fields in the source indices that the enrich policy adds to incoming documents. */
   enrich_fields: TypesFields;
+  /** A list of one or more source indices that store enrich data as documents. */
   indices: TypesIndices;
+  /** The field in the source indices that is used to match incoming documents. */
   match_field: string;
   query?: TypesQueryDslQueryContainer | undefined;
   name?: string | undefined;
@@ -17676,6 +17690,8 @@ export interface EsqlTypesEsqlQuerySettings {
   wildcards_match_datasets?: boolean | undefined;
   /** When enabled, a `TS ... | STATS` or `PROMQL` query is not executed. Instead, exemplars considered relevant to the query are returned. It can be a boolean that toggles exemplars with default settings, or a map that enables them with custom settings. */
   exemplars?: EsqlTypesEsqlExemplars | undefined;
+  /** The value of a query parameter that stands for "Any", so that a condition that uses it matches everything. It must not be empty. Refer to the linked documentation for details on where it is applicable. */
+  param_any_value?: string | undefined;
 }
 export interface EsqlAsyncQueryRequest {
   /** If `true`, partial results will be returned if there are shard failures, but the query can continue to execute on other clusters and shards. If `false`, the query will fail if there are any failures. To override the default behavior, you can set the `esql.query.allow_partial_results` cluster setting to `false`. */
@@ -60270,6 +60286,7 @@ function __c88(j: number): any {
           wildcards_match_views: S.optional(S.Boolean),
           wildcards_match_datasets: S.optional(S.Boolean),
           exemplars: S.optional(S.Unknown),
+          param_any_value: S.optional(S.String),
         }),
       ).annotate({ identifier: "EsqlTypesEsqlQuerySettings" });
   }
