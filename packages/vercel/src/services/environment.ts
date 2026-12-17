@@ -321,16 +321,12 @@ export type CreateSharedEnvVariableResponseCreatedList =
   Array<CreateSharedEnvVariableResponseCreatedItem>;
 export type CreateSharedEnvVariableResponseFailedItemErrorTargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type CreateSharedEnvVariableResponseFailedItemErrorTargetCase0List =
   Array<CreateSharedEnvVariableResponseFailedItemErrorTargetCase0Item>;
 export type CreateSharedEnvVariableResponseFailedItemErrorTargetCase1 =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type CreateSharedEnvVariableResponseFailedItemErrorTarget =
@@ -338,8 +334,6 @@ export type CreateSharedEnvVariableResponseFailedItemErrorTarget =
   | CreateSharedEnvVariableResponseFailedItemErrorTargetCase1;
 export type CreateSharedEnvVariableResponseFailedItemErrorValueCase1Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type CreateSharedEnvVariableResponseFailedItemErrorValueCase1List =
@@ -382,16 +376,12 @@ export interface DeleteSharedEnvVariableRequest {
 export type DeleteSharedEnvVariableResponseDeletedList = Array<string>;
 export type DeleteSharedEnvVariableResponseFailedItemErrorTargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type DeleteSharedEnvVariableResponseFailedItemErrorTargetCase0List =
   Array<DeleteSharedEnvVariableResponseFailedItemErrorTargetCase0Item>;
 export type DeleteSharedEnvVariableResponseFailedItemErrorTargetCase1 =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type DeleteSharedEnvVariableResponseFailedItemErrorTarget =
@@ -399,8 +389,6 @@ export type DeleteSharedEnvVariableResponseFailedItemErrorTarget =
   | DeleteSharedEnvVariableResponseFailedItemErrorTargetCase1;
 export type DeleteSharedEnvVariableResponseFailedItemErrorValueCase1Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type DeleteSharedEnvVariableResponseFailedItemErrorValueCase1List =
@@ -1018,16 +1006,12 @@ export interface UpdateSharedEnvVariableRequest {
 }
 export type UpdateSharedEnvVariableResponseFailedItemErrorTargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type UpdateSharedEnvVariableResponseFailedItemErrorTargetCase0List =
   Array<UpdateSharedEnvVariableResponseFailedItemErrorTargetCase0Item>;
 export type UpdateSharedEnvVariableResponseFailedItemErrorTargetCase1 =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type UpdateSharedEnvVariableResponseFailedItemErrorTarget =
@@ -1035,8 +1019,6 @@ export type UpdateSharedEnvVariableResponseFailedItemErrorTarget =
   | UpdateSharedEnvVariableResponseFailedItemErrorTargetCase1;
 export type UpdateSharedEnvVariableResponseFailedItemErrorValueCase1Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type UpdateSharedEnvVariableResponseFailedItemErrorValueCase1List =
