@@ -453,6 +453,38 @@ export interface ApiResponseTokenCreated {
   success: boolean;
   data: ApiResponseTokenCreatedData;
 }
+/** The app's params; omitted ones take their defaults. */
+export type CreateAppInstanceRequestParamsMap = { [key: string]: unknown | undefined };
+export interface CreateAppInstanceRequest {
+  /** App ID, such as `postgres` */
+  app: string;
+  /** Optional; unique among the account's live instances of the app. 1-63 letters, digits, hyphens or underscores. */
+  name?: string | undefined;
+  /** The app's params; omitted ones take their defaults. */
+  params?: CreateAppInstanceRequestParamsMap | undefined;
+}
+/** The app's params, without secrets, for an app that takes any. */
+export type AppInstanceParamsMap = { [key: string]: unknown | undefined };
+/** Values a client connects with, such as a database's host and username. Secrets among them, such as its password, are included only in the create response and in a get with `include_secrets=true`. */
+export type AppInstanceOutputsMap = {
+  [key: string]: string | Redacted.Redacted<string> | undefined;
+};
+export interface AppInstance {
+  id: string;
+  name?: string | undefined;
+  app: string;
+  /** The app's params, without secrets, for an app that takes any. */
+  params?: AppInstanceParamsMap | undefined;
+  /** Values a client connects with, such as a database's host and username. Secrets among them, such as its password, are included only in the create response and in a get with `include_secrets=true`. */
+  outputs: AppInstanceOutputsMap;
+  /** The live state of the instance's services: `running` when every service runs, else the state of one that does not, such as `pending`, `paused` or `stopped`. A running instance stops when idle and starts again on the next connection. */
+  status: string;
+  created_at: string;
+}
+export interface AppInstanceApiResponse {
+  success: boolean;
+  data: AppInstance;
+}
 export interface CreateBranchRequest {
   /** Disk ID (format `dsk-{16 hex chars}`) */
   id: string;
@@ -815,6 +847,11 @@ export interface ApiResponseShareUrl {
   success: boolean;
   data: ApiResponseShareUrlData;
 }
+export interface DeleteAppInstanceRequest {
+  /** App instance ID (format `app-{uuid}`) */
+  instance_id: string;
+}
+export interface DeleteAppInstanceResponse {}
 export interface DeleteDiskRequest {
   /** Disk ID (format `dsk-{16 hex chars}`) */
   id: string;
@@ -950,6 +987,11 @@ export interface ApiResponseAllowedIpsData {
 export interface ApiResponseAllowedIps {
   success: boolean;
   data: ApiResponseAllowedIpsData;
+}
+export interface GetAppInstanceRequest {
+  /** App instance ID (format `app-{uuid}`) */
+  instance_id: string;
+  include_secrets?: boolean | undefined;
 }
 export interface GetBillingSubscriptionRequest {}
 export type BillingOwnerType = "personal" | "organization";
@@ -1536,6 +1578,52 @@ export interface ApiResponseTokenList {
   success: boolean;
   data: ApiResponseTokenListData;
 }
+export interface ListAppInstancesRequest {}
+export type AppInstanceListApiResponseDataInstancesList = Array<AppInstance>;
+export interface AppInstanceListApiResponseData {
+  instances: AppInstanceListApiResponseDataInstancesList;
+}
+export interface AppInstanceListApiResponse {
+  success: boolean;
+  data: AppInstanceListApiResponseData;
+}
+export interface ListAppInstancesOfAppRequest {
+  /** App ID, such as `postgres` */
+  app: string;
+}
+export interface ListAppsRequest {}
+export type AppParamType = "string" | "bool" | "secret" | "enum";
+/** An enum param's values; any other value is rejected. */
+export type AppParamOptionsList = Array<string>;
+export interface AppParam {
+  name: string;
+  title: string;
+  description?: string | undefined;
+  type: AppParamType;
+  /** Value used when the param is omitted. */
+  default?: unknown | undefined;
+  /** A secret generated when the param is omitted. */
+  generated?: boolean | undefined;
+  /** A param clients can tuck away, such as under an Advanced section. */
+  advanced?: boolean | undefined;
+  /** An enum param's values; any other value is rejected. */
+  options?: AppParamOptionsList | undefined;
+}
+export type AppParamsList = Array<AppParam>;
+export interface App {
+  id: string;
+  title: string;
+  description: string;
+  params: AppParamsList;
+}
+export type AppListApiResponseDataAppsList = Array<App>;
+export interface AppListApiResponseData {
+  apps: AppListApiResponseDataAppsList;
+}
+export interface AppListApiResponse {
+  success: boolean;
+  data: AppListApiResponseData;
+}
 export interface ListBranchesRequest {
   /** Disk ID (format `dsk-{16 hex chars}`) */
   id: string;
@@ -1777,6 +1865,24 @@ export const createApiToken: API.OperationMethod<
   span: "CreateApiToken",
 }));
 
+export type CreateAppInstanceError = BadRequest | NotFound | Conflict | ArchilOpError;
+/** Create an app instance Creates an instance of the app: a disk of its own and the services the app runs on it. Returns once they exist, without waiting for the services to start. The response includes the outputs' secrets, such as a database password. */
+export const createAppInstance: API.OperationMethod<
+  CreateAppInstanceRequest,
+  AppInstanceApiResponse,
+  CreateAppInstanceError,
+  ArchilOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c4, 0) as any as S.Schema<CreateAppInstanceRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<AppInstanceApiResponse>,
+  errors: [BadRequest, NotFound, Conflict],
+  serviceErrors: ArchilServiceErrors,
+  protocol: ArchilProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAppInstance",
+}));
+
 export type CreateBranchError = BadRequest | NotFound | Conflict | ArchilOpError;
 /** Create a branch Creates an independent, writable fork of the disk that starts from a committed checkpoint. Writes on the branch don't affect its source. Fails with 409 when the branch name exists or the checkpoint is not committed yet, and 404 when the checkpoint or `from_branch` doesn't exist. */
 export const createBranch: API.OperationMethod<
@@ -1785,8 +1891,8 @@ export const createBranch: API.OperationMethod<
   CreateBranchError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<CreateBranchRequest>,
-  output: __S(80, __c5, 0) as any as S.Schema<BranchApiResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<CreateBranchRequest>,
+  output: __S(128, __c8, 0) as any as S.Schema<BranchApiResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -1803,8 +1909,8 @@ export const createDisk: API.OperationMethod<
   CreateDiskError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(114, __c7, 2) as any as S.Schema<CreateDiskRequest>,
-  output: __S(116, __c7, 4) as any as S.Schema<ApiResponseCreateDisk>,
+  input: __S(162, __c10, 2) as any as S.Schema<CreateDiskRequest>,
+  output: __S(164, __c10, 4) as any as S.Schema<ApiResponseCreateDisk>,
   errors: [BadRequest, Forbidden],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -1821,8 +1927,8 @@ export const createImage: API.OperationMethod<
   CreateImageError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(145, __c9, 1) as any as S.Schema<CreateImageRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<ApiResponseImage>,
+  input: __S(193, __c12, 1) as any as S.Schema<CreateImageRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<ApiResponseImage>,
   errors: [BadRequest, NoCapacity, NotEnabled],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -1844,8 +1950,8 @@ export const createSandbox: API.OperationMethod<
   CreateSandboxError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(178, __c11, 2) as any as S.Schema<CreateSandboxRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<ApiResponseSandbox>,
+  input: __S(226, __c14, 2) as any as S.Schema<CreateSandboxRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<ApiResponseSandbox>,
   errors: [BadRequest, NotFound, ImageNotReady, SandboxNameConflict],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -1862,8 +1968,8 @@ export const createSandboxConnection: API.OperationMethod<
   CreateSandboxConnectionError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<CreateSandboxConnectionRequest>,
-  output: __S(290, __c18, 2) as any as S.Schema<ApiResponseSandboxConnection>,
+  input: __S(336, __c21, 0) as any as S.Schema<CreateSandboxConnectionRequest>,
+  output: __S(338, __c21, 2) as any as S.Schema<ApiResponseSandboxConnection>,
   errors: [NotFound, SandboxTerminated],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -1880,8 +1986,8 @@ export const createSandboxPortToken: API.OperationMethod<
   CreateSandboxPortTokenError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<CreateSandboxPortTokenRequest>,
-  output: __S(306, __c19, 2) as any as S.Schema<ApiResponseCreatedSandboxPortToken>,
+  input: __S(352, __c22, 0) as any as S.Schema<CreateSandboxPortTokenRequest>,
+  output: __S(354, __c22, 2) as any as S.Schema<ApiResponseCreatedSandboxPortToken>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -1898,14 +2004,32 @@ export const createShareUrl: API.OperationMethod<
   CreateShareUrlError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<CreateShareUrlRequest>,
-  output: __S(322, __c20, 2) as any as S.Schema<ApiResponseShareUrl>,
+  input: __S(368, __c23, 0) as any as S.Schema<CreateShareUrlRequest>,
+  output: __S(370, __c23, 2) as any as S.Schema<ApiResponseShareUrl>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateShareUrl",
+}));
+
+export type DeleteAppInstanceError = NotFound | ArchilOpError;
+/** Delete an app instance Deletes an app instance with its disk and services. */
+export const deleteAppInstance: API.OperationMethod<
+  DeleteAppInstanceRequest,
+  DeleteAppInstanceResponse,
+  DeleteAppInstanceError,
+  ArchilOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(384, __c24, 0) as any as S.Schema<DeleteAppInstanceRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<DeleteAppInstanceResponse>,
+  errors: [NotFound],
+  serviceErrors: ArchilServiceErrors,
+  protocol: ArchilProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAppInstance",
 }));
 
 export type DeleteDiskError = BadRequest | NotFound | ArchilOpError;
@@ -1916,8 +2040,8 @@ export const deleteDisk: API.OperationMethod<
   DeleteDiskError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<DeleteDiskRequest>,
-  output: __S(337, __c21, 1) as any as S.Schema<ApiResponseEmpty>,
+  input: __S(416, __c26, 0) as any as S.Schema<DeleteDiskRequest>,
+  output: __S(417, __c26, 1) as any as S.Schema<ApiResponseEmpty>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -1934,8 +2058,8 @@ export const deleteSandbox: API.OperationMethod<
   DeleteSandboxError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<DeleteSandboxRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<DeleteSandboxResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<DeleteSandboxRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<DeleteSandboxResponse>,
   errors: [NotFound, SandboxNotDeletable, SandboxHasForks],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -1952,8 +2076,8 @@ export const deleteSandboxPort: API.OperationMethod<
   DeleteSandboxPortError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<DeleteSandboxPortRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<DeleteSandboxPortResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<DeleteSandboxPortRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<DeleteSandboxPortResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -1970,8 +2094,8 @@ export const deleteSandboxPortToken: API.OperationMethod<
   DeleteSandboxPortTokenError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<DeleteSandboxPortTokenRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<DeleteSandboxPortTokenResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<DeleteSandboxPortTokenRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<DeleteSandboxPortTokenResponse>,
   errors: [NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -1988,8 +2112,8 @@ export const deleteToken: API.OperationMethod<
   DeleteTokenError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<DeleteTokenRequest>,
-  output: __S(433, __c27, 1) as any as S.Schema<ApiResponseMessage>,
+  input: __S(480, __c30, 0) as any as S.Schema<DeleteTokenRequest>,
+  output: __S(497, __c31, 1) as any as S.Schema<ApiResponseMessage>,
   errors: [NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2002,8 +2126,8 @@ export type ExecError = BadRequest | NotFound | ArchilOpError;
 /** Execute a command with multiple disks mounted Launches a Firecracker microVM with the supplied set of disks each mounted at its own relative path under `/mnt/archil`, runs the command to completion, and shuts down the microVM. Activation is atomic: every disk mounts or none of them do. Relative paths must be non-empty, non-absolute, and contain no `.` / `..` segments. Mounting two disks at the same relative path is an error. */
 export const exec: API.OperationMethod<ExecRequest, ApiResponseExec, ExecError, ArchilOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(449, __c28, 1) as any as S.Schema<ExecRequest>,
-    output: __S(466, __c29, 2) as any as S.Schema<ApiResponseExec>,
+    input: __S(513, __c32, 1) as any as S.Schema<ExecRequest>,
+    output: __S(530, __c33, 2) as any as S.Schema<ApiResponseExec>,
     errors: [BadRequest, NotFound],
     serviceErrors: ArchilServiceErrors,
     protocol: ArchilProtocol,
@@ -2020,8 +2144,8 @@ export const execDisk: API.OperationMethod<
   ExecDiskError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<ExecDiskRequest>,
-  output: __S(466, __c29, 2) as any as S.Schema<ApiResponseExecDisk>,
+  input: __S(544, __c34, 0) as any as S.Schema<ExecDiskRequest>,
+  output: __S(530, __c33, 2) as any as S.Schema<ApiResponseExecDisk>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2038,8 +2162,8 @@ export const exposeSandboxPort: API.OperationMethod<
   ExposeSandboxPortError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<ExposeSandboxPortRequest>,
-  output: __S(497, __c31, 1) as any as S.Schema<ApiResponseSandboxPort>,
+  input: __S(560, __c35, 0) as any as S.Schema<ExposeSandboxPortRequest>,
+  output: __S(561, __c35, 1) as any as S.Schema<ApiResponseSandboxPort>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2063,8 +2187,8 @@ export const forkSandbox: API.OperationMethod<
   ForkSandboxError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<ForkSandboxRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<ApiResponseSandbox>,
+  input: __S(576, __c36, 0) as any as S.Schema<ForkSandboxRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<ApiResponseSandbox>,
   errors: [
     BadRequest,
     NotFound,
@@ -2088,14 +2212,32 @@ export const getAllowedIps: API.OperationMethod<
   GetAllowedIpsError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<GetAllowedIpsRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<ApiResponseAllowedIps>,
+  input: __S(592, __c37, 0) as any as S.Schema<GetAllowedIpsRequest>,
+  output: __S(609, __c38, 1) as any as S.Schema<ApiResponseAllowedIps>,
   errors: [NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAllowedIps",
+}));
+
+export type GetAppInstanceError = Forbidden | NotFound | ArchilOpError;
+/** Get an app instance Returns an app instance. With `include_secrets=true` its outputs include their secrets, which an API key needs the `app:secrets:read:{instance_id}` permission for. */
+export const getAppInstance: API.OperationMethod<
+  GetAppInstanceRequest,
+  AppInstanceApiResponse,
+  GetAppInstanceError,
+  ArchilOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(624, __c39, 0) as any as S.Schema<GetAppInstanceRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<AppInstanceApiResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: ArchilServiceErrors,
+  protocol: ArchilProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAppInstance",
 }));
 
 export type GetBillingSubscriptionError = ArchilOpError;
@@ -2106,8 +2248,8 @@ export const getBillingSubscription: API.OperationMethod<
   GetBillingSubscriptionError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<GetBillingSubscriptionRequest>,
-  output: __S(566, __c35, 6) as any as S.Schema<ApiResponseBillingSubscription>,
+  input: __S(640, __c40, 0) as any as S.Schema<GetBillingSubscriptionRequest>,
+  output: __S(646, __c40, 6) as any as S.Schema<ApiResponseBillingSubscription>,
   errors: [],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2124,8 +2266,8 @@ export const getBillingSummary: API.OperationMethod<
   GetBillingSummaryError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<GetBillingSummaryRequest>,
-  output: __S(602, __c37, 10) as any as S.Schema<ApiResponseBillingSummary>,
+  input: __S(672, __c42, 0) as any as S.Schema<GetBillingSummaryRequest>,
+  output: __S(682, __c42, 10) as any as S.Schema<ApiResponseBillingSummary>,
   errors: [BadRequest],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2142,8 +2284,8 @@ export const getBillingUsage: API.OperationMethod<
   GetBillingUsageError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<GetBillingUsageRequest>,
-  output: __S(615, __c38, 7) as any as S.Schema<ApiResponseBillingUsage>,
+  input: __S(688, __c43, 0) as any as S.Schema<GetBillingUsageRequest>,
+  output: __S(695, __c43, 7) as any as S.Schema<ApiResponseBillingUsage>,
   errors: [BadRequest],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2160,8 +2302,8 @@ export const getBranch: API.OperationMethod<
   GetBranchError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<GetBranchRequest>,
-  output: __S(80, __c5, 0) as any as S.Schema<BranchApiResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<GetBranchRequest>,
+  output: __S(128, __c8, 0) as any as S.Schema<BranchApiResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2178,8 +2320,8 @@ export const getCheckpointDiff: API.OperationMethod<
   GetCheckpointDiffError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<GetCheckpointDiffRequest>,
-  output: __S(646, __c40, 6) as any as S.Schema<ApiResponseCheckpointDiff>,
+  input: __S(720, __c45, 0) as any as S.Schema<GetCheckpointDiffRequest>,
+  output: __S(726, __c45, 6) as any as S.Schema<ApiResponseCheckpointDiff>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2196,8 +2338,8 @@ export const getDisk: API.OperationMethod<
   GetDiskError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<GetDiskRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<ApiResponseDisk>,
+  input: __S(736, __c46, 0) as any as S.Schema<GetDiskRequest>,
+  output: __S(737, __c46, 1) as any as S.Schema<ApiResponseDisk>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2214,8 +2356,8 @@ export const getImage: API.OperationMethod<
   GetImageError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<GetImageRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<ApiResponseImage>,
+  input: __S(768, __c48, 0) as any as S.Schema<GetImageRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<ApiResponseImage>,
   errors: [NotFound, NotEnabled],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2232,8 +2374,8 @@ export const getSandbox: API.OperationMethod<
   GetSandboxError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<GetSandboxRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<ApiResponseSandbox>,
+  input: __S(784, __c49, 0) as any as S.Schema<GetSandboxRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<ApiResponseSandbox>,
   errors: [NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2250,8 +2392,8 @@ export const getSandboxMount: API.OperationMethod<
   GetSandboxMountError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<GetSandboxMountRequest>,
-  output: __S(737, __c46, 1) as any as S.Schema<ApiResponseSandboxMount>,
+  input: __S(800, __c50, 0) as any as S.Schema<GetSandboxMountRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<ApiResponseSandboxMount>,
   errors: [NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2268,8 +2410,8 @@ export const getSandboxNetwork: API.OperationMethod<
   GetSandboxNetworkError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<GetSandboxNetworkRequest>,
-  output: __S(768, __c48, 0) as any as S.Schema<ApiResponseSandboxNetwork>,
+  input: __S(832, __c52, 0) as any as S.Schema<GetSandboxNetworkRequest>,
+  output: __S(848, __c53, 0) as any as S.Schema<ApiResponseSandboxNetwork>,
   errors: [NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2286,8 +2428,8 @@ export const getSandboxPortToken: API.OperationMethod<
   GetSandboxPortTokenError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<GetSandboxPortTokenRequest>,
-  output: __S(785, __c49, 1) as any as S.Schema<ApiResponseSandboxPortToken>,
+  input: __S(864, __c54, 0) as any as S.Schema<GetSandboxPortTokenRequest>,
+  output: __S(865, __c54, 1) as any as S.Schema<ApiResponseSandboxPortToken>,
   errors: [NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2304,8 +2446,8 @@ export const getSandboxUsage: API.OperationMethod<
   GetSandboxUsageError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<GetSandboxUsageRequest>,
-  output: __S(819, __c51, 3) as any as S.Schema<ApiResponseSandboxUsage>,
+  input: __S(896, __c56, 0) as any as S.Schema<GetSandboxUsageRequest>,
+  output: __S(899, __c56, 3) as any as S.Schema<ApiResponseSandboxUsage>,
   errors: [NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2322,8 +2464,8 @@ export const grepDisk: API.OperationMethod<
   GrepDiskError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<GrepDiskRequest>,
-  output: __S(840, __c52, 8) as any as S.Schema<ApiResponseGrepDisk>,
+  input: __S(912, __c57, 0) as any as S.Schema<GrepDiskRequest>,
+  output: __S(920, __c57, 8) as any as S.Schema<ApiResponseGrepDisk>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2340,14 +2482,68 @@ export const listApiTokens: API.OperationMethod<
   ListApiTokensError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<ListApiTokensRequest>,
-  output: __S(852, __c53, 4) as any as S.Schema<ApiResponseTokenList>,
+  input: __S(928, __c58, 0) as any as S.Schema<ListApiTokensRequest>,
+  output: __S(932, __c58, 4) as any as S.Schema<ApiResponseTokenList>,
   errors: [],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListApiTokens",
+}));
+
+export type ListAppInstancesError = ArchilOpError;
+/** List app instances Lists the account's instances of every app, without secrets. */
+export const listAppInstances: API.OperationMethod<
+  ListAppInstancesRequest,
+  AppInstanceListApiResponse,
+  ListAppInstancesError,
+  ArchilOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(944, __c59, 0) as any as S.Schema<ListAppInstancesRequest>,
+  output: __S(962, __c60, 2) as any as S.Schema<AppInstanceListApiResponse>,
+  errors: [],
+  serviceErrors: ArchilServiceErrors,
+  protocol: ArchilProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListAppInstances",
+}));
+
+export type ListAppInstancesOfAppError = NotFound | ArchilOpError;
+/** List an app's instances Lists the account's instances of the app, without secrets. */
+export const listAppInstancesOfApp: API.OperationMethod<
+  ListAppInstancesOfAppRequest,
+  AppInstanceListApiResponse,
+  ListAppInstancesOfAppError,
+  ArchilOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(976, __c61, 0) as any as S.Schema<ListAppInstancesOfAppRequest>,
+  output: __S(962, __c60, 2) as any as S.Schema<AppInstanceListApiResponse>,
+  errors: [NotFound],
+  serviceErrors: ArchilServiceErrors,
+  protocol: ArchilProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListAppInstancesOfApp",
+}));
+
+export type ListAppsError = ArchilOpError;
+/** List apps Lists the apps an instance can be created from, with the params each one takes. The catalog is the same for every account, so this needs no credentials. */
+export const listApps: API.OperationMethod<
+  ListAppsRequest,
+  AppListApiResponse,
+  ListAppsError,
+  ArchilOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(992, __c62, 0) as any as S.Schema<ListAppsRequest>,
+  output: __S(998, __c62, 6) as any as S.Schema<AppListApiResponse>,
+  errors: [],
+  serviceErrors: ArchilServiceErrors,
+  protocol: ArchilProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListApps",
 }));
 
 export type ListBranchesError = BadRequest | NotFound | ArchilOpError;
@@ -2358,8 +2554,8 @@ export const listBranches: API.OperationMethod<
   ListBranchesError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<ListBranchesRequest>,
-  output: __S(866, __c54, 2) as any as S.Schema<BranchListApiResponse>,
+  input: __S(1008, __c63, 0) as any as S.Schema<ListBranchesRequest>,
+  output: __S(1010, __c63, 2) as any as S.Schema<BranchListApiResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2376,8 +2572,8 @@ export const listDelegations: API.OperationMethod<
   ListDelegationsError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<ListDelegationsRequest>,
-  output: __S(884, __c55, 4) as any as S.Schema<ApiResponseDelegations>,
+  input: __S(1024, __c64, 0) as any as S.Schema<ListDelegationsRequest>,
+  output: __S(1028, __c64, 4) as any as S.Schema<ApiResponseDelegations>,
   errors: [NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2394,8 +2590,8 @@ export const listDisks: API.OperationMethod<
   ListDisksError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<ListDisksRequest>,
-  output: __S(898, __c56, 2) as any as S.Schema<ApiResponseDiskList>,
+  input: __S(1040, __c65, 0) as any as S.Schema<ListDisksRequest>,
+  output: __S(1042, __c65, 2) as any as S.Schema<ApiResponseDiskList>,
   errors: [],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2412,8 +2608,8 @@ export const listSandboxes: API.OperationMethod<
   ListSandboxesError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<ListSandboxesRequest>,
-  output: __S(915, __c57, 3) as any as S.Schema<ApiResponseSandboxList>,
+  input: __S(1056, __c66, 0) as any as S.Schema<ListSandboxesRequest>,
+  output: __S(1059, __c66, 3) as any as S.Schema<ApiResponseSandboxList>,
   errors: [BadRequest],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2430,8 +2626,8 @@ export const listSandboxPorts: API.OperationMethod<
   ListSandboxPortsError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<ListSandboxPortsRequest>,
-  output: __S(930, __c58, 2) as any as S.Schema<ApiResponseSandboxPortList>,
+  input: __S(1072, __c67, 0) as any as S.Schema<ListSandboxPortsRequest>,
+  output: __S(1074, __c67, 2) as any as S.Schema<ApiResponseSandboxPortList>,
   errors: [NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2448,8 +2644,8 @@ export const listSandboxPortTokens: API.OperationMethod<
   ListSandboxPortTokensError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<ListSandboxPortTokensRequest>,
-  output: __S(947, __c59, 3) as any as S.Schema<ApiResponseSandboxPortTokenList>,
+  input: __S(1088, __c68, 0) as any as S.Schema<ListSandboxPortTokensRequest>,
+  output: __S(1091, __c68, 3) as any as S.Schema<ApiResponseSandboxPortTokenList>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2466,8 +2662,8 @@ export const pauseSandbox: API.OperationMethod<
   PauseSandboxError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<PauseSandboxRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<ApiResponseSandbox>,
+  input: __S(1104, __c69, 0) as any as S.Schema<PauseSandboxRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<ApiResponseSandbox>,
   errors: [BadRequest, NotFound, SandboxNotReady],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2484,8 +2680,8 @@ export const prefetchDisk: API.OperationMethod<
   PrefetchDiskError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(978, __c61, 2) as any as S.Schema<PrefetchDiskRequest>,
-  output: __S(982, __c61, 6) as any as S.Schema<ApiResponsePrefetch>,
+  input: __S(1122, __c70, 2) as any as S.Schema<PrefetchDiskRequest>,
+  output: __S(1126, __c70, 6) as any as S.Schema<ApiResponsePrefetch>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2502,8 +2698,8 @@ export const removeDiskUser: API.OperationMethod<
   RemoveDiskUserError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<RemoveDiskUserRequest>,
-  output: __S(433, __c27, 1) as any as S.Schema<ApiResponseMessage>,
+  input: __S(1136, __c71, 0) as any as S.Schema<RemoveDiskUserRequest>,
+  output: __S(497, __c31, 1) as any as S.Schema<ApiResponseMessage>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2520,8 +2716,8 @@ export const resumeSandbox: API.OperationMethod<
   ResumeSandboxError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<ResumeSandboxRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<ApiResponseSandbox>,
+  input: __S(1152, __c72, 0) as any as S.Schema<ResumeSandboxRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<ApiResponseSandbox>,
   errors: [BadRequest, NotFound, SandboxStartConflict],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2538,8 +2734,8 @@ export const revokeDelegation: API.OperationMethod<
   RevokeDelegationError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<RevokeDelegationRequest>,
-  output: __S(433, __c27, 1) as any as S.Schema<ApiResponseMessage>,
+  input: __S(1168, __c73, 0) as any as S.Schema<RevokeDelegationRequest>,
+  output: __S(497, __c31, 1) as any as S.Schema<ApiResponseMessage>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2556,8 +2752,8 @@ export const setAllowedIps: API.OperationMethod<
   SetAllowedIpsError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<SetAllowedIpsRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<ApiResponseAllowedIps>,
+  input: __S(1184, __c74, 0) as any as S.Schema<SetAllowedIpsRequest>,
+  output: __S(609, __c38, 1) as any as S.Schema<ApiResponseAllowedIps>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2574,8 +2770,8 @@ export const setSandboxMount: API.OperationMethod<
   SetSandboxMountError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<SetSandboxMountRequest>,
-  output: __S(737, __c46, 1) as any as S.Schema<ApiResponseSandboxMount>,
+  input: __S(1200, __c75, 0) as any as S.Schema<SetSandboxMountRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<ApiResponseSandboxMount>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2592,8 +2788,8 @@ export const setSandboxTimeout: API.OperationMethod<
   SetSandboxTimeoutError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<SetSandboxTimeoutRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<ApiResponseSandbox>,
+  input: __S(1216, __c76, 0) as any as S.Schema<SetSandboxTimeoutRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<ApiResponseSandbox>,
   errors: [BadRequest, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2618,8 +2814,8 @@ export const startSandbox: API.OperationMethod<
   StartSandboxError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<StartSandboxRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<ApiResponseSandbox>,
+  input: __S(1232, __c77, 0) as any as S.Schema<StartSandboxRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<ApiResponseSandbox>,
   errors: [
     BadRequest,
     NotFound,
@@ -2644,8 +2840,8 @@ export const stopSandbox: API.OperationMethod<
   StopSandboxError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<StopSandboxRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<ApiResponseSandbox>,
+  input: __S(1248, __c78, 0) as any as S.Schema<StopSandboxRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<ApiResponseSandbox>,
   errors: [BadRequest, NotFound, SandboxStopConflict],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2662,8 +2858,8 @@ export const updateSandboxNetwork: API.OperationMethod<
   UpdateSandboxNetworkError,
   ArchilOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<UpdateSandboxNetworkRequest>,
-  output: __S(768, __c48, 0) as any as S.Schema<ApiResponseSandboxNetwork>,
+  input: __S(1264, __c79, 0) as any as S.Schema<UpdateSandboxNetworkRequest>,
+  output: __S(848, __c53, 0) as any as S.Schema<ApiResponseSandboxNetwork>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ArchilServiceErrors,
   protocol: ArchilProtocol,
@@ -2761,12 +2957,11 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
-          branch_name: S.String,
-          from_checkpoint_name: S.String,
-          from_branch: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/api/disks/{id}/branches", code: 200 })),
-      ).annotate({ identifier: "CreateBranchRequest" });
+          app: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          params: S.optional(__S(96, __c6, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/api/apps/{app}/instances", code: 200 })),
+      ).annotate({ identifier: "CreateAppInstanceRequest" });
   }
 }
 function __c5(j: number): any {
@@ -2775,12 +2970,56 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(96, __c6, 0),
+          data: __S(98, __c6, 2),
+        }),
+      ).annotate({ identifier: "AppInstanceApiResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.optional(S.String),
+          app: S.String,
+          params: S.optional(__S(96, __c6, 0)),
+          outputs: __S(97, __c6, 1),
+          status: S.String,
+          created_at: S.String,
+        }),
+      ).annotate({ identifier: "AppInstance" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          branch_name: S.String,
+          from_checkpoint_name: S.String,
+          from_branch: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/api/disks/{id}/branches", code: 200 })),
+      ).annotate({ identifier: "CreateBranchRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          success: S.Boolean,
+          data: __S(144, __c9, 0),
         }),
       ).annotate({ identifier: "BranchApiResponse" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2795,7 +3034,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "BranchResponse" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -2805,33 +3044,33 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          mounts: S.optional(__S(112, __c7, 0)),
-          authMethods: S.optional(__S(113, __c7, 1)),
+          mounts: S.optional(__S(160, __c10, 0)),
+          authMethods: S.optional(__S(161, __c10, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/api/disks", code: 200 })),
       ).annotate({ identifier: "CreateDiskRequest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           diskId: S.String,
-          authorizedUsers: S.optional(__S(128, __c8, 0)),
+          authorizedUsers: S.optional(__S(176, __c11, 0)),
         }),
       ).annotate({ identifier: "ApiResponseCreateDiskData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(115, __c7, 3),
+          data: __S(163, __c10, 3),
         }),
       ).annotate({ identifier: "ApiResponseCreateDisk" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(32, __c2, 0));
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2844,12 +3083,12 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           source: S.String,
-          registry_auth: S.optional(__S(144, __c9, 0)),
+          registry_auth: S.optional(__S(192, __c12, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/images", code: 200 })),
       ).annotate({ identifier: "CreateImageRequest" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2869,12 +3108,12 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(160, __c10, 0),
+          data: __S(208, __c13, 0),
         }),
       ).annotate({ identifier: "ApiResponseImage" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
@@ -2889,11 +3128,11 @@ function __c11(j: number): any {
           mem_size_mib: S.optional(S.Number),
           base_image: S.optional(S.String),
           image_id: S.optional(S.String),
-          ports: S.optional(__S(176, __c11, 0)),
+          ports: S.optional(__S(224, __c14, 0)),
           enable_service_ingress: S.optional(S.Boolean),
-          env: S.optional(__S(177, __c11, 1)),
-          network: S.optional(__S(210, __c13, 2)),
-          mounts: S.optional(__S(257, __c16, 1)),
+          env: S.optional(__S(225, __c14, 1)),
+          network: S.optional(__S(258, __c16, 2)),
+          mounts: S.optional(__S(305, __c19, 1)),
           max_ttl_seconds: S.optional(S.Number),
           idle_ttl_seconds: S.optional(S.Number),
           max_concurrent_execs: S.optional(S.Number),
@@ -2901,13 +3140,13 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateSandboxRequest" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -2915,20 +3154,20 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           default: S.String,
-          allow: S.optional(__S(208, __c13, 0)),
-          deny: S.optional(__S(192, __c12, 0)),
-          drain_on_pause: S.optional(__S(192, __c12, 0)),
+          allow: S.optional(__S(256, __c16, 0)),
+          deny: S.optional(__S(240, __c15, 0)),
+          drain_on_pause: S.optional(__S(240, __c15, 0)),
         }),
       ).annotate({ identifier: "SandboxEgressPolicy" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          egress: S.optional(__S(209, __c13, 1)),
+          egress: S.optional(__S(257, __c16, 1)),
         }),
       ).annotate({ identifier: "SandboxNetwork" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2939,13 +3178,13 @@ function __c14(j: number): any {
       ).annotate({ identifier: "SandboxEndpoint" });
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(224, __c14, 0));
+      return S.Array(__S(272, __c17, 0));
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2959,7 +3198,7 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "SandboxMount" });
     case 1:
-      return S.Array(__S(256, __c16, 0));
+      return S.Array(__S(304, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2974,9 +3213,9 @@ function __c16(j: number): any {
           base_image: S.String,
           image_digest: S.optional(S.String),
           platform: S.optional(S.String),
-          endpoints: S.optional(__S(240, __c15, 0)),
+          endpoints: S.optional(__S(288, __c18, 0)),
           enable_service_ingress: S.optional(S.Boolean),
-          mounts: S.optional(__S(257, __c16, 1)),
+          mounts: S.optional(__S(305, __c19, 1)),
           created_at: S.String,
           running_at: S.optional(S.String),
           finished_at: S.optional(S.String),
@@ -2987,18 +3226,18 @@ function __c16(j: number): any {
       ).annotate({ identifier: "Sandbox" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(258, __c16, 2),
+          data: __S(306, __c19, 2),
         }),
       ).annotate({ identifier: "ApiResponseSandbox" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3017,12 +3256,12 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(289, __c18, 1),
+          data: __S(337, __c21, 1),
         }),
       ).annotate({ identifier: "ApiResponseSandboxConnection" });
   }
 }
-function __c19(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3047,12 +3286,12 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(305, __c19, 1),
+          data: __S(353, __c22, 1),
         }),
       ).annotate({ identifier: "ApiResponseCreatedSandboxPortToken" });
   }
 }
-function __c20(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3073,12 +3312,28 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(321, __c20, 1),
+          data: __S(369, __c23, 1),
         }),
       ).annotate({ identifier: "ApiResponseShareUrl" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          instance_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/api/app-instances/{instance_id}", code: 200 })),
+      ).annotate({ identifier: "DeleteAppInstanceRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteAppInstanceResponse" });
+  }
+}
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3094,7 +3349,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ApiResponseEmpty" });
   }
 }
-function __c22(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3104,13 +3359,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteSandboxRequest" });
   }
 }
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteSandboxResponse" });
-  }
-}
-function __c24(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3121,7 +3370,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteSandboxPortRequest" });
   }
 }
-function __c25(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3138,7 +3387,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteSandboxPortTokenRequest" });
   }
 }
-function __c26(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3148,7 +3397,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteTokenRequest" });
   }
 }
-function __c27(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3160,30 +3409,30 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(432, __c27, 0),
+          data: __S(496, __c31, 0),
         }),
       ).annotate({ identifier: "ApiResponseMessage" });
   }
 }
-function __c28(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          disks: __S(448, __c28, 0),
+          disks: __S(512, __c32, 0),
           command: S.String,
           baseImage: S.optional(S.String),
           imageId: S.optional(S.String),
           vcpuCount: S.optional(S.Number),
           memSizeMib: S.optional(S.Number),
-          network: S.optional(__S(210, __c13, 2)),
+          network: S.optional(__S(258, __c16, 2)),
         }).pipe(T.Http({ method: "POST", uri: "/api/exec", code: 200 })),
       ).annotate({ identifier: "ExecRequest" });
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3199,19 +3448,19 @@ function __c29(j: number): any {
           exitCode: S.Number,
           stdout: S.String,
           stderr: S.String,
-          timing: __S(464, __c29, 0),
+          timing: __S(528, __c33, 0),
         }),
       ).annotate({ identifier: "ExecDiskResult" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(465, __c29, 1),
+          data: __S(529, __c33, 1),
         }),
       ).annotate({ identifier: "ApiResponseExec" });
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3222,12 +3471,12 @@ function __c30(j: number): any {
           imageId: S.optional(S.String),
           vcpuCount: S.optional(S.Number),
           memSizeMib: S.optional(S.Number),
-          network: S.optional(__S(210, __c13, 2)),
+          network: S.optional(__S(258, __c16, 2)),
         }).pipe(T.Http({ method: "POST", uri: "/api/disks/{id}/exec", code: 200 })),
       ).annotate({ identifier: "ExecDiskRequest" });
   }
 }
-function __c31(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3240,12 +3489,12 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(224, __c14, 0),
+          data: __S(272, __c17, 0),
         }),
       ).annotate({ identifier: "ApiResponseSandboxPort" });
   }
 }
-function __c32(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3258,7 +3507,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "ForkSandboxRequest" });
   }
 }
-function __c33(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3268,24 +3517,35 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetAllowedIpsRequest" });
   }
 }
-function __c34(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowedIps: __S(192, __c12, 0),
+          allowedIps: __S(240, __c15, 0),
         }),
       ).annotate({ identifier: "ApiResponseAllowedIpsData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(544, __c34, 0),
+          data: __S(608, __c38, 0),
         }),
       ).annotate({ identifier: "ApiResponseAllowedIps" });
   }
 }
-function __c35(j: number): any {
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          instance_id: S.String.pipe(T.Label()),
+          include_secrets: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/app-instances/{instance_id}", code: 200 })),
+      ).annotate({ identifier: "GetAppInstanceRequest" });
+  }
+}
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3336,28 +3596,28 @@ function __c35(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          billingOwner: __S(561, __c35, 1),
+          billingOwner: __S(641, __c40, 1),
           billingMode: S.String,
           plan: S.String,
           subscriptionStatus: S.String,
-          billingPeriod: S.optional(__S(576, __c36, 0)),
+          billingPeriod: S.optional(__S(656, __c41, 0)),
           scheduledCancellationAt: S.optional(S.Number),
-          scheduledChange: S.optional(__S(562, __c35, 2)),
+          scheduledChange: S.optional(__S(642, __c40, 2)),
           hasPendingUpdate: S.Boolean,
-          paymentHealth: __S(563, __c35, 3),
-          actions: __S(564, __c35, 4),
+          paymentHealth: __S(643, __c40, 3),
+          actions: __S(644, __c40, 4),
         }),
       ).annotate({ identifier: "BillingSubscription" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(565, __c35, 5),
+          data: __S(645, __c40, 5),
         }),
       ).annotate({ identifier: "ApiResponseBillingSubscription" });
   }
 }
-function __c36(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3368,7 +3628,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "BillingPeriod" });
   }
 }
-function __c37(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3398,7 +3658,7 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "BillingLine" });
     case 3:
-      return S.Array(__S(594, __c37, 2));
+      return S.Array(__S(674, __c42, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -3412,7 +3672,7 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "BillingCreditGrant" });
     case 5:
-      return S.Array(__S(596, __c37, 4));
+      return S.Array(__S(676, __c42, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -3429,30 +3689,30 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "BillingIssuedInvoice" });
     case 8:
-      return S.Array(__S(599, __c37, 7));
+      return S.Array(__S(679, __c42, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           currency: S.String,
-          billingPeriod: __S(576, __c36, 0),
-          plan: __S(593, __c37, 1),
-          lines: __S(595, __c37, 3),
+          billingPeriod: __S(656, __c41, 0),
+          plan: __S(673, __c42, 1),
+          lines: __S(675, __c42, 3),
           billedCost: S.Number,
-          credits: __S(597, __c37, 5),
-          projected: S.optional(__S(598, __c37, 6)),
-          invoices: S.optional(__S(600, __c37, 8)),
+          credits: __S(677, __c42, 5),
+          projected: S.optional(__S(678, __c42, 6)),
+          invoices: S.optional(__S(680, __c42, 8)),
         }),
       ).annotate({ identifier: "BillingSummary" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(601, __c37, 9),
+          data: __S(681, __c42, 9),
         }),
       ).annotate({ identifier: "ApiResponseBillingSummary" });
   }
 }
-function __c38(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3475,40 +3735,40 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "BillingUsageQuantity" });
     case 3:
-      return S.Record(S.String, __S(610, __c38, 2));
+      return S.Record(S.String, __S(690, __c43, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           start: S.Number,
           end: S.Number,
           cost: S.Number,
-          features: __S(611, __c38, 3),
+          features: __S(691, __c43, 3),
         }),
       ).annotate({ identifier: "BillingUsageWindow" });
     case 5:
-      return S.Array(__S(612, __c38, 4));
+      return S.Array(__S(692, __c43, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           granularity: S.String,
           timezone: S.String,
           currency: S.String,
-          ratesPerUnit: __S(609, __c38, 1),
-          window: __S(612, __c38, 4),
-          intervals: __S(613, __c38, 5),
-          billingPeriod: S.optional(__S(576, __c36, 0)),
+          ratesPerUnit: __S(689, __c43, 1),
+          window: __S(692, __c43, 4),
+          intervals: __S(693, __c43, 5),
+          billingPeriod: S.optional(__S(656, __c41, 0)),
         }),
       ).annotate({ identifier: "BillingUsage" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(614, __c38, 6),
+          data: __S(694, __c43, 6),
         }),
       ).annotate({ identifier: "ApiResponseBillingUsage" });
   }
 }
-function __c39(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3519,7 +3779,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetBranchRequest" });
   }
 }
-function __c40(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3551,18 +3811,18 @@ function __c40(j: number): any {
           kind: S.String,
           from: S.optional(S.String),
           path: S.String,
-          old: S.optional(__S(641, __c40, 1)),
-          new: S.optional(__S(641, __c40, 1)),
-          replaced: S.optional(__S(641, __c40, 1)),
-          changed: S.optional(__S(642, __c40, 2)),
+          old: S.optional(__S(721, __c45, 1)),
+          new: S.optional(__S(721, __c45, 1)),
+          replaced: S.optional(__S(721, __c45, 1)),
+          changed: S.optional(__S(722, __c45, 2)),
         }),
       ).annotate({ identifier: "CheckpointDiffEntry" });
     case 4:
-      return S.Array(__S(643, __c40, 3));
+      return S.Array(__S(723, __c45, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          entries: __S(644, __c40, 4),
+          entries: __S(724, __c45, 4),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "CheckpointDiffPage" });
@@ -3570,12 +3830,12 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(645, __c40, 5),
+          data: __S(725, __c45, 5),
         }),
       ).annotate({ identifier: "ApiResponseCheckpointDiff" });
   }
 }
-function __c41(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3587,12 +3847,12 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(678, __c42, 6),
+          data: __S(758, __c47, 6),
         }),
       ).annotate({ identifier: "ApiResponseDisk" });
   }
 }
-function __c42(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3611,14 +3871,14 @@ function __c42(j: number): any {
           path: S.optional(S.String),
           name: S.optional(S.String),
           accessMode: S.optional(S.String),
-          config: S.optional(__S(672, __c42, 0)),
+          config: S.optional(__S(752, __c47, 0)),
           connectionStatus: S.optional(S.String),
           authError: S.optional(S.String),
           authorizationType: S.optional(S.String),
         }),
       ).annotate({ identifier: "MountResponse" });
     case 2:
-      return S.Array(__S(673, __c42, 1));
+      return S.Array(__S(753, __c47, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3636,7 +3896,7 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "ConnectedClient" });
     case 5:
-      return S.Array(__S(676, __c42, 4));
+      return S.Array(__S(756, __c47, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -3651,17 +3911,17 @@ function __c42(j: number): any {
           lastAccessed: S.optional(S.String),
           dataSize: S.optional(S.Number),
           monthlyUsage: S.optional(S.String),
-          mounts: S.optional(__S(674, __c42, 2)),
-          metrics: S.optional(__S(675, __c42, 3)),
-          connectedClients: S.optional(__S(677, __c42, 5)),
-          authorizedUsers: S.optional(__S(128, __c8, 0)),
+          mounts: S.optional(__S(754, __c47, 2)),
+          metrics: S.optional(__S(755, __c47, 3)),
+          connectedClients: S.optional(__S(757, __c47, 5)),
+          authorizedUsers: S.optional(__S(176, __c11, 0)),
           activeDataBytes: S.optional(S.Number),
           totalDataBytes: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DiskResponse" });
   }
 }
-function __c43(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3671,7 +3931,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetImageRequest" });
   }
 }
-function __c44(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3681,7 +3941,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetSandboxRequest" });
   }
 }
-function __c45(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3691,7 +3951,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "GetSandboxMountRequest" });
   }
 }
-function __c46(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3703,12 +3963,12 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(736, __c46, 0),
+          data: __S(816, __c51, 0),
         }),
       ).annotate({ identifier: "ApiResponseSandboxMount" });
   }
 }
-function __c47(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3718,18 +3978,18 @@ function __c47(j: number): any {
       ).annotate({ identifier: "GetSandboxNetworkRequest" });
   }
 }
-function __c48(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(210, __c13, 2),
+          data: __S(258, __c16, 2),
         }),
       ).annotate({ identifier: "ApiResponseSandboxNetwork" });
   }
 }
-function __c49(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3744,12 +4004,12 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(800, __c50, 0),
+          data: __S(880, __c55, 0),
         }),
       ).annotate({ identifier: "ApiResponseSandboxPortToken" });
   }
 }
-function __c50(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3762,7 +4022,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "SandboxPortToken" });
   }
 }
-function __c51(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3784,7 +4044,7 @@ function __c51(j: number): any {
           as_of: S.String,
           vcpu_hours: S.Number,
           memory_gib_hours: S.Number,
-          rates: __S(817, __c51, 1),
+          rates: __S(897, __c56, 1),
           cost: S.Number,
         }),
       ).annotate({ identifier: "SandboxUsage" });
@@ -3792,12 +4052,12 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(818, __c51, 2),
+          data: __S(898, __c56, 2),
         }),
       ).annotate({ identifier: "ApiResponseSandboxUsage" });
   }
 }
-function __c52(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3811,9 +4071,9 @@ function __c52(j: number): any {
           maxResults: S.optional(S.Number),
           ignoreCase: S.optional(S.Boolean),
           multiline: S.optional(S.Boolean),
-          globs: S.optional(__S(192, __c12, 0)),
-          types: S.optional(__S(192, __c12, 0)),
-          typesNot: S.optional(__S(192, __c12, 0)),
+          globs: S.optional(__S(240, __c15, 0)),
+          types: S.optional(__S(240, __c15, 0)),
+          typesNot: S.optional(__S(240, __c15, 0)),
           contextBefore: S.optional(S.Number),
           contextAfter: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/api/disks/{id}/grep", code: 200 })),
@@ -3828,7 +4088,7 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "GrepMatch" });
     case 2:
-      return S.Array(__S(833, __c52, 1));
+      return S.Array(__S(913, __c57, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3838,21 +4098,21 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "GrepGroupLine" });
     case 4:
-      return S.Array(__S(835, __c52, 3));
+      return S.Array(__S(915, __c57, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           file: S.String,
-          lines: __S(836, __c52, 4),
+          lines: __S(916, __c57, 4),
         }),
       ).annotate({ identifier: "GrepGroup" });
     case 6:
-      return S.Array(__S(837, __c52, 5));
+      return S.Array(__S(917, __c57, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          matches: __S(834, __c52, 2),
-          groups: S.optional(__S(838, __c52, 6)),
+          matches: __S(914, __c57, 2),
+          groups: S.optional(__S(918, __c57, 6)),
           stoppedReason: S.String,
           filesScanned: S.Number,
           containersDispatched: S.Number,
@@ -3866,12 +4126,12 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(839, __c52, 7),
+          data: __S(919, __c57, 7),
         }),
       ).annotate({ identifier: "ApiResponseGrepDisk" });
   }
 }
-function __c53(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3892,23 +4152,107 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "ApiTokenResponse" });
     case 2:
-      return S.Array(__S(849, __c53, 1));
+      return S.Array(__S(929, __c58, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          tokens: S.optional(__S(850, __c53, 2)),
+          tokens: S.optional(__S(930, __c58, 2)),
         }),
       ).annotate({ identifier: "ApiResponseTokenListData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(851, __c53, 3),
+          data: __S(931, __c58, 3),
         }),
       ).annotate({ identifier: "ApiResponseTokenList" });
   }
 }
-function __c54(j: number): any {
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/app-instances", code: 200 })),
+      ).annotate({ identifier: "ListAppInstancesRequest" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(98, __c6, 2));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          instances: __S(960, __c60, 0),
+        }),
+      ).annotate({ identifier: "AppInstanceListApiResponseData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          success: S.Boolean,
+          data: __S(961, __c60, 1),
+        }),
+      ).annotate({ identifier: "AppInstanceListApiResponse" });
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/api/apps/{app}/instances", code: 200 })),
+      ).annotate({ identifier: "ListAppInstancesOfAppRequest" });
+  }
+}
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/apps", code: 200 })),
+      ).annotate({ identifier: "ListAppsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          title: S.String,
+          description: S.optional(S.String),
+          type: S.String,
+          default: S.optional(S.Unknown),
+          generated: S.optional(S.Boolean),
+          advanced: S.optional(S.Boolean),
+          options: S.optional(__S(240, __c15, 0)),
+        }),
+      ).annotate({ identifier: "AppParam" });
+    case 2:
+      return S.Array(__S(993, __c62, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          title: S.String,
+          description: S.String,
+          params: __S(994, __c62, 2),
+        }),
+      ).annotate({ identifier: "App" });
+    case 4:
+      return S.Array(__S(995, __c62, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          apps: __S(996, __c62, 4),
+        }),
+      ).annotate({ identifier: "AppListApiResponseData" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          success: S.Boolean,
+          data: __S(997, __c62, 5),
+        }),
+      ).annotate({ identifier: "AppListApiResponse" });
+  }
+}
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3917,17 +4261,17 @@ function __c54(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/disks/{id}/branches", code: 200 })),
       ).annotate({ identifier: "ListBranchesRequest" });
     case 1:
-      return S.Array(__S(96, __c6, 0));
+      return S.Array(__S(144, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(865, __c54, 1),
+          data: __S(1009, __c63, 1),
         }),
       ).annotate({ identifier: "BranchListApiResponse" });
   }
 }
-function __c55(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3946,23 +4290,23 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "DelegationEntry" });
     case 2:
-      return S.Array(__S(881, __c55, 1));
+      return S.Array(__S(1025, __c64, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          delegations: __S(882, __c55, 2),
+          delegations: __S(1026, __c64, 2),
         }),
       ).annotate({ identifier: "ApiResponseDelegationsData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(883, __c55, 3),
+          data: __S(1027, __c64, 3),
         }),
       ).annotate({ identifier: "ApiResponseDelegations" });
   }
 }
-function __c56(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3973,18 +4317,18 @@ function __c56(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/disks", code: 200 })),
       ).annotate({ identifier: "ListDisksRequest" });
     case 1:
-      return S.Array(__S(678, __c42, 6));
+      return S.Array(__S(758, __c47, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(897, __c56, 1),
+          data: __S(1041, __c65, 1),
           nextCursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiResponseDiskList" });
   }
 }
-function __c57(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3993,23 +4337,23 @@ function __c57(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/sandboxes", code: 200 })),
       ).annotate({ identifier: "ListSandboxesRequest" });
     case 1:
-      return S.Array(__S(258, __c16, 2));
+      return S.Array(__S(306, __c19, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sandboxes: S.optional(__S(913, __c57, 1)),
+          sandboxes: S.optional(__S(1057, __c66, 1)),
         }),
       ).annotate({ identifier: "ApiResponseSandboxListData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(914, __c57, 2),
+          data: __S(1058, __c66, 2),
         }),
       ).annotate({ identifier: "ApiResponseSandboxList" });
   }
 }
-function __c58(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4020,19 +4364,19 @@ function __c58(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ports: __S(240, __c15, 0),
+          ports: __S(288, __c18, 0),
         }),
       ).annotate({ identifier: "SandboxPortList" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(929, __c58, 1),
+          data: __S(1073, __c67, 1),
         }),
       ).annotate({ identifier: "ApiResponseSandboxPortList" });
   }
 }
-function __c59(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4043,24 +4387,24 @@ function __c59(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/sandboxes/{sid}/port-tokens", code: 200 })),
       ).annotate({ identifier: "ListSandboxPortTokensRequest" });
     case 1:
-      return S.Array(__S(800, __c50, 0));
+      return S.Array(__S(880, __c55, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tokens: __S(945, __c59, 1),
+          tokens: __S(1089, __c68, 1),
         }),
       ).annotate({ identifier: "SandboxPortTokenList" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(946, __c59, 2),
+          data: __S(1090, __c68, 2),
           nextCursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiResponseSandboxPortTokenList" });
   }
 }
-function __c60(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4070,7 +4414,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "PauseSandboxRequest" });
   }
 }
-function __c61(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4081,12 +4425,12 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "PrefetchRange" });
     case 1:
-      return S.Array(__S(976, __c61, 0));
+      return S.Array(__S(1120, __c70, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          ranges: __S(977, __c61, 1),
+          ranges: __S(1121, __c70, 1),
         }).pipe(T.Http({ method: "POST", uri: "/api/disks/{id}/prefetch", code: 200 })),
       ).annotate({ identifier: "PrefetchDiskRequest" });
     case 3:
@@ -4099,23 +4443,23 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "PrefetchRangeResult" });
     case 4:
-      return S.Array(__S(979, __c61, 3));
+      return S.Array(__S(1123, __c70, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          results: __S(980, __c61, 4),
+          results: __S(1124, __c70, 4),
         }),
       ).annotate({ identifier: "ApiResponsePrefetchData" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          data: __S(981, __c61, 5),
+          data: __S(1125, __c70, 5),
         }),
       ).annotate({ identifier: "ApiResponsePrefetch" });
   }
 }
-function __c62(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4128,7 +4472,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "RemoveDiskUserRequest" });
   }
 }
-function __c63(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4139,7 +4483,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "ResumeSandboxRequest" });
   }
 }
-function __c64(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4151,18 +4495,18 @@ function __c64(j: number): any {
       ).annotate({ identifier: "RevokeDelegationRequest" });
   }
 }
-function __c65(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          allowedIps: __S(192, __c12, 0),
+          allowedIps: __S(240, __c15, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/api/disks/{id}/allowed-ips", code: 200 })),
       ).annotate({ identifier: "SetAllowedIpsRequest" });
   }
 }
-function __c66(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4173,7 +4517,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "SetSandboxMountRequest" });
   }
 }
-function __c67(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4185,19 +4529,19 @@ function __c67(j: number): any {
       ).annotate({ identifier: "SetSandboxTimeoutRequest" });
   }
 }
-function __c68(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sid: S.String.pipe(T.Label()),
           wait: S.optional(S.Boolean.pipe(T.Query())),
-          mounts: S.optional(__S(257, __c16, 1)),
+          mounts: S.optional(__S(305, __c19, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/api/sandboxes/{sid}/start", code: 200 })),
       ).annotate({ identifier: "StartSandboxRequest" });
   }
 }
-function __c69(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4207,13 +4551,13 @@ function __c69(j: number): any {
       ).annotate({ identifier: "StopSandboxRequest" });
   }
 }
-function __c70(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sid: S.String.pipe(T.Label()),
-          egress: S.optional(__S(209, __c13, 1)),
+          egress: S.optional(__S(257, __c16, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/sandboxes/{sid}/network", code: 200 })),
       ).annotate({ identifier: "UpdateSandboxNetworkRequest" });
   }

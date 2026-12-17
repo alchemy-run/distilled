@@ -1,0 +1,12 @@
+{
+  "description": "Mark an app instance's output values sensitive so they decode as Redacted. createAppInstance and getAppInstance with include_secrets=true return the secrets among them, such as a Postgres database's password (`@archildata/postgres` reads `outputs.password`). The outputs are one string map, so the mark covers every value.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.archil.api#AppInstanceOutputsMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    }
+  ]
+}
