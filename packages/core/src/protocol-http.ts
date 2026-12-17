@@ -578,8 +578,7 @@ export interface BuildRequestOptions {
  * so each segment is encoded on its own and the `/` separators are kept.
  * Leading slashes are dropped because the URI template already supplies one.
  */
-export const encodeGreedyLabel = (value: string): string =>
-  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). `encodeLabel`, the one caller of this function, has refused such a value (`invalidLabel`)
+const encodeGreedyLabelOrThrow = (value: string): string =>
   value.replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
 
 /**
@@ -795,20 +794,45 @@ export const invalidLabel = (
 };
 
 /**
- * A path label value, percent-encoded, or the {@link InvalidInput} that
- * {@link invalidLabel} refuses it with. A greedy label keeps its `/` and
- * encodes each segment ({@link encodeGreedyLabel}). Use it wherever a
- * caller's value goes into a URL path, so the check can't be skipped.
+ * Check a path label value: fails with the {@link InvalidInput} that
+ * {@link invalidLabel} refuses it with. For a value that the caller puts in a
+ * URL path itself, or checks once when a layer is built.
+ */
+export const checkLabel = (
+  member: string,
+  value: unknown,
+  greedy?: boolean,
+  optional?: boolean,
+): Effect.Effect<void, InvalidInput> => {
+  const refused = invalidLabel(member, value, greedy, optional);
+  return refused === undefined ? Effect.void : Effect.fail(refused);
+};
+
+/**
+ * A path label value, percent-encoded, or a failure with the
+ * {@link InvalidInput} that {@link invalidLabel} refuses it with. A greedy
+ * label keeps its `/` and encodes each segment
+ * ({@link encodeGreedyLabelOrThrow}). Use it wherever a caller's value goes
+ * into a URL path, so the check can't be skipped.
  */
 export const encodeLabel = (
   member: string,
   value: unknown,
   greedy?: boolean,
   optional?: boolean,
-): string | InvalidInput =>
-  invalidLabel(member, value, greedy, optional) ??
-  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). `invalidLabel` has refused such a value
-  (greedy ? encodeGreedyLabel(String(value)) : encodeURIComponent(String(value)));
+): Effect.Effect<string, InvalidInput> => {
+  const refused = invalidLabel(member, value, greedy, optional);
+  if (refused !== undefined) return Effect.fail(refused);
+  const text = String(value);
+  return Effect.try({
+    try: () => (greedy ? encodeGreedyLabelOrThrow(text) : encodeURIComponent(text)),
+    catch: (cause) =>
+      new InvalidInput({
+        member,
+        message: `Input member ${member} cannot be ${JSON.stringify(String(value))}: ${String(cause)}`,
+      }),
+  });
+};
 
 /** One RFC 1123 DNS label: 1-63 letters, digits and `-`, no `-` at either end. */
 const HOST_LABEL = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/;
@@ -918,33 +942,40 @@ export const originFromConfig = (
  */
 export const buildRequest = (
   options: BuildRequestOptions,
-): Effect.Effect<HttpClientRequest.HttpClientRequest, InvalidInput | SdkError> => {
-  let request: HttpClientRequest.HttpClientRequest | InvalidInput | SdkError;
-  try {
-    // oxlint-disable-next-line distilled/or-throw -- per-call path: this one plain `try` turns whatever the request builder throws into `InvalidInput`, with no Effect step
-    request = requestOrThrow(options);
-  } catch (cause) {
-    request = unsendable(cause);
-  }
-  return request instanceof InvalidInput || request instanceof SdkError
-    ? Effect.fail(request)
-    : Effect.succeed(request);
-};
+): Effect.Effect<HttpClientRequest.HttpClientRequest, InvalidInput | SdkError> =>
+  Effect.gen(function* () {
+    const plan = planFor(options.inputAst);
+    if (plan instanceof SdkError) return yield* plan;
+    const { unwrap, input } = options;
+    const inputObj = yield* Effect.try({
+      try: () => ((unwrap ? unwrap(input) : input) ?? {}) as Record<string, unknown>,
+      catch: unsendable,
+    });
+    const labels = new Map<string, string>();
+    for (const m of plan.members) {
+      const value = m.bind === "label" ? inputObj[m.key] : undefined;
+      if (value === undefined) continue;
+      labels.set(m.key, yield* encodeLabel(m.key, value, m.greedy, m.optional));
+    }
+    return yield* Effect.try({
+      try: () => requestOrThrow(options, plan, inputObj, labels),
+      catch: unsendable,
+    });
+  });
 
-const requestOrThrow = ({
-  input,
-  unwrap,
-  inputAst,
-  baseUrl,
-  headers: baseHeaders,
-  mapMemberHeader,
-  unknownKeyToWire,
-  emptyJsonBody,
-  queryStyle,
-}: BuildRequestOptions): HttpClientRequest.HttpClientRequest | InvalidInput | SdkError => {
-  const inputObj = ((unwrap ? unwrap(input) : input) ?? {}) as Record<string, unknown>;
-  const plan = planFor(inputAst);
-  if (plan instanceof SdkError) return plan;
+const requestOrThrow = (
+  {
+    baseUrl,
+    headers: baseHeaders,
+    mapMemberHeader,
+    unknownKeyToWire,
+    emptyJsonBody,
+    queryStyle,
+  }: BuildRequestOptions,
+  plan: RequestPlan,
+  inputObj: Record<string, unknown>,
+  labels: ReadonlyMap<string, string>,
+): HttpClientRequest.HttpClientRequest => {
   const { http, rootDict, members, known } = plan;
   let hasBodyMembers = plan.hasBodyMembers;
 
@@ -972,8 +1003,7 @@ const requestOrThrow = ({
     }
     switch (m.bind) {
       case "label": {
-        const encoded = encodeLabel(m.key, value, m.greedy, m.optional);
-        if (encoded instanceof InvalidInput) return encoded;
+        const encoded = labels.get(m.key)!;
         const preserve = m.preserve;
         const label =
           preserve !== undefined && !m.greedy
