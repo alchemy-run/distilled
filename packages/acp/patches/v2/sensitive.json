@@ -1,0 +1,15 @@
+{
+  "description": "The schema types EnvVariable.value and HttpHeader.value as plain strings, but they carry credentials. The ACP session setup docs (docs/protocol/v2/session-setup.mdx, Security, at agentclientprotocol/agent-client-protocol 4ae1273ee1997e5fa8930229455f64af269cadf0) say: \"MCP server configurations can launch processes, and their `env` and `headers` values are credentials\", and their examples send `API_KEY: secret123` and `Authorization: Bearer token123\". Both values are marked sensitive so they are redacted.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agentclientprotocol.v2#EnvVariable/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agentclientprotocol.v2#HttpHeader/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

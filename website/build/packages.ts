@@ -224,6 +224,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "opencode",
       "executor",
       "radar",
+      "acp",
     ],
   ],
   [
@@ -308,6 +309,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   confluence: "wiki pages spaces docs atlassian",
   forgejo: "git gitea",
   executor: "mcp agents apps tools self-hosted",
+  acp: "agent client protocol agents editors json-rpc zed coding sessions",
   npm: "registry packages publish javascript node trusted publishing",
   linear: "issues project management",
   multica: "ai coding agents issues task board squads skills runtimes self-hosted",
