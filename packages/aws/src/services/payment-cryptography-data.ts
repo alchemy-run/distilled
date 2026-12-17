@@ -1172,9 +1172,14 @@ export interface Ibm3624PinVerification {
   PinValidationData: redacted.Redacted<string>;
   PinOffset: redacted.Redacted<string>;
 }
+export interface StoredPinBlockVerification {
+  EncryptedPinBlock: redacted.Redacted<string>;
+  PinBlockFormat: PinBlockFormatForPinData;
+}
 export type PinVerificationAttributes =
-  | { VisaPin: VisaPinVerification; Ibm3624Pin?: undefined }
-  | { VisaPin?: undefined; Ibm3624Pin: Ibm3624PinVerification };
+  | { VisaPin: VisaPinVerification; Ibm3624Pin?: undefined; StoredPinBlock?: undefined }
+  | { VisaPin?: undefined; Ibm3624Pin: Ibm3624PinVerification; StoredPinBlock?: undefined }
+  | { VisaPin?: undefined; Ibm3624Pin?: undefined; StoredPinBlock: StoredPinBlockVerification };
 export interface DukptAttributes {
   KeySerialNumber: string;
   DukptDerivationType: DukptDerivationType;
@@ -1920,9 +1925,9 @@ export type VerifyPinDataError =
   | VerificationFailedException
   | CommonErrors;
 /**
- * Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA PVV and IBM3624. For more information, see Verify PIN data in the *Amazon Web Services Payment Cryptography User Guide*.
+ * Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA PVV, IBM3624, and stored PIN block comparison. For more information, see Verify PIN data in the *Amazon Web Services Payment Cryptography User Guide*.
  *
- * A card holder PIN data is never transmitted in clear to or from Amazon Web Services Payment Cryptography. This operation uses a PIN Verification Key (PVK) for PIN or PIN Offset verification and a PIN Encryption Key (PEK) to decrypt the incoming `EncryptedPinBlock`.
+ * A card holder PIN data is never transmitted in clear to or from Amazon Web Services Payment Cryptography. For VISA PVV and IBM3624 methods, this operation uses a PIN Verification Key (PVK) for PIN or PIN Offset verification and a PIN Encryption Key (PEK) to decrypt the incoming `EncryptedPinBlock`. For the stored PIN block comparison method, both keys are PIN Encryption Keys (PEKs), and Amazon Web Services Payment Cryptography compares the PIN in the incoming `EncryptedPinBlock` with the PIN in the stored encrypted PIN block.
  *
  * For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the *Amazon Web Services Payment Cryptography User Guide*.
  *
@@ -1940,8 +1945,8 @@ export const verifyPinData: API.OperationMethod<
   VerifyPinDataError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(227, __c14, 3) as any as S.Schema<VerifyPinDataInput>,
-  output: __S(228, __c14, 4) as any as S.Schema<VerifyPinDataOutput>,
+  input: __S(228, __c14, 4) as any as S.Schema<VerifyPinDataInput>,
+  output: __S(229, __c14, 5) as any as S.Schema<VerifyPinDataOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2568,31 +2573,36 @@ function __c14(j: number): any {
         S.Struct({ PinVerificationKeyIndex: S.Number, VerificationValue: SensitiveString }),
       ).annotate({ identifier: "VisaPinVerification" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({ EncryptedPinBlock: SensitiveString, PinBlockFormat: S.String }),
+      ).annotate({ identifier: "StoredPinBlockVerification" });
+    case 2:
       return S.Union([
         /*@__PURE__*/ S.Struct({ VisaPin: __S(224, __c14, 0) }),
         /*@__PURE__*/ S.Struct({ Ibm3624Pin: __S(96, __c6, 0) }),
+        /*@__PURE__*/ S.Struct({ StoredPinBlock: __S(225, __c14, 1) }),
       ]);
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({ KeySerialNumber: S.String, DukptDerivationType: S.String }),
       ).annotate({ identifier: "DukptAttributes" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           VerificationKeyIdentifier: S.String,
           EncryptionKeyIdentifier: S.String,
-          VerificationAttributes: __S(225, __c14, 1),
+          VerificationAttributes: __S(226, __c14, 2),
           EncryptedPinBlock: SensitiveString,
           PrimaryAccountNumber: S.optional(SensitiveString),
           PinBlockFormat: S.String,
           PinDataLength: S.optional(S.Number),
-          DukptAttributes: S.optional(__S(226, __c14, 2)),
+          DukptAttributes: S.optional(__S(227, __c14, 3)),
           EncryptionWrappedKey: S.optional(__S(290, __c18, 2)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/pindata/verify" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "VerifyPinDataInput" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           VerificationKeyArn: S.String,

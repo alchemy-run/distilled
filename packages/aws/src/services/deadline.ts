@@ -2195,7 +2195,12 @@ export interface GetSessionsStatisticsAggregationRequest {
   aggregationId: string;
 }
 export type UserId = string;
-export type UsageType = "COMPUTE" | "LICENSE" | "PERSISTENT_VOLUME" | (string & {});
+export type UsageType =
+  | "COMPUTE"
+  | "LICENSE"
+  | "PERSISTENT_VOLUME"
+  | "COMPUTE_IDLE"
+  | (string & {});
 export type LicenseProduct = string;
 export interface Stats {
   min?: number | undefined;

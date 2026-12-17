@@ -177,6 +177,12 @@ export class ConflictException
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(409),
   ).pipe(C.withConflictError) {}
+export class DnsSetupNotSupportedException
+  extends /*@__PURE__*/ S.TaggedError<DnsSetupNotSupportedException>()(
+    "DnsSetupNotSupportedException",
+    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    /*@__PURE__*/ T.HttpError(400),
+  ).pipe(C.withBadRequestError) {}
 export class InternalServiceErrorException
   extends /*@__PURE__*/ S.TaggedError<InternalServiceErrorException>()(
     "InternalServiceErrorException",
@@ -382,6 +388,19 @@ export type SigningScheme =
 export interface MessageSecurityOptions {
   SigningScheme?: SigningScheme | undefined;
 }
+export interface NoContactListOptions {}
+export type ContactListName = string;
+export type TopicName = string;
+export interface ConfigurationSetListManagementOptions {
+  ContactListName: string;
+  TopicName?: string | undefined;
+}
+export type ContactListOptions =
+  | { NoContactListOptions: NoContactListOptions; ListManagementOptions?: undefined }
+  | {
+      NoContactListOptions?: undefined;
+      ListManagementOptions: ConfigurationSetListManagementOptions;
+    };
 export interface CreateConfigurationSetRequest {
   ConfigurationSetName: string;
   TrackingOptions?: TrackingOptions | undefined;
@@ -393,6 +412,7 @@ export interface CreateConfigurationSetRequest {
   VdmOptions?: VdmOptions | undefined;
   ArchivingOptions?: ArchivingOptions | undefined;
   MessageSecurityOptions?: MessageSecurityOptions | undefined;
+  ContactListOptions?: ContactListOptions | undefined;
 }
 export interface CreateConfigurationSetResponse {}
 export type EventDestinationName = string;
@@ -450,8 +470,6 @@ export interface CreateConfigurationSetEventDestinationRequest {
   EventDestination: EventDestinationDefinition;
 }
 export interface CreateConfigurationSetEventDestinationResponse {}
-export type ContactListName = string;
-export type TopicName = string;
 export type SubscriptionStatus = "OPT_IN" | "OPT_OUT" | (string & {});
 export interface TopicPreference {
   TopicName: string;
@@ -459,13 +477,15 @@ export interface TopicPreference {
 }
 export type TopicPreferenceList = TopicPreference[];
 export type UnsubscribeAll = boolean;
-export type AttributesData = string;
+export type AttributesData = redacted.Redacted<string>;
+export type DefaultContactSubscriptionStatus = "INHERIT" | "OPT_OUT" | (string & {});
 export interface CreateContactRequest {
   ContactListName: string;
   EmailAddress: string;
   TopicPreferences?: TopicPreference[] | undefined;
   UnsubscribeAll?: boolean | undefined;
-  AttributesData?: string | undefined;
+  AttributesData?: redacted.Redacted<string> | undefined;
+  DefaultSubscriptionStatus?: DefaultContactSubscriptionStatus | undefined;
 }
 export interface CreateContactResponse {}
 export type DisplayName = string;
@@ -475,13 +495,18 @@ export interface Topic {
   DisplayName: string;
   Description?: string | undefined;
   DefaultSubscriptionStatus: SubscriptionStatus;
+  SubscriptionManagement?: FeatureStatus | undefined;
 }
 export type Topics = Topic[];
+export type ContactAttributeName = string;
+export type ContactAttributeType = "STRING" | "NUMBER" | "BOOLEAN" | "DATE" | (string & {});
+export type ContactAttributesSchema = { [key: string]: ContactAttributeType | undefined };
 export interface CreateContactListRequest {
   ContactListName: string;
   Topics?: Topic[] | undefined;
   Description?: string | undefined;
   Tags?: Tag[] | undefined;
+  AttributesSchema?: { [key: string]: ContactAttributeType | undefined } | undefined;
 }
 export interface CreateContactListResponse {}
 export type EmailTemplateName = string;
@@ -587,6 +612,51 @@ export type DeliverabilityTestStatus = "IN_PROGRESS" | "COMPLETED" | (string & {
 export interface CreateDeliverabilityTestReportResponse {
   ReportId: string;
   DeliverabilityTestStatus: DeliverabilityTestStatus;
+}
+export interface DnsSetupDkim {}
+export interface DnsSetupMailFrom {}
+export interface DnsSetupDmarc {}
+export type DnsSetupSubdomainPrefix = string;
+export interface DnsSetupTracking {
+  SubdomainPrefix: string;
+}
+export type DnsSetupBimiUrl = string;
+export interface DnsSetupBimi {
+  LogoUrl: string;
+  CertificateUrl?: string | undefined;
+}
+export interface CreateDnsSetupUrlRequest {
+  EmailIdentity: string;
+  Dkim?: DnsSetupDkim | undefined;
+  MailFrom?: DnsSetupMailFrom | undefined;
+  Dmarc?: DnsSetupDmarc | undefined;
+  Tracking?: DnsSetupTracking | undefined;
+  Bimi?: DnsSetupBimi | undefined;
+}
+export type DnsSetupUrl = redacted.Redacted<string>;
+export type DnsSetupRecordsOutcome = "INCLUDED" | "SKIPPED" | (string & {});
+export type DnsSetupSkipReason =
+  | "EXISTING_RECORD"
+  | "CONFLICT"
+  | "NOT_CONFIGURED"
+  | "EXTERNAL_KEY"
+  | (string & {});
+export interface DnsSetupRecordsResult {
+  Outcome: DnsSetupRecordsOutcome;
+  Reason?: DnsSetupSkipReason | undefined;
+}
+export interface DnsSetupRecords {
+  Dkim?: DnsSetupRecordsResult | undefined;
+  MailFrom?: DnsSetupRecordsResult | undefined;
+  Dmarc?: DnsSetupRecordsResult | undefined;
+  Tracking?: DnsSetupRecordsResult | undefined;
+  Bimi?: DnsSetupRecordsResult | undefined;
+}
+export type DnsSetupProvider = string;
+export interface CreateDnsSetupUrlResponse {
+  SetupUrl?: redacted.Redacted<string> | undefined;
+  SetupRecords: DnsSetupRecords;
+  DnsProvider?: string | undefined;
 }
 export type Selector = string;
 export type PrivateKey = redacted.Redacted<string>;
@@ -749,9 +819,19 @@ export interface SuppressionListDestination {
   SuppressionListImportAction: SuppressionListImportAction;
 }
 export type ContactListImportAction = "DELETE" | "PUT" | (string & {});
+export type EmailAddressValidationConfidenceVerdictThreshold =
+  | "MEDIUM"
+  | "HIGH"
+  | "MANAGED"
+  | (string & {});
+export interface EmailAddressValidation {
+  Status: FeatureStatus;
+  ConfidenceVerdictThreshold?: EmailAddressValidationConfidenceVerdictThreshold | undefined;
+}
 export interface ContactListDestination {
   ContactListName: string;
   ContactListImportAction: ContactListImportAction;
+  EmailAddressValidation?: EmailAddressValidation | undefined;
 }
 export interface ImportDestination {
   SuppressionListDestination?: SuppressionListDestination | undefined;
@@ -917,8 +997,10 @@ export interface AccountDetails {
 export interface DashboardAttributes {
   EngagementMetrics?: FeatureStatus | undefined;
 }
+export type RecommendationActionMode = "MANUAL" | "AUTO" | (string & {});
 export interface GuardianAttributes {
   OptimizedSharedDelivery?: FeatureStatus | undefined;
+  ActionMode?: RecommendationActionMode | undefined;
 }
 export interface VdmAttributes {
   VdmEnabled: FeatureStatus;
@@ -977,6 +1059,7 @@ export interface GetConfigurationSetResponse {
   VdmOptions?: VdmOptions | undefined;
   ArchivingOptions?: ArchivingOptions | undefined;
   MessageSecurityOptions?: MessageSecurityOptions | undefined;
+  ContactListOptions?: ContactListOptions | undefined;
 }
 export interface GetConfigurationSetEventDestinationsRequest {
   ConfigurationSetName: string;
@@ -1005,13 +1088,23 @@ export interface GetContactResponse {
   TopicPreferences?: TopicPreference[] | undefined;
   TopicDefaultPreferences?: TopicPreference[] | undefined;
   UnsubscribeAll?: boolean | undefined;
-  AttributesData?: string | undefined;
+  AttributesData?: redacted.Redacted<string> | undefined;
   CreatedTimestamp?: Date | undefined;
   LastUpdatedTimestamp?: Date | undefined;
+  ContactExpiryTime?: Date | undefined;
+  DefaultSubscriptionStatus?: DefaultContactSubscriptionStatus | undefined;
 }
 export interface GetContactListRequest {
   ContactListName: string;
 }
+export type ContactAttributesSchemaStatus = "PENDING" | "ACTIVE" | (string & {});
+export interface ContactAttributesSchemaDetail {
+  Type: ContactAttributeType;
+  Status: ContactAttributesSchemaStatus;
+}
+export type ContactAttributesSchemaDetailsMap = {
+  [key: string]: ContactAttributesSchemaDetail | undefined;
+};
 export interface GetContactListResponse {
   ContactListName?: string | undefined;
   Topics?: Topic[] | undefined;
@@ -1019,6 +1112,9 @@ export interface GetContactListResponse {
   CreatedTimestamp?: Date | undefined;
   LastUpdatedTimestamp?: Date | undefined;
   Tags?: Tag[] | undefined;
+  AttributesSchemaDetails?:
+    | { [key: string]: ContactAttributesSchemaDetail | undefined }
+    | undefined;
 }
 export interface GetCustomVerificationEmailTemplateRequest {
   TemplateName: string;
@@ -1323,6 +1419,47 @@ export interface GetExportJobResponse {
   FailureInfo?: FailureInfo | undefined;
   Statistics?: ExportStatistics | undefined;
 }
+export interface GetHealthRequest {}
+export type HealthScore = number;
+export type HealthStatus =
+  | "HEALTHY"
+  | "INFO"
+  | "WARNING"
+  | "INSUFFICIENT_DATA"
+  | "DISABLED"
+  | (string & {});
+export type HealthVitalName = "READINESS" | "DELIVERY" | "ENGAGEMENT" | (string & {});
+export type HealthStatusReason =
+  | "PENDING"
+  | "STALE"
+  | "NOT_APPLICABLE"
+  | "PROBATION"
+  | "SHUTDOWN"
+  | (string & {});
+export type RecommendationTitle = string;
+export type RecommendationId = string;
+export type RecommendationIdList = string[];
+export interface HealthIssue {
+  Title: string;
+  Points: number;
+  RecommendationIds: string[];
+}
+export type HealthIssueList = HealthIssue[];
+export interface HealthVital {
+  VitalName: HealthVitalName;
+  Status: HealthStatus;
+  Reason?: HealthStatusReason | undefined;
+  Score?: number | undefined;
+  MaxScore?: number | undefined;
+  Issues: HealthIssue[];
+}
+export type HealthVitalList = HealthVital[];
+export interface GetHealthResponse {
+  Score?: number | undefined;
+  Status: HealthStatus;
+  LastUpdatedTimestamp?: Date | undefined;
+  Vitals: HealthVital[];
+}
 export interface GetImportJobRequest {
   JobId: string;
 }
@@ -1401,6 +1538,63 @@ export interface GetMultiRegionEndpointResponse {
   CreatedTimestamp?: Date | undefined;
   LastUpdatedTimestamp?: Date | undefined;
 }
+export interface GetRecommendationRequest {
+  RecommendationId: string;
+}
+export type RecommendationType =
+  | "DKIM"
+  | "DMARC"
+  | "SPF"
+  | "BIMI"
+  | "COMPLAINT"
+  | "BOUNCE"
+  | "FEEDBACK_3P"
+  | "IP_LISTING"
+  | (string & {});
+export type RecommendationDescription = string;
+export type RecommendationStatus =
+  | "OPEN"
+  | "FIXED"
+  | "PENDING_REVIEW"
+  | "ACCEPTED"
+  | "REJECTED"
+  | "MONITORING"
+  | "REVERTED"
+  | (string & {});
+export type RecommendationImpact = "LOW" | "HIGH" | "NONE" | "MEDIUM" | "CRITICAL" | (string & {});
+export type RecommendationSuccessCondition = string;
+export type RecommendationActionDescription = string;
+export type RecommendationActionType = "SES_MANAGED" | "CUSTOMER_MANAGED" | (string & {});
+export type RecommendationActionStatus =
+  | "PENDING"
+  | "IN_PROGRESS"
+  | "SUCCESS"
+  | "FAILED"
+  | (string & {});
+export type RecommendationActionReversibility = "REVERSIBLE" | "NOT_REVERSIBLE" | (string & {});
+export interface RecommendationAction {
+  Description: string;
+  ActionType: RecommendationActionType;
+  Status: RecommendationActionStatus;
+  Reversibility?: RecommendationActionReversibility | undefined;
+}
+export interface RecommendationDetails {
+  RecommendationId: string;
+  Title?: string | undefined;
+  ResourceArn?: string | undefined;
+  Type?: RecommendationType | undefined;
+  Description?: string | undefined;
+  Status: RecommendationStatus;
+  Impact?: RecommendationImpact | undefined;
+  Vital?: HealthVitalName | undefined;
+  SuccessCondition?: string | undefined;
+  CreatedTimestamp?: Date | undefined;
+  LastUpdatedTimestamp?: Date | undefined;
+  Action?: RecommendationAction | undefined;
+}
+export interface GetRecommendationResponse {
+  Recommendation: RecommendationDetails;
+}
 export type ReputationEntityReference = string;
 export type ReputationEntityType = "RESOURCE" | (string & {});
 export interface GetReputationEntityRequest {
@@ -1413,7 +1607,6 @@ export interface StatusRecord {
   Cause?: string | undefined;
   LastUpdatedTimestamp?: Date | undefined;
 }
-export type RecommendationImpact = "LOW" | "HIGH" | (string & {});
 export interface ReputationEntity {
   ReputationEntityReference?: string | undefined;
   ReputationEntityType?: ReputationEntityType | undefined;
@@ -1491,22 +1684,121 @@ export interface TopicFilter {
   TopicName?: string | undefined;
   UseDefaultIfPreferenceUnavailable?: boolean | undefined;
 }
+export type ContactAttributeLogicalOperator = "AND" | "OR" | (string & {});
+export type ContactAttributeStringOperator =
+  | "EQUALS"
+  | "NOT_EQUALS"
+  | "CONTAINS"
+  | "NOT_CONTAINS"
+  | (string & {});
+export type ContactAttributeStringValue = redacted.Redacted<string>;
+export type ContactAttributeStringValues = redacted.Redacted<string>[];
+export interface ContactAttributeStringExpression {
+  AttributeName: string;
+  Operator: ContactAttributeStringOperator;
+  Values: redacted.Redacted<string>[];
+}
+export type ContactAttributeNumberOperator =
+  | "EQUALS"
+  | "NOT_EQUALS"
+  | "GREATER_THAN"
+  | "GREATER_THAN_OR_EQUAL"
+  | "LESS_THAN"
+  | "LESS_THAN_OR_EQUAL"
+  | (string & {});
+export type ContactAttributeNumberValue = number;
+export type ContactAttributeNumberValues = number[];
+export interface ContactAttributeNumberExpression {
+  AttributeName: string;
+  Operator: ContactAttributeNumberOperator;
+  Values?: number[] | undefined;
+  Value?: number | undefined;
+}
+export type ContactAttributeBooleanOperator = "IS_TRUE" | "IS_FALSE" | (string & {});
+export interface ContactAttributeBooleanExpression {
+  AttributeName: string;
+  Operator: ContactAttributeBooleanOperator;
+}
+export type ContactAttributeDateOperator = "BEFORE" | "AFTER" | (string & {});
+export type ContactAttributeDateValue = Date;
+export interface ContactAttributeDateExpression {
+  AttributeName: string;
+  Operator: ContactAttributeDateOperator;
+  Value: Date;
+}
+export type ContactAttributeExistenceOperator = "EXISTS" | "NOT_EXISTS" | (string & {});
+export interface ContactAttributeExistenceExpression {
+  AttributeName: string;
+  Operator: ContactAttributeExistenceOperator;
+}
+export type ContactAttributeExpression =
+  | {
+      StringExpression: ContactAttributeStringExpression;
+      NumberExpression?: undefined;
+      BooleanExpression?: undefined;
+      DateExpression?: undefined;
+      ExistenceExpression?: undefined;
+    }
+  | {
+      StringExpression?: undefined;
+      NumberExpression: ContactAttributeNumberExpression;
+      BooleanExpression?: undefined;
+      DateExpression?: undefined;
+      ExistenceExpression?: undefined;
+    }
+  | {
+      StringExpression?: undefined;
+      NumberExpression?: undefined;
+      BooleanExpression: ContactAttributeBooleanExpression;
+      DateExpression?: undefined;
+      ExistenceExpression?: undefined;
+    }
+  | {
+      StringExpression?: undefined;
+      NumberExpression?: undefined;
+      BooleanExpression?: undefined;
+      DateExpression: ContactAttributeDateExpression;
+      ExistenceExpression?: undefined;
+    }
+  | {
+      StringExpression?: undefined;
+      NumberExpression?: undefined;
+      BooleanExpression?: undefined;
+      DateExpression?: undefined;
+      ExistenceExpression: ContactAttributeExistenceExpression;
+    };
+export type ContactAttributeExpressions = ContactAttributeExpression[];
+export interface ContactAttributeFilterGroup {
+  LogicalOperator: ContactAttributeLogicalOperator;
+  Expressions: ContactAttributeExpression[];
+}
+export type ContactAttributeFilterGroups = ContactAttributeFilterGroup[];
+export interface ContactAttributeFilter {
+  LogicalOperator: ContactAttributeLogicalOperator;
+  FilterGroups: ContactAttributeFilterGroup[];
+}
 export interface ListContactsFilter {
   FilteredStatus?: SubscriptionStatus | undefined;
   TopicFilter?: TopicFilter | undefined;
+  AttributeFilter?: ContactAttributeFilter | undefined;
 }
+export type ContactAttributesToGet = string[];
 export interface ListContactsRequest {
   ContactListName: string;
   Filter?: ListContactsFilter | undefined;
   PageSize?: number | undefined;
   NextToken?: string | undefined;
+  AttributesToGet?: string[] | undefined;
 }
 export interface Contact {
   EmailAddress?: string | undefined;
   TopicPreferences?: TopicPreference[] | undefined;
   TopicDefaultPreferences?: TopicPreference[] | undefined;
   UnsubscribeAll?: boolean | undefined;
+  AttributesData?: redacted.Redacted<string> | undefined;
   LastUpdatedTimestamp?: Date | undefined;
+  ContactExpiryTime?: Date | undefined;
+  DefaultSubscriptionStatus?: DefaultContactSubscriptionStatus | undefined;
 }
 export type ListOfContacts = Contact[];
 export interface ListContactsResponse {
@@ -1675,11 +1967,41 @@ export interface ListMultiRegionEndpointsResponse {
   MultiRegionEndpoints?: MultiRegionEndpoint[] | undefined;
   NextToken?: string | undefined;
 }
+export type RecommendationEventType = "EVIDENCE" | "ACTION" | "OUTCOME" | (string & {});
+export type SortOrder = "ASCENDING" | "DESCENDING" | (string & {});
+export interface ListRecommendationEventsRequest {
+  RecommendationId: string;
+  Type?: RecommendationEventType | undefined;
+  SortOrder?: SortOrder | undefined;
+  NextToken?: string | undefined;
+  PageSize?: number | undefined;
+}
+export type RecommendationEventId = string;
+export type RecommendationEventDescription = string;
+export type RecommendationEventMetadataName = string;
+export type RecommendationEventMetadataValue = redacted.Redacted<string>;
+export type RecommendationEventMetadataValues = redacted.Redacted<string>[];
+export type RecommendationEventMetadata = {
+  [key: string]: redacted.Redacted<string>[] | undefined;
+};
+export interface RecommendationEvent {
+  EventId: string;
+  Type: RecommendationEventType;
+  Timestamp: Date;
+  Description: string;
+  Metadata?: { [key: string]: redacted.Redacted<string>[] | undefined } | undefined;
+}
+export type RecommendationEventList = RecommendationEvent[];
+export interface ListRecommendationEventsResponse {
+  Events: RecommendationEvent[];
+  NextToken?: string | undefined;
+}
 export type ListRecommendationsFilterKey =
   | "TYPE"
   | "IMPACT"
   | "STATUS"
   | "RESOURCE_ARN"
+  | "VITAL"
   | (string & {});
 export type ListRecommendationFilterValue = string;
 export type ListRecommendationsFilter = {
@@ -1690,18 +2012,6 @@ export interface ListRecommendationsRequest {
   NextToken?: string | undefined;
   PageSize?: number | undefined;
 }
-export type RecommendationType =
-  | "DKIM"
-  | "DMARC"
-  | "SPF"
-  | "BIMI"
-  | "COMPLAINT"
-  | "BOUNCE"
-  | "FEEDBACK_3P"
-  | "IP_LISTING"
-  | (string & {});
-export type RecommendationDescription = string;
-export type RecommendationStatus = "OPEN" | "FIXED" | (string & {});
 export interface Recommendation {
   ResourceArn?: string | undefined;
   Type?: RecommendationType | undefined;
@@ -1710,6 +2020,9 @@ export interface Recommendation {
   CreatedTimestamp?: Date | undefined;
   LastUpdatedTimestamp?: Date | undefined;
   Impact?: RecommendationImpact | undefined;
+  RecommendationId?: string | undefined;
+  Title?: string | undefined;
+  Vital?: HealthVitalName | undefined;
 }
 export type RecommendationsList = Recommendation[];
 export interface ListRecommendationsResponse {
@@ -2080,6 +2393,7 @@ export interface UpdateConfigurationSetRequest {
   ConfigurationSetName: string;
   MessageSecurityOptions?: MessageSecurityOptions | undefined;
   TrackingOptions?: TrackingOptions | undefined;
+  ContactListOptions?: ContactListOptions | undefined;
 }
 export interface UpdateConfigurationSetResponse {}
 export interface UpdateConfigurationSetEventDestinationRequest {
@@ -2093,13 +2407,15 @@ export interface UpdateContactRequest {
   EmailAddress: string;
   TopicPreferences?: TopicPreference[] | undefined;
   UnsubscribeAll?: boolean | undefined;
-  AttributesData?: string | undefined;
+  AttributesData?: redacted.Redacted<string> | undefined;
+  DefaultSubscriptionStatus?: DefaultContactSubscriptionStatus | undefined;
 }
 export interface UpdateContactResponse {}
 export interface UpdateContactListRequest {
   ContactListName: string;
   Topics?: Topic[] | undefined;
   Description?: string | undefined;
+  AttributesSchema?: { [key: string]: ContactAttributeType | undefined } | undefined;
 }
 export interface UpdateContactListResponse {}
 export interface UpdateCustomVerificationEmailTemplateRequest {
@@ -2122,6 +2438,12 @@ export interface UpdateEmailTemplateRequest {
   TemplateContent: EmailTemplateContent;
 }
 export interface UpdateEmailTemplateResponse {}
+export type RecommendationDecision = "ACCEPTED" | "REJECTED" | "REVERTED" | (string & {});
+export interface UpdateRecommendationRequest {
+  RecommendationId: string;
+  Status?: RecommendationDecision | undefined;
+}
+export interface UpdateRecommendationResponse {}
 export interface UpdateReputationEntityCustomerManagedStatusRequest {
   ReputationEntityType: ReputationEntityType;
   ReputationEntityReference: string;
@@ -2167,8 +2489,8 @@ export const associateEmailIdentityCertificate: API.OperationMethod<
   AssociateEmailIdentityCertificateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<AssociateEmailIdentityCertificateRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<AssociateEmailIdentityCertificateResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<AssociateEmailIdentityCertificateRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<AssociateEmailIdentityCertificateResponse>,
   errors: [
     AlreadyExistsException,
     BadRequestException,
@@ -2201,8 +2523,8 @@ export const batchGetMetricData: API.OperationMethod<
   BatchGetMetricDataError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(546, __c34, 2) as any as S.Schema<BatchGetMetricDataRequest>,
-  output: __S(553, __c34, 9) as any as S.Schema<BatchGetMetricDataResponse>,
+  input: __S(642, __c40, 2) as any as S.Schema<BatchGetMetricDataRequest>,
+  output: __S(648, __c40, 8) as any as S.Schema<BatchGetMetricDataResponse>,
   errors: [
     BadRequestException,
     InternalServiceErrorException,
@@ -2231,8 +2553,8 @@ export const cancelExportJob: API.OperationMethod<
   CancelExportJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<CancelExportJobRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<CancelExportJobResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<CancelExportJobRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<CancelExportJobResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2263,8 +2585,8 @@ export const createConfigurationSet: API.OperationMethod<
   CreateConfigurationSetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<CreateConfigurationSetRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<CreateConfigurationSetResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<CreateConfigurationSetRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<CreateConfigurationSetResponse>,
   errors: [
     AlreadyExistsException,
     BadRequestException,
@@ -2303,8 +2625,8 @@ export const createConfigurationSetEventDestination: API.OperationMethod<
   CreateConfigurationSetEventDestinationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<CreateConfigurationSetEventDestinationRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<CreateConfigurationSetEventDestinationResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<CreateConfigurationSetEventDestinationRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<CreateConfigurationSetEventDestinationResponse>,
   errors: [
     AlreadyExistsException,
     BadRequestException,
@@ -2336,8 +2658,8 @@ export const createContact: API.OperationMethod<
   CreateContactError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<CreateContactRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<CreateContactResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<CreateContactRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<CreateContactResponse>,
   errors: [
     AlreadyExistsException,
     BadRequestException,
@@ -2367,8 +2689,8 @@ export const createContactList: API.OperationMethod<
   CreateContactListError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<CreateContactListRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<CreateContactListResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<CreateContactListRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<CreateContactListResponse>,
   errors: [
     AlreadyExistsException,
     BadRequestException,
@@ -2405,8 +2727,8 @@ export const createCustomVerificationEmailTemplate: API.OperationMethod<
   CreateCustomVerificationEmailTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<CreateCustomVerificationEmailTemplateRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<CreateCustomVerificationEmailTemplateResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<CreateCustomVerificationEmailTemplateRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<CreateCustomVerificationEmailTemplateResponse>,
   errors: [
     AlreadyExistsException,
     BadRequestException,
@@ -2441,8 +2763,8 @@ export const createDedicatedIpPool: API.OperationMethod<
   CreateDedicatedIpPoolError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<CreateDedicatedIpPoolRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<CreateDedicatedIpPoolResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<CreateDedicatedIpPoolRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<CreateDedicatedIpPoolResponse>,
   errors: [
     AlreadyExistsException,
     BadRequestException,
@@ -2484,8 +2806,8 @@ export const createDeliverabilityTestReport: API.OperationMethod<
   CreateDeliverabilityTestReportError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<CreateDeliverabilityTestReportRequest>,
-  output: __S(865, __c54, 1) as any as S.Schema<CreateDeliverabilityTestReportResponse>,
+  input: __S(1008, __c63, 0) as any as S.Schema<CreateDeliverabilityTestReportRequest>,
+  output: __S(1009, __c63, 1) as any as S.Schema<CreateDeliverabilityTestReportResponse>,
   errors: [
     AccountSuspendedException,
     BadRequestException,
@@ -2503,6 +2825,88 @@ export const createDeliverabilityTestReport: API.OperationMethod<
   operationName: "CreateDeliverabilityTestReport",
   telemetry: TELEMETRY,
   span: "CreateDeliverabilityTestReport",
+}));
+
+export type CreateDnsSetupUrlError =
+  | BadRequestException
+  | DnsSetupNotSupportedException
+  | InternalServiceErrorException
+  | NotFoundException
+  | TooManyRequestsException
+  | CommonErrors;
+/**
+ * Returns a DNS setup URL that you open at the DNS provider of a domain identity to
+ * review and approve the DNS records that Amazon SES recommends. Amazon SES doesn't write
+ * any DNS records itself. Your DNS provider publishes them only after you approve them
+ * there.
+ *
+ * To choose which record sets to request, supply the matching block in the request. You
+ * can request the following record sets:
+ *
+ * - `Dkim` - Easy DKIM.
+ *
+ * - `MailFrom` - A custom MAIL FROM domain.
+ *
+ * - `Dmarc` - Domain-based Message Authentication,
+ * Reporting, and Conformance (DMARC).
+ *
+ * - `Tracking` - Open and click tracking.
+ *
+ * - `Bimi` - Brand Indicators for Message Identification
+ * (BIMI).
+ *
+ * You must supply at least one of these blocks. If you don't, the request returns a
+ * `BadRequestException`.
+ *
+ * For each record set that you request, the `SetupRecords` field in the
+ * response reports whether that set was `INCLUDED` in the URL or
+ * `SKIPPED`. When a set is skipped, the field also reports the reason.
+ *
+ * Amazon SES skips a record set for one of the following reasons:
+ *
+ * - The records already exist, and Amazon SES keeps them.
+ *
+ * - The records would conflict with records that Amazon SES manages, or
+ * Amazon SES can't resolve the DNS name.
+ *
+ * - The identity has nothing to publish for the set.
+ *
+ * - The identity doesn't use Easy DKIM for signing.
+ *
+ * The response includes `SetupUrl` only when at least one requested record set
+ * is `INCLUDED`. When no record set is included, the response
+ * omits `SetupUrl` and reports the outcome for each requested set. For manual
+ * setup, get the DKIM tokens and MAIL FROM domain from `GetEmailIdentity`.
+ *
+ * The `EmailIdentity` that you specify must be a domain identity in your
+ * account. If you specify an email address identity, the request returns a
+ * `BadRequestException`. If the domain identity doesn't exist in your account,
+ * the request returns a `NotFoundException`.
+ *
+ * If the domain's DNS provider doesn't support automatic setup, the request returns a
+ * `DnsSetupNotSupportedException`.
+ */
+export const createDnsSetupUrl: API.OperationMethod<
+  CreateDnsSetupUrlRequest & RegionInput,
+  CreateDnsSetupUrlResponse,
+  CreateDnsSetupUrlError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1090, __c68, 2) as any as S.Schema<CreateDnsSetupUrlRequest>,
+  output: __S(1093, __c68, 5) as any as S.Schema<CreateDnsSetupUrlResponse>,
+  errors: [
+    BadRequestException,
+    DnsSetupNotSupportedException,
+    InternalServiceErrorException,
+    NotFoundException,
+    TooManyRequestsException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CreateDnsSetupUrl",
+  telemetry: TELEMETRY,
+  span: "CreateDnsSetupUrl",
 }));
 
 export type CreateEmailIdentityError =
@@ -2550,8 +2954,8 @@ export const createEmailIdentity: API.OperationMethod<
   CreateEmailIdentityError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<CreateEmailIdentityRequest>,
-  output: __S(945, __c59, 1) as any as S.Schema<CreateEmailIdentityResponse>,
+  input: __S(1104, __c69, 0) as any as S.Schema<CreateEmailIdentityRequest>,
+  output: __S(1105, __c69, 1) as any as S.Schema<CreateEmailIdentityResponse>,
   errors: [
     AlreadyExistsException,
     BadRequestException,
@@ -2595,8 +2999,8 @@ export const createEmailIdentityPolicy: API.OperationMethod<
   CreateEmailIdentityPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<CreateEmailIdentityPolicyRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<CreateEmailIdentityPolicyResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<CreateEmailIdentityPolicyRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<CreateEmailIdentityPolicyResponse>,
   errors: [
     AlreadyExistsException,
     BadRequestException,
@@ -2631,8 +3035,8 @@ export const createEmailTemplate: API.OperationMethod<
   CreateEmailTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<CreateEmailTemplateRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<CreateEmailTemplateResponse>,
+  input: __S(1184, __c74, 0) as any as S.Schema<CreateEmailTemplateRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<CreateEmailTemplateResponse>,
   errors: [
     AlreadyExistsException,
     BadRequestException,
@@ -2672,8 +3076,8 @@ export const createExportJob: API.OperationMethod<
   CreateExportJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<CreateExportJobRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<CreateExportJobResponse>,
+  input: __S(1200, __c75, 0) as any as S.Schema<CreateExportJobRequest>,
+  output: __S(1216, __c76, 0) as any as S.Schema<CreateExportJobResponse>,
   errors: [
     BadRequestException,
     LimitExceededException,
@@ -2702,8 +3106,8 @@ export const createImportJob: API.OperationMethod<
   CreateImportJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<CreateImportJobRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<CreateImportJobResponse>,
+  input: __S(1264, __c79, 0) as any as S.Schema<CreateImportJobRequest>,
+  output: __S(1216, __c76, 0) as any as S.Schema<CreateImportJobResponse>,
   errors: [BadRequestException, LimitExceededException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2734,8 +3138,8 @@ export const createMultiRegionEndpoint: API.OperationMethod<
   CreateMultiRegionEndpointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1153, __c72, 1) as any as S.Schema<CreateMultiRegionEndpointRequest>,
-  output: __S(1154, __c72, 2) as any as S.Schema<CreateMultiRegionEndpointResponse>,
+  input: __S(1313, __c82, 1) as any as S.Schema<CreateMultiRegionEndpointRequest>,
+  output: __S(1314, __c82, 2) as any as S.Schema<CreateMultiRegionEndpointResponse>,
   errors: [
     AlreadyExistsException,
     BadRequestException,
@@ -2774,8 +3178,8 @@ export const createTenant: API.OperationMethod<
   CreateTenantError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<CreateTenantRequest>,
-  output: __S(1201, __c75, 1) as any as S.Schema<CreateTenantResponse>,
+  input: __S(1344, __c84, 0) as any as S.Schema<CreateTenantRequest>,
+  output: __S(1361, __c85, 1) as any as S.Schema<CreateTenantResponse>,
   errors: [
     AlreadyExistsException,
     BadRequestException,
@@ -2812,8 +3216,8 @@ export const createTenantResourceAssociation: API.OperationMethod<
   CreateTenantResourceAssociationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<CreateTenantResourceAssociationRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<CreateTenantResourceAssociationResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<CreateTenantResourceAssociationRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<CreateTenantResourceAssociationResponse>,
   errors: [
     AlreadyExistsException,
     BadRequestException,
@@ -2848,8 +3252,8 @@ export const deleteConfigurationSet: API.OperationMethod<
   DeleteConfigurationSetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<DeleteConfigurationSetRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<DeleteConfigurationSetResponse>,
+  input: __S(1392, __c87, 0) as any as S.Schema<DeleteConfigurationSetRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<DeleteConfigurationSetResponse>,
   errors: [
     BadRequestException,
     ConcurrentModificationException,
@@ -2883,8 +3287,8 @@ export const deleteConfigurationSetEventDestination: API.OperationMethod<
   DeleteConfigurationSetEventDestinationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<DeleteConfigurationSetEventDestinationRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<DeleteConfigurationSetEventDestinationResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<DeleteConfigurationSetEventDestinationRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<DeleteConfigurationSetEventDestinationResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2908,8 +3312,8 @@ export const deleteContact: API.OperationMethod<
   DeleteContactError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<DeleteContactRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<DeleteContactResponse>,
+  input: __S(1424, __c89, 0) as any as S.Schema<DeleteContactRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<DeleteContactResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2927,6 +3331,9 @@ export type DeleteContactListError =
   | CommonErrors;
 /**
  * Deletes a contact list and all of the contacts on that list.
+ *
+ * While a configuration set uses the contact list in its
+ * `ContactListOptions`, the request fails.
  */
 export const deleteContactList: API.OperationMethod<
   DeleteContactListRequest & RegionInput,
@@ -2934,8 +3341,8 @@ export const deleteContactList: API.OperationMethod<
   DeleteContactListError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<DeleteContactListRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<DeleteContactListResponse>,
+  input: __S(1440, __c90, 0) as any as S.Schema<DeleteContactListRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<DeleteContactListResponse>,
   errors: [
     BadRequestException,
     ConcurrentModificationException,
@@ -2970,8 +3377,8 @@ export const deleteCustomVerificationEmailTemplate: API.OperationMethod<
   DeleteCustomVerificationEmailTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<DeleteCustomVerificationEmailTemplateRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<DeleteCustomVerificationEmailTemplateResponse>,
+  input: __S(1456, __c91, 0) as any as S.Schema<DeleteCustomVerificationEmailTemplateRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<DeleteCustomVerificationEmailTemplateResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2996,8 +3403,8 @@ export const deleteDedicatedIpPool: API.OperationMethod<
   DeleteDedicatedIpPoolError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<DeleteDedicatedIpPoolRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<DeleteDedicatedIpPoolResponse>,
+  input: __S(1472, __c92, 0) as any as S.Schema<DeleteDedicatedIpPoolRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<DeleteDedicatedIpPoolResponse>,
   errors: [
     BadRequestException,
     ConcurrentModificationException,
@@ -3028,8 +3435,8 @@ export const deleteEmailIdentity: API.OperationMethod<
   DeleteEmailIdentityError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<DeleteEmailIdentityRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<DeleteEmailIdentityResponse>,
+  input: __S(1488, __c93, 0) as any as S.Schema<DeleteEmailIdentityRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<DeleteEmailIdentityResponse>,
   errors: [
     BadRequestException,
     ConcurrentModificationException,
@@ -3070,8 +3477,8 @@ export const deleteEmailIdentityPolicy: API.OperationMethod<
   DeleteEmailIdentityPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<DeleteEmailIdentityPolicyRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<DeleteEmailIdentityPolicyResponse>,
+  input: __S(1504, __c94, 0) as any as S.Schema<DeleteEmailIdentityPolicyRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<DeleteEmailIdentityPolicyResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3097,8 +3504,8 @@ export const deleteEmailTemplate: API.OperationMethod<
   DeleteEmailTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<DeleteEmailTemplateRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<DeleteEmailTemplateResponse>,
+  input: __S(1520, __c95, 0) as any as S.Schema<DeleteEmailTemplateRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<DeleteEmailTemplateResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3126,8 +3533,8 @@ export const deleteMultiRegionEndpoint: API.OperationMethod<
   DeleteMultiRegionEndpointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<DeleteMultiRegionEndpointRequest>,
-  output: __S(1377, __c86, 1) as any as S.Schema<DeleteMultiRegionEndpointResponse>,
+  input: __S(1536, __c96, 0) as any as S.Schema<DeleteMultiRegionEndpointRequest>,
+  output: __S(1537, __c96, 1) as any as S.Schema<DeleteMultiRegionEndpointResponse>,
   errors: [
     BadRequestException,
     ConcurrentModificationException,
@@ -3159,8 +3566,8 @@ export const deleteSuppressedDestination: API.OperationMethod<
   DeleteSuppressedDestinationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<DeleteSuppressedDestinationRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<DeleteSuppressedDestinationResponse>,
+  input: __S(1552, __c97, 0) as any as S.Schema<DeleteSuppressedDestinationRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<DeleteSuppressedDestinationResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3187,8 +3594,8 @@ export const deleteTenant: API.OperationMethod<
   DeleteTenantError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<DeleteTenantRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<DeleteTenantResponse>,
+  input: __S(1568, __c98, 0) as any as S.Schema<DeleteTenantRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<DeleteTenantResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3216,8 +3623,8 @@ export const deleteTenantResourceAssociation: API.OperationMethod<
   DeleteTenantResourceAssociationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<DeleteTenantResourceAssociationRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<DeleteTenantResourceAssociationResponse>,
+  input: __S(1584, __c99, 0) as any as S.Schema<DeleteTenantResourceAssociationRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<DeleteTenantResourceAssociationResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3251,8 +3658,8 @@ export const disassociateEmailIdentityCertificate: API.OperationMethod<
   DisassociateEmailIdentityCertificateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<DisassociateEmailIdentityCertificateRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<DisassociateEmailIdentityCertificateResponse>,
+  input: __S(1600, __c100, 0) as any as S.Schema<DisassociateEmailIdentityCertificateRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<DisassociateEmailIdentityCertificateResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3273,8 +3680,8 @@ export const getAccount: API.OperationMethod<
   GetAccountError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<GetAccountRequest>,
-  output: __S(1463, __c91, 7) as any as S.Schema<GetAccountResponse>,
+  input: __S(1616, __c101, 0) as any as S.Schema<GetAccountRequest>,
+  output: __S(1623, __c101, 7) as any as S.Schema<GetAccountResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3298,8 +3705,8 @@ export const getBlacklistReports: API.OperationMethod<
   GetBlacklistReportsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<GetBlacklistReportsRequest>,
-  output: __S(1492, __c93, 4) as any as S.Schema<GetBlacklistReportsResponse>,
+  input: __S(1648, __c103, 0) as any as S.Schema<GetBlacklistReportsRequest>,
+  output: __S(1652, __c103, 4) as any as S.Schema<GetBlacklistReportsResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3330,8 +3737,8 @@ export const getConfigurationSet: API.OperationMethod<
   GetConfigurationSetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<GetConfigurationSetRequest>,
-  output: __S(1505, __c94, 1) as any as S.Schema<GetConfigurationSetResponse>,
+  input: __S(1664, __c104, 0) as any as S.Schema<GetConfigurationSetRequest>,
+  output: __S(1665, __c104, 1) as any as S.Schema<GetConfigurationSetResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3361,8 +3768,8 @@ export const getConfigurationSetEventDestinations: API.OperationMethod<
   GetConfigurationSetEventDestinationsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<GetConfigurationSetEventDestinationsRequest>,
-  output: __S(1523, __c95, 3) as any as S.Schema<GetConfigurationSetEventDestinationsResponse>,
+  input: __S(1680, __c105, 0) as any as S.Schema<GetConfigurationSetEventDestinationsRequest>,
+  output: __S(1683, __c105, 3) as any as S.Schema<GetConfigurationSetEventDestinationsResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3386,8 +3793,8 @@ export const getContact: API.OperationMethod<
   GetContactError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<GetContactRequest>,
-  output: __S(1537, __c96, 1) as any as S.Schema<GetContactResponse>,
+  input: __S(1696, __c106, 0) as any as S.Schema<GetContactRequest>,
+  output: __S(1697, __c106, 1) as any as S.Schema<GetContactResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3412,8 +3819,8 @@ export const getContactList: API.OperationMethod<
   GetContactListError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<GetContactListRequest>,
-  output: __S(1553, __c97, 1) as any as S.Schema<GetContactListResponse>,
+  input: __S(1712, __c107, 0) as any as S.Schema<GetContactListRequest>,
+  output: __S(1715, __c107, 3) as any as S.Schema<GetContactListResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3444,8 +3851,8 @@ export const getCustomVerificationEmailTemplate: API.OperationMethod<
   GetCustomVerificationEmailTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<GetCustomVerificationEmailTemplateRequest>,
-  output: __S(1569, __c98, 1) as any as S.Schema<GetCustomVerificationEmailTemplateResponse>,
+  input: __S(1728, __c108, 0) as any as S.Schema<GetCustomVerificationEmailTemplateRequest>,
+  output: __S(1729, __c108, 1) as any as S.Schema<GetCustomVerificationEmailTemplateResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3471,8 +3878,8 @@ export const getDedicatedIp: API.OperationMethod<
   GetDedicatedIpError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<GetDedicatedIpRequest>,
-  output: __S(1585, __c99, 1) as any as S.Schema<GetDedicatedIpResponse>,
+  input: __S(1744, __c109, 0) as any as S.Schema<GetDedicatedIpRequest>,
+  output: __S(1745, __c109, 1) as any as S.Schema<GetDedicatedIpResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3496,8 +3903,8 @@ export const getDedicatedIpPool: API.OperationMethod<
   GetDedicatedIpPoolError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<GetDedicatedIpPoolRequest>,
-  output: __S(1618, __c101, 2) as any as S.Schema<GetDedicatedIpPoolResponse>,
+  input: __S(1776, __c111, 0) as any as S.Schema<GetDedicatedIpPoolRequest>,
+  output: __S(1778, __c111, 2) as any as S.Schema<GetDedicatedIpPoolResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3523,8 +3930,8 @@ export const getDedicatedIps: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<GetDedicatedIpsRequest>,
-  output: __S(1634, __c102, 2) as any as S.Schema<GetDedicatedIpsResponse>,
+  input: __S(1792, __c112, 0) as any as S.Schema<GetDedicatedIpsRequest>,
+  output: __S(1794, __c112, 2) as any as S.Schema<GetDedicatedIpsResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3556,8 +3963,8 @@ export const getDeliverabilityDashboardOptions: API.OperationMethod<
   GetDeliverabilityDashboardOptionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c103, 0) as any as S.Schema<GetDeliverabilityDashboardOptionsRequest>,
-  output: __S(1649, __c103, 1) as any as S.Schema<GetDeliverabilityDashboardOptionsResponse>,
+  input: __S(1808, __c113, 0) as any as S.Schema<GetDeliverabilityDashboardOptionsRequest>,
+  output: __S(1809, __c113, 1) as any as S.Schema<GetDeliverabilityDashboardOptionsResponse>,
   errors: [BadRequestException, LimitExceededException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3581,8 +3988,8 @@ export const getDeliverabilityTestReport: API.OperationMethod<
   GetDeliverabilityTestReportError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<GetDeliverabilityTestReportRequest>,
-  output: __S(1684, __c105, 4) as any as S.Schema<GetDeliverabilityTestReportResponse>,
+  input: __S(1840, __c115, 0) as any as S.Schema<GetDeliverabilityTestReportRequest>,
+  output: __S(1844, __c115, 4) as any as S.Schema<GetDeliverabilityTestReportResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3608,8 +4015,8 @@ export const getDomainDeliverabilityCampaign: API.OperationMethod<
   GetDomainDeliverabilityCampaignError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<GetDomainDeliverabilityCampaignRequest>,
-  output: __S(1713, __c107, 1) as any as S.Schema<GetDomainDeliverabilityCampaignResponse>,
+  input: __S(1872, __c117, 0) as any as S.Schema<GetDomainDeliverabilityCampaignRequest>,
+  output: __S(1873, __c117, 1) as any as S.Schema<GetDomainDeliverabilityCampaignResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3634,8 +4041,8 @@ export const getDomainStatisticsReport: API.OperationMethod<
   GetDomainStatisticsReportError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<GetDomainStatisticsReportRequest>,
-  output: __S(1751, __c109, 7) as any as S.Schema<GetDomainStatisticsReportResponse>,
+  input: __S(1904, __c119, 0) as any as S.Schema<GetDomainStatisticsReportRequest>,
+  output: __S(1911, __c119, 7) as any as S.Schema<GetDomainStatisticsReportResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3658,8 +4065,8 @@ export const getEmailAddressInsights: API.OperationMethod<
   GetEmailAddressInsightsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<GetEmailAddressInsightsRequest>,
-  output: __S(1764, __c110, 4) as any as S.Schema<GetEmailAddressInsightsResponse>,
+  input: __S(1920, __c120, 0) as any as S.Schema<GetEmailAddressInsightsRequest>,
+  output: __S(1924, __c120, 4) as any as S.Schema<GetEmailAddressInsightsResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3685,8 +4092,8 @@ export const getEmailIdentity: API.OperationMethod<
   GetEmailIdentityError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<GetEmailIdentityRequest>,
-  output: __S(1780, __c111, 4) as any as S.Schema<GetEmailIdentityResponse>,
+  input: __S(1936, __c121, 0) as any as S.Schema<GetEmailIdentityRequest>,
+  output: __S(1940, __c121, 4) as any as S.Schema<GetEmailIdentityResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3722,8 +4129,8 @@ export const getEmailIdentityPolicies: API.OperationMethod<
   GetEmailIdentityPoliciesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<GetEmailIdentityPoliciesRequest>,
-  output: __S(1809, __c113, 1) as any as S.Schema<GetEmailIdentityPoliciesResponse>,
+  input: __S(1968, __c123, 0) as any as S.Schema<GetEmailIdentityPoliciesRequest>,
+  output: __S(1969, __c123, 1) as any as S.Schema<GetEmailIdentityPoliciesResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3750,8 +4157,8 @@ export const getEmailTemplate: API.OperationMethod<
   GetEmailTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c114, 0) as any as S.Schema<GetEmailTemplateRequest>,
-  output: __S(1825, __c114, 1) as any as S.Schema<GetEmailTemplateResponse>,
+  input: __S(1984, __c124, 0) as any as S.Schema<GetEmailTemplateRequest>,
+  output: __S(1985, __c124, 1) as any as S.Schema<GetEmailTemplateResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3779,8 +4186,8 @@ export const getExportJob: API.OperationMethod<
   GetExportJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<GetExportJobRequest>,
-  output: __S(1842, __c115, 2) as any as S.Schema<GetExportJobResponse>,
+  input: __S(2000, __c125, 0) as any as S.Schema<GetExportJobRequest>,
+  output: __S(2002, __c125, 2) as any as S.Schema<GetExportJobResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3788,6 +4195,39 @@ export const getExportJob: API.OperationMethod<
   operationName: "GetExportJob",
   telemetry: TELEMETRY,
   span: "GetExportJob",
+}));
+
+export type GetHealthError =
+  | BadRequestException
+  | InternalServiceErrorException
+  | NotFoundException
+  | TooManyRequestsException
+  | CommonErrors;
+/**
+ * Retrieves the health of your Amazon SES account in the current Amazon Web Services Region: a score out of 100, its
+ * status, and the state of each vital. For each vital, the response lists the issues that lower its score
+ * and the recommendations that fix them.
+ */
+export const getHealth: API.OperationMethod<
+  GetHealthRequest & RegionInput,
+  GetHealthResponse,
+  GetHealthError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2032, __c127, 0) as any as S.Schema<GetHealthRequest>,
+  output: __S(2037, __c127, 5) as any as S.Schema<GetHealthResponse>,
+  errors: [
+    BadRequestException,
+    InternalServiceErrorException,
+    NotFoundException,
+    TooManyRequestsException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetHealth",
+  telemetry: TELEMETRY,
+  span: "GetHealth",
 }));
 
 export type GetImportJobError =
@@ -3804,8 +4244,8 @@ export const getImportJob: API.OperationMethod<
   GetImportJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c117, 0) as any as S.Schema<GetImportJobRequest>,
-  output: __S(1873, __c117, 1) as any as S.Schema<GetImportJobResponse>,
+  input: __S(2048, __c128, 0) as any as S.Schema<GetImportJobRequest>,
+  output: __S(2049, __c128, 1) as any as S.Schema<GetImportJobResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3832,8 +4272,8 @@ export const getMessageInsights: API.OperationMethod<
   GetMessageInsightsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<GetMessageInsightsRequest>,
-  output: __S(1896, __c118, 8) as any as S.Schema<GetMessageInsightsResponse>,
+  input: __S(2064, __c129, 0) as any as S.Schema<GetMessageInsightsRequest>,
+  output: __S(2072, __c129, 8) as any as S.Schema<GetMessageInsightsResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3860,8 +4300,8 @@ export const getMultiRegionEndpoint: API.OperationMethod<
   GetMultiRegionEndpointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<GetMultiRegionEndpointRequest>,
-  output: __S(1905, __c119, 1) as any as S.Schema<GetMultiRegionEndpointResponse>,
+  input: __S(2080, __c130, 0) as any as S.Schema<GetMultiRegionEndpointRequest>,
+  output: __S(2081, __c130, 1) as any as S.Schema<GetMultiRegionEndpointResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3869,6 +4309,37 @@ export const getMultiRegionEndpoint: API.OperationMethod<
   operationName: "GetMultiRegionEndpoint",
   telemetry: TELEMETRY,
   span: "GetMultiRegionEndpoint",
+}));
+
+export type GetRecommendationError =
+  | BadRequestException
+  | InternalServiceErrorException
+  | NotFoundException
+  | TooManyRequestsException
+  | CommonErrors;
+/**
+ * Retrieves details about a recommendation for your Amazon SES account in the current Amazon Web Services Region.
+ */
+export const getRecommendation: API.OperationMethod<
+  GetRecommendationRequest & RegionInput,
+  GetRecommendationResponse,
+  GetRecommendationError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2096, __c131, 0) as any as S.Schema<GetRecommendationRequest>,
+  output: __S(2099, __c131, 3) as any as S.Schema<GetRecommendationResponse>,
+  errors: [
+    BadRequestException,
+    InternalServiceErrorException,
+    NotFoundException,
+    TooManyRequestsException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetRecommendation",
+  telemetry: TELEMETRY,
+  span: "GetRecommendation",
 }));
 
 export type GetReputationEntityError =
@@ -3892,8 +4363,8 @@ export const getReputationEntity: API.OperationMethod<
   GetReputationEntityError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c120, 0) as any as S.Schema<GetReputationEntityRequest>,
-  output: __S(1921, __c120, 1) as any as S.Schema<GetReputationEntityResponse>,
+  input: __S(2112, __c132, 0) as any as S.Schema<GetReputationEntityRequest>,
+  output: __S(2113, __c132, 1) as any as S.Schema<GetReputationEntityResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3920,8 +4391,8 @@ export const getSuppressedDestination: API.OperationMethod<
   GetSuppressedDestinationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c122, 0) as any as S.Schema<GetSuppressedDestinationRequest>,
-  output: __S(1955, __c122, 3) as any as S.Schema<GetSuppressedDestinationResponse>,
+  input: __S(2144, __c134, 0) as any as S.Schema<GetSuppressedDestinationRequest>,
+  output: __S(2147, __c134, 3) as any as S.Schema<GetSuppressedDestinationResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3946,8 +4417,8 @@ export const getTenant: API.OperationMethod<
   GetTenantError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c123, 0) as any as S.Schema<GetTenantRequest>,
-  output: __S(1969, __c123, 1) as any as S.Schema<GetTenantResponse>,
+  input: __S(2160, __c135, 0) as any as S.Schema<GetTenantRequest>,
+  output: __S(2161, __c135, 1) as any as S.Schema<GetTenantResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3977,8 +4448,8 @@ export const listConfigurationSets: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1984, __c124, 0) as any as S.Schema<ListConfigurationSetsRequest>,
-  output: __S(1985, __c124, 1) as any as S.Schema<ListConfigurationSetsResponse>,
+  input: __S(2176, __c136, 0) as any as S.Schema<ListConfigurationSetsRequest>,
+  output: __S(2177, __c136, 1) as any as S.Schema<ListConfigurationSetsResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4003,8 +4474,8 @@ export const listContactLists: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2000, __c125, 0) as any as S.Schema<ListContactListsRequest>,
-  output: __S(2003, __c125, 3) as any as S.Schema<ListContactListsResponse>,
+  input: __S(2192, __c137, 0) as any as S.Schema<ListContactListsRequest>,
+  output: __S(2195, __c137, 3) as any as S.Schema<ListContactListsResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4030,8 +4501,8 @@ export const listContacts: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2018, __c126, 2) as any as S.Schema<ListContactsRequest>,
-  output: __S(2021, __c126, 5) as any as S.Schema<ListContactsResponse>,
+  input: __S(2219, __c138, 11) as any as S.Schema<ListContactsRequest>,
+  output: __S(2222, __c138, 14) as any as S.Schema<ListContactsResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4063,8 +4534,8 @@ export const listCustomVerificationEmailTemplates: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2032, __c127, 0) as any as S.Schema<ListCustomVerificationEmailTemplatesRequest>,
-  output: __S(2035, __c127, 3) as any as S.Schema<ListCustomVerificationEmailTemplatesResponse>,
+  input: __S(2224, __c139, 0) as any as S.Schema<ListCustomVerificationEmailTemplatesRequest>,
+  output: __S(2227, __c139, 3) as any as S.Schema<ListCustomVerificationEmailTemplatesResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4090,8 +4561,8 @@ export const listDedicatedIpPools: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2048, __c128, 0) as any as S.Schema<ListDedicatedIpPoolsRequest>,
-  output: __S(2049, __c128, 1) as any as S.Schema<ListDedicatedIpPoolsResponse>,
+  input: __S(2240, __c140, 0) as any as S.Schema<ListDedicatedIpPoolsRequest>,
+  output: __S(2241, __c140, 1) as any as S.Schema<ListDedicatedIpPoolsResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4119,8 +4590,8 @@ export const listDeliverabilityTestReports: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2064, __c129, 0) as any as S.Schema<ListDeliverabilityTestReportsRequest>,
-  output: __S(2066, __c129, 2) as any as S.Schema<ListDeliverabilityTestReportsResponse>,
+  input: __S(2256, __c141, 0) as any as S.Schema<ListDeliverabilityTestReportsRequest>,
+  output: __S(2258, __c141, 2) as any as S.Schema<ListDeliverabilityTestReportsResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4148,8 +4619,8 @@ export const listDomainDeliverabilityCampaigns: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2080, __c130, 0) as any as S.Schema<ListDomainDeliverabilityCampaignsRequest>,
-  output: __S(2082, __c130, 2) as any as S.Schema<ListDomainDeliverabilityCampaignsResponse>,
+  input: __S(2272, __c142, 0) as any as S.Schema<ListDomainDeliverabilityCampaignsRequest>,
+  output: __S(2274, __c142, 2) as any as S.Schema<ListDomainDeliverabilityCampaignsResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4177,8 +4648,8 @@ export const listEmailIdentities: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2096, __c131, 0) as any as S.Schema<ListEmailIdentitiesRequest>,
-  output: __S(2099, __c131, 3) as any as S.Schema<ListEmailIdentitiesResponse>,
+  input: __S(2288, __c143, 0) as any as S.Schema<ListEmailIdentitiesRequest>,
+  output: __S(2291, __c143, 3) as any as S.Schema<ListEmailIdentitiesResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4215,8 +4686,8 @@ export const listEmailIdentityCertificates: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   IdentityCertificate
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2112, __c132, 0) as any as S.Schema<ListEmailIdentityCertificatesRequest>,
-  output: __S(2115, __c132, 3) as any as S.Schema<ListEmailIdentityCertificatesResponse>,
+  input: __S(2304, __c144, 0) as any as S.Schema<ListEmailIdentityCertificatesRequest>,
+  output: __S(2307, __c144, 3) as any as S.Schema<ListEmailIdentityCertificatesResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4246,8 +4717,8 @@ export const listEmailTemplates: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<ListEmailTemplatesRequest>,
-  output: __S(2131, __c133, 3) as any as S.Schema<ListEmailTemplatesResponse>,
+  input: __S(2320, __c145, 0) as any as S.Schema<ListEmailTemplatesRequest>,
+  output: __S(2323, __c145, 3) as any as S.Schema<ListEmailTemplatesResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4269,8 +4740,8 @@ export const listExportJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2144, __c134, 0) as any as S.Schema<ListExportJobsRequest>,
-  output: __S(2147, __c134, 3) as any as S.Schema<ListExportJobsResponse>,
+  input: __S(2336, __c146, 0) as any as S.Schema<ListExportJobsRequest>,
+  output: __S(2339, __c146, 3) as any as S.Schema<ListExportJobsResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4292,8 +4763,8 @@ export const listImportJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2160, __c135, 0) as any as S.Schema<ListImportJobsRequest>,
-  output: __S(2163, __c135, 3) as any as S.Schema<ListImportJobsResponse>,
+  input: __S(2352, __c147, 0) as any as S.Schema<ListImportJobsRequest>,
+  output: __S(2355, __c147, 3) as any as S.Schema<ListImportJobsResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4321,8 +4792,8 @@ export const listMultiRegionEndpoints: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   MultiRegionEndpoint
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2176, __c136, 0) as any as S.Schema<ListMultiRegionEndpointsRequest>,
-  output: __S(2179, __c136, 3) as any as S.Schema<ListMultiRegionEndpointsResponse>,
+  input: __S(2368, __c148, 0) as any as S.Schema<ListMultiRegionEndpointsRequest>,
+  output: __S(2371, __c148, 3) as any as S.Schema<ListMultiRegionEndpointsResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4336,6 +4807,45 @@ export const listMultiRegionEndpoints: API.PaginatedOperationMethod<
   } as const,
   telemetry: TELEMETRY,
   span: "ListMultiRegionEndpoints",
+})) as any;
+
+export type ListRecommendationEventsError =
+  | BadRequestException
+  | InternalServiceErrorException
+  | NotFoundException
+  | TooManyRequestsException
+  | CommonErrors;
+/**
+ * Lists the history of a recommendation in your Amazon SES account in the current Amazon Web Services Region: what Amazon SES
+ * observed, each decision and change, and what Amazon SES observed after a change.
+ */
+export const listRecommendationEvents: API.PaginatedOperationMethod<
+  ListRecommendationEventsRequest & RegionInput,
+  ListRecommendationEventsResponse,
+  ListRecommendationEventsError,
+  Credentials | HttpClient.HttpClient,
+  RecommendationEvent
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(2384, __c149, 0) as any as S.Schema<ListRecommendationEventsRequest>,
+  output: __S(2388, __c149, 4) as any as S.Schema<ListRecommendationEventsResponse>,
+  errors: [
+    BadRequestException,
+    InternalServiceErrorException,
+    NotFoundException,
+    TooManyRequestsException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListRecommendationEvents",
+  pagination: {
+    inputToken: "NextToken",
+    outputToken: "NextToken",
+    items: "Events",
+    pageSize: "PageSize",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "ListRecommendationEvents",
 })) as any;
 
 export type ListRecommendationsError =
@@ -4355,8 +4865,8 @@ export const listRecommendations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2192, __c137, 0) as any as S.Schema<ListRecommendationsRequest>,
-  output: __S(2195, __c137, 3) as any as S.Schema<ListRecommendationsResponse>,
+  input: __S(2400, __c150, 0) as any as S.Schema<ListRecommendationsRequest>,
+  output: __S(2403, __c150, 3) as any as S.Schema<ListRecommendationsResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4387,8 +4897,8 @@ export const listReputationEntities: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ReputationEntity
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2208, __c138, 0) as any as S.Schema<ListReputationEntitiesRequest>,
-  output: __S(2210, __c138, 2) as any as S.Schema<ListReputationEntitiesResponse>,
+  input: __S(2416, __c151, 0) as any as S.Schema<ListReputationEntitiesRequest>,
+  output: __S(2418, __c151, 2) as any as S.Schema<ListReputationEntitiesResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4423,8 +4933,8 @@ export const listResourceTenants: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ResourceTenantMetadata
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2224, __c139, 0) as any as S.Schema<ListResourceTenantsRequest>,
-  output: __S(2227, __c139, 3) as any as S.Schema<ListResourceTenantsResponse>,
+  input: __S(2432, __c152, 0) as any as S.Schema<ListResourceTenantsRequest>,
+  output: __S(2435, __c152, 3) as any as S.Schema<ListResourceTenantsResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4459,8 +4969,8 @@ export const listSuppressedDestinations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<ListSuppressedDestinationsRequest>,
-  output: __S(2243, __c140, 3) as any as S.Schema<ListSuppressedDestinationsResponse>,
+  input: __S(2448, __c153, 0) as any as S.Schema<ListSuppressedDestinationsRequest>,
+  output: __S(2451, __c153, 3) as any as S.Schema<ListSuppressedDestinationsResponse>,
   errors: [
     BadRequestException,
     InvalidNextTokenException,
@@ -4495,8 +5005,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c141, 0) as any as S.Schema<ListTagsForResourceRequest>,
-  output: __S(2257, __c141, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  input: __S(2464, __c154, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(2465, __c154, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4525,8 +5035,8 @@ export const listTenantResources: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TenantResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2272, __c142, 0) as any as S.Schema<ListTenantResourcesRequest>,
-  output: __S(2275, __c142, 3) as any as S.Schema<ListTenantResourcesResponse>,
+  input: __S(2480, __c155, 0) as any as S.Schema<ListTenantResourcesRequest>,
+  output: __S(2483, __c155, 3) as any as S.Schema<ListTenantResourcesResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4556,8 +5066,8 @@ export const listTenants: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TenantInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2288, __c143, 0) as any as S.Schema<ListTenantsRequest>,
-  output: __S(2291, __c143, 3) as any as S.Schema<ListTenantsResponse>,
+  input: __S(2496, __c156, 0) as any as S.Schema<ListTenantsRequest>,
+  output: __S(2499, __c156, 3) as any as S.Schema<ListTenantsResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4586,8 +5096,8 @@ export const putAccountDedicatedIpWarmupAttributes: API.OperationMethod<
   PutAccountDedicatedIpWarmupAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c144, 0) as any as S.Schema<PutAccountDedicatedIpWarmupAttributesRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutAccountDedicatedIpWarmupAttributesResponse>,
+  input: __S(2512, __c157, 0) as any as S.Schema<PutAccountDedicatedIpWarmupAttributesRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutAccountDedicatedIpWarmupAttributesResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4615,8 +5125,8 @@ export const putAccountDeliveryAttributes: API.OperationMethod<
   PutAccountDeliveryAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c145, 0) as any as S.Schema<PutAccountDeliveryAttributesRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutAccountDeliveryAttributesResponse>,
+  input: __S(2528, __c158, 0) as any as S.Schema<PutAccountDeliveryAttributesRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutAccountDeliveryAttributesResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4640,8 +5150,8 @@ export const putAccountDetails: API.OperationMethod<
   PutAccountDetailsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c146, 0) as any as S.Schema<PutAccountDetailsRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutAccountDetailsResponse>,
+  input: __S(2544, __c159, 0) as any as S.Schema<PutAccountDetailsRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutAccountDetailsResponse>,
   errors: [BadRequestException, ConflictException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4665,8 +5175,8 @@ export const putAccountPricingAttributes: API.OperationMethod<
   PutAccountPricingAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<PutAccountPricingAttributesRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutAccountPricingAttributesResponse>,
+  input: __S(2560, __c160, 0) as any as S.Schema<PutAccountPricingAttributesRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutAccountPricingAttributesResponse>,
   errors: [BadRequestException, ConflictException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4689,8 +5199,8 @@ export const putAccountSendingAttributes: API.OperationMethod<
   PutAccountSendingAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c148, 0) as any as S.Schema<PutAccountSendingAttributesRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutAccountSendingAttributesResponse>,
+  input: __S(2576, __c161, 0) as any as S.Schema<PutAccountSendingAttributesRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutAccountSendingAttributesResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4713,8 +5223,8 @@ export const putAccountSuppressionAttributes: API.OperationMethod<
   PutAccountSuppressionAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c149, 0) as any as S.Schema<PutAccountSuppressionAttributesRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutAccountSuppressionAttributesResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<PutAccountSuppressionAttributesRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutAccountSuppressionAttributesResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4739,8 +5249,8 @@ export const putAccountVdmAttributes: API.OperationMethod<
   PutAccountVdmAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c150, 0) as any as S.Schema<PutAccountVdmAttributesRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutAccountVdmAttributesResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<PutAccountVdmAttributesRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutAccountVdmAttributesResponse>,
   errors: [BadRequestException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4766,8 +5276,8 @@ export const putConfigurationSetArchivingOptions: API.OperationMethod<
   PutConfigurationSetArchivingOptionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2416, __c151, 0) as any as S.Schema<PutConfigurationSetArchivingOptionsRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutConfigurationSetArchivingOptionsResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<PutConfigurationSetArchivingOptionsRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutConfigurationSetArchivingOptionsResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4783,8 +5293,9 @@ export type PutConfigurationSetDeliveryOptionsError =
   | TooManyRequestsException
   | CommonErrors;
 /**
- * Associate a configuration set with a dedicated IP pool. You can use dedicated IP pools
- * to create groups of dedicated IP addresses for sending specific types of email.
+ * Specify the delivery options for a configuration set. You can associate the
+ * configuration set with a dedicated IP pool, and set its TLS policy, maximum delivery
+ * time, and shared pool delivery mode.
  */
 export const putConfigurationSetDeliveryOptions: API.OperationMethod<
   PutConfigurationSetDeliveryOptionsRequest & RegionInput,
@@ -4792,8 +5303,8 @@ export const putConfigurationSetDeliveryOptions: API.OperationMethod<
   PutConfigurationSetDeliveryOptionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c152, 0) as any as S.Schema<PutConfigurationSetDeliveryOptionsRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutConfigurationSetDeliveryOptionsResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<PutConfigurationSetDeliveryOptionsRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutConfigurationSetDeliveryOptionsResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4818,8 +5329,8 @@ export const putConfigurationSetReputationOptions: API.OperationMethod<
   PutConfigurationSetReputationOptionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2448, __c153, 0) as any as S.Schema<PutConfigurationSetReputationOptionsRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutConfigurationSetReputationOptionsResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<PutConfigurationSetReputationOptionsRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutConfigurationSetReputationOptionsResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4844,8 +5355,8 @@ export const putConfigurationSetSendingOptions: API.OperationMethod<
   PutConfigurationSetSendingOptionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<PutConfigurationSetSendingOptionsRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutConfigurationSetSendingOptionsResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<PutConfigurationSetSendingOptionsRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutConfigurationSetSendingOptionsResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4872,8 +5383,8 @@ export const putConfigurationSetSuppressionOptions: API.OperationMethod<
   PutConfigurationSetSuppressionOptionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<PutConfigurationSetSuppressionOptionsRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutConfigurationSetSuppressionOptionsResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<PutConfigurationSetSuppressionOptionsRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutConfigurationSetSuppressionOptionsResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4898,8 +5409,8 @@ export const putConfigurationSetTrackingOptions: API.OperationMethod<
   PutConfigurationSetTrackingOptionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<PutConfigurationSetTrackingOptionsRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutConfigurationSetTrackingOptionsResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<PutConfigurationSetTrackingOptionsRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutConfigurationSetTrackingOptionsResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4925,8 +5436,8 @@ export const putConfigurationSetVdmOptions: API.OperationMethod<
   PutConfigurationSetVdmOptionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<PutConfigurationSetVdmOptionsRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutConfigurationSetVdmOptionsResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<PutConfigurationSetVdmOptionsRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutConfigurationSetVdmOptionsResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4956,8 +5467,8 @@ export const putDedicatedIpInPool: API.OperationMethod<
   PutDedicatedIpInPoolError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<PutDedicatedIpInPoolRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutDedicatedIpInPoolResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<PutDedicatedIpInPoolRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutDedicatedIpInPoolResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4984,8 +5495,8 @@ export const putDedicatedIpPoolScalingAttributes: API.OperationMethod<
   PutDedicatedIpPoolScalingAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<PutDedicatedIpPoolScalingAttributesRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutDedicatedIpPoolScalingAttributesResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<PutDedicatedIpPoolScalingAttributesRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutDedicatedIpPoolScalingAttributesResponse>,
   errors: [
     BadRequestException,
     ConcurrentModificationException,
@@ -5014,8 +5525,8 @@ export const putDedicatedIpWarmupAttributes: API.OperationMethod<
   PutDedicatedIpWarmupAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<PutDedicatedIpWarmupAttributesRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutDedicatedIpWarmupAttributesResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<PutDedicatedIpWarmupAttributesRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutDedicatedIpWarmupAttributesResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5047,8 +5558,8 @@ export const putDeliverabilityDashboardOption: API.OperationMethod<
   PutDeliverabilityDashboardOptionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<PutDeliverabilityDashboardOptionRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutDeliverabilityDashboardOptionResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<PutDeliverabilityDashboardOptionRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutDeliverabilityDashboardOptionResponse>,
   errors: [
     AlreadyExistsException,
     BadRequestException,
@@ -5078,8 +5589,8 @@ export const putEmailIdentityConfigurationSetAttributes: API.OperationMethod<
   PutEmailIdentityConfigurationSetAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<PutEmailIdentityConfigurationSetAttributesRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutEmailIdentityConfigurationSetAttributesResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<PutEmailIdentityConfigurationSetAttributesRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutEmailIdentityConfigurationSetAttributesResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5103,8 +5614,8 @@ export const putEmailIdentityDkimAttributes: API.OperationMethod<
   PutEmailIdentityDkimAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<PutEmailIdentityDkimAttributesRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutEmailIdentityDkimAttributesResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<PutEmailIdentityDkimAttributesRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutEmailIdentityDkimAttributesResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5142,8 +5653,8 @@ export const putEmailIdentityDkimSigningAttributes: API.OperationMethod<
   PutEmailIdentityDkimSigningAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<PutEmailIdentityDkimSigningAttributesRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<PutEmailIdentityDkimSigningAttributesResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<PutEmailIdentityDkimSigningAttributesRequest>,
+  output: __S(241, __c15, 1) as any as S.Schema<PutEmailIdentityDkimSigningAttributesResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5178,8 +5689,8 @@ export const putEmailIdentityFeedbackAttributes: API.OperationMethod<
   PutEmailIdentityFeedbackAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<PutEmailIdentityFeedbackAttributesRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutEmailIdentityFeedbackAttributesResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<PutEmailIdentityFeedbackAttributesRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutEmailIdentityFeedbackAttributesResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5204,8 +5715,8 @@ export const putEmailIdentityMailFromAttributes: API.OperationMethod<
   PutEmailIdentityMailFromAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<PutEmailIdentityMailFromAttributesRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutEmailIdentityMailFromAttributesResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<PutEmailIdentityMailFromAttributesRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutEmailIdentityMailFromAttributesResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5232,8 +5743,8 @@ export const putSuppressedDestination: API.OperationMethod<
   PutSuppressedDestinationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<PutSuppressedDestinationRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutSuppressedDestinationResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<PutSuppressedDestinationRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutSuppressedDestinationResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5262,8 +5773,8 @@ export const putTenantSuppressionAttributes: API.OperationMethod<
   PutTenantSuppressionAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<PutTenantSuppressionAttributesRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<PutTenantSuppressionAttributesResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<PutTenantSuppressionAttributesRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<PutTenantSuppressionAttributesResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5292,8 +5803,8 @@ export const sendBulkEmail: API.OperationMethod<
   SendBulkEmailError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(245, __c15, 5) as any as S.Schema<SendBulkEmailRequest>,
-  output: __S(248, __c15, 8) as any as S.Schema<SendBulkEmailResponse>,
+  input: __S(325, __c20, 5) as any as S.Schema<SendBulkEmailRequest>,
+  output: __S(328, __c20, 8) as any as S.Schema<SendBulkEmailResponse>,
   errors: [
     AccountSuspendedException,
     BadRequestException,
@@ -5340,8 +5851,8 @@ export const sendCustomVerificationEmail: API.OperationMethod<
   SendCustomVerificationEmailError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<SendCustomVerificationEmailRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<SendCustomVerificationEmailResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<SendCustomVerificationEmailRequest>,
+  output: __S(368, __c23, 0) as any as S.Schema<SendCustomVerificationEmailResponse>,
   errors: [
     BadRequestException,
     LimitExceededException,
@@ -5393,8 +5904,8 @@ export const sendEmail: API.OperationMethod<
   SendEmailError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(305, __c19, 1) as any as S.Schema<SendEmailRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<SendEmailResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<SendEmailRequest>,
+  output: __S(368, __c23, 0) as any as S.Schema<SendEmailResponse>,
   errors: [
     AccountSuspendedException,
     BadRequestException,
@@ -5437,8 +5948,8 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<TagResourceRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<TagResourceResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<TagResourceRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<TagResourceResponse>,
   errors: [
     BadRequestException,
     ConcurrentModificationException,
@@ -5470,8 +5981,8 @@ export const testRenderEmailTemplate: API.OperationMethod<
   TestRenderEmailTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<TestRenderEmailTemplateRequest>,
-  output: __S(337, __c21, 1) as any as S.Schema<TestRenderEmailTemplateResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<TestRenderEmailTemplateRequest>,
+  output: __S(417, __c26, 1) as any as S.Schema<TestRenderEmailTemplateResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5496,8 +6007,8 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<UntagResourceRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<UntagResourceResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<UntagResourceRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [
     BadRequestException,
     ConcurrentModificationException,
@@ -5529,8 +6040,8 @@ export const updateConfigurationSet: API.OperationMethod<
   UpdateConfigurationSetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<UpdateConfigurationSetRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<UpdateConfigurationSetResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<UpdateConfigurationSetRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<UpdateConfigurationSetResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5559,8 +6070,8 @@ export const updateConfigurationSetEventDestination: API.OperationMethod<
   UpdateConfigurationSetEventDestinationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<UpdateConfigurationSetEventDestinationRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<UpdateConfigurationSetEventDestinationResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<UpdateConfigurationSetEventDestinationRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<UpdateConfigurationSetEventDestinationResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5589,8 +6100,8 @@ export const updateContact: API.OperationMethod<
   UpdateContactError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<UpdateContactRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<UpdateContactResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<UpdateContactRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<UpdateContactResponse>,
   errors: [
     BadRequestException,
     ConcurrentModificationException,
@@ -5612,7 +6123,14 @@ export type UpdateContactListError =
   | TooManyRequestsException
   | CommonErrors;
 /**
- * Updates contact list metadata. This operation does a complete replacement.
+ * Updates contact list metadata. The request replaces the description and the topics of
+ * the contact list. If you don't specify `Description` or `Topics`,
+ * Amazon SES API v2 removes it from the contact list. The contact attributes schema changes only if
+ * you specify `AttributesSchema`.
+ *
+ * The request fails if it removes a topic that a configuration set uses in its
+ * `ContactListOptions`, or if it specifies a different
+ * `SubscriptionManagement` value for an existing topic.
  */
 export const updateContactList: API.OperationMethod<
   UpdateContactListRequest & RegionInput,
@@ -5620,8 +6138,8 @@ export const updateContactList: API.OperationMethod<
   UpdateContactListError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<UpdateContactListRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<UpdateContactListResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<UpdateContactListRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<UpdateContactListResponse>,
   errors: [
     BadRequestException,
     ConcurrentModificationException,
@@ -5656,8 +6174,8 @@ export const updateCustomVerificationEmailTemplate: API.OperationMethod<
   UpdateCustomVerificationEmailTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<UpdateCustomVerificationEmailTemplateRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<UpdateCustomVerificationEmailTemplateResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<UpdateCustomVerificationEmailTemplateRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<UpdateCustomVerificationEmailTemplateResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5693,8 +6211,8 @@ export const updateEmailIdentityPolicy: API.OperationMethod<
   UpdateEmailIdentityPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<UpdateEmailIdentityPolicyRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<UpdateEmailIdentityPolicyResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<UpdateEmailIdentityPolicyRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<UpdateEmailIdentityPolicyResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5722,8 +6240,8 @@ export const updateEmailTemplate: API.OperationMethod<
   UpdateEmailTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<UpdateEmailTemplateRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<UpdateEmailTemplateResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<UpdateEmailTemplateRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<UpdateEmailTemplateResponse>,
   errors: [BadRequestException, NotFoundException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5731,6 +6249,54 @@ export const updateEmailTemplate: API.OperationMethod<
   operationName: "UpdateEmailTemplate",
   telemetry: TELEMETRY,
   span: "UpdateEmailTemplate",
+}));
+
+export type UpdateRecommendationError =
+  | BadRequestException
+  | ConflictException
+  | InternalServiceErrorException
+  | NotFoundException
+  | TooManyRequestsException
+  | CommonErrors;
+/**
+ * Records your decision on a recommendation in your Amazon SES account in the current Amazon Web Services Region.
+ * `ACCEPTED` lets Amazon SES make the change that the recommendation's action describes.
+ * `REJECTED` declines the change.
+ *
+ * A successful response confirms that your decision is recorded. Action execution is asynchronous.
+ * Use `GetRecommendation` to check progress. An action status of `SUCCESS`
+ * means the action completed. A recommendation status of `FIXED` means the success
+ * condition has been met.
+ *
+ * Retry a failed request with the same decision. Repeating a recorded decision preserves it.
+ * Retrying `ACCEPTED` can resume action execution.
+ *
+ * `ConflictException` indicates that the decision conflicts with the recommendation's
+ * current state. `BadRequestException` indicates a request with no decision to record,
+ * because it omits the optional `Status`.
+ * `NotFoundException` indicates that the recommendation or action is unavailable.
+ */
+export const updateRecommendation: API.OperationMethod<
+  UpdateRecommendationRequest & RegionInput,
+  UpdateRecommendationResponse,
+  UpdateRecommendationError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(560, __c35, 0) as any as S.Schema<UpdateRecommendationRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<UpdateRecommendationResponse>,
+  errors: [
+    BadRequestException,
+    ConflictException,
+    InternalServiceErrorException,
+    NotFoundException,
+    TooManyRequestsException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "UpdateRecommendation",
+  telemetry: TELEMETRY,
+  span: "UpdateRecommendation",
 }));
 
 export type UpdateReputationEntityCustomerManagedStatusError =
@@ -5756,10 +6322,10 @@ export const updateReputationEntityCustomerManagedStatus: API.OperationMethod<
   UpdateReputationEntityCustomerManagedStatusError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<UpdateReputationEntityCustomerManagedStatusRequest>,
+  input: __S(576, __c36, 0) as any as S.Schema<UpdateReputationEntityCustomerManagedStatusRequest>,
   output: __S(
-    528,
-    __c33,
+    624,
+    __c39,
     0,
   ) as any as S.Schema<UpdateReputationEntityCustomerManagedStatusResponse>,
   errors: [BadRequestException, ConflictException, TooManyRequestsException],
@@ -5790,8 +6356,8 @@ export const updateReputationEntityPolicy: API.OperationMethod<
   UpdateReputationEntityPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<UpdateReputationEntityPolicyRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<UpdateReputationEntityPolicyResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<UpdateReputationEntityPolicyRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<UpdateReputationEntityPolicyResponse>,
   errors: [BadRequestException, ConflictException, TooManyRequestsException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5803,6 +6369,115 @@ export const updateReputationEntityPolicy: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          SuppressedReasons: S.optional(__S(720, __c45, 0)),
+          ValidationAttributes: S.optional(__S(754, __c47, 2)),
+        }).pipe(
+          T.all(
+            T.Http({ method: "PUT", uri: "/v2/email/account/suppression" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "PutAccountSuppressionAttributesRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ VdmAttributes: __S(1633, __c102, 1) }).pipe(
+          T.all(
+            T.Http({ method: "PUT", uri: "/v2/email/account/vdm" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "PutAccountVdmAttributesRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ConfigurationSetName: S.String.pipe(T.HttpLabel("ConfigurationSetName")),
+          ArchiveArn: S.optional(S.String),
+        }).pipe(
+          T.all(
+            T.Http({
+              method: "PUT",
+              uri: "/v2/email/configuration-sets/{ConfigurationSetName}/archiving-options",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "PutConfigurationSetArchivingOptionsRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ConfigurationSetName: S.String.pipe(T.HttpLabel("ConfigurationSetName")),
+          TlsPolicy: S.optional(S.String),
+          SendingPoolName: S.optional(S.String),
+          MaxDeliverySeconds: S.optional(S.Number),
+          SharedPoolDeliveryMode: S.optional(S.String),
+        }).pipe(
+          T.all(
+            T.Http({
+              method: "PUT",
+              uri: "/v2/email/configuration-sets/{ConfigurationSetName}/delivery-options",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "PutConfigurationSetDeliveryOptionsRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ConfigurationSetName: S.String.pipe(T.HttpLabel("ConfigurationSetName")),
+          ReputationMetricsEnabled: S.optional(S.Boolean),
+        }).pipe(
+          T.all(
+            T.Http({
+              method: "PUT",
+              uri: "/v2/email/configuration-sets/{ConfigurationSetName}/reputation-options",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "PutConfigurationSetReputationOptionsRequest" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5825,15 +6500,15 @@ function __c0(j: number): any {
       ).annotate({ identifier: "PutConfigurationSetSendingOptionsRequest" });
   }
 }
-function __c1(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ConfigurationSetName: S.String.pipe(T.HttpLabel("ConfigurationSetName")),
           SuppressionScope: S.optional(S.String),
-          SuppressedReasons: S.optional(__S(608, __c38, 0)),
-          ValidationOptions: S.optional(__S(642, __c40, 2)),
+          SuppressedReasons: S.optional(__S(720, __c45, 0)),
+          ValidationOptions: S.optional(__S(754, __c47, 2)),
         }).pipe(
           T.all(
             T.Http({
@@ -5850,7 +6525,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "PutConfigurationSetSuppressionOptionsRequest" });
   }
 }
-function __c2(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5874,13 +6549,13 @@ function __c2(j: number): any {
       ).annotate({ identifier: "PutConfigurationSetTrackingOptionsRequest" });
   }
 }
-function __c3(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ConfigurationSetName: S.String.pipe(T.HttpLabel("ConfigurationSetName")),
-          VdmOptions: S.optional(__S(688, __c43, 0)),
+          VdmOptions: S.optional(__S(801, __c50, 1)),
         }).pipe(
           T.all(
             T.Http({
@@ -5897,7 +6572,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "PutConfigurationSetVdmOptionsRequest" });
   }
 }
-function __c4(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5914,7 +6589,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "PutDedicatedIpInPoolRequest" });
   }
 }
-function __c5(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5931,7 +6606,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "PutDedicatedIpPoolScalingAttributesRequest" });
   }
 }
-function __c6(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5948,13 +6623,13 @@ function __c6(j: number): any {
       ).annotate({ identifier: "PutDedicatedIpWarmupAttributesRequest" });
   }
 }
-function __c7(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           DashboardEnabled: S.Boolean,
-          SubscribedDomains: S.optional(__S(1666, __c104, 2)),
+          SubscribedDomains: S.optional(__S(1826, __c114, 2)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/v2/email/deliverability-dashboard" }),
@@ -5968,7 +6643,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "PutDeliverabilityDashboardOptionRequest" });
   }
 }
-function __c8(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5991,7 +6666,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "PutEmailIdentityConfigurationSetAttributesRequest" });
   }
 }
-function __c9(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6011,14 +6686,14 @@ function __c9(j: number): any {
       ).annotate({ identifier: "PutEmailIdentityDkimAttributesRequest" });
   }
 }
-function __c10(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           EmailIdentity: S.String.pipe(T.HttpLabel("EmailIdentity")),
           SigningAttributesOrigin: S.String,
-          SigningAttributes: S.optional(__S(960, __c60, 0)),
+          SigningAttributes: S.optional(__S(1120, __c70, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/v2/email/identities/{EmailIdentity}/dkim/signing" }),
@@ -6034,13 +6709,13 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           DkimStatus: S.optional(S.String),
-          DkimTokens: S.optional(__S(976, __c61, 0)),
+          DkimTokens: S.optional(__S(1136, __c71, 0)),
           SigningHostedZone: S.optional(S.String),
         }),
       ).annotate({ identifier: "PutEmailIdentityDkimSigningAttributesResponse" });
   }
 }
-function __c11(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6060,7 +6735,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "PutEmailIdentityFeedbackAttributesRequest" });
   }
 }
-function __c12(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6081,7 +6756,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "PutEmailIdentityMailFromAttributesRequest" });
   }
 }
-function __c13(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6102,13 +6777,13 @@ function __c13(j: number): any {
       ).annotate({ identifier: "PutSuppressedDestinationRequest" });
   }
 }
-function __c14(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           TenantName: S.String,
-          SuppressedReasons: S.optional(__S(608, __c38, 0)),
+          SuppressedReasons: S.optional(__S(720, __c45, 0)),
           SuppressionScope: S.optional(S.String),
         }).pipe(
           T.all(
@@ -6123,10 +6798,10 @@ function __c14(j: number): any {
       ).annotate({ identifier: "PutTenantSuppressionAttributesRequest" });
   }
 }
-function __c15(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ Template: S.optional(__S(882, __c55, 2)) })).annotate({
+      return S.suspend(() => S.Struct({ Template: S.optional(__S(1026, __c64, 2)) })).annotate({
         identifier: "BulkEmailContent",
       });
     case 1:
@@ -6135,34 +6810,34 @@ function __c15(j: number): any {
       });
     case 2:
       return S.suspend(() =>
-        S.Struct({ ReplacementTemplate: S.optional(__S(241, __c15, 1)) }),
+        S.Struct({ ReplacementTemplate: S.optional(__S(321, __c20, 1)) }),
       ).annotate({ identifier: "ReplacementEmailContent" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Destination: __S(256, __c16, 0),
-          ReplacementTags: S.optional(__S(929, __c58, 1)),
-          ReplacementEmailContent: S.optional(__S(242, __c15, 2)),
-          ReplacementHeaders: S.optional(__S(929, __c58, 1)),
+          Destination: __S(336, __c21, 0),
+          ReplacementTags: S.optional(__S(1073, __c67, 1)),
+          ReplacementEmailContent: S.optional(__S(322, __c20, 2)),
+          ReplacementHeaders: S.optional(__S(1073, __c67, 1)),
         }),
       ).annotate({ identifier: "BulkEmailEntry" });
     case 4:
-      return S.Array(__S(243, __c15, 3));
+      return S.Array(__S(323, __c20, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           FromEmailAddress: S.optional(S.String),
           FromEmailAddressIdentityArn: S.optional(S.String),
-          ReplyToAddresses: S.optional(__S(976, __c61, 0)),
+          ReplyToAddresses: S.optional(__S(1136, __c71, 0)),
           FeedbackForwardingEmailAddress: S.optional(S.String),
           FeedbackForwardingEmailAddressIdentityArn: S.optional(S.String),
-          DefaultEmailTags: S.optional(__S(929, __c58, 1)),
-          DefaultContent: __S(240, __c15, 0),
-          BulkEmailEntries: __S(244, __c15, 4),
+          DefaultEmailTags: S.optional(__S(1073, __c67, 1)),
+          DefaultContent: __S(320, __c20, 0),
+          BulkEmailEntries: __S(324, __c20, 4),
           ConfigurationSetName: S.optional(S.String),
           EndpointId: S.optional(S.String).pipe(T.ContextParam("EndpointId")),
           TenantName: S.optional(S.String),
-          ConfigurationOverrides: S.optional(__S(258, __c16, 2)),
+          ConfigurationOverrides: S.optional(__S(338, __c21, 2)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/email/outbound-bulk-emails" }),
@@ -6183,21 +6858,21 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "BulkEmailEntryResult" });
     case 7:
-      return S.Array(__S(246, __c15, 6));
+      return S.Array(__S(326, __c20, 6));
     case 8:
-      return S.suspend(() => S.Struct({ BulkEmailEntryResults: __S(247, __c15, 7) })).annotate({
+      return S.suspend(() => S.Struct({ BulkEmailEntryResults: __S(327, __c20, 7) })).annotate({
         identifier: "SendBulkEmailResponse",
       });
   }
 }
-function __c16(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ToAddresses: S.optional(__S(976, __c61, 0)),
-          CcAddresses: S.optional(__S(976, __c61, 0)),
-          BccAddresses: S.optional(__S(976, __c61, 0)),
+          ToAddresses: S.optional(__S(1136, __c71, 0)),
+          CcAddresses: S.optional(__S(1136, __c71, 0)),
+          BccAddresses: S.optional(__S(1136, __c71, 0)),
         }),
       ).annotate({ identifier: "Destination" });
     case 1:
@@ -6208,12 +6883,12 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "TrackingConfigurationOverrides" });
     case 2:
-      return S.suspend(() => S.Struct({ Tracking: S.optional(__S(257, __c16, 1)) })).annotate({
+      return S.suspend(() => S.Struct({ Tracking: S.optional(__S(337, __c21, 1)) })).annotate({
         identifier: "ConfigurationOverrides",
       });
   }
 }
-function __c17(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6234,7 +6909,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "SendCustomVerificationEmailRequest" });
   }
 }
-function __c18(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ MessageId: S.optional(S.String) })).annotate({
@@ -6242,28 +6917,24 @@ function __c18(j: number): any {
       });
   }
 }
-function __c19(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({ ContactListName: S.String, TopicName: S.optional(S.String) }),
-      ).annotate({ identifier: "ListManagementOptions" });
-    case 1:
       return S.suspend(() =>
         S.Struct({
           FromEmailAddress: S.optional(S.String),
           FromEmailAddressIdentityArn: S.optional(S.String),
-          Destination: S.optional(__S(256, __c16, 0)),
-          ReplyToAddresses: S.optional(__S(976, __c61, 0)),
+          Destination: S.optional(__S(336, __c21, 0)),
+          ReplyToAddresses: S.optional(__S(1136, __c71, 0)),
           FeedbackForwardingEmailAddress: S.optional(S.String),
           FeedbackForwardingEmailAddressIdentityArn: S.optional(S.String),
-          Content: __S(900, __c56, 4),
-          EmailTags: S.optional(__S(929, __c58, 1)),
+          Content: __S(1044, __c65, 4),
+          EmailTags: S.optional(__S(1073, __c67, 1)),
           ConfigurationSetName: S.optional(S.String),
           EndpointId: S.optional(S.String).pipe(T.ContextParam("EndpointId")),
           TenantName: S.optional(S.String),
-          ListManagementOptions: S.optional(__S(304, __c19, 0)),
-          ConfigurationOverrides: S.optional(__S(258, __c16, 2)),
+          ListManagementOptions: S.optional(__S(816, __c51, 0)),
+          ConfigurationOverrides: S.optional(__S(338, __c21, 2)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/email/outbound-emails" }),
@@ -6277,17 +6948,17 @@ function __c19(j: number): any {
       ).annotate({ identifier: "SendEmailRequest" });
   }
 }
-function __c20(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ResourceArn: S.String, Tags: __S(625, __c39, 1) }).pipe(
+        S.Struct({ ResourceArn: S.String, Tags: __S(737, __c46, 1) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/v2/email/tags" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "TagResourceRequest" });
   }
 }
-function __c21(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6311,27 +6982,28 @@ function __c21(j: number): any {
       });
   }
 }
-function __c22(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ResourceArn: S.String.pipe(T.HttpQuery("ResourceArn")),
-          TagKeys: __S(976, __c61, 0).pipe(T.HttpQuery("TagKeys")),
+          TagKeys: __S(1136, __c71, 0).pipe(T.HttpQuery("TagKeys")),
         }).pipe(
           T.all(T.Http({ method: "DELETE", uri: "/v2/email/tags" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UntagResourceRequest" });
   }
 }
-function __c23(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ConfigurationSetName: S.String,
-          MessageSecurityOptions: S.optional(__S(708, __c44, 4)),
-          TrackingOptions: S.optional(__S(705, __c44, 1)),
+          MessageSecurityOptions: S.optional(__S(836, __c52, 4)),
+          TrackingOptions: S.optional(__S(833, __c52, 1)),
+          ContactListOptions: S.optional(__S(837, __c52, 5)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/email/update-configuration-sets" }),
@@ -6345,14 +7017,14 @@ function __c23(j: number): any {
       ).annotate({ identifier: "UpdateConfigurationSetRequest" });
   }
 }
-function __c24(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ConfigurationSetName: S.String.pipe(T.HttpLabel("ConfigurationSetName")),
           EventDestinationName: S.String.pipe(T.HttpLabel("EventDestinationName")),
-          EventDestination: __S(736, __c46, 0),
+          EventDestination: __S(864, __c54, 0),
         }).pipe(
           T.all(
             T.Http({
@@ -6369,16 +7041,17 @@ function __c24(j: number): any {
       ).annotate({ identifier: "UpdateConfigurationSetEventDestinationRequest" });
   }
 }
-function __c25(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ContactListName: S.String.pipe(T.HttpLabel("ContactListName")),
           EmailAddress: S.String.pipe(T.HttpLabel("EmailAddress")),
-          TopicPreferences: S.optional(__S(785, __c49, 1)),
+          TopicPreferences: S.optional(__S(913, __c57, 1)),
           UnsubscribeAll: S.optional(S.Boolean),
-          AttributesData: S.optional(S.String),
+          AttributesData: S.optional(SensitiveString),
+          DefaultSubscriptionStatus: S.optional(S.String),
         }).pipe(
           T.all(
             T.Http({
@@ -6395,14 +7068,15 @@ function __c25(j: number): any {
       ).annotate({ identifier: "UpdateContactRequest" });
   }
 }
-function __c26(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ContactListName: S.String.pipe(T.HttpLabel("ContactListName")),
-          Topics: S.optional(__S(817, __c51, 1)),
+          Topics: S.optional(__S(961, __c60, 1)),
           Description: S.optional(S.String),
+          AttributesSchema: S.optional(__S(944, __c59, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/v2/email/contact-lists/{ContactListName}" }),
@@ -6416,7 +7090,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "UpdateContactListRequest" });
   }
 }
-function __c27(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6443,7 +7117,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "UpdateCustomVerificationEmailTemplateRequest" });
   }
 }
-function __c28(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6467,13 +7141,13 @@ function __c28(j: number): any {
       ).annotate({ identifier: "UpdateEmailIdentityPolicyRequest" });
   }
 }
-function __c29(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           TemplateName: S.String.pipe(T.HttpLabel("TemplateName")),
-          TemplateContent: __S(912, __c57, 0),
+          TemplateContent: __S(1056, __c66, 0),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/v2/email/templates/{TemplateName}" }),
@@ -6487,7 +7161,27 @@ function __c29(j: number): any {
       ).annotate({ identifier: "UpdateEmailTemplateRequest" });
   }
 }
-function __c30(j: number): any {
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          RecommendationId: S.String.pipe(T.HttpLabel("RecommendationId")),
+          Status: S.optional(S.String),
+        }).pipe(
+          T.all(
+            T.Http({ method: "PUT", uri: "/v2/email/vdm/recommendations/{RecommendationId}" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "UpdateRecommendationRequest" });
+  }
+}
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6511,7 +7205,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "UpdateReputationEntityCustomerManagedStatusRequest" });
   }
 }
-function __c31(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6535,7 +7229,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "UpdateReputationEntityPolicyRequest" });
   }
 }
-function __c32(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6556,7 +7250,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "AssociateEmailIdentityCertificateRequest" });
   }
 }
-function __c33(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -6564,7 +7258,7 @@ function __c33(j: number): any {
       });
   }
 }
-function __c34(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6572,16 +7266,16 @@ function __c34(j: number): any {
           Id: S.String,
           Namespace: S.String,
           Metric: S.String,
-          Dimensions: S.optional(__S(560, __c35, 0)),
+          Dimensions: S.optional(__S(656, __c41, 0)),
           StartDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           EndDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
         }),
       ).annotate({ identifier: "BatchGetMetricDataQuery" });
     case 1:
-      return S.Array(__S(544, __c34, 0));
+      return S.Array(__S(640, __c40, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ Queries: __S(545, __c34, 1) }).pipe(
+        S.Struct({ Queries: __S(641, __c40, 1) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/email/metrics/batch" }),
             svc,
@@ -6595,18 +7289,16 @@ function __c34(j: number): any {
     case 3:
       return S.Array(/*@__PURE__*/ S.Date.pipe(/*@__PURE__*/ T.TimestampFormat("epoch-seconds")));
     case 4:
-      return S.Array(S.Number);
-    case 5:
       return S.suspend(() =>
         S.Struct({
           Id: S.optional(S.String),
-          Timestamps: S.optional(__S(547, __c34, 3)),
-          Values: S.optional(__S(548, __c34, 4)),
+          Timestamps: S.optional(__S(643, __c40, 3)),
+          Values: S.optional(__S(672, __c42, 0)),
         }),
       ).annotate({ identifier: "MetricDataResult" });
+    case 5:
+      return S.Array(__S(644, __c40, 4));
     case 6:
-      return S.Array(__S(549, __c34, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
           Id: S.optional(S.String),
@@ -6614,24 +7306,30 @@ function __c34(j: number): any {
           Message: S.optional(S.String),
         }),
       ).annotate({ identifier: "MetricDataError" });
+    case 7:
+      return S.Array(__S(646, __c40, 6));
     case 8:
-      return S.Array(__S(551, __c34, 7));
-    case 9:
       return S.suspend(() =>
         S.Struct({
-          Results: S.optional(__S(550, __c34, 6)),
-          Errors: S.optional(__S(552, __c34, 8)),
+          Results: S.optional(__S(645, __c40, 5)),
+          Errors: S.optional(__S(647, __c40, 7)),
         }),
       ).annotate({ identifier: "BatchGetMetricDataResponse" });
   }
 }
-function __c35(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
-function __c36(j: number): any {
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6648,21 +7346,22 @@ function __c36(j: number): any {
       ).annotate({ identifier: "CancelExportJobRequest" });
   }
 }
-function __c37(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ConfigurationSetName: S.String,
-          TrackingOptions: S.optional(__S(705, __c44, 1)),
-          DeliveryOptions: S.optional(__S(672, __c42, 0)),
-          ReputationOptions: S.optional(__S(673, __c42, 1)),
-          SendingOptions: S.optional(__S(674, __c42, 2)),
-          Tags: S.optional(__S(625, __c39, 1)),
-          SuppressionOptions: S.optional(__S(675, __c42, 3)),
-          VdmOptions: S.optional(__S(688, __c43, 0)),
-          ArchivingOptions: S.optional(__S(676, __c42, 4)),
-          MessageSecurityOptions: S.optional(__S(708, __c44, 4)),
+          TrackingOptions: S.optional(__S(833, __c52, 1)),
+          DeliveryOptions: S.optional(__S(784, __c49, 0)),
+          ReputationOptions: S.optional(__S(785, __c49, 1)),
+          SendingOptions: S.optional(__S(786, __c49, 2)),
+          Tags: S.optional(__S(737, __c46, 1)),
+          SuppressionOptions: S.optional(__S(787, __c49, 3)),
+          VdmOptions: S.optional(__S(801, __c50, 1)),
+          ArchivingOptions: S.optional(__S(788, __c49, 4)),
+          MessageSecurityOptions: S.optional(__S(836, __c52, 4)),
+          ContactListOptions: S.optional(__S(837, __c52, 5)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/email/configuration-sets" }),
@@ -6676,23 +7375,23 @@ function __c37(j: number): any {
       ).annotate({ identifier: "CreateConfigurationSetRequest" });
   }
 }
-function __c38(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c39(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Key: S.String, Value: S.String })).annotate({
         identifier: "Tag",
       });
     case 1:
-      return S.Array(__S(624, __c39, 0));
+      return S.Array(__S(736, __c46, 0));
   }
 }
-function __c40(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ConfidenceVerdictThreshold: S.String })).annotate({
@@ -6702,28 +7401,24 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ConditionThresholdEnabled: S.String,
-          OverallConfidenceThreshold: S.optional(__S(640, __c40, 0)),
+          OverallConfidenceThreshold: S.optional(__S(752, __c47, 0)),
         }),
       ).annotate({ identifier: "SuppressionConditionThreshold" });
     case 2:
-      return S.suspend(() => S.Struct({ ConditionThreshold: __S(641, __c40, 1) })).annotate({
+      return S.suspend(() => S.Struct({ ConditionThreshold: __S(753, __c47, 1) })).annotate({
         identifier: "SuppressionValidationOptions",
       });
   }
 }
-function __c41(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ EngagementMetrics: S.optional(S.String) })).annotate({
         identifier: "DashboardOptions",
       });
-    case 1:
-      return S.suspend(() => S.Struct({ OptimizedSharedDelivery: S.optional(S.String) })).annotate({
-        identifier: "GuardianOptions",
-      });
   }
 }
-function __c42(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6748,9 +7443,9 @@ function __c42(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          SuppressedReasons: S.optional(__S(608, __c38, 0)),
+          SuppressedReasons: S.optional(__S(720, __c45, 0)),
           SuppressionScope: S.optional(S.String),
-          ValidationOptions: S.optional(__S(642, __c40, 2)),
+          ValidationOptions: S.optional(__S(754, __c47, 2)),
         }),
       ).annotate({ identifier: "SuppressionOptions" });
     case 4:
@@ -6759,18 +7454,30 @@ function __c42(j: number): any {
       });
   }
 }
-function __c43(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({ OptimizedSharedDelivery: S.optional(S.String) })).annotate({
+        identifier: "GuardianOptions",
+      });
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          DashboardOptions: S.optional(__S(656, __c41, 0)),
-          GuardianOptions: S.optional(__S(657, __c41, 1)),
+          DashboardOptions: S.optional(__S(768, __c48, 0)),
+          GuardianOptions: S.optional(__S(800, __c50, 0)),
         }),
       ).annotate({ identifier: "VdmOptions" });
   }
 }
-function __c44(j: number): any {
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ ContactListName: S.String, TopicName: S.optional(S.String) }),
+      ).annotate({ identifier: "ConfigurationSetListManagementOptions" });
+  }
+}
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6786,7 +7493,7 @@ function __c44(j: number): any {
         S.Struct({
           CustomRedirectDomain: S.optional(S.String),
           HttpsPolicy: S.optional(S.String),
-          MessageThreading: S.optional(__S(704, __c44, 0)),
+          MessageThreading: S.optional(__S(832, __c52, 0)),
         }),
       ).annotate({ identifier: "TrackingOptions" });
     case 2:
@@ -6795,23 +7502,28 @@ function __c44(j: number): any {
       });
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ DefaultScheme: __S(528, __c33, 0) }),
-        /*@__PURE__*/ S.Struct({ SmimeScheme: __S(706, __c44, 2) }),
+        /*@__PURE__*/ S.Struct({ DefaultScheme: __S(624, __c39, 0) }),
+        /*@__PURE__*/ S.Struct({ SmimeScheme: __S(834, __c52, 2) }),
       ]);
     case 4:
-      return S.suspend(() => S.Struct({ SigningScheme: S.optional(__S(707, __c44, 3)) })).annotate({
+      return S.suspend(() => S.Struct({ SigningScheme: S.optional(__S(835, __c52, 3)) })).annotate({
         identifier: "MessageSecurityOptions",
       });
+    case 5:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ NoContactListOptions: __S(624, __c39, 0) }),
+        /*@__PURE__*/ S.Struct({ ListManagementOptions: __S(816, __c51, 0) }),
+      ]);
   }
 }
-function __c45(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ConfigurationSetName: S.String.pipe(T.HttpLabel("ConfigurationSetName")),
           EventDestinationName: S.String,
-          EventDestination: __S(736, __c46, 0),
+          EventDestination: __S(864, __c54, 0),
         }).pipe(
           T.all(
             T.Http({
@@ -6828,23 +7540,23 @@ function __c45(j: number): any {
       ).annotate({ identifier: "CreateConfigurationSetEventDestinationRequest" });
   }
 }
-function __c46(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Enabled: S.optional(S.Boolean),
-          MatchingEventTypes: S.optional(__S(608, __c38, 0)),
-          KinesisFirehoseDestination: S.optional(__S(752, __c47, 0)),
-          CloudWatchDestination: S.optional(__S(755, __c47, 3)),
-          SnsDestination: S.optional(__S(756, __c47, 4)),
-          EventBridgeDestination: S.optional(__S(757, __c47, 5)),
-          PinpointDestination: S.optional(__S(758, __c47, 6)),
+          MatchingEventTypes: S.optional(__S(720, __c45, 0)),
+          KinesisFirehoseDestination: S.optional(__S(880, __c55, 0)),
+          CloudWatchDestination: S.optional(__S(883, __c55, 3)),
+          SnsDestination: S.optional(__S(884, __c55, 4)),
+          EventBridgeDestination: S.optional(__S(885, __c55, 5)),
+          PinpointDestination: S.optional(__S(886, __c55, 6)),
         }),
       ).annotate({ identifier: "EventDestinationDefinition" });
   }
 }
-function __c47(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6859,9 +7571,9 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "CloudWatchDimensionConfiguration" });
     case 2:
-      return S.Array(__S(753, __c47, 1));
+      return S.Array(__S(881, __c55, 1));
     case 3:
-      return S.suspend(() => S.Struct({ DimensionConfigurations: __S(754, __c47, 2) })).annotate({
+      return S.suspend(() => S.Struct({ DimensionConfigurations: __S(882, __c55, 2) })).annotate({
         identifier: "CloudWatchDestination",
       });
     case 4:
@@ -6878,16 +7590,17 @@ function __c47(j: number): any {
       });
   }
 }
-function __c48(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ContactListName: S.String.pipe(T.HttpLabel("ContactListName")),
           EmailAddress: S.String,
-          TopicPreferences: S.optional(__S(785, __c49, 1)),
+          TopicPreferences: S.optional(__S(913, __c57, 1)),
           UnsubscribeAll: S.optional(S.Boolean),
-          AttributesData: S.optional(S.String),
+          AttributesData: S.optional(SensitiveString),
+          DefaultSubscriptionStatus: S.optional(S.String),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/email/contact-lists/{ContactListName}/contacts" }),
@@ -6901,25 +7614,26 @@ function __c48(j: number): any {
       ).annotate({ identifier: "CreateContactRequest" });
   }
 }
-function __c49(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ TopicName: S.String, SubscriptionStatus: S.String }),
       ).annotate({ identifier: "TopicPreference" });
     case 1:
-      return S.Array(__S(784, __c49, 0));
+      return S.Array(__S(912, __c57, 0));
   }
 }
-function __c50(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ContactListName: S.String,
-          Topics: S.optional(__S(817, __c51, 1)),
+          Topics: S.optional(__S(961, __c60, 1)),
           Description: S.optional(S.String),
-          Tags: S.optional(__S(625, __c39, 1)),
+          Tags: S.optional(__S(737, __c46, 1)),
+          AttributesSchema: S.optional(__S(944, __c59, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/email/contact-lists" }),
@@ -6933,7 +7647,13 @@ function __c50(j: number): any {
       ).annotate({ identifier: "CreateContactListRequest" });
   }
 }
-function __c51(j: number): any {
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+  }
+}
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6942,13 +7662,14 @@ function __c51(j: number): any {
           DisplayName: S.String,
           Description: S.optional(S.String),
           DefaultSubscriptionStatus: S.String,
+          SubscriptionManagement: S.optional(S.String),
         }),
       ).annotate({ identifier: "Topic" });
     case 1:
-      return S.Array(__S(816, __c51, 0));
+      return S.Array(__S(960, __c60, 0));
   }
 }
-function __c52(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6957,7 +7678,7 @@ function __c52(j: number): any {
           FromEmailAddress: S.String,
           TemplateSubject: S.String,
           TemplateContent: S.String,
-          Tags: S.optional(__S(625, __c39, 1)),
+          Tags: S.optional(__S(737, __c46, 1)),
           SuccessRedirectionURL: S.String,
           FailureRedirectionURL: S.String,
         }).pipe(
@@ -6973,13 +7694,13 @@ function __c52(j: number): any {
       ).annotate({ identifier: "CreateCustomVerificationEmailTemplateRequest" });
   }
 }
-function __c53(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           PoolName: S.String,
-          Tags: S.optional(__S(625, __c39, 1)),
+          Tags: S.optional(__S(737, __c46, 1)),
           ScalingMode: S.optional(S.String),
         }).pipe(
           T.all(
@@ -6994,15 +7715,15 @@ function __c53(j: number): any {
       ).annotate({ identifier: "CreateDedicatedIpPoolRequest" });
   }
 }
-function __c54(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ReportName: S.optional(S.String),
           FromEmailAddress: S.String,
-          Content: __S(900, __c56, 4),
-          Tags: S.optional(__S(625, __c39, 1)),
+          Content: __S(1044, __c65, 4),
+          Tags: S.optional(__S(737, __c46, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/email/deliverability-dashboard/test" }),
@@ -7020,7 +7741,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "CreateDeliverabilityTestReportResponse" });
   }
 }
-function __c55(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7035,21 +7756,21 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "Attachment" });
     case 1:
-      return S.Array(__S(880, __c55, 0));
+      return S.Array(__S(1024, __c64, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TemplateName: S.optional(S.String),
           TemplateArn: S.optional(S.String),
-          TemplateContent: S.optional(__S(912, __c57, 0)),
+          TemplateContent: S.optional(__S(1056, __c66, 0)),
           TemplateData: S.optional(S.String),
-          Headers: S.optional(__S(929, __c58, 1)),
-          Attachments: S.optional(__S(881, __c55, 1)),
+          Headers: S.optional(__S(1073, __c67, 1)),
+          Attachments: S.optional(__S(1025, __c64, 1)),
         }),
       ).annotate({ identifier: "Template" });
   }
 }
-function __c56(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Data: S.String, Charset: S.optional(S.String) })).annotate({
@@ -7057,15 +7778,15 @@ function __c56(j: number): any {
       });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Text: S.optional(__S(896, __c56, 0)), Html: S.optional(__S(896, __c56, 0)) }),
+        S.Struct({ Text: S.optional(__S(1040, __c65, 0)), Html: S.optional(__S(1040, __c65, 0)) }),
       ).annotate({ identifier: "Body" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Subject: __S(896, __c56, 0),
-          Body: __S(897, __c56, 1),
-          Headers: S.optional(__S(929, __c58, 1)),
-          Attachments: S.optional(__S(881, __c55, 1)),
+          Subject: __S(1040, __c65, 0),
+          Body: __S(1041, __c65, 1),
+          Headers: S.optional(__S(1073, __c67, 1)),
+          Attachments: S.optional(__S(1025, __c64, 1)),
         }),
       ).annotate({ identifier: "Message" });
     case 3:
@@ -7073,14 +7794,14 @@ function __c56(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Simple: S.optional(__S(898, __c56, 2)),
-          Raw: S.optional(__S(899, __c56, 3)),
-          Template: S.optional(__S(882, __c55, 2)),
+          Simple: S.optional(__S(1042, __c65, 2)),
+          Raw: S.optional(__S(1043, __c65, 3)),
+          Template: S.optional(__S(1026, __c64, 2)),
         }),
       ).annotate({ identifier: "EmailContent" });
   }
 }
-function __c57(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7092,24 +7813,78 @@ function __c57(j: number): any {
       ).annotate({ identifier: "EmailTemplateContent" });
   }
 }
-function __c58(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Name: S.String, Value: S.String })).annotate({
         identifier: "MessageHeader",
       });
     case 1:
-      return S.Array(__S(928, __c58, 0));
+      return S.Array(__S(1072, __c67, 0));
   }
 }
-function __c59(j: number): any {
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ SubdomainPrefix: S.String })).annotate({
+        identifier: "DnsSetupTracking",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ LogoUrl: S.String, CertificateUrl: S.optional(S.String) }),
+      ).annotate({ identifier: "DnsSetupBimi" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          EmailIdentity: S.String.pipe(T.HttpLabel("EmailIdentity")),
+          Dkim: S.optional(__S(624, __c39, 0)),
+          MailFrom: S.optional(__S(624, __c39, 0)),
+          Dmarc: S.optional(__S(624, __c39, 0)),
+          Tracking: S.optional(__S(1088, __c68, 0)),
+          Bimi: S.optional(__S(1089, __c68, 1)),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/v2/email/identities/{EmailIdentity}/dns-setup-url" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "CreateDnsSetupUrlRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ Outcome: S.String, Reason: S.optional(S.String) }),
+      ).annotate({ identifier: "DnsSetupRecordsResult" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Dkim: S.optional(__S(1091, __c68, 3)),
+          MailFrom: S.optional(__S(1091, __c68, 3)),
+          Dmarc: S.optional(__S(1091, __c68, 3)),
+          Tracking: S.optional(__S(1091, __c68, 3)),
+          Bimi: S.optional(__S(1091, __c68, 3)),
+        }),
+      ).annotate({ identifier: "DnsSetupRecords" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          SetupUrl: S.optional(SensitiveString),
+          SetupRecords: __S(1092, __c68, 4),
+          DnsProvider: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDnsSetupUrlResponse" });
+  }
+}
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           EmailIdentity: S.String,
-          Tags: S.optional(__S(625, __c39, 1)),
-          DkimSigningAttributes: S.optional(__S(960, __c60, 0)),
+          Tags: S.optional(__S(737, __c46, 1)),
+          DkimSigningAttributes: S.optional(__S(1120, __c70, 0)),
           ConfigurationSetName: S.optional(S.String),
         }).pipe(
           T.all(
@@ -7127,12 +7902,12 @@ function __c59(j: number): any {
         S.Struct({
           IdentityType: S.optional(S.String),
           VerifiedForSendingStatus: S.optional(S.Boolean),
-          DkimAttributes: S.optional(__S(992, __c62, 0)),
+          DkimAttributes: S.optional(__S(1152, __c72, 0)),
         }),
       ).annotate({ identifier: "CreateEmailIdentityResponse" });
   }
 }
-function __c60(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7145,20 +7920,20 @@ function __c60(j: number): any {
       ).annotate({ identifier: "DkimSigningAttributes" });
   }
 }
-function __c61(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c62(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           SigningEnabled: S.optional(S.Boolean),
           Status: S.optional(S.String),
-          Tokens: S.optional(__S(976, __c61, 0)),
+          Tokens: S.optional(__S(1136, __c71, 0)),
           SigningHostedZone: S.optional(S.String),
           SigningAttributesOrigin: S.optional(S.String),
           NextSigningKeyLength: S.optional(S.String),
@@ -7168,7 +7943,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "DkimAttributes" });
   }
 }
-function __c63(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7192,14 +7967,14 @@ function __c63(j: number): any {
       ).annotate({ identifier: "CreateEmailIdentityPolicyRequest" });
   }
 }
-function __c64(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           TemplateName: S.String,
-          TemplateContent: __S(912, __c57, 0),
-          Tags: S.optional(__S(625, __c39, 1)),
+          TemplateContent: __S(1056, __c66, 0),
+          Tags: S.optional(__S(737, __c46, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/email/templates" }),
@@ -7213,13 +7988,13 @@ function __c64(j: number): any {
       ).annotate({ identifier: "CreateEmailTemplateRequest" });
   }
 }
-function __c65(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ExportDataSource: __S(1094, __c68, 6),
-          ExportDestination: __S(1095, __c68, 7),
+          ExportDataSource: __S(1254, __c78, 6),
+          ExportDestination: __S(1255, __c78, 7),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/email/export-jobs" }),
@@ -7233,7 +8008,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "CreateExportJobRequest" });
   }
 }
-function __c66(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ JobId: S.optional(S.String) })).annotate({
@@ -7241,28 +8016,28 @@ function __c66(j: number): any {
       });
   }
 }
-function __c67(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.Array(SensitiveString);
   }
 }
-function __c68(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ __S(976, __c61, 0).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(1136, __c71, 0).pipe(S.optional));
     case 1:
       return S.suspend(() =>
         S.Struct({ Name: S.optional(S.String), Aggregation: S.optional(S.String) }),
       ).annotate({ identifier: "ExportMetric" });
     case 2:
-      return S.Array(__S(1089, __c68, 1));
+      return S.Array(__S(1249, __c78, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Dimensions: __S(1088, __c68, 0),
+          Dimensions: __S(1248, __c78, 0),
           Namespace: S.String,
-          Metrics: __S(1090, __c68, 2),
+          Metrics: __S(1250, __c78, 2),
           StartDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           EndDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
         }),
@@ -7270,13 +8045,13 @@ function __c68(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          FromEmailAddress: S.optional(__S(1072, __c67, 0)),
-          Destination: S.optional(__S(1072, __c67, 0)),
-          Subject: S.optional(__S(1072, __c67, 0)),
-          Isp: S.optional(__S(976, __c61, 0)),
-          TenantName: S.optional(__S(976, __c61, 0)),
-          LastDeliveryEvent: S.optional(__S(608, __c38, 0)),
-          LastEngagementEvent: S.optional(__S(608, __c38, 0)),
+          FromEmailAddress: S.optional(__S(1232, __c77, 0)),
+          Destination: S.optional(__S(1232, __c77, 0)),
+          Subject: S.optional(__S(1232, __c77, 0)),
+          Isp: S.optional(__S(1136, __c71, 0)),
+          TenantName: S.optional(__S(1136, __c71, 0)),
+          LastDeliveryEvent: S.optional(__S(720, __c45, 0)),
+          LastEngagementEvent: S.optional(__S(720, __c45, 0)),
         }),
       ).annotate({ identifier: "MessageInsightsFilters" });
     case 5:
@@ -7284,16 +8059,16 @@ function __c68(j: number): any {
         S.Struct({
           StartDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           EndDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          Include: S.optional(__S(1092, __c68, 4)),
-          Exclude: S.optional(__S(1092, __c68, 4)),
+          Include: S.optional(__S(1252, __c78, 4)),
+          Exclude: S.optional(__S(1252, __c78, 4)),
           MaxResults: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MessageInsightsDataSource" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          MetricsDataSource: S.optional(__S(1091, __c68, 3)),
-          MessageInsightsDataSource: S.optional(__S(1093, __c68, 5)),
+          MetricsDataSource: S.optional(__S(1251, __c78, 3)),
+          MessageInsightsDataSource: S.optional(__S(1253, __c78, 5)),
         }),
       ).annotate({ identifier: "ExportDataSource" });
     case 7:
@@ -7302,13 +8077,13 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ExportDestination" });
   }
 }
-function __c69(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ImportDestination: __S(1138, __c71, 2),
-          ImportDataSource: __S(1120, __c70, 0),
+          ImportDestination: __S(1299, __c81, 3),
+          ImportDataSource: __S(1280, __c80, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/email/import-jobs" }),
@@ -7322,7 +8097,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "CreateImportJobRequest" });
   }
 }
-function __c70(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ S3Url: S.String, DataFormat: S.String })).annotate({
@@ -7330,7 +8105,7 @@ function __c70(j: number): any {
       });
   }
 }
-function __c71(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ SuppressionListImportAction: S.String })).annotate({
@@ -7338,29 +8113,37 @@ function __c71(j: number): any {
       });
     case 1:
       return S.suspend(() =>
-        S.Struct({ ContactListName: S.String, ContactListImportAction: S.String }),
-      ).annotate({ identifier: "ContactListDestination" });
+        S.Struct({ Status: S.String, ConfidenceVerdictThreshold: S.optional(S.String) }),
+      ).annotate({ identifier: "EmailAddressValidation" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          SuppressionListDestination: S.optional(__S(1136, __c71, 0)),
-          ContactListDestination: S.optional(__S(1137, __c71, 1)),
+          ContactListName: S.String,
+          ContactListImportAction: S.String,
+          EmailAddressValidation: S.optional(__S(1297, __c81, 1)),
+        }),
+      ).annotate({ identifier: "ContactListDestination" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          SuppressionListDestination: S.optional(__S(1296, __c81, 0)),
+          ContactListDestination: S.optional(__S(1298, __c81, 2)),
         }),
       ).annotate({ identifier: "ImportDestination" });
   }
 }
-function __c72(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ RoutesDetails: __S(1169, __c73, 1) })).annotate({
+      return S.suspend(() => S.Struct({ RoutesDetails: __S(1329, __c83, 1) })).annotate({
         identifier: "Details",
       });
     case 1:
       return S.suspend(() =>
         S.Struct({
           EndpointName: S.String,
-          Details: __S(1152, __c72, 0),
-          Tags: S.optional(__S(625, __c39, 1)),
+          Details: __S(1312, __c82, 0),
+          Tags: S.optional(__S(737, __c46, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/email/multi-region-endpoints" }),
@@ -7378,36 +8161,36 @@ function __c72(j: number): any {
       ).annotate({ identifier: "CreateMultiRegionEndpointResponse" });
   }
 }
-function __c73(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Region: S.String })).annotate({
         identifier: "RouteDetails",
       });
     case 1:
-      return S.Array(__S(1168, __c73, 0));
+      return S.Array(__S(1328, __c83, 0));
   }
 }
-function __c74(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           TenantName: S.String,
-          Tags: S.optional(__S(625, __c39, 1)),
-          SuppressionAttributes: S.optional(__S(1200, __c75, 0)),
+          Tags: S.optional(__S(737, __c46, 1)),
+          SuppressionAttributes: S.optional(__S(1360, __c85, 0)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/v2/email/tenants" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "CreateTenantRequest" });
   }
 }
-function __c75(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          SuppressedReasons: S.optional(__S(608, __c38, 0)),
+          SuppressedReasons: S.optional(__S(720, __c45, 0)),
           SuppressionScope: S.optional(S.String),
         }),
       ).annotate({ identifier: "TenantSuppressionAttributes" });
@@ -7418,14 +8201,14 @@ function __c75(j: number): any {
           TenantId: S.optional(S.String),
           TenantArn: S.optional(S.String),
           CreatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          Tags: S.optional(__S(625, __c39, 1)),
+          Tags: S.optional(__S(737, __c46, 1)),
           SendingStatus: S.optional(S.String),
-          SuppressionAttributes: S.optional(__S(1200, __c75, 0)),
+          SuppressionAttributes: S.optional(__S(1360, __c85, 0)),
         }),
       ).annotate({ identifier: "CreateTenantResponse" });
   }
 }
-function __c76(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7442,7 +8225,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "CreateTenantResourceAssociationRequest" });
   }
 }
-function __c77(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7462,7 +8245,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "DeleteConfigurationSetRequest" });
   }
 }
-function __c78(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7485,7 +8268,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "DeleteConfigurationSetEventDestinationRequest" });
   }
 }
-function __c79(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7508,7 +8291,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "DeleteContactRequest" });
   }
 }
-function __c80(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7525,7 +8308,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "DeleteContactListRequest" });
   }
 }
-function __c81(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7545,7 +8328,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "DeleteCustomVerificationEmailTemplateRequest" });
   }
 }
-function __c82(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7562,7 +8345,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "DeleteDedicatedIpPoolRequest" });
   }
 }
-function __c83(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7579,7 +8362,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "DeleteEmailIdentityRequest" });
   }
 }
-function __c84(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7602,7 +8385,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "DeleteEmailIdentityPolicyRequest" });
   }
 }
-function __c85(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7619,7 +8402,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "DeleteEmailTemplateRequest" });
   }
 }
-function __c86(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7640,7 +8423,7 @@ function __c86(j: number): any {
       });
   }
 }
-function __c87(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7660,7 +8443,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "DeleteSuppressedDestinationRequest" });
   }
 }
-function __c88(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7677,7 +8460,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "DeleteTenantRequest" });
   }
 }
-function __c89(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7694,7 +8477,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "DeleteTenantResourceAssociationRequest" });
   }
 }
-function __c90(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7711,7 +8494,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "DisassociateEmailIdentityCertificateRequest" });
   }
 }
-function __c91(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7730,8 +8513,8 @@ function __c91(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          SuppressedReasons: S.optional(__S(608, __c38, 0)),
-          ValidationAttributes: S.optional(__S(642, __c40, 2)),
+          SuppressedReasons: S.optional(__S(720, __c45, 0)),
+          ValidationAttributes: S.optional(__S(754, __c47, 2)),
         }),
       ).annotate({ identifier: "SuppressionAttributes" });
     case 3:
@@ -7745,8 +8528,8 @@ function __c91(j: number): any {
           WebsiteURL: S.optional(SensitiveString),
           ContactLanguage: S.optional(S.String),
           UseCaseDescription: S.optional(SensitiveString),
-          AdditionalContactEmailAddresses: S.optional(__S(1072, __c67, 0)),
-          ReviewDetails: S.optional(__S(1459, __c91, 3)),
+          AdditionalContactEmailAddresses: S.optional(__S(1232, __c77, 0)),
+          ReviewDetails: S.optional(__S(1619, __c101, 3)),
         }),
       ).annotate({ identifier: "AccountDetails" });
     case 5:
@@ -7763,35 +8546,42 @@ function __c91(j: number): any {
           DedicatedIpAutoWarmupEnabled: S.optional(S.Boolean),
           EnforcementStatus: S.optional(S.String),
           ProductionAccessEnabled: S.optional(S.Boolean),
-          SendQuota: S.optional(__S(1457, __c91, 1)),
+          SendQuota: S.optional(__S(1617, __c101, 1)),
           SendingEnabled: S.optional(S.Boolean),
-          SuppressionAttributes: S.optional(__S(1458, __c91, 2)),
-          Details: S.optional(__S(1460, __c91, 4)),
-          VdmAttributes: S.optional(__S(1472, __c92, 0)),
-          PricingAttributes: S.optional(__S(1461, __c91, 5)),
-          DeliveryAttributes: S.optional(__S(1462, __c91, 6)),
+          SuppressionAttributes: S.optional(__S(1618, __c101, 2)),
+          Details: S.optional(__S(1620, __c101, 4)),
+          VdmAttributes: S.optional(__S(1633, __c102, 1)),
+          PricingAttributes: S.optional(__S(1621, __c101, 5)),
+          DeliveryAttributes: S.optional(__S(1622, __c101, 6)),
         }),
       ).annotate({ identifier: "GetAccountResponse" });
   }
 }
-function __c92(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          OptimizedSharedDelivery: S.optional(S.String),
+          ActionMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GuardianAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           VdmEnabled: S.String,
-          DashboardAttributes: S.optional(__S(656, __c41, 0)),
-          GuardianAttributes: S.optional(__S(657, __c41, 1)),
+          DashboardAttributes: S.optional(__S(768, __c48, 0)),
+          GuardianAttributes: S.optional(__S(1632, __c102, 0)),
         }),
       ).annotate({ identifier: "VdmAttributes" });
   }
 }
-function __c93(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          BlacklistItemNames: __S(976, __c61, 0).pipe(T.HttpQuery("BlacklistItemNames")),
+          BlacklistItemNames: __S(1136, __c71, 0).pipe(T.HttpQuery("BlacklistItemNames")),
         }).pipe(
           T.all(
             T.Http({ method: "GET", uri: "/v2/email/deliverability-dashboard/blacklist-report" }),
@@ -7812,16 +8602,16 @@ function __c93(j: number): any {
         }),
       ).annotate({ identifier: "BlacklistEntry" });
     case 2:
-      return S.Array(__S(1489, __c93, 1));
+      return S.Array(__S(1649, __c103, 1));
     case 3:
-      return S.Record(S.String, /*@__PURE__*/ __S(1490, __c93, 2).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(1650, __c103, 2).pipe(S.optional));
     case 4:
-      return S.suspend(() => S.Struct({ BlacklistReport: __S(1491, __c93, 3) })).annotate({
+      return S.suspend(() => S.Struct({ BlacklistReport: __S(1651, __c103, 3) })).annotate({
         identifier: "GetBlacklistReportsResponse",
       });
   }
 }
-function __c94(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7840,20 +8630,21 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ConfigurationSetName: S.optional(S.String),
-          TrackingOptions: S.optional(__S(705, __c44, 1)),
-          DeliveryOptions: S.optional(__S(672, __c42, 0)),
-          ReputationOptions: S.optional(__S(673, __c42, 1)),
-          SendingOptions: S.optional(__S(674, __c42, 2)),
-          Tags: S.optional(__S(625, __c39, 1)),
-          SuppressionOptions: S.optional(__S(675, __c42, 3)),
-          VdmOptions: S.optional(__S(688, __c43, 0)),
-          ArchivingOptions: S.optional(__S(676, __c42, 4)),
-          MessageSecurityOptions: S.optional(__S(708, __c44, 4)),
+          TrackingOptions: S.optional(__S(833, __c52, 1)),
+          DeliveryOptions: S.optional(__S(784, __c49, 0)),
+          ReputationOptions: S.optional(__S(785, __c49, 1)),
+          SendingOptions: S.optional(__S(786, __c49, 2)),
+          Tags: S.optional(__S(737, __c46, 1)),
+          SuppressionOptions: S.optional(__S(787, __c49, 3)),
+          VdmOptions: S.optional(__S(801, __c50, 1)),
+          ArchivingOptions: S.optional(__S(788, __c49, 4)),
+          MessageSecurityOptions: S.optional(__S(836, __c52, 4)),
+          ContactListOptions: S.optional(__S(837, __c52, 5)),
         }),
       ).annotate({ identifier: "GetConfigurationSetResponse" });
   }
 }
-function __c95(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7876,23 +8667,23 @@ function __c95(j: number): any {
         S.Struct({
           Name: S.String,
           Enabled: S.optional(S.Boolean),
-          MatchingEventTypes: __S(608, __c38, 0),
-          KinesisFirehoseDestination: S.optional(__S(752, __c47, 0)),
-          CloudWatchDestination: S.optional(__S(755, __c47, 3)),
-          SnsDestination: S.optional(__S(756, __c47, 4)),
-          EventBridgeDestination: S.optional(__S(757, __c47, 5)),
-          PinpointDestination: S.optional(__S(758, __c47, 6)),
+          MatchingEventTypes: __S(720, __c45, 0),
+          KinesisFirehoseDestination: S.optional(__S(880, __c55, 0)),
+          CloudWatchDestination: S.optional(__S(883, __c55, 3)),
+          SnsDestination: S.optional(__S(884, __c55, 4)),
+          EventBridgeDestination: S.optional(__S(885, __c55, 5)),
+          PinpointDestination: S.optional(__S(886, __c55, 6)),
         }),
       ).annotate({ identifier: "EventDestination" });
     case 2:
-      return S.Array(__S(1521, __c95, 1));
+      return S.Array(__S(1681, __c105, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ EventDestinations: S.optional(__S(1522, __c95, 2)) }),
+        S.Struct({ EventDestinations: S.optional(__S(1682, __c105, 2)) }),
       ).annotate({ identifier: "GetConfigurationSetEventDestinationsResponse" });
   }
 }
-function __c96(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7918,17 +8709,19 @@ function __c96(j: number): any {
         S.Struct({
           ContactListName: S.optional(S.String),
           EmailAddress: S.optional(S.String),
-          TopicPreferences: S.optional(__S(785, __c49, 1)),
-          TopicDefaultPreferences: S.optional(__S(785, __c49, 1)),
+          TopicPreferences: S.optional(__S(913, __c57, 1)),
+          TopicDefaultPreferences: S.optional(__S(913, __c57, 1)),
           UnsubscribeAll: S.optional(S.Boolean),
-          AttributesData: S.optional(S.String),
+          AttributesData: S.optional(SensitiveString),
           CreatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          ContactExpiryTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          DefaultSubscriptionStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetContactResponse" });
   }
 }
-function __c97(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7944,19 +8737,26 @@ function __c97(j: number): any {
         ),
       ).annotate({ identifier: "GetContactListRequest" });
     case 1:
+      return S.suspend(() => S.Struct({ Type: S.String, Status: S.String })).annotate({
+        identifier: "ContactAttributesSchemaDetail",
+      });
+    case 2:
+      return S.Record(S.String, /*@__PURE__*/ __S(1713, __c107, 1).pipe(S.optional));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           ContactListName: S.optional(S.String),
-          Topics: S.optional(__S(817, __c51, 1)),
+          Topics: S.optional(__S(961, __c60, 1)),
           Description: S.optional(S.String),
           CreatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          Tags: S.optional(__S(625, __c39, 1)),
+          Tags: S.optional(__S(737, __c46, 1)),
+          AttributesSchemaDetails: S.optional(__S(1714, __c107, 2)),
         }),
       ).annotate({ identifier: "GetContactListResponse" });
   }
 }
-function __c98(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7981,14 +8781,14 @@ function __c98(j: number): any {
           FromEmailAddress: S.optional(S.String),
           TemplateSubject: S.optional(S.String),
           TemplateContent: S.optional(S.String),
-          Tags: S.optional(__S(625, __c39, 1)),
+          Tags: S.optional(__S(737, __c46, 1)),
           SuccessRedirectionURL: S.optional(S.String),
           FailureRedirectionURL: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetCustomVerificationEmailTemplateResponse" });
   }
 }
-function __c99(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8004,12 +8804,12 @@ function __c99(j: number): any {
         ),
       ).annotate({ identifier: "GetDedicatedIpRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ DedicatedIp: S.optional(__S(1600, __c100, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ DedicatedIp: S.optional(__S(1760, __c110, 0)) })).annotate({
         identifier: "GetDedicatedIpResponse",
       });
   }
 }
-function __c100(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8022,7 +8822,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "DedicatedIp" });
   }
 }
-function __c101(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8043,11 +8843,11 @@ function __c101(j: number): any {
       });
     case 2:
       return S.suspend(() =>
-        S.Struct({ DedicatedIpPool: S.optional(__S(1617, __c101, 1)) }),
+        S.Struct({ DedicatedIpPool: S.optional(__S(1777, __c111, 1)) }),
       ).annotate({ identifier: "GetDedicatedIpPoolResponse" });
   }
 }
-function __c102(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8067,17 +8867,17 @@ function __c102(j: number): any {
         ),
       ).annotate({ identifier: "GetDedicatedIpsRequest" });
     case 1:
-      return S.Array(__S(1600, __c100, 0));
+      return S.Array(__S(1760, __c110, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          DedicatedIps: S.optional(__S(1633, __c102, 1)),
+          DedicatedIps: S.optional(__S(1793, __c112, 1)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetDedicatedIpsResponse" });
   }
 }
-function __c103(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8098,31 +8898,31 @@ function __c103(j: number): any {
           DashboardEnabled: S.Boolean,
           SubscriptionExpiryDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           AccountStatus: S.optional(S.String),
-          ActiveSubscribedDomains: S.optional(__S(1666, __c104, 2)),
-          PendingExpirationSubscribedDomains: S.optional(__S(1666, __c104, 2)),
+          ActiveSubscribedDomains: S.optional(__S(1826, __c114, 2)),
+          PendingExpirationSubscribedDomains: S.optional(__S(1826, __c114, 2)),
         }),
       ).annotate({ identifier: "GetDeliverabilityDashboardOptionsResponse" });
   }
 }
-function __c104(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Global: S.optional(S.Boolean), TrackedIsps: S.optional(__S(976, __c61, 0)) }),
+        S.Struct({ Global: S.optional(S.Boolean), TrackedIsps: S.optional(__S(1136, __c71, 0)) }),
       ).annotate({ identifier: "InboxPlacementTrackingOption" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           Domain: S.optional(S.String),
           SubscriptionStartDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          InboxPlacementTrackingOption: S.optional(__S(1664, __c104, 0)),
+          InboxPlacementTrackingOption: S.optional(__S(1824, __c114, 0)),
         }),
       ).annotate({ identifier: "DomainDeliverabilityTrackingOption" });
     case 2:
-      return S.Array(__S(1665, __c104, 1));
+      return S.Array(__S(1825, __c114, 1));
   }
 }
-function __c105(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8154,24 +8954,24 @@ function __c105(j: number): any {
       return S.suspend(() =>
         S.Struct({
           IspName: S.optional(S.String),
-          PlacementStatistics: S.optional(__S(1681, __c105, 1)),
+          PlacementStatistics: S.optional(__S(1841, __c115, 1)),
         }),
       ).annotate({ identifier: "IspPlacement" });
     case 3:
-      return S.Array(__S(1682, __c105, 2));
+      return S.Array(__S(1842, __c115, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          DeliverabilityTestReport: __S(1696, __c106, 0),
-          OverallPlacement: __S(1681, __c105, 1),
-          IspPlacements: __S(1683, __c105, 3),
+          DeliverabilityTestReport: __S(1856, __c116, 0),
+          OverallPlacement: __S(1841, __c115, 1),
+          IspPlacements: __S(1843, __c115, 3),
           Message: S.optional(S.String),
-          Tags: S.optional(__S(625, __c39, 1)),
+          Tags: S.optional(__S(737, __c46, 1)),
         }),
       ).annotate({ identifier: "GetDeliverabilityTestReportResponse" });
   }
 }
-function __c106(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8186,7 +8986,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "DeliverabilityTestReport" });
   }
 }
-function __c107(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8206,11 +9006,11 @@ function __c107(j: number): any {
       ).annotate({ identifier: "GetDomainDeliverabilityCampaignRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ DomainDeliverabilityCampaign: __S(1728, __c108, 0) }),
+        S.Struct({ DomainDeliverabilityCampaign: __S(1888, __c118, 0) }),
       ).annotate({ identifier: "GetDomainDeliverabilityCampaignResponse" });
   }
 }
-function __c108(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8219,7 +9019,7 @@ function __c108(j: number): any {
           ImageUrl: S.optional(S.String),
           Subject: S.optional(S.String),
           FromAddress: S.optional(S.String),
-          SendingIps: S.optional(__S(976, __c61, 0)),
+          SendingIps: S.optional(__S(1136, __c71, 0)),
           FirstSeenDateTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastSeenDateTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           InboxCount: S.optional(S.Number),
@@ -8228,12 +9028,12 @@ function __c108(j: number): any {
           DeleteRate: S.optional(S.Number),
           ReadDeleteRate: S.optional(S.Number),
           ProjectedVolume: S.optional(S.Number),
-          Esps: S.optional(__S(976, __c61, 0)),
+          Esps: S.optional(__S(1136, __c71, 0)),
         }),
       ).annotate({ identifier: "DomainDeliverabilityCampaign" });
   }
 }
-function __c109(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8279,32 +9079,32 @@ function __c109(j: number): any {
         }),
       ).annotate({ identifier: "DomainIspPlacement" });
     case 3:
-      return S.Array(__S(1746, __c109, 2));
+      return S.Array(__S(1906, __c119, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          VolumeStatistics: S.optional(__S(1745, __c109, 1)),
+          VolumeStatistics: S.optional(__S(1905, __c119, 1)),
           ReadRatePercent: S.optional(S.Number),
-          DomainIspPlacements: S.optional(__S(1747, __c109, 3)),
+          DomainIspPlacements: S.optional(__S(1907, __c119, 3)),
         }),
       ).annotate({ identifier: "OverallVolume" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           StartDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          VolumeStatistics: S.optional(__S(1745, __c109, 1)),
-          DomainIspPlacements: S.optional(__S(1747, __c109, 3)),
+          VolumeStatistics: S.optional(__S(1905, __c119, 1)),
+          DomainIspPlacements: S.optional(__S(1907, __c119, 3)),
         }),
       ).annotate({ identifier: "DailyVolume" });
     case 6:
-      return S.Array(__S(1749, __c109, 5));
+      return S.Array(__S(1909, __c119, 5));
     case 7:
       return S.suspend(() =>
-        S.Struct({ OverallVolume: __S(1748, __c109, 4), DailyVolumes: __S(1750, __c109, 6) }),
+        S.Struct({ OverallVolume: __S(1908, __c119, 4), DailyVolumes: __S(1910, __c119, 6) }),
       ).annotate({ identifier: "GetDomainStatisticsReportResponse" });
   }
 }
-function __c110(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8326,28 +9126,28 @@ function __c110(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          HasValidSyntax: S.optional(__S(1761, __c110, 1)),
-          HasValidDnsRecords: S.optional(__S(1761, __c110, 1)),
-          MailboxExists: S.optional(__S(1761, __c110, 1)),
-          IsRoleAddress: S.optional(__S(1761, __c110, 1)),
-          IsDisposable: S.optional(__S(1761, __c110, 1)),
-          IsRandomInput: S.optional(__S(1761, __c110, 1)),
+          HasValidSyntax: S.optional(__S(1921, __c120, 1)),
+          HasValidDnsRecords: S.optional(__S(1921, __c120, 1)),
+          MailboxExists: S.optional(__S(1921, __c120, 1)),
+          IsRoleAddress: S.optional(__S(1921, __c120, 1)),
+          IsDisposable: S.optional(__S(1921, __c120, 1)),
+          IsRandomInput: S.optional(__S(1921, __c120, 1)),
         }),
       ).annotate({ identifier: "EmailAddressInsightsMailboxEvaluations" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          IsValid: S.optional(__S(1761, __c110, 1)),
-          Evaluations: S.optional(__S(1762, __c110, 2)),
+          IsValid: S.optional(__S(1921, __c120, 1)),
+          Evaluations: S.optional(__S(1922, __c120, 2)),
         }),
       ).annotate({ identifier: "MailboxValidation" });
     case 4:
       return S.suspend(() =>
-        S.Struct({ MailboxValidation: S.optional(__S(1763, __c110, 3)) }),
+        S.Struct({ MailboxValidation: S.optional(__S(1923, __c120, 3)) }),
       ).annotate({ identifier: "GetEmailAddressInsightsResponse" });
   }
 }
-function __c111(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8384,7 +9184,7 @@ function __c111(j: number): any {
           LastCheckedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastSuccessTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ErrorType: S.optional(S.String),
-          SOARecord: S.optional(__S(1778, __c111, 2)),
+          SOARecord: S.optional(__S(1938, __c121, 2)),
         }),
       ).annotate({ identifier: "VerificationInfo" });
     case 4:
@@ -8393,24 +9193,24 @@ function __c111(j: number): any {
           IdentityType: S.optional(S.String),
           FeedbackForwardingStatus: S.optional(S.Boolean),
           VerifiedForSendingStatus: S.optional(S.Boolean),
-          DkimAttributes: S.optional(__S(992, __c62, 0)),
-          MailFromAttributes: S.optional(__S(1777, __c111, 1)),
-          Policies: S.optional(__S(1792, __c112, 0)),
-          Tags: S.optional(__S(625, __c39, 1)),
+          DkimAttributes: S.optional(__S(1152, __c72, 0)),
+          MailFromAttributes: S.optional(__S(1937, __c121, 1)),
+          Policies: S.optional(__S(1952, __c122, 0)),
+          Tags: S.optional(__S(737, __c46, 1)),
           ConfigurationSetName: S.optional(S.String),
           VerificationStatus: S.optional(S.String),
-          VerificationInfo: S.optional(__S(1779, __c111, 3)),
+          VerificationInfo: S.optional(__S(1939, __c121, 3)),
         }),
       ).annotate({ identifier: "GetEmailIdentityResponse" });
   }
 }
-function __c112(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
-function __c113(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8426,12 +9226,12 @@ function __c113(j: number): any {
         ),
       ).annotate({ identifier: "GetEmailIdentityPoliciesRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ Policies: S.optional(__S(1792, __c112, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ Policies: S.optional(__S(1952, __c122, 0)) })).annotate({
         identifier: "GetEmailIdentityPoliciesResponse",
       });
   }
 }
-function __c114(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8450,13 +9250,13 @@ function __c114(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TemplateName: S.String,
-          TemplateContent: __S(912, __c57, 0),
-          Tags: S.optional(__S(625, __c39, 1)),
+          TemplateContent: __S(1056, __c66, 0),
+          Tags: S.optional(__S(737, __c46, 1)),
         }),
       ).annotate({ identifier: "GetEmailTemplateResponse" });
   }
 }
-function __c115(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8484,17 +9284,17 @@ function __c115(j: number): any {
           JobId: S.optional(S.String),
           ExportSourceType: S.optional(S.String),
           JobStatus: S.optional(S.String),
-          ExportDestination: S.optional(__S(1095, __c68, 7)),
-          ExportDataSource: S.optional(__S(1094, __c68, 6)),
+          ExportDestination: S.optional(__S(1255, __c78, 7)),
+          ExportDataSource: S.optional(__S(1254, __c78, 6)),
           CreatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CompletedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          FailureInfo: S.optional(__S(1856, __c116, 0)),
-          Statistics: S.optional(__S(1841, __c115, 1)),
+          FailureInfo: S.optional(__S(2016, __c126, 0)),
+          Statistics: S.optional(__S(2001, __c125, 1)),
         }),
       ).annotate({ identifier: "GetExportJobResponse" });
   }
 }
-function __c116(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8502,7 +9302,52 @@ function __c116(j: number): any {
       ).annotate({ identifier: "FailureInfo" });
   }
 }
-function __c117(j: number): any {
+function __c127(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.all(
+            T.Http({ method: "GET", uri: "/v2/email/vdm/health" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "GetHealthRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ Title: S.String, Points: S.Number, RecommendationIds: __S(1136, __c71, 0) }),
+      ).annotate({ identifier: "HealthIssue" });
+    case 2:
+      return S.Array(__S(2033, __c127, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          VitalName: S.String,
+          Status: S.String,
+          Reason: S.optional(S.String),
+          Score: S.optional(S.Number),
+          MaxScore: S.optional(S.Number),
+          Issues: __S(2034, __c127, 2),
+        }),
+      ).annotate({ identifier: "HealthVital" });
+    case 4:
+      return S.Array(__S(2035, __c127, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          Score: S.optional(S.Number),
+          Status: S.String,
+          LastUpdatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          Vitals: __S(2036, __c127, 4),
+        }),
+      ).annotate({ identifier: "GetHealthResponse" });
+  }
+}
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8521,9 +9366,9 @@ function __c117(j: number): any {
       return S.suspend(() =>
         S.Struct({
           JobId: S.optional(S.String),
-          ImportDestination: S.optional(__S(1138, __c71, 2)),
-          ImportDataSource: S.optional(__S(1120, __c70, 0)),
-          FailureInfo: S.optional(__S(1856, __c116, 0)),
+          ImportDestination: S.optional(__S(1299, __c81, 3)),
+          ImportDataSource: S.optional(__S(1280, __c80, 0)),
+          FailureInfo: S.optional(__S(2016, __c126, 0)),
           JobStatus: S.optional(S.String),
           CreatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CompletedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -8533,7 +9378,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "GetImportJobResponse" });
   }
 }
-function __c118(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8566,8 +9411,8 @@ function __c118(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Bounce: S.optional(__S(1889, __c118, 1)),
-          Complaint: S.optional(__S(1890, __c118, 2)),
+          Bounce: S.optional(__S(2065, __c129, 1)),
+          Complaint: S.optional(__S(2066, __c129, 2)),
         }),
       ).annotate({ identifier: "EventDetails" });
     case 4:
@@ -8575,34 +9420,34 @@ function __c118(j: number): any {
         S.Struct({
           Timestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           Type: S.optional(S.String),
-          Details: S.optional(__S(1891, __c118, 3)),
+          Details: S.optional(__S(2067, __c129, 3)),
         }),
       ).annotate({ identifier: "InsightsEvent" });
     case 5:
-      return S.Array(__S(1892, __c118, 4));
+      return S.Array(__S(2068, __c129, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           Destination: S.optional(SensitiveString),
           Isp: S.optional(S.String),
-          Events: S.optional(__S(1893, __c118, 5)),
+          Events: S.optional(__S(2069, __c129, 5)),
         }),
       ).annotate({ identifier: "EmailInsights" });
     case 7:
-      return S.Array(__S(1894, __c118, 6));
+      return S.Array(__S(2070, __c129, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           MessageId: S.optional(S.String),
           FromEmailAddress: S.optional(SensitiveString),
           Subject: S.optional(SensitiveString),
-          EmailTags: S.optional(__S(929, __c58, 1)),
-          Insights: S.optional(__S(1895, __c118, 7)),
+          EmailTags: S.optional(__S(1073, __c67, 1)),
+          Insights: S.optional(__S(2071, __c129, 7)),
         }),
       ).annotate({ identifier: "GetMessageInsightsResponse" });
   }
 }
-function __c119(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8622,7 +9467,7 @@ function __c119(j: number): any {
         S.Struct({
           EndpointName: S.optional(S.String),
           EndpointId: S.optional(S.String),
-          Routes: S.optional(__S(1169, __c73, 1)),
+          Routes: S.optional(__S(1329, __c83, 1)),
           Status: S.optional(S.String),
           CreatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -8630,7 +9475,54 @@ function __c119(j: number): any {
       ).annotate({ identifier: "GetMultiRegionEndpointResponse" });
   }
 }
-function __c120(j: number): any {
+function __c131(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ RecommendationId: S.String.pipe(T.HttpLabel("RecommendationId")) }).pipe(
+          T.all(
+            T.Http({ method: "GET", uri: "/v2/email/vdm/recommendations/{RecommendationId}" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "GetRecommendationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Description: S.String,
+          ActionType: S.String,
+          Status: S.String,
+          Reversibility: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RecommendationAction" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          RecommendationId: S.String,
+          Title: S.optional(S.String),
+          ResourceArn: S.optional(S.String),
+          Type: S.optional(S.String),
+          Description: S.optional(S.String),
+          Status: S.String,
+          Impact: S.optional(S.String),
+          Vital: S.optional(S.String),
+          SuccessCondition: S.optional(S.String),
+          CreatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          LastUpdatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          Action: S.optional(__S(2097, __c131, 1)),
+        }),
+      ).annotate({ identifier: "RecommendationDetails" });
+    case 3:
+      return S.suspend(() => S.Struct({ Recommendation: __S(2098, __c131, 2) })).annotate({
+        identifier: "GetRecommendationResponse",
+      });
+  }
+}
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8653,11 +9545,11 @@ function __c120(j: number): any {
       ).annotate({ identifier: "GetReputationEntityRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ ReputationEntity: S.optional(__S(1937, __c121, 1)) }),
+        S.Struct({ ReputationEntity: S.optional(__S(2129, __c133, 1)) }),
       ).annotate({ identifier: "GetReputationEntityResponse" });
   }
 }
-function __c121(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8673,15 +9565,15 @@ function __c121(j: number): any {
           ReputationEntityReference: S.optional(S.String),
           ReputationEntityType: S.optional(S.String),
           ReputationManagementPolicy: S.optional(S.String),
-          CustomerManagedStatus: S.optional(__S(1936, __c121, 0)),
-          AwsSesManagedStatus: S.optional(__S(1936, __c121, 0)),
+          CustomerManagedStatus: S.optional(__S(2128, __c133, 0)),
+          AwsSesManagedStatus: S.optional(__S(2128, __c133, 0)),
           SendingStatusAggregate: S.optional(S.String),
           ReputationImpact: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReputationEntity" });
   }
 }
-function __c122(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8709,17 +9601,17 @@ function __c122(j: number): any {
           EmailAddress: S.String,
           Reason: S.String,
           LastUpdateTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          Attributes: S.optional(__S(1953, __c122, 1)),
+          Attributes: S.optional(__S(2145, __c134, 1)),
           TenantName: S.optional(S.String),
         }),
       ).annotate({ identifier: "SuppressedDestination" });
     case 3:
-      return S.suspend(() => S.Struct({ SuppressedDestination: __S(1954, __c122, 2) })).annotate({
+      return S.suspend(() => S.Struct({ SuppressedDestination: __S(2146, __c134, 2) })).annotate({
         identifier: "GetSuppressedDestinationResponse",
       });
   }
 }
-function __c123(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8735,17 +9627,17 @@ function __c123(j: number): any {
         ),
       ).annotate({ identifier: "GetTenantRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ Tenant: S.optional(__S(1201, __c75, 1)) })).annotate({
+      return S.suspend(() => S.Struct({ Tenant: S.optional(__S(1361, __c85, 1)) })).annotate({
         identifier: "GetTenantResponse",
       });
   }
 }
-function __c124(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filter: S.optional(__S(560, __c35, 0)),
+          Filter: S.optional(__S(656, __c41, 0)),
           NextToken: S.optional(S.String),
           PageSize: S.optional(S.Number),
         }).pipe(
@@ -8762,13 +9654,13 @@ function __c124(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ConfigurationSets: S.optional(__S(976, __c61, 0)),
+          ConfigurationSets: S.optional(__S(1136, __c71, 0)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListConfigurationSetsResponse" });
   }
 }
-function __c125(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8794,17 +9686,17 @@ function __c125(j: number): any {
         }),
       ).annotate({ identifier: "ContactList" });
     case 2:
-      return S.Array(__S(2001, __c125, 1));
+      return S.Array(__S(2193, __c137, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ContactLists: S.optional(__S(2002, __c125, 2)),
+          ContactLists: S.optional(__S(2194, __c137, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListContactListsResponse" });
   }
 }
-function __c126(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8815,18 +9707,65 @@ function __c126(j: number): any {
       ).annotate({ identifier: "TopicFilter" });
     case 1:
       return S.suspend(() =>
-        S.Struct({
-          FilteredStatus: S.optional(S.String),
-          TopicFilter: S.optional(__S(2016, __c126, 0)),
-        }),
-      ).annotate({ identifier: "ListContactsFilter" });
+        S.Struct({ AttributeName: S.String, Operator: S.String, Values: __S(1232, __c77, 0) }),
+      ).annotate({ identifier: "ContactAttributeStringExpression" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          AttributeName: S.String,
+          Operator: S.String,
+          Values: S.optional(__S(672, __c42, 0)),
+          Value: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ContactAttributeNumberExpression" });
+    case 3:
+      return S.suspend(() => S.Struct({ AttributeName: S.String, Operator: S.String })).annotate({
+        identifier: "ContactAttributeBooleanExpression",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          AttributeName: S.String,
+          Operator: S.String,
+          Value: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+        }),
+      ).annotate({ identifier: "ContactAttributeDateExpression" });
+    case 5:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ StringExpression: __S(2209, __c138, 1) }),
+        /*@__PURE__*/ S.Struct({ NumberExpression: __S(2210, __c138, 2) }),
+        /*@__PURE__*/ S.Struct({ BooleanExpression: __S(2211, __c138, 3) }),
+        /*@__PURE__*/ S.Struct({ DateExpression: __S(2212, __c138, 4) }),
+        /*@__PURE__*/ S.Struct({ ExistenceExpression: __S(2211, __c138, 3) }),
+      ]);
+    case 6:
+      return S.Array(__S(2213, __c138, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({ LogicalOperator: S.String, Expressions: __S(2214, __c138, 6) }),
+      ).annotate({ identifier: "ContactAttributeFilterGroup" });
+    case 8:
+      return S.Array(__S(2215, __c138, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({ LogicalOperator: S.String, FilterGroups: __S(2216, __c138, 8) }),
+      ).annotate({ identifier: "ContactAttributeFilter" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          FilteredStatus: S.optional(S.String),
+          TopicFilter: S.optional(__S(2208, __c138, 0)),
+          AttributeFilter: S.optional(__S(2217, __c138, 9)),
+        }),
+      ).annotate({ identifier: "ListContactsFilter" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
           ContactListName: S.String.pipe(T.HttpLabel("ContactListName")),
-          Filter: S.optional(__S(2017, __c126, 1)),
+          Filter: S.optional(__S(2218, __c138, 10)),
           PageSize: S.optional(S.Number),
           NextToken: S.optional(S.String),
+          AttributesToGet: S.optional(__S(1136, __c71, 0)),
         }).pipe(
           T.all(
             T.Http({
@@ -8841,25 +9780,28 @@ function __c126(j: number): any {
           ),
         ),
       ).annotate({ identifier: "ListContactsRequest" });
-    case 3:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           EmailAddress: S.optional(S.String),
-          TopicPreferences: S.optional(__S(785, __c49, 1)),
-          TopicDefaultPreferences: S.optional(__S(785, __c49, 1)),
+          TopicPreferences: S.optional(__S(913, __c57, 1)),
+          TopicDefaultPreferences: S.optional(__S(913, __c57, 1)),
           UnsubscribeAll: S.optional(S.Boolean),
+          AttributesData: S.optional(SensitiveString),
           LastUpdatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          ContactExpiryTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          DefaultSubscriptionStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "Contact" });
-    case 4:
-      return S.Array(__S(2019, __c126, 3));
-    case 5:
+    case 13:
+      return S.Array(__S(2220, __c138, 12));
+    case 14:
       return S.suspend(() =>
-        S.Struct({ Contacts: S.optional(__S(2020, __c126, 4)), NextToken: S.optional(S.String) }),
+        S.Struct({ Contacts: S.optional(__S(2221, __c138, 13)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListContactsResponse" });
   }
 }
-function __c127(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8888,17 +9830,17 @@ function __c127(j: number): any {
         }),
       ).annotate({ identifier: "CustomVerificationEmailTemplateMetadata" });
     case 2:
-      return S.Array(__S(2033, __c127, 1));
+      return S.Array(__S(2225, __c139, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          CustomVerificationEmailTemplates: S.optional(__S(2034, __c127, 2)),
+          CustomVerificationEmailTemplates: S.optional(__S(2226, __c139, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCustomVerificationEmailTemplatesResponse" });
   }
 }
-function __c128(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8919,13 +9861,13 @@ function __c128(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          DedicatedIpPools: S.optional(__S(976, __c61, 0)),
+          DedicatedIpPools: S.optional(__S(1136, __c71, 0)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDedicatedIpPoolsResponse" });
   }
 }
-function __c129(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8944,17 +9886,17 @@ function __c129(j: number): any {
         ),
       ).annotate({ identifier: "ListDeliverabilityTestReportsRequest" });
     case 1:
-      return S.Array(__S(1696, __c106, 0));
+      return S.Array(__S(1856, __c116, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          DeliverabilityTestReports: __S(2065, __c129, 1),
+          DeliverabilityTestReports: __S(2257, __c141, 1),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDeliverabilityTestReportsResponse" });
   }
 }
-function __c130(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8983,22 +9925,22 @@ function __c130(j: number): any {
         ),
       ).annotate({ identifier: "ListDomainDeliverabilityCampaignsRequest" });
     case 1:
-      return S.Array(__S(1728, __c108, 0));
+      return S.Array(__S(1888, __c118, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          DomainDeliverabilityCampaigns: __S(2081, __c130, 1),
+          DomainDeliverabilityCampaigns: __S(2273, __c142, 1),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDomainDeliverabilityCampaignsResponse" });
   }
 }
-function __c131(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filter: S.optional(__S(560, __c35, 0)),
+          Filter: S.optional(__S(656, __c41, 0)),
           NextToken: S.optional(S.String),
           PageSize: S.optional(S.Number),
         }).pipe(
@@ -9022,17 +9964,17 @@ function __c131(j: number): any {
         }),
       ).annotate({ identifier: "IdentityInfo" });
     case 2:
-      return S.Array(__S(2097, __c131, 1));
+      return S.Array(__S(2289, __c143, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          EmailIdentities: S.optional(__S(2098, __c131, 2)),
+          EmailIdentities: S.optional(__S(2290, __c143, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListEmailIdentitiesResponse" });
   }
 }
-function __c132(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9061,17 +10003,17 @@ function __c132(j: number): any {
         }),
       ).annotate({ identifier: "IdentityCertificate" });
     case 2:
-      return S.Array(__S(2113, __c132, 1));
+      return S.Array(__S(2305, __c144, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Certificates: S.optional(__S(2114, __c132, 2)),
+          Certificates: S.optional(__S(2306, __c144, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListEmailIdentityCertificatesResponse" });
   }
 }
-function __c133(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9097,17 +10039,17 @@ function __c133(j: number): any {
         }),
       ).annotate({ identifier: "EmailTemplateMetadata" });
     case 2:
-      return S.Array(__S(2129, __c133, 1));
+      return S.Array(__S(2321, __c145, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TemplatesMetadata: S.optional(__S(2130, __c133, 2)),
+          TemplatesMetadata: S.optional(__S(2322, __c145, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListEmailTemplatesResponse" });
   }
 }
-function __c134(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9138,14 +10080,14 @@ function __c134(j: number): any {
         }),
       ).annotate({ identifier: "ExportJobSummary" });
     case 2:
-      return S.Array(__S(2145, __c134, 1));
+      return S.Array(__S(2337, __c146, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ ExportJobs: S.optional(__S(2146, __c134, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ ExportJobs: S.optional(__S(2338, __c146, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListExportJobsResponse" });
   }
 }
-function __c135(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9168,7 +10110,7 @@ function __c135(j: number): any {
       return S.suspend(() =>
         S.Struct({
           JobId: S.optional(S.String),
-          ImportDestination: S.optional(__S(1138, __c71, 2)),
+          ImportDestination: S.optional(__S(1299, __c81, 3)),
           JobStatus: S.optional(S.String),
           CreatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ProcessedRecordsCount: S.optional(S.Number),
@@ -9176,14 +10118,14 @@ function __c135(j: number): any {
         }),
       ).annotate({ identifier: "ImportJobSummary" });
     case 2:
-      return S.Array(__S(2161, __c135, 1));
+      return S.Array(__S(2353, __c147, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ ImportJobs: S.optional(__S(2162, __c135, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ ImportJobs: S.optional(__S(2354, __c147, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListImportJobsResponse" });
   }
 }
-function __c136(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9207,28 +10149,72 @@ function __c136(j: number): any {
           EndpointName: S.optional(S.String),
           Status: S.optional(S.String),
           EndpointId: S.optional(S.String),
-          Regions: S.optional(__S(976, __c61, 0)),
+          Regions: S.optional(__S(1136, __c71, 0)),
           CreatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "MultiRegionEndpoint" });
     case 2:
-      return S.Array(__S(2177, __c136, 1));
+      return S.Array(__S(2369, __c148, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          MultiRegionEndpoints: S.optional(__S(2178, __c136, 2)),
+          MultiRegionEndpoints: S.optional(__S(2370, __c148, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListMultiRegionEndpointsResponse" });
   }
 }
-function __c137(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filter: S.optional(__S(560, __c35, 0)),
+          RecommendationId: S.String.pipe(T.HttpLabel("RecommendationId")),
+          Type: S.optional(S.String),
+          SortOrder: S.optional(S.String),
+          NextToken: S.optional(S.String),
+          PageSize: S.optional(S.Number),
+        }).pipe(
+          T.all(
+            T.Http({
+              method: "POST",
+              uri: "/v2/email/vdm/recommendations/{RecommendationId}/events/list",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "ListRecommendationEventsRequest" });
+    case 1:
+      return S.Record(S.String, /*@__PURE__*/ __S(1232, __c77, 0).pipe(S.optional));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          EventId: S.String,
+          Type: S.String,
+          Timestamp: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          Description: S.String,
+          Metadata: S.optional(__S(2385, __c149, 1)),
+        }),
+      ).annotate({ identifier: "RecommendationEvent" });
+    case 3:
+      return S.Array(__S(2386, __c149, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({ Events: __S(2387, __c149, 3), NextToken: S.optional(S.String) }),
+      ).annotate({ identifier: "ListRecommendationEventsResponse" });
+  }
+}
+function __c150(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Filter: S.optional(__S(656, __c41, 0)),
           NextToken: S.optional(S.String),
           PageSize: S.optional(S.Number),
         }).pipe(
@@ -9252,25 +10238,28 @@ function __c137(j: number): any {
           CreatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           Impact: S.optional(S.String),
+          RecommendationId: S.optional(S.String),
+          Title: S.optional(S.String),
+          Vital: S.optional(S.String),
         }),
       ).annotate({ identifier: "Recommendation" });
     case 2:
-      return S.Array(__S(2193, __c137, 1));
+      return S.Array(__S(2401, __c150, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Recommendations: S.optional(__S(2194, __c137, 2)),
+          Recommendations: S.optional(__S(2402, __c150, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRecommendationsResponse" });
   }
 }
-function __c138(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filter: S.optional(__S(560, __c35, 0)),
+          Filter: S.optional(__S(656, __c41, 0)),
           NextToken: S.optional(S.String),
           PageSize: S.optional(S.Number),
         }).pipe(
@@ -9285,17 +10274,17 @@ function __c138(j: number): any {
         ),
       ).annotate({ identifier: "ListReputationEntitiesRequest" });
     case 1:
-      return S.Array(__S(1937, __c121, 1));
+      return S.Array(__S(2129, __c133, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ReputationEntities: S.optional(__S(2209, __c138, 1)),
+          ReputationEntities: S.optional(__S(2417, __c151, 1)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListReputationEntitiesResponse" });
   }
 }
-function __c139(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9324,23 +10313,23 @@ function __c139(j: number): any {
         }),
       ).annotate({ identifier: "ResourceTenantMetadata" });
     case 2:
-      return S.Array(__S(2225, __c139, 1));
+      return S.Array(__S(2433, __c152, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ResourceTenants: S.optional(__S(2226, __c139, 2)),
+          ResourceTenants: S.optional(__S(2434, __c152, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListResourceTenantsResponse" });
   }
 }
-function __c140(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           TenantName: S.optional(S.String).pipe(T.HttpQuery("TenantName")),
-          Reasons: S.optional(__S(608, __c38, 0)).pipe(T.HttpQuery("Reason")),
+          Reasons: S.optional(__S(720, __c45, 0)).pipe(T.HttpQuery("Reason")),
           StartDate: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))).pipe(
             T.HttpQuery("StartDate"),
           ),
@@ -9369,17 +10358,17 @@ function __c140(j: number): any {
         }),
       ).annotate({ identifier: "SuppressedDestinationSummary" });
     case 2:
-      return S.Array(__S(2241, __c140, 1));
+      return S.Array(__S(2449, __c153, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          SuppressedDestinationSummaries: S.optional(__S(2242, __c140, 2)),
+          SuppressedDestinationSummaries: S.optional(__S(2450, __c153, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSuppressedDestinationsResponse" });
   }
 }
-function __c141(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9388,18 +10377,18 @@ function __c141(j: number): any {
         ),
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ Tags: __S(625, __c39, 1) })).annotate({
+      return S.suspend(() => S.Struct({ Tags: __S(737, __c46, 1) })).annotate({
         identifier: "ListTagsForResourceResponse",
       });
   }
 }
-function __c142(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           TenantName: S.String,
-          Filter: S.optional(__S(560, __c35, 0)),
+          Filter: S.optional(__S(656, __c41, 0)),
           PageSize: S.optional(S.Number),
           NextToken: S.optional(S.String),
         }).pipe(
@@ -9418,22 +10407,22 @@ function __c142(j: number): any {
         S.Struct({ ResourceType: S.optional(S.String), ResourceArn: S.optional(S.String) }),
       ).annotate({ identifier: "TenantResource" });
     case 2:
-      return S.Array(__S(2273, __c142, 1));
+      return S.Array(__S(2481, __c155, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TenantResources: S.optional(__S(2274, __c142, 2)),
+          TenantResources: S.optional(__S(2482, __c155, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTenantResourcesResponse" });
   }
 }
-function __c143(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filter: S.optional(__S(560, __c35, 0)),
+          Filter: S.optional(__S(656, __c41, 0)),
           NextToken: S.optional(S.String),
           PageSize: S.optional(S.Number),
         }).pipe(
@@ -9458,14 +10447,14 @@ function __c143(j: number): any {
         }),
       ).annotate({ identifier: "TenantInfo" });
     case 2:
-      return S.Array(__S(2289, __c143, 1));
+      return S.Array(__S(2497, __c156, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Tenants: S.optional(__S(2290, __c143, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ Tenants: S.optional(__S(2498, __c156, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListTenantsResponse" });
   }
 }
-function __c144(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9482,7 +10471,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "PutAccountDedicatedIpWarmupAttributesRequest" });
   }
 }
-function __c145(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9499,7 +10488,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "PutAccountDeliveryAttributesRequest" });
   }
 }
-function __c146(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9508,7 +10497,7 @@ function __c146(j: number): any {
           WebsiteURL: SensitiveString,
           ContactLanguage: S.optional(S.String),
           UseCaseDescription: S.optional(SensitiveString),
-          AdditionalContactEmailAddresses: S.optional(__S(1072, __c67, 0)),
+          AdditionalContactEmailAddresses: S.optional(__S(1232, __c77, 0)),
           ProductionAccessEnabled: S.optional(S.Boolean),
         }).pipe(
           T.all(
@@ -9523,7 +10512,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "PutAccountDetailsRequest" });
   }
 }
-function __c147(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9540,7 +10529,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "PutAccountPricingAttributesRequest" });
   }
 }
-function __c148(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9555,115 +10544,6 @@ function __c148(j: number): any {
           ),
         ),
       ).annotate({ identifier: "PutAccountSendingAttributesRequest" });
-  }
-}
-function __c149(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          SuppressedReasons: S.optional(__S(608, __c38, 0)),
-          ValidationAttributes: S.optional(__S(642, __c40, 2)),
-        }).pipe(
-          T.all(
-            T.Http({ method: "PUT", uri: "/v2/email/account/suppression" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "PutAccountSuppressionAttributesRequest" });
-  }
-}
-function __c150(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ VdmAttributes: __S(1472, __c92, 0) }).pipe(
-          T.all(
-            T.Http({ method: "PUT", uri: "/v2/email/account/vdm" }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "PutAccountVdmAttributesRequest" });
-  }
-}
-function __c151(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ConfigurationSetName: S.String.pipe(T.HttpLabel("ConfigurationSetName")),
-          ArchiveArn: S.optional(S.String),
-        }).pipe(
-          T.all(
-            T.Http({
-              method: "PUT",
-              uri: "/v2/email/configuration-sets/{ConfigurationSetName}/archiving-options",
-            }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "PutConfigurationSetArchivingOptionsRequest" });
-  }
-}
-function __c152(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ConfigurationSetName: S.String.pipe(T.HttpLabel("ConfigurationSetName")),
-          TlsPolicy: S.optional(S.String),
-          SendingPoolName: S.optional(S.String),
-          MaxDeliverySeconds: S.optional(S.Number),
-          SharedPoolDeliveryMode: S.optional(S.String),
-        }).pipe(
-          T.all(
-            T.Http({
-              method: "PUT",
-              uri: "/v2/email/configuration-sets/{ConfigurationSetName}/delivery-options",
-            }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "PutConfigurationSetDeliveryOptionsRequest" });
-  }
-}
-function __c153(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ConfigurationSetName: S.String.pipe(T.HttpLabel("ConfigurationSetName")),
-          ReputationMetricsEnabled: S.optional(S.Boolean),
-        }).pipe(
-          T.all(
-            T.Http({
-              method: "PUT",
-              uri: "/v2/email/configuration-sets/{ConfigurationSetName}/reputation-options",
-            }),
-            svc,
-            auth,
-            proto,
-            ver,
-            rules,
-          ),
-        ),
-      ).annotate({ identifier: "PutConfigurationSetReputationOptionsRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

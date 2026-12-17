@@ -758,6 +758,7 @@ export type VPCRegion =
   | "ap-southeast-6"
   | "us-isob-west-1"
   | "eusc-de-east-1"
+  | "sa-west-1"
   | (string & {});
 export type VPCId = string;
 export interface VPC {
@@ -857,6 +858,7 @@ export type ResourceRecordSetRegion =
   | "ap-east-2"
   | "ap-southeast-6"
   | "eusc-de-east-1"
+  | "sa-west-1"
   | (string & {});
 export type GeoLocationContinentCode = string;
 export type GeoLocationCountryCode = string;
@@ -1065,6 +1067,7 @@ export type CloudWatchRegion =
   | "ap-southeast-6"
   | "us-isob-west-1"
   | "eusc-de-east-1"
+  | "sa-west-1"
   | (string & {});
 export type AlarmName = string;
 export interface AlarmIdentifier {
