@@ -3,7 +3,7 @@ import { spawnSync } from "child_process";
 import { mkdirSync } from "fs";
 import { writeFile } from "fs/promises";
 
-const IMAGE = "ghcr.io/usefulsoftwareco/executor-selfhost:2.0.0-beta.79";
+const IMAGE = "ghcr.io/usefulsoftwareco/executor-selfhost:2.0.0-beta.94";
 const CONTAINER_PORT = "4400";
 const SPECS_DIR = "../specs";
 const OUTPUT_PATH = `${SPECS_DIR}/openapi.json`;
