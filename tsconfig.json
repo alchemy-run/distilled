@@ -93,11 +93,11 @@
       "path": "./packages/discord/tsconfig.scripts.json"
     },
     {
-      "path": "./packages/expo-eas/tsconfig.json"
+      "path": "./packages/expo/tsconfig.json"
     },
-    { "path": "./packages/expo-eas/tsconfig.test.json" },
+    { "path": "./packages/expo/tsconfig.test.json" },
     {
-      "path": "./packages/expo-eas/tsconfig.scripts.json"
+      "path": "./packages/expo/tsconfig.scripts.json"
     },
     {
       "path": "./packages/fly-io/tsconfig.json"

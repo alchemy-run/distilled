@@ -1,24 +1,33 @@
-# @distilled.cloud/expo-eas
+# @distilled.cloud/expo
 
-Effect-native Expo Application Services (EAS) SDK, generated from the EAS
-GraphQL introspection schema that eas-cli ships. Every query and mutation
-root of `https://api.expo.dev/graphql` is a lazy Query lens; combinators
-live in `@distilled.cloud/core/query`.
+Effect-native SDK for Expo's APIs. One service per Expo API:
+
+| Service | Import | API |
+| --- | --- | --- |
+| EAS | `@distilled.cloud/expo` (the package root) or `@distilled.cloud/expo/eas` | [Expo Application Services](https://docs.expo.dev/eas/) GraphQL API (`https://api.expo.dev/graphql`) |
+
+All services use the same Expo access token (see [Auth](#auth)).
 
 ## Installation
 
 ```bash
-npm install @distilled.cloud/expo-eas @distilled.cloud/core effect
+npm install @distilled.cloud/expo @distilled.cloud/core effect
 ```
 
-## Quick start
+## EAS
+
+The EAS service is generated from the EAS GraphQL introspection schema that
+eas-cli ships. Every query and mutation root of `https://api.expo.dev/graphql`
+is a lazy Query lens; combinators live in `@distilled.cloud/core/query`.
+
+### Quick start
 
 ```ts
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import { Query } from "@distilled.cloud/core/query";
-import { CredentialsFromEnv, Eas, GraphQLLive } from "@distilled.cloud/expo-eas";
+import { CredentialsFromEnv, Eas, GraphQLLive } from "@distilled.cloud/expo/eas";
 
 const appInfo = Query.fn((fullName: string) => {
   const app = Eas.app().byFullName({ fullName });
@@ -47,7 +56,7 @@ const Live = GraphQLLive.pipe(
 program.pipe(Effect.provide(Live), Effect.runPromise);
 ```
 
-## How selection works
+### How selection works
 
 `Eas.app().byFullName({ fullName })` does not fetch. Reading `app.name`
 records that field. `Query.fn` walks the plan you return, posts **one**
@@ -61,7 +70,7 @@ is a call; a field whose arguments are all optional also reads bare.
 Where a mutation shares its name with a query, the mutation gets a
 `Mutation` suffix (`Eas.appMutation`).
 
-## Errors
+### Errors
 
 Every root carries the errors declared in
 [`patches/graphql/00-errors.json`](patches/graphql/00-errors.json), matched

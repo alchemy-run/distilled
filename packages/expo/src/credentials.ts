@@ -1,9 +1,9 @@
 /**
- * EAS (Expo Application Services) credentials -- hand-written.
+ * Expo credentials -- hand-written.
  *
  * API-compatible port of the distilled v0 expo-eas credentials module. The
- * EAS backend is a single GraphQL endpoint. Authentication is via a
- * Personal/Organization Access Token issued from
+ * `eas` service (Expo Application Services) is a single GraphQL endpoint.
+ * Authentication is via a Personal/Organization Access Token issued from
  * https://expo.dev/settings/access-tokens, sent as
  * `Authorization: Bearer <token>`.
  */
@@ -24,7 +24,7 @@ export interface Config {
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("EasCredentials") {}
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("ExpoCredentials") {}
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   accessToken: /*@__PURE__*/ EffectConfig.String("EXPO_TOKEN"),
