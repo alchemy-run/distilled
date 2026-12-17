@@ -131,12 +131,12 @@ export interface Status {
 export interface Operation {
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
 }
@@ -150,23 +150,21 @@ export interface ModelState {
 }
 /** Information that is specific to TfLite models. */
 export interface TfLiteModel {
-  /** The AutoML model id referencing a model you created with the AutoML API. The name should have format 'projects//locations//models/' (This is the model resource name returned from the AutoML API) */
-  automlModel?: string | undefined;
   /** Output only. The size of the TFLite model */
   sizeBytes?: string | undefined;
+  /** The AutoML model id referencing a model you created with the AutoML API. The name should have format 'projects//locations//models/' (This is the model resource name returned from the AutoML API) */
+  automlModel?: string | undefined;
   /** The TfLite file containing the model. (Stored in Google Cloud). The gcs_tflite_uri should have form: gs://some-bucket/some-model.tflite Note: If you update the file in the original location, it is necessary to call UpdateModel for ML to pick up and validate the updated file. */
   gcsTfliteUri?: string | undefined;
 }
 /** An ML model hosted in Firebase ML */
 export interface Model {
-  /** Output only. See RFC7232 https://tools.ietf.org/html/rfc7232#section-2.3 */
-  etag?: string | undefined;
+  /** Output only. The model_hash will change if a new file is available for download. */
+  modelHash?: string | undefined;
   /** Required. The name of the model to create. The name can be up to 32 characters long and can consist only of ASCII Latin letters A-Z and a-z, underscores(_) and ASCII digits 0-9. It must start with a letter. */
   displayName?: string | undefined;
-  /** The resource name of the Model. Model names have the form `projects/{project_id}/models/{model_id}` The name is ignored when creating a model. */
-  name?: string | undefined;
-  /** Output only. Timestamp when this model was created in Firebase ML. */
-  createTime?: string | undefined;
+  /** Output only. See RFC7232 https://tools.ietf.org/html/rfc7232#section-2.3 */
+  etag?: string | undefined;
   /** Output only. Timestamp when this model was updated in Firebase ML. */
   updateTime?: string | undefined;
   /** User defined tags which can be used to group/filter models during listing */
@@ -175,10 +173,12 @@ export interface Model {
   activeOperations?: OperationList | undefined;
   /** State common to all model types. Includes publishing and validation information. */
   state?: ModelState | undefined;
-  /** Output only. The model_hash will change if a new file is available for download. */
-  modelHash?: string | undefined;
   /** A TFLite Model */
   tfliteModel?: TfLiteModel | undefined;
+  /** Output only. Timestamp when this model was created in Firebase ML. */
+  createTime?: string | undefined;
+  /** The resource name of the Model. Model names have the form `projects/{project_id}/models/{model_id}` The name is ignored when creating a model. */
+  name?: string | undefined;
 }
 export interface CreateProjectsModelsRequest extends Model {
   /** Selector specifying which fields to include in a partial response. */
@@ -205,12 +205,12 @@ export type DownloadModelResponseModelFormatEnum = "MODEL_FORMAT_UNSPECIFIED" | 
 export interface DownloadModelResponse {
   /** Output only. The time that the download URI link expires. If the link has expired, the REST call must be repeated. */
   expireTime?: string | undefined;
-  /** Output only. The size of the file(s), if this information is available. */
-  sizeBytes?: string | undefined;
   /** Output only. A download URI for the model/zip file. */
   downloadUri?: string | undefined;
   /** Output only. The format of the model being downloaded. */
   modelFormat?: DownloadModelResponseModelFormatEnum | undefined;
+  /** Output only. The size of the file(s), if this information is available. */
+  sizeBytes?: string | undefined;
 }
 export interface GetProjectsModelsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -227,30 +227,30 @@ export interface GetProjectsOperationsRequest {
 export interface ListProjectsModelsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The next_page_token value returned from a previous List request, if any. */
+  pageToken?: string | undefined;
   /** A filter for the list e.g. 'tags: abc' to list models which are tagged with "abc" */
   filter?: string | undefined;
   /** Required. The name of the parent to list models for. The parent must have the form `projects/{project_id}' */
   parent: string;
-  /** The next_page_token value returned from a previous List request, if any. */
-  pageToken?: string | undefined;
   /** The maximum number of items to return */
   pageSize?: number | undefined;
 }
 export type ModelList = Array<Model>;
 /** The response for list models */
 export interface ListModelsResponse {
-  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
   /** The list of models */
   models?: ModelList | undefined;
+  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchProjectsModelsRequest extends Omit<Model, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The resource name of the Model. Model names have the form `projects/{project_id}/models/{model_id}` The name is ignored when creating a model. */
-  name: string;
   /** The update mask */
   updateMask?: string | undefined;
+  /** The resource name of the Model. Model names have the form `projects/{project_id}/models/{model_id}` The name is ignored when creating a model. */
+  name: string;
 }
 export type CreateProjectsModelsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Creates a model in Firebase ML. The longrunning operation will eventually return a Model */
@@ -389,8 +389,8 @@ function __c0(j: number): any {
           __S(28, __c3, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -440,9 +440,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          done: S.optional(S.Boolean),
-          error: S.optional(__S(18, __c2, 2)),
           metadata: S.optional(__S(16, __c2, 0)),
+          error: S.optional(__S(18, __c2, 2)),
+          done: S.optional(S.Boolean),
           response: S.optional(__S(16, __c2, 0)),
         }),
       ).annotate({ identifier: "Operation" });
@@ -464,24 +464,24 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          automlModel: S.optional(S.String),
           sizeBytes: S.optional(S.String),
+          automlModel: S.optional(S.String),
           gcsTfliteUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "TfLiteModel" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
+          modelHash: S.optional(S.String),
           displayName: S.optional(S.String),
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
+          etag: S.optional(S.String),
           updateTime: S.optional(S.String),
           tags: S.optional(__S(24, __c3, 0)),
           activeOperations: S.optional(__S(25, __c3, 1)),
           state: S.optional(__S(26, __c3, 2)),
-          modelHash: S.optional(S.String),
           tfliteModel: S.optional(__S(27, __c3, 3)),
+          createTime: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Model" });
   }
@@ -524,9 +524,9 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           expireTime: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
           downloadUri: S.optional(S.String),
           modelFormat: S.optional(S.String),
+          sizeBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "DownloadModelResponse" });
   }
@@ -571,9 +571,9 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -588,8 +588,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           models: S.optional(__S(65, __c8, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListModelsResponse" });
   }
