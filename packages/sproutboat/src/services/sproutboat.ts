@@ -212,7 +212,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(944, __c59, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(960, __c60, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           S.String,
@@ -1439,6 +1439,122 @@ export interface RevokeSelfRequest {}
 export interface RevokeSelfResponse {
   revoked: boolean;
 }
+export interface StreamBuildEventsRequest {
+  /** A build id (a UUID, from `POST /v1/apps/{project}/builds`). */
+  id: string;
+  /** Replay only log chunks with a larger sequence number. Default 0. */
+  after?: number | undefined;
+}
+export type BuildEventStateEvent = "state";
+export type BuildEventStateDataState = "queued" | "building" | "ready" | "failed" | "canceled";
+export interface BuildEventStateData {
+  state: BuildEventStateDataState;
+  /** Place in the queue while `queued`. */
+  position: number | null;
+  /** Why a queued build is held back. Not a failure. */
+  waiting: string | null;
+  expected_s: number | null;
+  estimated_start_s: number | null;
+  starved: boolean;
+}
+/** The build's state or queue position changed. */
+export interface BuildEventState {
+  event: BuildEventStateEvent;
+  /** The stream's last `id:`, as an SSE client keeps it. Present once a `log` message has set it. */
+  id?: string | undefined;
+  data: BuildEventStateData;
+}
+export type BuildEventStepsEvent = "steps";
+export type BuildEventStepsDataStepsItemKey =
+  | "init"
+  | "clone"
+  | "install"
+  | "build"
+  | "compile"
+  | "deploy";
+export type BuildEventStepsDataStepsItemState =
+  | "pending"
+  | "running"
+  | "done"
+  | "failed"
+  | "canceled"
+  | "skipped";
+export interface BuildEventStepsDataStepsItem {
+  key: BuildEventStepsDataStepsItemKey;
+  label: string;
+  state: BuildEventStepsDataStepsItemState;
+  started_at: string | null;
+  ms: number | null;
+}
+export type BuildEventStepsDataStepsList = Array<BuildEventStepsDataStepsItem>;
+export interface BuildEventStepsData {
+  steps: BuildEventStepsDataStepsList;
+}
+/** The build's named steps, sent whenever one changes. */
+export interface BuildEventSteps {
+  event: BuildEventStepsEvent;
+  /** The stream's last `id:`, as an SSE client keeps it. Present once a `log` message has set it. */
+  id?: string | undefined;
+  data: BuildEventStepsData;
+}
+export type BuildEventLogEvent = "log";
+/** The step the line belongs to. */
+export type BuildEventLogDataPartsItemStep =
+  | "init"
+  | "clone"
+  | "install"
+  | "build"
+  | "compile"
+  | "deploy";
+export interface BuildEventLogDataPartsItem {
+  /** The step the line belongs to. */
+  step: BuildEventLogDataPartsItemStep;
+  text: string;
+}
+export type BuildEventLogDataPartsList = Array<BuildEventLogDataPartsItem>;
+export interface BuildEventLogData {
+  /** The lines, newline-terminated, for a client that only prints them. */
+  text: string;
+  parts: BuildEventLogDataPartsList;
+}
+/** The lines one stored log row yields. `id` is the row's sequence number; the closing lines of a finished build have no stored row, so they carry the last `id` on. */
+export interface BuildEventLog {
+  event: BuildEventLogEvent;
+  /** The row's sequence number. */
+  id?: string | undefined;
+  data: BuildEventLogData;
+}
+export type BuildEventDoneEvent = "done";
+/** Once, when the build ended: the final build object. The stream then ends. */
+export interface BuildEventDone {
+  event: BuildEventDoneEvent;
+  /** The stream's last `id:`, as an SSE client keeps it. Present once a `log` message has set it. */
+  id?: string | undefined;
+  data: Build;
+}
+export type BuildEventErrorEvent = "error";
+export interface BuildEventErrorData {
+  error: string;
+}
+/** The stream could not go on (no such build, or a failure on the server); it then ends. */
+export interface BuildEventError {
+  event: BuildEventErrorEvent;
+  /** The stream's last `id:`, as an SSE client keeps it. Present once a `log` message has set it. */
+  id?: string | undefined;
+  data: BuildEventErrorData;
+}
+/** One message of `GET /v1/builds/{id}/events`: `event` is the name on its `event:` line, `data` its `data:` line read as JSON, and `id` the last `id:` the stream sent, as an SSE client keeps it (a `log` message sets it to the stored row's sequence number, to resume with `after`; a later message carries it on). `: keepalive` comments are not messages. */
+export type BuildStreamEvent =
+  | BuildEventState
+  | BuildEventSteps
+  | BuildEventLog
+  | BuildEventDone
+  | BuildEventError;
+export type StreamBuildEventsResponseItemsList = Array<BuildStreamEvent>;
+export interface StreamBuildEventsResponse {
+  /** Every message of the stream, in order, as the server wrote them. */
+  items: StreamBuildEventsResponseItemsList;
+}
 export type TailAppRequestStatusList = Array<string>;
 export type TailAppRequestMethodList = Array<string>;
 export type TailAppRequestOutcomeList = Array<string>;
@@ -2570,6 +2686,25 @@ export const revokeSelf: API.OperationMethod<
   span: "RevokeSelf",
 }));
 
+export type StreamBuildEventsError = Forbidden | NotFound | SproutboatOpError;
+/** Stream a build's log `text/event-stream`. Frames: `state` (state or queue position changed), `steps` (the build's named steps, each `{key, label, state, started_at, ms}` with `state` one of pending, running, done, failed, canceled, skipped, whenever one changes: Initializing build environment, then for a Git build Cloning git repository, Installing dependencies and Building application, then Compiling and Deploying), `log` (the lines one stored row yields: `text`, newline-terminated, and `parts`, each line as `{step, text}`; `id` is the stored row's sequence number, one frame per row, and a row that shows nothing sends none), `done` (once, the final build object; the stream then ends) and `error`. The lines are the team's view of the log: your own install and build output as it was written (scratch paths made repo-relative), the step durations, and where the sprout is live; the builder's name, the compiler's verdict and memory numbers stay in the operator's record. A finished build replays all of it. The closing "Deployed" line has no stored row, so it comes again on a resume. A `: keepalive` comment arrives every few seconds. Past logs are replayed from `after`, so to reconnect after a drop pass the last `id` you saw as `after` (or as `Last-Event-ID`). The stream is closed by the server after 20 minutes whatever the state: reconnect, or fall back to polling `GET /v1/builds/{id}`. The log of a build is kept to 256 KiB and ends with `[log truncated at 256 KiB]` beyond that. */
+export const streamBuildEvents: API.StreamingOperationMethod<
+  StreamBuildEventsRequest,
+  StreamBuildEventsResponse,
+  StreamBuildEventsError,
+  SproutboatOpContext
+> = /*@__PURE__*/ API.makeStreaming(() => ({
+  input: __S(880, __c55, 0) as any as S.Schema<StreamBuildEventsRequest>,
+  output: __S(882, __c55, 2) as any as S.Schema<StreamBuildEventsResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: SproutboatServiceErrors,
+  protocol: SproutboatProtocol,
+  retry: Retry.Retry,
+  framing: T.sseEvents,
+  telemetry: TELEMETRY,
+  span: "StreamBuildEvents",
+}));
+
 export type TailAppError = BadRequest | Forbidden | NotFound | SproutboatOpError;
 /** Live events `text/event-stream`, the frames `sproutboat tail` reads. Each `data:` line is one JSON object with a `type`: - `ready`, once, first. - `event`, with an `event` object shaped like a `wrangler tail` event: `scriptName`, `outcome` (`ok`, `exception`, `exceededCpu`, `exceededWallTime`, `canceled`, `rateLimited`, ...), `eventTimestamp` (ms), `event` (`{request: {url, method}, response: {status}}` for a request, `null` otherwise), `handler` (`fetch`, `scheduled` or `trigger`: which handler ran; an addition to the Wrangler shape), `cpuTime` (always `null`), `wallTime` (ms), `logs` (`[{level, message: [string], timestamp}]`) and `exceptions` (`[{name, message, timestamp, stack?}]`). A request, a console line and an error are **separate events**: the host cannot tell which request printed a line, so lines are not grouped under their request, and their `level` is always `log`. `url` is the full request URL **without its query string**. - `dropped`, with `count` (events) or `bytes`, and `reason` (`rate`: over 100 events a second after the filters; `backlog`: the client or the host fell behind and output was skipped). - `closed`, with a `reason` (`time`: the session cap; `host`: the host closed its side; `gone`: the app was deleted). The stream then ends. A client reconnects. A `: keepalive` comment arrives every 15 seconds. A session lasts at most 10 minutes; reconnect after `closed`. Events are live only: nothing is replayed (use `GET /v1/apps/{project}/logs` for what was printed before). Limits: 5 live viewers per app, 10 per team, and a bounded number per host (a 429 `tail-viewers` says which `scope`). Secret values of 8 characters or more are removed as in `GET /v1/apps/{project}/logs`. The `status`, `method`, `outcome` and `sampling-rate` filters apply to request events; console lines and errors always pass them, so the lines of a failing request are not hidden. `search` applies to every event. */
 export const tailApp: API.OperationMethod<
@@ -2578,8 +2713,8 @@ export const tailApp: API.OperationMethod<
   TailAppError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<TailAppRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<TailAppResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<TailAppRequest>,
+  output: __S(912, __c57, 0) as any as S.Schema<TailAppResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2596,8 +2731,8 @@ export const tailAppInvocations: API.OperationMethod<
   TailAppInvocationsError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<TailAppInvocationsRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<TailAppInvocationsResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<TailAppInvocationsRequest>,
+  output: __S(912, __c57, 0) as any as S.Schema<TailAppInvocationsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2614,7 +2749,7 @@ export const verifyDomain: API.OperationMethod<
   VerifyDomainError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<VerifyDomainRequest>,
+  input: __S(944, __c59, 0) as any as S.Schema<VerifyDomainRequest>,
   output: __S(51, __c3, 3) as any as S.Schema<DomainClaim>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: SproutboatServiceErrors,
@@ -4019,6 +4154,25 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(T.Label()),
+          after: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/builds/{id}/events", code: 200 })),
+      ).annotate({ identifier: "StreamBuildEventsRequest" });
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(881, __c55, 1),
+        }),
+      ).annotate({ identifier: "StreamBuildEventsResponse" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           project: S.String.pipe(T.Label()),
           status: S.optional(__S(0, __c0, 0).pipe(T.Query())),
           method: S.optional(__S(0, __c0, 0).pipe(T.Query())),
@@ -4029,13 +4183,13 @@ function __c55(j: number): any {
       ).annotate({ identifier: "TailAppRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "TailAppResponse" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4051,7 +4205,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "TailAppInvocationsRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4061,7 +4215,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "VerifyDomainRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
