@@ -248,6 +248,7 @@ export type EnvironmentType =
   | "ARM_EC2"
   | "WINDOWS_EC2"
   | "MAC_ARM"
+  | "ARM_LAMBDA_MICROVM"
   | (string & {});
 export type ComputeType =
   | "BUILD_GENERAL1_SMALL"
@@ -262,6 +263,11 @@ export type ComputeType =
   | "BUILD_LAMBDA_10GB"
   | "ATTRIBUTE_BASED_COMPUTE"
   | "CUSTOM_INSTANCE_TYPE"
+  | "BUILD_MICROVM_BASE_512MB"
+  | "BUILD_MICROVM_BASE_1GB"
+  | "BUILD_MICROVM_BASE_2GB"
+  | "BUILD_MICROVM_BASE_4GB"
+  | "BUILD_MICROVM_BASE_8GB"
   | (string & {});
 export type MachineType = "GENERAL" | "NVME" | (string & {});
 export interface ComputeConfiguration {
@@ -1190,7 +1196,13 @@ export interface ListCommandExecutionsForSandboxOutput {
   nextToken?: string | undefined;
 }
 export interface ListCuratedEnvironmentImagesInput {}
-export type PlatformType = "DEBIAN" | "AMAZON_LINUX" | "UBUNTU" | "WINDOWS_SERVER" | (string & {});
+export type PlatformType =
+  | "DEBIAN"
+  | "AMAZON_LINUX"
+  | "UBUNTU"
+  | "WINDOWS_SERVER"
+  | "ARM_LAMBDA_MICROVM"
+  | (string & {});
 export type LanguageType =
   | "JAVA"
   | "PYTHON"
