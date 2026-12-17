@@ -196,62 +196,65 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
         catch: serializeError,
       }),
       (encoded) => {
-        const request = Effect.try({ try: () => requestOrThrow(encoded), catch: serializeError });
+        const built = Effect.try({
+          try: (): Request => {
+            const request: Request = {
+              method: "POST",
+              path: "/",
+              query: {},
+              headers: {},
+            };
+
+            applyHttpTrait(inputAst, request);
+            const { payloadValue, payloadAst, bodyMembers, hasBodyMembers } = bindInputToRequest(
+              inputAst,
+              encoded,
+              request,
+            );
+            extractStaticQueryParams(request);
+
+            // Serialize body
+            if (payloadValue !== undefined && payloadAst !== undefined) {
+              if (payloadIsStreaming) {
+                request.body = convertStreamingInput(payloadValue as StreamingInputBody);
+                // A blob payload's @mediaType is its Content-Type, unless a header member set one.
+                if (
+                  payloadMediaType !== undefined &&
+                  request.headers["Content-Type"] === undefined
+                ) {
+                  request.headers["Content-Type"] = payloadMediaType;
+                }
+              } else if (payloadIsBlob) {
+                // The encoder made the bytes base64; the body is the bytes.
+                request.body = fromBase64(payloadValue as string);
+                if (request.headers["Content-Type"] === undefined) {
+                  request.headers["Content-Type"] = payloadMediaType ?? "application/octet-stream";
+                }
+              } else if (typeof payloadValue === "string") {
+                request.body = payloadValue;
+              } else {
+                request.headers["Content-Type"] = "application/xml";
+                request.body = serializeValue(
+                  payloadAst,
+                  payloadValue,
+                  payloadXmlName,
+                  payloadXmlNamespace,
+                );
+              }
+            } else if (hasBodyMembers) {
+              request.headers["Content-Type"] = "application/xml";
+              const tagName = getXmlNameFromAST(inputAst) ?? getIdentifier(inputAst);
+              request.body = serializeObject(inputAst, bodyMembers, tagName, inputXmlNamespace);
+            }
+
+            return request;
+          },
+          catch: serializeError,
+        });
         const checked = checkLabels(inputAst, encoded);
-        return checked === undefined ? request : Effect.andThen(checked, request);
+        return checked === undefined ? built : Effect.andThen(checked, built);
       },
     );
-
-  /** The request for `encoded`, whose labels were checked. Throws what the body serializer throws. */
-  const requestOrThrow = (encoded: Record<string, unknown>): Request => {
-    const request: Request = {
-      method: "POST",
-      path: "/",
-      query: {},
-      headers: {},
-    };
-
-    applyHttpTrait(inputAst, request);
-    const { payloadValue, payloadAst, bodyMembers, hasBodyMembers } = bindInputToRequest(
-      inputAst,
-      encoded,
-      request,
-    );
-    extractStaticQueryParams(request);
-
-    // Serialize body
-    if (payloadValue !== undefined && payloadAst !== undefined) {
-      if (payloadIsStreaming) {
-        request.body = convertStreamingInput(payloadValue as StreamingInputBody);
-        // A blob payload's @mediaType is its Content-Type, unless a header member set one.
-        if (payloadMediaType !== undefined && request.headers["Content-Type"] === undefined) {
-          request.headers["Content-Type"] = payloadMediaType;
-        }
-      } else if (payloadIsBlob) {
-        // The encoder made the bytes base64; the body is the bytes.
-        request.body = fromBase64(payloadValue as string);
-        if (request.headers["Content-Type"] === undefined) {
-          request.headers["Content-Type"] = payloadMediaType ?? "application/octet-stream";
-        }
-      } else if (typeof payloadValue === "string") {
-        request.body = payloadValue;
-      } else {
-        request.headers["Content-Type"] = "application/xml";
-        request.body = serializeValue(
-          payloadAst,
-          payloadValue,
-          payloadXmlName,
-          payloadXmlNamespace,
-        );
-      }
-    } else if (hasBodyMembers) {
-      request.headers["Content-Type"] = "application/xml";
-      const tagName = getXmlNameFromAST(inputAst) ?? getIdentifier(inputAst);
-      request.body = serializeObject(inputAst, bodyMembers, tagName, inputXmlNamespace);
-    }
-
-    return request;
-  };
 
   /**
    * The members bound to the status code and headers, or {@link Unreadable}

@@ -105,27 +105,29 @@ function createAwsJsonProtocol(version: "1.0" | "1.1"): ProtocolImpl {
       }
     }
 
-    const requestOrThrow = (input: unknown): Request => {
-      // Encode the input via schema - handles all transformations
-      const encoded = encodeInput(input);
-
-      const request: Request = {
-        method: "POST",
-        path: "/",
-        query: {},
-        headers: {
-          "Content-Type": contentType,
-          "X-Amz-Target": targetHeader,
-        },
-      };
-      if (queryCompatible) request.headers["x-amzn-query-mode"] = "true";
-
-      request.body = JSON.stringify(encoded ?? {});
-
-      return request;
-    };
     const serialize = (input: unknown) =>
-      Effect.try({ try: () => requestOrThrow(input), catch: serializeError });
+      Effect.try({
+        try: (): Request => {
+          // Encode the input via schema - handles all transformations
+          const encoded = encodeInput(input);
+
+          const request: Request = {
+            method: "POST",
+            path: "/",
+            query: {},
+            headers: {
+              "Content-Type": contentType,
+              "X-Amz-Target": targetHeader,
+            },
+          };
+          if (queryCompatible) request.headers["x-amzn-query-mode"] = "true";
+
+          request.body = JSON.stringify(encoded ?? {});
+
+          return request;
+        },
+        catch: serializeError,
+      });
 
     const deserializeText = (response: TextResponse): unknown => {
       const bodyText = response.body;

@@ -81,34 +81,36 @@ export const awsQueryProtocol: ProtocolImpl = (operation: Operation): ProtocolHa
   const action = operation.operationName ?? identifier.replace(/(?:Request|Input|Message)$/, "");
   const version = getServiceVersion(inputAst) ?? "";
 
-  const requestOrThrow = (input: unknown): Request => {
-    // Encode the input via schema - handles all transformations
-    // (TimestampFormat -> ISO 8601 strings, etc.)
-    const encoded = encodeInput(input);
-
-    const request: Request = {
-      method: "POST",
-      path: "/",
-      query: {},
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    };
-
-    // Build form-urlencoded body
-    const params: string[] = [];
-    /* oxlint-disable distilled/no-unguarded-throwing-builtin -- the action and the version are the SDK's own names */
-    params.push(`Action=${encodeURIComponent(action)}`);
-    params.push(`Version=${encodeURIComponent(version)}`);
-    /* oxlint-enable distilled/no-unguarded-throwing-builtin */
-
-    // Serialize already-encoded input members
-    serializeMembers(inputAst, encoded as Record<string, unknown>, "", params);
-
-    request.body = params.join("&");
-
-    return request;
-  };
   const serialize = (input: unknown) =>
-    Effect.try({ try: () => requestOrThrow(input), catch: serializeError });
+    Effect.try({
+      try: (): Request => {
+        // Encode the input via schema - handles all transformations
+        // (TimestampFormat -> ISO 8601 strings, etc.)
+        const encoded = encodeInput(input);
+
+        const request: Request = {
+          method: "POST",
+          path: "/",
+          query: {},
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        };
+
+        // Build form-urlencoded body
+        const params: string[] = [];
+        /* oxlint-disable distilled/no-unguarded-throwing-builtin -- the action and the version are the SDK's own names */
+        params.push(`Action=${encodeURIComponent(action)}`);
+        params.push(`Version=${encodeURIComponent(version)}`);
+        /* oxlint-enable distilled/no-unguarded-throwing-builtin */
+
+        // Serialize already-encoded input members
+        serializeMembers(inputAst, encoded as Record<string, unknown>, "", params);
+
+        request.body = params.join("&");
+
+        return request;
+      },
+      catch: serializeError,
+    });
 
   return {
     serialize,
@@ -251,7 +253,7 @@ function getQueryKeyName(prop: AST.PropertySignature): string {
   return String(prop.name);
 }
 
-/* oxlint-disable distilled/no-unguarded-throwing-builtin -- serializeMembers and serializeValue are private to this file and run only in requestOrThrow, inside the Effect.try of serialize: a value encodeURIComponent cannot encode fails the call with InvalidInput */
+/* oxlint-disable distilled/no-unguarded-throwing-builtin -- serializeMembers and serializeValue are private to this file and run only inside the Effect.try of serialize: a value encodeURIComponent cannot encode fails the call with InvalidInput */
 /**
  * Serialize object members to query parameters
  */
