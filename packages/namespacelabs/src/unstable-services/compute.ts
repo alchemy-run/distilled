@@ -216,6 +216,15 @@ export interface CreateInstanceRequestFeatureConfiguration {
   kubernetesMaxPods?: number | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
+export type DeadlineOp = "UNKNOWN" | "ABSOLUTE" | "RELATIVE" | "DEFAULT";
+/** Describes how to replace an instance's deadline when it starts. */
+export interface Deadline {
+  op?: DeadlineOp | (string & {}) | undefined;
+  /** Required when op is ABSOLUTE. */
+  absolute?: string | undefined;
+  /** Required when op is RELATIVE. */
+  relative?: string | undefined;
+}
 export interface EnvironmentVariable {
   /** Required: Name under which the environment variable will be available, e.g. "FOOBAR_VAR_NAME". */
   name?: string | undefined;
@@ -657,6 +666,8 @@ export interface CreateInstanceRequest {
   annotations?: StringMap | undefined;
   /** Timestamp of when this instance should be released (in UTC). Requested deadlines can be modified by policy. For example, if a workspace is configured with a maximum deadline of 24h, and a instance is created with a requested deadline of 48h, the resulting instance will have a deadline of 24h. When a instance hits its deadline, processes within will receive a `SIGTERM` and have a maximum time to shutdown gracefully before the instance is destroyed. Note: In JSON format, the Timestamp type is encoded as a string in the [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. */
   deadline?: string | undefined;
+  /** Replaces the deadline when the instance first starts. The initial deadline remains in effect until then. Unset leaves the deadline unchanged. */
+  deadlineAfterStart?: Deadline | undefined;
   /** Deprecated and ignored; it used to allow creation queueing. */
   interactive?: boolean | undefined;
   /** Requests that the new instance be created in the specified region. Typically a region is not set. In that case, the Namespace platform makes a placement a decision on behalf of users based on the type of workload, tenant policies and available global capacity. */
@@ -1213,7 +1224,7 @@ export const createInstance: API.OperationMethod<
   CreateInstanceError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(776, __c24, 8) as any as S.Schema<CreateInstanceRequest>,
+  input: __S(777, __c24, 9) as any as S.Schema<CreateInstanceRequest>,
   output: __S(814, __c25, 14) as any as S.Schema<CreateInstanceResponse>,
   errors: [
     InvalidArgument,
@@ -2375,6 +2386,14 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          op: S.optional(S.String),
+          absolute: S.optional(S.String),
+          relative: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Deadline" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           name: S.optional(S.String),
           mode: S.optional(S.String),
           port: S.optional(S.Number),
@@ -2383,15 +2402,15 @@ function __c23(j: number): any {
           clientAuthentication: S.optional(S.String),
         }),
       ).annotate({ identifier: "Ingress" });
-    case 2:
-      return S.Array(__S(737, __c23, 1));
     case 3:
+      return S.Array(__S(738, __c23, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           includeLogs: S.optional(__S(672, __c21, 0)),
         }),
       ).annotate({ identifier: "ApplicationRequestExperimentalFeatures" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
@@ -2401,21 +2420,21 @@ function __c23(j: number): any {
           environment: S.optional(__S(864, __c27, 0)),
           envVars: S.optional(__S(993, __c31, 1)),
           workloadType: S.optional(S.String),
-          experimental: S.optional(__S(739, __c23, 3)),
+          experimental: S.optional(__S(740, __c23, 4)),
         }),
       ).annotate({ identifier: "ApplicationRequest" });
-    case 5:
-      return S.Array(__S(740, __c23, 4));
     case 6:
+      return S.Array(__S(741, __c23, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           imageRef: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesDisk" });
-    case 7:
-      return S.Array(__S(742, __c23, 6));
     case 8:
+      return S.Array(__S(743, __c23, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
@@ -2425,9 +2444,9 @@ function __c23(j: number): any {
           root: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesContainerdShim" });
-    case 9:
-      return S.Array(__S(744, __c23, 8));
     case 10:
+      return S.Array(__S(745, __c23, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
@@ -2436,27 +2455,27 @@ function __c23(j: number): any {
           clientAuthentication: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesTlsBackedPort" });
-    case 11:
-      return S.Array(__S(746, __c23, 10));
     case 12:
+      return S.Array(__S(747, __c23, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           containerdNamespace: S.optional(S.String),
           imageRef: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesPrewarmContainerImage" });
-    case 13:
-      return S.Array(__S(748, __c23, 12));
     case 14:
+      return S.Array(__S(749, __c23, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           absPath: S.optional(S.String),
           mode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesDirectoryRequest" });
-    case 15:
-      return S.Array(__S(750, __c23, 14));
     case 16:
+      return S.Array(__S(751, __c23, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           command: S.optional(S.String),
@@ -2464,15 +2483,15 @@ function __c23(j: number): any {
           environment: S.optional(__S(864, __c27, 0)),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesHookCommand" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          command: S.optional(__S(752, __c23, 16)),
+          command: S.optional(__S(753, __c23, 17)),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesHook" });
-    case 18:
-      return S.Array(__S(753, __c23, 17));
     case 19:
+      return S.Array(__S(754, __c23, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
@@ -2481,76 +2500,76 @@ function __c23(j: number): any {
           basicAuthPasswordSecretRef: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesPrometheusMetricsSink" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           privateFeature: S.optional(__S(672, __c21, 0)),
-          disks: S.optional(__S(743, __c23, 7)),
-          containerdShims: S.optional(__S(745, __c23, 9)),
-          tlsBackedPorts: S.optional(__S(747, __c23, 11)),
-          prewarmContainerImages: S.optional(__S(749, __c23, 13)),
+          disks: S.optional(__S(744, __c23, 8)),
+          containerdShims: S.optional(__S(746, __c23, 10)),
+          tlsBackedPorts: S.optional(__S(748, __c23, 12)),
+          prewarmContainerImages: S.optional(__S(750, __c23, 14)),
           enableWildcardDomain: S.optional(S.Boolean),
           volumes: S.optional(__S(1005, __c31, 13)),
-          ensureDirectory: S.optional(__S(751, __c23, 15)),
+          ensureDirectory: S.optional(__S(752, __c23, 16)),
           uniqueTag: S.optional(S.String),
           exportedUnixSockets: S.optional(__S(864, __c27, 0)),
           containerCache: S.optional(__S(800, __c25, 0)),
-          preStartHook: S.optional(__S(754, __c23, 18)),
-          preShutdownHook: S.optional(__S(754, __c23, 18)),
+          preStartHook: S.optional(__S(755, __c23, 19)),
+          preShutdownHook: S.optional(__S(755, __c23, 19)),
           authorizedSshKeys: S.optional(__S(672, __c21, 0)),
           macosBaseImageId: S.optional(S.String),
           internal: S.optional(__S(864, __c27, 0)),
           nestedVirtualization: S.optional(S.Boolean),
-          prometheusMetricsSink: S.optional(__S(755, __c23, 19)),
+          prometheusMetricsSink: S.optional(__S(756, __c23, 20)),
           withConfiguration: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeatures" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           static: S.optional(S.String),
           fromSecretId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResolvableValue" });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           value: S.optional(S.String),
-          valueFrom: S.optional(__S(757, __c23, 21)),
+          valueFrom: S.optional(__S(758, __c23, 22)),
         }),
       ).annotate({ identifier: "HttpHeader" });
-    case 23:
-      return S.Array(__S(758, __c23, 22));
     case 24:
+      return S.Array(__S(759, __c23, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
           postUrl: S.optional(S.String),
-          headers: S.optional(__S(759, __c23, 23)),
+          headers: S.optional(__S(760, __c23, 24)),
           signWithSecretId: S.optional(S.String),
         }),
       ).annotate({ identifier: "HttpCallbackEndpoint" });
-    case 25:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           username: S.optional(S.String),
           passwordSecretRef: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "AdditionalRegistryAuthenticatorBasic" });
-    case 26:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           username: S.optional(S.String),
           audience: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdditionalRegistryAuthenticatorOpenIDFederation" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           roleArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdditionalRegistryAuthenticatorAssumeRoleFromAwsFederation" });
-    case 28:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           audience: S.optional(S.String),
@@ -2558,86 +2577,86 @@ function __c23(j: number): any {
           username: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdditionalRegistryAuthenticatorGcpWorkloadIdentityFederation" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          basic: S.optional(__S(761, __c23, 25)),
-          openid: S.optional(__S(762, __c23, 26)),
-          ecrTokenFromAwsFederation: S.optional(__S(763, __c23, 27)),
-          gcpWorkloadIdentityFederation: S.optional(__S(764, __c23, 28)),
-        }),
-      ).annotate({ identifier: "AdditionalRegistryAuthenticator" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          authentication: S.optional(__S(765, __c23, 29)),
+          basic: S.optional(__S(762, __c23, 26)),
+          openid: S.optional(__S(763, __c23, 27)),
+          ecrTokenFromAwsFederation: S.optional(__S(764, __c23, 28)),
+          gcpWorkloadIdentityFederation: S.optional(__S(765, __c23, 29)),
+        }),
+      ).annotate({ identifier: "AdditionalRegistryAuthenticator" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          authentication: S.optional(__S(766, __c23, 30)),
         }),
       ).annotate({ identifier: "AdditionalRegistry" });
-    case 31:
-      return S.Record(S.String, __S(766, __c23, 30));
   }
 }
 function __c24(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, __S(767, __c23, 31));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           matchDomains: S.optional(__S(672, __c21, 0)),
         }),
       ).annotate({ identifier: "EgressPolicySpecMatcher" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           viaDomain: S.optional(S.String),
         }),
       ).annotate({ identifier: "EgressPolicySpecProxyOpts" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
-          headers: S.optional(__S(759, __c23, 23)),
+          headers: S.optional(__S(760, __c23, 24)),
         }),
       ).annotate({ identifier: "EgressPolicySpecInjectOptsFromEndpoint" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           headerName: S.optional(S.String),
           fromSecretId: S.optional(S.String),
           value: S.optional(S.String),
-          fromEndpoint: S.optional(__S(770, __c24, 2)),
+          fromEndpoint: S.optional(__S(771, __c24, 3)),
           resolutionPolicy: S.optional(S.String),
         }),
       ).annotate({ identifier: "EgressPolicySpecInjectOpts" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           op: S.optional(S.String),
-          matcher: S.optional(__S(768, __c24, 0)),
+          matcher: S.optional(__S(769, __c24, 1)),
           allow: S.optional(__S(1024, __c32, 0)),
-          proxy: S.optional(__S(769, __c24, 1)),
-          inject: S.optional(__S(771, __c24, 3)),
+          proxy: S.optional(__S(770, __c24, 2)),
+          inject: S.optional(__S(772, __c24, 4)),
         }),
       ).annotate({ identifier: "EgressPolicySpecRule" });
-    case 5:
-      return S.Array(__S(772, __c24, 4));
     case 6:
+      return S.Array(__S(773, __c24, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           mode: S.optional(S.String),
           deepPacketInspection: S.optional(S.Boolean),
-          rules: S.optional(__S(773, __c24, 5)),
+          rules: S.optional(__S(774, __c24, 6)),
           additionalRulesets: S.optional(__S(672, __c21, 0)),
           allowedEgressDomains: S.optional(__S(672, __c21, 0)),
         }),
       ).annotate({ identifier: "EgressPolicySpec" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          egress: S.optional(__S(774, __c24, 6)),
+          egress: S.optional(__S(775, __c24, 7)),
           egressPolicyTag: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInstanceRequestNetworkPolicy" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           shape: S.optional(__S(896, __c28, 0)),
@@ -2647,20 +2666,21 @@ function __c24(j: number): any {
           labels: S.optional(__S(833, __c26, 1)),
           annotations: S.optional(__S(864, __c27, 0)),
           deadline: S.optional(S.String),
+          deadlineAfterStart: S.optional(__S(737, __c23, 1)),
           interactive: S.optional(S.Boolean),
           region: S.optional(S.String),
           placement: S.optional(__S(672, __c21, 0)),
           containers: S.optional(__S(1007, __c31, 15)),
-          ingresses: S.optional(__S(738, __c23, 2)),
+          ingresses: S.optional(__S(739, __c23, 3)),
           ingressBaseDomain: S.optional(S.String),
-          applications: S.optional(__S(741, __c23, 5)),
-          experimental: S.optional(__S(756, __c23, 20)),
+          applications: S.optional(__S(742, __c23, 6)),
+          experimental: S.optional(__S(757, __c23, 21)),
           volumes: S.optional(__S(1005, __c31, 13)),
           containerCache: S.optional(__S(800, __c25, 0)),
-          httpEventCallback: S.optional(__S(760, __c23, 24)),
-          additionalRegistries: S.optional(__S(767, __c23, 31)),
+          httpEventCallback: S.optional(__S(761, __c23, 25)),
+          additionalRegistries: S.optional(__S(768, __c24, 0)),
           workloadPermissions: S.optional(__S(802, __c25, 2)),
-          networkPolicy: S.optional(__S(775, __c24, 7)),
+          networkPolicy: S.optional(__S(776, __c24, 8)),
         }).pipe(
           T.Http({
             method: "POST",
