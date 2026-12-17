@@ -60,13 +60,17 @@ export interface BootDiskSpec {
   /** Product IDs. */
   productIds?: ProductIDs | undefined;
 }
-export type PlacementPolicyHostAffinityRuleOperator = "OPERATOR_UNSPECIFIED" | "IN" | "NOT_IN";
+export type PlacementPolicyHostAffinityRuleOperator =
+  | "OPERATOR_UNSPECIFIED"
+  | "IN"
+  | "NOT_IN"
+  | (string & {});
 /** Affinity definition */
 export interface PlacementPolicyHostAffinityRule {
   /** Affinity label or one of reserved values - 'yc.hostId', 'yc.hostGroupId' */
   key?: string | undefined;
   /** Include or exclude action */
-  op?: PlacementPolicyHostAffinityRuleOperator | (string & {}) | undefined;
+  op?: PlacementPolicyHostAffinityRuleOperator | undefined;
   /** Affinity value or host ID or host group ID */
   values?: StringList | undefined;
 }
@@ -83,10 +87,11 @@ export type NetworkSettingsType =
   | "TYPE_UNSPECIFIED"
   | "STANDARD"
   | "SOFTWARE_ACCELERATED"
-  | "HARDWARE_ACCELERATED";
+  | "HARDWARE_ACCELERATED"
+  | (string & {});
 export interface NetworkSettings {
   /** Network Type */
-  type?: NetworkSettingsType | (string & {}) | undefined;
+  type?: NetworkSettingsType | undefined;
 }
 export interface CreateReservedInstancePoolRequest {
   /** Name of the reserved instance pool. The value must match the regular expression: `|[a-z]([-_a-z0-9]{0,61}[a-z0-9])?`. */
@@ -195,7 +200,8 @@ export type ReservedInstancePoolStatus =
   | "CREATING"
   | "UPDATING"
   | "READY"
-  | "DELETING";
+  | "DELETING"
+  | (string & {});
 export interface GetReservedInstancePoolResponse {
   /** ID of the pool. */
   id: string;
@@ -296,8 +302,9 @@ export type InstanceStatus =
   | "UPDATING"
   | "ERROR"
   | "CRASHED"
-  | "DELETING";
-export type AttachedDiskMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE";
+  | "DELETING"
+  | (string & {});
+export type AttachedDiskMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE" | (string & {});
 export interface AttachedDisk {
   /** Access mode to the Disk resource. */
   mode: AttachedDiskMode;
@@ -309,7 +316,7 @@ export interface AttachedDisk {
   diskId: string;
 }
 export type AttachedDiskList = Array<AttachedDisk>;
-export type IpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6";
+export type IpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6" | (string & {});
 export interface DnsRecord {
   /** Name of the A/AAAA record as specified when creating the instance. Note that if `fqdn' has no trailing '.', it is specified relative to the zone (@see dns_zone_id). */
   fqdn: string;
@@ -356,7 +363,11 @@ export interface SchedulingPolicy {
   /** True for short-lived compute instances. For more information, see [Preemptible VMs](/docs/compute/concepts/preemptible-vm). */
   preemptible: boolean;
 }
-export type AttachedFilesystemMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE";
+export type AttachedFilesystemMode =
+  | "MODE_UNSPECIFIED"
+  | "READ_ONLY"
+  | "READ_WRITE"
+  | (string & {});
 export interface AttachedFilesystem {
   /** Access mode to the filesystem. */
   mode: AttachedFilesystemMode;
@@ -385,8 +396,12 @@ export interface AttachedLocalDisk {
   physicalLocalDisk?: PhysicalLocalDisk | undefined;
 }
 export type AttachedLocalDiskList = Array<AttachedLocalDisk>;
-export type MaintenancePolicy = "MAINTENANCE_POLICY_UNSPECIFIED" | "RESTART" | "MIGRATE";
-export type MetadataOption = "METADATA_OPTION_UNSPECIFIED" | "ENABLED" | "DISABLED";
+export type MaintenancePolicy =
+  | "MAINTENANCE_POLICY_UNSPECIFIED"
+  | "RESTART"
+  | "MIGRATE"
+  | (string & {});
+export type MetadataOption = "METADATA_OPTION_UNSPECIFIED" | "ENABLED" | "DISABLED" | (string & {});
 export interface MetadataOptions {
   /** Enabled access to GCE flavored metadata */
   gceHttpEndpoint: MetadataOption;
@@ -404,13 +419,18 @@ export interface MetadataOptions {
 export type SerialPortSettingsSSHAuthorization =
   | "SSH_AUTHORIZATION_UNSPECIFIED"
   | "INSTANCE_METADATA"
-  | "OS_LOGIN";
+  | "OS_LOGIN"
+  | (string & {});
 export interface SerialPortSettings {
   /** Authentication and authorization in serial console when using SSH protocol */
   sshAuthorization: SerialPortSettingsSSHAuthorization;
 }
 /** PCI topology of the instance. */
-export type PCITopology = "PCI_TOPOLOGY_UNSPECIFIED" | "PCI_TOPOLOGY_V1" | "PCI_TOPOLOGY_V2";
+export type PCITopology =
+  | "PCI_TOPOLOGY_UNSPECIFIED"
+  | "PCI_TOPOLOGY_V1"
+  | "PCI_TOPOLOGY_V2"
+  | (string & {});
 /** A first hardware generation, by default compatible with all legacy images. Allows switching to PCI_TOPOLOGY_V2 and back. */
 export interface LegacyHardwareFeatures {
   /** PCI topology of the instance. */
@@ -660,10 +680,14 @@ export interface SetAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

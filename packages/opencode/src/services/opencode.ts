@@ -887,8 +887,7 @@ export interface ProviderCompactionCase1 {
   type: ProviderCompactionCase1Type;
 }
 export type ProviderCompaction = ProviderCompactionCase0 | ProviderCompactionCase1;
-export type ProviderCacheWarmingCase1IntervalCase0 = "auto";
-export type ProviderCacheWarmingCase1Interval = ProviderCacheWarmingCase1IntervalCase0 | string;
+export type ProviderCacheWarmingCase1Interval = "auto" | (string & {});
 export interface ProviderCacheWarmingCase1 {
   interval?: ProviderCacheWarmingCase1Interval | undefined;
   duration?: string | undefined;
@@ -1151,9 +1150,7 @@ export type ConfigInfoEncodedReferencesValue =
 export type ConfigInfoEncodedReferencesMap = {
   [key: string]: ConfigInfoEncodedReferencesValue | undefined;
 };
-/** Reuse a randomly selected provider until it is rate limited, then switch to another available provider. */
-export type ConfigWebSearchInfoEncodedProviderCase0 = "random";
-export type ConfigWebSearchInfoEncodedProvider = ConfigWebSearchInfoEncodedProviderCase0 | string;
+export type ConfigWebSearchInfoEncodedProvider = "random" | (string & {});
 export interface ConfigWebSearchInfoEncoded {
   provider: ConfigWebSearchInfoEncodedProvider;
 }
@@ -1165,8 +1162,7 @@ export interface ConfigPluginEntryEncoded {
 export type ConfigInfoEncodedPluginsItem = string | ConfigPluginEntryEncoded;
 export type ConfigInfoEncodedPluginsList = Array<ConfigInfoEncodedPluginsItem>;
 export type ConfigWorktree = LocationPublicRef;
-export type ConfigWarmingEncodedIntervalCase0 = "auto";
-export type ConfigWarmingEncodedInterval = ConfigWarmingEncodedIntervalCase0 | string;
+export type ConfigWarmingEncodedInterval = "auto" | (string & {});
 export interface ConfigWarmingEncoded {
   prompt?: string | undefined;
   interval?: ConfigWarmingEncodedInterval | undefined;
@@ -1174,8 +1170,11 @@ export interface ConfigWarmingEncoded {
 }
 export type ConfigInfoEncodedWarming = boolean | ConfigWarmingEncoded;
 export type ConfigProviderEncodedEnvList = Array<string>;
-export type ModelReasoningFieldCase0 = "reasoning" | "reasoning_content" | "reasoning_text";
-export type ModelReasoningField = ModelReasoningFieldCase0 | string;
+export type ModelReasoningField =
+  | "reasoning"
+  | "reasoning_content"
+  | "reasoning_text"
+  | (string & {});
 export type ModelMaxTokensField = "max_completion_tokens" | "max_tokens";
 export type ModelCacheFormat = "anthropic" | "alibaba";
 export type ModelMediaInput = "assets" | "state" | "root";
@@ -1213,7 +1212,7 @@ export interface ConfigProviderEncodedDiscovery {
   /** The model list's URL path on the host of `settings.baseURL`, such as `/v1/models`. It isn't appended to the base URL's path. Defaults to the base URL's path plus `/models`, or for `litellm` that path without a trailing `/v1` plus `/v1/model/info`. */
   path?: string | undefined;
 }
-export type ModelTypeCase0 =
+export type ModelType =
   | "chat"
   | "decision"
   | "image"
@@ -1221,8 +1220,8 @@ export type ModelTypeCase0 =
   | "realtime"
   | "embedding"
   | "transcription"
-  | "speech";
-export type ModelType = ModelTypeCase0 | string;
+  | "speech"
+  | (string & {});
 export interface ModelCompatibility {
   reasoningField?: ModelReasoningField | undefined;
   requireReasoning?: boolean | undefined;
@@ -2593,8 +2592,7 @@ export interface ListReferenceResponse {
   data: ListReferenceResponseDataList;
 }
 export type ListSessionRequestOrder = "asc" | "desc";
-export type ListSessionRequestParentIDCase1 = "null";
-export type ListSessionRequestParentID = string | ListSessionRequestParentIDCase1;
+export type ListSessionRequestParentID = "null" | (string & {});
 export interface ListSessionRequest {
   /** Maximum number of sessions to return. Defaults to the newest 50 sessions. */
   limit?: string | undefined;
@@ -3186,7 +3184,7 @@ export type SubscribeEventRequestTypesCase0 =
   | "mcp.status.changed"
   | "mcp.resources.changed"
   | "experimental.mcp.event";
-export type SubscribeEventRequestTypesCase2ItemCase0 =
+export type SubscribeEventRequestTypesCase2Item =
   | "location.shutdown"
   | "models-dev.refreshed"
   | "credential.updated"
@@ -3291,8 +3289,8 @@ export type SubscribeEventRequestTypesCase2ItemCase0 =
   | "vcs.branch.updated"
   | "mcp.status.changed"
   | "mcp.resources.changed"
-  | "experimental.mcp.event";
-export type SubscribeEventRequestTypesCase2Item = SubscribeEventRequestTypesCase2ItemCase0 | string;
+  | "experimental.mcp.event"
+  | (string & {});
 export type SubscribeEventRequestTypesCase2List = Array<SubscribeEventRequestTypesCase2Item>;
 export type SubscribeEventRequestTypes =
   | SubscribeEventRequestTypesCase0
@@ -3761,10 +3759,7 @@ export interface SessionExecutionInterrupted {
 }
 export type SessionInstructionsUpdatedType = "session.instructions.updated";
 export type SessionInstructionsUpdatedDurable = SessionDeletedDurable;
-export type SessionInstructionsUpdatedDataDeltaValueCase1 = "removed";
-export type SessionInstructionsUpdatedDataDeltaValue =
-  | string
-  | SessionInstructionsUpdatedDataDeltaValueCase1;
+export type SessionInstructionsUpdatedDataDeltaValue = "removed" | (string & {});
 export type SessionInstructionsUpdatedDataDeltaMap = {
   [key: string]: SessionInstructionsUpdatedDataDeltaValue | undefined;
 };
@@ -5028,7 +5023,7 @@ export interface TuiPromptAppend {
   data: TuiPromptAppendData;
 }
 export type TuiCommandExecuteType = "tui.command.execute";
-export type TuiCommandExecuteDataCommandCase0 =
+export type TuiCommandExecuteDataCommand =
   | "session.list"
   | "session.new"
   | "session.interrupt"
@@ -5044,8 +5039,8 @@ export type TuiCommandExecuteDataCommandCase0 =
   | "session.last"
   | "prompt.clear"
   | "prompt.submit"
-  | "agent.cycle";
-export type TuiCommandExecuteDataCommand = TuiCommandExecuteDataCommandCase0 | string;
+  | "agent.cycle"
+  | (string & {});
 export interface TuiCommandExecuteData {
   command: TuiCommandExecuteDataCommand;
 }
@@ -9227,7 +9222,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reasoningField: S.optional(S.Unknown),
+          reasoningField: S.optional(S.String),
           requireReasoning: S.optional(S.Boolean),
           maxTokensField: S.optional(S.String),
           requireFinishReason: S.optional(S.Boolean),
@@ -9732,7 +9727,7 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reasoningField: S.optional(S.Unknown),
+          reasoningField: S.optional(S.String),
           requireReasoning: S.optional(S.Boolean),
           maxTokensField: S.optional(S.String),
           requireFinishReason: S.optional(S.Boolean),
@@ -9861,7 +9856,7 @@ function __c105(j: number): any {
           modelID: S.String,
           providerID: S.String,
           canonical: S.optional(S.String),
-          type: S.optional(S.Unknown),
+          type: S.optional(S.String),
           family: S.optional(S.String),
           name: S.String,
           compatibility: S.optional(__S(3360, __c105, 0)),
@@ -10103,7 +10098,7 @@ function __c117(j: number): any {
           limit: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
-          parentID: S.optional(S.Unknown.pipe(T.Query())),
+          parentID: S.optional(S.String.pipe(T.Query())),
           archived: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
           directory: S.optional(S.String.pipe(T.Query())),
           project: S.optional(S.String.pipe(T.Query())),

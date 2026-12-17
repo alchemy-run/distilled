@@ -43,7 +43,8 @@ export type GenericResultGenericStatus =
   | "GENERIC_STATUS_IDLE_TIMEOUT"
   | "GENERIC_STATUS_MEMORY_MANAGER_EVICTION"
   | "GENERIC_STATUS_MEMORY_THRASHING_EVICTION"
-  | "GENERIC_STATUS_KERNEL_OOM_KILL";
+  | "GENERIC_STATUS_KERNEL_OOM_KILL"
+  | (string & {});
 /** Used for both tasks and function outputs */
 export interface GenericResult {
   /** Status of the task or function output. */
@@ -71,7 +72,8 @@ export type DataFormat =
   | "DATA_FORMAT_PICKLE"
   | "DATA_FORMAT_ASGI"
   | "DATA_FORMAT_GENERATOR_DONE"
-  | "DATA_FORMAT_CBOR";
+  | "DATA_FORMAT_CBOR"
+  | (string & {});
 export interface FunctionGetOutputsItem {
   result?: GenericResult | undefined;
   idx: number;
@@ -106,15 +108,19 @@ export interface FunctionInput {
   argsBlobId?: string | undefined;
   finalInput?: boolean | undefined;
   /** For args_oneof. */
-  dataFormat?: DataFormat | (string & {}) | undefined;
+  dataFormat?: DataFormat | undefined;
   /** specifies which method to call when calling a class/object function */
   methodName?: string | undefined;
 }
-export type BlobUploadResultOutcome = "OUTCOME_UNSPECIFIED" | "OUTCOME_SUCCESS" | "OUTCOME_FAILURE";
+export type BlobUploadResultOutcome =
+  | "OUTCOME_UNSPECIFIED"
+  | "OUTCOME_SUCCESS"
+  | "OUTCOME_FAILURE"
+  | (string & {});
 export interface BlobUploadResult {
   /** The blob id (from BlobCreateResponse) that this upload attempt targeted. */
   blobId?: string | undefined;
-  outcome?: BlobUploadResultOutcome | (string & {}) | undefined;
+  outcome?: BlobUploadResultOutcome | undefined;
   throughputBytesS?: string | undefined;
 }
 export type BlobUploadResultList = Array<BlobUploadResult>;

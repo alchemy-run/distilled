@@ -883,6 +883,7 @@ export interface GetBucketKeysResponse {
   data: GetBucketKeysResponseDataList;
   pagination: GetBucketKeysResponsePagination;
 }
+export type GetBucketsRequestBranchId = "unassigned" | (string & {});
 export interface GetBucketsRequest {
   /** Cursor for pagination */
   cursor?: string | undefined;
@@ -892,7 +893,7 @@ export interface GetBucketsRequest {
   projectId?: string | undefined;
   /** Declared identity of the resource, unique within its branch. Set by the tool that declares the resource. */
   logicalId?: string | undefined;
-  branchId?: string | undefined;
+  branchId?: GetBucketsRequestBranchId | undefined;
   branchGitName?: string | undefined;
 }
 export type GetBucketsResponseDataItemProject = CreateBucketResponseDataProject;
@@ -1124,6 +1125,7 @@ export interface GetDatabaseConnectionsResponse {
   data: GetDatabaseConnectionsResponseDataList;
   pagination: GetBucketKeysResponsePagination;
 }
+export type GetDatabasesRequestBranchId = "unassigned" | (string & {});
 export interface GetDatabasesRequest {
   /** Cursor for pagination */
   cursor?: string | undefined;
@@ -1133,7 +1135,7 @@ export interface GetDatabasesRequest {
   projectId?: string | undefined;
   /** Declared identity of the resource, unique within its branch. Set by the tool that declares the resource. */
   logicalId?: string | undefined;
-  branchId?: string | undefined;
+  branchId?: GetDatabasesRequestBranchId | undefined;
   branchGitName?: string | undefined;
 }
 export type GetDatabasesResponseDataItemStatus =

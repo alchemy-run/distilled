@@ -36,11 +36,12 @@ export type PasswordWritebackErrorDetailsPasswordWritebackErrorCode =
   | "PERMISSION_DENIED"
   | "PASSWORD_POLICY_VIOLATION"
   | "UNKNOWN_ERROR"
-  | "DEADLINE_EXCEEDED";
+  | "DEADLINE_EXCEEDED"
+  | (string & {});
 /** Error details from LDAP password writeback. */
 export interface PasswordWritebackErrorDetails {
   /** Type of error, used for UI rendering. */
-  errorCode?: PasswordWritebackErrorDetailsPasswordWritebackErrorCode | (string & {}) | undefined;
+  errorCode?: PasswordWritebackErrorDetailsPasswordWritebackErrorCode | undefined;
   /** Exact error message from LDAP, for debugging purposes. */
   errorMessage?: string | undefined;
 }
@@ -132,7 +133,8 @@ export type PasswordHashPasswordHashType =
   | "LDAP_PBKDF2_SHA256"
   | "LDAP_PBKDF2_SHA256_OPENLDAP"
   | "LDAP_PBKDF2_SHA512"
-  | "LDAP_PKCS5S2";
+  | "LDAP_PKCS5S2"
+  | (string & {});
 /** Password hash information. */
 export interface PasswordHash {
   /** The password hash string. */
@@ -229,7 +231,11 @@ export interface GeneratePasswordResponse {
 }
 export interface GetSelfPasswordMetadataRequest {}
 /** Types of passwords. */
-export type PasswordMetadataPasswordType = "PASSWORD_TYPE_UNSPECIFIED" | "TEMPORARY" | "PERMANENT";
+export type PasswordMetadataPasswordType =
+  | "PASSWORD_TYPE_UNSPECIFIED"
+  | "TEMPORARY"
+  | "PERMANENT"
+  | (string & {});
 /** Information about password usage. */
 export interface PasswordMetadataPasswordUsage {
   /** Timestamp when the password was last used. */
@@ -254,7 +260,13 @@ export interface GetUserRequest {
   userId: string;
 }
 /** Represents the current status of a user in the Identity Provider system. */
-export type UserStatus = "STATUS_UNSPECIFIED" | "ACTIVE" | "SUSPENDED" | "DELETING" | "CREATING";
+export type UserStatus =
+  | "STATUS_UNSPECIFIED"
+  | "ACTIVE"
+  | "SUSPENDED"
+  | "DELETING"
+  | "CREATING"
+  | (string & {});
 export interface GetUserResponse {
   /** Unique identifier of the user. This ID is generated automatically when the user is created. */
   id: string;

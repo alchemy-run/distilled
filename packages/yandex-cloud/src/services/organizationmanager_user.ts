@@ -78,7 +78,8 @@ export type SubjectType =
   | "USER_ACCOUNT"
   | "SERVICE_ACCOUNT"
   | "GROUP"
-  | "INVITEE";
+  | "INVITEE"
+  | (string & {});
 /** Minimalistic analog of yandex.cloud.organizationmanager.v1.saml.Federation */
 export interface Federation {
   /** ID of the federation. */

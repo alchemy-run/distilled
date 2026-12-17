@@ -119,10 +119,11 @@ export type GPUType =
   | "GPU_TYPE_L4"
   | "GPU_TYPE_H100"
   | "GPU_TYPE_L40S"
-  | "GPU_TYPE_H200";
+  | "GPU_TYPE_H200"
+  | (string & {});
 export interface GPUConfig {
   /** Deprecated, at some point */
-  type?: GPUType | (string & {}) | undefined;
+  type?: GPUType | undefined;
   count?: number | undefined;
   gpuType?: string | undefined;
 }
@@ -131,9 +132,10 @@ export type RegistryAuthType =
   | "REGISTRY_AUTH_TYPE_AWS"
   | "REGISTRY_AUTH_TYPE_GCP"
   | "REGISTRY_AUTH_TYPE_PUBLIC"
-  | "REGISTRY_AUTH_TYPE_STATIC_CREDS";
+  | "REGISTRY_AUTH_TYPE_STATIC_CREDS"
+  | (string & {});
 export interface ImageRegistryConfig {
-  registryAuthType?: RegistryAuthType | (string & {}) | undefined;
+  registryAuthType?: RegistryAuthType | undefined;
   secretId?: string | undefined;
 }
 /** Which data format a binary message is encoded with. */
@@ -142,14 +144,15 @@ export type DataFormat =
   | "DATA_FORMAT_PICKLE"
   | "DATA_FORMAT_ASGI"
   | "DATA_FORMAT_GENERATOR_DONE"
-  | "DATA_FORMAT_CBOR";
+  | "DATA_FORMAT_CBOR"
+  | (string & {});
 export interface FunctionInput {
   /** serialized (args, kwargs). */
   args?: string | undefined;
   argsBlobId?: string | undefined;
   finalInput?: boolean | undefined;
   /** For args_oneof. */
-  dataFormat?: DataFormat | (string & {}) | undefined;
+  dataFormat?: DataFormat | undefined;
   /** specifies which method to call when calling a class/object function */
   methodName?: string | undefined;
 }
@@ -167,9 +170,9 @@ export interface VolumeMount {
 }
 export type VolumeMountList = Array<VolumeMount>;
 /** CPU architecture an image is built for and must run on. */
-export type Arch = "ARCH_UNSPECIFIED" | "ARCH_X86_64" | "ARCH_AARCH64";
+export type Arch = "ARCH_UNSPECIFIED" | "ARCH_X86_64" | "ARCH_AARCH64" | (string & {});
 /** OS that an image is built for and runs on. */
-export type Os = "OS_UNSPECIFIED" | "OS_LINUX" | "OS_WINDOWS_SERVER" | "OS_DARWIN";
+export type Os = "OS_UNSPECIFIED" | "OS_LINUX" | "OS_WINDOWS_SERVER" | "OS_DARWIN" | (string & {});
 export interface Image {
   baseImages?: BaseImageList | undefined;
   dockerfileCommands?: StringList | undefined;
@@ -194,9 +197,9 @@ export interface Image {
   /** Volume mount for RUN commands */
   volumeMounts?: VolumeMountList | undefined;
   /** CPU architecture the image is built for. Images with an unspecified arch predate this field and are treated as x86_64. */
-  arch?: Arch | (string & {}) | undefined;
+  arch?: Arch | undefined;
   /** OS_UNSPECIFIED means Linux. */
-  os?: Os | (string & {}) | undefined;
+  os?: Os | undefined;
   /** OCI platform "<os>/<arch>", e.g. "linux/arm64". The server parses it into os and arch and clears it. */
   platform?: string | undefined;
   /** Do not set default CFLAGS or CPPFLAGS environment variables during image builds. */
@@ -205,7 +208,8 @@ export interface Image {
 export type DeploymentNamespace =
   | "DEPLOYMENT_NAMESPACE_UNSPECIFIED"
   | "DEPLOYMENT_NAMESPACE_WORKSPACE"
-  | "DEPLOYMENT_NAMESPACE_GLOBAL";
+  | "DEPLOYMENT_NAMESPACE_GLOBAL"
+  | (string & {});
 export interface ImageGetOrCreateRequest {
   image?: Image | undefined;
   appId?: string | undefined;
@@ -213,7 +217,7 @@ export interface ImageGetOrCreateRequest {
   existingImageId?: string | undefined;
   buildFunctionId?: string | undefined;
   forceBuild?: boolean | undefined;
-  namespace?: DeploymentNamespace | (string & {}) | undefined;
+  namespace?: DeploymentNamespace | undefined;
   builderVersion?: string | undefined;
   /** Only admins can publish global images, but this provides an extra failsafe */
   allowGlobalDeployment?: boolean | undefined;
@@ -231,7 +235,8 @@ export type GenericResultGenericStatus =
   | "GENERIC_STATUS_IDLE_TIMEOUT"
   | "GENERIC_STATUS_MEMORY_MANAGER_EVICTION"
   | "GENERIC_STATUS_MEMORY_THRASHING_EVICTION"
-  | "GENERIC_STATUS_KERNEL_OOM_KILL";
+  | "GENERIC_STATUS_KERNEL_OOM_KILL"
+  | (string & {});
 /** Used for both tasks and function outputs */
 export interface GenericResult {
   /** Status of the task or function output. */
@@ -295,13 +300,15 @@ export type TaskState =
   | "TASK_STATE_IDLE"
   | "TASK_STATE_PREEMPTIBLE"
   | "TASK_STATE_PREEMPTED"
-  | "TASK_STATE_LOADING_CHECKPOINT_IMAGE";
+  | "TASK_STATE_LOADING_CHECKPOINT_IMAGE"
+  | (string & {});
 export type FileDescriptor =
   | "FILE_DESCRIPTOR_UNSPECIFIED"
   | "FILE_DESCRIPTOR_STDOUT"
   | "FILE_DESCRIPTOR_STDERR"
-  | "FILE_DESCRIPTOR_INFO";
-export type ProgressType = "IMAGE_SNAPSHOT_UPLOAD" | "FUNCTION_QUEUED";
+  | "FILE_DESCRIPTOR_INFO"
+  | (string & {});
+export type ProgressType = "IMAGE_SNAPSHOT_UPLOAD" | "FUNCTION_QUEUED" | (string & {});
 export interface TaskProgress {
   len: string;
   pos: string;

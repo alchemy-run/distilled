@@ -33,9 +33,10 @@ export type StringList = Array<string>;
 export type ExpirationConfigExpirationPolicy =
   | "EXPIRATION_POLICY_UNSPECIFIED"
   | "STATIC"
-  | "SINCE_LAST_ACTIVE";
+  | "SINCE_LAST_ACTIVE"
+  | (string & {});
 export interface ExpirationConfig {
-  expirationPolicy?: ExpirationConfigExpirationPolicy | (string & {}) | undefined;
+  expirationPolicy?: ExpirationConfigExpirationPolicy | undefined;
   ttlDays?: string | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
@@ -86,19 +87,21 @@ export interface VectorSearchIndex {
   chunkingStrategy?: ChunkingStrategy | undefined;
 }
 /** Normalization strategy for relevance scores from different indices */
-export type NormalizationStrategy = "NORMALIZATION_STRATEGY_UNSPECIFIED" | "MIN_MAX" | "L2";
+export type NormalizationStrategy =
+  | "NORMALIZATION_STRATEGY_UNSPECIFIED"
+  | "MIN_MAX"
+  | "L2"
+  | (string & {});
 export type MeanCombinationStrategyMeanEvaluationTechnique =
   | "MEAN_EVALUATION_TECHNIQUE_UNSPECIFIED"
   | "ARITHMETIC"
   | "GEOMETRIC"
-  | "HARMONIC";
+  | "HARMONIC"
+  | (string & {});
 export type DoubleList = Array<number>;
 export interface MeanCombinationStrategy {
   /** Technique for averaging relevance scores from different indices. Default is ARITHMETIC */
-  meanEvaluationTechnique?:
-    | MeanCombinationStrategyMeanEvaluationTechnique
-    | (string & {})
-    | undefined;
+  meanEvaluationTechnique?: MeanCombinationStrategyMeanEvaluationTechnique | undefined;
   /** Weights used for evaluating the weighted mean of relevance scores. The sum of the values must equal 1.0 If not provided, all scores are given equal weight */
   weights?: DoubleList | undefined;
 }
@@ -121,7 +124,7 @@ export interface HybridSearchIndex {
   /** Common chunking strategy that applies to both text and vector search indexes. If provided, it overrides the individual chunking strategies in both `text_search_index` and `vector_search_index`. In this case, both text and vector search will use token-based chunking, where tokens are produced by the tokenizer of the embedding model. */
   chunkingStrategy?: ChunkingStrategy | undefined;
   /** Normalization strategy for relevance scores from different indices. Default is MIN_MAX_STRATEGY */
-  normalizationStrategy?: NormalizationStrategy | (string & {}) | undefined;
+  normalizationStrategy?: NormalizationStrategy | undefined;
   /** Combination strategy for merging rankings from different indices. Default is arithmetic mean */
   combinationStrategy?: CombinationStrategy | undefined;
 }

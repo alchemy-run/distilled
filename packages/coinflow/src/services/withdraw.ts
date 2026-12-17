@@ -121,11 +121,8 @@ export class VerificationRequired
 
 /** A value representing the card's type of payment. Optional: Apple omits this field (or sends an empty string) for cards it does not classify, including some Amex corporate/commercial cards. Treat a missing value as unknown rather than assuming a funding type. */
 export type ApplePayPaymentTokenPaymentMethodType = "" | "debit" | "credit" | "prepaid" | "store";
-export type ApplePayPaymentTokenPaymentMethodNetwork1 = "Visa";
 /** A string, suitable for display, that is the name of the payment network backing the card. */
-export type ApplePayPaymentTokenPaymentMethodNetwork =
-  | string
-  | ApplePayPaymentTokenPaymentMethodNetwork1;
+export type ApplePayPaymentTokenPaymentMethodNetwork = "Visa" | (string & {});
 /** Information about the card used in the transaction. */
 export interface ApplePayPaymentTokenPaymentMethod {
   /** A value representing the card's type of payment. Optional: Apple omits this field (or sends an empty string) for cards it does not classify, including some Amex corporate/commercial cards. Treat a missing value as unknown rather than assuming a funding type. */
@@ -5667,7 +5664,7 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          network: S.Unknown,
+          network: S.String,
           displayName: S.String,
         }),
       ).annotate({ identifier: "ApplePayPaymentTokenPaymentMethod" });

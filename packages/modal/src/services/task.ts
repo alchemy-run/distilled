@@ -82,11 +82,12 @@ export type GenericResultGenericStatus =
   | "GENERIC_STATUS_IDLE_TIMEOUT"
   | "GENERIC_STATUS_MEMORY_MANAGER_EVICTION"
   | "GENERIC_STATUS_MEMORY_THRASHING_EVICTION"
-  | "GENERIC_STATUS_KERNEL_OOM_KILL";
+  | "GENERIC_STATUS_KERNEL_OOM_KILL"
+  | (string & {});
 /** Used for both tasks and function outputs */
 export interface GenericResult {
   /** Status of the task or function output. */
-  status?: GenericResultGenericStatus | (string & {}) | undefined;
+  status?: GenericResultGenericStatus | undefined;
   /** Exception message for failures, if available. */
   exception?: string | undefined;
   /** Status code of the container entrypoint or builder process if it terminates unexpectedly. */
@@ -108,7 +109,8 @@ export type TaskSnapshotBehavior =
   | "TASK_SNAPSHOT_BEHAVIOR_UNSPECIFIED"
   | "TASK_SNAPSHOT_BEHAVIOR_SNAPSHOT"
   | "TASK_SNAPSHOT_BEHAVIOR_RESTORE"
-  | "TASK_SNAPSHOT_BEHAVIOR_NONE";
+  | "TASK_SNAPSHOT_BEHAVIOR_NONE"
+  | (string & {});
 export type GPUType =
   | "GPU_TYPE_UNSPECIFIED"
   | "GPU_TYPE_T4"
@@ -119,7 +121,8 @@ export type GPUType =
   | "GPU_TYPE_L4"
   | "GPU_TYPE_H100"
   | "GPU_TYPE_L40S"
-  | "GPU_TYPE_H200";
+  | "GPU_TYPE_H200"
+  | (string & {});
 export interface GPUConfig {
   /** Deprecated, at some point */
   type: GPUType;
@@ -170,10 +173,11 @@ export type TaskTerminationReason =
   | "TASK_TERMINATION_REASON_RUNTIME_ERROR"
   | "TASK_TERMINATION_REASON_EXITED"
   | "TASK_TERMINATION_REASON_PROCESS_FAILED"
-  | "TASK_TERMINATION_REASON_INIT_FAILURE";
+  | "TASK_TERMINATION_REASON_INIT_FAILURE"
+  | (string & {});
 export interface TaskResultRequest {
   result?: GenericResult | undefined;
-  terminationReason?: TaskTerminationReason | (string & {}) | undefined;
+  terminationReason?: TaskTerminationReason | undefined;
 }
 export interface TaskResultResponse {}
 export type ListTaskError = ModalOpError;

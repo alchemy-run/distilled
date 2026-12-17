@@ -8707,12 +8707,8 @@ export interface MoveThreatIntelEventResponse {
   /** Number of relationships successfully copied */
   relationshipsCopied: number;
 }
-export type PollThreatSignalFeedRequestFeedIdAll = "all";
 /** UUID of a specific feed to poll, or "all" to poll all feeds. Omit or pass "all" for all feeds. */
-export type PollThreatSignalFeedRequestFeedId =
-  | string
-  | PollThreatSignalFeedRequestFeedIdAll
-  | (string & {});
+export type PollThreatSignalFeedRequestFeedId = "all" | (string & {});
 export interface PollThreatSignalFeedRequest {
   accountId: string;
   /** UUID of a specific feed to poll, or "all" to poll all feeds. Omit or pass "all" for all feeds. */
@@ -10002,12 +9998,8 @@ export interface SearchThreatIntelEventResponseResultItem {
 }
 export type SearchThreatIntelEventResponseResult = Array<SearchThreatIntelEventResponseResultItem>;
 export type SearchThreatIntelEventResponse = SearchThreatIntelEventResponseResult;
-export type SearchThreatSignalRequestMaxResultsEnum = "";
 /** Maximum search matches to request, an integer from 1 to 50. Defaults to 20 when omitted or empty; multiple matches from one article can produce fewer returned articles. */
-export type SearchThreatSignalRequestMaxResults =
-  | SearchThreatSignalRequestMaxResultsEnum
-  | (string & {})
-  | string;
+export type SearchThreatSignalRequestMaxResults = "" | (string & {});
 /** Optional repeatable feed UUID filter, up to 40 feeds. Results come only from articles in the selected feeds. */
 export type SearchThreatSignalRequestFeedId = Array<string>;
 export interface SearchThreatSignalRequest {
@@ -14833,8 +14825,8 @@ export const pollThreatSignalFeed: API.OperationMethod<
   PollThreatSignalFeedError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2849, __c178, 1) as any as S.Schema<PollThreatSignalFeedRequest>,
-  output: __S(2852, __c178, 4) as any as S.Schema<PollThreatSignalFeedResponse>,
+  input: __S(2848, __c178, 0) as any as S.Schema<PollThreatSignalFeedRequest>,
+  output: __S(2851, __c178, 3) as any as S.Schema<PollThreatSignalFeedResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -15139,8 +15131,8 @@ export const searchThreatSignal: API.OperationMethod<
   SearchThreatSignalError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3201, __c200, 1) as any as S.Schema<SearchThreatSignalRequest>,
-  output: __S(3204, __c200, 4) as any as S.Schema<SearchThreatSignalResponse>,
+  input: __S(3200, __c200, 0) as any as S.Schema<SearchThreatSignalRequest>,
+  output: __S(3203, __c200, 3) as any as S.Schema<SearchThreatSignalResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -20713,12 +20705,10 @@ function __c177(j: number): any {
 function __c178(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.String, S.String]);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          feedId: S.optional(__S(2848, __c178, 0).pipe(T.Query("feed_id"))),
+          feedId: S.optional(S.String.pipe(T.Query("feed_id"))),
         })
           .pipe(
             T.Http({
@@ -20729,7 +20719,7 @@ function __c178(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PollThreatSignalFeedRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           feedEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("feed_enabled"))),
@@ -20738,13 +20728,13 @@ function __c178(j: number): any {
           workflowId: S.String.pipe(T.Body("workflow_id")),
         }),
       ).annotate({ identifier: "PollThreatSignalFeedResponseFeed" });
+    case 2:
+      return S.Array(__S(2849, __c178, 1));
     case 3:
-      return S.Array(__S(2850, __c178, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           errors: S.Number,
-          feeds: __S(2851, __c178, 3),
+          feeds: __S(2850, __c178, 2),
           triggered: S.Number,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PollThreatSignalFeedResponse" });
@@ -21548,13 +21538,11 @@ function __c199(j: number): any {
 function __c200(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.String, S.String]);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           query: S.String.pipe(T.Query()),
-          maxResults: S.optional(__S(3200, __c200, 0).pipe(T.Query("max_results"))),
+          maxResults: S.optional(S.String.pipe(T.Query("max_results"))),
           feedId: S.optional(__S(2320, __c145, 0).pipe(T.Query("feed_id"))),
         })
           .pipe(
@@ -21566,7 +21554,7 @@ function __c200(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SearchThreatSignalRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           articleId: S.String.pipe(T.Body("article_id")),
@@ -21577,13 +21565,13 @@ function __c200(j: number): any {
           text: S.String,
         }),
       ).annotate({ identifier: "SearchThreatSignalResponseResult" });
+    case 2:
+      return S.Array(__S(3201, __c200, 1));
     case 3:
-      return S.Array(__S(3202, __c200, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          results: __S(3203, __c200, 3),
+          results: __S(3202, __c200, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SearchThreatSignalResponse" });
   }

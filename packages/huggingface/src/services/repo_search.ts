@@ -27,7 +27,7 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type QuickSearchPostRequestLangCase0 =
+export type QuickSearchPostRequestLang =
   | "aa"
   | "ab"
   | "ae"
@@ -211,9 +211,9 @@ export type QuickSearchPostRequestLangCase0 =
   | "yo"
   | "za"
   | "zh"
-  | "zu";
-export type QuickSearchPostRequestLang = QuickSearchPostRequestLangCase0 | string;
-export type QuickSearchPostRequestLibraryCase0 =
+  | "zu"
+  | (string & {});
+export type QuickSearchPostRequestLibrary =
   | "aadya-neural"
   | "acestep"
   | "adapter-transformers"
@@ -531,8 +531,8 @@ export type QuickSearchPostRequestLibraryCase0 =
   | "zao-lib"
   | "zipsplat"
   | "zonos"
-  | "3dtopia-xl";
-export type QuickSearchPostRequestLibrary = QuickSearchPostRequestLibraryCase0 | string;
+  | "3dtopia-xl"
+  | (string & {});
 export type QuickSearchPostRequestTypeCase0Item =
   | "model"
   | "dataset"
@@ -644,14 +644,14 @@ export type QuickSearchPostRequestPipelines =
   | QuickSearchPostRequestPipelinesCase1;
 /** Array of excluded resources: spaces/repo, models/repo, datasets/repo, papers/paperId, collections/collectionId, users/username, orgs/orgName, buckets/bucketName, containers/containerName, kernels/repo, blog/blogSlug */
 export type QuickSearchPostRequestExcludeList = Array<string>;
-export type QuickSearchPostRequestRepoTypeCase0 =
+export type QuickSearchPostRequestRepoType =
   | "dataset"
   | "model"
   | "space"
   | "bucket"
   | "kernel"
-  | "container";
-export type QuickSearchPostRequestRepoType = QuickSearchPostRequestRepoTypeCase0 | string;
+  | "container"
+  | (string & {});
 export type QuickSearchPostRequestSpacesTagsList = Array<string>;
 export interface QuickSearchPostRequest {
   q?: string | undefined;
@@ -808,7 +808,7 @@ export interface SearchFullTextRequest {
   filter?: string | undefined;
 }
 export interface SearchFullTextResponse {}
-export type SearchQuickRequestLangCase0 =
+export type SearchQuickRequestLang =
   | "aa"
   | "ab"
   | "ae"
@@ -992,9 +992,9 @@ export type SearchQuickRequestLangCase0 =
   | "yo"
   | "za"
   | "zh"
-  | "zu";
-export type SearchQuickRequestLang = SearchQuickRequestLangCase0 | string;
-export type SearchQuickRequestLibraryCase0 =
+  | "zu"
+  | (string & {});
+export type SearchQuickRequestLibrary =
   | "aadya-neural"
   | "acestep"
   | "adapter-transformers"
@@ -1312,8 +1312,8 @@ export type SearchQuickRequestLibraryCase0 =
   | "zao-lib"
   | "zipsplat"
   | "zonos"
-  | "3dtopia-xl";
-export type SearchQuickRequestLibrary = SearchQuickRequestLibraryCase0 | string;
+  | "3dtopia-xl"
+  | (string & {});
 export type SearchQuickRequestTypeCase0Item =
   | "model"
   | "dataset"
@@ -1423,14 +1423,14 @@ export type SearchQuickRequestPipelines =
   | SearchQuickRequestPipelinesCase1;
 /** Array of excluded resources: spaces/repo, models/repo, datasets/repo, papers/paperId, collections/collectionId, users/username, orgs/orgName, buckets/bucketName, containers/containerName, kernels/repo, blog/blogSlug */
 export type SearchQuickRequestExcludeList = Array<string>;
-export type SearchQuickRequestRepoTypeCase0 =
+export type SearchQuickRequestRepoType =
   | "dataset"
   | "model"
   | "space"
   | "bucket"
   | "kernel"
-  | "container";
-export type SearchQuickRequestRepoType = SearchQuickRequestRepoTypeCase0 | string;
+  | "container"
+  | (string & {});
 export type SearchQuickRequestSpacesTagsList = Array<string>;
 export interface SearchQuickRequest {
   q?: string | undefined;
@@ -1598,8 +1598,8 @@ function __c0(j: number): any {
         S.Struct({
           q: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          lang: S.optional(S.Unknown.pipe(T.Query())),
-          library: S.optional(S.Unknown.pipe(T.Query())),
+          lang: S.optional(S.String.pipe(T.Query())),
+          library: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.Unknown.pipe(T.Query())),
           orgsFilter: S.optional(S.Unknown.pipe(T.Query())),
           reposFilter: S.optional(S.Unknown.pipe(T.Query())),
@@ -1608,7 +1608,7 @@ function __c0(j: number): any {
           namespace: S.optional(S.String.pipe(T.Query())),
           includeInvitees: S.optional(S.Unknown.pipe(T.Query())),
           repoName: S.optional(S.String.pipe(T.Query())),
-          repoType: S.optional(S.Unknown.pipe(T.Query())),
+          repoType: S.optional(S.String.pipe(T.Query())),
           discussionId: S.optional(S.String.pipe(T.Query())),
           discussionCollectionName: S.optional(S.String.pipe(T.Query())),
           spacesTags: S.optional(__S(16, __c1, 0).pipe(T.Query())),
@@ -1747,8 +1747,8 @@ function __c3(j: number): any {
         S.Struct({
           q: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          lang: S.optional(S.Unknown.pipe(T.Query())),
-          library: S.optional(S.Unknown.pipe(T.Query())),
+          lang: S.optional(S.String.pipe(T.Query())),
+          library: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.Unknown.pipe(T.Query())),
           orgsFilter: S.optional(S.Unknown.pipe(T.Query())),
           reposFilter: S.optional(S.Unknown.pipe(T.Query())),
@@ -1757,7 +1757,7 @@ function __c3(j: number): any {
           namespace: S.optional(S.String.pipe(T.Query())),
           includeInvitees: S.optional(S.Unknown.pipe(T.Query())),
           repoName: S.optional(S.String.pipe(T.Query())),
-          repoType: S.optional(S.Unknown.pipe(T.Query())),
+          repoType: S.optional(S.String.pipe(T.Query())),
           discussionId: S.optional(S.String.pipe(T.Query())),
           discussionCollectionName: S.optional(S.String.pipe(T.Query())),
           spacesTags: S.optional(__S(16, __c1, 0).pipe(T.Query())),

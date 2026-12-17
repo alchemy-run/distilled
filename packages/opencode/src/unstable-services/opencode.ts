@@ -829,9 +829,8 @@ export interface GenerateFile {
   name?: string | undefined;
 }
 export type ExperimentalGenerateImageRequestImagesList = Array<GenerateFile>;
-export type GenerateImageResolutionCase0 = "1K" | "2K" | "4K";
 /** Size tier such as 1K, 2K or 4K; 1K is about as many pixels as 1024x1024 at the requested aspect */
-export type GenerateImageResolution = GenerateImageResolutionCase0 | string;
+export type GenerateImageResolution = "1K" | "2K" | "4K" | (string & {});
 export interface ExperimentalGenerateImageRequest {
   model: ModelRef;
   prompt: string;
@@ -899,11 +898,9 @@ export interface GenerateTranscriptionResponse {
 }
 export type GenerateImageFile = GenerateFile;
 export type ExperimentalGenerateVideoCreateRequestReferencesList = Array<GenerateFile>;
-export type GenerateVideoAspectCase1 = "auto";
 /** Aspect ratio as width:height, or auto to follow the start image */
-export type GenerateVideoAspect = string | GenerateVideoAspectCase1;
-export type GenerateVideoResolutionCase0 = "480p" | "720p" | "1080p" | "4k";
-export type GenerateVideoResolution = GenerateVideoResolutionCase0 | string;
+export type GenerateVideoAspect = "auto" | (string & {});
+export type GenerateVideoResolution = "480p" | "720p" | "1080p" | "4k" | (string & {});
 export interface ExperimentalGenerateVideoCreateRequest {
   model: ModelRef;
   prompt: string;
@@ -1799,10 +1796,7 @@ export interface SessionExecutionInterrupted {
 }
 export type SessionInstructionsUpdatedType = "session.instructions.updated";
 export type SessionInstructionsUpdatedDurable = SessionDeletedDurable;
-export type SessionInstructionsUpdatedDataDeltaValueCase1 = "removed";
-export type SessionInstructionsUpdatedDataDeltaValue =
-  | string
-  | SessionInstructionsUpdatedDataDeltaValueCase1;
+export type SessionInstructionsUpdatedDataDeltaValue = "removed" | (string & {});
 export type SessionInstructionsUpdatedDataDeltaMap = {
   [key: string]: SessionInstructionsUpdatedDataDeltaValue | undefined;
 };
@@ -6294,7 +6288,7 @@ function __c37(j: number): any {
           images: S.optional(__S(1248, __c39, 0)),
           n: S.optional(S.Number),
           aspect: S.optional(S.String),
-          resolution: S.optional(S.Unknown),
+          resolution: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/api/experimental/generate/image", code: 200 })),
       ).annotate({ identifier: "ExperimentalGenerateImageRequest" });
     case 2:
@@ -6417,8 +6411,8 @@ function __c43(j: number): any {
           end: S.optional(__S(1216, __c38, 0)),
           references: S.optional(__S(1248, __c39, 0)),
           duration: S.optional(S.Number),
-          aspect: S.optional(S.Unknown),
-          resolution: S.optional(S.Unknown),
+          aspect: S.optional(S.String),
+          resolution: S.optional(S.String),
           sound: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/api/experimental/generate/video", code: 200 })),
       ).annotate({ identifier: "ExperimentalGenerateVideoCreateRequest" });

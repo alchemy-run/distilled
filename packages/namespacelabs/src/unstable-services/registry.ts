@@ -142,7 +142,8 @@ export interface GetDefaultPolicyRequest {}
 export type ExpirationEnforcement =
   | "EXPIRATION_ENFORCEMENT_UNKNOWN"
   | "EXPIRATION_ENFORCEMENT_ENFORCE"
-  | "EXPIRATION_ENFORCEMENT_DO_NOT_ENFORCE";
+  | "EXPIRATION_ENFORCEMENT_DO_NOT_ENFORCE"
+  | (string & {});
 export interface GetDefaultPolicyResponse {
   /** The current revision. */
   revision: string;
@@ -206,10 +207,10 @@ export interface GetRepositoryPolicyResponse {
   /** Controls whether expiration is enforced for this repository. */
   expirationEnforcement: ExpirationEnforcement;
 }
-export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT";
+export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT" | (string & {});
 export interface StringMatcher {
   values?: StringList | undefined;
-  op?: StringMatcherOperator | (string & {}) | undefined;
+  op?: StringMatcherOperator | undefined;
 }
 export interface TimestampRange {
   after?: string | undefined;
@@ -218,7 +219,8 @@ export interface TimestampRange {
 export type ListImagesRequestDeletionFilter =
   | "DELETION_FILTER_UNSPECIFIED"
   | "INCLUDE_DELETED"
-  | "EXCLUDE_DELETED";
+  | "EXCLUDE_DELETED"
+  | (string & {});
 export interface ListImagesRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */
   paginationCursor?: string | undefined;
@@ -231,7 +233,7 @@ export interface ListImagesRequest {
   /** Filter images by expiration timestamp range, with exclusive before/after bounds. When either bound is set, images that never expire are excluded. */
   expiresAt?: TimestampRange | undefined;
   /** Unspecified includes deleted images on the first request and inherits the original filter on cursor continuation. Explicit continuation values must match. */
-  deletionFilter?: ListImagesRequestDeletionFilter | (string & {}) | undefined;
+  deletionFilter?: ListImagesRequestDeletionFilter | undefined;
 }
 export type ImageList = Array<Image>;
 export interface ListImagesResponse {
@@ -257,11 +259,11 @@ export interface ListRepositoriesResponse {
   /** If set, there are additional results. Pass the same cursor to a subsequent ListRepositories call to continue fetching results. */
   paginationCursor: string;
 }
-export type Visibility = "UNKNOWN_VISIBILITY" | "PUBLIC" | "PARTNER";
+export type Visibility = "UNKNOWN_VISIBILITY" | "PUBLIC" | "PARTNER" | (string & {});
 export interface ListSharedImagesRequest {
   matchRepositories?: StringMatcher | undefined;
   /** If set to UNKNOWN_VISIBILITY any image is returned. */
-  matchVisibility?: Visibility | (string & {}) | undefined;
+  matchVisibility?: Visibility | undefined;
 }
 export interface SharedImage {
   /** The unique identifier of this shared image. */
@@ -328,7 +330,7 @@ export interface ShareImageRequest {
   /** When the shared image should expire. Not setting this results in indefinitely shared images. */
   expiresAt?: string | undefined;
   /** Defines who can access this shared image. */
-  visibility?: Visibility | (string & {}) | undefined;
+  visibility?: Visibility | undefined;
   /** The optional suffix does not have a practical purpose apart from making the image more operationally distinct. The resulting image reference will, for example, be: public.nscr.io/{meaningful_id}/{suffix} */
   suffix?: string | undefined;
 }
@@ -358,7 +360,7 @@ export interface UpdateDefaultPolicyRequest {
   /** The new default expiration duration for newly created images. A duration of at least 4h (=14400s) is required. In order to apply the expiration retroactively to existing images reach out to `support@namespace.so`. Note: In JSON format, the Duration type is encoded as a string rather than an object, where the string ends in the suffix "s" (indicating seconds) and is preceded by the number of seconds, with nanoseconds expressed as fractional seconds. */
   defaultExpiration?: string | undefined;
   /** Controls whether expiration is enforced. */
-  expirationEnforcement?: ExpirationEnforcement | (string & {}) | undefined;
+  expirationEnforcement?: ExpirationEnforcement | undefined;
 }
 export interface UpdateDefaultPolicyResponse {}
 export interface UpdateImageLifetimeRequest {
@@ -385,7 +387,7 @@ export interface UpdateRepositoryPolicyRequest {
   /** The expiration duration for newly created images in this repository. A duration of at least 4h (=14400s) is required. If set, this overrides the default policy for images pushed to this repository. If not set, the default policy is used. Note: In JSON format, the Duration type is encoded as a string rather than an object, where the string ends in the suffix "s" (indicating seconds) and is preceded by the number of seconds, with nanoseconds expressed as fractional seconds. */
   expiration?: string | undefined;
   /** Controls whether expiration is enforced for this repository. */
-  expirationEnforcement?: ExpirationEnforcement | (string & {}) | undefined;
+  expirationEnforcement?: ExpirationEnforcement | undefined;
 }
 export interface UpdateRepositoryPolicyResponse {}
 export type GetDefaultPolicyError =

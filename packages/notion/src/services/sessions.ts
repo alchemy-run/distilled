@@ -685,6 +685,8 @@ export interface QuerySessionsResponse {
   /** Pass this cursor as start_cursor when has_more is true, even when results is empty. */
   next_cursor: string | null;
 }
+/** The agent to start a session with: a custom agent ID, or `notion_ai` for the personal agent with a personal access token. Required when `session_id` is omitted. */
+export type UpdateSessionRequestBodyCase0AgentId = "notion_ai" | (string & {});
 export interface UpdateSessionRequestBodyCase0AttachmentsItemFileUpload {
   id: string;
 }
@@ -700,7 +702,7 @@ export type UpdateSessionRequestBodyCase0MetadataMap = { [key: string]: string |
 export interface UpdateSessionRequestBodyCase0 {
   message: string;
   /** The agent to start a session with: a custom agent ID, or `notion_ai` for the personal agent with a personal access token. Required when `session_id` is omitted. */
-  agent_id?: string | undefined;
+  agent_id?: UpdateSessionRequestBodyCase0AgentId | undefined;
   /** An existing session to send this message to. Omit it to start a new session. */
   session_id?: string | undefined;
   attachments?: UpdateSessionRequestBodyCase0AttachmentsList | undefined;

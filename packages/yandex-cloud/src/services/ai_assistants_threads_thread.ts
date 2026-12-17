@@ -66,9 +66,10 @@ export type MessageDataList = Array<MessageData>;
 export type ExpirationConfigExpirationPolicy =
   | "EXPIRATION_POLICY_UNSPECIFIED"
   | "STATIC"
-  | "SINCE_LAST_ACTIVE";
+  | "SINCE_LAST_ACTIVE"
+  | (string & {});
 export interface ExpirationConfig {
-  expirationPolicy?: ExpirationConfigExpirationPolicy | (string & {}) | undefined;
+  expirationPolicy?: ExpirationConfigExpirationPolicy | undefined;
   ttlDays?: string | undefined;
 }
 export type StringList = Array<string>;
@@ -135,14 +136,15 @@ export type GenSearchOptionsSearchFilterDocFormat =
   | "DOC_FORMAT_SWF"
   | "DOC_FORMAT_ODT"
   | "DOC_FORMAT_ODG"
-  | "DOC_FORMAT_DOC";
+  | "DOC_FORMAT_DOC"
+  | (string & {});
 export interface GenSearchOptionsSearchFilter {
   /** Restrict by document date */
   date?: string | undefined;
   /** Restrict by document language. Use ISO 639-1 language codes. */
   lang?: string | undefined;
   /** Restrict by document format. */
-  format?: GenSearchOptionsSearchFilterDocFormat | (string & {}) | undefined;
+  format?: GenSearchOptionsSearchFilterDocFormat | undefined;
 }
 export type GenSearchOptionsSearchFilterList = Array<GenSearchOptionsSearchFilter>;
 export interface GenSearchOptions {

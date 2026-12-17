@@ -44,7 +44,11 @@ export interface Permissions {
   /** Databases parameter. */
   databases?: string | undefined;
 }
-export type AuthType = "AUTH_TYPE_UNSPECIFIED" | "AUTH_TYPE_PASSWORD" | "AUTH_TYPE_IAM";
+export type AuthType =
+  | "AUTH_TYPE_UNSPECIFIED"
+  | "AUTH_TYPE_PASSWORD"
+  | "AUTH_TYPE_IAM"
+  | (string & {});
 export interface UserSpec {
   /** Name of the Valkey user. */
   name?: string | undefined;
@@ -57,7 +61,7 @@ export interface UserSpec {
   /** Generate password using Connection Manager */
   generatePassword?: boolean | undefined;
   /** Authentication type for the user */
-  authType?: AuthType | (string & {}) | undefined;
+  authType?: AuthType | undefined;
 }
 export interface CreateUserRequest {
   /** ID of the Valkey cluster to create a user in. To get the cluster ID, use a [ClusterService.List] request. */

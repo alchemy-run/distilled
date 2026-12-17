@@ -156,7 +156,8 @@ export type LogLevelLevel =
   | "INFO"
   | "WARN"
   | "ERROR"
-  | "FATAL";
+  | "FATAL"
+  | (string & {});
 export interface LogOptions {
   /** Is logging from container disabled. */
   disabled?: boolean | undefined;
@@ -165,7 +166,7 @@ export interface LogOptions {
   /** Entry should be written to default log group for specified folder. */
   folderId?: string | undefined;
   /** Minimum log entry level. See [LogLevel.Level] for details. */
-  minLevel?: LogLevelLevel | (string & {}) | undefined;
+  minLevel?: LogLevelLevel | undefined;
 }
 export interface ScalingPolicy {
   /** Upper limit for instance count in each zone. 0 means no limit. */
@@ -184,7 +185,7 @@ export interface StorageMount {
   mountPointPath?: string | undefined;
 }
 export type StorageMountList = Array<StorageMount>;
-export type MountMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE";
+export type MountMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE" | (string & {});
 /** ObjectStorage as a mount */
 export interface MountObjectStorage {
   /** ObjectStorage bucket name for mounting. */
@@ -204,7 +205,7 @@ export interface Mount {
   /** The absolute mount point path inside the container for mounting. */
   mountPointPath?: string | undefined;
   /** Mount's mode */
-  mode?: MountMode | (string & {}) | undefined;
+  mode?: MountMode | undefined;
   /** Object storage mounts */
   objectStorage?: MountObjectStorage | undefined;
   /** Working disk (worker-local non-shared read-write NBS disk templates) */
@@ -220,14 +221,14 @@ export interface Runtime {
   /** We run a process from ENTRYPOINT inside the container for each user request. */
   task?: RuntimeHttp | undefined;
 }
-export type MetadataOption = "METADATA_OPTION_UNSPECIFIED" | "ENABLED" | "DISABLED";
+export type MetadataOption = "METADATA_OPTION_UNSPECIFIED" | "ENABLED" | "DISABLED" | (string & {});
 export interface MetadataOptions {
   /** Enabled access to GCE flavored metadata */
-  gceHttpEndpoint?: MetadataOption | (string & {}) | undefined;
+  gceHttpEndpoint?: MetadataOption | undefined;
   /** Enabled access to AWS flavored metadata (IMDSv1) */
-  awsV1HttpEndpoint?: MetadataOption | (string & {}) | undefined;
+  awsV1HttpEndpoint?: MetadataOption | undefined;
   /** Enabled access to AWS flavored metadata with a session token (IMDSv2) */
-  awsV2HttpEndpoint?: MetadataOption | (string & {}) | undefined;
+  awsV2HttpEndpoint?: MetadataOption | undefined;
 }
 export interface AsyncInvocationConfig {
   /** Optional id of service account with permission to invoke container. */
@@ -293,7 +294,13 @@ export interface GetContainerRequest {
   /** ID of the container to return. To get a container ID make a [ContainerService.List] request. */
   containerId: string;
 }
-export type ContainerStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING" | "ERROR";
+export type ContainerStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "ERROR"
+  | (string & {});
 export interface GetContainerResponse {
   /** ID of the container. Generated at creation time. */
   id: string;
@@ -331,7 +338,12 @@ export interface Image {
   /** Override for the image's WORKDIR. */
   workingDir: string;
 }
-export type RevisionStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "OBSOLETE";
+export type RevisionStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "OBSOLETE"
+  | (string & {});
 export interface GetRevisionResponse {
   /** ID of the revision. */
   id: string;
@@ -590,10 +602,14 @@ export interface SetAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

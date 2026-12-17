@@ -975,12 +975,10 @@ export interface GetMicrofrontendsInGroupResponseProjectsItemConnectConfiguratio
   securityGroupId?: string | undefined;
   subnetIds: GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsItemAwsSubnetIdsList;
 }
-export type GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsItemEnvIdCase1 =
-  | "preview"
-  | "production";
 export type GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsItemEnvId =
-  | string
-  | GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsItemEnvIdCase1;
+  | "preview"
+  | "production"
+  | (string & {});
 export interface GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsItem {
   aws?: GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsItemAws | undefined;
   buildsEnabled: boolean;
@@ -5657,7 +5655,7 @@ function __c5(j: number): any {
           connectConfigurationId: S.String,
           createdAt: S.Number,
           dc: S.optional(S.String),
-          envId: S.Unknown,
+          envId: S.String,
           passive: S.Boolean,
           updatedAt: S.Number,
         }),

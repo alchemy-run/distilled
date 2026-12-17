@@ -52,8 +52,9 @@ export type DayOfWeek =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
-export type DayOfWeekList = Array<DayOfWeek | (string & {})>;
+  | "SUNDAY"
+  | (string & {});
+export type DayOfWeekList = Array<DayOfWeek>;
 export interface DaysOfWeekBackupSchedule {
   days?: DayOfWeekList | undefined;
   executeTime?: TimeOfDay | undefined;
@@ -76,7 +77,7 @@ export interface BackupSchedule {
   nextExecuteTime?: string | undefined;
 }
 export type StringList = Array<string>;
-export type BackupSettingsType = "TYPE_UNSPECIFIED" | "SYSTEM" | "USER";
+export type BackupSettingsType = "TYPE_UNSPECIFIED" | "SYSTEM" | "USER" | (string & {});
 export type BackupSettingsStorageClass =
   | "STORAGE_CLASS_UNSPECIFIED"
   | "STANDARD"
@@ -86,7 +87,8 @@ export type BackupSettingsStorageClass =
   | "INTELLIGENT_TIERING"
   | "GLACIER"
   | "DEEP_ARCHIVE"
-  | "OUTPOSTS";
+  | "OUTPOSTS"
+  | (string & {});
 export interface BackupSettings {
   /** name of backup settings */
   name?: string | undefined;
@@ -100,8 +102,8 @@ export interface BackupSettings {
   sourcePaths?: StringList | undefined;
   /** provide a list of paths to exclude from backup. Each path is a directory, table, or database. Each directory (or database) will be traversed recursively and all childs of directory will be excluded. */
   sourcePathsToExclude?: StringList | undefined;
-  type?: BackupSettingsType | (string & {}) | undefined;
-  storageClass?: BackupSettingsStorageClass | (string & {}) | undefined;
+  type?: BackupSettingsType | undefined;
+  storageClass?: BackupSettingsStorageClass | undefined;
 }
 export interface BackupDatabaseRequest {
   databaseId?: string | undefined;
@@ -207,8 +209,9 @@ export type AlertEvaluationStatus =
   | "ALERT_EVALUATION_STATUS_NO_DATA"
   | "ALERT_EVALUATION_STATUS_ERROR"
   | "ALERT_EVALUATION_STATUS_ALARM"
-  | "ALERT_EVALUATION_STATUS_WARN";
-export type AlertEvaluationStatusList = Array<AlertEvaluationStatus | (string & {})>;
+  | "ALERT_EVALUATION_STATUS_WARN"
+  | (string & {});
+export type AlertEvaluationStatusList = Array<AlertEvaluationStatus>;
 export interface NotificationChannel {
   notificationChannelId?: string | undefined;
   notifyAboutStatuses?: AlertEvaluationStatusList | undefined;
@@ -341,7 +344,8 @@ export type DatabaseStatus =
   | "ERROR"
   | "DELETING"
   | "STARTING"
-  | "STOPPED";
+  | "STOPPED"
+  | (string & {});
 export interface GetDatabaseResponse {
   id: string;
   folderId: string;

@@ -85,7 +85,8 @@ export type ChangeFreezeStatus =
   | "SCHEDULED"
   | "ACTIVE"
   | "COMPLETED"
-  | "CANCELLED";
+  | "CANCELLED"
+  | (string & {});
 export interface GetChangeFreezeResponse {
   /** ID of the change freeze. */
   id: string;

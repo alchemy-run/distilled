@@ -104,7 +104,8 @@ export type EnvironmentRole =
   | "ENVIRONMENT_ROLE_CONTRIBUTOR"
   | "ENVIRONMENT_ROLE_NO_ACCESS"
   | "ENVIRONMENT_ROLE_MODAL_ADMINISTERED_OBSERVER"
-  | "ENVIRONMENT_ROLE_CUSTOM";
+  | "ENVIRONMENT_ROLE_CUSTOM"
+  | (string & {});
 export type StringList = Array<string>;
 /** Workspace custom role. Built-in Viewer and Contributor are not represented here. */
 export interface EnvironmentRoleDefinition {

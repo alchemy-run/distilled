@@ -29,14 +29,19 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type ResetPeriodType = "RESET_PERIOD_TYPE_UNSPECIFIED" | "MONTHLY" | "QUARTER" | "ANNUALLY";
+export type ResetPeriodType =
+  | "RESET_PERIOD_TYPE_UNSPECIFIED"
+  | "MONTHLY"
+  | "QUARTER"
+  | "ANNUALLY"
+  | (string & {});
 export type StringList = Array<string>;
 /** Define the unit of the [ThesholdRule.amount]. */
-export type ThresholdType = "THRESHOLD_TYPE_UNSPECIFIED" | "PERCENT" | "AMOUNT";
+export type ThresholdType = "THRESHOLD_TYPE_UNSPECIFIED" | "PERCENT" | "AMOUNT" | (string & {});
 /** Rules that define intermediate cost thresholds of the budget. */
 export interface ThresholdRule {
   /** Type of the rule. */
-  type?: ThresholdType | (string & {}) | undefined;
+  type?: ThresholdType | undefined;
   /** Amount of the rule. * Must be less than 100 if type is PERCENT. * Must be less than budget's amount if type is AMOUNT. */
   amount?: string | undefined;
   /** User account IDs. Specified users will be be notified if the threshold exceeds. */
@@ -61,7 +66,7 @@ export interface ConsumptionFilter {
 /** Cost budget specification describes budget that can be used to control cost of cloud resources usage. */
 export interface CostBudgetSpec {
   /** Periodic start type that resets budget after specified period is finished. First time budget is calculated in the current period, i.e. current month, quarter or year. */
-  resetPeriod?: ResetPeriodType | (string & {}) | undefined;
+  resetPeriod?: ResetPeriodType | undefined;
   /** Custom start date of the budget. Must be the first day of a month and must be formatted like YYYY-MM-DD. */
   startDate?: string | undefined;
   /** Max cost threshold of the budget. Amount currency is the same as corresponding [yandex.cloud.billing.v1.BillingAccount.currency]. */
@@ -78,7 +83,7 @@ export interface CostBudgetSpec {
 /** Expense budget specification describes budget that can be used to control expense of cloud resources usage. */
 export interface ExpenseBudgetSpec {
   /** Periodic start type that resets budget after specified period is finished. First time budget is calculated in the current period, i.e. current month, quarter or year. */
-  resetPeriod?: ResetPeriodType | (string & {}) | undefined;
+  resetPeriod?: ResetPeriodType | undefined;
   /** Custom start date of the budget. Must be the first day of a month and must be formatted like YYYY-MM-DD. */
   startDate?: string | undefined;
   /** Max expense threshold of the budget. Amount currency is the same as corresponding [yandex.cloud.billing.v1.BillingAccount.currency]. */
@@ -151,7 +156,12 @@ export interface GetBudgetRequest {
   /** ID of the budget to return. To get the budget ID, use [BudgetService.List] request. */
   id: string;
 }
-export type BudgetStatus = "BUDGET_STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "FINISHED";
+export type BudgetStatus =
+  | "BUDGET_STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "FINISHED"
+  | (string & {});
 export interface GetBudgetResponse {
   /** Cost budget specification. */
   costBudget?: CostBudgetSpec | undefined;

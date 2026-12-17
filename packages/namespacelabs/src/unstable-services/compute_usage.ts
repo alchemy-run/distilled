@@ -152,8 +152,9 @@ export type ArtifactProduct =
   | "ARTIFACT_PRODUCT_GITHUB_ARTIFACTS"
   | "ARTIFACT_PRODUCT_BAZEL"
   | "ARTIFACT_PRODUCT_GRADLE"
-  | "ARTIFACT_PRODUCT_ARTIFACTS";
-export type ArtifactProductList = Array<ArtifactProduct | (string & {})>;
+  | "ARTIFACT_PRODUCT_ARTIFACTS"
+  | (string & {});
+export type ArtifactProductList = Array<ArtifactProduct>;
 export interface GetArtifactUsageRequest {
   /** Optional: If no start date is provided, then return usage starting from the first day of the current month. Period start is inclusive. */
   periodStart?: GetUsageRequestDate | undefined;
@@ -200,10 +201,10 @@ export interface GetConcurrencyResponse {
   /** Current usage and limits for each concurrency pool. */
   concurrency: PlatformConcurrencyList;
 }
-export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT";
+export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT" | (string & {});
 export interface StringMatcher {
   values?: StringList | undefined;
-  op?: StringMatcherOperator | (string & {}) | undefined;
+  op?: StringMatcherOperator | undefined;
 }
 export interface GetUsageRequest {
   /** Optional: If no start date is provided, then return the compute usage starting from first day of the current month. Period start is inclusive. */

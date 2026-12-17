@@ -121,7 +121,8 @@ export interface ListVolumeRequest {
 export type VolumeFsVersion =
   | "VOLUME_FS_VERSION_UNSPECIFIED"
   | "VOLUME_FS_VERSION_V1"
-  | "VOLUME_FS_VERSION_V2";
+  | "VOLUME_FS_VERSION_V2"
+  | (string & {});
 export interface CreationInfo {
   /** This message is used in metadata for resource objects like Dict, Queue, Volume, etc. */
   createdAt: number;
@@ -214,7 +215,8 @@ export type ObjectCreationType =
   | "OBJECT_CREATION_TYPE_CREATE_FAIL_IF_EXISTS"
   | "OBJECT_CREATION_TYPE_CREATE_OVERWRITE_IF_EXISTS"
   | "OBJECT_CREATION_TYPE_ANONYMOUS_OWNED_BY_APP"
-  | "OBJECT_CREATION_TYPE_EPHEMERAL";
+  | "OBJECT_CREATION_TYPE_EPHEMERAL"
+  | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 export interface VolumeCreateOptions {
   experimentalOptions?: StringMap | undefined;
@@ -222,10 +224,10 @@ export interface VolumeCreateOptions {
 export interface VolumeGetOrCreateRequest {
   deploymentName?: string | undefined;
   environmentName?: string | undefined;
-  objectCreationType?: ObjectCreationType | (string & {}) | undefined;
+  objectCreationType?: ObjectCreationType | undefined;
   /** only used with OBJECT_CREATION_TYPE_ANONYMOUS_OWNED_BY_APP */
   appId?: string | undefined;
-  version?: VolumeFsVersion | (string & {}) | undefined;
+  version?: VolumeFsVersion | undefined;
   createOptions?: VolumeCreateOptions | undefined;
 }
 export interface VolumeGetOrCreateResponse {
@@ -250,7 +252,8 @@ export type FileEntryFileType =
   | "DIRECTORY"
   | "SYMLINK"
   | "FIFO"
-  | "SOCKET";
+  | "SOCKET"
+  | (string & {});
 /** A file entry when listing files in a volume or network file system. */
 export interface FileEntry {
   path: string;

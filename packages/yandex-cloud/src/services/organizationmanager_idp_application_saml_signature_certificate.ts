@@ -96,7 +96,11 @@ export interface GetSignatureCertificateRequest {
   signatureCertificateId: string;
 }
 /** Represents the current status of a signature certificate. */
-export type SignatureCertificateStatus = "STATUS_UNSPECIFIED" | "ACTIVE" | "INACTIVE";
+export type SignatureCertificateStatus =
+  | "STATUS_UNSPECIFIED"
+  | "ACTIVE"
+  | "INACTIVE"
+  | (string & {});
 export interface GetSignatureCertificateResponse {
   /** Unique identifier of the signature certificate. */
   id: string;

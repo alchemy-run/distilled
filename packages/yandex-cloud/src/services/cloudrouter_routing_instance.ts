@@ -133,7 +133,8 @@ export type RoutingInstanceStatus =
   | "CREATING"
   | "UPDATING"
   | "DELETING"
-  | "ACTIVE";
+  | "ACTIVE"
+  | (string & {});
 export interface GetByCicPrivateConnectionIdResponse {
   /** ID of the routingInstance. */
   id: string;

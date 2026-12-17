@@ -41,7 +41,8 @@ export interface GetSkuRequest {
 export type PricingVersionType =
   | "PRICING_VERSION_TYPE_UNSPECIFIED"
   | "STREET_PRICE"
-  | "CONTRACT_PRICE";
+  | "CONTRACT_PRICE"
+  | (string & {});
 /** Rate of the pricing expression. Define unit price for pricing quantity interval. */
 export interface Rate {
   /** Start of the pricing quantity interval. The end of the interval is the start pricing quantity of the next rate. */

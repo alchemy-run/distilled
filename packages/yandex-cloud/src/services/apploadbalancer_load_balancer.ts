@@ -256,8 +256,9 @@ export type HttpCodeInterval =
   | "HTTP_3XX"
   | "HTTP_4XX"
   | "HTTP_5XX"
-  | "HTTP_ALL";
-export type HttpCodeIntervalList = Array<HttpCodeInterval | (string & {})>;
+  | "HTTP_ALL"
+  | (string & {});
+export type HttpCodeIntervalList = Array<HttpCodeInterval>;
 /** The canonical error codes for Google APIs. Sometimes multiple error codes may apply. Services should return the most specific error code that applies. For example, prefer `OUT_OF_RANGE` over `FAILED_PRECONDITION` if both codes apply. Similarly prefer `NOT_FOUND` or `ALREADY_EXISTS` over `FAILED_PRECONDITION`. */
 export type Code =
   | "OK"
@@ -276,8 +277,9 @@ export type Code =
   | "UNIMPLEMENTED"
   | "INTERNAL"
   | "UNAVAILABLE"
-  | "DATA_LOSS";
-export type CodeList = Array<Code | (string & {})>;
+  | "DATA_LOSS"
+  | (string & {});
+export type CodeList = Array<Code>;
 /** LogDiscardRule discards a fraction of logs with certain codes. If neither codes or intervals are provided, rule applies to all logs. */
 export interface LogDiscardRule {
   /** HTTP codes that should be discarded. */
@@ -433,7 +435,8 @@ export type LoadBalancerStatus =
   | "ACTIVE"
   | "STOPPING"
   | "STOPPED"
-  | "DELETING";
+  | "DELETING"
+  | (string & {});
 /** A public (external) IPv4 endpoint address resource. */
 export interface ExternalIpv4Address {
   /** IPv4 address. */
@@ -532,7 +535,8 @@ export type TargetStateStatus =
   | "PARTIALLY_HEALTHY"
   | "UNHEALTHY"
   | "DRAINING"
-  | "TIMEOUT";
+  | "TIMEOUT"
+  | (string & {});
 /** Health of the target in the availability zone. */
 export interface TargetStateZoneHealthcheckStatus {
   /** ID of the availability zone. */

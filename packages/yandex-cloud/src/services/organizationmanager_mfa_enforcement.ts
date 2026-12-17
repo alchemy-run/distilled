@@ -66,7 +66,8 @@ export interface ActivateMfaEnforcementResponse {
 export type CreateMfaEnforcementRequestStatus =
   | "STATUS_UNSPECIFIED"
   | "STATUS_ACTIVE"
-  | "STATUS_INACTIVE";
+  | "STATUS_INACTIVE"
+  | (string & {});
 export type StringList = Array<string>;
 export interface CreateMfaEnforcementRequest {
   /** organization id of the MFA enforcement */
@@ -76,7 +77,7 @@ export interface CreateMfaEnforcementRequest {
   /** the period during which the entered MFA factor will be considered valid and the corresponding acr will be regarded as satisfied */
   ttl?: string | undefined;
   /** the MFA enforcement status */
-  status?: CreateMfaEnforcementRequestStatus | (string & {}) | undefined;
+  status?: CreateMfaEnforcementRequestStatus | undefined;
   /** the MFA enforcement application start time */
   applyAt?: string | undefined;
   /** the MFA enforcement enroll window */
@@ -164,7 +165,8 @@ export type MfaEnforcementStatus =
   | "MFA_ENFORCEMENT_STATUS_UNSPECIFIED"
   | "MFA_ENFORCEMENT_STATUS_ACTIVE"
   | "MFA_ENFORCEMENT_STATUS_INACTIVE"
-  | "MFA_ENFORCEMENT_STATUS_DELETING";
+  | "MFA_ENFORCEMENT_STATUS_DELETING"
+  | (string & {});
 export interface GetMfaEnforcementResponse {
   /** id of the MFA enforcement */
   id: string;
@@ -266,10 +268,14 @@ export interface ListMfaEnforcementsResponse {
   /** token to get the next page of results */
   nextPageToken: string;
 }
-export type AudienceDeltaAction = "ACTION_UNSPECIFIED" | "ACTION_ADD" | "ACTION_REMOVE";
+export type AudienceDeltaAction =
+  | "ACTION_UNSPECIFIED"
+  | "ACTION_ADD"
+  | "ACTION_REMOVE"
+  | (string & {});
 export interface AudienceDelta {
   /** action to perform */
-  action?: AudienceDeltaAction | (string & {}) | undefined;
+  action?: AudienceDeltaAction | undefined;
   /** subject id */
   subjectId?: string | undefined;
 }
@@ -329,7 +335,8 @@ export interface UpdateExcludedAudienceResponse {
 export type UpdateMfaEnforcementRequestStatus =
   | "STATUS_UNSPECIFIED"
   | "STATUS_ACTIVE"
-  | "STATUS_INACTIVE";
+  | "STATUS_INACTIVE"
+  | (string & {});
 export interface UpdateMfaEnforcementRequest {
   /** id of the MFA enforcement */
   mfaEnforcementId: string;
@@ -338,7 +345,7 @@ export interface UpdateMfaEnforcementRequest {
   /** the period during which the entered MFA factor will be considered valid and the corresponding acr will be regarded as satisfied */
   ttl?: string | undefined;
   /** the MFA enforcement status */
-  status?: UpdateMfaEnforcementRequestStatus | (string & {}) | undefined;
+  status?: UpdateMfaEnforcementRequestStatus | undefined;
   /** the MFA enforcement application start time */
   applyAt?: string | undefined;
   /** the MFA enforcement enroll window */

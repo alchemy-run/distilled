@@ -114,7 +114,8 @@ export type ServiceStatus =
   | "PAUSED"
   | "PAUSING"
   | "RESUMING"
-  | "DEFAULT";
+  | "DEFAULT"
+  | (string & {});
 export interface GetServiceResponse {
   /** ID of the service. */
   serviceId: string;

@@ -1431,8 +1431,7 @@ export interface CommonQueryDslRandomScoreFunction {
 }
 /** Specifies any named parameters that are passed into the script as variables. Use parameters instead of hard-coded values to decrease compilation time. */
 export type CommonInlineScriptCase1ParamsMap = { [key: string]: unknown | undefined };
-export type CommonBuiltinScriptLanguage = "expression" | "java" | "mustache" | "painless";
-export type CommonScriptLanguage = CommonBuiltinScriptLanguage | string;
+export type CommonScriptLanguage = "expression" | "java" | "mustache" | "painless" | (string & {});
 export type CommonInlineScriptCase1OptionsMap = { [key: string]: string | undefined };
 export interface CommonInlineScriptCase1 {
   /** Specifies any named parameters that are passed into the script as variables. Use parameters instead of hard-coded values to decrease compilation time. */
@@ -2436,7 +2435,8 @@ export interface CommonQueryDslScriptScoreQuery {
 }
 /** Array of fields you wish to search. Accepts wildcard expressions. You also can boost relevance scores for matches to particular fields using a caret (`^`) notation. Defaults to the `index.query.default_field index` setting, which has a default value of `*`. */
 export type CommonQueryDslSimpleQueryStringQueryFieldsList = Array<string>;
-export type CommonQueryDslSimpleQueryStringFlag =
+/** Query flags can be either a single flag or a combination of flags (e.g. `OR|AND|PREFIX`). */
+export type CommonQueryDslSimpleQueryStringFlags =
   | "ALL"
   | "AND"
   | "ESCAPE"
@@ -2449,9 +2449,8 @@ export type CommonQueryDslSimpleQueryStringFlag =
   | "PRECEDENCE"
   | "PREFIX"
   | "SLOP"
-  | "WHITESPACE";
-/** Query flags can be either a single flag or a combination of flags (e.g. `OR|AND|PREFIX`). */
-export type CommonQueryDslSimpleQueryStringFlags = CommonQueryDslSimpleQueryStringFlag | string;
+  | "WHITESPACE"
+  | (string & {});
 export interface CommonQueryDslSimpleQueryStringQuery {
   /** Floating point number used to decrease or increase the relevance scores of the query. Boost values are relative to the default value of 1.0. A boost value between 0 and 1.0 decreases the relevance score. A value greater than 1.0 increases the relevance score. */
   boost?: number | undefined;
@@ -49838,7 +49837,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lang: S.Unknown,
+          lang: S.String,
           options: S.optional(__S(23904, __c747, 0)),
           source: S.String,
         }),
@@ -49948,7 +49947,7 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           contexts: __S(32, __c1, 0),
-          language: S.Unknown,
+          language: S.String,
         }),
       ).annotate({ identifier: "CoreGetScriptLanguagesLanguageContext" });
     case 2:
@@ -73583,7 +73582,7 @@ function __c753(j: number): any {
           auto_generate_synonyms_phrase_query: S.optional(S.Boolean),
           default_operator: S.optional(S.String),
           fields: S.optional(__S(32, __c1, 0)),
-          flags: S.optional(S.Unknown),
+          flags: S.optional(S.String),
           fuzzy_max_expansions: S.optional(S.Number),
           fuzzy_prefix_length: S.optional(S.Number),
           fuzzy_transpositions: S.optional(S.Boolean),

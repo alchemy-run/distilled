@@ -317,6 +317,16 @@ export interface CancelAgentRunRequest {
   id: string;
 }
 export type AgentRunStatus = "queued" | "running" | "completed" | "failed" | "cancelled";
+export type AgentStopReason =
+  | "schema_satisfied"
+  | "budget_reached"
+  | "time_limit_reached"
+  | "iteration_limit_reached"
+  | "token_limit_reached"
+  | "stopped"
+  | "error"
+  | "cancelled"
+  | (string & {});
 /** Cost and reasoning effort preference for the run. `auto` lets Exa choose the appropriate effort. `ultra` is the highest-effort tier for work where completeness and thoroughness matter more than latency or cost, including large list building, deep multi-source research, and criteria that are hard to verify. */
 export type AgentEffort = "minimal" | "low" | "medium" | "high" | "xhigh" | "auto" | "ultra";
 /** A JSON object record. */
@@ -441,7 +451,7 @@ export interface AgentRun {
   object: string;
   status: AgentRunStatus;
   /** Why the run stopped. `null` while the run is queued or running. Every reason except `error` and `cancelled` means the run completed and returned what it found. Clients should accept values not listed here. */
-  stopReason: string | null;
+  stopReason: AgentStopReason | null;
   /** When the run was created */
   createdAt: string;
   completedAt: string | null;
@@ -3132,6 +3142,16 @@ export interface ContentsOptions {
 }
 /** Additional query variations for deep-search variants. Only works with a deep-search type. When provided, these queries are used alongside the main query for broader results. */
 export type SearchRequestAdditionalQueriesList = Array<string>;
+/** The search mode to use. Defaults to `auto`, a balanced mode recommended for most applications. - `auto`: The default. A balanced mode that optimizes for both quality and speed and is recommended for most applications. - `lite`: Low-cost, low-latency search for real-time and interactive experiences such as chat, voice agents, and autocomplete. Accepts only `query` (a single string), `objective`, `userIdentifier`, `metadata`, `category`, `numResults`, `contents.highlights`, `contents.text`, `contents.snapshotAsOf`, `userLocation`, `includeDomains`, `excludeDomains`, `startPublishedDate`, `endPublishedDate`, `moderation`, `compliance`, and `decisions`. A request that sets any other parameter is rejected. Lite serves content directly from Exa's regularly refreshed search index, without fetching pages at query time. Freshness options that require live fetching are not supported. - `deep-lite`: Performs lightweight research with synthesized results and a consistent 4-second latency, lower than full deep search. - `deep`: Conducts comprehensive multi-step research with synthesis. - `instant`: Legacy. Use `lite` instead. Runs a minimum-latency search that trades some search depth for speed. Unlike `lite`, it accepts every search parameter. - `fast`: Legacy. Use `lite` instead. Runs a reduced-latency search for user-facing and interactive workflows. Unlike `lite`, it accepts every search parameter. - `deep-reasoning`: Legacy. Use `deep` instead. Runs `deep` with stronger reasoning at each step, for complex analysis and decision-making tasks. For agentic, multi-step research, use the Agent API. */
+export type SearchRequestType =
+  | "auto"
+  | "lite"
+  | "deep-lite"
+  | "deep"
+  | "instant"
+  | "fast"
+  | "deep-reasoning"
+  | (string & {});
 /** A data category to focus on. Other strings are accepted and used as category hints. `people` and `company` return higher-quality people profiles and company pages. `publication` returns scholarly publications such as research papers, preprints, and journal articles, with metadata like authors, venue, and citations. `company` and `people` do not support `startPublishedDate` or `endPublishedDate`, and `people` also does not support `excludeDomains`. Requests that set an unsupported filter return a 400 error. */
 export type SearchRequestCategory =
   | "company"
@@ -3219,7 +3239,7 @@ export interface SearchRequest {
   query: string;
   additionalQueries?: SearchRequestAdditionalQueriesList | null | undefined;
   /** The search mode to use. Defaults to `auto`, a balanced mode recommended for most applications. - `auto`: The default. A balanced mode that optimizes for both quality and speed and is recommended for most applications. - `lite`: Low-cost, low-latency search for real-time and interactive experiences such as chat, voice agents, and autocomplete. Accepts only `query` (a single string), `objective`, `userIdentifier`, `metadata`, `category`, `numResults`, `contents.highlights`, `contents.text`, `contents.snapshotAsOf`, `userLocation`, `includeDomains`, `excludeDomains`, `startPublishedDate`, `endPublishedDate`, `moderation`, `compliance`, and `decisions`. A request that sets any other parameter is rejected. Lite serves content directly from Exa's regularly refreshed search index, without fetching pages at query time. Freshness options that require live fetching are not supported. - `deep-lite`: Performs lightweight research with synthesized results and a consistent 4-second latency, lower than full deep search. - `deep`: Conducts comprehensive multi-step research with synthesis. - `instant`: Legacy. Use `lite` instead. Runs a minimum-latency search that trades some search depth for speed. Unlike `lite`, it accepts every search parameter. - `fast`: Legacy. Use `lite` instead. Runs a reduced-latency search for user-facing and interactive workflows. Unlike `lite`, it accepts every search parameter. - `deep-reasoning`: Legacy. Use `deep` instead. Runs `deep` with stronger reasoning at each step, for complex analysis and decision-making tasks. For agentic, multi-step research, use the Agent API. */
-  type?: string | null | undefined;
+  type?: SearchRequestType | null | undefined;
   category?: SearchRequestCategory | (string & {}) | null | undefined;
   userLocation?: SearchRequestUserLocation | null | undefined;
   compliance?: SearchRequestCompliance | (string & {}) | null | undefined;

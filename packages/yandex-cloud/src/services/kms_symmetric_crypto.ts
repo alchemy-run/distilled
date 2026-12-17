@@ -95,7 +95,8 @@ export type SymmetricAlgorithm =
   | "AES_192"
   | "AES_256"
   | "AES_256_HSM"
-  | "GOST_R_3412_2015_K";
+  | "GOST_R_3412_2015_K"
+  | (string & {});
 export interface GenerateDataKeyRequest {
   /** ID of the symmetric KMS key that the generated data key should be encrypted with. */
   keyId: string;
@@ -104,7 +105,7 @@ export interface GenerateDataKeyRequest {
   /** Additional authenticated data (AAD context), optional. If specified, this data will be required for decryption with the [SymmetricDecryptRequest]. Should be encoded with base64. */
   aadContext?: string | undefined;
   /** Encryption algorithm and key length for the generated data key. */
-  dataKeySpec?: SymmetricAlgorithm | (string & {}) | undefined;
+  dataKeySpec?: SymmetricAlgorithm | undefined;
   /** If `true`, the method won't return the data key as plaintext. Default value is `false`. */
   skipPlaintext?: boolean | undefined;
 }

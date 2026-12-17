@@ -43,7 +43,8 @@ export type HelmReleaseStatus =
   | "UNINSTALLING"
   | "PENDING_INSTALL"
   | "PENDING_UPGRADE"
-  | "PENDING_ROLLBACK";
+  | "PENDING_ROLLBACK"
+  | (string & {});
 export interface GetHelmReleaseResponse {
   /** ID of a Helm release. */
   id: string;

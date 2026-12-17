@@ -98,7 +98,8 @@ export interface AdGroupAudiencesBody {
 export type CreateAdGroupRequestBidType = "minimum_cost" | "average_target" | "maximum_target";
 /** Whether `budget_amount` is spent per day (`daily`) or over the ad group's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the ad group runs. After launch, an ad group with a daily budget can't switch to `lifetime`. */
 export type CreateAdGroupRequestBudgetType = "daily" | "lifetime";
-export type ConversionEventCase0 =
+/** The pixel event optimized for. A standard event, or any custom pixel event name. */
+export type ConversionEvent =
   | "purchase"
   | "add_to_cart"
   | "initiated_checkout"
@@ -114,9 +115,8 @@ export type ConversionEventCase0 =
   | "schedule"
   | "start_trial"
   | "submit_application"
-  | "subscribe";
-/** The pixel event optimized for. A standard event, or any custom pixel event name. */
-export type ConversionEvent = ConversionEventCase0 | string;
+  | "subscribe"
+  | (string & {});
 export interface CreateAdGroupRequestDeliveryScheduleFridayItem {
   /** When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`. */
   end: string;
@@ -1081,7 +1081,7 @@ function __c1(j: number): any {
           budget_amount: S.optional(S.Number),
           budget_amount_local: S.optional(S.Number),
           budget_type: S.optional(S.String),
-          conversion_event: S.optional(S.NullOr(S.Unknown)),
+          conversion_event: S.optional(S.NullOr(S.String)),
           delivery_schedule: S.optional(S.NullOr(__S(131, __c4, 3))),
           demographics: S.optional(__S(97, __c3, 1)),
           desired_cost_per_result: S.optional(S.NullOr(S.Number)),
@@ -1109,7 +1109,7 @@ function __c2(j: number): any {
           budget_amount: S.optional(S.Number),
           budget_amount_local: S.optional(S.Number),
           budget_type: S.optional(S.String),
-          conversion_event: S.optional(S.NullOr(S.Unknown)),
+          conversion_event: S.optional(S.NullOr(S.String)),
           delivery_schedule: S.optional(S.NullOr(__S(131, __c4, 3))),
           demographics: S.optional(__S(97, __c3, 1)),
           desired_cost_per_result: S.optional(S.NullOr(S.Number)),
@@ -1353,7 +1353,7 @@ function __c4(j: number): any {
           completed_registrations: S.Number,
           contact_value: S.Number,
           contacts: S.Number,
-          conversion_event: S.NullOr(S.Unknown),
+          conversion_event: S.NullOr(S.String),
           cost_per_added_to_cart: S.NullOr(S.Number),
           cost_per_click: S.Number,
           cost_per_completed_registration: S.NullOr(S.Number),

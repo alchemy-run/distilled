@@ -83,10 +83,11 @@ export class NotFound
 }
 
 export type AssignSettingsDomainServerRequestCertificateType = "letsencrypt" | "none" | "custom";
+export type AssignSettingsDomainServerRequestLetsEncryptEmail = "" | (string & {});
 export interface AssignSettingsDomainServerRequest {
   host: string;
   certificateType: AssignSettingsDomainServerRequestCertificateType | (string & {});
-  letsEncryptEmail?: string | null | undefined;
+  letsEncryptEmail?: AssignSettingsDomainServerRequestLetsEncryptEmail | null | undefined;
   https?: boolean | undefined;
 }
 export type AssignSettingsDomainServerResponse = unknown;

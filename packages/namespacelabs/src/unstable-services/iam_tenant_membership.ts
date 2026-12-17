@@ -143,7 +143,8 @@ export type TenantMemberRole =
   | "TENANT_MEMBER_ROLE_EDITOR"
   | "TENANT_MEMBER_ROLE_ADMIN"
   | "TENANT_MEMBER_ROLE_READER"
-  | "TENANT_MEMBER_ROLE_ACCOUNTANT";
+  | "TENANT_MEMBER_ROLE_ACCOUNTANT"
+  | (string & {});
 export interface TenantMember {
   /** The ID of the user. User IDs should be treated as opaque by clients. */
   userId: string;

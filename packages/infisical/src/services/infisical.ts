@@ -53047,14 +53047,12 @@ export interface CreateVercelSecretSyncRequestSyncOptions {
   disableSecretDeletion?: boolean | undefined;
 }
 export type CreateVercelSecretSyncRequestDestinationConfigCase0Scope = "project";
-export type CreateVercelSecretSyncRequestDestinationConfigCase0EnvCase0 =
-  | "development"
-  | "preview"
-  | "production";
 /** The ID of the Vercel environment to sync secrets to. */
 export type CreateVercelSecretSyncRequestDestinationConfigCase0Env =
-  | CreateVercelSecretSyncRequestDestinationConfigCase0EnvCase0
-  | string;
+  | "development"
+  | "preview"
+  | "production"
+  | (string & {});
 export interface CreateVercelSecretSyncRequestDestinationConfigCase0 {
   scope: CreateVercelSecretSyncRequestDestinationConfigCase0Scope;
   /** The ID of the Vercel app to sync secrets to. */
@@ -53150,14 +53148,12 @@ export type CreateVercelSecretSyncResponseSecretSyncFolder =
   CreateAuth0ClientSecretRotationResponseSecretRotationFolder;
 export type CreateVercelSecretSyncResponseSecretSyncDestination = "vercel";
 export type CreateVercelSecretSyncResponseSecretSyncDestinationConfigCase0Scope = "project";
-export type CreateVercelSecretSyncResponseSecretSyncDestinationConfigCase0EnvCase0 =
-  | "development"
-  | "preview"
-  | "production";
 /** The ID of the Vercel environment to sync secrets to. */
 export type CreateVercelSecretSyncResponseSecretSyncDestinationConfigCase0Env =
-  | CreateVercelSecretSyncResponseSecretSyncDestinationConfigCase0EnvCase0
-  | string;
+  | "development"
+  | "preview"
+  | "production"
+  | (string & {});
 export interface CreateVercelSecretSyncResponseSecretSyncDestinationConfigCase0 {
   scope: CreateVercelSecretSyncResponseSecretSyncDestinationConfigCase0Scope;
   /** The ID of the Vercel app to sync secrets to. */
@@ -74368,14 +74364,12 @@ export type DeleteVercelSecretSyncResponseSecretSyncFolder =
   CreateAuth0ClientSecretRotationResponseSecretRotationFolder;
 export type DeleteVercelSecretSyncResponseSecretSyncDestination = "vercel";
 export type DeleteVercelSecretSyncResponseSecretSyncDestinationConfigCase0Scope = "project";
-export type DeleteVercelSecretSyncResponseSecretSyncDestinationConfigCase0EnvCase0 =
-  | "development"
-  | "preview"
-  | "production";
 /** The ID of the Vercel environment to sync secrets to. */
 export type DeleteVercelSecretSyncResponseSecretSyncDestinationConfigCase0Env =
-  | DeleteVercelSecretSyncResponseSecretSyncDestinationConfigCase0EnvCase0
-  | string;
+  | "development"
+  | "preview"
+  | "production"
+  | (string & {});
 export interface DeleteVercelSecretSyncResponseSecretSyncDestinationConfigCase0 {
   scope: DeleteVercelSecretSyncResponseSecretSyncDestinationConfigCase0Scope;
   /** The ID of the Vercel app to sync secrets to. */
@@ -114129,14 +114123,12 @@ export type GetVercelSecretSyncResponseSecretSyncFolder =
   CreateAuth0ClientSecretRotationResponseSecretRotationFolder;
 export type GetVercelSecretSyncResponseSecretSyncDestination = "vercel";
 export type GetVercelSecretSyncResponseSecretSyncDestinationConfigCase0Scope = "project";
-export type GetVercelSecretSyncResponseSecretSyncDestinationConfigCase0EnvCase0 =
-  | "development"
-  | "preview"
-  | "production";
 /** The ID of the Vercel environment to sync secrets to. */
 export type GetVercelSecretSyncResponseSecretSyncDestinationConfigCase0Env =
-  | GetVercelSecretSyncResponseSecretSyncDestinationConfigCase0EnvCase0
-  | string;
+  | "development"
+  | "preview"
+  | "production"
+  | (string & {});
 export interface GetVercelSecretSyncResponseSecretSyncDestinationConfigCase0 {
   scope: GetVercelSecretSyncResponseSecretSyncDestinationConfigCase0Scope;
   /** The ID of the Vercel app to sync secrets to. */
@@ -114253,14 +114245,12 @@ export type GetVercelSecretSyncByNameResponseSecretSyncFolder =
   CreateAuth0ClientSecretRotationResponseSecretRotationFolder;
 export type GetVercelSecretSyncByNameResponseSecretSyncDestination = "vercel";
 export type GetVercelSecretSyncByNameResponseSecretSyncDestinationConfigCase0Scope = "project";
-export type GetVercelSecretSyncByNameResponseSecretSyncDestinationConfigCase0EnvCase0 =
-  | "development"
-  | "preview"
-  | "production";
 /** The ID of the Vercel environment to sync secrets to. */
 export type GetVercelSecretSyncByNameResponseSecretSyncDestinationConfigCase0Env =
-  | GetVercelSecretSyncByNameResponseSecretSyncDestinationConfigCase0EnvCase0
-  | string;
+  | "development"
+  | "preview"
+  | "production"
+  | (string & {});
 export interface GetVercelSecretSyncByNameResponseSecretSyncDestinationConfigCase0 {
   scope: GetVercelSecretSyncByNameResponseSecretSyncDestinationConfigCase0Scope;
   /** The ID of the Vercel app to sync secrets to. */
@@ -120305,14 +120295,12 @@ export type ImportVercelSecretSyncSecretsResponseSecretSyncFolder =
   CreateAuth0ClientSecretRotationResponseSecretRotationFolder;
 export type ImportVercelSecretSyncSecretsResponseSecretSyncDestination = "vercel";
 export type ImportVercelSecretSyncSecretsResponseSecretSyncDestinationConfigCase0Scope = "project";
-export type ImportVercelSecretSyncSecretsResponseSecretSyncDestinationConfigCase0EnvCase0 =
-  | "development"
-  | "preview"
-  | "production";
 /** The ID of the Vercel environment to sync secrets to. */
 export type ImportVercelSecretSyncSecretsResponseSecretSyncDestinationConfigCase0Env =
-  | ImportVercelSecretSyncSecretsResponseSecretSyncDestinationConfigCase0EnvCase0
-  | string;
+  | "development"
+  | "preview"
+  | "production"
+  | (string & {});
 export interface ImportVercelSecretSyncSecretsResponseSecretSyncDestinationConfigCase0 {
   scope: ImportVercelSecretSyncSecretsResponseSecretSyncDestinationConfigCase0Scope;
   /** The ID of the Vercel app to sync secrets to. */
@@ -158312,14 +158300,12 @@ export type ListSecretSyncsResponseSecretSyncsItemCase11Folder =
   CreateAuth0ClientSecretRotationResponseSecretRotationFolder;
 export type ListSecretSyncsResponseSecretSyncsItemCase11Destination = "vercel";
 export type ListSecretSyncsResponseSecretSyncsItemCase11DestinationConfigCase0Scope = "project";
-export type ListSecretSyncsResponseSecretSyncsItemCase11DestinationConfigCase0EnvCase0 =
-  | "development"
-  | "preview"
-  | "production";
 /** The ID of the Vercel environment to sync secrets to. */
 export type ListSecretSyncsResponseSecretSyncsItemCase11DestinationConfigCase0Env =
-  | ListSecretSyncsResponseSecretSyncsItemCase11DestinationConfigCase0EnvCase0
-  | string;
+  | "development"
+  | "preview"
+  | "production"
+  | (string & {});
 export interface ListSecretSyncsResponseSecretSyncsItemCase11DestinationConfigCase0 {
   scope: ListSecretSyncsResponseSecretSyncsItemCase11DestinationConfigCase0Scope;
   /** The ID of the Vercel app to sync secrets to. */
@@ -163975,14 +163961,12 @@ export type ListVercelSecretSyncsResponseSecretSyncsItemFolder =
   CreateAuth0ClientSecretRotationResponseSecretRotationFolder;
 export type ListVercelSecretSyncsResponseSecretSyncsItemDestination = "vercel";
 export type ListVercelSecretSyncsResponseSecretSyncsItemDestinationConfigCase0Scope = "project";
-export type ListVercelSecretSyncsResponseSecretSyncsItemDestinationConfigCase0EnvCase0 =
-  | "development"
-  | "preview"
-  | "production";
 /** The ID of the Vercel environment to sync secrets to. */
 export type ListVercelSecretSyncsResponseSecretSyncsItemDestinationConfigCase0Env =
-  | ListVercelSecretSyncsResponseSecretSyncsItemDestinationConfigCase0EnvCase0
-  | string;
+  | "development"
+  | "preview"
+  | "production"
+  | (string & {});
 export interface ListVercelSecretSyncsResponseSecretSyncsItemDestinationConfigCase0 {
   scope: ListVercelSecretSyncsResponseSecretSyncsItemDestinationConfigCase0Scope;
   /** The ID of the Vercel app to sync secrets to. */
@@ -173855,14 +173839,12 @@ export type RemoveVercelSecretSyncSecretsResponseSecretSyncFolder =
   CreateAuth0ClientSecretRotationResponseSecretRotationFolder;
 export type RemoveVercelSecretSyncSecretsResponseSecretSyncDestination = "vercel";
 export type RemoveVercelSecretSyncSecretsResponseSecretSyncDestinationConfigCase0Scope = "project";
-export type RemoveVercelSecretSyncSecretsResponseSecretSyncDestinationConfigCase0EnvCase0 =
-  | "development"
-  | "preview"
-  | "production";
 /** The ID of the Vercel environment to sync secrets to. */
 export type RemoveVercelSecretSyncSecretsResponseSecretSyncDestinationConfigCase0Env =
-  | RemoveVercelSecretSyncSecretsResponseSecretSyncDestinationConfigCase0EnvCase0
-  | string;
+  | "development"
+  | "preview"
+  | "production"
+  | (string & {});
 export interface RemoveVercelSecretSyncSecretsResponseSecretSyncDestinationConfigCase0 {
   scope: RemoveVercelSecretSyncSecretsResponseSecretSyncDestinationConfigCase0Scope;
   /** The ID of the Vercel app to sync secrets to. */
@@ -190627,14 +190609,12 @@ export type SyncVercelSecretSyncResponseSecretSyncFolder =
   CreateAuth0ClientSecretRotationResponseSecretRotationFolder;
 export type SyncVercelSecretSyncResponseSecretSyncDestination = "vercel";
 export type SyncVercelSecretSyncResponseSecretSyncDestinationConfigCase0Scope = "project";
-export type SyncVercelSecretSyncResponseSecretSyncDestinationConfigCase0EnvCase0 =
-  | "development"
-  | "preview"
-  | "production";
 /** The ID of the Vercel environment to sync secrets to. */
 export type SyncVercelSecretSyncResponseSecretSyncDestinationConfigCase0Env =
-  | SyncVercelSecretSyncResponseSecretSyncDestinationConfigCase0EnvCase0
-  | string;
+  | "development"
+  | "preview"
+  | "production"
+  | (string & {});
 export interface SyncVercelSecretSyncResponseSecretSyncDestinationConfigCase0 {
   scope: SyncVercelSecretSyncResponseSecretSyncDestinationConfigCase0Scope;
   /** The ID of the Vercel app to sync secrets to. */
@@ -236727,14 +236707,12 @@ export interface UpdateVercelSecretSyncRequestSyncOptions {
   disableSecretDeletion?: boolean | undefined;
 }
 export type UpdateVercelSecretSyncRequestDestinationConfigCase0Scope = "project";
-export type UpdateVercelSecretSyncRequestDestinationConfigCase0EnvCase0 =
-  | "development"
-  | "preview"
-  | "production";
 /** The ID of the Vercel environment to sync secrets to. */
 export type UpdateVercelSecretSyncRequestDestinationConfigCase0Env =
-  | UpdateVercelSecretSyncRequestDestinationConfigCase0EnvCase0
-  | string;
+  | "development"
+  | "preview"
+  | "production"
+  | (string & {});
 export interface UpdateVercelSecretSyncRequestDestinationConfigCase0 {
   scope: UpdateVercelSecretSyncRequestDestinationConfigCase0Scope;
   /** The ID of the Vercel app to sync secrets to. */
@@ -236830,14 +236808,12 @@ export type UpdateVercelSecretSyncResponseSecretSyncFolder =
   CreateAuth0ClientSecretRotationResponseSecretRotationFolder;
 export type UpdateVercelSecretSyncResponseSecretSyncDestination = "vercel";
 export type UpdateVercelSecretSyncResponseSecretSyncDestinationConfigCase0Scope = "project";
-export type UpdateVercelSecretSyncResponseSecretSyncDestinationConfigCase0EnvCase0 =
-  | "development"
-  | "preview"
-  | "production";
 /** The ID of the Vercel environment to sync secrets to. */
 export type UpdateVercelSecretSyncResponseSecretSyncDestinationConfigCase0Env =
-  | UpdateVercelSecretSyncResponseSecretSyncDestinationConfigCase0EnvCase0
-  | string;
+  | "development"
+  | "preview"
+  | "production"
+  | (string & {});
 export interface UpdateVercelSecretSyncResponseSecretSyncDestinationConfigCase0 {
   scope: UpdateVercelSecretSyncResponseSecretSyncDestinationConfigCase0Scope;
   /** The ID of the Vercel app to sync secrets to. */

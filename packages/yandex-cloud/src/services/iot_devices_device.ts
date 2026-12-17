@@ -211,16 +211,21 @@ export interface DeletePasswordResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type DeviceView = "BASIC" | "FULL";
+export type DeviceView = "BASIC" | "FULL" | (string & {});
 export interface GetByNameRequest {
   /** ID of the registry to get device. To get a registry ID make a [yandex.cloud.iot.devices.v1.RegistryService.List] request. */
   registryId?: string | undefined;
   /** Name of the device to return. To get a device name make a [DeviceService.List] request. */
   deviceName?: string | undefined;
   /** Specifies which parts of the device resource should be returned in the response. */
-  deviceView?: DeviceView | (string & {}) | undefined;
+  deviceView?: DeviceView | undefined;
 }
-export type DeviceStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING";
+export type DeviceStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | (string & {});
 export interface DeviceMonitoringData {
   lastAuthIp: string;
   lastAuthTime?: string | undefined;
@@ -253,7 +258,7 @@ export interface GetDeviceRequest {
   /** ID of the device to return. To get a device ID make a [DeviceService.List] request. */
   deviceId: string;
   /** Specifies which parts of the device resource should be returned in the response. */
-  deviceView?: DeviceView | (string & {}) | undefined;
+  deviceView?: DeviceView | undefined;
 }
 export interface GetDeviceResponse {
   /** ID of the device. */
@@ -305,7 +310,7 @@ export interface ListDevicesRequest {
   /** Page token. To get the next page of results, set `page_token` to the [ListDevicesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** Specifies which parts of the device resource should be returned in the response. */
-  deviceView?: DeviceView | (string & {}) | undefined;
+  deviceView?: DeviceView | undefined;
 }
 /** A device. For more information, see [Device](/docs/iot-core/concepts/index#device). */
 export interface Device {

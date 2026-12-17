@@ -266,18 +266,20 @@ export type DomainStatus =
   | "VALIDATING"
   | "VALID"
   | "INVALID"
-  | "DELETING";
+  | "DELETING"
+  | (string & {});
 /** Type of domain challenge. */
-export type DomainChallengeType = "TYPE_UNSPECIFIED" | "DNS_TXT";
+export type DomainChallengeType = "TYPE_UNSPECIFIED" | "DNS_TXT" | (string & {});
 /** Status of the domain challenge. */
 export type DomainChallengeStatus =
   | "STATUS_UNSPECIFIED"
   | "PENDING"
   | "PROCESSING"
   | "VALID"
-  | "INVALID";
+  | "INVALID"
+  | (string & {});
 /** Type of DNS record. */
-export type DomainChallengeDnsRecordType = "TYPE_UNSPECIFIED" | "TXT";
+export type DomainChallengeDnsRecordType = "TYPE_UNSPECIFIED" | "TXT" | (string & {});
 /** DNS record information for domain validation. */
 export interface DomainChallengeDnsRecord {
   /** Name of the DNS record. */
@@ -323,7 +325,12 @@ export interface GetUserpoolRequest {
 }
 export type StringList = Array<string>;
 /** Represents the current status of a userpool. */
-export type UserpoolStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING";
+export type UserpoolStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | (string & {});
 export interface GetUserpoolResponse {
   /** Unique identifier of the userpool. */
   id: string;
@@ -528,10 +535,14 @@ export interface SetAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

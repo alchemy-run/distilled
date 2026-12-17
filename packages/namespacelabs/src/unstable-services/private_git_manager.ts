@@ -145,7 +145,8 @@ export interface GitSnapshotsConfiguration {
 export type GitSnapshotRepositoryStatusStatus =
   | "STATUS_UNSPECIFIED"
   | "STATUS_PREPARING"
-  | "STATUS_CACHED";
+  | "STATUS_CACHED"
+  | (string & {});
 export interface GitSnapshotRepositoryStatus {
   /** Normalized HTTPS repository URL matching an entry in configuration.repositories. */
   repositoryUrl: string;

@@ -28,7 +28,12 @@ const TELEMETRY = {
 } as const;
 
 export interface ListVersionsRequest {}
-export type ReleaseChannel = "RELEASE_CHANNEL_UNSPECIFIED" | "RAPID" | "REGULAR" | "STABLE";
+export type ReleaseChannel =
+  | "RELEASE_CHANNEL_UNSPECIFIED"
+  | "RAPID"
+  | "REGULAR"
+  | "STABLE"
+  | (string & {});
 export type StringList = Array<string>;
 export interface AvailableVersions {
   /** Release channel: `RAPID`, `REGULAR` or `STABLE`. For more details see [documentation](/docs/managed-kubernetes/concepts/release-channels-and-updates). */

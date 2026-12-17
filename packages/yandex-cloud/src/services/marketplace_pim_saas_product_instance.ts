@@ -78,14 +78,21 @@ export interface GetProductInstanceRequest {
   /** ID of the product instance to return. */
   productInstanceId: string;
 }
-export type ResourceType = "RESOURCE_TYPE_UNSPECIFIED" | "SAAS" | "K8S" | "COMPUTE" | "CLOUD_APPS";
+export type ResourceType =
+  | "RESOURCE_TYPE_UNSPECIFIED"
+  | "SAAS"
+  | "K8S"
+  | "COMPUTE"
+  | "CLOUD_APPS"
+  | (string & {});
 export type State =
   | "STATE_UNSPECIFIED"
   | "ACTIVATED"
   | "DEACTIVATED"
   | "PENDING_ACTIVATION"
   | "DEPRECATED"
-  | "DELETED";
+  | "DELETED"
+  | (string & {});
 export interface GetProductInstanceResponse {
   /** ID of the product instance. */
   id: string;
