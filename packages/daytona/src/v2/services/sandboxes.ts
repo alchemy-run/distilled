@@ -831,7 +831,7 @@ export type SetSandboxNetworkPolicyRequestAllowDomainsList = Array<string>;
 /** The forward proxy a network policy sends egress through, as requested. */
 export interface OutboundProxySettings {
   /** Name of a project secret whose value is `username:password`, sent to the proxy as HTTP basic proxy authorization. The value never enters the sandbox. The secret's `allowed_domains` must include the proxy host; an IP address host requires `["*"]`. Naming a secret requires permission to read the project's secrets, except when a policy update keeps the secret and `url` the current policy already has. Omitted or null means the proxy is used without credentials. */
-  credentials_secret?: Redacted.Redacted<string> | null | undefined;
+  credentials_secret?: string | null | undefined;
   /** The proxy URL: `http://` or `https://`, a host, and an optional port (default 80 for `http`, 443 for `https`). It must not contain credentials, a path other than `/`, a query, or a fragment. A host that is an IP address in a private or reserved range is rejected. `https` is required when `credentials_secret` is set. */
   url: string;
 }
@@ -1377,7 +1377,7 @@ export type NetworkPolicyRulesAllowDomainsList = Array<string>;
 /** The forward proxy a network policy sends egress through. */
 export interface OutboundProxy {
   /** Name of the project secret that holds the proxy credentials, or omitted when the proxy is used without credentials. */
-  credentials_secret?: Redacted.Redacted<string> | undefined;
+  credentials_secret?: string | undefined;
   /** The proxy URL in normalized form: `<scheme>://<host>:<port>`, with the host lowercased, an IPv6 address in brackets, and the scheme's default port filled in. */
   url: string;
 }
@@ -3068,7 +3068,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          credentials_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          credentials_secret: S.optional(S.NullOr(S.String)),
           url: S.String,
         }),
       ).annotate({ identifier: "OutboundProxySettings" });
@@ -3459,7 +3459,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          credentials_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          credentials_secret: S.optional(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "OutboundProxy" });
