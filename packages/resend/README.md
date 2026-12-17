@@ -85,9 +85,9 @@ yield* Resend.createAutomation({
 ## Webhooks
 
 `Resend.Webhooks.constructEvent` checks a delivery's Svix signature with
-core's `Crypto` service (Node, Bun and workerd) and returns the event typed
-from the spec, narrowed on `type`. It compares signatures with the
-`TimingSafeEqual` service; provide `node:crypto`'s with
+`@distilled.cloud/core/standard-webhooks` (Node, Bun and workerd) and returns
+the event typed from the spec, narrowed on `type`. It compares signatures with
+the `TimingSafeEqual` service; provide `node:crypto`'s with
 `@distilled.cloud/core/timing-safe-equal-node`:
 
 ```ts
