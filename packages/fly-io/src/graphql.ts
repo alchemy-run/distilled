@@ -201,6 +201,8 @@ export type BillingStatus =
 
 /** Possible certificate validation error codes */
 export type CertificateValidationErrorCodeEnum =
+  | "DNS_TIMEOUT"
+  | "IPV6_NOT_FOUND"
   | "TLS_HANDLER_MISSING"
   | "CONFLICTING_PORT_443_SERVICES"
   | "RATE_LIMITED"
@@ -217,9 +219,7 @@ export type CertificateValidationErrorCodeEnum =
   | "HTTP_HOSTNAME_MISMATCH"
   | "DNS_VALIDATION_FAILED"
   | "ACME_DNS_TXT_CONFLICT"
-  | "ACME_DNS_TXT_CONFLICT_CLOUDFLARE"
-  | "DNS_TIMEOUT"
-  | "IPV6_NOT_FOUND";
+  | "ACME_DNS_TXT_CONFLICT_CLOUDFLARE";
 
 /** All available http checks verbs */
 export type CheckHTTPVerb = "GET" | "HEAD";
@@ -309,6 +309,7 @@ export interface AttachPostgresClusterInput {
   readonly databaseUser?: string | null | undefined;
   readonly variableName?: string | null | undefined;
   readonly manualEntry?: boolean | null | undefined;
+  readonly dryRun?: boolean | null | undefined;
 }
 
 export interface BuildFinalImageInput {
@@ -1141,6 +1142,8 @@ export interface AppCertificateEdge {
 
 export interface AppCertificateValidationError {
   readonly errorCode:
+    | "DNS_TIMEOUT"
+    | "IPV6_NOT_FOUND"
     | "TLS_HANDLER_MISSING"
     | "CONFLICTING_PORT_443_SERVICES"
     | "RATE_LIMITED"
@@ -1158,8 +1161,6 @@ export interface AppCertificateValidationError {
     | "DNS_VALIDATION_FAILED"
     | "ACME_DNS_TXT_CONFLICT"
     | "ACME_DNS_TXT_CONFLICT_CLOUDFLARE"
-    | "DNS_TIMEOUT"
-    | "IPV6_NOT_FOUND"
     | null;
   readonly message: string;
   readonly remediation: string | null;
@@ -1237,6 +1238,7 @@ export interface AttachPostgresClusterPayload {
   readonly app: App;
   readonly clientMutationId: string | null;
   readonly connectionString: Redacted.Redacted<string>;
+  readonly dryRun: boolean;
   readonly environmentVariableName: string;
   readonly postgresClusterApp: App;
 }
@@ -4438,6 +4440,7 @@ const AttachPostgresClusterPayloadFields: TypeMeta["fields"] = {
   app: objectField("app", App),
   clientMutationId: scalarField("clientMutationId"),
   connectionString: scalarField("connectionString", { sensitive: true }),
+  dryRun: scalarField("dryRun"),
   environmentVariableName: scalarField("environmentVariableName"),
   postgresClusterApp: objectField("postgresClusterApp", App),
 };
