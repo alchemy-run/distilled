@@ -719,7 +719,7 @@ const encodeWith = <A, E, R>(
   // Serialize the input (protocol serializer + annotation middleware)
   const request = plan.build(input);
   return Effect.flatMap(
-    // In debug mode, serialization is its own span.
+    // BRAINSTORM: serialization as its own debug span.
     traceDebug ? Telemetry.phase(context, "aws.serialize", request) : request,
     sendSigned,
   );
