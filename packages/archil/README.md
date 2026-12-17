@@ -64,3 +64,14 @@ Two things the S3 API does not have are in `Objects`: `appendObject`
 creates. `Objects.putObject`, `copyObject`, `createMultipartUpload` and
 `upload` are the S3 calls of the same name with `mode`, `uid` and `gid`
 options; `appendObject` takes them too.
+
+A write to a file that a mounted client is writing fails with
+`ObjectConflict`. Archil answers 409 there, and S3 has no error class for
+it, so use `Objects.putObject`, `deleteObject`, `copyObject`,
+`createMultipartUpload`, `upload` or `appendObject` to get it:
+
+```ts
+yield* Objects.putObject({ Bucket: diskId, Key: "notes.md", Body: "hello" }).pipe(
+  Effect.catchTag("ObjectConflict", () => Effect.log("a mounted client is writing notes.md")),
+);
+```

@@ -11,6 +11,7 @@
       "@distilled.cloud/s3": ["../s3/src/index.ts"],
       "@distilled.cloud/s3/Credentials": ["../s3/src/credentials.ts"],
       "@distilled.cloud/s3/Endpoint": ["../s3/src/endpoint.ts"],
+      "@distilled.cloud/s3/Errors": ["../s3/src/errors.ts"],
       "@distilled.cloud/s3/Retry": ["../s3/src/retry.ts"],
       "@distilled.cloud/s3/Signer": ["../s3/src/signer.ts"],
       "@distilled.cloud/s3/SigV4": ["../s3/src/sigv4.ts"],
