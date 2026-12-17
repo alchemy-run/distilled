@@ -1,13 +1,63 @@
 {
-  "description": "`GET /v1/sessions/{session_id}/events/stream` and `GET /v1/sessions/{session_id}/threads/{thread_id}/stream` answer with a server-sent event stream (`text/event-stream`) that stays open while the session runs; the spec types the 200 body as a single JSON event. A REST call reads the body to its end, so it would wait on the open stream. The official SDKs call both routes with `stream: true` (src/resources/beta/sessions/events.ts and threads/events.ts in anthropics/anthropic-sdk-typescript), and the docs describe the stream as SSE (https://platform.claude.com/docs/en/managed-agents/overview). Remove the two operations; `listSessionEvents` and `listSessionThreadEvents` read the same events by page.",
+  "description": "`GET /v1/sessions/{session_id}/events/stream` and `GET /v1/sessions/{session_id}/threads/{thread_id}/stream` answer with a server-sent event stream (`text/event-stream`) that stays open while the session runs; the spec types the 200 body as a single JSON event. The official SDKs read both routes as an SSE stream of `BetaManagedAgentsStreamSessionEvents` / `BetaManagedAgentsStreamSessionThreadEvents`, one per event's `data` (`Stream.fromSSEResponse` in src/core/streaming.ts and `stream()` in src/resources/beta/sessions/events.ts and threads/events.ts of anthropics/anthropic-sdk-typescript), and the docs describe the stream as SSE (https://platform.claude.com/docs/en/managed-agents/overview). Mark both as server-streaming SSE operations whose items are those events, so the call returns the stream.",
   "patches": [
     {
-      "op": "remove",
-      "path": "/shapes/com.anthropic.beta_sessions#BetaStreamSessionEvents"
+      "op": "add",
+      "path": "/shapes/com.anthropic.beta_sessions#BetaStreamSessionEventsResponseItems",
+      "value": {
+        "type": "list",
+        "member": { "target": "com.anthropic.beta_sessions#BetaManagedAgentsStreamSessionEvents" }
+      }
     },
     {
       "op": "remove",
-      "path": "/shapes/com.anthropic.beta_sessions#BetaStreamSessionThreadEvents"
+      "path": "/shapes/com.anthropic.beta_sessions#BetaStreamSessionEventsResponse/members/body"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.beta_sessions#BetaStreamSessionEventsResponse/members/items",
+      "value": {
+        "target": "com.anthropic.beta_sessions#BetaStreamSessionEventsResponseItems",
+        "traits": {
+          "smithy.api#required": {},
+          "smithy.api#documentation": "Every event of the stream, in order, as the server wrote them."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.beta_sessions#BetaStreamSessionEvents/traits/com.distilled.grpc#serverStreaming",
+      "value": { "mediaType": "text/event-stream" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.beta_sessions#BetaStreamSessionThreadEventsResponseItems",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.anthropic.beta_sessions#BetaManagedAgentsStreamSessionThreadEvents"
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.anthropic.beta_sessions#BetaStreamSessionThreadEventsResponse/members/body"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.beta_sessions#BetaStreamSessionThreadEventsResponse/members/items",
+      "value": {
+        "target": "com.anthropic.beta_sessions#BetaStreamSessionThreadEventsResponseItems",
+        "traits": {
+          "smithy.api#required": {},
+          "smithy.api#documentation": "Every event of the stream, in order, as the server wrote them."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.beta_sessions#BetaStreamSessionThreadEvents/traits/com.distilled.grpc#serverStreaming",
+      "value": { "mediaType": "text/event-stream" }
     }
   ]
 }
