@@ -343,7 +343,6 @@ export type ActiveFeatureFlag =
   | "RAILQL"
   | "RAILWAY_AGENT_DASHBOARD"
   | "RAILWAY_AUTOMATIONS"
-  | "SANDBOX_TOOLS"
   | "TRACING"
   | "VERIFIERS"
   | "VM_STORAGE_TRACES";
@@ -371,6 +370,8 @@ export type ActivePlatformFlag =
   | "DEMO_PERCENTAGE_ROLLOUT"
   | "DEPLOYMENT_ARCHIVE_PRODUCE"
   | "DEPLOYMENT_DIAGNOSIS_KILLSWITCH"
+  | "DEPLOYMENT_RETENTION_ARCHIVE"
+  | "DEPLOYMENT_RETENTION_SEED"
   | "DEPLOY_SUPERSEDE_ON_PUSH"
   | "DEV_STUDIO"
   | "DEV_STUDIO_ANON_PROVISIONS"
@@ -381,6 +382,8 @@ export type ActivePlatformFlag =
   | "ENVIRONMENT_PATCH_ARCHIVE_READ"
   | "ENVIRONMENT_PATCH_ARCHIVE_READ_SIMULATE"
   | "ENVIRONMENT_PATCH_PRUNE"
+  | "GEMINI_DECISIONS_ROLLOUT"
+  | "INBOUND_HOOKS_RECEIVER"
   | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
   | "LIVENESS_DEFAULT_ON"
   | "LOGS_LONG_WINDOW_CHUNKING"
@@ -405,6 +408,7 @@ export type ActivePlatformFlag =
   | "RADAR_HTTP_PATTERN_DETECTION"
   | "RADAR_SIGNUP_ENFORCE"
   | "RAILQL_GET_LOGS_NUDGE"
+  | "RAILQL_HIDE_OLD_MCP_TOOLS"
   | "RAILQL_ROLLOUT"
   | "RBS_FREE_PLAN_DEFAULT"
   | "RBS_HOBBY_PLAN_DEFAULT"
@@ -426,7 +430,6 @@ export type ActivePlatformFlag =
   | "STRIPE_METERS_NEW_ACCOUNTS"
   | "STRIPE_METERS_SHADOW_ENABLED"
   | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
-  | "SUSPICIOUS_ACTIVITY_LOCK_ENFORCE"
   | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
   | "UPDATED_VM_QUERIES"
   | "USAGE_SETTLED_DAY_CACHE"
@@ -440,6 +443,7 @@ export type ActivePlatformFlag =
 
 export type ActiveProjectFeatureFlag =
   | "BUCKET_FORKS"
+  | "INBOUND_HOOKS"
   | "LEGACY_CONFIG_AS_CODE"
   | "OTEL_METRICS"
   | "PLACEHOLDER"
@@ -781,6 +785,8 @@ export type PlatformFeatureFlag =
   | "DEMO_PERCENTAGE_ROLLOUT"
   | "DEPLOYMENT_ARCHIVE_PRODUCE"
   | "DEPLOYMENT_DIAGNOSIS_KILLSWITCH"
+  | "DEPLOYMENT_RETENTION_ARCHIVE"
+  | "DEPLOYMENT_RETENTION_SEED"
   | "DEPLOY_SUPERSEDE_ON_PUSH"
   | "DEV_STUDIO"
   | "DEV_STUDIO_ANON_PROVISIONS"
@@ -791,6 +797,8 @@ export type PlatformFeatureFlag =
   | "ENVIRONMENT_PATCH_ARCHIVE_READ"
   | "ENVIRONMENT_PATCH_ARCHIVE_READ_SIMULATE"
   | "ENVIRONMENT_PATCH_PRUNE"
+  | "GEMINI_DECISIONS_ROLLOUT"
+  | "INBOUND_HOOKS_RECEIVER"
   | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
   | "LIVENESS_DEFAULT_ON"
   | "LOGS_LONG_WINDOW_CHUNKING"
@@ -815,6 +823,7 @@ export type PlatformFeatureFlag =
   | "RADAR_HTTP_PATTERN_DETECTION"
   | "RADAR_SIGNUP_ENFORCE"
   | "RAILQL_GET_LOGS_NUDGE"
+  | "RAILQL_HIDE_OLD_MCP_TOOLS"
   | "RAILQL_ROLLOUT"
   | "RBS_FREE_PLAN_DEFAULT"
   | "RBS_HOBBY_PLAN_DEFAULT"
@@ -836,7 +845,6 @@ export type PlatformFeatureFlag =
   | "STRIPE_METERS_NEW_ACCOUNTS"
   | "STRIPE_METERS_SHADOW_ENABLED"
   | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
-  | "SUSPICIOUS_ACTIVITY_LOCK_ENFORCE"
   | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
   | "UPDATED_VM_QUERIES"
   | "USAGE_SETTLED_DAY_CACHE"
@@ -1521,7 +1529,6 @@ export interface FeatureFlagToggleInput {
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
-    | "SANDBOX_TOOLS"
     | "TRACING"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES";
@@ -1705,6 +1712,7 @@ export interface ProjectCreateRepo {
 export interface ProjectFeatureFlagToggleInput {
   readonly flag:
     | "BUCKET_FORKS"
+    | "INBOUND_HOOKS"
     | "LEGACY_CONFIG_AS_CODE"
     | "OTEL_METRICS"
     | "PLACEHOLDER"
@@ -3545,6 +3553,7 @@ export interface EnvironmentPatch {
     { readonly decryptVariables?: boolean | null | undefined },
     false
   >;
+  readonly stagingLane: string | null;
   readonly status: "APPLYING" | "COMMITTED" | "FAILED" | "STAGED";
   readonly updatedAt: string;
   readonly variablesRedacted: boolean;
@@ -4268,6 +4277,8 @@ export interface PlatformFeatureFlagStatus {
     | "DEMO_PERCENTAGE_ROLLOUT"
     | "DEPLOYMENT_ARCHIVE_PRODUCE"
     | "DEPLOYMENT_DIAGNOSIS_KILLSWITCH"
+    | "DEPLOYMENT_RETENTION_ARCHIVE"
+    | "DEPLOYMENT_RETENTION_SEED"
     | "DEPLOY_SUPERSEDE_ON_PUSH"
     | "DEV_STUDIO"
     | "DEV_STUDIO_ANON_PROVISIONS"
@@ -4278,6 +4289,8 @@ export interface PlatformFeatureFlagStatus {
     | "ENVIRONMENT_PATCH_ARCHIVE_READ"
     | "ENVIRONMENT_PATCH_ARCHIVE_READ_SIMULATE"
     | "ENVIRONMENT_PATCH_PRUNE"
+    | "GEMINI_DECISIONS_ROLLOUT"
+    | "INBOUND_HOOKS_RECEIVER"
     | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
     | "LIVENESS_DEFAULT_ON"
     | "LOGS_LONG_WINDOW_CHUNKING"
@@ -4302,6 +4315,7 @@ export interface PlatformFeatureFlagStatus {
     | "RADAR_HTTP_PATTERN_DETECTION"
     | "RADAR_SIGNUP_ENFORCE"
     | "RAILQL_GET_LOGS_NUDGE"
+    | "RAILQL_HIDE_OLD_MCP_TOOLS"
     | "RAILQL_ROLLOUT"
     | "RBS_FREE_PLAN_DEFAULT"
     | "RBS_HOBBY_PLAN_DEFAULT"
@@ -4323,7 +4337,6 @@ export interface PlatformFeatureFlagStatus {
     | "STRIPE_METERS_NEW_ACCOUNTS"
     | "STRIPE_METERS_SHADOW_ENABLED"
     | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
-    | "SUSPICIOUS_ACTIVITY_LOCK_ENFORCE"
     | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
     | "UPDATED_VM_QUERIES"
     | "USAGE_SETTLED_DAY_CACHE"
@@ -4499,6 +4512,7 @@ export interface Project {
   readonly expiredAt: string | null;
   readonly featureFlags: ReadonlyArray<
     | "BUCKET_FORKS"
+    | "INBOUND_HOOKS"
     | "LEGACY_CONFIG_AS_CODE"
     | "OTEL_METRICS"
     | "PLACEHOLDER"
@@ -5483,6 +5497,7 @@ export interface Service {
   readonly id: string;
   readonly isRestricted: boolean;
   readonly kind: "WEBSITE" | null;
+  readonly livenessEnabled: boolean;
   readonly name: string;
   readonly pendingTakedownAcknowledgment: ServiceTakedownAcknowledgment | null;
   readonly project: Project;
@@ -5785,7 +5800,6 @@ export interface TeamMember {
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
-    | "SANDBOX_TOOLS"
     | "TRACING"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES"
@@ -6038,7 +6052,6 @@ export interface User {
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
-    | "SANDBOX_TOOLS"
     | "TRACING"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES"
@@ -6077,6 +6090,8 @@ export interface User {
     | "DEMO_PERCENTAGE_ROLLOUT"
     | "DEPLOYMENT_ARCHIVE_PRODUCE"
     | "DEPLOYMENT_DIAGNOSIS_KILLSWITCH"
+    | "DEPLOYMENT_RETENTION_ARCHIVE"
+    | "DEPLOYMENT_RETENTION_SEED"
     | "DEPLOY_SUPERSEDE_ON_PUSH"
     | "DEV_STUDIO"
     | "DEV_STUDIO_ANON_PROVISIONS"
@@ -6087,6 +6102,8 @@ export interface User {
     | "ENVIRONMENT_PATCH_ARCHIVE_READ"
     | "ENVIRONMENT_PATCH_ARCHIVE_READ_SIMULATE"
     | "ENVIRONMENT_PATCH_PRUNE"
+    | "GEMINI_DECISIONS_ROLLOUT"
+    | "INBOUND_HOOKS_RECEIVER"
     | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
     | "LIVENESS_DEFAULT_ON"
     | "LOGS_LONG_WINDOW_CHUNKING"
@@ -6111,6 +6128,7 @@ export interface User {
     | "RADAR_HTTP_PATTERN_DETECTION"
     | "RADAR_SIGNUP_ENFORCE"
     | "RAILQL_GET_LOGS_NUDGE"
+    | "RAILQL_HIDE_OLD_MCP_TOOLS"
     | "RAILQL_ROLLOUT"
     | "RBS_FREE_PLAN_DEFAULT"
     | "RBS_HOBBY_PLAN_DEFAULT"
@@ -6132,7 +6150,6 @@ export interface User {
     | "STRIPE_METERS_NEW_ACCOUNTS"
     | "STRIPE_METERS_SHADOW_ENABLED"
     | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
-    | "SUSPICIOUS_ACTIVITY_LOCK_ENFORCE"
     | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
     | "UPDATED_VM_QUERIES"
     | "USAGE_SETTLED_DAY_CACHE"
@@ -6455,7 +6472,6 @@ export interface WorkspaceMember {
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
-    | "SANDBOX_TOOLS"
     | "TRACING"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES"
@@ -10078,6 +10094,7 @@ const EnvironmentPatchFields: TypeMeta["fields"] = {
   lastAppliedError: scalarField("lastAppliedError"),
   message: scalarField("message"),
   patch: scalarField("patch", { argTypes: { decryptVariables: "Boolean" } }),
+  stagingLane: scalarField("stagingLane"),
   status: scalarField("status"),
   updatedAt: scalarField("updatedAt"),
   variablesRedacted: scalarField("variablesRedacted"),
@@ -11802,6 +11819,7 @@ const ServiceFields: TypeMeta["fields"] = {
   id: scalarField("id"),
   isRestricted: scalarField("isRestricted"),
   kind: scalarField("kind"),
+  livenessEnabled: scalarField("livenessEnabled"),
   name: scalarField("name"),
   pendingTakedownAcknowledgment: objectField(
     "pendingTakedownAcknowledgment",
