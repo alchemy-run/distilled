@@ -241,13 +241,12 @@ const variants: ReadonlyArray<{
     },
   },
   {
-    // Codec schemas, nullable traits, renamed members, a bare-payload
-    // response, and sensitive members that also decode as Redacted.
-    name: "codec",
+    // Nullable traits, renamed members, a bare-payload response, and
+    // sensitive members that also decode as Redacted.
+    name: "nullable-sensitive",
     structureUnion: true,
     spec: {
       unionStyle: "untagged",
-      schemaType: "Codec",
       nullableTrait: NULLABLE,
       memberName: camel,
       memberTraitPipes: { [SENSITIVE]: "P.SensitiveValue" },
@@ -307,7 +306,7 @@ export * from "@distilled.cloud/core/schema-lite-typed";
 export declare const Extend: <A extends Effect.Top, B extends Effect.Top>(
   a: A,
   b: B,
-) => Effect.Codec<A["Type"] & B["Type"]>;
+) => Effect.Schema<A["Type"] & B["Type"]>;
 
 export type Loose<T> =
   T extends Redacted.Redacted<infer A>
@@ -339,7 +338,7 @@ type Node = { readonly type: string; readonly start: number; readonly end: numbe
 /**
  * Rebuild each cast schema const as an uncast `X__schema` plus the cast `X`
  * the other schemas reference, then check `X__schema`'s type against `X`.
- * Annotated consts (`const X: S.Codec<X> = …`) are rebuilt the same way.
+ * Annotated consts (`const X: S.Schema<X> = …`) are rebuilt the same way.
  */
 const uncast = (code: string): { code: string; checked: string[] } => {
   const program = parseAst(code, { sourceType: "module", lang: "ts" }, "fixture.ts");
@@ -379,7 +378,7 @@ const uncast = (code: string): { code: string; checked: string[] } => {
       continue;
     }
     if (expr === undefined || target === undefined) continue;
-    if (target !== `S.Schema<${name}>` && target !== `S.Codec<${name}>`) {
+    if (target !== `S.Schema<${name}>`) {
       throw new Error(`${name} is cast to ${target}, not its own type`);
     }
     const schema = `${name}__schema`;
@@ -460,8 +459,8 @@ describe("emitted schemas match emitted types", () => {
       const code = generate(variant);
       const { code: uncastCode, checked } = uncast(code);
       // Every cast or annotated schema const in the module was rebuilt.
-      const casts = code.match(/ as any as S\.(?:Schema|Codec)</g)?.length ?? 0;
-      const annotated = code.match(/^export const \w+: S\.(?:Schema|Codec)</gm)?.length ?? 0;
+      const casts = code.match(/ as any as S\.Schema</g)?.length ?? 0;
+      const annotated = code.match(/^export const \w+: S\.Schema</gm)?.length ?? 0;
       expect(checked.length, variant.name).toBe(casts + annotated);
       expect(checked, variant.name).toContain("Thing");
       files[`${variant.name}.ts`] = uncastCode;

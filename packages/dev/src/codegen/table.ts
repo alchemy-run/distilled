@@ -84,7 +84,7 @@ export const tableSchemas = (
     }
     if (!entry) continue;
     // `as any as S.Schema<X>`: the type operation configs infer from.
-    const cast = /\bas (?:any as )?(S\.(?:Schema|Codec)<[\s\S]*>)\s*$/.exec(
+    const cast = /\bas (?:any as )?(S\.Schema<[\s\S]*>)\s*$/.exec(
       code.slice(init.end, (d.init as Node).end),
     )?.[1];
     if (cast) entry.cast = cast;

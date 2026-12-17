@@ -142,8 +142,8 @@ export type OperationMethod<I, O, E, R> = Effect.Effect<
  * themselves are module-private, so this is how to reach them as values.
  */
 export interface OperationSchemas<I, O> {
-  readonly input: S.Codec<I, any>;
-  readonly output: S.Codec<O, any>;
+  readonly input: S.Schema<I>;
+  readonly output: S.Schema<O>;
 }
 
 // NOTE: request/response ASTs are handed to the protocol RAW (Suspend nodes

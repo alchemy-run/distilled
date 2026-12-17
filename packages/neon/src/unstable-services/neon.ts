@@ -2021,8 +2021,8 @@ export const addBranchNeonAuthOauthProvider: API.OperationMethod<
   AddBranchNeonAuthOauthProviderError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Codec<AddBranchNeonAuthOauthProviderRequest>,
-  output: __S(720, __c45, 0) as any as S.Codec<NeonAuthOauthProvider>,
+  input: __S(704, __c44, 0) as any as S.Schema<AddBranchNeonAuthOauthProviderRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<NeonAuthOauthProvider>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2039,8 +2039,8 @@ export const addBranchNeonAuthTrustedDomain: API.OperationMethod<
   AddBranchNeonAuthTrustedDomainError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Codec<AddBranchNeonAuthTrustedDomainRequest>,
-  output: __S(944, __c59, 0) as any as S.Codec<AddBranchNeonAuthTrustedDomainResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<AddBranchNeonAuthTrustedDomainRequest>,
+  output: __S(944, __c59, 0) as any as S.Schema<AddBranchNeonAuthTrustedDomainResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2057,8 +2057,8 @@ export const countProjects: API.OperationMethod<
   CountProjectsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Codec<CountProjectsRequest>,
-  output: __S(1153, __c72, 1) as any as S.Codec<ProjectsCountResponse>,
+  input: __S(1152, __c72, 0) as any as S.Schema<CountProjectsRequest>,
+  output: __S(1153, __c72, 1) as any as S.Schema<ProjectsCountResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2075,8 +2075,8 @@ export const createBranchNeonAuthNewUser: API.OperationMethod<
   CreateBranchNeonAuthNewUserError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Codec<CreateBranchNeonAuthNewUserRequest>,
-  output: __S(1329, __c83, 1) as any as S.Codec<NeonAuthCreateNewUserResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<CreateBranchNeonAuthNewUserRequest>,
+  output: __S(1329, __c83, 1) as any as S.Schema<NeonAuthCreateNewUserResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2093,8 +2093,8 @@ export const createCredential: API.OperationMethod<
   CreateCredentialError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Codec<CreateCredentialRequest>,
-  output: __S(1377, __c86, 1) as any as S.Codec<CreateCredentialResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<CreateCredentialRequest>,
+  output: __S(1377, __c86, 1) as any as S.Schema<CreateCredentialResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2111,8 +2111,8 @@ export const createNeonAuth: API.OperationMethod<
   CreateNeonAuthError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Codec<CreateNeonAuthRequest>,
-  output: __S(1409, __c88, 1) as any as S.Codec<NeonAuthCreateIntegrationResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<CreateNeonAuthRequest>,
+  output: __S(1409, __c88, 1) as any as S.Schema<NeonAuthCreateIntegrationResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2129,8 +2129,8 @@ export const createNeonAuthOAuthClient: API.OperationMethod<
   CreateNeonAuthOAuthClientError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Codec<CreateNeonAuthOAuthClientRequest>,
-  output: __S(33, __c2, 1) as any as S.Codec<CreateNeonAuthOAuthClientResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<CreateNeonAuthOAuthClientRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<CreateNeonAuthOAuthClientResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2147,8 +2147,8 @@ export const createProjectBranchBucket: API.OperationMethod<
   CreateProjectBranchBucketError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Codec<CreateProjectBranchBucketRequest>,
-  output: __S(65, __c4, 1) as any as S.Codec<BucketResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<CreateProjectBranchBucketRequest>,
+  output: __S(65, __c4, 1) as any as S.Schema<BucketResponse>,
   errors: [Forbidden],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2165,8 +2165,8 @@ export const createProjectBranchFunctionDeployment: API.OperationMethod<
   CreateProjectBranchFunctionDeploymentError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Codec<CreateProjectBranchFunctionDeploymentRequest>,
-  output: __S(97, __c6, 1) as any as S.Codec<NeonFunctionDeploymentResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<CreateProjectBranchFunctionDeploymentRequest>,
+  output: __S(97, __c6, 1) as any as S.Schema<NeonFunctionDeploymentResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2183,8 +2183,8 @@ export const createProjectBranchTrigger: API.OperationMethod<
   CreateProjectBranchTriggerError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(147, __c9, 3) as any as S.Codec<CreateProjectBranchTriggerRequest>,
-  output: __S(176, __c11, 0) as any as S.Codec<TriggerResponse>,
+  input: __S(147, __c9, 3) as any as S.Schema<CreateProjectBranchTriggerRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<TriggerResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2201,7 +2201,7 @@ export const deleteBranchNeonAuthOauthProvider: API.OperationMethod<
   DeleteBranchNeonAuthOauthProviderError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Codec<DeleteBranchNeonAuthOauthProviderRequest>,
+  input: __S(192, __c12, 0) as any as S.Schema<DeleteBranchNeonAuthOauthProviderRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteBranchNeonAuthOauthProviderResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2219,7 +2219,7 @@ export const deleteBranchNeonAuthTrustedDomain: API.OperationMethod<
   DeleteBranchNeonAuthTrustedDomainError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(210, __c13, 2) as any as S.Codec<DeleteBranchNeonAuthTrustedDomainRequest>,
+  input: __S(210, __c13, 2) as any as S.Schema<DeleteBranchNeonAuthTrustedDomainRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteBranchNeonAuthTrustedDomainResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2237,7 +2237,7 @@ export const deleteBranchNeonAuthUser: API.OperationMethod<
   DeleteBranchNeonAuthUserError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Codec<DeleteBranchNeonAuthUserRequest>,
+  input: __S(224, __c14, 0) as any as S.Schema<DeleteBranchNeonAuthUserRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteBranchNeonAuthUserResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2255,7 +2255,7 @@ export const deleteNeonAuthOAuthClient: API.OperationMethod<
   DeleteNeonAuthOAuthClientError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Codec<DeleteNeonAuthOAuthClientRequest>,
+  input: __S(240, __c15, 0) as any as S.Schema<DeleteNeonAuthOAuthClientRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteNeonAuthOAuthClientResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2273,8 +2273,8 @@ export const deleteOrganizationSpendingLimit: API.OperationMethod<
   DeleteOrganizationSpendingLimitError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Codec<DeleteOrganizationSpendingLimitRequest>,
-  output: __S(257, __c16, 1) as any as S.Codec<DeleteOrganizationSpendingLimitResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<DeleteOrganizationSpendingLimitRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<DeleteOrganizationSpendingLimitResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2291,7 +2291,7 @@ export const deleteProjectBranchBucket: API.OperationMethod<
   DeleteProjectBranchBucketError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Codec<DeleteProjectBranchBucketRequest>,
+  input: __S(272, __c17, 0) as any as S.Schema<DeleteProjectBranchBucketRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteProjectBranchBucketResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
@@ -2309,7 +2309,7 @@ export const deleteProjectBranchBucketObject: API.OperationMethod<
   DeleteProjectBranchBucketObjectError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Codec<DeleteProjectBranchBucketObjectRequest>,
+  input: __S(288, __c18, 0) as any as S.Schema<DeleteProjectBranchBucketObjectRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteProjectBranchBucketObjectResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
@@ -2327,8 +2327,8 @@ export const deleteProjectBranchBucketObjectsByPrefix: API.OperationMethod<
   DeleteProjectBranchBucketObjectsByPrefixError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Codec<DeleteProjectBranchBucketObjectsByPrefixRequest>,
-  output: __S(305, __c19, 1) as any as S.Codec<BucketObjectsDeletePrefixResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<DeleteProjectBranchBucketObjectsByPrefixRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<BucketObjectsDeletePrefixResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2345,7 +2345,7 @@ export const deleteProjectBranchCustomDomain: API.OperationMethod<
   DeleteProjectBranchCustomDomainError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Codec<DeleteProjectBranchCustomDomainRequest>,
+  input: __S(320, __c20, 0) as any as S.Schema<DeleteProjectBranchCustomDomainRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteProjectBranchCustomDomainResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2363,7 +2363,7 @@ export const deleteProjectBranchFunction: API.OperationMethod<
   DeleteProjectBranchFunctionError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Codec<DeleteProjectBranchFunctionRequest>,
+  input: __S(336, __c21, 0) as any as S.Schema<DeleteProjectBranchFunctionRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteProjectBranchFunctionResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2381,7 +2381,7 @@ export const deleteProjectBranchTrigger: API.OperationMethod<
   DeleteProjectBranchTriggerError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Codec<DeleteProjectBranchTriggerRequest>,
+  input: __S(352, __c22, 0) as any as S.Schema<DeleteProjectBranchTriggerRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteProjectBranchTriggerResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2399,7 +2399,7 @@ export const disableNeonAuth: API.OperationMethod<
   DisableNeonAuthError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Codec<DisableNeonAuthRequest>,
+  input: __S(368, __c23, 0) as any as S.Schema<DisableNeonAuthRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DisableNeonAuthResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2417,8 +2417,8 @@ export const disableOrganizationSpendingLimit: API.OperationMethod<
   DisableOrganizationSpendingLimitError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Codec<DisableOrganizationSpendingLimitRequest>,
-  output: __S(400, __c25, 0) as any as S.Codec<SpendingLimitResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<DisableOrganizationSpendingLimitRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<SpendingLimitResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2435,7 +2435,7 @@ export const disableProjectBranchRealtime: API.OperationMethod<
   DisableProjectBranchRealtimeError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Codec<DisableProjectBranchRealtimeRequest>,
+  input: __S(416, __c26, 0) as any as S.Schema<DisableProjectBranchRealtimeRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DisableProjectBranchRealtimeResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2453,7 +2453,7 @@ export const enableProjectBranchRealtime: API.OperationMethod<
   EnableProjectBranchRealtimeError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Codec<EnableProjectBranchRealtimeRequest>,
+  input: __S(432, __c27, 0) as any as S.Schema<EnableProjectBranchRealtimeRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<EnableProjectBranchRealtimeResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2471,8 +2471,8 @@ export const getNeonAuth: API.OperationMethod<
   GetNeonAuthError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Codec<GetNeonAuthRequest>,
-  output: __S(449, __c28, 1) as any as S.Codec<NeonAuthIntegration>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetNeonAuthRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<NeonAuthIntegration>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2489,8 +2489,8 @@ export const getNeonAuthOAuthClient: API.OperationMethod<
   GetNeonAuthOAuthClientError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Codec<GetNeonAuthOAuthClientRequest>,
-  output: __S(480, __c30, 0) as any as S.Codec<NeonAuthOAuthClient>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetNeonAuthOAuthClientRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<NeonAuthOAuthClient>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2507,8 +2507,8 @@ export const getNeonAuthOAuthProviderPlugin: API.OperationMethod<
   GetNeonAuthOAuthProviderPluginError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Codec<GetNeonAuthOAuthProviderPluginRequest>,
-  output: __S(515, __c32, 3) as any as S.Codec<NeonAuthOAuthProviderConfig>,
+  input: __S(496, __c31, 0) as any as S.Schema<GetNeonAuthOAuthProviderPluginRequest>,
+  output: __S(515, __c32, 3) as any as S.Schema<NeonAuthOAuthProviderConfig>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2525,8 +2525,8 @@ export const getOrganizationSpendingLimit: API.OperationMethod<
   GetOrganizationSpendingLimitError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Codec<GetOrganizationSpendingLimitRequest>,
-  output: __S(400, __c25, 0) as any as S.Codec<SpendingLimitResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetOrganizationSpendingLimitRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<SpendingLimitResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2543,8 +2543,8 @@ export const getProjectAdvisorSecurityIssues: API.OperationMethod<
   GetProjectAdvisorSecurityIssuesError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Codec<GetProjectAdvisorSecurityIssuesRequest>,
-  output: __S(547, __c34, 3) as any as S.Codec<GetProjectAdvisorSecurityIssuesResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetProjectAdvisorSecurityIssuesRequest>,
+  output: __S(547, __c34, 3) as any as S.Schema<GetProjectAdvisorSecurityIssuesResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2561,8 +2561,8 @@ export const getProjectBranchAiGateway: API.OperationMethod<
   GetProjectBranchAiGatewayError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Codec<GetProjectBranchAiGatewayRequest>,
-  output: __S(577, __c36, 1) as any as S.Codec<BranchAiGateway>,
+  input: __S(576, __c36, 0) as any as S.Schema<GetProjectBranchAiGatewayRequest>,
+  output: __S(577, __c36, 1) as any as S.Schema<BranchAiGateway>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2579,8 +2579,8 @@ export const getProjectBranchBucketObject: API.OperationMethod<
   GetProjectBranchBucketObjectError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Codec<GetProjectBranchBucketObjectRequest>,
-  output: __S(593, __c37, 1) as any as S.Codec<GetProjectBranchBucketObjectResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<GetProjectBranchBucketObjectRequest>,
+  output: __S(593, __c37, 1) as any as S.Schema<GetProjectBranchBucketObjectResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2597,8 +2597,8 @@ export const getProjectBranchFunction: API.OperationMethod<
   GetProjectBranchFunctionError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Codec<GetProjectBranchFunctionRequest>,
-  output: __S(640, __c40, 0) as any as S.Codec<NeonFunctionResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<GetProjectBranchFunctionRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<NeonFunctionResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2615,8 +2615,8 @@ export const getProjectBranchRealtime: API.OperationMethod<
   GetProjectBranchRealtimeError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Codec<GetProjectBranchRealtimeRequest>,
-  output: __S(657, __c41, 1) as any as S.Codec<Realtime>,
+  input: __S(656, __c41, 0) as any as S.Schema<GetProjectBranchRealtimeRequest>,
+  output: __S(657, __c41, 1) as any as S.Schema<Realtime>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2633,8 +2633,8 @@ export const getProjectBranchRealtimeSecret: API.OperationMethod<
   GetProjectBranchRealtimeSecretError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Codec<GetProjectBranchRealtimeSecretRequest>,
-  output: __S(673, __c42, 1) as any as S.Codec<RealtimeSecret>,
+  input: __S(672, __c42, 0) as any as S.Schema<GetProjectBranchRealtimeSecretRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<RealtimeSecret>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2651,8 +2651,8 @@ export const getProjectBranchStorage: API.OperationMethod<
   GetProjectBranchStorageError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Codec<GetProjectBranchStorageRequest>,
-  output: __S(689, __c43, 1) as any as S.Codec<BranchStorage>,
+  input: __S(688, __c43, 0) as any as S.Schema<GetProjectBranchStorageRequest>,
+  output: __S(689, __c43, 1) as any as S.Schema<BranchStorage>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2669,8 +2669,8 @@ export const getProjectBranchTrigger: API.OperationMethod<
   GetProjectBranchTriggerError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Codec<GetProjectBranchTriggerRequest>,
-  output: __S(176, __c11, 0) as any as S.Codec<TriggerResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<GetProjectBranchTriggerRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<TriggerResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2687,8 +2687,8 @@ export const getRegionVPCEndpointServices: API.OperationMethod<
   GetRegionVPCEndpointServicesError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Codec<GetRegionVPCEndpointServicesRequest>,
-  output: __S(753, __c47, 1) as any as S.Codec<RegionVPCEndpointServicesResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<GetRegionVPCEndpointServicesRequest>,
+  output: __S(753, __c47, 1) as any as S.Schema<RegionVPCEndpointServicesResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2705,8 +2705,8 @@ export const listBranchNeonAuthOauthProviders: API.OperationMethod<
   ListBranchNeonAuthOauthProvidersError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Codec<ListBranchNeonAuthOauthProvidersRequest>,
-  output: __S(770, __c48, 2) as any as S.Codec<ListNeonAuthOauthProvidersResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<ListBranchNeonAuthOauthProvidersRequest>,
+  output: __S(770, __c48, 2) as any as S.Schema<ListNeonAuthOauthProvidersResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2723,8 +2723,8 @@ export const listBranchNeonAuthTrustedDomains: API.OperationMethod<
   ListBranchNeonAuthTrustedDomainsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Codec<ListBranchNeonAuthTrustedDomainsRequest>,
-  output: __S(787, __c49, 3) as any as S.Codec<NeonAuthRedirectURIWhitelistResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<ListBranchNeonAuthTrustedDomainsRequest>,
+  output: __S(787, __c49, 3) as any as S.Schema<NeonAuthRedirectURIWhitelistResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2741,8 +2741,8 @@ export const listCredentials: API.OperationMethod<
   ListCredentialsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Codec<ListCredentialsRequest>,
-  output: __S(803, __c50, 3) as any as S.Codec<ListCredentialsResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<ListCredentialsRequest>,
+  output: __S(803, __c50, 3) as any as S.Schema<ListCredentialsResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2759,8 +2759,8 @@ export const listNeonAuthOAuthClients: API.OperationMethod<
   ListNeonAuthOAuthClientsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Codec<ListNeonAuthOAuthClientsRequest>,
-  output: __S(818, __c51, 2) as any as S.Codec<ListNeonAuthOAuthClientsResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<ListNeonAuthOAuthClientsRequest>,
+  output: __S(818, __c51, 2) as any as S.Schema<ListNeonAuthOAuthClientsResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2777,8 +2777,8 @@ export const listProjectBranchBucketObjects: API.OperationMethod<
   ListProjectBranchBucketObjectsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Codec<ListProjectBranchBucketObjectsRequest>,
-  output: __S(835, __c52, 3) as any as S.Codec<BucketObjectsListResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<ListProjectBranchBucketObjectsRequest>,
+  output: __S(835, __c52, 3) as any as S.Schema<BucketObjectsListResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2795,8 +2795,8 @@ export const listProjectBranchBuckets: API.OperationMethod<
   ListProjectBranchBucketsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Codec<ListProjectBranchBucketsRequest>,
-  output: __S(850, __c53, 2) as any as S.Codec<BucketsListResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<ListProjectBranchBucketsRequest>,
+  output: __S(850, __c53, 2) as any as S.Schema<BucketsListResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2815,8 +2815,8 @@ export const listProjectBranchCustomDomains: API.PaginatedOperationMethod<
   CustomDomain
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(864, __c54, 0) as any as S.Codec<ListProjectBranchCustomDomainsRequest>,
-    output: __S(866, __c54, 2) as any as S.Codec<ListProjectBranchCustomDomainsResponse>,
+    input: __S(864, __c54, 0) as any as S.Schema<ListProjectBranchCustomDomainsRequest>,
+    output: __S(866, __c54, 2) as any as S.Schema<ListProjectBranchCustomDomainsResponse>,
     errors: [],
     serviceErrors: NeonServiceErrors,
     protocol: NeonProtocol,
@@ -2843,8 +2843,8 @@ export const listProjectBranchFunctions: API.PaginatedOperationMethod<
   NeonFunction
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(912, __c57, 0) as any as S.Codec<ListProjectBranchFunctionsRequest>,
-    output: __S(914, __c57, 2) as any as S.Codec<ListProjectBranchFunctionsResponse>,
+    input: __S(912, __c57, 0) as any as S.Schema<ListProjectBranchFunctionsRequest>,
+    output: __S(914, __c57, 2) as any as S.Schema<ListProjectBranchFunctionsResponse>,
     errors: [],
     serviceErrors: NeonServiceErrors,
     protocol: NeonProtocol,
@@ -2869,8 +2869,8 @@ export const listProjectBranchLogFields: API.OperationMethod<
   ListProjectBranchLogFieldsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Codec<ListProjectBranchLogFieldsRequest>,
-  output: __S(961, __c60, 1) as any as S.Codec<ProjectBranchLogFieldsResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<ListProjectBranchLogFieldsRequest>,
+  output: __S(961, __c60, 1) as any as S.Schema<ProjectBranchLogFieldsResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2887,8 +2887,8 @@ export const listProjectBranchLogFieldValues: API.OperationMethod<
   ListProjectBranchLogFieldValuesError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Codec<ListProjectBranchLogFieldValuesRequest>,
-  output: __S(977, __c61, 1) as any as S.Codec<ProjectBranchLogFieldValuesResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<ListProjectBranchLogFieldValuesRequest>,
+  output: __S(977, __c61, 1) as any as S.Schema<ProjectBranchLogFieldValuesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2905,8 +2905,8 @@ export const listProjectBranchTriggers: API.OperationMethod<
   ListProjectBranchTriggersError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Codec<ListProjectBranchTriggersRequest>,
-  output: __S(994, __c62, 2) as any as S.Codec<TriggersListResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<ListProjectBranchTriggersRequest>,
+  output: __S(994, __c62, 2) as any as S.Schema<TriggersListResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2923,8 +2923,8 @@ export const presignProjectBranchBucketObject: API.OperationMethod<
   PresignProjectBranchBucketObjectError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Codec<PresignProjectBranchBucketObjectRequest>,
-  output: __S(1009, __c63, 1) as any as S.Codec<PresignResponse>,
+  input: __S(1008, __c63, 0) as any as S.Schema<PresignProjectBranchBucketObjectRequest>,
+  output: __S(1009, __c63, 1) as any as S.Schema<PresignResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2941,8 +2941,8 @@ export const queryProjectBranchLogs: API.OperationMethod<
   QueryProjectBranchLogsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Codec<QueryProjectBranchLogsRequest>,
-  output: __S(1027, __c64, 3) as any as S.Codec<ProjectBranchLogsQueryResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<QueryProjectBranchLogsRequest>,
+  output: __S(1027, __c64, 3) as any as S.Schema<ProjectBranchLogsQueryResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2959,8 +2959,8 @@ export const recoverProject: API.OperationMethod<
   RecoverProjectError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Codec<RecoverProjectRequest>,
-  output: __S(1050, __c65, 10) as any as S.Codec<RecoverProjectResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<RecoverProjectRequest>,
+  output: __S(1050, __c65, 10) as any as S.Schema<RecoverProjectResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2977,8 +2977,8 @@ export const registerProjectBranchCustomDomain: API.OperationMethod<
   RegisterProjectBranchCustomDomainError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Codec<RegisterProjectBranchCustomDomainRequest>,
-  output: __S(896, __c56, 0) as any as S.Codec<CustomDomain>,
+  input: __S(1072, __c67, 0) as any as S.Schema<RegisterProjectBranchCustomDomainRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<CustomDomain>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2995,8 +2995,8 @@ export const restoreSnapshot: API.OperationMethod<
   RestoreSnapshotError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Codec<RestoreSnapshotRequest>,
-  output: __S(1092, __c68, 4) as any as S.Codec<RestoreSnapshotResponse>,
+  input: __S(1088, __c68, 0) as any as S.Schema<RestoreSnapshotRequest>,
+  output: __S(1092, __c68, 4) as any as S.Schema<RestoreSnapshotResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3013,8 +3013,8 @@ export const revealCredential: API.OperationMethod<
   RevealCredentialError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Codec<RevealCredentialRequest>,
-  output: __S(1121, __c70, 1) as any as S.Codec<CredentialSecret>,
+  input: __S(1120, __c70, 0) as any as S.Schema<RevealCredentialRequest>,
+  output: __S(1121, __c70, 1) as any as S.Schema<CredentialSecret>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3031,7 +3031,7 @@ export const revokeCredential: API.OperationMethod<
   RevokeCredentialError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Codec<RevokeCredentialRequest>,
+  input: __S(1136, __c71, 0) as any as S.Schema<RevokeCredentialRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<RevokeCredentialResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
@@ -3049,8 +3049,8 @@ export const rotateCredential: API.OperationMethod<
   RotateCredentialError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Codec<RotateCredentialRequest>,
-  output: __S(1169, __c73, 1) as any as S.Codec<RotateCredentialResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<RotateCredentialRequest>,
+  output: __S(1169, __c73, 1) as any as S.Schema<RotateCredentialResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3067,8 +3067,8 @@ export const rotateNeonAuthOAuthClientSecret: API.OperationMethod<
   RotateNeonAuthOAuthClientSecretError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Codec<RotateNeonAuthOAuthClientSecretRequest>,
-  output: __S(1185, __c74, 1) as any as S.Codec<NeonAuthOAuthClientSecret>,
+  input: __S(1184, __c74, 0) as any as S.Schema<RotateNeonAuthOAuthClientSecretRequest>,
+  output: __S(1185, __c74, 1) as any as S.Schema<NeonAuthOAuthClientSecret>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3085,7 +3085,7 @@ export const rotateProjectBranchRealtimeSecret: API.OperationMethod<
   RotateProjectBranchRealtimeSecretError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Codec<RotateProjectBranchRealtimeSecretRequest>,
+  input: __S(1200, __c75, 0) as any as S.Schema<RotateProjectBranchRealtimeSecretRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<RotateProjectBranchRealtimeSecretResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -3103,8 +3103,8 @@ export const sendNeonAuthEmailProviderTest: API.OperationMethod<
   SendNeonAuthEmailProviderTestError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Codec<SendNeonAuthEmailProviderTestRequest>,
-  output: __S(1217, __c76, 1) as any as S.Codec<SendNeonAuthTestEmailResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<SendNeonAuthEmailProviderTestRequest>,
+  output: __S(1217, __c76, 1) as any as S.Schema<SendNeonAuthTestEmailResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3121,8 +3121,8 @@ export const setOrganizationSpendingLimit: API.OperationMethod<
   SetOrganizationSpendingLimitError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Codec<SetOrganizationSpendingLimitRequest>,
-  output: __S(400, __c25, 0) as any as S.Codec<SpendingLimitResponse>,
+  input: __S(1232, __c77, 0) as any as S.Schema<SetOrganizationSpendingLimitRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<SpendingLimitResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3139,8 +3139,8 @@ export const updateBranchNeonAuthOauthProvider: API.OperationMethod<
   UpdateBranchNeonAuthOauthProviderError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Codec<UpdateBranchNeonAuthOauthProviderRequest>,
-  output: __S(720, __c45, 0) as any as S.Codec<NeonAuthOauthProvider>,
+  input: __S(1248, __c78, 0) as any as S.Schema<UpdateBranchNeonAuthOauthProviderRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<NeonAuthOauthProvider>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3157,8 +3157,8 @@ export const updateNeonAuthLogsExport: API.OperationMethod<
   UpdateNeonAuthLogsExportError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Codec<UpdateNeonAuthLogsExportRequest>,
-  output: __S(1265, __c79, 1) as any as S.Codec<NeonAuthLogsExportConfig>,
+  input: __S(1264, __c79, 0) as any as S.Schema<UpdateNeonAuthLogsExportRequest>,
+  output: __S(1265, __c79, 1) as any as S.Schema<NeonAuthLogsExportConfig>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3175,8 +3175,8 @@ export const updateNeonAuthOAuthClient: API.OperationMethod<
   UpdateNeonAuthOAuthClientError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Codec<UpdateNeonAuthOAuthClientRequest>,
-  output: __S(480, __c30, 0) as any as S.Codec<NeonAuthOAuthClient>,
+  input: __S(1280, __c80, 0) as any as S.Schema<UpdateNeonAuthOAuthClientRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<NeonAuthOAuthClient>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3193,8 +3193,8 @@ export const updateNeonAuthOAuthProviderPlugin: API.OperationMethod<
   UpdateNeonAuthOAuthProviderPluginError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1297, __c81, 1) as any as S.Codec<UpdateNeonAuthOAuthProviderPluginRequest>,
-  output: __S(515, __c32, 3) as any as S.Codec<NeonAuthOAuthProviderConfig>,
+  input: __S(1297, __c81, 1) as any as S.Schema<UpdateNeonAuthOAuthProviderPluginRequest>,
+  output: __S(515, __c32, 3) as any as S.Schema<NeonAuthOAuthProviderConfig>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3211,8 +3211,8 @@ export const updateProjectBranchFunction: API.OperationMethod<
   UpdateProjectBranchFunctionError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Codec<UpdateProjectBranchFunctionRequest>,
-  output: __S(640, __c40, 0) as any as S.Codec<NeonFunctionResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<UpdateProjectBranchFunctionRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<NeonFunctionResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3229,8 +3229,8 @@ export const updateProjectBranchRole: API.OperationMethod<
   UpdateProjectBranchRoleError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1345, __c84, 1) as any as S.Codec<UpdateProjectBranchRoleRequest>,
-  output: __S(1347, __c84, 3) as any as S.Codec<UpdateProjectBranchRoleResponse>,
+  input: __S(1345, __c84, 1) as any as S.Schema<UpdateProjectBranchRoleRequest>,
+  output: __S(1347, __c84, 3) as any as S.Schema<UpdateProjectBranchRoleResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3247,8 +3247,8 @@ export const updateProjectBranchTrigger: API.OperationMethod<
   UpdateProjectBranchTriggerError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1363, __c85, 3) as any as S.Codec<UpdateProjectBranchTriggerRequest>,
-  output: __S(176, __c11, 0) as any as S.Codec<TriggerResponse>,
+  input: __S(1363, __c85, 3) as any as S.Schema<UpdateProjectBranchTriggerRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<TriggerResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
