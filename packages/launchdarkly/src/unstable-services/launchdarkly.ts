@@ -6151,7 +6151,7 @@ export const getSdkVersionsDetails: API.OperationMethod<
 }));
 
 export type GetServiceConnectionsUsageError = BadRequest | Forbidden | LaunchDarklyOpError;
-/** Get service connections usage Get a time series array showing the number of service connection minutes from your account. The supported granularity varies by aggregation type. The maximum time range is 365 days. */
+/** Get service connections usage Get a time series of your account's usage in service connections (SCs). The API divides connection minutes by 43,800 to calculate SCs. For example, one connection open for an hour contributes approximately 0.00137 SCs (60 / 43,800). The maximum time range is 7 days for hourly data, 62 days for daily data, and 365 days for monthly data. */
 export const getServiceConnectionsUsage: API.OperationMethod<
   GetServiceConnectionsUsageRequest,
   SeriesListRepFloat,
