@@ -6,7 +6,8 @@
  * `{ object: string; url: string }`-style structs, AWS has dozens of empty
  * `*Response` shapes and identical lists. Each copy is its own schema at
  * runtime. This pass keeps the first schema of every structural class and
- * turns the others into aliases (`export const B = A as any as S.Schema<B>;`),
+ * turns the others into aliases (`export const B = A as any as S.Schema<B>;`, or
+ * `S.Codec<B>` when the original was cast to a codec),
  * so the exports and types are unchanged and only one schema is built.
  *
  * Two consts are equal when their initializers are the same text after
@@ -160,15 +161,16 @@ export const dedupeSchemas = (
       // Follow the class to a const that is still a real schema.
       let target = cls.get(c.name)!;
       while (cls.get(target) !== target) target = cls.get(target)!;
-      return [c.start, c.end, `${target} as any as S.Schema<${c.name}>`];
+      const kind = /as any as S\.(Schema|Codec)<\w+>$/.exec(code.slice(c.start, c.end))?.[1];
+      return [c.start, c.end, `${target} as any as S.${kind ?? "Schema"}<${c.name}>`];
     }),
   );
   // `X as any as S.Schema<X>` with a leftover trailing cast: `A as any as S.Schema<B> as any as S.Schema<B>`.
   out = out.replace(
-    / as any as S\.Schema<(\w+)> as any as S\.Schema<\1>/g,
-    " as any as S.Schema<$1>",
+    / as any as S\.(Schema|Codec)<(\w+)> as any as S\.\1<\2>/g,
+    " as any as S.$1<$2>",
   );
   // An alias is not a call; a PURE marker before it would only draw bundler warnings.
-  out = out.replace(/\/\*[@#]__PURE__\*\/\s*(\w+ as any as S\.Schema<)/g, "$1");
+  out = out.replace(/\/\*[@#]__PURE__\*\/\s*(\w+ as any as S\.(?:Schema|Codec)<)/g, "$1");
   return { code: out, merged: aliases.length };
 };
