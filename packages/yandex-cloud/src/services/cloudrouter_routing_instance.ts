@@ -6,6 +6,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -288,6 +289,40 @@ export interface ListRoutingInstancesResponse {
   /** This token allows you to get the next page of results for list requests. If the number of results is larger than [ListRoutingInstancesResponse.page_size], use the [next_page_token] as the value for the [ListRoutingInstanceResponses.page_token] query parameter in the next list request. Subsequent list requests will have their own [next_page_token] to continue paging through the results. */
   nextPageToken: string;
 }
+export interface MovePrefixRequest {
+  /** ID of the RoutingInstance resource. */
+  routingInstanceId?: string | undefined;
+  /** ID of the source VpcNetwork. */
+  srcVpcNetworkId?: string | undefined;
+  /** ID of the AZ in the source VpcNetwork. */
+  srcAzId?: string | undefined;
+  /** ID of the destination VpcNetwork. */
+  dstVpcNetworkId?: string | undefined;
+  /** ID of the AZ in the destination VpcNetwork. */
+  dstAzId?: string | undefined;
+  /** Prefix to move. */
+  prefix?: string | undefined;
+}
+export interface MovePrefixResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
 export interface MoveRoutingInstanceRequest {
   /** ID of the RoutingInstance resource to move. To get the routingInstance ID use a [RoutingInstanceService.List] request. */
   routingInstanceId: string;
@@ -369,6 +404,40 @@ export interface UpdateNetworksRequest {
   strictRemove?: boolean | undefined;
 }
 export interface UpdateNetworksResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export interface UpdatePrefixMaskRequest {
+  /** ID of the RoutingInstance resource. */
+  routingInstanceId?: string | undefined;
+  /** ID of the VpcNetwork. */
+  vpcNetworkId?: string | undefined;
+  /** ID of the AZ */
+  azId?: string | undefined;
+  /** Prefix to update mask */
+  prefix?: string | undefined;
+  /** The new mask */
+  newMask?: string | undefined;
+  /** Specifies whether existing sub-prefixes covered by the mask should be removed. */
+  removeSubPrefixes?: boolean | undefined;
+}
+export interface UpdatePrefixMaskResponse {
   /** ID of the operation. */
   id: string;
   /** Description of the operation. 0-256 characters long. */
@@ -497,8 +566,8 @@ export const getByCicPrivateConnectionId: API.OperationMethod<
   GetByCicPrivateConnectionIdError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetByCicPrivateConnectionIdRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<GetByCicPrivateConnectionIdResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetByCicPrivateConnectionIdRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<GetByCicPrivateConnectionIdResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -515,8 +584,8 @@ export const getByVpcNetworkId: API.OperationMethod<
   GetByVpcNetworkIdError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetByVpcNetworkIdRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<GetByVpcNetworkIdResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetByVpcNetworkIdRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<GetByVpcNetworkIdResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -533,8 +602,8 @@ export const getRoutingInstance: API.OperationMethod<
   GetRoutingInstanceError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetRoutingInstanceRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<GetRoutingInstanceResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetRoutingInstanceRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<GetRoutingInstanceResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -553,8 +622,8 @@ export const listOperations: API.PaginatedOperationMethod<
   Operation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(88, __c11, 0) as any as S.Schema<ListOperationsRequest>,
-    output: __S(90, __c11, 2) as any as S.Schema<ListOperationsResponse>,
+    input: __S(104, __c13, 0) as any as S.Schema<ListOperationsRequest>,
+    output: __S(106, __c13, 2) as any as S.Schema<ListOperationsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -581,8 +650,8 @@ export const listRoutingInstances: API.PaginatedOperationMethod<
   RoutingInstance
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c12, 0) as any as S.Schema<ListRoutingInstancesRequest>,
-    output: __S(98, __c12, 2) as any as S.Schema<ListRoutingInstancesResponse>,
+    input: __S(112, __c14, 0) as any as S.Schema<ListRoutingInstancesRequest>,
+    output: __S(114, __c14, 2) as any as S.Schema<ListRoutingInstancesResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -599,6 +668,24 @@ export const listRoutingInstances: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type MovePrefixError = YandexCloudOpError;
+/** Moves the specified prefix between availability zones of the RoutingInstance. Method starts an asynchronous operation that can be cancelled while it is in progress. */
+export const movePrefix: API.OperationMethod<
+  MovePrefixRequest,
+  MovePrefixResponse,
+  MovePrefixError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(120, __c15, 0) as any as S.Schema<MovePrefixRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<MovePrefixResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "MovePrefix",
+}));
+
 export type MoveRoutingInstanceError = YandexCloudOpError;
 /** Moves the specified RoutingInstance to another folder. */
 export const moveRoutingInstance: API.OperationMethod<
@@ -607,7 +694,7 @@ export const moveRoutingInstance: API.OperationMethod<
   MoveRoutingInstanceError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<MoveRoutingInstanceRequest>,
+  input: __S(128, __c16, 0) as any as S.Schema<MoveRoutingInstanceRequest>,
   output: __S(10, __c1, 2) as any as S.Schema<MoveRoutingInstanceResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -625,7 +712,7 @@ export const removePrefixes: API.OperationMethod<
   RemovePrefixesError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<RemovePrefixesRequest>,
+  input: __S(136, __c17, 0) as any as S.Schema<RemovePrefixesRequest>,
   output: __S(10, __c1, 2) as any as S.Schema<RemovePrefixesResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -643,7 +730,7 @@ export const updateNetworks: API.OperationMethod<
   UpdateNetworksError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(130, __c16, 2) as any as S.Schema<UpdateNetworksRequest>,
+  input: __S(42, __c5, 2) as any as S.Schema<UpdateNetworksRequest>,
   output: __S(10, __c1, 2) as any as S.Schema<UpdateNetworksResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -651,6 +738,24 @@ export const updateNetworks: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateNetworks",
+}));
+
+export type UpdatePrefixMaskError = YandexCloudOpError;
+/** Removes specified PrivateConnection from a RoutingInstance resource. Method starts an asynchronous operation that can be cancelled while it is in progress. */
+export const updatePrefixMask: API.OperationMethod<
+  UpdatePrefixMaskRequest,
+  UpdatePrefixMaskResponse,
+  UpdatePrefixMaskError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c6, 0) as any as S.Schema<UpdatePrefixMaskRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<UpdatePrefixMaskResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdatePrefixMask",
 }));
 
 export type UpdateRoutingInstanceError = YandexCloudOpError;
@@ -661,7 +766,7 @@ export const updateRoutingInstance: API.OperationMethod<
   UpdateRoutingInstanceError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<UpdateRoutingInstanceRequest>,
+  input: __S(56, __c7, 0) as any as S.Schema<UpdateRoutingInstanceRequest>,
   output: __S(10, __c1, 2) as any as S.Schema<UpdateRoutingInstanceResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -679,7 +784,7 @@ export const upsertPrefixes: API.OperationMethod<
   UpsertPrefixesError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<UpsertPrefixesRequest>,
+  input: __S(64, __c8, 0) as any as S.Schema<UpsertPrefixesRequest>,
   output: __S(10, __c1, 2) as any as S.Schema<UpsertPrefixesResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -807,6 +912,58 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          vpcNetworkId: S.optional(S.String),
+          vpcAzInfoPrefixes: S.optional(__S(144, __c18, 0)),
+        }),
+      ).annotate({ identifier: "VpcInfo" });
+    case 1:
+      return S.Array(__S(40, __c5, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          routingInstanceId: S.String.pipe(T.Label()),
+          addedVpcNetworks: S.optional(__S(41, __c5, 1)),
+          updatedVpcNetworks: S.optional(__S(41, __c5, 1)),
+          deletedVpcNetworkIds: S.optional(__S(24, __c3, 0)),
+          strictRemove: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/cloudrouter/v1/routingInstances/{routingInstanceId}:updateNetworks",
+            code: 200,
+            server: "cloudrouter.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateNetworksRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          routingInstanceId: S.optional(S.String),
+          vpcNetworkId: S.optional(S.String),
+          azId: S.optional(S.String),
+          prefix: S.optional(S.String),
+          newMask: S.optional(S.String),
+          removeSubPrefixes: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.cloudrouter.v1.RoutingInstanceService/UpdatePrefixMask",
+            code: 200,
+            server: "cloudrouter.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UpdatePrefixMaskRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           routingInstanceId: S.optional(S.String),
           updateMask: S.optional(S.String),
           name: S.optional(S.String),
@@ -826,14 +983,14 @@ function __c5(j: number): any {
       ).annotate({ identifier: "UpdateRoutingInstanceRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           routingInstanceId: S.String.pipe(T.Label()),
           vpcNetworkId: S.optional(S.String),
-          vpcAzInfoPrefixes: S.optional(__S(120, __c15, 0)),
+          vpcAzInfoPrefixes: S.optional(__S(144, __c18, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -845,7 +1002,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "UpsertPrefixesRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -862,7 +1019,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetByCicPrivateConnectionIdRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -882,7 +1039,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetByCicPrivateConnectionIdResponse" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -899,7 +1056,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetByVpcNetworkIdRequest" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -916,7 +1073,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetRoutingInstanceRequest" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -938,13 +1095,13 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(89, __c11, 1),
+          operations: __S(105, __c13, 1),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -963,17 +1120,39 @@ function __c12(j: number): any {
         ),
       ).annotate({ identifier: "ListRoutingInstancesRequest" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(80, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          routingInstances: __S(97, __c12, 1),
+          routingInstances: __S(113, __c14, 1),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListRoutingInstancesResponse" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          routingInstanceId: S.optional(S.String),
+          srcVpcNetworkId: S.optional(S.String),
+          srcAzId: S.optional(S.String),
+          dstVpcNetworkId: S.optional(S.String),
+          dstAzId: S.optional(S.String),
+          prefix: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.cloudrouter.v1.RoutingInstanceService/MovePrefix",
+            code: 200,
+            server: "cloudrouter.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "MovePrefixRequest" });
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -991,14 +1170,14 @@ function __c13(j: number): any {
       ).annotate({ identifier: "MoveRoutingInstanceRequest" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           routingInstanceId: S.String.pipe(T.Label()),
           vpcNetworkId: S.optional(S.String),
-          vpcAzInfoPrefixes: S.optional(__S(120, __c15, 0)),
+          vpcAzInfoPrefixes: S.optional(__S(144, __c18, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1010,40 +1189,10 @@ function __c14(j: number): any {
       ).annotate({ identifier: "RemovePrefixesRequest" });
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(25, __c3, 1));
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          vpcNetworkId: S.optional(S.String),
-          vpcAzInfoPrefixes: S.optional(__S(120, __c15, 0)),
-        }),
-      ).annotate({ identifier: "VpcInfo" });
-    case 1:
-      return S.Array(__S(128, __c16, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          routingInstanceId: S.String.pipe(T.Label()),
-          addedVpcNetworks: S.optional(__S(129, __c16, 1)),
-          updatedVpcNetworks: S.optional(__S(129, __c16, 1)),
-          deletedVpcNetworkIds: S.optional(__S(24, __c3, 0)),
-          strictRemove: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/cloudrouter/v1/routingInstances/{routingInstanceId}:updateNetworks",
-            code: 200,
-            server: "cloudrouter.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "UpdateNetworksRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

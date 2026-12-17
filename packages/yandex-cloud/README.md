@@ -55,8 +55,22 @@ The explicit layers are `fromIamToken({ iamToken })`, `fromOAuthToken({ oauthTok
 
 Each Yandex Cloud service has its own host, such as `compute.api.cloud.yandex.net` or `mdb.api.cloud.yandex.net`. The generator takes it from the official endpoint list (`GET https://api.cloud.yandex.net/endpoints`) and the official Go SDK's service-to-endpoint table, and every operation carries it.
 
+## gRPC-only operations
+
+An RPC without a REST route (YDB's `listAccessBindings`, `setAccessBindings` and `updateAccessBindings`, log ingestion), or whose route binds a nested field (`{cluster.folder_id}`, mostly in BareMetal v2), is sent as binary gRPC to the same host, at its method path (`/yandex.cloud.ydb.v1.DatabaseService/UpdateAccessBindings`). gRPC needs HTTP/2, which `fetch` does not speak, so provide a gRPC transport for those calls:
+
+```ts
+import * as GrpcHttp2 from "@distilled.cloud/core/grpc-transport-node-http2";
+import * as Database from "@distilled.cloud/yandex-cloud/ydb_database";
+
+const bindings = Database.listAccessBindings({ resourceId: "etn00000000000000000" }).pipe(
+  Effect.provide(GrpcHttp2.layer),
+);
+```
+
+In a Cloudflare Worker, use `@distilled.cloud/core/grpc-transport-cloudflare-http2` instead.
+
 ## What is not covered
 
-- RPCs without a REST route (gRPC only, such as log ingestion and streaming speech recognition) and streaming RPCs.
-- RPCs whose REST route binds a nested field (`{cluster.folder_id}`), mostly in BareMetal v2.
+- Streaming RPCs, such as streaming speech recognition.
 - Services the endpoint list has no host for: Managed Elasticsearch and SQL Server (discontinued), Load Testing, SpeechSense, Cloud Desktop, MCP Gateway, Foundation Models, OCR, TTS v3, datasets, tuning, batch inference, and the endpoint list service itself.
