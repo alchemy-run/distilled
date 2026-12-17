@@ -4353,7 +4353,9 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           collectionName: S.String.pipe(T.Label()),
-          deleteDocumentsParameters: S.optional(__S(512, __c16, 0).pipe(T.Query())),
+          deleteDocumentsParameters: S.optional(
+            __S(512, __c16, 0).pipe(T.Query(), T.QueryParams()),
+          ),
         }).pipe(
           T.Http({ method: "DELETE", uri: "/collections/{collectionName}/documents", code: 200 }),
         ),
@@ -4453,7 +4455,9 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           collectionName: S.String.pipe(T.Label()),
-          exportDocumentsParameters: S.optional(__S(736, __c23, 0).pipe(T.Query())),
+          exportDocumentsParameters: S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.QueryParams()),
+          ),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4793,7 +4797,9 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          getCollectionsParameters: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
+          getCollectionsParameters: S.optional(
+            __S(1248, __c39, 0).pipe(T.Query(), T.QueryParams()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/collections", code: 200 })),
       ).annotate({ identifier: "GetCollectionsRequest" });
     case 2:
@@ -5436,7 +5442,9 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           collectionName: S.String.pipe(T.Label()),
-          importDocumentsParameters: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
+          importDocumentsParameters: S.optional(
+            __S(2304, __c72, 0).pipe(T.Query(), T.QueryParams()),
+          ),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5583,7 +5591,7 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           collectionName: S.String.pipe(T.Label()),
-          searchParameters: __S(2432, __c76, 0).pipe(T.Query()),
+          searchParameters: __S(2432, __c76, 0).pipe(T.Query(), T.QueryParams()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5935,7 +5943,7 @@ function __c78(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          multiSearchParameters: __S(2498, __c78, 2).pipe(T.Query()),
+          multiSearchParameters: __S(2498, __c78, 2).pipe(T.Query(), T.QueryParams()),
           union: S.optional(S.Boolean),
           remove_duplicates: S.optional(S.Boolean),
           searches: __S(2497, __c78, 1),
@@ -6194,7 +6202,9 @@ function __c88(j: number): any {
       return S.suspend(() =>
         S.Struct({
           collectionName: S.String.pipe(T.Label()),
-          updateDocumentsParameters: S.optional(__S(2816, __c88, 0).pipe(T.Query())),
+          updateDocumentsParameters: S.optional(
+            __S(2816, __c88, 0).pipe(T.Query(), T.QueryParams()),
+          ),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/collections/{collectionName}/documents", code: 200 }),
         ),

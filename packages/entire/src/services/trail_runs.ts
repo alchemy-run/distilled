@@ -252,7 +252,7 @@ export interface RunListItemJSON {
   billingSubject: RunListItemJSONBillingSubject;
   createdAt: string;
   credentialSource?: string | undefined;
-  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance) or failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected). */
+  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance), failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected), hit the free plan's per-run cost cap (free_run_cap), or never started because Core's runner admission stayed unavailable (admission_unavailable). */
   errorCode: string | null;
   errorMessage: string | null;
   headSha: string | null;

@@ -305,32 +305,36 @@ const bearerPrefixAuthorization = (name: string, value: string): string =>
  * leaks into the body.
  */
 const hostTemplates = /*@__PURE__*/ new WeakMap<AST.AST, string | null>();
-const hostFor = (input: unknown, inputAst: AST.AST): string | undefined | InvalidInput => {
+const hostFor = (
+  input: unknown,
+  inputAst: AST.AST,
+): Effect.Effect<string | undefined, InvalidInput> => {
   let template = hostTemplates.get(inputAst);
   if (template === undefined) {
     template = (getAnn(inputAst, hostSymbol) as string | undefined) ?? null;
     hostTemplates.set(inputAst, template);
   }
-  if (template === null) return undefined;
+  if (template === null) return Effect.undefined;
   const values = (input ?? {}) as Record<string, unknown>;
-  let host = template;
-  for (const prop of getProps(inputAst)) {
-    if (!hasPropAnn(prop, labelSymbol)) continue;
-    const value = values[String(prop.name)];
-    if (value === undefined) continue;
-    const label = encodeLabel(String(prop.name), value);
-    if (label instanceof InvalidInput) return label;
-    host = host.replace(`{${nameOf(prop, labelSymbol)}}`, () => label);
-  }
-  const unset = /\{([^}]+)\}/.exec(host);
-  if (unset) {
-    // A required label left unset: nothing to address the host with.
-    return new InvalidInput({
-      member: unset[1]!,
-      message: `the host label ${unset[1]} is required (host ${template})`,
-    });
-  }
-  return host;
+  return Effect.gen(function* () {
+    let host = template;
+    for (const prop of getProps(inputAst)) {
+      if (!hasPropAnn(prop, labelSymbol)) continue;
+      const value = values[String(prop.name)];
+      if (value === undefined) continue;
+      const label = yield* encodeLabel(String(prop.name), value);
+      host = host.replace(`{${nameOf(prop, labelSymbol)}}`, () => label);
+    }
+    const unset = /\{([^}]+)\}/.exec(host);
+    if (unset) {
+      // A required label left unset: nothing to address the host with.
+      return yield* new InvalidInput({
+        member: unset[1]!,
+        message: `the host label ${unset[1]} is required (host ${template})`,
+      });
+    }
+    return host;
+  });
 };
 
 // The protocol is one module-level value shared by every operation, so it
@@ -350,16 +354,16 @@ const requestFor = (
     headers[JURISDICTION_HEADER] = jurisdiction;
   // Sensitive members are `Redacted<string>`; the wire wants the string.
   const plain = unwrapRedactedDeep(input);
-  const host = hostFor(plain, inputAst);
-  if (host instanceof InvalidInput) return Effect.fail(host);
-  return buildRequest({
-    input: plain,
-    inputAst,
-    baseUrl: host ?? creds.apiBaseUrl,
-    headers,
-    mapMemberHeader: bearerPrefixAuthorization,
-    unknownKeyToWire: camelToSnake,
-  });
+  return Effect.flatMap(hostFor(plain, inputAst), (host) =>
+    buildRequest({
+      input: plain,
+      inputAst,
+      baseUrl: host ?? creds.apiBaseUrl,
+      headers,
+      mapMemberHeader: bearerPrefixAuthorization,
+      unknownKeyToWire: camelToSnake,
+    }),
+  );
 };
 
 const JURISDICTION_HEADER = "cf-r2-jurisdiction";

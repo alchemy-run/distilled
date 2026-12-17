@@ -1415,9 +1415,28 @@ export interface AIRecommendationOutputConfig {
   ModelPackageGroupIdentifier?: string | undefined;
   MlflowConfig?: AIMlflowConfig | undefined;
 }
-export type AIRecommendationMetric = "ttft-ms" | "throughput" | "cost" | (string & {});
+export type AIRecommendationMetric =
+  | "ttft-ms"
+  | "throughput"
+  | "cost"
+  | "request-latency-ms"
+  | "requests-per-second"
+  | "cost-per-million-tokens"
+  | (string & {});
+export type AIRecommendationStat =
+  | "average"
+  | "p50"
+  | "p90"
+  | "p95"
+  | "p99"
+  | "max"
+  | "min"
+  | (string & {});
+export type AIRecommendationTargetValue = number;
 export interface AIRecommendationConstraint {
   Metric?: AIRecommendationMetric | undefined;
+  Stat?: AIRecommendationStat | undefined;
+  Target?: number | undefined;
 }
 export type AIRecommendationConstraintList = AIRecommendationConstraint[];
 export interface AIRecommendationPerformanceTarget {
@@ -1484,9 +1503,22 @@ export interface AICapacityReservationConfig {
   CapacityReservationPreference?: AICapacityReservationPreference | undefined;
   MlReservationArns?: string[] | undefined;
 }
+export interface AIRecommendationNodeSelector {
+  InstanceType?: AIRecommendationInstanceType | undefined;
+}
+export type AIRecommendationGpuCount = number;
+export interface AIRecommendationAcceleratorLimit {
+  Selector?: AIRecommendationNodeSelector | undefined;
+  MaxAcceleratorDevices?: number | undefined;
+}
+export type AIRecommendationAcceleratorLimitList = AIRecommendationAcceleratorLimit[];
+export interface AIRecommendationResourceLimits {
+  AcceleratorLimits?: AIRecommendationAcceleratorLimit[] | undefined;
+}
 export interface AIRecommendationComputeSpec {
   InstanceTypes?: AIRecommendationInstanceType[] | undefined;
   CapacityReservationConfig?: AICapacityReservationConfig | undefined;
+  ResourceLimits?: AIRecommendationResourceLimits | undefined;
 }
 export type AIAdapterId = string;
 export interface AIAdapterModelPackageEntry {
@@ -6027,11 +6059,16 @@ export interface RoleGroupAssignment {
   GroupPatterns: string[];
 }
 export type RoleGroupAssignmentsList = RoleGroupAssignment[];
+export type EventBusName = string;
+export interface PartnerAppEventBridgeConfiguration {
+  EventBusName: string;
+}
 export interface PartnerAppConfig {
   AdminUsers?: string[] | undefined;
   Arguments?: { [key: string]: string | undefined } | undefined;
   AssignedGroupPatterns?: string[] | undefined;
   RoleGroupAssignments?: RoleGroupAssignment[] | undefined;
+  EventBridgeConfiguration?: PartnerAppEventBridgeConfiguration | undefined;
 }
 export type InstanceArn = string;
 export interface IdcConfigInput {
@@ -6545,6 +6582,28 @@ export interface ModelPackageConfig {
   ModelPackageGroupArn: string;
   SourceModelPackageArn?: string | undefined;
 }
+export type DcgmMetricLevel = "DISABLED" | "BASIC" | "ADVANCED" | (string & {});
+export interface DcgmMetrics {
+  MetricLevel?: DcgmMetricLevel | undefined;
+}
+export type HostMetricLevel = "DISABLED" | "BASIC" | "ADVANCED" | (string & {});
+export interface HostMetrics {
+  MetricLevel?: HostMetricLevel | undefined;
+}
+export type NcclMetricLevel = "DISABLED" | "ENABLED" | (string & {});
+export interface NcclMetrics {
+  MetricLevel?: NcclMetricLevel | undefined;
+}
+export type NetworkMetricLevel = "DISABLED" | "ENABLED" | (string & {});
+export interface NetworkMetrics {
+  MetricLevel?: NetworkMetricLevel | undefined;
+}
+export interface DetailedObservabilityConfig {
+  DcgmMetrics?: DcgmMetrics | undefined;
+  HostMetrics?: HostMetrics | undefined;
+  NcclMetrics?: NcclMetrics | undefined;
+  NetworkMetrics?: NetworkMetrics | undefined;
+}
 export interface CreateTrainingJobRequest {
   TrainingJobName?: string | undefined;
   HyperParameters?: { [key: string]: string | undefined } | undefined;
@@ -6574,6 +6633,7 @@ export interface CreateTrainingJobRequest {
   ServerlessJobConfig?: ServerlessJobConfig | undefined;
   MlflowConfig?: MlflowConfig | undefined;
   ModelPackageConfig?: ModelPackageConfig | undefined;
+  DetailedObservabilityConfig?: DetailedObservabilityConfig | undefined;
 }
 export type TrainingJobArn = string;
 export interface CreateTrainingJobResponse {
@@ -7299,6 +7359,13 @@ export interface AIRecommendationDeploymentS3Channel {
 }
 export type AIRecommendationDeploymentS3ChannelList = AIRecommendationDeploymentS3Channel[];
 export type AIRecommendationMinCpuMemoryRequiredInMb = number;
+export type AIRecommendationRoutingStrategy =
+  | "LEAST_OUTSTANDING_REQUESTS"
+  | "RANDOM"
+  | (string & {});
+export interface AIRecommendationRoutingConfig {
+  RoutingStrategy?: AIRecommendationRoutingStrategy | undefined;
+}
 export interface AIRecommendationDeploymentConfiguration {
   S3?: AIRecommendationDeploymentS3Channel[] | undefined;
   ImageUri?: string | undefined;
@@ -7307,6 +7374,7 @@ export interface AIRecommendationDeploymentConfiguration {
   CopyCountPerInstance?: number | undefined;
   EnvironmentVariables?: { [key: string]: string | undefined } | undefined;
   MinCpuMemoryRequiredInMb?: number | undefined;
+  RoutingConfig?: AIRecommendationRoutingConfig | undefined;
 }
 export interface AIRecommendationPerformanceMetric {
   Metric?: string | undefined;
@@ -7319,6 +7387,45 @@ export interface AIRecommendationAdapterDetails {
   ModelPackageArns?: AIAdapterModelPackageEntry[] | undefined;
   S3Uris?: AIAdapterS3Entry[] | undefined;
 }
+export type AIRecommendationTargetEvaluationMetric =
+  | "ttft-ms"
+  | "throughput"
+  | "cost"
+  | "request-latency-ms"
+  | "requests-per-second"
+  | "cost-per-million-tokens"
+  | "concurrency"
+  | (string & {});
+export type AIRecommendationMeasuredValue = number;
+export type AIRecommendationTargetResult = "MET" | "NOT_MET" | (string & {});
+export interface AIRecommendationTargetEvaluation {
+  Metric?: AIRecommendationTargetEvaluationMetric | undefined;
+  Stat?: AIRecommendationStat | undefined;
+  Target?: number | undefined;
+  Value?: number | undefined;
+  Result?: AIRecommendationTargetResult | undefined;
+}
+export type AIRecommendationTargetEvaluationList = AIRecommendationTargetEvaluation[];
+export type AIRecommendationCostValue = number;
+export type AIRecommendationCurrency = "USD" | (string & {});
+export type AIRecommendationPriceServiceCode = string;
+export type AIRecommendationPriceFilterField = string;
+export type AIRecommendationPriceFilterValue = string;
+export interface AIRecommendationPriceFilter {
+  Field?: string | undefined;
+  Value?: string | undefined;
+}
+export type AIRecommendationPriceFilterList = AIRecommendationPriceFilter[];
+export interface AIRecommendationPriceSource {
+  ServiceCode?: string | undefined;
+  Filters?: AIRecommendationPriceFilter[] | undefined;
+}
+export interface AIRecommendationEstimatedCost {
+  HourlyPrice?: number | undefined;
+  CostPerMillionTokens?: number | undefined;
+  Currency?: AIRecommendationCurrency | undefined;
+  PriceSource?: AIRecommendationPriceSource | undefined;
+}
 export interface AIRecommendation {
   RecommendationDescription?: string | undefined;
   OptimizationDetails?: AIRecommendationOptimizationDetail[] | undefined;
@@ -7327,6 +7434,8 @@ export interface AIRecommendation {
   AIBenchmarkJobArn?: string | undefined;
   ExpectedPerformance?: AIRecommendationPerformanceMetric[] | undefined;
   AdapterDetails?: AIRecommendationAdapterDetails | undefined;
+  TargetEvaluations?: AIRecommendationTargetEvaluation[] | undefined;
+  EstimatedCost?: AIRecommendationEstimatedCost | undefined;
 }
 export type AIRecommendationList = AIRecommendation[];
 export interface DescribeAIRecommendationJobResponse {
@@ -7352,6 +7461,11 @@ export interface DescribeAIRecommendationJobResponse {
         OptimizationDetails: (AIRecommendationOptimizationDetail & {
           OptimizationType: AIRecommendationOptimizationType;
         })[];
+        DeploymentConfiguration: AIRecommendationDeploymentConfiguration & {
+          RoutingConfig: AIRecommendationRoutingConfig & {
+            RoutingStrategy: AIRecommendationRoutingStrategy;
+          };
+        };
         ExpectedPerformance: (AIRecommendationPerformanceMetric & {
           Metric: string;
           Value: string;
@@ -7363,10 +7477,37 @@ export interface DescribeAIRecommendationJobResponse {
           })[];
           S3Uris: (AIAdapterS3Entry & { AdapterId: AIAdapterId; S3Uri: S3Uri })[];
         };
+        TargetEvaluations: (AIRecommendationTargetEvaluation & {
+          Metric: AIRecommendationTargetEvaluationMetric;
+          Target: AIRecommendationTargetValue;
+          Value: AIRecommendationMeasuredValue;
+          Result: AIRecommendationTargetResult;
+        })[];
+        EstimatedCost: AIRecommendationEstimatedCost & {
+          HourlyPrice: AIRecommendationCostValue;
+          CostPerMillionTokens: AIRecommendationCostValue;
+          Currency: AIRecommendationCurrency;
+          PriceSource: AIRecommendationPriceSource & {
+            ServiceCode: AIRecommendationPriceServiceCode;
+            Filters: (AIRecommendationPriceFilter & {
+              Field: AIRecommendationPriceFilterField;
+              Value: AIRecommendationPriceFilterValue;
+            })[];
+          };
+        };
       })[]
     | undefined;
   RoleArn: string;
-  ComputeSpec?: AIRecommendationComputeSpec | undefined;
+  ComputeSpec?:
+    | (AIRecommendationComputeSpec & {
+        ResourceLimits: AIRecommendationResourceLimits & {
+          AcceleratorLimits: (AIRecommendationAcceleratorLimit & {
+            Selector: AIRecommendationNodeSelector & { InstanceType: AIRecommendationInstanceType };
+            MaxAcceleratorDevices: AIRecommendationGpuCount;
+          })[];
+        };
+      })
+    | undefined;
   AdapterSource?: AIAdapterSource | undefined;
   CreationTime: Date;
   StartTime?: Date | undefined;
@@ -11881,6 +12022,14 @@ export interface DescribeTrainingJobResponse {
   MlflowDetails?: MlflowDetails | undefined;
   ProgressInfo?: TrainingProgressInfo | undefined;
   OutputModelPackageArn?: string | undefined;
+  DetailedObservabilityConfig?:
+    | (DetailedObservabilityConfig & {
+        DcgmMetrics: DcgmMetrics & { MetricLevel: DcgmMetricLevel };
+        HostMetrics: HostMetrics & { MetricLevel: HostMetricLevel };
+        NcclMetrics: NcclMetrics & { MetricLevel: NcclMetricLevel };
+        NetworkMetrics: NetworkMetrics & { MetricLevel: NetworkMetricLevel };
+      })
+    | undefined;
 }
 export type TrainingPlanNameOrArn = string;
 export interface DescribeTrainingPlanRequest {
@@ -22406,7 +22555,7 @@ export const describeAIRecommendationJob: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2848, __c89, 0) as any as S.Schema<DescribeAIRecommendationJobRequest>,
-  output: __S(2862, __c89, 14) as any as S.Schema<DescribeAIRecommendationJobResponse>,
+  output: __S(2869, __c89, 21) as any as S.Schema<DescribeAIRecommendationJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26031,7 +26180,7 @@ export const listLabelingJobsForWorkteam: API.PaginatedOperationMethod<
 
 export type ListLeaderboardsError = CommonErrors;
 /**
- * Lists the leaderboards in the caller's account and Region.
+ * Lists the leaderboards in your account in the current Region.
  */
 export const listLeaderboards: API.PaginatedOperationMethod<
   ListLeaderboardsRequest & RegionInput,
@@ -30879,6 +31028,10 @@ function __c89(j: number): any {
     case 7:
       return S.Array(__S(2854, __c89, 6));
     case 8:
+      return S.suspend(() => S.Struct({ RoutingStrategy: S.optional(S.String) })).annotate({
+        identifier: "AIRecommendationRoutingConfig",
+      });
+    case 9:
       return S.suspend(() =>
         S.Struct({
           S3: S.optional(__S(2855, __c89, 7)),
@@ -30888,9 +31041,10 @@ function __c89(j: number): any {
           CopyCountPerInstance: S.optional(S.Number),
           EnvironmentVariables: S.optional(__S(384, __c12, 0)),
           MinCpuMemoryRequiredInMb: S.optional(S.Number),
+          RoutingConfig: S.optional(__S(2856, __c89, 8)),
         }),
       ).annotate({ identifier: "AIRecommendationDeploymentConfiguration" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           Metric: S.optional(S.String),
@@ -30899,30 +31053,63 @@ function __c89(j: number): any {
           Unit: S.optional(S.String),
         }),
       ).annotate({ identifier: "AIRecommendationPerformanceMetric" });
-    case 10:
-      return S.Array(__S(2857, __c89, 9));
     case 11:
+      return S.Array(__S(2858, __c89, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          ModelPackageArns: S.optional(__S(7049, __c220, 9)),
-          S3Uris: S.optional(__S(7051, __c220, 11)),
+          ModelPackageArns: S.optional(__S(7053, __c220, 13)),
+          S3Uris: S.optional(__S(7055, __c220, 15)),
         }),
       ).annotate({ identifier: "AIRecommendationAdapterDetails" });
-    case 12:
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          Metric: S.optional(S.String),
+          Stat: S.optional(S.String),
+          Target: S.optional(S.Number),
+          Value: S.optional(S.Number),
+          Result: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AIRecommendationTargetEvaluation" });
+    case 14:
+      return S.Array(__S(2861, __c89, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({ Field: S.optional(S.String), Value: S.optional(S.String) }),
+      ).annotate({ identifier: "AIRecommendationPriceFilter" });
+    case 16:
+      return S.Array(__S(2863, __c89, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({ ServiceCode: S.optional(S.String), Filters: S.optional(__S(2864, __c89, 16)) }),
+      ).annotate({ identifier: "AIRecommendationPriceSource" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          HourlyPrice: S.optional(S.Number),
+          CostPerMillionTokens: S.optional(S.Number),
+          Currency: S.optional(S.String),
+          PriceSource: S.optional(__S(2865, __c89, 17)),
+        }),
+      ).annotate({ identifier: "AIRecommendationEstimatedCost" });
+    case 19:
       return S.suspend(() =>
         S.Struct({
           RecommendationDescription: S.optional(S.String),
           OptimizationDetails: S.optional(__S(2850, __c89, 2)),
           ModelDetails: S.optional(__S(2853, __c89, 5)),
-          DeploymentConfiguration: S.optional(__S(2856, __c89, 8)),
+          DeploymentConfiguration: S.optional(__S(2857, __c89, 9)),
           AIBenchmarkJobArn: S.optional(S.String),
-          ExpectedPerformance: S.optional(__S(2858, __c89, 10)),
-          AdapterDetails: S.optional(__S(2859, __c89, 11)),
+          ExpectedPerformance: S.optional(__S(2859, __c89, 11)),
+          AdapterDetails: S.optional(__S(2860, __c89, 12)),
+          TargetEvaluations: S.optional(__S(2862, __c89, 14)),
+          EstimatedCost: S.optional(__S(2866, __c89, 18)),
         }),
       ).annotate({ identifier: "AIRecommendation" });
-    case 13:
-      return S.Array(__S(2860, __c89, 12));
-    case 14:
+    case 20:
+      return S.Array(__S(2867, __c89, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           AIRecommendationJobName: S.optional(S.String),
@@ -30935,10 +31122,10 @@ function __c89(j: number): any {
           AIWorkloadConfigIdentifier: S.optional(S.String),
           OptimizeModel: S.optional(S.Boolean),
           PerformanceTarget: S.optional(__S(7044, __c220, 4)),
-          Recommendations: S.optional(__S(2861, __c89, 13)),
+          Recommendations: S.optional(__S(2868, __c89, 20)),
           RoleArn: S.optional(S.String),
-          ComputeSpec: S.optional(__S(7047, __c220, 7)),
-          AdapterSource: S.optional(__S(7052, __c220, 12)),
+          ComputeSpec: S.optional(__S(7051, __c220, 11)),
+          AdapterSource: S.optional(__S(7056, __c220, 16)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           StartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           EndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -33895,7 +34082,7 @@ function __c186(j: number): any {
           MaintenanceConfig: S.optional(__S(19296, __c603, 0)),
           Tier: S.optional(S.String),
           Version: S.optional(S.String),
-          ApplicationConfig: S.optional(__S(19299, __c603, 3)),
+          ApplicationConfig: S.optional(__S(19300, __c603, 4)),
           AuthType: S.optional(S.String),
           EnableIamSessionBasedIdentity: S.optional(S.Boolean),
           Error: S.optional(__S(5953, __c186, 1)),
@@ -34435,6 +34622,7 @@ function __c205(j: number): any {
           MlflowDetails: S.optional(__S(6561, __c205, 1)),
           ProgressInfo: S.optional(__S(6562, __c205, 2)),
           OutputModelPackageArn: S.optional(S.String),
+          DetailedObservabilityConfig: S.optional(__S(20068, __c627, 4)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeTrainingJobResponse" });
   }
@@ -34758,8 +34946,8 @@ function __c218(j: number): any {
           RoleArn: S.optional(S.String),
           InferenceSpecification: S.optional(__S(7045, __c220, 5)),
           OptimizeModel: S.optional(S.Boolean),
-          ComputeSpec: S.optional(__S(7047, __c220, 7)),
-          AdapterSource: S.optional(__S(7052, __c220, 12)),
+          ComputeSpec: S.optional(__S(7051, __c220, 11)),
+          AdapterSource: S.optional(__S(7056, __c220, 16)),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateAIRecommendationJobRequest" });
@@ -34786,9 +34974,13 @@ function __c220(j: number): any {
         }),
       ).annotate({ identifier: "AIRecommendationOutputConfig" });
     case 2:
-      return S.suspend(() => S.Struct({ Metric: S.optional(S.String) })).annotate({
-        identifier: "AIRecommendationConstraint",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          Metric: S.optional(S.String),
+          Stat: S.optional(S.String),
+          Target: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AIRecommendationConstraint" });
     case 3:
       return S.Array(__S(7042, __c220, 2));
     case 4:
@@ -34807,28 +34999,46 @@ function __c220(j: number): any {
         }),
       ).annotate({ identifier: "AICapacityReservationConfig" });
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceTypes: S.optional(__S(3264, __c102, 0)),
-          CapacityReservationConfig: S.optional(__S(7046, __c220, 6)),
-        }),
-      ).annotate({ identifier: "AIRecommendationComputeSpec" });
+      return S.suspend(() => S.Struct({ InstanceType: S.optional(S.String) })).annotate({
+        identifier: "AIRecommendationNodeSelector",
+      });
     case 8:
       return S.suspend(() =>
-        S.Struct({ AdapterId: S.optional(S.String), ModelPackageArn: S.optional(S.String) }),
-      ).annotate({ identifier: "AIAdapterModelPackageEntry" });
+        S.Struct({
+          Selector: S.optional(__S(7047, __c220, 7)),
+          MaxAcceleratorDevices: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AIRecommendationAcceleratorLimit" });
     case 9:
       return S.Array(__S(7048, __c220, 8));
     case 10:
       return S.suspend(() =>
+        S.Struct({ AcceleratorLimits: S.optional(__S(7049, __c220, 9)) }),
+      ).annotate({ identifier: "AIRecommendationResourceLimits" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceTypes: S.optional(__S(3264, __c102, 0)),
+          CapacityReservationConfig: S.optional(__S(7046, __c220, 6)),
+          ResourceLimits: S.optional(__S(7050, __c220, 10)),
+        }),
+      ).annotate({ identifier: "AIRecommendationComputeSpec" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({ AdapterId: S.optional(S.String), ModelPackageArn: S.optional(S.String) }),
+      ).annotate({ identifier: "AIAdapterModelPackageEntry" });
+    case 13:
+      return S.Array(__S(7052, __c220, 12));
+    case 14:
+      return S.suspend(() =>
         S.Struct({ AdapterId: S.optional(S.String), S3Uri: S.optional(S.String) }),
       ).annotate({ identifier: "AIAdapterS3Entry" });
-    case 11:
-      return S.Array(__S(7050, __c220, 10));
-    case 12:
+    case 15:
+      return S.Array(__S(7054, __c220, 14));
+    case 16:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ ModelPackageArns: __S(7049, __c220, 9) }),
-        /*@__PURE__*/ S.Struct({ S3Uris: __S(7051, __c220, 11) }),
+        /*@__PURE__*/ S.Struct({ ModelPackageArns: __S(7053, __c220, 13) }),
+        /*@__PURE__*/ S.Struct({ S3Uris: __S(7055, __c220, 15) }),
       ]);
   }
 }
@@ -42701,7 +42911,7 @@ function __c491(j: number): any {
           Arn: S.optional(S.String),
           MaintenanceConfig: S.optional(__S(19296, __c603, 0)),
           Tier: S.optional(S.String),
-          ApplicationConfig: S.optional(__S(19299, __c603, 3)),
+          ApplicationConfig: S.optional(__S(19300, __c603, 4)),
           IdcConfig: S.optional(__S(19328, __c604, 0)),
           AuthType: S.optional(S.String),
           EnableIamSessionBasedIdentity: S.optional(S.Boolean),
@@ -45058,7 +45268,7 @@ function __c602(j: number): any {
           KmsKeyId: S.optional(S.String),
           MaintenanceConfig: S.optional(__S(19296, __c603, 0)),
           Tier: S.optional(S.String),
-          ApplicationConfig: S.optional(__S(19299, __c603, 3)),
+          ApplicationConfig: S.optional(__S(19300, __c603, 4)),
           IdcConfig: S.optional(__S(19328, __c604, 0)),
           AuthType: S.optional(S.String),
           EnableIamSessionBasedIdentity: S.optional(S.Boolean),
@@ -45082,12 +45292,17 @@ function __c603(j: number): any {
     case 2:
       return S.Array(__S(19297, __c603, 1));
     case 3:
+      return S.suspend(() => S.Struct({ EventBusName: S.String })).annotate({
+        identifier: "PartnerAppEventBridgeConfiguration",
+      });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           AdminUsers: S.optional(__S(387, __c12, 3)),
           Arguments: S.optional(__S(384, __c12, 0)),
           AssignedGroupPatterns: S.optional(__S(387, __c12, 3)),
           RoleGroupAssignments: S.optional(__S(19298, __c603, 2)),
+          EventBridgeConfiguration: S.optional(__S(19299, __c603, 3)),
         }),
       ).annotate({ identifier: "PartnerAppConfig" });
   }
@@ -45583,6 +45798,7 @@ function __c626(j: number): any {
           ServerlessJobConfig: S.optional(__S(20065, __c627, 1)),
           MlflowConfig: S.optional(__S(20066, __c627, 2)),
           ModelPackageConfig: S.optional(__S(20103, __c628, 7)),
+          DetailedObservabilityConfig: S.optional(__S(20068, __c627, 4)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateTrainingJobRequest" });
   }
@@ -45614,6 +45830,19 @@ function __c627(j: number): any {
           MlflowRunName: S.optional(S.String),
         }),
       ).annotate({ identifier: "MlflowConfig" });
+    case 3:
+      return S.suspend(() => S.Struct({ MetricLevel: S.optional(S.String) })).annotate({
+        identifier: "DcgmMetrics",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          DcgmMetrics: S.optional(__S(20067, __c627, 3)),
+          HostMetrics: S.optional(__S(20067, __c627, 3)),
+          NcclMetrics: S.optional(__S(20067, __c627, 3)),
+          NetworkMetrics: S.optional(__S(20067, __c627, 3)),
+        }),
+      ).annotate({ identifier: "DetailedObservabilityConfig" });
   }
 }
 function __c628(j: number): any {

@@ -1684,12 +1684,22 @@ export interface DirectiveNodeWaitingForSourceBindings {
   /** reference_ids of producer bindings within this directive that must complete before this binding can dispatch. */
   source_bindings: DirectiveNodeWaitingForSourceBindingsSourceBindingsList;
 }
+export type DirectiveNodeSkippedStatus = "skipped";
+export interface DirectiveNodeSkipped {
+  /** Declared binding reference_id from directive.bindings[]. */
+  reference_id: string;
+  status: DirectiveNodeSkippedStatus;
+  workflow: WorkflowName;
+  /** Human-readable diagnostic explaining why the binding didn't need to run, e.g. the asset already has its output. */
+  reason: string;
+}
 export type DirectiveNodeState =
   | DirectiveNodeDispatched
   | DirectiveNodeFailed
   | DirectiveNodeWaitingForResources
-  | DirectiveNodeWaitingForSourceBindings;
-/** Per-binding state in configuration order. Failed nodes retain their reason diagnostic. */
+  | DirectiveNodeWaitingForSourceBindings
+  | DirectiveNodeSkipped;
+/** Per-binding state in configuration order. Failed and skipped nodes carry a reason. */
 export type DirectiveNodeStates = Array<DirectiveNodeState>;
 /** A Directive execution for one asset. An in-progress run prevents another run of the same Directive on the same asset. This does not guarantee exactly-once execution: a later start after the previous run finishes can create another run. */
 export interface DirectiveRun {

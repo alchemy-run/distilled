@@ -79,6 +79,26 @@ export class WidgetNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class WidgetSecretRotationInProgress
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<WidgetSecretRotationInProgress>()(
+      "WidgetSecretRotationInProgress",
+      {
+        code: S.Number,
+        message: S.String,
+        body: /*@__PURE__*/ S.optional(S.Unknown),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      },
+    ),
+    [{ code: 10406 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 /** If Turnstile is embedded on a Cloudflare site and the widget should grant challenge clearance, this setting can determine the clearance level to be set */
 export type ClearanceLevel = "no_clearance" | "jschallenge" | "managed" | "interactive";
 export type TurnstileDomains = Array<string>;
@@ -432,7 +452,11 @@ export const listWidgets: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type RotateWidgetSecretError = CloudflareOpError;
+export type RotateWidgetSecretError =
+  | WidgetSecretRotationInProgress
+  | WidgetNotFound
+  | Forbidden
+  | CloudflareOpError;
 /** Rotate Secret for a Turnstile Widget Generates a new secret key for this widget. If `invalidate_immediately` is set to `false`, the previous secret remains valid for 2 hours. Note that secrets cannot be rotated again during the grace period. */
 export const rotateWidgetSecret: API.OperationMethod<
   RotateWidgetSecretRequest,
@@ -442,7 +466,7 @@ export const rotateWidgetSecret: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c6, 0) as any as S.Schema<RotateWidgetSecretRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<RotateWidgetSecretResponse>,
-  errors: [],
+  errors: [WidgetSecretRotationInProgress, WidgetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,

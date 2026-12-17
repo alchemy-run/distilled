@@ -145,6 +145,19 @@ const ThingInput = S.Struct({
   limit: S.optional(S.Number.pipe(T.Query("limit"))),
   tags: S.optional(S.Array(S.String).pipe(T.Query("tag"))),
   states: S.optional(S.Array(S.String).pipe(T.Query("state"), T.CommaDelimited())),
+  amount: S.optional(
+    S.Struct({
+      value: S.Number,
+      currency: S.String.pipe(T.Body("currency_code")),
+      range: S.optional(S.Struct({ gte: S.optional(S.Number) })),
+    }).pipe(T.Query("amount"), T.DeepObject()),
+  ),
+  window: S.optional(
+    S.Struct({
+      start: S.optional(S.String.pipe(T.Body("start_at"))),
+      kinds: S.optional(S.Array(S.String)),
+    }).pipe(T.Query("window"), T.QueryParams()),
+  ),
   trace: S.optional(S.String.pipe(T.Header("X-Trace-Id"))),
   displayName: S.optional(S.String.pipe(T.Body("display_name"))),
   secret: S.optional(S.String.pipe(SensitiveValue(), T.Body("secret_value"))),
@@ -269,6 +282,30 @@ describe("restProtocol request encoding", () => {
       creds(),
     );
     expect(recorded.requests[0]!.url).toBe("https://api.test/things/t1?state=running%2Cpaused");
+  });
+
+  test("sends a DeepObject query member in bracket notation with wire names", async () => {
+    const recorded: Recorded = { requests: [] };
+    await succeed(
+      createThing({ id: "t1", amount: { value: 10, currency: "EUR", range: { gte: 1 } } }),
+      fakeClient(() => json({}), recorded),
+      creds(),
+    );
+    expect(decodeURIComponent(recorded.requests[0]!.url)).toBe(
+      "https://api.test/things/t1?amount[value]=10&amount[currency_code]=EUR&amount[range][gte]=1",
+    );
+  });
+
+  test("sends each entry of a QueryParams member as its own parameter", async () => {
+    const recorded: Recorded = { requests: [] };
+    await succeed(
+      createThing({ id: "t1", window: { start: "2026-01-01", kinds: ["a", "b"] } }),
+      fakeClient(() => json({}), recorded),
+      creds(),
+    );
+    expect(recorded.requests[0]!.url).toBe(
+      "https://api.test/things/t1?start_at=2026-01-01&kinds=a&kinds=b",
+    );
   });
 
   test("unwraps Redacted input values before serializing them", async () => {

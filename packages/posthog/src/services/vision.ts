@@ -665,7 +665,7 @@ export interface CreateVisionScannerRequest {
   enabled?: boolean | undefined;
   /** When true, the prompt is augmented with the Signal side mission and the scanner emits PostHog Signals. */
   emits_signals?: boolean | undefined;
-  /** The experiment this scanner's targeting watches, if any. Set null when the experiment targeting is removed. */
+  /** The experiment an older scanner's targeting watches, if any. Read-only in practice: a write that sets or changes it is refused, so set `scope` to watch an experiment. */
   experiment_targeting?: ScannerExperimentTargeting | null | undefined;
   /** Which sessions the scanner watches beyond its filters, and the label it gives each one. Null on a scanner that has no scope watches every session the filters match. A stored scope can be narrowed or widened but not removed, because its experiment is fixed after creation; make a new scanner to watch every session instead. */
   scope?: ScannerExperimentScope | null | undefined;
@@ -692,19 +692,21 @@ export type ScannerStatusReasonEnum =
   | "no_ai_consent"
   | "creator_lost_access"
   | "experiment_deleted"
+  | "experiment_scope_invalid"
   | "credit_limit"
   | "experiment_not_running"
   | "filter_error"
   | "no_principal"
   | "never_matched"
   | "no_matches_since_change";
-/** * `manual` - Turned off by a person * `free_credits_used` - Free credits used * `no_ai_consent` - No AI consent * `creator_lost_access` - Creator lost access * `experiment_deleted` - Experiment deleted */
+/** * `manual` - Turned off by a person * `free_credits_used` - Free credits used * `no_ai_consent` - No AI consent * `creator_lost_access` - Creator lost access * `experiment_deleted` - Experiment deleted * `experiment_scope_invalid` - Invalid experiment scope */
 export type ScannerDisabledReasonEnum =
   | "manual"
   | "free_credits_used"
   | "no_ai_consent"
   | "creator_lost_access"
-  | "experiment_deleted";
+  | "experiment_deleted"
+  | "experiment_scope_invalid";
 /** A Replay Vision scanner: its type, targeting query, and AI configuration. */
 export interface ReplayScannerOutput {
   id: string;
@@ -738,7 +740,7 @@ export interface ReplayScannerOutput {
   enabled?: boolean | undefined;
   /** When true, the prompt is augmented with the Signal side mission and the scanner emits PostHog Signals. */
   emits_signals?: boolean | undefined;
-  /** The experiment this scanner's targeting watches, if any. Set null when the experiment targeting is removed. */
+  /** The experiment an older scanner's targeting watches, if any. Read-only in practice: a write that sets or changes it is refused, so set `scope` to watch an experiment. */
   experiment_targeting?: ScannerExperimentTargeting | null | undefined;
   /** Which sessions the scanner watches beyond its filters, and the label it gives each one. Null on a scanner that has no scope watches every session the filters match. A stored scope can be narrowed or widened but not removed, because its experiment is fixed after creation; make a new scanner to watch every session instead. */
   scope?: ScannerExperimentScope | null | undefined;
@@ -780,7 +782,7 @@ export interface ReplayScannerOutput {
   last_swept_at: string;
   /** Why the scanner's recording filter cannot run, from the last sweep or estimate that tried it. Cleared when the filter changes or a sweep runs it. */
   filter_error: string | null;
-  /** Why the scanner is off, or null when it is on or was created off. `manual`: a person turned it off. `free_credits_used`: a `free_only` scanner stopped when the free credits ran out. `no_ai_consent`: the organization has not approved AI data processing. `creator_lost_access`: the creator can no longer view recordings, which the sweep reads as them, so turning the scanner on requires `take_over_as_creator`. `experiment_deleted`: its experiment was deleted. * `manual` - Turned off by a person * `free_credits_used` - Free credits used * `no_ai_consent` - No AI consent * `creator_lost_access` - Creator lost access * `experiment_deleted` - Experiment deleted */
+  /** Why the scanner is off, or null when it is on or was created off. `manual`: a person turned it off. `free_credits_used`: a `free_only` scanner stopped when the free credits ran out. `no_ai_consent`: the organization has not approved AI data processing. `creator_lost_access`: the creator can no longer view recordings, which the sweep reads as them, so turning the scanner on requires `take_over_as_creator`. `experiment_deleted`: its experiment was deleted. `experiment_scope_invalid`: its experiment scope cannot be read, so it would scan sessions outside the experiment. * `manual` - Turned off by a person * `free_credits_used` - Free credits used * `no_ai_consent` - No AI consent * `creator_lost_access` - Creator lost access * `experiment_deleted` - Experiment deleted * `experiment_scope_invalid` - Invalid experiment scope */
   disabled_reason: ScannerDisabledReasonEnum | null;
   created_at: string;
   /** User who created the scanner. */
@@ -919,7 +921,7 @@ export interface DraftScannerResponse {
   credit_limit: number | null;
   /** Whether the draft runs only on the organization's free monthly credits. Pass it on to create. */
   free_only: boolean;
-  /** The experiment the draft watches, to pass on to create. Null when the draft watches every session the filters match, and on a project without `vision-scanner-scope`, where a drafted experiment stays in the experiment type's `scanner_config` instead. */
+  /** The experiment the draft watches, to pass on to create. Null when the draft watches every session the filters match. */
   scope: ScannerExperimentScope | null;
   /** Recordings a month the drafted scanner is projected to watch under the solved rate. Its credit cost lands at or under `monthly_credit_budget`, except when the budget is below what the minimum sampling rate can reach, where this is the floor and exceeds the budget. Null whenever `sampling_rate` is. */
   estimated_monthly_observations: number | null;
@@ -1237,6 +1239,15 @@ export type SignalScoutConfigWriteScopesList = Array<string>;
 export type SignalScoutConfigReportActionsList = Array<string>;
 /** * `day` - Day * `week` - Week * `month` - Month */
 export type CalendarUnitEnum = "day" | "week" | "month";
+/** Read-only spend in each rolling spend limit window. Private trial runs are left out, as they are from the limits. */
+export interface ScoutSpendByWindow {
+  /** Spend in the last 24 hours, in USD. */
+  day: number;
+  /** Spend in the last 7 days, in USD. */
+  week: number;
+  /** Spend in the last 30 days, in USD. */
+  month: number;
+}
 /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
 export type SignalScoutConfigAllowedMcpToolsList = Array<string>;
 export type ScoutPrecheckQuerySourceEnum = "config" | "skill_default" | "off";
@@ -1325,6 +1336,8 @@ export interface SignalScoutConfig {
   spend_limit_reached: boolean;
   /** The earliest time this scout's spend in its window drops below its limit if it spends nothing more, so runs can start again. An estimate, because a run in progress can still add cost. Null when the scout is under its limit, has none, or spend limits are not available on this project. */
   spend_limit_resumes_at: string | null;
+  /** What this scout spent in each spend limit window, in USD, whether or not it has a limit. Null when spend limits are not available on this project. */
+  spend_by_window_usd: ScoutSpendByWindow | null;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked: boolean;
   /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
@@ -2970,7 +2983,7 @@ export interface UpdateVisionScannersPartialRequest {
   enabled?: boolean | undefined;
   /** When true, the prompt is augmented with the Signal side mission and the scanner emits PostHog Signals. */
   emits_signals?: boolean | undefined;
-  /** The experiment this scanner's targeting watches, if any. Set null when the experiment targeting is removed. */
+  /** The experiment an older scanner's targeting watches, if any. Read-only in practice: a write that sets or changes it is refused, so set `scope` to watch an experiment. */
   experiment_targeting?: ScannerExperimentTargeting | null | undefined;
   /** Which sessions the scanner watches beyond its filters, and the label it gives each one. Null on a scanner that has no scope watches every session the filters match. A stored scope can be narrowed or widened but not removed, because its experiment is fixed after creation; make a new scanner to watch every session instead. */
   scope?: ScannerExperimentScope | null | undefined;
@@ -3522,7 +3535,7 @@ export const createVisionScannersScout: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(548, __c17, 4) as any as S.Schema<CreateVisionScannersScoutRequest>,
-  output: __S(558, __c17, 14) as any as S.Schema<ScannerScoutCreateResponse>,
+  output: __S(559, __c17, 15) as any as S.Schema<ScannerScoutCreateResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4465,7 +4478,7 @@ export const visionScannersDestroy: API.OperationMethod<
 }));
 
 export type VisionScannersDuplicateCreateError = PosthogOpError;
-/** Copy a scanner into a new disabled scanner named "<name> (copy)". Copies the stored model row rather than the serializer's read representation, so a query that no longer validates survives the copy; duplicating through the create endpoint would silently drop it. Experiment targeting is the exception and follows the read path instead. Unlike create, no digest is provisioned: the copy starts disabled and unreviewed. */
+/** Copy a scanner into a new disabled scanner named "<name> (copy)". Copies the stored model row rather than the serializer's read representation, so a query that no longer validates survives the copy; duplicating through the create endpoint would silently drop it. A scanner scoped to an experiment the caller cannot view is refused, not copied without its scope. Legacy experiment targeting is never copied: the copy's experiment lives only in `scope`. A scope that names no variant is copied with the experiment's current variants named, and is refused when they cannot be read. A scanner of the retired experiment type is copied as a summarizer with the same prompt and an experiment scope, because the API no longer writes that type. Unlike create, no digest is provisioned: the copy starts disabled and unreviewed. */
 export const visionScannersDuplicateCreate: API.OperationMethod<
   VisionScannersDuplicateCreateRequest,
   ReplayScannerOutput,
@@ -5102,13 +5115,21 @@ function __c17(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
+          day: S.Number,
+          week: S.Number,
+          month: S.Number,
+        }),
+      ).annotate({ identifier: "ScoutSpendByWindow" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
           flag_key: S.String,
           variant: S.String,
         }),
       ).annotate({ identifier: "ScoutExperimentArm" });
-    case 12:
-      return S.Array(__S(555, __c17, 11));
     case 13:
+      return S.Array(__S(556, __c17, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -5147,6 +5168,7 @@ function __c17(j: number): any {
           spend_in_window_usd: S.NullOr(S.Number),
           spend_limit_reached: S.Boolean,
           spend_limit_resumes_at: S.NullOr(S.String),
+          spend_by_window_usd: S.NullOr(__S(555, __c17, 11)),
           lifecycle_locked: S.Boolean,
           allowed_mcp_tools: S.NullOr(__S(1376, __c43, 0)),
           tool_preset: S.NullOr(S.String),
@@ -5155,7 +5177,7 @@ function __c17(j: number): any {
           precheck_needs_author: S.Boolean,
           effective_precheck_query: S.NullOr(S.String),
           precheck_query_source: S.String,
-          experiment_arms: __S(556, __c17, 12),
+          experiment_arms: __S(557, __c17, 13),
           last_precheck_at: S.NullOr(S.String),
           last_precheck_outcome: S.NullOr(S.String),
           last_precheck_row_count: S.NullOr(S.Number),
@@ -5171,11 +5193,11 @@ function __c17(j: number): any {
           updated_at: S.String,
         }),
       ).annotate({ identifier: "SignalScoutConfig" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           created: S.Boolean,
-          config: __S(557, __c17, 13),
+          config: __S(558, __c17, 14),
         }),
       ).annotate({ identifier: "ScannerScoutCreateResponse" });
   }

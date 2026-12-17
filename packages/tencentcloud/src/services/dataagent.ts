@@ -74,6 +74,10 @@ export interface ChatAIRequest {
   OldRecordId?: string | undefined;
   KnowledgeBaseIds?: StringList | undefined;
   ArchVersion?: string | undefined;
+  ClientRequestId?: string | undefined;
+  Operation?: string | undefined;
+  QueueId?: string | undefined;
+  CommandId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -431,6 +435,8 @@ export interface QueryUserSessionDetailResponse {
 export interface StopChatAIRequest {
   SessionId?: string | undefined;
   InstanceId?: string | undefined;
+  ProjectId?: string | undefined;
+  RunId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1200,6 +1206,10 @@ function __c13(j: number): any {
           OldRecordId: S.optional(S.String),
           KnowledgeBaseIds: S.optional(__S(112, __c14, 0)),
           ArchVersion: S.optional(S.String),
+          ClientRequestId: S.optional(S.String),
+          Operation: S.optional(S.String),
+          QueueId: S.optional(S.String),
+          CommandId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dataagent", version: "2025-05-13", action: "ChatAI" })),
       ).annotate({ identifier: "ChatAIRequest" });
@@ -1283,6 +1293,8 @@ function __c16(j: number): any {
         S.Struct({
           SessionId: S.optional(S.String),
           InstanceId: S.optional(S.String),
+          ProjectId: S.optional(S.String),
+          RunId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dataagent", version: "2025-05-13", action: "StopChatAI" })),
       ).annotate({ identifier: "StopChatAIRequest" });

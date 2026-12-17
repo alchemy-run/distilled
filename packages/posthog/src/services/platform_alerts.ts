@@ -93,6 +93,127 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** Views the alert watches. With no views and no tags, the alert watches every materialized view in the project, including views added later. */
+export type DataModelingAlertConfigSavedQueryIdsList = Array<string>;
+/** The alert also watches every view with any of these tags. Case is ignored. */
+export type DataModelingAlertConfigTagsList = Array<string>;
+export interface DataModelingAlertConfig {
+  /** Views the alert watches. With no views and no tags, the alert watches every materialized view in the project, including views added later. */
+  saved_query_ids?: DataModelingAlertConfigSavedQueryIdsList | undefined;
+  /** The alert also watches every view with any of these tags. Case is ignored. */
+  tags?: DataModelingAlertConfigTagsList | undefined;
+}
+/** * `single` - Single * `by_result_labels` - By result labels * `by_all_result_labels` - By all result labels */
+export type GroupingModeEnum = "single" | "by_result_labels" | "by_all_result_labels";
+/** Result labels whose values make a group, such as service_name. Empty for modes single and by_all_result_labels, required for by_result_labels. Changing them deletes the existing instances and closes their notification threads without a message. */
+export type GroupingKeysList = Array<string>;
+/** * `degrade_visible` - Degrade visible */
+export type OnOverflowEnum = "degrade_visible";
+export interface Grouping {
+  /** single keeps one instance for the whole alert. by_result_labels keeps one instance per distinct value of the labels in keys, so each group fires and resolves on its own. by_all_result_labels keeps one instance per distinct set of all of a result's labels, and only metrics alerts accept it. * `single` - Single * `by_result_labels` - By result labels * `by_all_result_labels` - By all result labels */
+  mode: GroupingModeEnum | (string & {});
+  /** Result labels whose values make a group, such as service_name. Empty for modes single and by_all_result_labels, required for by_result_labels. Changing them deletes the existing instances and closes their notification threads without a message. */
+  keys?: GroupingKeysList | undefined;
+  /** Most instances the alert keeps at once. Groups past it are not tracked, and the last message says how many were left out. */
+  max_instances?: number | undefined;
+  /** What happens to groups past max_instances. degrade_visible names how many were left out. * `degrade_visible` - Degrade visible */
+  on_overflow?: OnOverflowEnum | (string & {}) | undefined;
+}
+export interface AlertScheduleRestrictionWindow {
+  /** Start time HH:MM (24-hour, project timezone). Inclusive. Each window must span >= 30 minutes on the local daily timeline (half-open [start, end)). */
+  start?: string | undefined;
+  /** End time HH:MM (24-hour). Exclusive (half-open interval). Each window must span >= 30 minutes locally. */
+  end?: string | undefined;
+}
+/** Blocked local time windows when the alert must not run. Overlapping or identical windows are merged when saved. At most five windows before normalization; empty array clears quiet hours. */
+export type AlertScheduleRestrictionBlockedWindowsList = Array<AlertScheduleRestrictionWindow>;
+export interface AlertScheduleRestriction {
+  /** Blocked local time windows when the alert must not run. Overlapping or identical windows are merged when saved. At most five windows before normalization; empty array clears quiet hours. */
+  blocked_windows?: AlertScheduleRestrictionBlockedWindowsList | undefined;
+}
+/** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+export type DataModelingPlatformAlertConfigurationCreateLabelsMap = {
+  [key: string]: string | undefined;
+};
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+export type DataModelingPlatformAlertConfigurationCreateAnnotationsMap = {
+  [key: string]: string | undefined;
+};
+/** The settings of a new alert. Every one but source_config has a default, which is stored. */
+export interface DataModelingPlatformAlertConfigurationCreate {
+  /** Product whose data the alert evaluates. It cannot change after the create. */
+  source_kind: string;
+  /** Human-readable name of the alert. Defaults to 'Untitled alert'. */
+  name?: string | undefined;
+  /** Whether the alert is evaluated on schedule. Defaults to true. */
+  enabled?: boolean | undefined;
+  /** Settings for a data_modeling alert. The bound the alert is evaluated against is under condition. */
+  source_config: DataModelingAlertConfig;
+  /** How the alert splits its results into instances. Defaults to mode by_result_labels with keys ["saved_query_id"] and max_instances 25. */
+  grouping?: Grouping | undefined;
+  /** Blocked local time windows (HH:MM in the project timezone) when the alert does not notify. Null means no quiet hours. Defaults to null. */
+  schedule_restriction?: AlertScheduleRestriction | null | undefined;
+  /** Number of recent checks considered when deciding to fire. Most source kinds allow up to 10; metrics alerts allow up to 1441. Defaults to 1. */
+  evaluation_periods?: number | undefined;
+  /** Number of breaching checks within evaluation_periods required to fire. Cannot exceed evaluation_periods. Defaults to 1. */
+  datapoints_to_alarm?: number | undefined;
+  /** Minimum minutes between notifications for the same alert. Defaults to 0. */
+  cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. Defaults to true. */
+  send_resolved?: boolean | undefined;
+  /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+  labels?: DataModelingPlatformAlertConfigurationCreateLabelsMap | undefined;
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+  annotations?: DataModelingPlatformAlertConfigurationCreateAnnotationsMap | undefined;
+}
+/** Checks the alert watches. With tags, a check matches when it is listed here or carries one of the tags. Both empty watches every check in the project, including checks added later. The grouping must be by_result_labels with keys [check_id]. */
+export type DataQualityAlertConfigCheckIdsList = Array<string>;
+/** Watches every check that carries one of these tags. Matching ignores case. */
+export type DataQualityAlertConfigTagsList = Array<string>;
+export type DataQualityCheckSeverityEnum = "error" | "warn";
+export interface DataQualityAlertConfig {
+  /** Checks the alert watches. With tags, a check matches when it is listed here or carries one of the tags. Both empty watches every check in the project, including checks added later. The grouping must be by_result_labels with keys [check_id]. */
+  check_ids?: DataQualityAlertConfigCheckIdsList | undefined;
+  /** Watches every check that carries one of these tags. Matching ignores case. */
+  tags?: DataQualityAlertConfigTagsList | undefined;
+  /** error alerts only on error-severity checks. warn also alerts on warn-severity checks. */
+  min_severity?: DataQualityCheckSeverityEnum | (string & {}) | undefined;
+}
+/** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+export type DataQualityPlatformAlertConfigurationCreateLabelsMap = {
+  [key: string]: string | undefined;
+};
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+export type DataQualityPlatformAlertConfigurationCreateAnnotationsMap = {
+  [key: string]: string | undefined;
+};
+/** The settings of a new alert. Every one but source_config has a default, which is stored. */
+export interface DataQualityPlatformAlertConfigurationCreate {
+  /** Product whose data the alert evaluates. It cannot change after the create. */
+  source_kind: string;
+  /** Human-readable name of the alert. Defaults to 'Untitled alert'. */
+  name?: string | undefined;
+  /** Whether the alert is evaluated on schedule. Defaults to true. */
+  enabled?: boolean | undefined;
+  /** Settings for a data_quality alert. The bound the alert is evaluated against is under condition. */
+  source_config: DataQualityAlertConfig;
+  /** How the alert splits its results into instances. Defaults to mode single. */
+  grouping?: Grouping | undefined;
+  /** Blocked local time windows (HH:MM in the project timezone) when the alert does not notify. Null means no quiet hours. Defaults to null. */
+  schedule_restriction?: AlertScheduleRestriction | null | undefined;
+  /** Number of recent checks considered when deciding to fire. Most source kinds allow up to 10; metrics alerts allow up to 1441. Defaults to 1. */
+  evaluation_periods?: number | undefined;
+  /** Number of breaching checks within evaluation_periods required to fire. Cannot exceed evaluation_periods. Defaults to 1. */
+  datapoints_to_alarm?: number | undefined;
+  /** Minimum minutes between notifications for the same alert. Defaults to 0. */
+  cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. Defaults to true. */
+  send_resolved?: boolean | undefined;
+  /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+  labels?: DataQualityPlatformAlertConfigurationCreateLabelsMap | undefined;
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+  annotations?: DataQualityPlatformAlertConfigurationCreateAnnotationsMap | undefined;
+}
 export type ErrorTrackingPlatformAlertFiltersPropertiesItemMap = {
   [key: string]: unknown | undefined;
 };
@@ -122,34 +243,6 @@ export interface ErrorTrackingPlatformAlertConfig {
   filters?: ErrorTrackingPlatformAlertFilters | undefined;
   /** The issue changes the alert announces. */
   condition: ErrorTrackingPlatformAlertCondition;
-}
-/** * `single` - Single * `by_result_labels` - By result labels * `by_all_result_labels` - By all result labels */
-export type GroupingModeEnum = "single" | "by_result_labels" | "by_all_result_labels";
-/** Result labels whose values make a group, such as service_name. Empty for modes single and by_all_result_labels, required for by_result_labels. Changing them deletes the existing instances and closes their notification threads without a message. */
-export type GroupingKeysList = Array<string>;
-/** * `degrade_visible` - Degrade visible */
-export type OnOverflowEnum = "degrade_visible";
-export interface Grouping {
-  /** single keeps one instance for the whole alert. by_result_labels keeps one instance per distinct value of the labels in keys, so each group fires and resolves on its own. by_all_result_labels keeps one instance per distinct set of all of a result's labels, and only metrics alerts accept it. * `single` - Single * `by_result_labels` - By result labels * `by_all_result_labels` - By all result labels */
-  mode: GroupingModeEnum | (string & {});
-  /** Result labels whose values make a group, such as service_name. Empty for modes single and by_all_result_labels, required for by_result_labels. Changing them deletes the existing instances and closes their notification threads without a message. */
-  keys?: GroupingKeysList | undefined;
-  /** Most instances the alert keeps at once. Groups past it are not tracked, and the last message says how many were left out. */
-  max_instances?: number | undefined;
-  /** What happens to groups past max_instances. degrade_visible names how many were left out. * `degrade_visible` - Degrade visible */
-  on_overflow?: OnOverflowEnum | (string & {}) | undefined;
-}
-export interface AlertScheduleRestrictionWindow {
-  /** Start time HH:MM (24-hour, project timezone). Inclusive. Each window must span >= 30 minutes on the local daily timeline (half-open [start, end)). */
-  start?: string | undefined;
-  /** End time HH:MM (24-hour). Exclusive (half-open interval). Each window must span >= 30 minutes locally. */
-  end?: string | undefined;
-}
-/** Blocked local time windows when the alert must not run. Overlapping or identical windows are merged when saved. At most five windows before normalization; empty array clears quiet hours. */
-export type AlertScheduleRestrictionBlockedWindowsList = Array<AlertScheduleRestrictionWindow>;
-export interface AlertScheduleRestriction {
-  /** Blocked local time windows when the alert must not run. Overlapping or identical windows are merged when saved. At most five windows before normalization; empty array clears quiet hours. */
-  blocked_windows?: AlertScheduleRestrictionBlockedWindowsList | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type ErrorTrackingPlatformAlertConfigurationCreateLabelsMap = {
@@ -942,6 +1035,8 @@ export interface WarehouseSourcePlatformAlertConfigurationCreate {
   annotations?: WarehouseSourcePlatformAlertConfigurationCreateAnnotationsMap | undefined;
 }
 export type PlatformAlertConfigurationCreate =
+  | DataModelingPlatformAlertConfigurationCreate
+  | DataQualityPlatformAlertConfigurationCreate
   | ErrorTrackingPlatformAlertConfigurationCreate
   | LogsPlatformAlertConfigurationCreate
   | MetricsPlatformAlertConfigurationCreate
@@ -953,7 +1048,7 @@ export interface CreatePlatformAlertRequest {
   project_id: string;
   body?: PlatformAlertConfigurationCreate | undefined;
 }
-/** * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking */
+/** * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking * `data_modeling` - Data modeling * `data_quality` - Data quality */
 export type PlatformAlertConfigurationSourceKindEnum =
   | "logs"
   | "insight"
@@ -961,7 +1056,9 @@ export type PlatformAlertConfigurationSourceKindEnum =
   | "warehouse_destination"
   | "metrics"
   | "traces"
-  | "error_tracking";
+  | "error_tracking"
+  | "data_modeling"
+  | "data_quality";
 /** * `threshold` - Threshold * `appearance` - Appearance */
 export type PlatformAlertKindEnum = "threshold" | "appearance";
 /** Source-specific settings. The shape depends on source_kind. The bound the alert is evaluated against is under the condition key. */
@@ -1065,7 +1162,7 @@ export interface PlatformAlertConfiguration {
   name: string;
   /** Whether the alert is evaluated on schedule. */
   enabled: boolean;
-  /** Product whose data the alert evaluates. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking */
+  /** Product whose data the alert evaluates. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking * `data_modeling` - Data modeling * `data_quality` - Data quality */
   source_kind: PlatformAlertConfigurationSourceKindEnum;
   /** How the alert's checks decide. threshold compares a value with a bound. appearance announces each new, or returning, identity once, such as a new log pattern. * `threshold` - Threshold * `appearance` - Appearance */
   alert_kind: PlatformAlertKindEnum;
@@ -1128,6 +1225,19 @@ export interface PlatformAlertConfiguration {
   /** Types of the alert's enabled notification destinations, such as slack. Empty when it has none. */
   destination_types: PlatformAlertConfigurationDestinationTypesList;
 }
+export type CreatePlatformAlertsDestinationRequestSourceKindItem =
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type CreatePlatformAlertsDestinationRequestSourceKindList = Array<
+  CreatePlatformAlertsDestinationRequestSourceKindItem | (string & {})
+>;
 /** * `slack` - Slack * `webhook` - Webhook * `teams` - Microsoft Teams * `discord` - Discord * `pagerduty` - PagerDuty */
 export type PlatformAlertDestinationTypeEnum =
   | "slack"
@@ -1149,6 +1259,8 @@ export interface CreatePlatformAlertsDestinationRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: CreatePlatformAlertsDestinationRequestSourceKindList | undefined;
   /** Notification destination type. * `slack` - Slack * `webhook` - Webhook * `teams` - Microsoft Teams * `discord` - Discord * `pagerduty` - PagerDuty */
   type: PlatformAlertDestinationTypeEnum | (string & {});
   /** Integration ID for the Slack workspace. Required when type=slack. */
@@ -1194,33 +1306,78 @@ export interface PlatformAlertDestination {
   /** PagerDuty service region the events go to. * `us` - us * `eu` - eu */
   pagerduty_region?: PagerDutyRegionEnum | undefined;
 }
+export type CreatePlatformAlertsSnoozeRequestSourceKindItem =
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type CreatePlatformAlertsSnoozeRequestSourceKindList = Array<
+  CreatePlatformAlertsSnoozeRequestSourceKindItem | (string & {})
+>;
 export interface CreatePlatformAlertsSnoozeRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: CreatePlatformAlertsSnoozeRequestSourceKindList | undefined;
   /** Time until which every group's notifications are muted. Must be in the future and at most 30 days away. Null clears the snooze. The alert keeps being checked. */
   snooze_until: string | null;
 }
+export type CreatePlatformAlertsSnoozeGroupRequestSourceKindItem =
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type CreatePlatformAlertsSnoozeGroupRequestSourceKindList = Array<
+  CreatePlatformAlertsSnoozeGroupRequestSourceKindItem | (string & {})
+>;
 export interface CreatePlatformAlertsSnoozeGroupRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: CreatePlatformAlertsSnoozeGroupRequestSourceKindList | undefined;
   /** Key of the group to snooze, as the grouping_key of one of the alert's instances. */
   grouping_key: string;
   /** Time until which this group's notifications are muted. Must be in the future and at most 30 days away. Null clears the group's snooze. The group keeps being checked, and its firing stays open. */
   snooze_until: string | null;
 }
+export type GetPlatformAlertRequestSourceKindItem =
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type GetPlatformAlertRequestSourceKindList = Array<
+  GetPlatformAlertRequestSourceKindItem | (string & {})
+>;
 export interface GetPlatformAlertRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: GetPlatformAlertRequestSourceKindList | undefined;
 }
 export interface GetPlatformAlertsFacetRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
 }
 export interface PlatformAlertSourceKindFacetValue {
-  /** The source kind, as `source_kind` takes it. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking */
+  /** The source kind, as `source_kind` takes it. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking * `data_modeling` - Data modeling * `data_quality` - Data quality */
   value: PlatformAlertConfigurationSourceKindEnum;
   /** How many alerts are of this source kind. */
   count: number;
@@ -1238,7 +1395,9 @@ export type ListPlatformAlertsRequestSourceKind =
   | "warehouse_destination"
   | "metrics"
   | "traces"
-  | "error_tracking";
+  | "error_tracking"
+  | "data_modeling"
+  | "data_quality";
 export interface ListPlatformAlertsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1250,7 +1409,7 @@ export interface ListPlatformAlertsRequest {
   limit?: number | undefined;
   /** The initial index from which to return the results. */
   offset?: number | undefined;
-  /** Only alerts of this source kind, such as metrics. A kind the caller cannot read returns no alerts. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking */
+  /** Only alerts of this source kind, such as metrics. A kind the caller cannot read returns no alerts. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking * `data_modeling` - Data modeling * `data_quality` - Data quality */
   source_kind?: ListPlatformAlertsRequestSourceKind | (string & {}) | undefined;
 }
 export type PaginatedPlatformAlertConfigurationListResultsList = Array<PlatformAlertConfiguration>;
@@ -1260,19 +1419,49 @@ export interface PaginatedPlatformAlertConfigurationList {
   previous?: string | null | undefined;
   results: PaginatedPlatformAlertConfigurationListResultsList;
 }
+export type ListPlatformAlertsDestinationsRequestSourceKindItem =
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type ListPlatformAlertsDestinationsRequestSourceKindList = Array<
+  ListPlatformAlertsDestinationsRequestSourceKindItem | (string & {})
+>;
 export interface ListPlatformAlertsDestinationsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: ListPlatformAlertsDestinationsRequestSourceKindList | undefined;
 }
 export type ListPlatformAlertsDestinationsResponseBodyList = Array<PlatformAlertDestination>;
 export type ListPlatformAlertsDestinationsResponse = ListPlatformAlertsDestinationsResponseBodyList;
+export type ListPlatformAlertsEventsRequestSourceKindItem =
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type ListPlatformAlertsEventsRequestSourceKindList = Array<
+  ListPlatformAlertsEventsRequestSourceKindItem | (string & {})
+>;
 export interface ListPlatformAlertsEventsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
   /** Most events to return, newest first. Up to 100. */
   limit?: number | undefined;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: ListPlatformAlertsEventsRequestSourceKindList | undefined;
 }
 /** * `check` - Check * `enable` - Enable * `disable` - Disable * `snooze` - Snooze * `unsnooze` - Unsnooze * `reset` - Reset * `config_change` - Config change * `handback` - Handback */
 export type PlatformAlertEventKindEnum =
@@ -1306,26 +1495,154 @@ export interface PlatformAlertEvent {
 }
 export type ListPlatformAlertsEventsResponseBodyList = Array<PlatformAlertEvent>;
 export type ListPlatformAlertsEventsResponse = ListPlatformAlertsEventsResponseBodyList;
+export type PlatformAlertsDestinationsDeleteCreateRequestSourceKindItem =
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type PlatformAlertsDestinationsDeleteCreateRequestSourceKindList = Array<
+  PlatformAlertsDestinationsDeleteCreateRequestSourceKindItem | (string & {})
+>;
 /** IDs of the destinations to delete, as the list endpoint returns them. */
 export type PlatformAlertsDestinationsDeleteCreateRequestDestinationIdsList = Array<string>;
 export interface PlatformAlertsDestinationsDeleteCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: PlatformAlertsDestinationsDeleteCreateRequestSourceKindList | undefined;
   /** IDs of the destinations to delete, as the list endpoint returns them. */
   destination_ids: PlatformAlertsDestinationsDeleteCreateRequestDestinationIdsList;
 }
 export interface PlatformAlertsDestinationsDeleteCreateResponse {}
+export type PlatformAlertsDestroyRequestSourceKindItem =
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type PlatformAlertsDestroyRequestSourceKindList = Array<
+  PlatformAlertsDestroyRequestSourceKindItem | (string & {})
+>;
 export interface PlatformAlertsDestroyRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: PlatformAlertsDestroyRequestSourceKindList | undefined;
 }
 export interface PlatformAlertsDestroyResponse {}
+export type PlatformAlertsResetCreateRequestSourceKindItem =
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type PlatformAlertsResetCreateRequestSourceKindList = Array<
+  PlatformAlertsResetCreateRequestSourceKindItem | (string & {})
+>;
 export interface PlatformAlertsResetCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: PlatformAlertsResetCreateRequestSourceKindList | undefined;
+}
+export type UpdatePlatformAlertRequestSourceKindItem =
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type UpdatePlatformAlertRequestSourceKindList = Array<
+  UpdatePlatformAlertRequestSourceKindItem | (string & {})
+>;
+/** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+export type DataModelingPlatformAlertConfigurationEditLabelsMap = {
+  [key: string]: string | undefined;
+};
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+export type DataModelingPlatformAlertConfigurationEditAnnotationsMap = {
+  [key: string]: string | undefined;
+};
+/** The settings an edit can change. Each source kind subclasses it with a typed `source_config`. */
+export interface DataModelingPlatformAlertConfigurationEdit {
+  /** Product whose data the alert evaluates. It cannot change, so it must match the stored value. */
+  source_kind: string;
+  /** Human-readable name of the alert. */
+  name: string;
+  /** Whether the alert is evaluated on schedule. */
+  enabled: boolean;
+  /** Settings for a data_modeling alert. The bound the alert is evaluated against is under condition. */
+  source_config: DataModelingAlertConfig;
+  /** How the alert splits its results into instances. */
+  grouping: Grouping;
+  /** Blocked local time windows (HH:MM in the project timezone) when the alert does not notify. Null means no quiet hours. */
+  schedule_restriction: AlertScheduleRestriction | null;
+  /** Number of recent checks considered when deciding to fire. Most source kinds allow up to 10; metrics alerts allow up to 1441. */
+  evaluation_periods: number;
+  /** Number of breaching checks within evaluation_periods required to fire. Cannot exceed evaluation_periods. */
+  datapoints_to_alarm: number;
+  /** Minimum minutes between notifications for the same alert. */
+  cooldown_minutes: number;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
+  /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+  labels?: DataModelingPlatformAlertConfigurationEditLabelsMap | undefined;
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+  annotations?: DataModelingPlatformAlertConfigurationEditAnnotationsMap | undefined;
+}
+/** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+export type DataQualityPlatformAlertConfigurationEditLabelsMap = {
+  [key: string]: string | undefined;
+};
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+export type DataQualityPlatformAlertConfigurationEditAnnotationsMap = {
+  [key: string]: string | undefined;
+};
+/** The settings an edit can change. Each source kind subclasses it with a typed `source_config`. */
+export interface DataQualityPlatformAlertConfigurationEdit {
+  /** Product whose data the alert evaluates. It cannot change, so it must match the stored value. */
+  source_kind: string;
+  /** Human-readable name of the alert. */
+  name: string;
+  /** Whether the alert is evaluated on schedule. */
+  enabled: boolean;
+  /** Settings for a data_quality alert. The bound the alert is evaluated against is under condition. */
+  source_config: DataQualityAlertConfig;
+  /** How the alert splits its results into instances. */
+  grouping: Grouping;
+  /** Blocked local time windows (HH:MM in the project timezone) when the alert does not notify. Null means no quiet hours. */
+  schedule_restriction: AlertScheduleRestriction | null;
+  /** Number of recent checks considered when deciding to fire. Most source kinds allow up to 10; metrics alerts allow up to 1441. */
+  evaluation_periods: number;
+  /** Number of breaching checks within evaluation_periods required to fire. Cannot exceed evaluation_periods. */
+  datapoints_to_alarm: number;
+  /** Minimum minutes between notifications for the same alert. */
+  cooldown_minutes: number;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
+  /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+  labels?: DataQualityPlatformAlertConfigurationEditLabelsMap | undefined;
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+  annotations?: DataQualityPlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type ErrorTrackingPlatformAlertConfigurationEditLabelsMap = {
@@ -1619,6 +1936,8 @@ export interface WarehouseSourcePlatformAlertConfigurationEdit {
   annotations?: WarehouseSourcePlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 export type PlatformAlertConfigurationEdit =
+  | DataModelingPlatformAlertConfigurationEdit
+  | DataQualityPlatformAlertConfigurationEdit
   | ErrorTrackingPlatformAlertConfigurationEdit
   | InsightPlatformAlertConfigurationEdit
   | LogsPlatformAlertConfigurationEdit
@@ -1630,7 +1949,92 @@ export interface UpdatePlatformAlertRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: UpdatePlatformAlertRequestSourceKindList | undefined;
   body?: PlatformAlertConfigurationEdit | undefined;
+}
+export type UpdatePlatformAlertsPartialRequestSourceKindItem =
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type UpdatePlatformAlertsPartialRequestSourceKindList = Array<
+  UpdatePlatformAlertsPartialRequestSourceKindItem | (string & {})
+>;
+/** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+export type PatchedDataModelingPlatformAlertConfigurationEditLabelsMap = {
+  [key: string]: string | undefined;
+};
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+export type PatchedDataModelingPlatformAlertConfigurationEditAnnotationsMap = {
+  [key: string]: string | undefined;
+};
+/** The settings an edit can change. Each source kind subclasses it with a typed `source_config`. */
+export interface PatchedDataModelingPlatformAlertConfigurationEdit {
+  /** Product whose data the alert evaluates. It cannot change, so it must match the stored value. */
+  source_kind?: string | undefined;
+  /** Human-readable name of the alert. */
+  name?: string | undefined;
+  /** Whether the alert is evaluated on schedule. */
+  enabled?: boolean | undefined;
+  /** Settings for a data_modeling alert. The bound the alert is evaluated against is under condition. */
+  source_config?: DataModelingAlertConfig | undefined;
+  /** How the alert splits its results into instances. */
+  grouping?: Grouping | undefined;
+  /** Blocked local time windows (HH:MM in the project timezone) when the alert does not notify. Null means no quiet hours. */
+  schedule_restriction?: AlertScheduleRestriction | null | undefined;
+  /** Number of recent checks considered when deciding to fire. Most source kinds allow up to 10; metrics alerts allow up to 1441. */
+  evaluation_periods?: number | undefined;
+  /** Number of breaching checks within evaluation_periods required to fire. Cannot exceed evaluation_periods. */
+  datapoints_to_alarm?: number | undefined;
+  /** Minimum minutes between notifications for the same alert. */
+  cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
+  /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+  labels?: PatchedDataModelingPlatformAlertConfigurationEditLabelsMap | undefined;
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+  annotations?: PatchedDataModelingPlatformAlertConfigurationEditAnnotationsMap | undefined;
+}
+/** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+export type PatchedDataQualityPlatformAlertConfigurationEditLabelsMap = {
+  [key: string]: string | undefined;
+};
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+export type PatchedDataQualityPlatformAlertConfigurationEditAnnotationsMap = {
+  [key: string]: string | undefined;
+};
+/** The settings an edit can change. Each source kind subclasses it with a typed `source_config`. */
+export interface PatchedDataQualityPlatformAlertConfigurationEdit {
+  /** Product whose data the alert evaluates. It cannot change, so it must match the stored value. */
+  source_kind?: string | undefined;
+  /** Human-readable name of the alert. */
+  name?: string | undefined;
+  /** Whether the alert is evaluated on schedule. */
+  enabled?: boolean | undefined;
+  /** Settings for a data_quality alert. The bound the alert is evaluated against is under condition. */
+  source_config?: DataQualityAlertConfig | undefined;
+  /** How the alert splits its results into instances. */
+  grouping?: Grouping | undefined;
+  /** Blocked local time windows (HH:MM in the project timezone) when the alert does not notify. Null means no quiet hours. */
+  schedule_restriction?: AlertScheduleRestriction | null | undefined;
+  /** Number of recent checks considered when deciding to fire. Most source kinds allow up to 10; metrics alerts allow up to 1441. */
+  evaluation_periods?: number | undefined;
+  /** Number of breaching checks within evaluation_periods required to fire. Cannot exceed evaluation_periods. */
+  datapoints_to_alarm?: number | undefined;
+  /** Minimum minutes between notifications for the same alert. */
+  cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
+  /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+  labels?: PatchedDataQualityPlatformAlertConfigurationEditLabelsMap | undefined;
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+  annotations?: PatchedDataQualityPlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type PatchedErrorTrackingPlatformAlertConfigurationEditLabelsMap = {
@@ -1880,6 +2284,8 @@ export interface PatchedWarehouseSourcePlatformAlertConfigurationEdit {
   annotations?: PatchedWarehouseSourcePlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 export type PatchedPlatformAlertConfigurationEdit =
+  | PatchedDataModelingPlatformAlertConfigurationEdit
+  | PatchedDataQualityPlatformAlertConfigurationEdit
   | PatchedErrorTrackingPlatformAlertConfigurationEdit
   | PatchedInsightPlatformAlertConfigurationEdit
   | PatchedLogsPlatformAlertConfigurationEdit
@@ -1891,6 +2297,8 @@ export interface UpdatePlatformAlertsPartialRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: UpdatePlatformAlertsPartialRequestSourceKindList | undefined;
   body?: PatchedPlatformAlertConfigurationEdit | undefined;
 }
 export type CreatePlatformAlertError = BadRequest | Forbidden | Conflict | PosthogOpError;
@@ -2205,6 +2613,7 @@ function __c1(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2229,6 +2638,7 @@ function __c2(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2265,6 +2675,7 @@ function __c3(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           destination_ids: __S(208, __c13, 0),
         }).pipe(
           T.Http({
@@ -2291,6 +2702,7 @@ function __c5(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2308,6 +2720,7 @@ function __c6(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2325,6 +2738,7 @@ function __c7(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           body: S.optional(S.Unknown.pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -2343,6 +2757,7 @@ function __c8(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           body: S.optional(S.Unknown.pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -2505,6 +2920,7 @@ function __c15(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           type: S.String,
           slack_workspace_id: S.optional(S.Number),
           slack_channel_id: S.optional(S.String),
@@ -2551,6 +2967,7 @@ function __c17(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           snooze_until: S.NullOr(S.String),
         }).pipe(
           T.Http({
@@ -2569,6 +2986,7 @@ function __c18(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           grouping_key: S.String,
           snooze_until: S.NullOr(S.String),
         }).pipe(
@@ -2588,6 +3006,7 @@ function __c19(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",

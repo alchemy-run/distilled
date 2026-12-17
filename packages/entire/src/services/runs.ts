@@ -65,7 +65,7 @@ export interface RunVersionRef {
   version: number;
 }
 export interface RunError {
-  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance) or failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected); null otherwise. */
+  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance), failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected), hit the free plan's per-run cost cap (free_run_cap), or never started because Core's runner admission stayed unavailable (admission_unavailable); null otherwise. */
   code: string | null;
   message: string;
 }
@@ -78,29 +78,22 @@ export interface RunEvent {
 export type RunEventsList = Array<RunEvent>;
 /** level only: the levels, lowest first. */
 export type WorkflowOutputFieldLevelsList = Array<string>;
-/** eval only, and always on it: which readings are good, as a run's signal says it; neutral when the file sets none. */
-export type WorkflowOutputFieldPolarity = "higher_is_better" | "lower_is_better" | "neutral";
-/** level: one of levels. text_list: a list of texts, written [text] in the file. */
-export type WorkflowOutputFieldType =
-  | "boolean"
-  | "percent"
-  | "number"
-  | "level"
-  | "text"
-  | "text_list";
+/** Only on the score, the one field the Change shows as the agent's reading: which values are good. */
+export type WorkflowOutputFieldPolarity = "higher_is_better" | "lower_is_better";
+/** level: one of levels. text: a text, cut where it runs over the limit and stored as {text, truncated}. */
+export type WorkflowOutputFieldType = "boolean" | "level" | "text";
 export interface WorkflowOutputField {
-  /** eval only: the name a Change shows for the reading; absent when the file sets none. */
-  label?: string | undefined;
+  /** What the field means, as the file writes it; the model is given it. */
+  description: string;
   /** level only: the levels, lowest first. */
   levels?: WorkflowOutputFieldLevelsList | null | undefined;
-  /** The field's name; eval is the reading a Change shows. */
   name: string;
-  /** eval only, and always on it: which readings are good, as a run's signal says it; neutral when the file sets none. */
+  /** Only on the score, the one field the Change shows as the agent's reading: which values are good. */
   polarity?: WorkflowOutputFieldPolarity | undefined;
-  /** level: one of levels. text_list: a list of texts, written [text] in the file. */
+  /** level: one of levels. text: a text, cut where it runs over the limit and stored as {text, truncated}. */
   type: WorkflowOutputFieldType;
 }
-/** The fields a workflow agent's run reports besides the signal, its eval, as the run pinned them; absent when there are none. */
+/** The fields a workflow agent's run reports, as the run pinned them; the one with a polarity is its score, the signal. Absent when there are none. */
 export type RunModeFieldsList = Array<WorkflowOutputField>;
 export type RunModeKind = "review" | "write";
 /** Null for a write run, which is given no output schema. */
@@ -113,22 +106,22 @@ export interface RunModeReviewed {
   head_sha: string;
 }
 /** level only: the levels, lowest first. */
-export type RunModeSignalLevelsList = Array<string>;
+export type AgentSignalLevelsList = Array<string>;
 /** Which readings are good. */
-export type RunModeSignalPolarity = "higher_is_better" | "lower_is_better" | "neutral";
+export type AgentSignalPolarity = "higher_is_better" | "lower_is_better" | "neutral";
 /** boolean (true/false), percent (0-100), size (small, medium, large) or level (one of levels; a workflow agent's eval only). */
-export type RunModeSignalValueType = "boolean" | "percent" | "size" | "level";
-export interface RunModeSignal {
+export type AgentSignalValueType = "boolean" | "percent" | "size" | "level";
+export interface AgentSignal {
   /** level only: the levels, lowest first. */
-  levels?: RunModeSignalLevelsList | null | undefined;
+  levels?: AgentSignalLevelsList | null | undefined;
   /** Which readings are good. */
-  polarity: RunModeSignalPolarity;
+  polarity: AgentSignalPolarity;
   /** boolean (true/false), percent (0-100), size (small, medium, large) or level (one of levels; a workflow agent's eval only). */
-  value_type: RunModeSignalValueType;
+  value_type: AgentSignalValueType;
 }
 export interface RunMode {
   contract_version: string;
-  /** The fields a workflow agent's run reports besides the signal, its eval, as the run pinned them; absent when there are none. */
+  /** The fields a workflow agent's run reports, as the run pinned them; the one with a polarity is its score, the signal. Absent when there are none. */
   fields?: RunModeFieldsList | null | undefined;
   kind: RunModeKind;
   /** Null for a write run, which is given no output schema. */
@@ -136,7 +129,8 @@ export interface RunMode {
   /** SHA-256 of the exact output schema the harness was given (full schema in the snapshot); empty for a write run. */
   output_schema_sha256: string;
   reviewed: RunModeReviewed;
-  signal: RunModeSignal;
+  /** The signal descriptor the run reports, as the run pinned it. A write run shows as boolean, higher_is_better, and reports no reading; null for the run of a workflow agent that declares no score. */
+  signal: AgentSignal | null;
 }
 export interface RunOutput {
   text: string | null;
@@ -215,8 +209,9 @@ export interface RunReviewChangesResult {
   prior_findings: RunReviewChangesResultPriorFindingsList | null;
   /** The Trail review that published the findings (GET the review snapshot to see their status); null only if the link is unreadable. */
   review_id: string | null;
-  signal: RunSignalReading;
-  /** The review as a whole; null for a result from before summaries. */
+  /** The signal reading; null for the run of a workflow agent that declares no score. */
+  signal: RunSignalReading | null;
+  /** The review as a whole; null for a result from before summaries, and for a workflow agent's run, which reports none. */
   summary: string | null;
 }
 export interface RunRuntime {
@@ -671,7 +666,7 @@ export const cancelRepoRun: API.OperationMethod<
 }));
 
 export type CreateProjectAgentRunError = EntireOpError;
-/** Run an agent Starts one run of the agent on one of a Trail's Changes, in the Change's repository, which the agent must select: it pins the agent's current version (for a preset agent, the preset as it is now), its Environment and the Change's commits into an immutable snapshot, and queues it for the worker. A paused agent still runs when asked to by a caller with canManageAgents. Idempotency-Key is required: an identical repeat returns the first run even after the agent was edited or archived. Project read access admits the caller; anyone else reads the project as not found. A repository's readers act through its own run routes (/repos/{repo_id}/runs). Requires push on the repository (automation principals also project write or manage); without canManageAgents only an enabled agent runs. Served only by the project's primary processing cell. */
+/** Run an agent Starts one run of the agent on one of a Trail's Changes, in the Change's repository, which the agent must select: it pins the agent's current version (for a preset agent, the preset as it is now), its Environment and the Change's commits into an immutable snapshot, and queues it for the worker. A paused agent still runs when asked to by a caller with canManageAgents. A workflow's agent is not found here (404): it starts at POST /repos/{repo_id}/runs. Idempotency-Key is required: an identical repeat returns the first run even after the agent was edited or archived. Project read access admits the caller; anyone else reads the project as not found. A repository's readers act through its own run routes (/repos/{repo_id}/runs). Requires push on the repository (automation principals also project write or manage); without canManageAgents only an enabled agent runs. Served only by the project's primary processing cell. */
 export const createProjectAgentRun: API.OperationMethod<
   CreateProjectAgentRunRequest,
   Run,
@@ -689,7 +684,7 @@ export const createProjectAgentRun: API.OperationMethod<
 }));
 
 export type CreateRepoRunError = EntireOpError;
-/** Run an agent on a repository's Change Starts one run of the agent on a Change in this repository, as POST /{host}/{project}/agents/{id}/runs does. A Change in another repository reads as none (422). Requires pull on the repository, and push to start, retry or cancel; nothing of the project that owns it. billing_subject is returned only to the project's readers, events and diagnostic only with push or canManageAgents, and the agent's configuration only with canManageAgents. A plugin installation token with agents:run and pull, without project write or manage, starts runs of the project's enabled agents in place of push (a write run still needs push), and reads, retries and cancels only the runs its installation started; any other run is 404, and events and diagnostic are always empty and null for it. */
+/** Run an agent on a repository's Change Starts one run of the agent on a Change in this repository, a workflow's agent included, which starts only here; a project's agent starts as POST /{host}/{project}/agents/{id}/runs does. A Change in another repository reads as none (422). A workflow agent's refusal carries its code: workflow_disabled, agent_removed (removed from the default branch before the Change's head was pinned), workflow_invalid (its file has errors) and added_after_push (the Change's head predates it: push or update the branch) are 409; workflows_updating is 503, retry in a few seconds. Requires pull on the repository, and push to start, retry or cancel; nothing of the project that owns it. billing_subject is returned only to the project's readers, events and diagnostic only with push or canManageAgents, and the agent's configuration only with canManageAgents. A plugin installation token with agents:run and pull, without project write or manage, starts runs of the project's enabled agents in place of push (a write run still needs push), and reads, retries and cancels only the runs its installation started; any other run is 404, and events and diagnostic are always empty and null for it. */
 export const createRepoRun: API.OperationMethod<
   CreateRepoRunRequest,
   Run,
@@ -912,7 +907,7 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          label: S.optional(S.String),
+          description: S.String,
           levels: S.optional(S.NullOr(__S(35, __c1, 3))),
           name: S.String,
           polarity: S.optional(S.String),
@@ -936,7 +931,7 @@ function __c1(j: number): any {
           polarity: S.String,
           value_type: S.String,
         }),
-      ).annotate({ identifier: "RunModeSignal" });
+      ).annotate({ identifier: "AgentSignal" });
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -946,7 +941,7 @@ function __c1(j: number): any {
           output_mode: S.NullOr(S.String),
           output_schema_sha256: S.String,
           reviewed: __S(38, __c1, 6),
-          signal: __S(39, __c1, 7),
+          signal: S.NullOr(__S(39, __c1, 7)),
         }),
       ).annotate({ identifier: "RunMode" });
     case 9:
@@ -1022,7 +1017,7 @@ function __c1(j: number): any {
           findings: S.NullOr(__S(47, __c1, 15)),
           prior_findings: S.NullOr(__S(49, __c1, 17)),
           review_id: S.NullOr(S.String),
-          signal: __S(50, __c1, 18),
+          signal: S.NullOr(__S(50, __c1, 18)),
           summary: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "RunReviewChangesResult" });

@@ -763,8 +763,8 @@ function __c2(j: number): any {
           templateID: S.String.pipe(T.Label()),
           nextToken: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          statuses: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          tags: S.optional(__S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          statuses: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          tags: S.optional(__S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/templates/{templateID}/builds", code: 200 })),
       ).annotate({ identifier: "ListTemplateBuildsRequest" });
     case 2:

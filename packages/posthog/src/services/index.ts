@@ -145,6 +145,7 @@ export * as saved from "./saved.ts";
 export * as scheduled_changes from "./scheduled_changes.ts";
 export * as schema_property_groups from "./schema_property_groups.ts";
 export * as sdk_health from "./sdk_health.ts";
+export * as secret_requests from "./secret_requests.ts";
 export * as session_recordings from "./session_recordings.ts";
 export * as sessions from "./sessions.ts";
 export * as signals from "./signals.ts";

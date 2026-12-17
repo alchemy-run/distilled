@@ -1016,11 +1016,16 @@ export interface ListAttackSurfaceReportIssueTypesResponse {
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
+export interface StartEndParams {
+  /** Defaults to the current date. */
+  end?: string | undefined;
+  /** Defaults to 30 days before the end parameter value. */
+  start?: string | undefined;
+}
 export interface ListDnsRequest {
   /** Identifier. */
   accountId: string;
-  end?: string | undefined;
-  start?: string | undefined;
+  startEndParams?: StartEndParams | undefined;
   ipv4?: string | undefined;
   /** Requested page within paginated list of results. */
   page?: number | undefined;
@@ -1787,8 +1792,8 @@ export const listDns: API.OperationMethod<
   ListDnsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<ListDnsRequest>,
-  output: __S(267, __c33, 3) as any as S.Schema<ListDnsResponse>,
+  input: __S(265, __c33, 1) as any as S.Schema<ListDnsRequest>,
+  output: __S(268, __c33, 4) as any as S.Schema<ListDnsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2950,9 +2955,17 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          end: S.optional(S.String),
+          start: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StartEndParams" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          end: S.optional(S.String.pipe(T.Query())),
-          start: S.optional(S.String.pipe(T.Query())),
+          startEndParams: S.optional(
+            __S(264, __c33, 0).pipe(T.Query("start_end_params"), T.QueryParams()),
+          ),
           ipv4: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
@@ -2960,7 +2973,7 @@ function __c33(j: number): any {
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/intel/dns", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDnsRequest" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           firstSeen: S.optional(S.NullOr(S.String).pipe(T.Body("first_seen"))),
@@ -2968,15 +2981,15 @@ function __c33(j: number): any {
           lastSeen: S.optional(S.NullOr(S.String).pipe(T.Body("last_seen"))),
         }),
       ).annotate({ identifier: "ListDnsResponseReverseRecord" });
-    case 2:
-      return S.Array(__S(265, __c33, 1));
     case 3:
+      return S.Array(__S(266, __c33, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.NullOr(S.Number)),
           page: S.optional(S.NullOr(S.Number)),
           perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
-          reverseRecords: S.optional(S.NullOr(__S(266, __c33, 2)).pipe(T.Body("reverse_records"))),
+          reverseRecords: S.optional(S.NullOr(__S(267, __c33, 3)).pipe(T.Body("reverse_records"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDnsResponse" });
   }

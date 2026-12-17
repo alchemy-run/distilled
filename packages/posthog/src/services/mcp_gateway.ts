@@ -142,7 +142,7 @@ export interface ResolvedToolPolicy {
   input_schema: ResolvedToolPolicyInputSchemaMap;
   /** Whether the canonical gateway heuristic treats this tool as destructive. */
   is_destructive: boolean;
-  /** Whether the tool only reads data: the server marks it readOnlyHint and its name starts with a read verb and has no write or destructive verb. */
+  /** Whether the gateway classifies the tool as read-only. It requires readOnlyHint, a leading read verb, and no destructive verb or hint. A write verb disqualifies the tool unless the catalog lists an exception for the exact server URL and tool name. */
   is_read_only: boolean;
   /** Effective state for the scope. * `approved` - Approved * `needs_approval` - Needs approval * `do_not_use` - Do not use */
   policy_state: MCPToolApprovalStateEnum;

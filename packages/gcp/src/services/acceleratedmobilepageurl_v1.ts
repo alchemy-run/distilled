@@ -114,14 +114,14 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type BatchGetAmpUrlsRequestLookupStrategyEnum = "FETCH_LIVE_DOC" | "IN_INDEX_DOC";
 export type StringList = Array<string>;
+export type BatchGetAmpUrlsRequestLookupStrategyEnum = "FETCH_LIVE_DOC" | "IN_INDEX_DOC";
 /** AMP URL request for a batch of URLs. */
 export interface BatchGetAmpUrlsRequest {
-  /** The lookup_strategy being requested. */
-  lookupStrategy?: BatchGetAmpUrlsRequestLookupStrategyEnum | (string & {}) | undefined;
   /** List of URLs to look up for the paired AMP URLs. The URLs are case-sensitive. Up to 50 URLs per lookup (see [Usage Limits](/amp/cache/reference/limits)). */
   urls?: StringList | undefined;
+  /** The lookup_strategy being requested. */
+  lookupStrategy?: BatchGetAmpUrlsRequestLookupStrategyEnum | (string & {}) | undefined;
 }
 export interface BatchGetAmpUrlsRequest_ extends BatchGetAmpUrlsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -146,12 +146,12 @@ export type AmpUrlErrorErrorCodeEnum =
   | "URL_IS_INVALID_AMP";
 /** AMP URL Error resource for a requested URL that couldn't be found. */
 export interface AmpUrlError {
-  /** The error code of an API call. */
-  errorCode?: AmpUrlErrorErrorCodeEnum | undefined;
-  /** The original non-AMP URL. */
-  originalUrl?: string | undefined;
   /** An optional descriptive error message. */
   errorMessage?: string | undefined;
+  /** The original non-AMP URL. */
+  originalUrl?: string | undefined;
+  /** The error code of an API call. */
+  errorCode?: AmpUrlErrorErrorCodeEnum | undefined;
 }
 export type AmpUrlErrorList = Array<AmpUrlError>;
 /** Batch AMP URL response. */
@@ -187,8 +187,8 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          lookupStrategy: S.optional(S.String),
           urls: S.optional(__S(0, __c0, 0)),
+          lookupStrategy: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchGetAmpUrlsRequest" });
     case 2:
@@ -219,9 +219,9 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          errorCode: S.optional(S.String),
-          originalUrl: S.optional(S.String),
           errorMessage: S.optional(S.String),
+          originalUrl: S.optional(S.String),
+          errorCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "AmpUrlError" });
     case 6:

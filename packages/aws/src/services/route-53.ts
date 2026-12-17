@@ -758,6 +758,7 @@ export type VPCRegion =
   | "ap-southeast-6"
   | "us-isob-west-1"
   | "eusc-de-east-1"
+  | "sa-west-1"
   | (string & {});
 export type VPCId = string;
 export interface VPC {
@@ -857,6 +858,7 @@ export type ResourceRecordSetRegion =
   | "ap-east-2"
   | "ap-southeast-6"
   | "eusc-de-east-1"
+  | "sa-west-1"
   | (string & {});
 export type GeoLocationContinentCode = string;
 export type GeoLocationCountryCode = string;
@@ -1065,6 +1067,7 @@ export type CloudWatchRegion =
   | "ap-southeast-6"
   | "us-isob-west-1"
   | "eusc-de-east-1"
+  | "sa-west-1"
   | (string & {});
 export type AlarmName = string;
 export interface AlarmIdentifier {
@@ -4735,12 +4738,13 @@ export type ListHostedZonesByVPCError = InvalidInput | InvalidPaginationToken | 
  * For more information, see Access Management
  * in the *Amazon Web Services General Reference*.
  */
-export const listHostedZonesByVPC: API.OperationMethod<
+export const listHostedZonesByVPC: API.PaginatedOperationMethod<
   ListHostedZonesByVPCRequest & RegionInput,
   ListHostedZonesByVPCResponse,
   ListHostedZonesByVPCError,
-  Credentials | HttpClient.HttpClient
-> = /*@__PURE__*/ API.make(() => ({
+  Credentials | HttpClient.HttpClient,
+  HostedZoneSummary
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(704, __c44, 0) as any as S.Schema<ListHostedZonesByVPCRequest>,
   output: __S(708, __c44, 4) as any as S.Schema<ListHostedZonesByVPCResponse>,
   errors: [InvalidInput, InvalidPaginationToken],
@@ -4748,9 +4752,15 @@ export const listHostedZonesByVPC: API.OperationMethod<
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListHostedZonesByVPC",
+  pagination: {
+    inputToken: "NextToken",
+    outputToken: "NextToken",
+    items: "HostedZoneSummaries",
+    pageSize: "MaxItems",
+  } as const,
   telemetry: TELEMETRY,
   span: "ListHostedZonesByVPC",
-}));
+})) as any;
 
 export type ListQueryLoggingConfigsError =
   | InvalidInput

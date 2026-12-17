@@ -97,13 +97,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.prisma#GetV1ProjectsByProjectIdDatabases/errors/-",
-      "value": {
-        "target": "com.prisma#UnprocessableEntity"
-      }
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.prisma#GetV1IntegrationsById/errors/-",
       "value": {
         "target": "com.prisma#UnprocessableEntity"
@@ -112,13 +105,6 @@
     {
       "op": "add",
       "path": "/shapes/com.prisma#DeleteV1IntegrationsById/errors/-",
-      "value": {
-        "target": "com.prisma#UnprocessableEntity"
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.prisma#GetV1WorkspacesByWorkspaceIdIntegrations/errors/-",
       "value": {
         "target": "com.prisma#UnprocessableEntity"
       }

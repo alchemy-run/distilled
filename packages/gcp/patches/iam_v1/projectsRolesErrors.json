@@ -1,0 +1,313 @@
+{
+  "description": "Type the custom-role errors of projects.roles. Discovery only attaches the generic NotFound/Forbidden/BadRequest/Conflict, and four different FAILED_PRECONDITION states (role_id reserved by a soft-deleted role, update of a deleted role, delete of a deleted role, undelete of a live role) all landed as one BadRequest, so an idempotent delete or an undelete-on-redeploy could not tell them apart. Every matcher needs both the status and the message, captured live 2026-12-15 against projects.roles in a test project: get/delete/undelete/patch of a missing role -> 404 'The role named projects/{p}/roles/{id} was not found.'; create of an existing id -> 409 'A role named {id} in projects/{p} already exists.'; create of a soft-deleted id -> 400 \"You can't create a role with role_id ({id}) where there is an existing role with that role_id in a deleted state.\"; patch of a deleted role -> 400 \"You can't update a role (projects/{p}/roles/{id}) which is in a deleted state.\"; delete of a deleted role -> 400 \"You can't delete role_id (projects/{p}/roles/{id}) as it is already deleted.\"; undelete of a live role -> 400 'A role that is not deleted cannot be undeleted.'; create with permission nope.nope.nope -> 400 'Permission nope.nope.nope is not valid.'; create with role_id a-b -> 400 'The role_id \"a-b\" is invalid. It doesn't match pattern ...'; get/create in an inaccessible or missing project -> 403 \"You don't have permission to get the role at ...\" / \"... to create a role in projects/{p}.\"",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#RoleNotFound",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The custom role does not exist (HTTP 404 NOT_FOUND 'The role named {name} was not found.').",
+          "com.gcp.protocols#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "The role named"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#RoleAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "A custom role with this role_id already exists in the project (HTTP 409 ALREADY_EXISTS).",
+          "com.gcp.protocols#errorMatchers": [
+            {
+              "status": 409,
+              "message": {
+                "includes": "already exists"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#RoleIdReserved",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The role_id belongs to a soft-deleted role, which reserves it for 37 days (HTTP 400 FAILED_PRECONDITION). Undelete the role instead of creating it.",
+          "com.gcp.protocols#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "existing role with that role_id in a deleted state"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#RoleDeleted",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The custom role is soft-deleted and cannot be updated until it is undeleted (HTTP 400 FAILED_PRECONDITION).",
+          "com.gcp.protocols#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "which is in a deleted state"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#RoleAlreadyDeleted",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The custom role is already soft-deleted (HTTP 400 FAILED_PRECONDITION). Deleting it again is a no-op for an idempotent delete.",
+          "com.gcp.protocols#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "as it is already deleted"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#RoleNotDeleted",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The custom role is not deleted, so there is nothing to undelete (HTTP 400 FAILED_PRECONDITION).",
+          "com.gcp.protocols#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "A role that is not deleted cannot be undeleted"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#InvalidRolePermission",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "A permission in includedPermissions does not exist or cannot be used in custom roles (HTTP 400 INVALID_ARGUMENT 'Permission {permission} is not valid.').",
+          "com.gcp.protocols#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "is not valid"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#InvalidRoleId",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The role_id does not match [a-zA-Z0-9_.]{3,64} (HTTP 400 INVALID_ARGUMENT).",
+          "com.gcp.protocols#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "The role_id"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#RolePermissionDenied",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "smithy.api#documentation": "The caller lacks the IAM permission for this custom-role operation, or the project does not exist (HTTP 403 PERMISSION_DENIED). A newly granted roles/iam.roleAdmin binding can take a moment to propagate.",
+          "com.gcp.protocols#errorMatchers": [
+            {
+              "status": 403,
+              "message": {
+                "includes": "You don't have permission to"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#GetProjectsRoles/errors/-",
+      "value": {
+        "target": "com.gcp.iam_v1#RoleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#DeleteProjectsRoles/errors/-",
+      "value": {
+        "target": "com.gcp.iam_v1#RoleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#UndeleteProjectsRoles/errors/-",
+      "value": {
+        "target": "com.gcp.iam_v1#RoleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#PatchProjectsRoles/errors/-",
+      "value": {
+        "target": "com.gcp.iam_v1#RoleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#CreateProjectsRoles/errors/-",
+      "value": {
+        "target": "com.gcp.iam_v1#RoleAlreadyExists"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#CreateProjectsRoles/errors/-",
+      "value": {
+        "target": "com.gcp.iam_v1#RoleIdReserved"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#PatchProjectsRoles/errors/-",
+      "value": {
+        "target": "com.gcp.iam_v1#RoleDeleted"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#DeleteProjectsRoles/errors/-",
+      "value": {
+        "target": "com.gcp.iam_v1#RoleAlreadyDeleted"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#UndeleteProjectsRoles/errors/-",
+      "value": {
+        "target": "com.gcp.iam_v1#RoleNotDeleted"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#CreateProjectsRoles/errors/-",
+      "value": {
+        "target": "com.gcp.iam_v1#InvalidRolePermission"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#PatchProjectsRoles/errors/-",
+      "value": {
+        "target": "com.gcp.iam_v1#InvalidRolePermission"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#CreateProjectsRoles/errors/-",
+      "value": {
+        "target": "com.gcp.iam_v1#InvalidRoleId"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#GetProjectsRoles/errors/-",
+      "value": {
+        "target": "com.gcp.iam_v1#RolePermissionDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#CreateProjectsRoles/errors/-",
+      "value": {
+        "target": "com.gcp.iam_v1#RolePermissionDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#PatchProjectsRoles/errors/-",
+      "value": {
+        "target": "com.gcp.iam_v1#RolePermissionDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#DeleteProjectsRoles/errors/-",
+      "value": {
+        "target": "com.gcp.iam_v1#RolePermissionDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.iam_v1#UndeleteProjectsRoles/errors/-",
+      "value": {
+        "target": "com.gcp.iam_v1#RolePermissionDenied"
+      }
+    }
+  ]
+}

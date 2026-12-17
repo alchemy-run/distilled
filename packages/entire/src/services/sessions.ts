@@ -492,11 +492,15 @@ export type ResolveSessionNamesBatchRequestIncludeList = Array<
 >;
 /** Session ids to resolve under this repo */
 export type SessionNamesBatchRepoRefsSessionIdsList = Array<string>;
+/** Matters only when this repo stores its own sessions and other code repos store theirs in it too. include returns those other repos' sessions as well; exclude returns only sessions linked to this repo's own commits. */
+export type SessionNamesBatchRepoRefsSharedStorage = "include" | "exclude";
 export interface SessionNamesBatchRepoRefs {
   /** Code repo id (ULID) */
   repoId: string;
   /** Session ids to resolve under this repo */
   sessionIds: SessionNamesBatchRepoRefsSessionIdsList | null;
+  /** Matters only when this repo stores its own sessions and other code repos store theirs in it too. include returns those other repos' sessions as well; exclude returns only sessions linked to this repo's own commits. */
+  sharedStorage?: SessionNamesBatchRepoRefsSharedStorage | (string & {}) | undefined;
 }
 /** Repo groups to resolve; the total session ids across groups is capped at 500 */
 export type ResolveSessionNamesBatchRequestReposList = Array<SessionNamesBatchRepoRefs>;
@@ -794,7 +798,7 @@ export const resolveSessionNames: API.OperationMethod<
 }));
 
 export type ResolveSessionNamesBatchError = EntireOpError;
-/** Resolve sessions' display names and list rows across repos The cross-repo batch form of the per-repo sessions:resolve-names: one call resolves session display names (and, with include:["rows"], full list rows) for every repo group on a search page, keyed by the requested repo id. Authorization is per repo -- a repo the caller cannot read (including its checkpoint-storage repo when that is separate), that this region does not host, or whose read failed is silently absent from the response, and its ids must be treated as unanswered, not as authoritatively absent. Session ids unknown to a RESOLVED repo are absent from that repo's maps, which IS authoritative. The total session ids across all groups is capped at 500 (one search page). Row items carry the stored ingest-time author login; this read performs no live identity resolve (the search caller renders authors from its own index), so it stays cell-local. */
+/** Resolve sessions' display names and list rows across repos The cross-repo batch form of the per-repo sessions:resolve-names: one call resolves session display names (and, with include:["rows"], full list rows) for every repo group on a search page, keyed by the requested repo id. Authorization is per repo -- a repo the caller cannot read (including its checkpoint-storage repo when that is separate), that this cell does not serve as processing primary, or whose read failed is silently absent from the response, and its ids must be treated as unanswered, not as authoritatively absent. Session ids unknown to a RESOLVED repo are absent from that repo's maps, which IS authoritative. Sessions are scoped to those linked to the repo by an ingested commit; a session whose commit has not been ingested yet is absent. When several code repos store their sessions in one storage repo, each gets only its own. The one exception is a repo that is itself that storage repo: by default it also returns the other repos' sessions, and sharedStorage:"exclude" limits it to its own. The total session ids across all groups is capped at 500 (one search page). Row items carry the stored ingest-time author login; this read performs no live identity resolve (the search caller renders authors from its own index), so it stays cell-local. */
 export const resolveSessionNamesBatch: API.OperationMethod<
   ResolveSessionNamesBatchRequest,
   SessionNamesBatchResolveOutputBody,
@@ -1046,6 +1050,7 @@ function __c8(j: number): any {
         S.Struct({
           repoId: S.String,
           sessionIds: S.NullOr(__S(480, __c15, 0)),
+          sharedStorage: S.optional(S.String),
         }),
       ).annotate({ identifier: "SessionNamesBatchRepoRefs" });
     case 1:

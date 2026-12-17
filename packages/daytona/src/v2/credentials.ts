@@ -35,7 +35,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { invalidLabel } from "@distilled.cloud/core/protocol-http";
+import { checkLabel } from "@distilled.cloud/core/protocol-http";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -182,19 +182,15 @@ const hasControl = (value: string): boolean =>
 /**
  * A sandbox id goes into the toolbox URL's path as one segment: not blank,
  * no `/`, `?`, `#` or control character, and none of what core's
- * `invalidLabel` refuses (`.`, `..`, a lone UTF-16 surrogate).
+ * `checkLabel` refuses (`.`, `..`, a lone UTF-16 surrogate).
  */
-const checkSandboxId = (sandboxId: string | undefined): Effect.Effect<void, ConfigError> =>
-  sandboxId === undefined
-    ? Effect.void
-    : sandboxId.trim() === "" ||
-        /[/?#]/.test(sandboxId) ||
-        hasControl(sandboxId) ||
-        invalidLabel("sandboxId", sandboxId) !== undefined
-      ? invalid(
-          `Daytona sandboxId must be one non-empty path segment, got ${JSON.stringify(String(sandboxId))}`,
-        )
-      : Effect.void;
+const checkSandboxId = (sandboxId: string | undefined): Effect.Effect<void, ConfigError> => {
+  if (sandboxId === undefined) return Effect.void;
+  const message = `Daytona sandboxId must be one non-empty path segment, got ${JSON.stringify(String(sandboxId))}`;
+  return sandboxId.trim() === "" || /[/?#]/.test(sandboxId) || hasControl(sandboxId)
+    ? invalid(message)
+    : checkLabel("sandboxId", sandboxId).pipe(Effect.mapError(() => new ConfigError({ message })));
+};
 
 /** A region goes into the `x-daytona-region` header. */
 const checkRegion = (region: string | undefined): Effect.Effect<void, ConfigError> =>

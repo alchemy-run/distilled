@@ -413,11 +413,13 @@ export const followSessionCommandLogs = (request: {
   readonly sessionId: string;
   readonly commandId: string;
 }): Stream.Stream<LogOutput, ToolboxSocketOpenError | InvalidInput, ToolboxSocketContext> => {
-  const sessionId = encodeLabel("sessionId", request.sessionId);
-  if (sessionId instanceof InvalidInput) return Stream.fail(sessionId);
-  const commandId = encodeLabel("commandId", request.commandId);
-  if (commandId instanceof InvalidInput) return Stream.fail(commandId);
-  return followLogs(`/process/session/${sessionId}/command/${commandId}/logs`);
+  return Stream.unwrap(
+    Effect.gen(function* () {
+      const sessionId = yield* encodeLabel("sessionId", request.sessionId);
+      const commandId = yield* encodeLabel("commandId", request.commandId);
+      return followLogs(`/process/session/${sessionId}/command/${commandId}/logs`);
+    }),
+  );
 };
 
 /**
@@ -605,10 +607,9 @@ export const createPty = (
 export const connectPty = (request: {
   readonly sessionId: string;
 }): Effect.Effect<PtyConnection, PtyError | InvalidInput, ToolboxSocketContext | Scope.Scope> => {
-  const sessionId = encodeLabel("sessionId", request.sessionId);
-  return sessionId instanceof InvalidInput
-    ? Effect.fail(sessionId)
-    : attachPty(request.sessionId, `/process/pty/${sessionId}/connect`, {});
+  return Effect.flatMap(encodeLabel("sessionId", request.sessionId), (sessionId) =>
+    attachPty(request.sessionId, `/process/pty/${sessionId}/connect`, {}),
+  );
 };
 
 // ---------------------------------------------------------------------------

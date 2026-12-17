@@ -5,7 +5,8 @@
  * based on Smithy HTTP trait annotations.
  */
 
-import { InvalidInput, invalidHostLabel, invalidLabel } from "@distilled.cloud/core/protocol-http";
+import { checkLabel, InvalidInput, invalidHostLabel } from "@distilled.cloud/core/protocol-http";
+import * as Effect from "effect/Effect";
 import type * as AST from "effect/SchemaAST";
 import type { Request } from "../client/request.ts";
 import {
@@ -25,12 +26,12 @@ import { formatHeaderList, toBase64Header } from "./headers.ts";
 /**
  * Percent-encode a URI label value: everything except RFC 3986 unreserved
  * characters, so "/" becomes "%2F" (Smithy / AWS SDK `extendedEncodeURIComponent`).
- * The caller first checks the value with core's `invalidLabel`, which refuses
+ * The caller first checks the value with core's `checkLabel`, which refuses
  * a string that holds half of an emoji (a lone UTF-16 surrogate, such as
  * `"\ud83d"`): `encodeURIComponent` throws on one.
  */
 export const encodeLabel = (value: string): string =>
-  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). Every caller refuses such a value first (invalidLabel); this runs on every call
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). Every caller refuses such a value first (core `checkLabel`, through `checkLabels`); this runs on every call
   encodeURIComponent(value).replace(
     /[!'()*]/g,
     (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase(),
@@ -123,14 +124,44 @@ const bindingsOf = (ast: AST.AST): ReadonlyArray<MemberBinding> => {
   return members;
 };
 
+const labelBindings = /*@__PURE__*/ new WeakMap<AST.AST, ReadonlyArray<MemberBinding>>();
+
+/**
+ * Check each @httpLabel value of `input` with core `checkLabel`: fails with
+ * the {@link InvalidInput} of a value that would address another resource
+ * (`""`, `.`, `..`: S3 `DeleteObject` with `Key: ""` would address the
+ * bucket) or that no encoding can carry (a lone UTF-16 surrogate).
+ * `undefined` when the input has no label members, so a request without
+ * labels is still built synchronously. Run it before
+ * {@link bindInputToRequest}, which encodes the labels it checked.
+ */
+export const checkLabels = (
+  ast: AST.AST,
+  input: Record<string, unknown>,
+): Effect.Effect<void, InvalidInput> | undefined => {
+  let labels = labelBindings.get(ast);
+  if (labels === undefined) {
+    labels = bindingsOf(ast).filter((member) => member.label !== undefined);
+    labelBindings.set(ast, labels);
+  }
+  if (labels.length === 0) return undefined;
+  return Effect.forEach(
+    labels,
+    (member) => {
+      const value = input[member.name];
+      return value === undefined ? Effect.void : checkLabel(member.name, value, member.greedy);
+    },
+    { discard: true },
+  );
+};
+
 /**
  * Bind input values to HTTP request based on trait annotations.
  *
  * This processes each input member and:
  * - Adds @httpHeader values to request.headers
- * - Substitutes @httpLabel values in request.path, or returns the
- *   {@link InvalidInput} of a value core's `invalidLabel` refuses (`""`,
- *   `.`, `..`: S3 `DeleteObject` with `Key: ""` would address the bucket)
+ * - Substitutes @httpLabel values in request.path. The caller checked them
+ *   first with {@link checkLabels}
  * - Adds @httpQuery values to request.query
  * - Adds @httpPrefixHeaders values to request.headers
  * - Collects @httpPayload for body serialization
@@ -140,14 +171,12 @@ export function bindInputToRequest(
   ast: AST.AST,
   input: Record<string, unknown>,
   request: Request,
-):
-  | {
-      readonly payloadValue: unknown;
-      readonly payloadAst: AST.AST | undefined;
-      readonly bodyMembers: Record<string, unknown>;
-      readonly hasBodyMembers: boolean;
-    }
-  | InvalidInput {
+): {
+  readonly payloadValue: unknown;
+  readonly payloadAst: AST.AST | undefined;
+  readonly bodyMembers: Record<string, unknown>;
+  readonly hasBodyMembers: boolean;
+} {
   let payloadValue: unknown = undefined;
   let payloadAst: AST.AST | undefined = undefined;
   const bodyMembers: Record<string, unknown> = {};
@@ -167,8 +196,6 @@ export function bindInputToRequest(
           ? toBase64Header(String(value))
           : String(value);
     } else if (member.label !== undefined) {
-      const invalid = invalidLabel(name, value, member.greedy);
-      if (invalid !== undefined) return invalid;
       const encoded = member.greedy ? encodeGreedyLabel(String(value)) : encodeLabel(String(value));
       request.path = request.path.replace(member.label, () => encoded);
     } else if (member.queryParam !== undefined) {

@@ -354,7 +354,7 @@ export interface AdCampaign {
 }
 /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Defaults to `ad_group`. */
 export type CreateAdCampaignRequestBudgetOptimization = "ad_campaign" | "ad_group";
-/** Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`. */
+/** Whether the budget is spent per day (`daily`) or over the campaign's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the campaign launches. */
 export type CreateAdCampaignRequestBudgetType = "daily" | "lifetime";
 /** The type of campaign. Defaults to `standard`. It can't change after the campaign is created. */
 export type CreateAdCampaignRequestCampaignType = "standard" | "search" | "physical";
@@ -436,7 +436,7 @@ export interface CreateAdCampaignRequest {
   budget_amount_local?: number | undefined;
   /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Defaults to `ad_group`. */
   budget_optimization?: CreateAdCampaignRequestBudgetOptimization | (string & {}) | undefined;
-  /** Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`. */
+  /** Whether the budget is spent per day (`daily`) or over the campaign's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the campaign launches. */
   budget_type?: CreateAdCampaignRequestBudgetType | (string & {}) | undefined;
   /** The type of campaign. Defaults to `standard`. It can't change after the campaign is created. */
   campaign_type?: CreateAdCampaignRequestCampaignType | (string & {}) | undefined;
@@ -571,7 +571,7 @@ export interface UnpauseAdCampaignRequest {
 }
 /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Only changeable before the campaign launches; switching to `ad_campaign` requires budget_amount in the same request, and switching to `ad_group` clears the campaign budget. */
 export type UpdateAdCampaignRequestBudgetOptimization = "ad_campaign" | "ad_group";
-/** Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to `daily`. Send `budget_amount` in the same request. A switch to `lifetime` returns a `400`. */
+/** Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). You can change it only while the campaign is a draft. Send `budget_amount` in the same request, or the switch clears the budget. */
 export type UpdateAdCampaignRequestBudgetType = "daily" | "lifetime";
 /** Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation. */
 export type UpdateAdCampaignRequestCampaignType = "standard" | "search" | "physical";
@@ -649,7 +649,7 @@ export interface UpdateAdCampaignRequest {
   budget_amount_local?: number | undefined;
   /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Only changeable before the campaign launches; switching to `ad_campaign` requires budget_amount in the same request, and switching to `ad_group` clears the campaign budget. */
   budget_optimization?: UpdateAdCampaignRequestBudgetOptimization | (string & {}) | undefined;
-  /** Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to `daily`. Send `budget_amount` in the same request. A switch to `lifetime` returns a `400`. */
+  /** Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). You can change it only while the campaign is a draft. Send `budget_amount` in the same request, or the switch clears the budget. */
   budget_type?: UpdateAdCampaignRequestBudgetType | (string & {}) | undefined;
   /** Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation. */
   campaign_type?: UpdateAdCampaignRequestCampaignType | (string & {}) | undefined;
@@ -734,7 +734,7 @@ export const deleteAdCampaign: API.OperationMethod<
 }));
 
 export type DuplicateAdCampaignError = BadRequest | NotFound | Conflict | WhopOpError;
-/** Duplicate an Ad Campaign Creates copies of the campaign in `duplicating` status and returns them. Each copy moves to `draft` when duplication completes. Poll each returned campaign until it leaves `duplicating`. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated. */
+/** Duplicate an Ad Campaign Creates copies of the campaign in `duplicating` status and returns them. Each copy moves to `draft` when duplication completes. Poll each returned campaign until it leaves `duplicating`. A copy that could not be completed is deleted and returns 404. */
 export const duplicateAdCampaign: API.OperationMethod<
   DuplicateAdCampaignRequest,
   DuplicateAdCampaignResponse,

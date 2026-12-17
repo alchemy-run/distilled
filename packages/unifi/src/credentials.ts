@@ -33,7 +33,7 @@
 
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import { invalidLabel, originFromConfig } from "@distilled.cloud/core/protocol-http";
+import { checkLabel, originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -92,20 +92,6 @@ export interface CloudConfig {
  * `location`, checked, or the `ConfigError` refusing it. The checked location
  * of a local console holds its origin as `host`.
  */
-const checked = (location: ConsoleLocation): Checked<ConsoleLocation> | ConfigError => {
-  // The one place that says a ConsoleLocation is checked.
-  if (location._tag === "Local") {
-    const origin = originFromConfig("UniFi console host", location.host);
-    return origin instanceof ConfigError
-      ? origin
-      : ({ _tag: "Local", host: origin } as Checked<ConsoleLocation>);
-  }
-  return invalidLabel("consoleId", location.consoleId) === undefined
-    ? (location as Checked<ConsoleLocation>)
-    : new ConfigError({
-        message: `The configured UniFi console ID ${JSON.stringify(String(location.consoleId))} cannot be a URL path segment`,
-      });
-};
 
 /**
  * Check `location`: fails with `ConfigError` for a local host that is more
@@ -116,8 +102,22 @@ const checked = (location: ConsoleLocation): Checked<ConsoleLocation> | ConfigEr
 export const check = (
   location: ConsoleLocation,
 ): Effect.Effect<Checked<ConsoleLocation>, ConfigError> => {
-  const result = checked(location);
-  return result instanceof ConfigError ? Effect.fail(result) : Effect.succeed(result);
+  // The one place that says a ConsoleLocation is checked.
+  if (location._tag === "Local") {
+    const origin = originFromConfig("UniFi console host", location.host);
+    return origin instanceof ConfigError
+      ? Effect.fail(origin)
+      : Effect.succeed({ _tag: "Local", host: origin } as Checked<ConsoleLocation>);
+  }
+  return checkLabel("consoleId", location.consoleId).pipe(
+    Effect.as(location as Checked<ConsoleLocation>),
+    Effect.mapError(
+      () =>
+        new ConfigError({
+          message: `The configured UniFi console ID ${JSON.stringify(String(location.consoleId))} cannot be a URL path segment`,
+        }),
+    ),
+  );
 };
 
 /**
@@ -144,33 +144,39 @@ export const consoleBaseUrl = (
  * segment. Anything else is an {@link InvalidInput} on the `console` member:
  * the value is an input of the call.
  */
-export const checkConsoleLocation = (value: unknown): Checked<ConsoleLocation> | InvalidInput => {
+export const checkConsoleLocation = (
+  value: unknown,
+): Effect.Effect<Checked<ConsoleLocation>, InvalidInput> => {
   const invalid = (why: string) =>
-    new InvalidInput({
-      member: "console",
-      message: `Input member console ${why}: expected ConsoleLocation.local(host) or ConsoleLocation.remote(consoleId)`,
-    });
+    Effect.fail(
+      new InvalidInput({
+        member: "console",
+        message: `Input member console ${why}: expected ConsoleLocation.local(host) or ConsoleLocation.remote(consoleId)`,
+      }),
+    );
   if (value === null || typeof value !== "object") return invalid("is not an object");
   const location = value as Record<string, unknown>;
   if (location._tag === "Local") {
     if (typeof location.host !== "string" || location.host.trim() === "") {
       return invalid("has no host");
     }
-    const local = checked({ _tag: "Local", host: location.host });
-    return local instanceof ConfigError
-      ? new InvalidInput({ member: "console", message: `Input member console: ${local.message}` })
-      : local;
+    return check({ _tag: "Local", host: location.host }).pipe(
+      Effect.mapError(
+        (error) =>
+          new InvalidInput({
+            member: "console",
+            message: `Input member console: ${error.message}`,
+          }),
+      ),
+    );
   }
   if (location._tag !== "Remote") return invalid("has no Local or Remote _tag");
   if (typeof location.consoleId !== "string" || location.consoleId.trim() === "") {
     return invalid("has no consoleId");
   }
-  const refused = invalidLabel("console", location.consoleId);
-  if (refused !== undefined) return refused;
-  const remote = checked({ _tag: "Remote", consoleId: location.consoleId });
-  return remote instanceof ConfigError
-    ? invalid("has a consoleId that is not a path segment")
-    : remote;
+  return checkLabel("console", location.consoleId).pipe(
+    Effect.as({ _tag: "Remote", consoleId: location.consoleId } as Checked<ConsoleLocation>),
+  );
 };
 
 /** The API key, redacted, and the cloud origin every cloud and connector call goes to. */

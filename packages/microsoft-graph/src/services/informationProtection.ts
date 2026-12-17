@@ -903,8 +903,8 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           threatAssessmentRequestId: S.String.pipe(T.Label()),
-          select: S.optional(__S(64, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(64, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(64, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(64, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -942,9 +942,9 @@ function __c6(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(64, __c16, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(64, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(64, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(64, __c16, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(64, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(64, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -977,9 +977,9 @@ function __c7(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(64, __c16, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(64, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(64, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(64, __c16, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(64, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(64, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -1011,9 +1011,9 @@ function __c8(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(64, __c16, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(64, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(64, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(64, __c16, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(64, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(64, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -1138,8 +1138,8 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          select: S.optional(__S(64, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(64, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(64, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(64, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/informationProtection/bitlocker", code: 200 })),
       ).annotate({ identifier: "GetBitlockerRequest" });
     case 1:
@@ -1179,8 +1179,8 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          select: S.optional(__S(64, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(64, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(64, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(64, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/informationProtection", code: 200 })),
       ).annotate({ identifier: "GetInformationProtectionRequest" });
   }
@@ -1201,8 +1201,8 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bitlockerRecoveryKeyId: S.String.pipe(T.Label()),
-          select: S.optional(__S(64, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(64, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(64, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(64, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1235,8 +1235,8 @@ function __c22(j: number): any {
         S.Struct({
           threatAssessmentRequestId: S.String.pipe(T.Label()),
           threatAssessmentResultId: S.String.pipe(T.Label()),
-          select: S.optional(__S(64, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(64, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(64, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(64, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",

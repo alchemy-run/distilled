@@ -39,23 +39,10 @@ const rules = /*@__PURE__*/ T.EndpointResolver((p, _) => {
         if (Endpoint != null) {
           return e(`${Endpoint}`);
         }
-        if (_.getAttr(PartitionResult, "name") === "aws") {
-          if (UseFIPS === true) {
-            return err("FIPS endpoints are not available for ACME operations");
-          }
-          return e(
-            `https://acm-acme.${Region}.${_.getAttr(PartitionResult, "dualStackDnsSuffix")}`,
-          );
+        if (UseFIPS === true) {
+          return err("FIPS endpoints are not available for ACME operations");
         }
-        if (_.getAttr(PartitionResult, "name") === "aws-us-gov") {
-          if (UseFIPS === true) {
-            return err("FIPS endpoints are not available for ACME operations");
-          }
-          return e(
-            `https://acm-acme.${Region}.${_.getAttr(PartitionResult, "dualStackDnsSuffix")}`,
-          );
-        }
-        return err("ACME operations are only available in the aws and aws-us-gov partitions");
+        return e(`https://acm-acme.${Region}.${_.getAttr(PartitionResult, "dualStackDnsSuffix")}`);
       }
       if (ServiceType === "ACM-INVENTORY") {
         if (UseFIPS === true) {
@@ -329,7 +316,7 @@ export interface DescribeAcmeAccountResponse {
 export interface DescribeAcmeDomainValidationRequest {
   AcmeDomainValidationArn: string;
 }
-export type PrevalidationType = "DNS_PREVALIDATION" | (string & {});
+export type PrevalidationType = "DNS_PREVALIDATION" | "DNS" | (string & {});
 export type RecordType = "CNAME" | (string & {});
 export interface ResourceRecord {
   Name: string;

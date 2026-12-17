@@ -1252,6 +1252,7 @@ export interface Group {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -3758,7 +3759,12 @@ export interface CreateCalendarPermissionsResponse {
   role?: CalendarRoleType | null | undefined;
 }
 export type ChannelLayoutType = "post" | "chat" | "unknownFutureValue";
-export type ChannelMembershipType = "standard" | "private" | "unknownFutureValue" | "shared";
+export type ChannelMembershipType =
+  | "standard"
+  | "private"
+  | "unknownFutureValue"
+  | "shared"
+  | "unTyped";
 export type MigrationMode = "inProgress" | "completed" | "unknownFutureValue";
 export interface ChannelSummary {
   /** Count of guests in a channel. */
@@ -5877,6 +5883,7 @@ export interface CreateGroupRequest {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -6001,6 +6008,7 @@ export interface CreateGroupResponse {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -22285,6 +22293,7 @@ export interface GetGroupResponse {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -22420,6 +22429,7 @@ export interface GetGroupByUniqueNameResponse {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -26504,6 +26514,7 @@ export interface GetMemberOfAsGroupResponse {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -26889,6 +26900,7 @@ export interface GetMembersAsGroupResponse {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -27681,6 +27693,7 @@ export interface GetMembersWithLicenseErrorsAsGroupResponse {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -31502,6 +31515,7 @@ export interface GetOwnersAsGroupResponse {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -39820,6 +39834,7 @@ export interface GetTeamGroupResponse {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -42571,6 +42586,7 @@ export interface GetTransitiveMemberOfAsGroupResponse {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -42966,6 +42982,7 @@ export interface GetTransitiveMembersAsGroupResponse {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -58194,6 +58211,7 @@ export interface UpdateGroupRequest {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -58318,6 +58336,7 @@ export interface UpdateGroupResponse {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -58445,6 +58464,7 @@ export interface UpdateGroupByUniqueNameRequest {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -58574,6 +58594,7 @@ export interface UpdateGroupByUniqueNameResponse {
   licenseProcessingState?: LicenseProcessingState | null | undefined;
   /** The SMTP address for the group, for example, 'serviceadmins@contoso.com'. Returned by default. Read-only. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
   mail?: string | null | undefined;
+  mailboxId?: string | null | undefined;
   /** Specifies whether the group is mail-enabled. Required. Returned by default. Supports $filter (eq, ne, not). */
   mailEnabled?: boolean | null | undefined;
   /** The mail alias for the group, unique for Microsoft 365 groups in the organization. Maximum length is 64 characters. This property can contain only characters in the ASCII character set 0 - 127 except the following characters: @ () / [] ' ; : <> , SPACE. Required. Returned by default. Supports $filter (eq, ne, not, ge, le, in, startsWith, and eq on null values). */
@@ -106332,8 +106353,8 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/team/primaryChannel", code: 200 })),
       ).annotate({ identifier: "GetPrimaryChannelRequest" });
   }
@@ -106345,8 +106366,8 @@ function __c7(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           conversationMemberId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -106383,8 +106404,8 @@ function __c9(j: number): any {
           groupId: S.String.pipe(T.Label()),
           plannerPlanId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -106441,8 +106462,8 @@ function __c12(j: number): any {
           siteId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -106483,8 +106504,8 @@ function __c14(j: number): any {
           storeId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -106504,8 +106525,8 @@ function __c15(j: number): any {
           siteId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -106637,8 +106658,8 @@ function __c18(j: number): any {
           storeId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -106657,8 +106678,8 @@ function __c19(j: number): any {
           groupId: S.String.pipe(T.Label()),
           chatMessageId: S.String.pipe(T.Label()),
           chatMessageId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -106697,8 +106718,8 @@ function __c21(j: number): any {
           chatMessageId: S.String.pipe(T.Label()),
           chatMessageId1: S.String.pipe(T.Label()),
           chatMessageHostedContentId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -106755,8 +106776,8 @@ function __c24(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           onenoteResourceId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -106804,8 +106825,8 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/team/schedule", code: 200 })),
       ).annotate({ identifier: "GetScheduleRequest" });
   }
@@ -106883,8 +106904,8 @@ function __c31(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           schedulingGroupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -106920,8 +106941,8 @@ function __c33(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -106957,8 +106978,8 @@ function __c35(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -106976,8 +106997,8 @@ function __c36(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -106996,8 +107017,8 @@ function __c37(j: number): any {
           groupId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
           sectionGroupId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107035,8 +107056,8 @@ function __c39(j: number): any {
           groupId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107096,6 +107117,7 @@ function __c41(j: number): any {
           isSubscribedByMail: S.optional(S.NullOr(S.Boolean)),
           licenseProcessingState: S.optional(S.NullOr(__S(35872, __c1121, 0))),
           mail: S.optional(S.NullOr(S.String)),
+          mailboxId: S.optional(S.NullOr(S.String)),
           mailEnabled: S.optional(S.NullOr(S.Boolean)),
           mailNickname: S.optional(S.NullOr(S.String)),
           membershipRule: S.optional(S.NullOr(S.String)),
@@ -107138,8 +107160,8 @@ function __c42(j: number): any {
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107198,8 +107220,8 @@ function __c45(j: number): any {
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107219,8 +107241,8 @@ function __c46(j: number): any {
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107239,8 +107261,8 @@ function __c47(j: number): any {
           groupId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107259,8 +107281,8 @@ function __c48(j: number): any {
           groupId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107278,8 +107300,8 @@ function __c49(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107312,8 +107334,8 @@ function __c51(j: number): any {
           groupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107400,8 +107422,8 @@ function __c56(j: number): any {
           groupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107420,8 +107442,8 @@ function __c57(j: number): any {
           groupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107439,8 +107461,8 @@ function __c58(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107459,8 +107481,8 @@ function __c59(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107498,8 +107520,8 @@ function __c61(j: number): any {
           siteId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107518,8 +107540,8 @@ function __c62(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107540,8 +107562,8 @@ function __c63(j: number): any {
           storeId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107603,8 +107625,8 @@ function __c66(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107649,8 +107671,8 @@ function __c68(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107696,8 +107718,8 @@ function __c70(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107720,8 +107742,8 @@ function __c71(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107744,8 +107766,8 @@ function __c72(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107767,8 +107789,8 @@ function __c73(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107811,8 +107833,8 @@ function __c75(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107907,8 +107929,8 @@ function __c79(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107930,8 +107952,8 @@ function __c80(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107953,8 +107975,8 @@ function __c81(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -107975,8 +107997,8 @@ function __c82(j: number): any {
           storeId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108015,8 +108037,8 @@ function __c84(j: number): any {
           siteId: S.String.pipe(T.Label()),
           storeId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108037,8 +108059,8 @@ function __c85(j: number): any {
           storeId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108060,8 +108082,8 @@ function __c86(j: number): any {
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108084,8 +108106,8 @@ function __c87(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108158,8 +108180,8 @@ function __c90(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108207,8 +108229,8 @@ function __c92(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108232,8 +108254,8 @@ function __c93(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108257,8 +108279,8 @@ function __c94(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108281,8 +108303,8 @@ function __c95(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108327,8 +108349,8 @@ function __c97(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108401,8 +108423,8 @@ function __c100(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108425,8 +108447,8 @@ function __c101(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108449,8 +108471,8 @@ function __c102(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108472,8 +108494,8 @@ function __c103(j: number): any {
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108516,8 +108538,8 @@ function __c105(j: number): any {
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108561,8 +108583,8 @@ function __c107(j: number): any {
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108584,8 +108606,8 @@ function __c108(j: number): any {
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108607,8 +108629,8 @@ function __c109(j: number): any {
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108654,8 +108676,8 @@ function __c111(j: number): any {
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108678,8 +108700,8 @@ function __c112(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108726,8 +108748,8 @@ function __c114(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108775,8 +108797,8 @@ function __c116(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108800,8 +108822,8 @@ function __c117(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108825,8 +108847,8 @@ function __c118(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108849,8 +108871,8 @@ function __c119(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108946,8 +108968,8 @@ function __c124(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -108993,8 +109015,8 @@ function __c126(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109017,8 +109039,8 @@ function __c127(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109041,8 +109063,8 @@ function __c128(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109064,8 +109086,8 @@ function __c129(j: number): any {
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109086,8 +109108,8 @@ function __c130(j: number): any {
           storeId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109129,8 +109151,8 @@ function __c132(j: number): any {
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109151,8 +109173,8 @@ function __c133(j: number): any {
           storeId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109195,8 +109217,8 @@ function __c135(j: number): any {
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109217,8 +109239,8 @@ function __c136(j: number): any {
           storeId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109240,8 +109262,8 @@ function __c137(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109286,8 +109308,8 @@ function __c139(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109333,8 +109355,8 @@ function __c141(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109357,8 +109379,8 @@ function __c142(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109381,8 +109403,8 @@ function __c143(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109404,8 +109426,8 @@ function __c144(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109474,8 +109496,8 @@ function __c147(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109519,8 +109541,8 @@ function __c149(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109542,8 +109564,8 @@ function __c150(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109565,8 +109587,8 @@ function __c151(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109587,8 +109609,8 @@ function __c152(j: number): any {
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109606,8 +109628,8 @@ function __c153(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           groupSettingId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/settings/{groupSettingId}", code: 200 }),
         ),
@@ -109633,8 +109655,8 @@ function __c155(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           sharedWithChannelTeamInfoId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109681,8 +109703,8 @@ function __c157(j: number): any {
           channelId: S.String.pipe(T.Label()),
           sharedWithChannelTeamInfoId: S.String.pipe(T.Label()),
           conversationMemberId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109738,8 +109760,8 @@ function __c160(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           sharedWithChannelTeamInfoId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109757,8 +109779,8 @@ function __c161(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           shiftId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109802,11 +109824,9 @@ function __c163(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -109834,11 +109854,9 @@ function __c164(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -109857,8 +109875,8 @@ function __c165(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/sites/{siteId}", code: 200 })),
       ).annotate({ identifier: "GetSitesRequest" });
   }
@@ -109906,8 +109924,8 @@ function __c168(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/sites/{siteId}/drive", code: 200 }),
         ),
@@ -109922,8 +109940,8 @@ function __c169(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           driveId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -109960,8 +109978,8 @@ function __c171(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/sites/{siteId}/onenote", code: 200 }),
         ),
@@ -109976,8 +109994,8 @@ function __c172(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           onenoteOperationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110015,8 +110033,8 @@ function __c174(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           richLongRunningOperationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110054,8 +110072,8 @@ function __c176(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           baseSitePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110116,8 +110134,8 @@ function __c179(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           siteId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110155,8 +110173,8 @@ function __c181(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           columnDefinitionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110176,8 +110194,8 @@ function __c182(j: number): any {
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
           subscriptionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110215,8 +110233,8 @@ function __c184(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           swapShiftsChangeRequestId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110252,8 +110270,8 @@ function __c186(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           teamsTabId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110290,8 +110308,8 @@ function __c188(j: number): any {
           groupId: S.String.pipe(T.Label()),
           channelId: S.String.pipe(T.Label()),
           teamsTabId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110344,8 +110362,8 @@ function __c191(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           teamworkTagId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/team/tags/{teamworkTagId}", code: 200 }),
         ),
@@ -110372,8 +110390,8 @@ function __c193(j: number): any {
           groupId: S.String.pipe(T.Label()),
           teamworkTagId: S.String.pipe(T.Label()),
           teamworkTagMemberId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110411,8 +110429,8 @@ function __c195(j: number): any {
           groupId: S.String.pipe(T.Label()),
           plannerPlanId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110432,8 +110450,8 @@ function __c196(j: number): any {
           plannerPlanId: S.String.pipe(T.Label()),
           plannerBucketId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110453,8 +110471,8 @@ function __c197(j: number): any {
           plannerPlanId: S.String.pipe(T.Label()),
           plannerBucketId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110492,8 +110510,8 @@ function __c199(j: number): any {
           groupId: S.String.pipe(T.Label()),
           plannerPlanId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110513,8 +110531,8 @@ function __c200(j: number): any {
           plannerPlanId: S.String.pipe(T.Label()),
           plannerBucketId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110565,8 +110583,8 @@ function __c203(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/team", code: 200 })),
       ).annotate({ identifier: "GetTeamRequest" });
   }
@@ -110577,8 +110595,8 @@ function __c204(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/team/group", code: 200 })),
       ).annotate({ identifier: "GetTeamGroupRequest" });
   }
@@ -110602,8 +110620,8 @@ function __c206(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           teamsAsyncOperationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110621,8 +110639,8 @@ function __c207(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           resourceSpecificPermissionGrantId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110657,8 +110675,8 @@ function __c209(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/team/photo", code: 200 })),
       ).annotate({ identifier: "GetTeamPhotoRequest" });
   }
@@ -110680,8 +110698,8 @@ function __c211(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           teamsTabId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110699,8 +110717,8 @@ function __c212(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           teamsAppInstallationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110775,8 +110793,8 @@ function __c215(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/team/template", code: 200 })),
       ).annotate({ identifier: "GetTemplateRequest" });
   }
@@ -110790,8 +110808,8 @@ function __c216(j: number): any {
           siteId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110812,8 +110830,8 @@ function __c217(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110856,8 +110874,8 @@ function __c219(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110901,8 +110919,8 @@ function __c221(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110924,8 +110942,8 @@ function __c222(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110947,8 +110965,8 @@ function __c223(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -110969,8 +110987,8 @@ function __c224(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111036,8 +111054,8 @@ function __c227(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111079,8 +111097,8 @@ function __c229(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111101,8 +111119,8 @@ function __c230(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111123,8 +111141,8 @@ function __c231(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111145,8 +111163,8 @@ function __c232(j: number): any {
           storeId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111164,8 +111182,8 @@ function __c233(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/sites/{siteId}/termStore", code: 200 }),
         ),
@@ -111180,8 +111198,8 @@ function __c234(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           storeId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111251,8 +111269,8 @@ function __c238(j: number): any {
           siteId: S.String.pipe(T.Label()),
           storeId: S.String.pipe(T.Label()),
           groupId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111293,8 +111311,8 @@ function __c240(j: number): any {
           storeId: S.String.pipe(T.Label()),
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111316,8 +111334,8 @@ function __c241(j: number): any {
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111340,8 +111358,8 @@ function __c242(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111388,8 +111406,8 @@ function __c244(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111437,8 +111455,8 @@ function __c246(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111462,8 +111480,8 @@ function __c247(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111507,8 +111525,8 @@ function __c249(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111531,8 +111549,8 @@ function __c250(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111577,8 +111595,8 @@ function __c252(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111624,8 +111642,8 @@ function __c254(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111648,8 +111666,8 @@ function __c255(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111672,8 +111690,8 @@ function __c256(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111695,8 +111713,8 @@ function __c257(j: number): any {
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111784,8 +111802,8 @@ function __c262(j: number): any {
           storeId: S.String.pipe(T.Label()),
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111807,8 +111825,8 @@ function __c263(j: number): any {
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111852,8 +111870,8 @@ function __c265(j: number): any {
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111875,8 +111893,8 @@ function __c266(j: number): any {
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111899,8 +111917,8 @@ function __c267(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111947,8 +111965,8 @@ function __c269(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111996,8 +112014,8 @@ function __c271(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112085,8 +112103,8 @@ function __c274(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112110,8 +112128,8 @@ function __c275(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112134,8 +112152,8 @@ function __c276(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112180,8 +112198,8 @@ function __c278(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112227,8 +112245,8 @@ function __c280(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112251,8 +112269,8 @@ function __c281(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112275,8 +112293,8 @@ function __c282(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112296,8 +112314,8 @@ function __c283(j: number): any {
           siteId: S.String.pipe(T.Label()),
           storeId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112390,8 +112408,8 @@ function __c287(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           conversationThreadId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112423,8 +112441,8 @@ function __c289(j: number): any {
           conversationId: S.String.pipe(T.Label()),
           conversationThreadId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112445,8 +112463,8 @@ function __c290(j: number): any {
           conversationThreadId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
           attachmentId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112508,8 +112526,8 @@ function __c293(j: number): any {
           conversationThreadId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
           extensionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112548,8 +112566,8 @@ function __c295(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           timeCardId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112617,8 +112635,8 @@ function __c298(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           timeOffReasonId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112654,8 +112672,8 @@ function __c300(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           timeOffRequestId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112691,8 +112709,8 @@ function __c302(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           timeOffId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112730,8 +112748,8 @@ function __c304(j: number): any {
           siteId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -112749,8 +112767,8 @@ function __c305(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -112769,8 +112787,8 @@ function __c306(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -112839,8 +112857,8 @@ function __c310(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -112874,8 +112892,8 @@ function __c312(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -112894,8 +112912,8 @@ function __c313(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -112914,8 +112932,8 @@ function __c314(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -112934,8 +112952,8 @@ function __c315(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -112954,8 +112972,8 @@ function __c316(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -112974,8 +112992,8 @@ function __c317(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -112994,8 +113012,8 @@ function __c318(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -113084,8 +113102,8 @@ function __c322(j: number): any {
           listId: S.String.pipe(T.Label()),
           listItemId: S.String.pipe(T.Label()),
           listItemVersionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -113127,8 +113145,8 @@ function __c324(j: number): any {
           listId: S.String.pipe(T.Label()),
           listItemId: S.String.pipe(T.Label()),
           listItemVersionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -113147,8 +113165,8 @@ function __c325(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           baseSitePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -113180,8 +113198,8 @@ function __c327(j: number): any {
           siteId: S.String.pipe(T.Label()),
           baseSitePageId: S.String.pipe(T.Label()),
           webPartId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -113240,8 +113258,8 @@ function __c330(j: number): any {
           siteId: S.String.pipe(T.Label()),
           baseSitePageId: S.String.pipe(T.Label()),
           webPartId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -113426,11 +113444,9 @@ function __c338(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -113473,11 +113489,9 @@ function __c340(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -113518,11 +113532,9 @@ function __c343(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/acceptedSenders", code: 200 })),
       ).annotate({ identifier: "ListAcceptedSendersRequest" });
@@ -113541,11 +113553,9 @@ function __c344(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -113578,11 +113588,9 @@ function __c345(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/team/allChannels", code: 200 })),
       ).annotate({ identifier: "ListAllChannelsRequest" });
@@ -113647,11 +113655,9 @@ function __c348(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -113687,11 +113693,9 @@ function __c350(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -113714,11 +113718,9 @@ function __c351(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/appRoleAssignments", code: 200 })),
@@ -113748,11 +113750,9 @@ function __c352(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -113789,11 +113789,9 @@ function __c354(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -113819,11 +113817,9 @@ function __c355(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -113862,11 +113858,9 @@ function __c357(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -113890,11 +113884,9 @@ function __c358(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -113929,11 +113921,9 @@ function __c359(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -113972,11 +113962,9 @@ function __c361(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/calendar/calendarView", code: 200 }),
@@ -114077,11 +114065,9 @@ function __c365(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/calendar/events", code: 200 })),
       ).annotate({ identifier: "ListCalendarEventsRequest" });
@@ -114099,11 +114085,9 @@ function __c366(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114140,11 +114124,9 @@ function __c368(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114179,11 +114161,9 @@ function __c369(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/calendarView", code: 200 })),
       ).annotate({ identifier: "ListCalendarViewRequest" });
@@ -114200,11 +114180,9 @@ function __c370(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/team/channels", code: 200 })),
       ).annotate({ identifier: "ListChannelsRequest" });
@@ -114222,11 +114200,9 @@ function __c371(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114250,11 +114226,9 @@ function __c372(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114292,11 +114266,9 @@ function __c374(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114320,11 +114292,9 @@ function __c375(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114348,11 +114318,9 @@ function __c376(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114419,11 +114387,9 @@ function __c379(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114462,11 +114428,9 @@ function __c381(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114506,11 +114470,9 @@ function __c383(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114537,11 +114499,9 @@ function __c384(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114581,11 +114541,9 @@ function __c386(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114610,11 +114568,9 @@ function __c387(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114653,11 +114609,9 @@ function __c389(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114695,11 +114649,9 @@ function __c391(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/sites/{siteId}/columns", code: 200 }),
@@ -114722,11 +114674,9 @@ function __c392(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114750,11 +114700,9 @@ function __c393(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114811,11 +114759,9 @@ function __c395(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114841,11 +114787,9 @@ function __c396(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114871,11 +114815,9 @@ function __c397(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114900,11 +114842,9 @@ function __c398(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -114927,11 +114867,9 @@ function __c399(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/conversations", code: 200 })),
       ).annotate({ identifier: "ListConversationsRequest" });
@@ -114959,11 +114897,9 @@ function __c400(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115001,11 +114937,9 @@ function __c402(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115028,11 +114962,9 @@ function __c403(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/team/schedule/dayNotes", code: 200 }),
@@ -115064,11 +114996,9 @@ function __c404(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115101,11 +115031,9 @@ function __c405(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/drives", code: 200 })),
       ).annotate({ identifier: "ListDrivesRequest" });
@@ -115151,11 +115079,9 @@ function __c408(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115178,11 +115104,9 @@ function __c409(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/events", code: 200 })),
       ).annotate({ identifier: "ListEventsRequest" });
@@ -115200,11 +115124,9 @@ function __c410(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115228,11 +115150,9 @@ function __c411(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115258,11 +115178,9 @@ function __c412(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115285,11 +115203,9 @@ function __c413(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/extensions", code: 200 })),
       ).annotate({ identifier: "ListExtensionsRequest" });
@@ -115307,11 +115223,9 @@ function __c414(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115336,11 +115250,9 @@ function __c415(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115365,11 +115277,9 @@ function __c416(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115394,11 +115304,9 @@ function __c417(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115463,11 +115371,9 @@ function __c419(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115492,11 +115398,9 @@ function __c420(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115535,11 +115439,9 @@ function __c422(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115578,11 +115480,9 @@ function __c424(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115621,11 +115521,9 @@ function __c426(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115664,11 +115562,9 @@ function __c428(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115693,11 +115589,9 @@ function __c429(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115722,11 +115616,9 @@ function __c430(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115762,11 +115654,9 @@ function __c432(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups", code: 200 })),
@@ -115784,11 +115674,9 @@ function __c433(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/groupLifecyclePolicies", code: 200 }),
@@ -115840,11 +115728,9 @@ function __c435(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115881,11 +115767,9 @@ function __c437(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115910,11 +115794,9 @@ function __c438(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115954,11 +115836,9 @@ function __c440(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -115985,11 +115865,9 @@ function __c441(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116017,11 +115895,9 @@ function __c442(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116048,11 +115924,9 @@ function __c443(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116078,11 +115952,9 @@ function __c444(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116108,11 +115980,9 @@ function __c445(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116139,11 +116009,9 @@ function __c446(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116213,11 +116081,9 @@ function __c448(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116244,11 +116110,9 @@ function __c449(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116273,11 +116137,9 @@ function __c450(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116313,11 +116175,9 @@ function __c451(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116351,11 +116211,9 @@ function __c452(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116392,11 +116250,9 @@ function __c454(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/team/incomingChannels", code: 200 }),
@@ -116417,11 +116273,9 @@ function __c455(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116446,11 +116300,9 @@ function __c456(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116473,11 +116325,9 @@ function __c457(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/team/installedApps", code: 200 })),
       ).annotate({ identifier: "ListInstalledAppsRequest" });
@@ -116507,11 +116357,9 @@ function __c458(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/events/{eventId}/instances", code: 200 }),
@@ -116554,11 +116402,9 @@ function __c460(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116582,11 +116428,9 @@ function __c461(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/sites/{siteId}/items", code: 200 }),
@@ -116608,11 +116452,9 @@ function __c462(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116638,11 +116480,9 @@ function __c463(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116668,11 +116508,9 @@ function __c464(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116698,11 +116536,9 @@ function __c465(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116726,11 +116562,9 @@ function __c466(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116754,11 +116588,9 @@ function __c467(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/sites/{siteId}/lists", code: 200 }),
@@ -116779,11 +116611,9 @@ function __c468(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116808,11 +116638,9 @@ function __c469(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116908,11 +116736,9 @@ function __c474(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116937,11 +116763,9 @@ function __c475(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -116966,11 +116790,9 @@ function __c476(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -117003,11 +116825,9 @@ function __c477(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -117032,11 +116852,9 @@ function __c478(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -117061,11 +116879,9 @@ function __c479(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -117088,11 +116904,9 @@ function __c480(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/memberOf", code: 200 })),
@@ -117110,11 +116924,9 @@ function __c481(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -117134,11 +116946,9 @@ function __c482(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/members", code: 200 })),
@@ -117156,11 +116966,9 @@ function __c483(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -117226,11 +117034,9 @@ function __c486(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -117250,11 +117056,9 @@ function __c487(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/members/graph.group", code: 200 })),
@@ -117272,11 +117076,9 @@ function __c488(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -117296,11 +117098,9 @@ function __c489(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -117324,11 +117124,9 @@ function __c490(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/members/graph.user", code: 200 })),
@@ -117346,11 +117144,9 @@ function __c491(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -117370,11 +117166,9 @@ function __c492(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -117398,11 +117192,9 @@ function __c493(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -117426,11 +117218,9 @@ function __c494(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -117454,11 +117244,9 @@ function __c495(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -117564,11 +117352,9 @@ function __c499(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -117592,11 +117378,9 @@ function __c500(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -117620,11 +117404,9 @@ function __c501(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -117649,11 +117431,9 @@ function __c502(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -117678,11 +117458,9 @@ function __c503(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -117708,11 +117486,9 @@ function __c504(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -117735,11 +117511,9 @@ function __c505(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/onenote/notebooks", code: 200 })),
       ).annotate({ identifier: "ListNotebooksRequest" });
@@ -117771,11 +117545,9 @@ function __c507(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -117814,11 +117586,9 @@ function __c509(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -117843,11 +117613,9 @@ function __c510(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -117941,11 +117709,9 @@ function __c514(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -117983,11 +117749,9 @@ function __c516(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118012,11 +117776,9 @@ function __c517(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118039,11 +117801,9 @@ function __c518(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118077,11 +117837,9 @@ function __c519(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118106,11 +117864,9 @@ function __c520(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118136,11 +117892,9 @@ function __c521(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118166,11 +117920,9 @@ function __c522(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118197,11 +117949,9 @@ function __c523(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118226,11 +117976,9 @@ function __c524(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118284,11 +118032,9 @@ function __c526(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118311,11 +118057,9 @@ function __c527(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/onenote/operations", code: 200 })),
       ).annotate({ identifier: "ListOnenoteOperationsRequest" });
@@ -118347,11 +118091,9 @@ function __c529(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118375,11 +118117,9 @@ function __c530(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118417,11 +118157,9 @@ function __c532(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118446,11 +118184,9 @@ function __c533(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118475,11 +118211,9 @@ function __c534(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118505,11 +118239,9 @@ function __c535(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118533,11 +118265,9 @@ function __c536(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118562,11 +118292,9 @@ function __c537(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118620,11 +118348,9 @@ function __c539(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118657,11 +118383,9 @@ function __c540(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/team/schedule/openShifts", code: 200 }),
@@ -118690,11 +118414,9 @@ function __c541(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/team/operations", code: 200 })),
       ).annotate({ identifier: "ListOperationsRequest" });
@@ -118721,11 +118443,9 @@ function __c542(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/owners", code: 200 })),
@@ -118743,11 +118463,9 @@ function __c543(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/onenote/pages", code: 200 })),
       ).annotate({ identifier: "ListPagesRequest" });
@@ -118766,11 +118484,9 @@ function __c544(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118795,11 +118511,9 @@ function __c545(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118824,11 +118538,9 @@ function __c546(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118854,11 +118566,9 @@ function __c547(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118885,11 +118595,9 @@ function __c548(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -118970,11 +118678,9 @@ function __c551(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119001,11 +118707,9 @@ function __c552(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119031,11 +118735,9 @@ function __c553(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119061,11 +118763,9 @@ function __c554(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119092,11 +118792,9 @@ function __c555(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119124,11 +118822,9 @@ function __c556(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119155,11 +118851,9 @@ function __c557(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119182,11 +118876,9 @@ function __c558(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/permissionGrants", code: 200 })),
       ).annotate({ identifier: "ListPermissionGrantsRequest" });
@@ -119204,11 +118896,9 @@ function __c559(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/sites/{siteId}/permissions", code: 200 }),
@@ -119227,11 +118917,9 @@ function __c560(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/photos", code: 200 })),
       ).annotate({ identifier: "ListPhotosRequest" });
@@ -119289,11 +118977,9 @@ function __c562(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/planner/plans", code: 200 })),
       ).annotate({ identifier: "ListPlansRequest" });
@@ -119321,11 +119007,9 @@ function __c563(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119364,11 +119048,9 @@ function __c565(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119393,11 +119075,9 @@ function __c566(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119423,11 +119103,9 @@ function __c567(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119453,11 +119131,9 @@ function __c568(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119480,11 +119156,9 @@ function __c569(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119507,9 +119181,7 @@ function __c570(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/acceptedSenders/$ref", code: 200 }),
@@ -119528,9 +119200,7 @@ function __c571(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/members/$ref", code: 200 })),
@@ -119548,9 +119218,7 @@ function __c572(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/owners/$ref", code: 200 })),
@@ -119596,9 +119264,7 @@ function __c574(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/rejectedSenders/$ref", code: 200 }),
@@ -119617,11 +119283,9 @@ function __c575(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/rejectedSenders", code: 200 })),
       ).annotate({ identifier: "ListRejectedSendersRequest" });
@@ -119640,11 +119304,9 @@ function __c576(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119668,11 +119330,9 @@ function __c577(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119697,11 +119357,9 @@ function __c578(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119724,11 +119382,9 @@ function __c579(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/onenote/resources", code: 200 })),
       ).annotate({ identifier: "ListResourcesRequest" });
@@ -119745,11 +119401,9 @@ function __c580(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119782,11 +119436,9 @@ function __c581(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/onenote/sectionGroups", code: 200 }),
@@ -119806,11 +119458,9 @@ function __c582(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119834,11 +119484,9 @@ function __c583(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119893,11 +119541,9 @@ function __c585(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119920,11 +119566,9 @@ function __c586(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/onenote/sections", code: 200 })),
       ).annotate({ identifier: "ListSectionsRequest" });
@@ -119942,11 +119586,9 @@ function __c587(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -119969,11 +119611,9 @@ function __c588(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/serviceProvisioningErrors", code: 200 }),
@@ -119993,11 +119633,9 @@ function __c589(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120023,11 +119661,9 @@ function __c590(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120054,11 +119690,9 @@ function __c591(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120086,11 +119720,9 @@ function __c592(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120117,11 +119749,9 @@ function __c593(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120147,11 +119777,9 @@ function __c594(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120211,11 +119839,9 @@ function __c596(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120243,11 +119869,9 @@ function __c597(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120276,11 +119900,9 @@ function __c598(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120308,11 +119930,9 @@ function __c599(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120339,11 +119959,9 @@ function __c600(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120370,11 +119988,9 @@ function __c601(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120402,11 +120018,9 @@ function __c602(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120435,11 +120049,9 @@ function __c603(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120467,11 +120079,9 @@ function __c604(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120497,11 +120107,9 @@ function __c605(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120556,11 +120164,9 @@ function __c607(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120587,11 +120193,9 @@ function __c608(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120619,11 +120223,9 @@ function __c609(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120650,11 +120252,9 @@ function __c610(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120677,11 +120277,9 @@ function __c611(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/settings", code: 200 })),
       ).annotate({ identifier: "ListSettingsRequest" });
@@ -120708,11 +120306,9 @@ function __c612(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120737,11 +120333,9 @@ function __c613(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120764,11 +120358,9 @@ function __c614(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/team/schedule/shifts", code: 200 }),
@@ -120797,11 +120389,9 @@ function __c615(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/sites", code: 200 })),
       ).annotate({ identifier: "ListSitesRequest" });
@@ -120819,11 +120409,9 @@ function __c616(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/sites/{siteId}/drives", code: 200 }),
@@ -120886,11 +120474,9 @@ function __c619(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -120914,11 +120500,9 @@ function __c620(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/sites/{siteId}/operations", code: 200 }),
@@ -120938,11 +120522,9 @@ function __c621(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/sites/{siteId}/pages", code: 200 }),
@@ -120962,11 +120544,9 @@ function __c622(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/sites/{siteId}/sites", code: 200 }),
@@ -120987,11 +120567,9 @@ function __c623(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121024,11 +120602,9 @@ function __c624(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121061,11 +120637,9 @@ function __c625(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/team/primaryChannel/tabs", code: 200 }),
@@ -121084,11 +120658,9 @@ function __c626(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/team/tags", code: 200 })),
       ).annotate({ identifier: "ListTagsRequest" });
@@ -121116,11 +120688,9 @@ function __c627(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121154,11 +120724,9 @@ function __c628(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121200,11 +120768,9 @@ function __c630(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/team/members", code: 200 })),
       ).annotate({ identifier: "ListTeamMembersRequest" });
@@ -121221,11 +120787,9 @@ function __c631(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/team/permissionGrants", code: 200 }),
@@ -121246,11 +120810,9 @@ function __c632(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121276,11 +120838,9 @@ function __c633(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121307,11 +120867,9 @@ function __c634(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121337,11 +120895,9 @@ function __c635(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121365,11 +120921,9 @@ function __c636(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/sites/{siteId}/termStores", code: 200 }),
@@ -121390,11 +120944,9 @@ function __c637(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121420,11 +120972,9 @@ function __c638(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121451,11 +121001,9 @@ function __c639(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121513,11 +121061,9 @@ function __c641(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121546,11 +121092,9 @@ function __c642(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121578,11 +121122,9 @@ function __c643(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121609,11 +121151,9 @@ function __c644(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121640,11 +121180,9 @@ function __c645(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121672,11 +121210,9 @@ function __c646(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121705,11 +121241,9 @@ function __c647(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121737,11 +121271,9 @@ function __c648(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121766,11 +121298,9 @@ function __c649(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121793,11 +121323,9 @@ function __c650(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/threads", code: 200 })),
       ).annotate({ identifier: "ListThreadsRequest" });
@@ -121852,11 +121380,9 @@ function __c653(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121882,11 +121408,9 @@ function __c654(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121912,11 +121436,9 @@ function __c655(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -121939,11 +121461,9 @@ function __c656(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/team/schedule/timeCards", code: 200 }),
@@ -121972,11 +121492,9 @@ function __c657(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -122009,11 +121527,9 @@ function __c658(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -122046,11 +121562,9 @@ function __c659(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/team/schedule/timesOff", code: 200 }),
@@ -122079,11 +121593,9 @@ function __c660(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/transitiveMemberOf", code: 200 })),
@@ -122101,11 +121613,9 @@ function __c661(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -122129,11 +121639,9 @@ function __c662(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -122184,11 +121692,9 @@ function __c664(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/transitiveMembers", code: 200 })),
@@ -122206,11 +121712,9 @@ function __c665(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -122234,11 +121738,9 @@ function __c666(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -122262,11 +121764,9 @@ function __c667(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -122290,11 +121790,9 @@ function __c668(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -122318,11 +121816,9 @@ function __c669(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -122346,11 +121842,9 @@ function __c670(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -122377,11 +121871,9 @@ function __c671(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -122416,11 +121908,9 @@ function __c672(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -122445,11 +121935,9 @@ function __c673(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -122772,11 +122260,9 @@ function __c689(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -124282,11 +123768,9 @@ function __c761(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -125047,11 +124531,9 @@ function __c796(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/sites/delta()", code: 200 })),
       ).annotate({ identifier: "SitesDeltaRequest" });
@@ -126877,6 +126359,7 @@ function __c872(j: number): any {
           isSubscribedByMail: S.optional(S.NullOr(S.Boolean)),
           licenseProcessingState: S.optional(S.NullOr(__S(35872, __c1121, 0))),
           mail: S.optional(S.NullOr(S.String)),
+          mailboxId: S.optional(S.NullOr(S.String)),
           mailEnabled: S.optional(S.NullOr(S.Boolean)),
           mailNickname: S.optional(S.NullOr(S.String)),
           membershipRule: S.optional(S.NullOr(S.String)),
@@ -126941,6 +126424,7 @@ function __c873(j: number): any {
           isSubscribedByMail: S.optional(S.NullOr(S.Boolean)),
           licenseProcessingState: S.optional(S.NullOr(__S(35872, __c1121, 0))),
           mail: S.optional(S.NullOr(S.String)),
+          mailboxId: S.optional(S.NullOr(S.String)),
           mailEnabled: S.optional(S.NullOr(S.Boolean)),
           mailNickname: S.optional(S.NullOr(S.String)),
           membershipRule: S.optional(S.NullOr(S.String)),
@@ -129214,11 +128698,9 @@ function __c958(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -131970,11 +131452,9 @@ function __c1072(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -132918,11 +132398,9 @@ function __c1104(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/owners/graph.device", code: 200 })),
@@ -133261,11 +132739,9 @@ function __c1117(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/owners/graph.group", code: 200 })),
@@ -133366,6 +132842,7 @@ function __c1122(j: number): any {
           isSubscribedByMail: S.optional(S.NullOr(S.Boolean)),
           licenseProcessingState: S.optional(S.NullOr(__S(35872, __c1121, 0))),
           mail: S.optional(S.NullOr(S.String)),
+          mailboxId: S.optional(S.NullOr(S.String)),
           mailEnabled: S.optional(S.NullOr(S.Boolean)),
           mailNickname: S.optional(S.NullOr(S.String)),
           membershipRule: S.optional(S.NullOr(S.String)),
@@ -133710,11 +133187,9 @@ function __c1136(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -134180,11 +133655,9 @@ function __c1155(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -134793,11 +134266,9 @@ function __c1179(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -135414,11 +134885,9 @@ function __c1207(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/owners/graph.user", code: 200 })),
@@ -135884,11 +135353,9 @@ function __c1224(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -136314,11 +135781,9 @@ function __c1241(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/calendar/events/delta()", code: 200 }),
@@ -136556,11 +136021,9 @@ function __c1253(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/calendarView/delta()", code: 200 }),
@@ -137612,11 +137075,9 @@ function __c1308(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -139037,11 +138498,9 @@ function __c1375(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -141590,11 +141049,9 @@ function __c1511(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/delta()", code: 200 })),
       ).annotate({ identifier: "DeltaRequest" });
@@ -141754,11 +141211,9 @@ function __c1519(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -141783,11 +141238,9 @@ function __c1520(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/events/delta()", code: 200 })),
       ).annotate({ identifier: "EventsDeltaRequest" });
@@ -141849,8 +141302,8 @@ function __c1524(j: number): any {
           siteId: S.String.pipe(T.Label()),
           itemActivityStatId: S.String.pipe(T.Label()),
           itemActivityId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -141873,11 +141326,9 @@ function __c1525(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -141932,8 +141383,8 @@ function __c1528(j: number): any {
           siteId: S.String.pipe(T.Label()),
           itemActivityStatId: S.String.pipe(T.Label()),
           itemActivityId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -142238,8 +141689,8 @@ function __c1533(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           channelId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -142271,8 +141722,8 @@ function __c1535(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           conversationMemberId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -142313,11 +141764,9 @@ function __c1537(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -142349,8 +141798,8 @@ function __c1539(j: number): any {
           groupId: S.String.pipe(T.Label()),
           sharedWithChannelTeamInfoId: S.String.pipe(T.Label()),
           conversationMemberId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -142391,11 +141840,9 @@ function __c1541(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -142418,11 +141865,9 @@ function __c1542(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/sites/getAllSites()", code: 200 })),
       ).annotate({ identifier: "GetAllSitesRequest" });
@@ -142435,8 +141880,8 @@ function __c1543(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -142473,8 +141918,8 @@ function __c1545(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/sites/{siteId}/analytics", code: 200 }),
         ),
@@ -142494,11 +141939,9 @@ function __c1546(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -142531,8 +141974,8 @@ function __c1548(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           appRoleAssignmentId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -142567,8 +142010,8 @@ function __c1550(j: number): any {
           groupId: S.String.pipe(T.Label()),
           plannerPlanId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -142600,8 +142043,8 @@ function __c1552(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           baseSitePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -142620,8 +142063,8 @@ function __c1553(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           baseSitePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -142660,8 +142103,8 @@ function __c1555(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           baseSitePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -142680,8 +142123,8 @@ function __c1556(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           baseSitePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -142741,8 +142184,8 @@ function __c1559(j: number): any {
           groupId: S.String.pipe(T.Label()),
           eventId: S.String.pipe(T.Label()),
           attachmentId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -142817,8 +142260,8 @@ function __c1562(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           contentTypeId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -142838,8 +142281,8 @@ function __c1563(j: number): any {
           siteId: S.String.pipe(T.Label()),
           contentTypeId: S.String.pipe(T.Label()),
           contentTypeId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -142878,8 +142321,8 @@ function __c1565(j: number): any {
           groupId: S.String.pipe(T.Label()),
           plannerPlanId: S.String.pipe(T.Label()),
           plannerBucketId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -142918,8 +142361,8 @@ function __c1567(j: number): any {
           plannerPlanId: S.String.pipe(T.Label()),
           plannerBucketId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143019,8 +142462,8 @@ function __c1573(j: number): any {
           plannerPlanId: S.String.pipe(T.Label()),
           plannerBucketId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143054,8 +142497,8 @@ function __c1575(j: number): any {
           groupId: S.String.pipe(T.Label()),
           plannerPlanId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143144,8 +142587,8 @@ function __c1581(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/calendar", code: 200 })),
       ).annotate({ identifier: "GetCalendarRequest" });
   }
@@ -143182,8 +142625,8 @@ function __c1583(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           eventId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/calendar/events/{eventId}", code: 200 }),
         ),
@@ -143197,8 +142640,8 @@ function __c1584(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           eventId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143231,8 +142674,8 @@ function __c1586(j: number): any {
           groupId: S.String.pipe(T.Label()),
           eventId: S.String.pipe(T.Label()),
           extensionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143292,8 +142735,8 @@ function __c1589(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           calendarPermissionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143390,8 +142833,8 @@ function __c1592(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           baseSitePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143409,8 +142852,8 @@ function __c1593(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           channelId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/team/channels/{channelId}", code: 200 }),
         ),
@@ -143425,8 +142868,8 @@ function __c1594(j: number): any {
           groupId: S.String.pipe(T.Label()),
           channelId: S.String.pipe(T.Label()),
           conversationMemberId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143478,8 +142921,8 @@ function __c1597(j: number): any {
           groupId: S.String.pipe(T.Label()),
           channelId: S.String.pipe(T.Label()),
           teamsAppId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143550,8 +142993,8 @@ function __c1601(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           channelId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143588,8 +143031,8 @@ function __c1603(j: number): any {
           groupId: S.String.pipe(T.Label()),
           channelId: S.String.pipe(T.Label()),
           conversationMemberId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143627,8 +143070,8 @@ function __c1605(j: number): any {
           groupId: S.String.pipe(T.Label()),
           channelId: S.String.pipe(T.Label()),
           chatMessageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143666,8 +143109,8 @@ function __c1607(j: number): any {
           groupId: S.String.pipe(T.Label()),
           channelId: S.String.pipe(T.Label()),
           sharedWithChannelTeamInfoId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143705,8 +143148,8 @@ function __c1609(j: number): any {
           groupId: S.String.pipe(T.Label()),
           channelId: S.String.pipe(T.Label()),
           sharedWithChannelTeamInfoId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143824,8 +143267,8 @@ function __c1612(j: number): any {
           groupId: S.String.pipe(T.Label()),
           channelId: S.String.pipe(T.Label()),
           teamsTabId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143864,8 +143307,8 @@ function __c1614(j: number): any {
           siteId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143886,8 +143329,8 @@ function __c1615(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143930,8 +143373,8 @@ function __c1617(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143975,8 +143418,8 @@ function __c1619(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143998,8 +143441,8 @@ function __c1620(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144021,8 +143464,8 @@ function __c1621(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144083,8 +143526,8 @@ function __c1624(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144125,8 +143568,8 @@ function __c1626(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144168,8 +143611,8 @@ function __c1628(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144190,8 +143633,8 @@ function __c1629(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144212,8 +143655,8 @@ function __c1630(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144233,8 +143676,8 @@ function __c1631(j: number): any {
           siteId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144254,8 +143697,8 @@ function __c1632(j: number): any {
           siteId: S.String.pipe(T.Label()),
           contentTypeId: S.String.pipe(T.Label()),
           columnLinkId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144317,8 +143760,8 @@ function __c1635(j: number): any {
           siteId: S.String.pipe(T.Label()),
           contentTypeId: S.String.pipe(T.Label()),
           columnDefinitionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144357,8 +143800,8 @@ function __c1637(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           columnDefinitionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144397,8 +143840,8 @@ function __c1639(j: number): any {
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
           columnDefinitionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144420,8 +143863,8 @@ function __c1640(j: number): any {
           horizontalSectionId: S.String.pipe(T.Label()),
           horizontalSectionColumnId: S.String.pipe(T.Label()),
           webPartId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144466,11 +143909,9 @@ function __c1642(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -144490,8 +143931,8 @@ function __c1643(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           contentTypeId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144511,8 +143952,8 @@ function __c1644(j: number): any {
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
           contentTypeId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144570,8 +144011,8 @@ function __c1647(j: number): any {
           listId: S.String.pipe(T.Label()),
           contentTypeId: S.String.pipe(T.Label()),
           contentTypeId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144613,8 +144054,8 @@ function __c1649(j: number): any {
           listId: S.String.pipe(T.Label()),
           contentTypeId: S.String.pipe(T.Label()),
           columnLinkId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144656,8 +144097,8 @@ function __c1651(j: number): any {
           listId: S.String.pipe(T.Label()),
           contentTypeId: S.String.pipe(T.Label()),
           columnDefinitionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144698,8 +144139,8 @@ function __c1653(j: number): any {
           siteId: S.String.pipe(T.Label()),
           contentTypeId: S.String.pipe(T.Label()),
           columnDefinitionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144739,8 +144180,8 @@ function __c1655(j: number): any {
           siteId: S.String.pipe(T.Label()),
           contentTypeId: S.String.pipe(T.Label()),
           columnDefinitionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144764,11 +144205,9 @@ function __c1656(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -144827,8 +144266,8 @@ function __c1659(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           conversationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -144861,8 +144300,8 @@ function __c1661(j: number): any {
           groupId: S.String.pipe(T.Label()),
           conversationId: S.String.pipe(T.Label()),
           conversationThreadId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -145090,8 +144529,8 @@ function __c1674(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -145110,8 +144549,8 @@ function __c1675(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -145147,8 +144586,8 @@ function __c1677(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/createdOnBehalfOf", code: 200 })),
       ).annotate({ identifier: "GetCreatedOnBehalfOfRequest" });
   }
@@ -145160,8 +144599,8 @@ function __c1678(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           dayNoteId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -145237,8 +144676,8 @@ function __c1682(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           plannerPlanId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -145303,8 +144742,8 @@ function __c1684(j: number): any {
           listId: S.String.pipe(T.Label()),
           listItemId: S.String.pipe(T.Label()),
           documentSetVersionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -145346,8 +144785,8 @@ function __c1686(j: number): any {
           listId: S.String.pipe(T.Label()),
           listItemId: S.String.pipe(T.Label()),
           documentSetVersionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -145364,8 +144803,8 @@ function __c1687(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/drive", code: 200 })),
       ).annotate({ identifier: "GetDriveRequest" });
   }
@@ -145423,8 +144862,8 @@ function __c1689(j: number): any {
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
           listItemId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -145462,8 +144901,8 @@ function __c1691(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           driveId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/drives/{driveId}", code: 200 })),
       ).annotate({ identifier: "GetDrivesRequest" });
   }
@@ -145487,8 +144926,8 @@ function __c1693(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           teamsAppId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -145571,8 +145010,8 @@ function __c1697(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           eventId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/events/{eventId}", code: 200 })),
       ).annotate({ identifier: "GetEventsRequest" });
   }
@@ -145585,8 +145024,8 @@ function __c1698(j: number): any {
           groupId: S.String.pipe(T.Label()),
           eventId: S.String.pipe(T.Label()),
           attachmentId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -145623,8 +145062,8 @@ function __c1700(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           eventId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/events/{eventId}/calendar", code: 200 }),
         ),
@@ -145651,8 +145090,8 @@ function __c1702(j: number): any {
           groupId: S.String.pipe(T.Label()),
           eventId: S.String.pipe(T.Label()),
           extensionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -145689,8 +145128,8 @@ function __c1704(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           extensionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/extensions/{extensionId}", code: 200 }),
         ),
@@ -145753,8 +145192,8 @@ function __c1708(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           columnDefinitionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -145793,8 +145232,8 @@ function __c1710(j: number): any {
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
           listItemId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -145811,8 +145250,8 @@ function __c1711(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -145849,8 +145288,8 @@ function __c1713(j: number): any {
           siteId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -145874,11 +145313,9 @@ function __c1714(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -145898,8 +145335,8 @@ function __c1715(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -145924,11 +145361,9 @@ function __c1716(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -145948,8 +145383,8 @@ function __c1717(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146041,8 +145476,8 @@ function __c1720(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146061,8 +145496,8 @@ function __c1721(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146081,8 +145516,8 @@ function __c1722(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146101,8 +145536,8 @@ function __c1723(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146119,8 +145554,8 @@ function __c1724(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}", code: 200 })),
       ).annotate({ identifier: "GetGroupRequest" });
   }
@@ -146131,8 +145566,8 @@ function __c1725(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uniqueName: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/groups(uniqueName='{uniqueName}')", code: 200 })),
       ).annotate({ identifier: "GetGroupByUniqueNameRequest" });
   }
@@ -146144,8 +145579,8 @@ function __c1726(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           groupLifecyclePolicyId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146182,8 +145617,8 @@ function __c1728(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           groupId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146293,8 +145728,8 @@ function __c1732(j: number): any {
           siteId: S.String.pipe(T.Label()),
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146315,8 +145750,8 @@ function __c1733(j: number): any {
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146338,8 +145773,8 @@ function __c1734(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146384,8 +145819,8 @@ function __c1736(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146431,8 +145866,8 @@ function __c1738(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146455,8 +145890,8 @@ function __c1739(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146479,8 +145914,8 @@ function __c1740(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146551,8 +145986,8 @@ function __c1744(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146595,8 +146030,8 @@ function __c1746(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146640,8 +146075,8 @@ function __c1748(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146663,8 +146098,8 @@ function __c1749(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146686,8 +146121,8 @@ function __c1750(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146708,8 +146143,8 @@ function __c1751(j: number): any {
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146749,8 +146184,8 @@ function __c1753(j: number): any {
           siteId: S.String.pipe(T.Label()),
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146810,8 +146245,8 @@ function __c1756(j: number): any {
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146854,8 +146289,8 @@ function __c1758(j: number): any {
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146876,8 +146311,8 @@ function __c1759(j: number): any {
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146899,8 +146334,8 @@ function __c1760(j: number): any {
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146921,8 +146356,8 @@ function __c1761(j: number): any {
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146944,8 +146379,8 @@ function __c1762(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -146990,8 +146425,8 @@ function __c1764(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147096,8 +146531,8 @@ function __c1768(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147120,8 +146555,8 @@ function __c1769(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147144,8 +146579,8 @@ function __c1770(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147167,8 +146602,8 @@ function __c1771(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147211,8 +146646,8 @@ function __c1773(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147256,8 +146691,8 @@ function __c1775(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147279,8 +146714,8 @@ function __c1776(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147302,8 +146737,8 @@ function __c1777(j: number): any {
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147347,8 +146782,8 @@ function __c1779(j: number): any {
           groupId1: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147368,8 +146803,8 @@ function __c1780(j: number): any {
           siteId: S.String.pipe(T.Label()),
           baseSitePageId: S.String.pipe(T.Label()),
           horizontalSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147390,8 +146825,8 @@ function __c1781(j: number): any {
           baseSitePageId: S.String.pipe(T.Label()),
           horizontalSectionId: S.String.pipe(T.Label()),
           horizontalSectionColumnId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147451,8 +146886,8 @@ function __c1784(j: number): any {
           groupId: S.String.pipe(T.Label()),
           chatMessageId: S.String.pipe(T.Label()),
           chatMessageHostedContentId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147507,8 +146942,8 @@ function __c1787(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           channelId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147567,8 +147002,8 @@ function __c1790(j: number): any {
           groupId: S.String.pipe(T.Label()),
           conversationThreadId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147611,8 +147046,8 @@ function __c1792(j: number): any {
           conversationThreadId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
           attachmentId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147652,8 +147087,8 @@ function __c1794(j: number): any {
           conversationThreadId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
           extensionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147691,8 +147126,8 @@ function __c1796(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           teamsAppInstallationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147724,8 +147159,8 @@ function __c1798(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           teamsAppInstallationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147744,8 +147179,8 @@ function __c1799(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           itemActivityStatId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147824,8 +147259,8 @@ function __c1802(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           baseItemId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147865,8 +147300,8 @@ function __c1804(j: number): any {
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
           listItemId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147905,8 +147340,8 @@ function __c1806(j: number): any {
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
           listItemId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147926,8 +147361,8 @@ function __c1807(j: number): any {
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
           listItemId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147968,8 +147403,8 @@ function __c1809(j: number): any {
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
           listItemId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -147989,8 +147424,8 @@ function __c1810(j: number): any {
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
           listItemId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148039,11 +147474,9 @@ function __c1812(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -148101,8 +147534,8 @@ function __c1815(j: number): any {
           listId: S.String.pipe(T.Label()),
           listItemId: S.String.pipe(T.Label()),
           permissionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148141,8 +147574,8 @@ function __c1817(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148160,8 +147593,8 @@ function __c1818(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148198,8 +147631,8 @@ function __c1820(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148224,11 +147657,9 @@ function __c1821(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(
-            __S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited({})),
-          ),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(30720, __c960, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -148248,8 +147679,8 @@ function __c1822(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148269,8 +147700,8 @@ function __c1823(j: number): any {
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
           columnDefinitionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148356,8 +147787,8 @@ function __c1827(j: number): any {
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
           contentTypeId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148378,8 +147809,8 @@ function __c1828(j: number): any {
           listId: S.String.pipe(T.Label()),
           contentTypeId: S.String.pipe(T.Label()),
           columnDefinitionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148421,8 +147852,8 @@ function __c1830(j: number): any {
           listId: S.String.pipe(T.Label()),
           contentTypeId: S.String.pipe(T.Label()),
           columnDefinitionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148480,8 +147911,8 @@ function __c1833(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148520,8 +147951,8 @@ function __c1835(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148541,8 +147972,8 @@ function __c1836(j: number): any {
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
           listItemId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148623,8 +148054,8 @@ function __c1839(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148643,8 +148074,8 @@ function __c1840(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148684,8 +148115,8 @@ function __c1842(j: number): any {
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
           richLongRunningOperationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148725,8 +148156,8 @@ function __c1844(j: number): any {
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
           permissionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148764,8 +148195,8 @@ function __c1846(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148833,8 +148264,8 @@ function __c1850(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -148853,8 +148284,8 @@ function __c1851(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -148873,8 +148304,8 @@ function __c1852(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -148906,8 +148337,8 @@ function __c1854(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           conversationMemberId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148925,8 +148356,8 @@ function __c1855(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -148945,8 +148376,8 @@ function __c1856(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -148965,8 +148396,8 @@ function __c1857(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -148985,8 +148416,8 @@ function __c1858(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -149005,8 +148436,8 @@ function __c1859(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -149155,8 +148586,8 @@ function __c1866(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -149188,8 +148619,8 @@ function __c1868(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -149208,8 +148639,8 @@ function __c1869(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -149228,8 +148659,8 @@ function __c1870(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -149248,8 +148679,8 @@ function __c1871(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -149268,8 +148699,8 @@ function __c1872(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -149288,8 +148719,8 @@ function __c1873(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -149308,8 +148739,8 @@ function __c1874(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -149369,8 +148800,8 @@ function __c1877(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           chatMessageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -149408,8 +148839,8 @@ function __c1879(j: number): any {
           channelId: S.String.pipe(T.Label()),
           chatMessageId: S.String.pipe(T.Label()),
           chatMessageHostedContentId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -149468,8 +148899,8 @@ function __c1882(j: number): any {
           channelId: S.String.pipe(T.Label()),
           chatMessageId: S.String.pipe(T.Label()),
           chatMessageId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -149510,8 +148941,8 @@ function __c1884(j: number): any {
           chatMessageId: S.String.pipe(T.Label()),
           chatMessageId1: S.String.pipe(T.Label()),
           chatMessageHostedContentId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -149649,8 +149080,8 @@ function __c1891(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           notebookId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -149749,8 +149180,8 @@ function __c1896(j: number): any {
           groupId: S.String.pipe(T.Label()),
           notebookId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -149788,8 +149219,8 @@ function __c1898(j: number): any {
           groupId: S.String.pipe(T.Label()),
           notebookId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -149808,8 +149239,8 @@ function __c1899(j: number): any {
           groupId: S.String.pipe(T.Label()),
           notebookId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -149829,8 +149260,8 @@ function __c1900(j: number): any {
           notebookId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
           sectionGroupId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150074,8 +149505,8 @@ function __c1904(j: number): any {
           notebookId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150116,8 +149547,8 @@ function __c1906(j: number): any {
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150179,8 +149610,8 @@ function __c1909(j: number): any {
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150201,8 +149632,8 @@ function __c1910(j: number): any {
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150222,8 +149653,8 @@ function __c1911(j: number): any {
           notebookId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150243,8 +149674,8 @@ function __c1912(j: number): any {
           notebookId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150285,8 +149716,8 @@ function __c1914(j: number): any {
           groupId: S.String.pipe(T.Label()),
           notebookId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150325,8 +149756,8 @@ function __c1916(j: number): any {
           notebookId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150385,8 +149816,8 @@ function __c1919(j: number): any {
           notebookId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150406,8 +149837,8 @@ function __c1920(j: number): any {
           notebookId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150426,8 +149857,8 @@ function __c1921(j: number): any {
           groupId: S.String.pipe(T.Label()),
           notebookId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150446,8 +149877,8 @@ function __c1922(j: number): any {
           groupId: S.String.pipe(T.Label()),
           notebookId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150465,8 +149896,8 @@ function __c1923(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           offerShiftRequestId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150534,8 +149965,8 @@ function __c1926(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/onenote", code: 200 })),
       ).annotate({ identifier: "GetOnenoteRequest" });
   }
@@ -150548,8 +149979,8 @@ function __c1927(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           notebookId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150588,8 +150019,8 @@ function __c1929(j: number): any {
           siteId: S.String.pipe(T.Label()),
           notebookId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150629,8 +150060,8 @@ function __c1931(j: number): any {
           siteId: S.String.pipe(T.Label()),
           notebookId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150650,8 +150081,8 @@ function __c1932(j: number): any {
           siteId: S.String.pipe(T.Label()),
           notebookId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150672,8 +150103,8 @@ function __c1933(j: number): any {
           notebookId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
           sectionGroupId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150737,8 +150168,8 @@ function __c1936(j: number): any {
           notebookId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150781,8 +150212,8 @@ function __c1938(j: number): any {
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150847,8 +150278,8 @@ function __c1941(j: number): any {
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150872,8 +150303,8 @@ function __c1942(j: number): any {
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150896,8 +150327,8 @@ function __c1943(j: number): any {
           notebookId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150918,8 +150349,8 @@ function __c1944(j: number): any {
           notebookId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -150941,8 +150372,8 @@ function __c1945(j: number): any {
           siteId: S.String.pipe(T.Label()),
           notebookId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151034,8 +150465,8 @@ function __c1948(j: number): any {
           notebookId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151097,8 +150528,8 @@ function __c1951(j: number): any {
           notebookId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151119,8 +150550,8 @@ function __c1952(j: number): any {
           notebookId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151140,8 +150571,8 @@ function __c1953(j: number): any {
           siteId: S.String.pipe(T.Label()),
           notebookId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151161,8 +150592,8 @@ function __c1954(j: number): any {
           siteId: S.String.pipe(T.Label()),
           notebookId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151180,8 +150611,8 @@ function __c1955(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           onenoteOperationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151247,8 +150678,8 @@ function __c1959(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151304,8 +150735,8 @@ function __c1962(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           onenoteResourceId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151361,8 +150792,8 @@ function __c1965(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151400,8 +150831,8 @@ function __c1967(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151420,8 +150851,8 @@ function __c1968(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151493,8 +150924,8 @@ function __c1972(j: number): any {
           siteId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
           sectionGroupId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151534,8 +150965,8 @@ function __c1974(j: number): any {
           siteId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151576,8 +151007,8 @@ function __c1976(j: number): any {
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151639,8 +151070,8 @@ function __c1979(j: number): any {
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151661,8 +151092,8 @@ function __c1980(j: number): any {
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151682,8 +151113,8 @@ function __c1981(j: number): any {
           siteId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151757,8 +151188,8 @@ function __c1985(j: number): any {
           siteId: S.String.pipe(T.Label()),
           sectionGroupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151777,8 +151208,8 @@ function __c1986(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151817,8 +151248,8 @@ function __c1988(j: number): any {
           siteId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151877,8 +151308,8 @@ function __c1991(j: number): any {
           siteId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151898,8 +151329,8 @@ function __c1992(j: number): any {
           siteId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151918,8 +151349,8 @@ function __c1993(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -151936,8 +151367,8 @@ function __c1994(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/onPremisesSyncBehavior", code: 200 }),
         ),
@@ -152022,8 +151453,8 @@ function __c1998(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           openShiftChangeRequestId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152059,8 +151490,8 @@ function __c2000(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           openShiftId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152110,8 +151541,8 @@ function __c2003(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -152130,8 +151561,8 @@ function __c2004(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -152150,8 +151581,8 @@ function __c2005(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -152170,8 +151601,8 @@ function __c2006(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -152190,8 +151621,8 @@ function __c2007(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -152263,8 +151694,8 @@ function __c2009(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -152296,8 +151727,8 @@ function __c2011(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152316,8 +151747,8 @@ function __c2012(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           baseSitePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152367,8 +151798,8 @@ function __c2015(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           baseSitePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152387,8 +151818,8 @@ function __c2016(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           baseSitePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152427,8 +151858,8 @@ function __c2018(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           baseSitePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152471,8 +151902,8 @@ function __c2020(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           baseSitePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152511,8 +151942,8 @@ function __c2022(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152531,8 +151962,8 @@ function __c2023(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152551,8 +151982,8 @@ function __c2024(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152572,8 +152003,8 @@ function __c2025(j: number): any {
           siteId: S.String.pipe(T.Label()),
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152594,8 +152025,8 @@ function __c2026(j: number): any {
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152617,8 +152048,8 @@ function __c2027(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152663,8 +152094,8 @@ function __c2029(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152729,8 +152160,8 @@ function __c2032(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152753,8 +152184,8 @@ function __c2033(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152777,8 +152208,8 @@ function __c2034(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152800,8 +152231,8 @@ function __c2035(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152844,8 +152275,8 @@ function __c2037(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152889,8 +152320,8 @@ function __c2039(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152912,8 +152343,8 @@ function __c2040(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152947,8 +152378,8 @@ function __c2042(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -152969,8 +152400,8 @@ function __c2043(j: number): any {
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153011,8 +152442,8 @@ function __c2045(j: number): any {
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153054,8 +152485,8 @@ function __c2047(j: number): any {
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153076,8 +152507,8 @@ function __c2048(j: number): any {
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153098,8 +152529,8 @@ function __c2049(j: number): any {
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153120,8 +152551,8 @@ function __c2050(j: number): any {
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153143,8 +152574,8 @@ function __c2051(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153240,8 +152671,8 @@ function __c2054(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153287,8 +152718,8 @@ function __c2056(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153311,8 +152742,8 @@ function __c2057(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153335,8 +152766,8 @@ function __c2058(j: number): any {
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153358,8 +152789,8 @@ function __c2059(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           termId1: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153402,8 +152833,8 @@ function __c2061(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153481,8 +152912,8 @@ function __c2064(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153504,8 +152935,8 @@ function __c2065(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153527,8 +152958,8 @@ function __c2066(j: number): any {
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
           relationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153549,8 +152980,8 @@ function __c2067(j: number): any {
           setId: S.String.pipe(T.Label()),
           setId1: S.String.pipe(T.Label()),
           termId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153568,8 +152999,8 @@ function __c2068(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153587,8 +153018,8 @@ function __c2069(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           onenotePageId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153606,8 +153037,8 @@ function __c2070(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           onenoteSectionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153625,8 +153056,8 @@ function __c2071(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           resourceSpecificPermissionGrantId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153659,8 +153090,8 @@ function __c2073(j: number): any {
           groupId: S.String.pipe(T.Label()),
           siteId: S.String.pipe(T.Label()),
           permissionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153762,8 +153193,8 @@ function __c2077(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/photo", code: 200 })),
       ).annotate({ identifier: "GetPhotoRequest" });
   }
@@ -153798,8 +153229,8 @@ function __c2080(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           profilePhotoId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/groups/{groupId}/photos/{profilePhotoId}", code: 200 }),
         ),
@@ -153829,8 +153260,8 @@ function __c2082(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/groups/{groupId}/planner", code: 200 })),
       ).annotate({ identifier: "GetPlannerRequest" });
   }
@@ -153842,8 +153273,8 @@ function __c2083(j: number): any {
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           plannerPlanId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153913,8 +153344,8 @@ function __c2087(j: number): any {
           groupId: S.String.pipe(T.Label()),
           conversationThreadId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153983,8 +153414,8 @@ function __c2090(j: number): any {
           conversationThreadId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
           attachmentId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -154043,8 +153474,8 @@ function __c2093(j: number): any {
           conversationThreadId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
           extensionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -154084,8 +153515,8 @@ function __c2095(j: number): any {
           conversationId: S.String.pipe(T.Label()),
           conversationThreadId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -154106,8 +153537,8 @@ function __c2096(j: number): any {
           conversationThreadId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
           attachmentId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -154149,8 +153580,8 @@ function __c2098(j: number): any {
           conversationThreadId: S.String.pipe(T.Label()),
           postId: S.String.pipe(T.Label()),
           extensionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(30720, __c960, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(30720, __c960, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",

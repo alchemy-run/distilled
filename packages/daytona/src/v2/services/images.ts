@@ -710,20 +710,56 @@ export interface ImageBuildPage {
   /** Opaque keyset token for the next page; null on the last page. */
   next_cursor?: string | null | undefined;
 }
+/** The build status of an image. */
+export type ImageStatus = "pending" | "building" | "ready" | "failed";
+export type SearchImagesRequestStatusList = Array<ImageStatus | (string & {})>;
+/** The `class` filter of `GET /images/search`. */
+export type ImageSearchClass = "linux" | "windows" | "macos";
+export type SearchImagesRequestClassList = Array<ImageSearchClass | (string & {})>;
+/** How an image was created. */
+export type ImageOrigin = "registry" | "dockerfile" | "capture" | "windows" | "macos";
+export type SearchImagesRequestOriginList = Array<ImageOrigin | (string & {})>;
 export type ImagePlatformFilter = "true" | "false" | "any";
-export interface ListImagesRequest {
+/** The `sort` values of `GET /images/search`. */
+export type ImageSearchSort = "created_at" | "updated_at" | "name" | "bytes";
+export type SortOrder = "asc" | "desc";
+export interface SearchImagesRequest {
+  /** Free text over the image name. A value that is an image ID matches that image exactly. */
+  q?: string | undefined;
+  /** Match this exact image name. */
+  name?: string | undefined;
+  /** `name` starts with this string (case-sensitive). */
+  name_prefix?: string | undefined;
+  /** Comma-separated build statuses. An unrecognized value answers 400. */
+  status?: SearchImagesRequestStatusList | undefined;
+  /** Comma-separated sandbox classes the image supports. */
+  class?: SearchImagesRequestClassList | undefined;
+  /** Comma-separated origins: how the image was created. */
+  origin?: SearchImagesRequestOriginList | undefined;
+  /** Comma-separated home region IDs. A broader region (a geo group, or `earth`) matches every region inside it. An unknown region answers 400. Defaults to every region. */
+  region_ids?: string | undefined;
+  /** Images captured from this sandbox ID. */
+  sandbox_id?: string | undefined;
+  /** Return anonymous images when true and named images when false. Defaults to false. */
+  anonymous?: boolean | undefined;
+  /** Which images to return: the project's own (`false`, the default), the platform's (`true`), or both (`any`). Deprecated platform images are never returned. */
+  platform?: ImagePlatformFilter | (string & {}) | undefined;
+  /** Inclusive lower bound on creation time. */
+  created_start_at?: string | undefined;
+  /** Exclusive upper bound on creation time. */
+  created_end_at?: string | undefined;
+  /** Inclusive lower bound on last-modified time. */
+  updated_start_at?: string | undefined;
+  /** Exclusive upper bound on last-modified time. */
+  updated_end_at?: string | undefined;
+  /** Sort field. Defaults to `created_at`; ties break on the ID. */
+  sort?: ImageSearchSort | (string & {}) | undefined;
+  /** Sort order. Defaults to `desc`. */
+  order?: SortOrder | (string & {}) | undefined;
   /** Maximum number of items to return, 1-200 (default 100). A value below 1 is treated as 1, and a value above 200 as 200. */
   limit?: number | undefined;
   /** Opaque continuation token returned as `next_cursor` by a previous request */
   cursor?: string | undefined;
-  /** Match this exact image name. */
-  name?: string | undefined;
-  /** Return images captured from this sandbox ID. */
-  sandbox_id?: string | undefined;
-  /** Return anonymous images when true and named images when false. Defaults to false. */
-  anonymous?: boolean | undefined;
-  /** Which images to list. Defaults to `false`. */
-  platform?: ImagePlatformFilter | (string & {}) | undefined;
 }
 /** Every region where the image is available. */
 export type ImageListItemRegionIdsList = Array<string>;
@@ -782,65 +818,6 @@ export interface ImageListItem {
   /** When the image was last updated. */
   updated_at: string;
 }
-/** The images in this page. */
-export type ImagePageImagesList = Array<ImageListItem>;
-/** Page of images (`GET /images`). */
-export interface ImagePage {
-  /** The images in this page. */
-  images: ImagePageImagesList;
-  /** Opaque keyset token for the next page; null on the last page. */
-  next_cursor?: string | null | undefined;
-}
-/** The build status of an image. */
-export type ImageStatus = "pending" | "building" | "ready" | "failed";
-export type SearchImagesRequestStatusList = Array<ImageStatus | (string & {})>;
-/** The `class` filter of `GET /images/search`. */
-export type ImageSearchClass = "linux" | "windows" | "macos";
-export type SearchImagesRequestClassList = Array<ImageSearchClass | (string & {})>;
-/** How an image was created. */
-export type ImageOrigin = "registry" | "dockerfile" | "capture" | "windows" | "macos";
-export type SearchImagesRequestOriginList = Array<ImageOrigin | (string & {})>;
-/** The `sort` values of `GET /images/search`. */
-export type ImageSearchSort = "created_at" | "updated_at" | "name" | "bytes";
-export type SortOrder = "asc" | "desc";
-export interface SearchImagesRequest {
-  /** Free text over the image name. A value that is an image ID matches that image exactly. */
-  q?: string | undefined;
-  /** Match this exact image name. */
-  name?: string | undefined;
-  /** `name` starts with this string (case-sensitive). */
-  name_prefix?: string | undefined;
-  /** Comma-separated build statuses. An unrecognized value answers 400. */
-  status?: SearchImagesRequestStatusList | undefined;
-  /** Comma-separated sandbox classes the image supports. */
-  class?: SearchImagesRequestClassList | undefined;
-  /** Comma-separated origins: how the image was created. */
-  origin?: SearchImagesRequestOriginList | undefined;
-  /** Comma-separated home region IDs. A broader region (a geo group, or `earth`) matches every region inside it. An unknown region answers 400. Defaults to every region. */
-  region_ids?: string | undefined;
-  /** Images captured from this sandbox ID. */
-  sandbox_id?: string | undefined;
-  /** Return anonymous images when true and named images when false. Defaults to false. */
-  anonymous?: boolean | undefined;
-  /** Which images to return: the project's own (`false`, the default), the platform's (`true`), or both (`any`). Deprecated platform images are never returned. */
-  platform?: ImagePlatformFilter | (string & {}) | undefined;
-  /** Inclusive lower bound on creation time. */
-  created_start_at?: string | undefined;
-  /** Exclusive upper bound on creation time. */
-  created_end_at?: string | undefined;
-  /** Inclusive lower bound on last-modified time. */
-  updated_start_at?: string | undefined;
-  /** Exclusive upper bound on last-modified time. */
-  updated_end_at?: string | undefined;
-  /** Sort field. Defaults to `created_at`; ties break on the ID. */
-  sort?: ImageSearchSort | (string & {}) | undefined;
-  /** Sort order. Defaults to `desc`. */
-  order?: SortOrder | (string & {}) | undefined;
-  /** Maximum number of items to return, 1-200 (default 100). A value below 1 is treated as 1, and a value above 200 as 200. */
-  limit?: number | undefined;
-  /** Opaque continuation token returned as `next_cursor` by a previous request */
-  cursor?: string | undefined;
-}
 /** Matching images in this page. */
 export type ImageSearchPageImagesList = Array<ImageListItem>;
 export type SearchTotalRelation = "eq" | "gte";
@@ -890,6 +867,7 @@ export type ApiErrorCode =
   | "STALE_SECRETS_REVISION"
   | "SECRETS_TRANSITION_IN_PROGRESS"
   | "STALE_NETWORK_POLICY_REVISION"
+  | "STALE_PROCESS_EXIT_ACTION"
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"
@@ -1048,8 +1026,8 @@ export const changeImageFormat: API.OperationMethod<
   ChangeImageFormatError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<ChangeImageFormatRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<ImageConversion>,
+  input: __S(8, __c1, 0) as any as S.Schema<ChangeImageFormatRequest>,
+  output: __S(9, __c1, 1) as any as S.Schema<ImageConversion>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1071,8 +1049,8 @@ export const createBuildContextUpload: API.OperationMethod<
   CreateBuildContextUploadError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<CreateBuildContextUploadRequest>,
-  output: __S(14, __c3, 2) as any as S.Schema<BuildContextUpload>,
+  input: __S(16, __c2, 0) as any as S.Schema<CreateBuildContextUploadRequest>,
+  output: __S(26, __c3, 2) as any as S.Schema<BuildContextUpload>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1099,8 +1077,8 @@ export const createImage: API.OperationMethod<
   CreateImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<CreateImageRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<AsyncOperation>,
+  input: __S(32, __c4, 0) as any as S.Schema<CreateImageRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<AsyncOperation>,
   errors: [
     ImageNameReserved,
     OrgSuspended,
@@ -1139,8 +1117,8 @@ export const createSandboxImage: API.OperationMethod<
   CreateSandboxImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<CreateSandboxImageRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<AsyncOperation>,
+  input: __S(48, __c6, 0) as any as S.Schema<CreateSandboxImageRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<AsyncOperation>,
   errors: [
     IdleOutOfRange,
     ImageNameReserved,
@@ -1175,8 +1153,8 @@ export const deleteImage: API.OperationMethod<
   DeleteImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<DeleteImageRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<DeleteImageResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<DeleteImageRequest>,
+  output: __S(57, __c7, 1) as any as S.Schema<DeleteImageResponse>,
   errors: [SandboxTransitionInProgress, RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1198,8 +1176,8 @@ export const getImage: API.OperationMethod<
   GetImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetImageRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<Image>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetImageRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<Image>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1221,8 +1199,8 @@ export const getImageBuildLogsUrl: API.OperationMethod<
   GetImageBuildLogsUrlError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<GetImageBuildLogsUrlRequest>,
-  output: __S(49, __c12, 1) as any as S.Schema<BuildLogsUrl>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetImageBuildLogsUrlRequest>,
+  output: __S(97, __c12, 1) as any as S.Schema<BuildLogsUrl>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1246,8 +1224,8 @@ export const listImageBuilds: API.PaginatedOperationMethod<
   ImageBuild
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(52, __c13, 0) as any as S.Schema<ListImageBuildsRequest>,
-    output: __S(54, __c13, 2) as any as S.Schema<ImageBuildPage>,
+    input: __S(104, __c13, 0) as any as S.Schema<ListImageBuildsRequest>,
+    output: __S(106, __c13, 2) as any as S.Schema<ImageBuildPage>,
     errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
     serviceErrors: DaytonaServiceErrors,
     protocol: DaytonaProtocol,
@@ -1259,40 +1237,6 @@ export const listImageBuilds: API.PaginatedOperationMethod<
       inputToken: "cursor",
       outputToken: "next_cursor",
       items: "image_builds",
-      pageSize: "limit",
-    } as const,
-  }),
-  paginateCursor,
-) as any;
-
-export type ListImagesError =
-  | RateLimited
-  | Overloaded
-  | LimitExceeded
-  | DeleteLockTimeout
-  | DaytonaOpError;
-/** List images Images are returned newest first. */
-export const listImages: API.PaginatedOperationMethod<
-  ListImagesRequest,
-  ImagePage,
-  ListImagesError,
-  DaytonaOpContext,
-  ImageListItem
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(56, __c14, 0) as any as S.Schema<ListImagesRequest>,
-    output: __S(57, __c14, 1) as any as S.Schema<ImagePage>,
-    errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
-    serviceErrors: DaytonaServiceErrors,
-    protocol: DaytonaProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListImages",
-    pagination: {
-      mode: "cursor",
-      inputToken: "cursor",
-      outputToken: "next_cursor",
-      items: "images",
       pageSize: "limit",
     } as const,
   }),
@@ -1316,8 +1260,8 @@ export const searchImages: API.PaginatedOperationMethod<
   ImageListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(65, __c16, 1) as any as S.Schema<SearchImagesRequest>,
-    output: __S(66, __c16, 2) as any as S.Schema<ImageSearchPage>,
+    input: __S(113, __c14, 1) as any as S.Schema<SearchImagesRequest>,
+    output: __S(116, __c14, 4) as any as S.Schema<ImageSearchPage>,
     errors: [
       RateLimited,
       Overloaded,
@@ -1357,8 +1301,8 @@ export const updateImage: API.OperationMethod<
   UpdateImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<UpdateImageRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<Image>,
+  input: __S(120, __c15, 0) as any as S.Schema<UpdateImageRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<Image>,
   errors: [
     ImageNameReserved,
     ImageNameTaken,
@@ -1387,8 +1331,8 @@ export const uploadCompleteBuildContext: API.OperationMethod<
   UploadCompleteBuildContextError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<UploadCompleteBuildContextRequest>,
-  output: __S(14, __c3, 2) as any as S.Schema<BuildContextUpload>,
+  input: __S(128, __c16, 0) as any as S.Schema<UploadCompleteBuildContextRequest>,
+  output: __S(26, __c3, 2) as any as S.Schema<BuildContextUpload>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1466,7 +1410,7 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "BuildContextUploadPart" });
     case 1:
-      return S.Array(__S(12, __c3, 0));
+      return S.Array(__S(24, __c3, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1475,7 +1419,7 @@ function __c3(j: number): any {
           expires_at: S.optional(S.NullOr(S.String)),
           id: S.String,
           part_size: S.optional(S.NullOr(S.Number)),
-          parts: __S(13, __c3, 1),
+          parts: __S(25, __c3, 1),
           region_id: S.String,
           sha256: S.String,
           state: S.String,
@@ -1605,14 +1549,14 @@ function __c11(j: number): any {
           format_outdated: S.Boolean,
           format_version: S.Number,
           id: S.String,
-          imported_from: S.optional(__S(40, __c10, 0)),
-          last_build: S.optional(S.NullOr(__S(36, __c9, 0))),
+          imported_from: S.optional(__S(80, __c10, 0)),
+          last_build: S.optional(S.NullOr(__S(72, __c9, 0))),
           layer_count: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
           origin: S.String,
           platform: S.Boolean,
           region_id: S.String,
-          region_ids: __S(41, __c10, 1),
+          region_ids: __S(81, __c10, 1),
           retention: S.String,
           source: S.optional(S.NullOr(S.Unknown)),
           status: S.String,
@@ -1650,76 +1594,17 @@ function __c13(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/images/{id}/builds", code: 200 })),
       ).annotate({ identifier: "ListImageBuildsRequest" });
     case 1:
-      return S.Array(__S(36, __c9, 0));
+      return S.Array(__S(72, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          image_builds: __S(53, __c13, 1),
+          image_builds: __S(105, __c13, 1),
           next_cursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ImageBuildPage" });
   }
 }
 function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
-          sandbox_id: S.optional(S.String.pipe(T.Query())),
-          anonymous: S.optional(S.Boolean.pipe(T.Query())),
-          platform: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/images", code: 200 })),
-      ).annotate({ identifier: "ListImagesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          images: __S(61, __c15, 1),
-          next_cursor: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ImagePage" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          anonymous: S.Boolean,
-          base_image: S.optional(S.NullOr(S.String)),
-          bytes: S.optional(S.NullOr(S.Number)),
-          class: S.String,
-          created_at: S.String,
-          cursor: S.String,
-          default: S.Boolean,
-          deprecated: S.Boolean,
-          disk_mib: S.optional(S.NullOr(S.Number)),
-          error: S.optional(S.NullOr(S.String)),
-          expires_at: S.optional(S.NullOr(S.String)),
-          format_outdated: S.Boolean,
-          format_version: S.Number,
-          id: S.String,
-          imported_from: S.optional(__S(40, __c10, 0)),
-          last_build: S.optional(S.NullOr(__S(36, __c9, 0))),
-          layer_count: S.optional(S.NullOr(S.Number)),
-          name: S.optional(S.NullOr(S.String)),
-          origin: S.String,
-          platform: S.Boolean,
-          region_id: S.String,
-          region_ids: __S(41, __c10, 1),
-          retention: S.String,
-          source: S.optional(S.NullOr(S.Unknown)),
-          status: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "ImageListItem" });
-    case 1:
-      return S.Array(__S(60, __c15, 0));
-  }
-}
-function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1729,9 +1614,9 @@ function __c16(j: number): any {
           q: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           name_prefix: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          class: S.optional(__S(64, __c16, 0).pipe(T.Query())),
-          origin: S.optional(__S(64, __c16, 0).pipe(T.Query())),
+          status: S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
+          class: S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
+          origin: S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           region_ids: S.optional(S.String.pipe(T.Query())),
           sandbox_id: S.optional(S.String.pipe(T.Query())),
           anonymous: S.optional(S.Boolean.pipe(T.Query())),
@@ -1749,7 +1634,40 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          images: __S(61, __c15, 1),
+          anonymous: S.Boolean,
+          base_image: S.optional(S.NullOr(S.String)),
+          bytes: S.optional(S.NullOr(S.Number)),
+          class: S.String,
+          created_at: S.String,
+          cursor: S.String,
+          default: S.Boolean,
+          deprecated: S.Boolean,
+          disk_mib: S.optional(S.NullOr(S.Number)),
+          error: S.optional(S.NullOr(S.String)),
+          expires_at: S.optional(S.NullOr(S.String)),
+          format_outdated: S.Boolean,
+          format_version: S.Number,
+          id: S.String,
+          imported_from: S.optional(__S(80, __c10, 0)),
+          last_build: S.optional(S.NullOr(__S(72, __c9, 0))),
+          layer_count: S.optional(S.NullOr(S.Number)),
+          name: S.optional(S.NullOr(S.String)),
+          origin: S.String,
+          platform: S.Boolean,
+          region_id: S.String,
+          region_ids: __S(81, __c10, 1),
+          retention: S.String,
+          source: S.optional(S.NullOr(S.Unknown)),
+          status: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "ImageListItem" });
+    case 3:
+      return S.Array(__S(114, __c14, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          images: __S(115, __c14, 3),
           next_cursor: S.optional(S.NullOr(S.String)),
           total: S.Number,
           total_relation: S.String,
@@ -1757,7 +1675,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "ImageSearchPage" });
   }
 }
-function __c17(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1769,7 +1687,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "UpdateImageRequest" });
   }
 }
-function __c18(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

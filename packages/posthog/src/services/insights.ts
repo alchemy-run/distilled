@@ -3551,6 +3551,7 @@ export interface Response2 {
   /** Warnings about data warehouse sources referenced by the query whose latest sync failed, is paused, hit a billing limit, or is otherwise stale. Results may not reflect current source data. Accumulated across every HogQL execution that contributes to this response -- so insights backed by warehouse tables (Trends, Funnels, etc.) receive the same warnings as raw HogQL queries. Also carries access control warnings when a system-table query filters out objects the user can't access, and a breakdown warning when the query ran without its requested breakdown. */
   warnings?: Response2WarningsList | null | undefined;
 }
+export type Response3ColumnDescriptionsList = Array<string | null>;
 export type Response3ColumnFormatsList = Array<string | null>;
 export type Response3ColumnsList = Array<unknown>;
 export type Response3ExplainList = Array<string>;
@@ -3646,6 +3647,8 @@ export type Response3WarningsList = Array<Response3WarningsItem>;
 export interface Response3 {
   /** Executed ClickHouse query */
   clickhouse?: string | null | undefined;
+  /** Descriptions of returned columns, aligned with columns. Set for columns read straight from a data warehouse table or view column that has a description; null for the other columns. Not set when no column has one. */
+  column_descriptions?: Response3ColumnDescriptionsList | null | undefined;
   /** Display formats for directly selected virtual properties, aligned with columns. */
   column_formats?: Response3ColumnFormatsList | null | undefined;
   /** Returned columns */
@@ -5847,6 +5850,7 @@ export interface HogQLFilters {
   interval?: IntervalType | (string & {}) | null | undefined;
   properties?: HogQLFiltersPropertiesList | null | undefined;
 }
+export type HogQLQueryResponseColumnDescriptionsList = Array<string | null>;
 export type HogQLQueryResponseColumnFormatsList = Array<string | null>;
 export type HogQLQueryResponseColumnsList = Array<unknown>;
 export type HogQLQueryResponseExplainList = Array<string>;
@@ -5860,6 +5864,8 @@ export type HogQLQueryResponseWarningsList = Array<HogQLQueryResponseWarningsIte
 export interface HogQLQueryResponse {
   /** Executed ClickHouse query */
   clickhouse?: string | null | undefined;
+  /** Descriptions of returned columns, aligned with columns. Set for columns read straight from a data warehouse table or view column that has a description; null for the other columns. Not set when no column has one. */
+  column_descriptions?: HogQLQueryResponseColumnDescriptionsList | null | undefined;
   /** Display formats for directly selected virtual properties, aligned with columns. */
   column_formats?: HogQLQueryResponseColumnFormatsList | null | undefined;
   /** Returned columns */
@@ -9055,14 +9061,6 @@ export type StoryChapterRangeList = Array<number>;
 export type StoryConfidenceEnum = "high" | "medium" | "low";
 /** The query that shows the fact. The page links to it. */
 export type StoryEvidenceQueryMap = { [key: string]: unknown | undefined };
-/** * `query-trends` - Trends * `query-funnel` - Funnel * `query-retention` - Retention * `query-stickiness` - Stickiness * `query-paths` - Paths * `query-lifecycle` - Lifecycle */
-export type StoryEvidenceQueryToolEnum =
-  | "query-trends"
-  | "query-funnel"
-  | "query-retention"
-  | "query-stickiness"
-  | "query-paths"
-  | "query-lifecycle";
 /** * `line` - Line * `bar` - Bar */
 export type StoryEvidenceChartTypeEnum = "line" | "bar";
 /** The x-axis points. */
@@ -9100,8 +9098,8 @@ export interface StoryEvidence {
   insightShortId?: string | null | undefined;
   /** A link to the GitHub pull request or commit behind the fact. No other links are accepted. */
   url?: string | null | undefined;
-  /** The MCP query tool that can redraw `query`. The page redraws the query only when this is set. * `query-trends` - Trends * `query-funnel` - Funnel * `query-retention` - Retention * `query-stickiness` - Stickiness * `query-paths` - Paths * `query-lifecycle` - Lifecycle */
-  queryTool?: StoryEvidenceQueryToolEnum | (string & {}) | null | undefined;
+  /** Whether the page can redraw `query` as an insight. The page redraws the query only when this is true. */
+  redrawable?: boolean | undefined;
   /** The fact drawn as a chart, from its SQL. */
   chart?: StoryEvidenceChart | null | undefined;
 }
@@ -11732,7 +11730,7 @@ function __c35(j: number): any {
           query: S.optional(S.NullOr(__S(800, __c25, 0))),
           insightShortId: S.optional(S.NullOr(S.String)),
           url: S.optional(S.NullOr(S.String)),
-          queryTool: S.optional(S.NullOr(S.String)),
+          redrawable: S.optional(S.Boolean),
           chart: S.optional(S.NullOr(__S(1127, __c35, 7))),
         }),
       ).annotate({ identifier: "StoryEvidence" });

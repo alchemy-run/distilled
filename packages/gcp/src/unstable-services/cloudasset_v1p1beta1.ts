@@ -78,14 +78,25 @@ export interface SearchAllIamPoliciesRequest {
   fields?: string | undefined;
   /** Required. The relative name of an asset. The search is limited to the resources within the `scope`. The allowed value must be: * Organization number (such as "organizations/123") * Folder number (such as "folders/1234") * Project number (such as "projects/12345") * Project ID (such as "projects/abc") */
   scope: string;
-  /** Optional. If present, retrieve the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of all other method parameters must be identical to those in the previous call. */
-  pageToken?: string | undefined;
   /** Optional. The page size for search result pagination. Page size is capped at 500 even if a larger value is given. If set to zero, server will pick an appropriate default. Returned results may be fewer than requested. When this happens, there could be more results as long as `next_page_token` is returned. */
   pageSize?: number | undefined;
   /** Optional. The query statement. Examples: * "policy:myuser@mydomain.com" * "policy:(myuser@mydomain.com viewer)" */
   query?: string | undefined;
+  /** Optional. If present, retrieve the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of all other method parameters must be identical to those in the previous call. */
+  pageToken?: string | undefined;
 }
 export type StringList = Array<string>;
+/** IAM permissions. */
+export interface Permissions {
+  /** A list of permissions. Example permission string: "compute.disk.get". */
+  permissions?: StringList | undefined;
+}
+export type PermissionsMap = { [key: string]: Permissions | undefined };
+/** Explanation about the IAM policy search result. */
+export interface Explanation {
+  /** The map from roles to their included permission matching the permission query (e.g. containing `policy.role.permissions:`). Example role string: "roles/compute.instanceAdmin". The roles can also be found in the returned `policy` bindings. Note that the map is populated only if requesting with a permission query. */
+  matchedPermissions?: PermissionsMap | undefined;
+}
 export type AuditLogConfigLogTypeEnum =
   | "LOG_TYPE_UNSPECIFIED"
   | "ADMIN_READ"
@@ -93,10 +104,10 @@ export type AuditLogConfigLogTypeEnum =
   | "DATA_READ";
 /** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
 export interface AuditLogConfig {
-  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
-  exemptedMembers?: StringList | undefined;
   /** The log type that this config enables. */
   logType?: AuditLogConfigLogTypeEnum | undefined;
+  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
+  exemptedMembers?: StringList | undefined;
 }
 export type AuditLogConfigList = Array<AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
@@ -111,12 +122,12 @@ export type AuditConfigList = Array<AuditConfig>;
 export interface Expr {
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
   /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
   description?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
@@ -139,73 +150,62 @@ export interface Policy {
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
 }
-/** IAM permissions. */
-export interface Permissions {
-  /** A list of permissions. Example permission string: "compute.disk.get". */
-  permissions?: StringList | undefined;
-}
-export type PermissionsMap = { [key: string]: Permissions | undefined };
-/** Explanation about the IAM policy search result. */
-export interface Explanation {
-  /** The map from roles to their included permission matching the permission query (e.g. containing `policy.role.permissions:`). Example role string: "roles/compute.instanceAdmin". The roles can also be found in the returned `policy` bindings. Note that the map is populated only if requesting with a permission query. */
-  matchedPermissions?: PermissionsMap | undefined;
-}
 /** The result for an IAM policy search. */
 export interface IamPolicySearchResult {
-  /** The project that the associated Google Cloud resource belongs to, in the form of `projects/{project_number}`. If an IAM policy is set on a resource -- such as a Compute Engine instance or a Cloud Storage bucket -- the project field will indicate the project that contains the resource. If an IAM policy is set on a folder or organization, the project field will be empty. */
-  project?: string | undefined;
-  /** The IAM policy attached to the specified resource. Note that the original IAM policy can contain multiple bindings. This only contains the bindings that match the given query. For queries that don't contain a constraint on policies (e.g. an empty query), this contains all the bindings. */
-  policy?: Policy | undefined;
-  /** The [full resource name](https://cloud.google.com/apis/design/resource_names#full_resource_name) of the resource associated with this IAM policy. */
-  resource?: string | undefined;
   /** Explanation about the IAM policy search result. It contains additional information that explains why the search result matches the query. */
   explanation?: Explanation | undefined;
+  /** The [full resource name](https://cloud.google.com/apis/design/resource_names#full_resource_name) of the resource associated with this IAM policy. */
+  resource?: string | undefined;
+  /** The IAM policy attached to the specified resource. Note that the original IAM policy can contain multiple bindings. This only contains the bindings that match the given query. For queries that don't contain a constraint on policies (e.g. an empty query), this contains all the bindings. */
+  policy?: Policy | undefined;
+  /** The project that the associated Google Cloud resource belongs to, in the form of `projects/{project_number}`. If an IAM policy is set on a resource -- such as a Compute Engine instance or a Cloud Storage bucket -- the project field will indicate the project that contains the resource. If an IAM policy is set on a folder or organization, the project field will be empty. */
+  project?: string | undefined;
 }
 export type IamPolicySearchResultList = Array<IamPolicySearchResult>;
 /** Search all IAM policies response. */
 export interface SearchAllIamPoliciesResponse {
-  /** Set if there are more results than those appearing in this response; to get the next set of results, call this method again, using this value as the `page_token`. */
-  nextPageToken?: string | undefined;
   /** A list of IAM policies that match the search query. Related information such as the associated resource is returned along with the policy. */
   results?: IamPolicySearchResultList | undefined;
+  /** Set if there are more results than those appearing in this response; to get the next set of results, call this method again, using this value as the `page_token`. */
+  nextPageToken?: string | undefined;
 }
 export interface SearchAllResourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. The query statement. */
+  query?: string | undefined;
+  /** Optional. If present, then retrieve the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of all other method parameters, must be identical to those in the previous call. */
+  pageToken?: string | undefined;
+  /** Optional. A list of asset types that this request searches for. If empty, it will search all the supported asset types. */
+  assetTypes?: StringList | undefined;
   /** Required. The relative name of an asset. The search is limited to the resources within the `scope`. The allowed value must be: * Organization number (such as "organizations/123") * Folder number (such as "folders/1234") * Project number (such as "projects/12345") * Project ID (such as "projects/abc") */
   scope: string;
   /** Optional. A comma separated list of fields specifying the sorting order of the results. The default order is ascending. Add ` DESC` after the field name to indicate descending order. Redundant space characters are ignored. For example, ` location DESC , name `. */
   orderBy?: string | undefined;
   /** Optional. The page size for search result pagination. Page size is capped at 500 even if a larger value is given. If set to zero, server will pick an appropriate default. Returned results may be fewer than requested. When this happens, there could be more results as long as `next_page_token` is returned. */
   pageSize?: number | undefined;
-  /** Optional. If present, then retrieve the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of all other method parameters, must be identical to those in the previous call. */
-  pageToken?: string | undefined;
-  /** Optional. A list of asset types that this request searches for. If empty, it will search all the supported asset types. */
-  assetTypes?: StringList | undefined;
-  /** Optional. The query statement. */
-  query?: string | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
 /** The standard metadata of a cloud resource. */
 export interface StandardResourceMetadata {
-  /** The type of this resource. For example: "compute.googleapis.com/Disk". */
-  assetType?: string | undefined;
-  /** The full resource name. For example: `//compute.googleapis.com/projects/my_project_123/zones/zone1/instances/instance1`. See [Resource Names](https://cloud.google.com/apis/design/resource_names#full_resource_name) for more information. */
-  name?: string | undefined;
-  /** Additional searchable attributes of this resource. Informational only. The exact set of attributes is subject to change. For example: project id, DNS name etc. */
-  additionalAttributes?: StringList | undefined;
-  /** Location can be "global", regional like "us-east1", or zonal like "us-west1-b". */
-  location?: string | undefined;
-  /** The project that this resource belongs to, in the form of `projects/{project_number}`. */
-  project?: string | undefined;
-  /** The display name of this resource. */
-  displayName?: string | undefined;
   /** Labels associated with this resource. See [Labelling and grouping Google Cloud resources](https://cloud.google.com/blog/products/gcp/labelling-and-grouping-your-google-cloud-platform-resources) for more information. */
   labels?: StringMap | undefined;
   /** One or more paragraphs of text description of this resource. Maximum length could be up to 1M bytes. */
   description?: string | undefined;
+  /** Additional searchable attributes of this resource. Informational only. The exact set of attributes is subject to change. For example: project id, DNS name etc. */
+  additionalAttributes?: StringList | undefined;
+  /** The display name of this resource. */
+  displayName?: string | undefined;
   /** Network tags associated with this resource. Like labels, network tags are a type of annotations used to group Google Cloud resources. See [Labelling Google Cloud resources](lhttps://cloud.google.com/blog/products/gcp/labelling-and-grouping-your-google-cloud-platform-resources) for more information. */
   networkTags?: StringList | undefined;
+  /** Location can be "global", regional like "us-east1", or zonal like "us-west1-b". */
+  location?: string | undefined;
+  /** The full resource name. For example: `//compute.googleapis.com/projects/my_project_123/zones/zone1/instances/instance1`. See [Resource Names](https://cloud.google.com/apis/design/resource_names#full_resource_name) for more information. */
+  name?: string | undefined;
+  /** The project that this resource belongs to, in the form of `projects/{project_number}`. */
+  project?: string | undefined;
+  /** The type of this resource. For example: "compute.googleapis.com/Disk". */
+  assetType?: string | undefined;
 }
 export type StandardResourceMetadataList = Array<StandardResourceMetadata>;
 /** Search all resources response. */
@@ -263,9 +263,9 @@ function __c0(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           scope: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -277,70 +277,70 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          exemptedMembers: S.optional(__S(16, __c1, 0)),
-          logType: S.optional(S.String),
+          permissions: S.optional(__S(16, __c1, 0)),
         }),
-      ).annotate({ identifier: "AuditLogConfig" });
+      ).annotate({ identifier: "Permissions" });
     case 2:
-      return S.Array(__S(1, __c0, 1));
+      return S.Record(S.String, __S(1, __c0, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          auditLogConfigs: S.optional(__S(2, __c0, 2)),
-          service: S.optional(S.String),
+          matchedPermissions: S.optional(__S(2, __c0, 2)),
         }),
-      ).annotate({ identifier: "AuditConfig" });
+      ).annotate({ identifier: "Explanation" });
     case 4:
-      return S.Array(__S(3, __c0, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          description: S.optional(S.String),
-          location: S.optional(S.String),
-          expression: S.optional(S.String),
+          logType: S.optional(S.String),
+          exemptedMembers: S.optional(__S(16, __c1, 0)),
         }),
-      ).annotate({ identifier: "Expr" });
+      ).annotate({ identifier: "AuditLogConfig" });
+    case 5:
+      return S.Array(__S(4, __c0, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          members: S.optional(__S(16, __c1, 0)),
-          role: S.optional(S.String),
-          condition: S.optional(__S(5, __c0, 5)),
+          auditLogConfigs: S.optional(__S(5, __c0, 5)),
+          service: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Binding" });
+      ).annotate({ identifier: "AuditConfig" });
     case 7:
       return S.Array(__S(6, __c0, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          auditConfigs: S.optional(__S(4, __c0, 4)),
-          version: S.optional(S.Number),
-          bindings: S.optional(__S(7, __c0, 7)),
-          etag: S.optional(S.String),
+          title: S.optional(S.String),
+          expression: S.optional(S.String),
+          description: S.optional(S.String),
+          location: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Policy" });
+      ).annotate({ identifier: "Expr" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          permissions: S.optional(__S(16, __c1, 0)),
+          members: S.optional(__S(16, __c1, 0)),
+          role: S.optional(S.String),
+          condition: S.optional(__S(8, __c0, 8)),
         }),
-      ).annotate({ identifier: "Permissions" });
+      ).annotate({ identifier: "Binding" });
     case 10:
-      return S.Record(S.String, __S(9, __c0, 9));
+      return S.Array(__S(9, __c0, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          matchedPermissions: S.optional(__S(10, __c0, 10)),
+          auditConfigs: S.optional(__S(7, __c0, 7)),
+          version: S.optional(S.Number),
+          bindings: S.optional(__S(10, __c0, 10)),
+          etag: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Explanation" });
+      ).annotate({ identifier: "Policy" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          project: S.optional(S.String),
-          policy: S.optional(__S(8, __c0, 8)),
+          explanation: S.optional(__S(3, __c0, 3)),
           resource: S.optional(S.String),
-          explanation: S.optional(__S(11, __c0, 11)),
+          policy: S.optional(__S(11, __c0, 11)),
+          project: S.optional(S.String),
         }),
       ).annotate({ identifier: "IamPolicySearchResult" });
     case 13:
@@ -348,8 +348,8 @@ function __c0(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           results: S.optional(__S(13, __c0, 13)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchAllIamPoliciesResponse" });
   }
@@ -366,12 +366,12 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          assetTypes: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           scope: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          assetTypes: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          query: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -385,15 +385,15 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          assetType: S.optional(S.String),
-          name: S.optional(S.String),
-          additionalAttributes: S.optional(__S(16, __c1, 0)),
-          location: S.optional(S.String),
-          project: S.optional(S.String),
-          displayName: S.optional(S.String),
           labels: S.optional(__S(33, __c2, 1)),
           description: S.optional(S.String),
+          additionalAttributes: S.optional(__S(16, __c1, 0)),
+          displayName: S.optional(S.String),
           networkTags: S.optional(__S(16, __c1, 0)),
+          location: S.optional(S.String),
+          name: S.optional(S.String),
+          project: S.optional(S.String),
+          assetType: S.optional(S.String),
         }),
       ).annotate({ identifier: "StandardResourceMetadata" });
     case 3:

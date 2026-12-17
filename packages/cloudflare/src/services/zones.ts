@@ -7241,7 +7241,7 @@ function __c84(j: number): any {
         S.Struct({
           name: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
-          type: S.optional(__S(2688, __c84, 0).pipe(T.Query())),
+          type: S.optional(__S(2688, __c84, 0).pipe(T.Query(), T.CommaDelimited())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           order: S.optional(S.String.pipe(T.Query())),

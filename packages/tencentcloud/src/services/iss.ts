@@ -869,6 +869,7 @@ export interface DescribeRecordPlaybackUrlRequest {
   EndTime: number;
   IsInternal?: boolean | undefined;
   CorrectTimestamp?: boolean | undefined;
+  Scale?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -4865,6 +4866,7 @@ function __c74(j: number): any {
           EndTime: S.Number,
           IsInternal: S.optional(S.Boolean),
           CorrectTimestamp: S.optional(S.Boolean),
+          Scale: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "iss", version: "2023-05-17", action: "DescribeRecordPlaybackUrl" }),

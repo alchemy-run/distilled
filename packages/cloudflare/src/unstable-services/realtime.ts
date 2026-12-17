@@ -9318,7 +9318,7 @@ function __c77(j: number): any {
           sortOrder: S.optional(S.String.pipe(T.Query("sort_order"))),
           startTime: S.optional(S.String.pipe(T.Query("start_time"))),
           endTime: S.optional(S.String.pipe(T.Query("end_time"))),
-          status: S.optional(__S(256, __c8, 0).pipe(T.Query())),
+          status: S.optional(__S(256, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
         })
           .pipe(
             T.Http({

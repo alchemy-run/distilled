@@ -3872,8 +3872,8 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          datasets: S.optional(__S(464, __c58, 0).pipe(T.Query())),
-          types: S.optional(__S(464, __c58, 0).pipe(T.Query())),
+          datasets: S.optional(__S(464, __c58, 0).pipe(T.Query(), T.CommaDelimited())),
+          types: S.optional(__S(464, __c58, 0).pipe(T.Query(), T.CommaDelimited())),
           start: S.optional(S.String.pipe(T.Query())),
           end: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/annotations", code: 200 })),
@@ -4290,7 +4290,7 @@ function __c59(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           exclude: S.optional(S.String.pipe(T.Query())),
-          labelIds: S.optional(__S(464, __c58, 0).pipe(T.Query())),
+          labelIds: S.optional(__S(464, __c58, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/dashboards", code: 200 })),
       ).annotate({ identifier: "ListDashboardsRequest" });
     case 1:

@@ -5,7 +5,7 @@ import {
   type InvalidInput,
   InvalidInput as InvalidInputError,
   invalidHostLabel,
-  invalidLabel,
+  checkLabel,
 } from "@distilled.cloud/core/protocol-http";
 import type { SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Clock from "effect/Clock";
@@ -157,25 +157,27 @@ const objectUrl = (
         Option.getOrElse(() => Effect.undefined),
       ),
     ),
-    (customEndpoint): Effect.Effect<URL, InvalidInput | SigV4.InvalidSigningUrl> => {
-      const invalid =
-        invalidRegion(region) ??
-        invalidLabel("bucket", bucket, false) ??
-        invalidLabel("key", key, true) ??
+    (customEndpoint): Effect.Effect<URL, InvalidInput | SigV4.InvalidSigningUrl> =>
+      Effect.gen(function* () {
+        const badRegion = invalidRegion(region);
+        if (badRegion !== undefined) return yield* badRegion;
+        yield* checkLabel("bucket", bucket, false);
+        yield* checkLabel("key", key, true);
         // A bucket that needs percent-encoding always fails the host check;
         // the guard keeps unencoded legacy names (`my_bucket`) as before.
-        (!customEndpoint && encodeLabel(bucket) !== bucket
-          ? invalidHostLabel("bucket", bucket, true)
-          : undefined);
-      if (invalid !== undefined) return Effect.fail(invalid);
-      // Encoded after the checks: they refuse a key that cannot be encoded.
-      const path = withKey ? encodeGreedyLabel(key) : "";
-      return parseUrl(
-        customEndpoint
-          ? `${customEndpoint.replace(/\/+$/, "")}/${encodeLabel(bucket)}/${path}`
-          : `https://${bucket}.s3.${region}.${dnsSuffix(region)}/${path}`,
-      );
-    },
+        const badHost =
+          !customEndpoint && encodeLabel(bucket) !== bucket
+            ? invalidHostLabel("bucket", bucket, true)
+            : undefined;
+        if (badHost !== undefined) return yield* badHost;
+        // Encoded after the checks: they refuse a key that cannot be encoded.
+        const path = withKey ? encodeGreedyLabel(key) : "";
+        return yield* parseUrl(
+          customEndpoint
+            ? `${customEndpoint.replace(/\/+$/, "")}/${encodeLabel(bucket)}/${path}`
+            : `https://${bucket}.s3.${region}.${dnsSuffix(region)}/${path}`,
+        );
+      }),
   );
 
 /**

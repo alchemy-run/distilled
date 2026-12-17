@@ -2441,6 +2441,21 @@ export interface UpdateRequestTargetNodeTypesRequest {
 export interface UpdateRequestTargetNodeTypesResponse {
   RequestId?: string | undefined;
 }
+export interface DiSinkServerless {
+  ServerlessId: string | null;
+}
+export interface UpdateServerlessDiRequest {
+  DiId: string;
+  DiSourceCvm?: DiSourceCvm | undefined;
+  DiSourceTke?: DiSourceTke | undefined;
+  DiSinkServerless?: DiSinkServerless | undefined;
+  ServerlessId?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface UpdateServerlessDiResponse {
+  RequestId?: string | undefined;
+}
 export interface KibanaPublicAcl {
   WhiteIpList?: StringList | undefined;
 }
@@ -2665,7 +2680,7 @@ export const createServerlessInstance: API.OperationMethod<
   CreateServerlessInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1893, __c118, 5) as any as S.Schema<CreateServerlessInstanceRequest>,
+  input: __S(1889, __c118, 1) as any as S.Schema<CreateServerlessInstanceRequest>,
   output: __S(1488, __c93, 0) as any as S.Schema<CreateServerlessInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3984,6 +3999,23 @@ export const updateRequestTargetNodeTypes: API.OperationMethod<
   span: "UpdateRequestTargetNodeTypes",
 }));
 
+export type UpdateServerlessDiError = TencentCloudOpError;
+export const updateServerlessDi: API.OperationMethod<
+  UpdateServerlessDiRequest,
+  UpdateServerlessDiResponse,
+  UpdateServerlessDiError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1841, __c115, 1) as any as S.Schema<UpdateServerlessDiRequest>,
+  output: __S(1216, __c76, 0) as any as S.Schema<UpdateServerlessDiResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateServerlessDi",
+}));
+
 export type UpdateServerlessInstanceError = TencentCloudOpError;
 export const updateServerlessInstance: API.OperationMethod<
   UpdateServerlessInstanceRequest,
@@ -3991,7 +4023,7 @@ export const updateServerlessInstance: API.OperationMethod<
   UpdateServerlessInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1841, __c115, 1) as any as S.Schema<UpdateServerlessInstanceRequest>,
+  input: __S(1857, __c116, 1) as any as S.Schema<UpdateServerlessInstanceRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpdateServerlessInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4008,7 +4040,7 @@ export const updateServerlessSpace: API.OperationMethod<
   UpdateServerlessSpaceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<UpdateServerlessSpaceRequest>,
+  input: __S(1872, __c117, 0) as any as S.Schema<UpdateServerlessSpaceRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpdateServerlessSpaceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4025,7 +4057,7 @@ export const upgradeInstance: API.OperationMethod<
   UpgradeInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c117, 0) as any as S.Schema<UpgradeInstanceRequest>,
+  input: __S(1920, __c120, 0) as any as S.Schema<UpgradeInstanceRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpgradeInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4042,7 +4074,7 @@ export const upgradeLicense: API.OperationMethod<
   UpgradeLicenseError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<UpgradeLicenseRequest>,
+  input: __S(1936, __c121, 0) as any as S.Schema<UpgradeLicenseRequest>,
   output: __S(1680, __c105, 0) as any as S.Schema<UpgradeLicenseResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -7594,6 +7626,27 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ServerlessId: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "DiSinkServerless" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          DiId: S.String,
+          DiSourceCvm: S.optional(__S(1904, __c119, 0)),
+          DiSourceTke: S.optional(__S(1907, __c119, 3)),
+          DiSinkServerless: S.optional(__S(1840, __c115, 0)),
+          ServerlessId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "UpdateServerlessDi" })),
+      ).annotate({ identifier: "UpdateServerlessDiRequest" });
+  }
+}
+function __c116(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           WhiteIpList: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "KibanaPublicAcl" });
@@ -7605,7 +7658,7 @@ function __c115(j: number): any {
           Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           KibanaPrivateAccess: S.optional(S.String),
           KibanaPublicAccess: S.optional(S.String),
-          KibanaPublicAcl: S.optional(__S(1840, __c115, 0)),
+          KibanaPublicAcl: S.optional(__S(1856, __c116, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "es", version: "2018-04-16", action: "UpdateServerlessInstance" }),
@@ -7613,7 +7666,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "UpdateServerlessInstanceRequest" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7630,7 +7683,75 @@ function __c116(j: number): any {
       ).annotate({ identifier: "UpdateServerlessSpaceRequest" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DiSourceType: S.optional(S.String),
+          DiSourceCvm: S.optional(__S(1904, __c119, 0)),
+          DiSourceTke: S.optional(__S(1907, __c119, 3)),
+        }),
+      ).annotate({ identifier: "ServerlessDi" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          IndexName: S.String,
+          Zone: S.optional(S.String),
+          VpcId: S.optional(S.String),
+          SubnetId: S.optional(S.String),
+          IndexMetaJson: S.optional(S.String),
+          SpaceId: S.optional(S.String),
+          Username: S.optional(S.String),
+          Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          ServerlessDi: S.optional(__S(1888, __c118, 0)),
+          AutoGetIp: S.optional(S.Number),
+          TagList: S.optional(__S(833, __c52, 1)),
+          KibanaWhiteIpList: S.optional(__S(16, __c1, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "es", version: "2018-04-16", action: "CreateServerlessInstance" }),
+        ),
+      ).annotate({ identifier: "CreateServerlessInstanceRequest" });
+  }
+}
+function __c119(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          VpcId: S.optional(S.String),
+          CvmIds: S.optional(__S(16, __c1, 0)),
+          LogPaths: S.optional(__S(16, __c1, 0)),
+        }),
+      ).annotate({ identifier: "DiSourceCvm" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Key: S.optional(S.NullOr(S.String)),
+          Value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "DiSourceTkePodLabel" });
+    case 2:
+      return S.Array(__S(1905, __c119, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          VpcId: S.optional(S.String),
+          TkeId: S.optional(S.String),
+          IncludeNamespaces: S.optional(__S(16, __c1, 0)),
+          ExcludeNamespaces: S.optional(__S(16, __c1, 0)),
+          ContainerName: S.optional(S.String),
+          LogFilters: S.optional(S.String),
+          ConfigContent: S.optional(S.String),
+          PodLabel: S.optional(__S(1906, __c119, 2)),
+          InputType: S.optional(S.String),
+          InputPath: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DiSourceTke" });
+  }
+}
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7655,71 +7776,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "UpgradeInstanceRequest" });
   }
 }
-function __c118(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          VpcId: S.optional(S.String),
-          CvmIds: S.optional(__S(16, __c1, 0)),
-          LogPaths: S.optional(__S(16, __c1, 0)),
-        }),
-      ).annotate({ identifier: "DiSourceCvm" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Key: S.optional(S.NullOr(S.String)),
-          Value: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "DiSourceTkePodLabel" });
-    case 2:
-      return S.Array(__S(1889, __c118, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          VpcId: S.optional(S.String),
-          TkeId: S.optional(S.String),
-          IncludeNamespaces: S.optional(__S(16, __c1, 0)),
-          ExcludeNamespaces: S.optional(__S(16, __c1, 0)),
-          ContainerName: S.optional(S.String),
-          LogFilters: S.optional(S.String),
-          ConfigContent: S.optional(S.String),
-          PodLabel: S.optional(__S(1890, __c118, 2)),
-          InputType: S.optional(S.String),
-          InputPath: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DiSourceTke" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          DiSourceType: S.optional(S.String),
-          DiSourceCvm: S.optional(__S(1888, __c118, 0)),
-          DiSourceTke: S.optional(__S(1891, __c118, 3)),
-        }),
-      ).annotate({ identifier: "ServerlessDi" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          IndexName: S.String,
-          Zone: S.optional(S.String),
-          VpcId: S.optional(S.String),
-          SubnetId: S.optional(S.String),
-          IndexMetaJson: S.optional(S.String),
-          SpaceId: S.optional(S.String),
-          Username: S.optional(S.String),
-          Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          ServerlessDi: S.optional(__S(1892, __c118, 4)),
-          AutoGetIp: S.optional(S.Number),
-          TagList: S.optional(__S(833, __c52, 1)),
-          KibanaWhiteIpList: S.optional(__S(16, __c1, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "es", version: "2018-04-16", action: "CreateServerlessInstance" }),
-        ),
-      ).annotate({ identifier: "CreateServerlessInstanceRequest" });
-  }
-}
-function __c119(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

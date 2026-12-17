@@ -274,7 +274,7 @@ const backoffDelay = (
 const NO_BACKOFF: Backoff = { baseMs: 0, factor: 1, capMs: 0 };
 
 /**
- * BRAINSTORM: the sleep before retry `attempt` (1-based). The retry is
+ * The sleep before retry `attempt` (1-based). The retry is
  * recorded on the operation span; debug mode also makes the sleep a span.
  */
 const backoffSleep = (
@@ -662,7 +662,7 @@ const callUntraced = (
 };
 
 /**
- * BRAINSTORM: the call in its operation span (recorded only when an
+ * The call in its operation span (recorded only when an
  * exporter is installed), whose stack frame is the caller (captured here,
  * synchronously, while the caller is still on the JS stack).
  *

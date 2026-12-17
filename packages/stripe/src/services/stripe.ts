@@ -702,7 +702,7 @@ export interface CreateAccountRequestControllerLosses {
   /** Controls who is responsible for payment-related negative balances on this account. The platform remains liable for negative balances on its own account. To use Stripe negative balance liability, your integration must meet [Managed Risk requirements](https://docs.stripe.com/connect/risk-management/managed-risk). Defaults to `stripe`. */
   payments?: CreateAccountRequestControllerLossesPayments | (string & {}) | undefined;
 }
-/** A value indicating responsibility for collecting updated information when requirements on the account are due or change. Defaults to `stripe`. */
+/** Who collects updated information when the account's requirements are due or change. Defaults to `stripe`. Setting this to `application` can require you to acknowledge responsibility for collecting requirements in your [Platform profile](https://dashboard.stripe.com/settings/connect/platform-profile) before you create the account. */
 export type CreateAccountRequestControllerRequirementCollection = "application" | "stripe";
 /** Whether this account should have access to the full Stripe Dashboard (`full`), to the Express Dashboard (`express`), or to no Stripe-hosted dashboard (`none`). Defaults to `full`. */
 export type CreateAccountRequestControllerStripeDashboardType = "express" | "full" | "none";
@@ -717,7 +717,7 @@ export interface CreateAccountRequestController {
   fees?: CreateAccountRequestControllerFees | undefined;
   /** A hash of configuration for products that have negative balance liability, and whether Stripe or a Connect application is responsible for them. */
   losses?: CreateAccountRequestControllerLosses | undefined;
-  /** A value indicating responsibility for collecting updated information when requirements on the account are due or change. Defaults to `stripe`. */
+  /** Who collects updated information when the account's requirements are due or change. Defaults to `stripe`. Setting this to `application` can require you to acknowledge responsibility for collecting requirements in your [Platform profile](https://dashboard.stripe.com/settings/connect/platform-profile) before you create the account. */
   requirement_collection?:
     | CreateAccountRequestControllerRequirementCollection
     | (string & {})
@@ -2503,7 +2503,7 @@ export interface PromotionCodesResourceRestrictions {
 export interface PromotionCode {
   /** Whether the promotion code is currently active. A promotion code is only active if the coupon is also valid. */
   active: boolean;
-  /** The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for each customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), and dashes (-). */
+  /** The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for each customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), dashes (-), and underscores (_). */
   code: string;
   /** Time at which the object was created. Measured in seconds since the Unix epoch. */
   created: number;
@@ -3777,7 +3777,6 @@ export type PaymentIntentExcludedPaymentMethodTypesItem =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -9436,13 +9435,6 @@ export interface PaymentMethodDetailsUsBankAccount {
   /** Routing number of the bank account. */
   routing_number: string | null;
 }
-export type VippsInternalCard = InternalCard;
-export interface PaymentMethodDetailsVipps {
-  /** Internal card details */
-  card: InternalCard | null;
-  /** The order reference that will be displayed to customers in the Vipps application */
-  reference: string | null;
-}
 export interface PaymentMethodDetailsWechatPay {
   /** Uniquely identifies this particular WeChat Pay account. You can use this attribute to check whether two WeChat accounts are the same. */
   fingerprint: string | null;
@@ -9516,7 +9508,6 @@ export interface PaymentMethodDetails {
   type: string;
   upi?: PaymentMethodDetailsUpi | undefined;
   us_bank_account?: PaymentMethodDetailsUsBankAccount | undefined;
-  vipps?: PaymentMethodDetailsVipps | undefined;
   wechat?: unknown | undefined;
   wechat_pay?: PaymentMethodDetailsWechatPay | undefined;
   wero?: unknown | undefined;
@@ -11442,16 +11433,6 @@ export interface PaymentIntentPaymentMethodOptionsUsBankAccount {
     | PaymentIntentPaymentMethodOptionsUsBankAccountVerificationMethod
     | undefined;
 }
-/** Controls when the funds will be captured from the customer's account. */
-export type PaymentIntentPaymentMethodOptionsVippsCaptureMethod = "manual";
-/** Indicates that you intend to make future payments with this PaymentIntent's payment method. If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes. If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead. When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication). */
-export type PaymentIntentPaymentMethodOptionsVippsSetupFutureUsage = "none";
-export interface PaymentIntentPaymentMethodOptionsVipps {
-  /** Controls when the funds will be captured from the customer's account. */
-  capture_method?: PaymentIntentPaymentMethodOptionsVippsCaptureMethod | undefined;
-  /** Indicates that you intend to make future payments with this PaymentIntent's payment method. If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes. If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead. When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication). */
-  setup_future_usage?: PaymentIntentPaymentMethodOptionsVippsSetupFutureUsage | undefined;
-}
 /** The client type that the end customer will pay from */
 export type PaymentMethodOptionsWechatPayClient = "android" | "ios" | "web";
 /** Indicates that you intend to make future payments with this PaymentIntent's payment method. If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes. If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead. When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication). */
@@ -11533,7 +11514,6 @@ export interface PaymentIntentPaymentMethodOptions {
   twint?: PaymentMethodOptionsTwint | undefined;
   upi?: PaymentMethodOptionsUpi | undefined;
   us_bank_account?: PaymentIntentPaymentMethodOptionsUsBankAccount | undefined;
-  vipps?: PaymentIntentPaymentMethodOptionsVipps | undefined;
   wechat_pay?: PaymentMethodOptionsWechatPay | undefined;
   wero?: PaymentMethodOptionsWero | undefined;
   zip?: PaymentMethodOptionsZip | undefined;
@@ -11638,7 +11618,7 @@ export interface PaymentMethodDetailsPaymentRecordBoleto {
   /** The tax ID of the customer (CPF for individuals consumers or CNPJ for businesses consumers) */
   tax_id: string | null;
 }
-/** Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`. */
+/** Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`. */
 export type PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsBrand =
   | "amex"
   | "cartes_bancaires"
@@ -11720,7 +11700,7 @@ export type PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsNetw
   | "visa";
 export type PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceNetworkToken =
   PaymentMethodDetailsCardNetworkToken;
-/** The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of `recurring` or `unscheduled`. */
+/** The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of `recurring`, `unscheduled`, or `installment`. */
 export type PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsStoredCredentialUsage =
   | "installment"
   | "recurring"
@@ -11808,7 +11788,7 @@ export interface PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetail
 export interface PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetails {
   /** The authorization code of the payment. */
   authorization_code: string | null;
-  /** Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`. */
+  /** Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`. */
   brand: PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsBrand | null;
   /** When using manual capture, a future timestamp at which the charge will be automatically refunded if uncaptured. */
   capture_before?: number | undefined;
@@ -11846,7 +11826,7 @@ export interface PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetail
   network_token?: PaymentMethodDetailsCardNetworkToken | null | undefined;
   /** This is used by the financial networks to identify a transaction. Visa calls this the Transaction ID, Mastercard calls this the Trace ID, and American Express calls this the Acquirer Reference Data. This value will be present if it is returned by the financial network in the authorization response, and null otherwise. */
   network_transaction_id: string | null;
-  /** The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of `recurring` or `unscheduled`. */
+  /** The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of `recurring`, `unscheduled`, or `installment`. */
   stored_credential_usage: PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsStoredCredentialUsage | null;
   /** Populated if this transaction used 3D Secure authentication. */
   three_d_secure: PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecure | null;
@@ -12247,9 +12227,6 @@ export interface PaymentMethodDetailsPaymentRecordUsBankAccount {
   /** The routing number for the bank account. */
   routing_number: string | null;
 }
-export type PaymentsPrimitivesPaymentRecordsResourcePaymentMethodVippsDetailsResourceCard =
-  InternalCard;
-export type PaymentMethodDetailsPaymentRecordVipps = PaymentMethodDetailsVipps;
 export type PaymentMethodDetailsPaymentRecordWechatPay = PaymentMethodDetailsWechatPay;
 /** Details about the Payment Method used in this payment attempt. */
 export interface PaymentsPrimitivesPaymentRecordsResourcePaymentMethodDetails {
@@ -12321,7 +12298,6 @@ export interface PaymentsPrimitivesPaymentRecordsResourcePaymentMethodDetails {
   type: string;
   upi?: PaymentMethodDetailsUpi | undefined;
   us_bank_account?: PaymentMethodDetailsPaymentRecordUsBankAccount | undefined;
-  vipps?: PaymentMethodDetailsVipps | undefined;
   wechat?: unknown | undefined;
   wechat_pay?: PaymentMethodDetailsWechatPay | undefined;
   wero?: unknown | undefined;
@@ -12414,7 +12390,7 @@ export type PaymentIntentSetupFutureUsage = "off_session" | "on_session";
 export type DeletedPaymentSource = DeletedBankAccount | DeletedCard;
 /** This is a legacy field that will be removed in the future. It is the ID of the Source object that is associated with this PaymentIntent, if one was supplied. */
 export type PaymentIntentSource = string | PaymentSource | DeletedPaymentSource;
-/** Status of this PaymentIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `requires_capture`, `canceled`, or `succeeded`. Read more about each PaymentIntent [status](https://docs.stripe.com/payments/intents#intent-statuses). */
+/** Status of this PaymentIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `requires_capture`, `canceled`, or `succeeded`. Read more about each PaymentIntent [status](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle). */
 export type PaymentIntentStatus =
   | "canceled"
   | "processing"
@@ -12532,7 +12508,7 @@ export interface PaymentIntent {
   statement_descriptor: string | null;
   /** Provides information about a card charge. Concatenated to the account's [statement descriptor prefix](https://docs.stripe.com/get-started/account/statement-descriptors#static) to form the complete statement descriptor that appears on the customer's statement. */
   statement_descriptor_suffix: string | null;
-  /** Status of this PaymentIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `requires_capture`, `canceled`, or `succeeded`. Read more about each PaymentIntent [status](https://docs.stripe.com/payments/intents#intent-statuses). */
+  /** Status of this PaymentIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `requires_capture`, `canceled`, or `succeeded`. Read more about each PaymentIntent [status](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle). */
   status: PaymentIntentStatus;
   /** The data that automatically creates a Transfer after the payment finalizes. Learn more about the [use case for connected accounts](https://docs.stripe.com/payments/connected-accounts). */
   transfer_data?: TransferData | null | undefined;
@@ -12710,7 +12686,6 @@ export type SetupIntentExcludedPaymentMethodTypesItem =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -13009,7 +12984,7 @@ export interface SetupIntentPaymentMethodOptions {
 export type SetupIntentPaymentMethodTypesList = Array<string>;
 /** ID of the single_use Mandate generated by the SetupIntent. */
 export type SetupIntentSingleUseMandate = string | Mandate;
-/** [Status](https://docs.stripe.com/payments/intents#intent-statuses) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`. */
+/** [Status](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`. */
 export type SetupIntentStatus =
   | "canceled"
   | "processing"
@@ -13017,7 +12992,7 @@ export type SetupIntentStatus =
   | "requires_confirmation"
   | "requires_payment_method"
   | "succeeded";
-/** A SetupIntent guides you through the process of setting up and saving a customer's payment credentials for future payments. For example, you can use a SetupIntent to set up and save your customer's card without immediately collecting a payment. Later, you can use [PaymentIntents](https://docs.stripe.com/api#payment_intents) to drive the payment flow. Create a SetupIntent when you're ready to collect your customer's payment credentials. Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid. The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides you through the setup process. Successful SetupIntents result in payment credentials that are optimized for future payments. For example, cardholders in [certain regions](https://stripe.com/guides/strong-customer-authentication) might need to be run through [Strong Customer Authentication](https://docs.stripe.com/strong-customer-authentication) during payment method collection to streamline later [off-session payments](https://docs.stripe.com/payments/setup-intents). If you use the SetupIntent with a [Customer](https://docs.stripe.com/api#setup_intent_object-customer), it automatically attaches the resulting payment method to that Customer after successful setup. We recommend using SetupIntents or [setup_future_usage](https://docs.stripe.com/api#payment_intent_object-setup_future_usage) on PaymentIntents to save payment methods to prevent saving invalid or unoptimized payment methods. By using SetupIntents, you can reduce friction for your customers, even as regulations change over time. Related guide: [Setup Intents API](https://docs.stripe.com/payments/setup-intents) */
+/** A SetupIntent guides you through the process of setting up and saving a customer's payment credentials for future payments. For example, you can use a SetupIntent to set up and save your customer's card without immediately collecting a payment. Later, you can use [PaymentIntents](https://docs.stripe.com/api#payment_intents) to drive the payment flow. Create a SetupIntent when you're ready to collect your customer's payment credentials. Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid. The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides you through the setup process. Successful SetupIntents result in payment credentials that are optimized for future payments. For example, cardholders in [certain regions](https://stripe.com/guides/strong-customer-authentication) might need to be run through [Strong Customer Authentication](https://docs.stripe.com/strong-customer-authentication) during payment method collection to streamline later [off-session payments](https://docs.stripe.com/payments/setup-intents). If you use the SetupIntent with a [Customer](https://docs.stripe.com/api#setup_intent_object-customer), it automatically attaches the resulting payment method to that Customer after successful setup. We recommend using SetupIntents or [setup_future_usage](https://docs.stripe.com/api#payment_intent_object-setup_future_usage) on PaymentIntents to save payment methods to prevent saving invalid or unoptimized payment methods. By using SetupIntents, you can reduce friction for your customers, even as regulations change over time. Related guide: [Setup Intents API](https://docs.stripe.com/payments/setup-intents) */
 export interface SetupIntent {
   /** The list of payment method types to allow for this SetupIntent. Stripe will only use methods in this list when determining the payment methods to offer. */
   allowed_payment_method_types: SetupIntentAllowedPaymentMethodTypesList | null;
@@ -13072,7 +13047,7 @@ export interface SetupIntent {
   payment_method_types: SetupIntentPaymentMethodTypesList;
   /** ID of the single_use Mandate generated by the SetupIntent. */
   single_use_mandate: SetupIntentSingleUseMandate | null;
-  /** [Status](https://docs.stripe.com/payments/intents#intent-statuses) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`. */
+  /** [Status](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`. */
   status: SetupIntentStatus;
   /** Indicates how the payment method is intended to be used in the future. Use `on_session` if you intend to only reuse the payment method when the customer is in your checkout flow. Use `off_session` if your customer may or may not be in your checkout flow. If not provided, this value defaults to `off_session`. */
   usage: string;
@@ -13669,7 +13644,6 @@ export type PaymentMethodType =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -13820,7 +13794,6 @@ export interface PaymentMethod {
   type: PaymentMethodType;
   upi?: PaymentMethodUpi | undefined;
   us_bank_account?: PaymentMethodUsBankAccount | undefined;
-  vipps?: unknown | undefined;
   wechat_pay?: unknown | undefined;
   wero?: unknown | undefined;
   zip?: unknown | undefined;
@@ -13937,7 +13910,7 @@ export interface CustomUnitAmount {
   /** The starting unit amount which can be updated by the customer. */
   preset: number | null;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CurrencyOptionTaxBehavior = "exclusive" | "inclusive" | "unspecified";
 export interface PriceTier {
   /** Price for the entire tier. */
@@ -13956,7 +13929,7 @@ export type CurrencyOptionTiersList = Array<PriceTier>;
 export interface CurrencyOption {
   /** When set, provides configuration for the amount to be adjusted by the customer during Checkout Sessions and Payment Links. */
   custom_unit_amount: CustomUnitAmount | null;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior: CurrencyOptionTaxBehavior | null;
   /** Each element represents a pricing tier. This parameter requires `billing_scheme` to be set to `tiered`. See also the documentation for `billing_scheme`. */
   tiers?: CurrencyOptionTiersList | undefined;
@@ -14086,7 +14059,7 @@ export interface DeletedProduct {
 export type PriceProduct = string | Product | DeletedProduct;
 /** The frequency at which a subscription is billed. One of `day`, `week`, `month` or `year`. */
 export type RecurringInterval = "day" | "month" | "week" | "year";
-/** Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` aggregates the total usage based on usage records. Defaults to `licensed`. */
+/** Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` bills the total usage reported for the period, such as meter events sent to the [meter](https://docs.stripe.com/api/billing/meter) attached to the price. Defaults to `licensed`. */
 export type RecurringUsageType = "licensed" | "metered";
 export interface Recurring {
   /** The frequency at which a subscription is billed. One of `day`, `week`, `month` or `year`. */
@@ -14097,10 +14070,10 @@ export interface Recurring {
   meter: string | null;
   /** Default number of trial days when subscribing a customer to this price using [`trial_from_plan=true`](https://docs.stripe.com/api#create_subscription-trial_from_plan). */
   trial_period_days: number | null;
-  /** Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` aggregates the total usage based on usage records. Defaults to `licensed`. */
+  /** Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` bills the total usage reported for the period, such as meter events sent to the [meter](https://docs.stripe.com/api/billing/meter) attached to the price. Defaults to `licensed`. */
   usage_type: RecurringUsageType;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type PriceTaxBehavior = "exclusive" | "inclusive" | "unspecified";
 /** Each element represents a pricing tier. This parameter requires `billing_scheme` to be set to `tiered`. See also the documentation for `billing_scheme`. */
 export type PriceTiersList = Array<PriceTier>;
@@ -14146,7 +14119,7 @@ export interface Price {
   product: PriceProduct;
   /** The recurring components of a price such as `interval` and `usage_type`. */
   recurring: Recurring | null;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior: PriceTaxBehavior | null;
   /** Each element represents a pricing tier. This parameter requires `billing_scheme` to be set to `tiered`. See also the documentation for `billing_scheme`. */
   tiers?: PriceTiersList | undefined;
@@ -15518,7 +15491,6 @@ export type InvoicesPaymentSettingsPaymentMethodTypesItem =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay";
 /** The list of payment method types (e.g. card) to provide to the invoice's PaymentIntent. If not set, Stripe attempts to automatically determine the types to use by looking at the invoice's default payment method, the subscription's default payment method, the customer's default payment method, and your [invoice template settings](https://dashboard.stripe.com/settings/billing/invoice). */
 export type InvoicesPaymentSettingsPaymentMethodTypesList =
@@ -16051,7 +16023,7 @@ export interface TransformUsage {
   /** After division, either round the result `up` or `down`. */
   round: TransformUsageRound;
 }
-/** Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` aggregates the total usage based on usage records. Defaults to `licensed`. */
+/** Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` bills the total usage reported for the period, such as meter events sent to the [meter](https://docs.stripe.com/api/billing/meter) attached to the price. Defaults to `licensed`. */
 export type PlanUsageType = "licensed" | "metered";
 /** You can now model subscriptions more flexibly using the [Prices API](https://docs.stripe.com/api#prices). It replaces the Plans API and is backwards compatible to simplify your migration. Plans define the base price, currency, and billing cycle for recurring purchases of products. [Products](https://docs.stripe.com/api#products) help you track inventory or provisioning, and plans help you track pricing. Different physical goods or levels of service should be represented by products, and pricing options should be represented by plans. This approach lets you change prices without having to change your provisioning scheme. For example, you might have a single "gold" product that has plans for $10/month, $100/year, U+20AC9/month, and U+20AC90/year. Related guides: [Set up a subscription](https://docs.stripe.com/billing/subscriptions/set-up-subscription) and more about [products and prices](https://docs.stripe.com/products-prices/overview). */
 export interface Plan {
@@ -16093,7 +16065,7 @@ export interface Plan {
   transform_usage: TransformUsage | null;
   /** Default number of trial days when subscribing a customer to this plan using [`trial_from_plan=true`](https://docs.stripe.com/api#create_subscription-trial_from_plan). */
   trial_period_days: number | null;
-  /** Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` aggregates the total usage based on usage records. Defaults to `licensed`. */
+  /** Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` bills the total usage reported for the period, such as meter events sent to the [meter](https://docs.stripe.com/api/billing/meter) attached to the price. Defaults to `licensed`. */
   usage_type: PlanUsageType;
 }
 /** The tax rates which apply to this `subscription_item`. When set, the `default_tax_rates` on the subscription do not apply to this `subscription_item`. */
@@ -20958,7 +20930,6 @@ export type CreateCheckoutSessionRequestAllowedPaymentMethodTypesItem =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -21288,7 +21259,6 @@ export type CreateCheckoutSessionRequestExcludedPaymentMethodTypesItem =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -21440,7 +21410,7 @@ export interface CreateCheckoutSessionRequestLineItemsItemPriceDataRecurring {
   /** The number of intervals between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks). */
   interval_count?: number | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateCheckoutSessionRequestLineItemsItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -21455,7 +21425,7 @@ export interface CreateCheckoutSessionRequestLineItemsItemPriceData {
   product_data?: CreateCheckoutSessionRequestLineItemsItemPriceDataProductData | undefined;
   /** The recurring components of a price such as `interval` and `interval_count`. */
   recurring?: CreateCheckoutSessionRequestLineItemsItemPriceDataRecurring | undefined;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?:
     | CreateCheckoutSessionRequestLineItemsItemPriceDataTaxBehavior
     | (string & {})
@@ -24602,7 +24572,6 @@ export type PaymentLinkPaymentMethodTypesItem =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -39655,7 +39624,6 @@ export type CreateInvoiceRequestPaymentSettingsPaymentMethodTypesCase0Item =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay";
 export type CreateInvoiceRequestPaymentSettingsPaymentMethodTypesCase0List = Array<
   CreateInvoiceRequestPaymentSettingsPaymentMethodTypesCase0Item | (string & {})
@@ -39969,7 +39937,7 @@ export interface CreateInvoiceAddLineRequestLinesItemPriceDataProductData {
   /** A label that represents units of this product. When set, this will be included in customers' receipts, invoices, Checkout, and the customer portal. */
   unit_label?: string | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateInvoiceAddLineRequestLinesItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -39982,7 +39950,7 @@ export interface CreateInvoiceAddLineRequestLinesItemPriceData {
   product?: string | undefined;
   /** Data used to generate a new [Product](https://docs.stripe.com/api/products) object inline. One of `product` or `product_data` is required. */
   product_data?: CreateInvoiceAddLineRequestLinesItemPriceDataProductData | undefined;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?:
     | CreateInvoiceAddLineRequestLinesItemPriceDataTaxBehavior
     | (string & {})
@@ -40191,7 +40159,7 @@ export type CreateInvoiceitemRequestMetadata =
   | CreateInvoiceitemRequestMetadataCase1;
 /** The period associated with this invoice item. When set to different values, the period will be rendered on the invoice. If you have [Stripe Revenue Recognition](https://docs.stripe.com/revenue-recognition) enabled, the period will be used to recognize and defer revenue. See the [Revenue Recognition documentation](https://docs.stripe.com/revenue-recognition/methodology/subscriptions-and-invoicing) for details. */
 export type CreateInvoiceitemRequestPeriod = InvoiceLineItemPeriod;
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateInvoiceitemRequestPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -40202,7 +40170,7 @@ export interface CreateInvoiceitemRequestPriceData {
   currency: string;
   /** The ID of the [Product](https://docs.stripe.com/api/products) that this [Price](https://docs.stripe.com/api/prices) will belong to. */
   product: string;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?: CreateInvoiceitemRequestPriceDataTaxBehavior | (string & {}) | undefined;
   /** A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. */
   unit_amount?: number | undefined;
@@ -40211,7 +40179,7 @@ export interface CreateInvoiceitemRequestPriceData {
 }
 /** The pricing information for the invoice item. */
 export type CreateInvoiceitemRequestPricing = CreateInvoiceAddLineRequestLinesItemPricing;
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateInvoiceitemRequestTaxBehavior = "exclusive" | "inclusive" | "unspecified";
 export type CreateInvoiceitemRequestTaxCodeCase1 = "";
 /** A [tax code](https://docs.stripe.com/tax/tax-categories) ID. */
@@ -40251,7 +40219,7 @@ export interface CreateInvoiceitemRequest {
   quantity_decimal?: string | undefined;
   /** The ID of a subscription to add this invoice item to. When left blank, the invoice item is added to the next upcoming scheduled invoice. When set, scheduled invoices for subscriptions other than the specified subscription will ignore the invoice item. Use this when you want to express that an invoice item has been accrued within the context of a particular subscription. You can use this parameter with either `customer` or `customer_account`. The subscription must belong to the customer you specify. */
   subscription?: string | undefined;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?: CreateInvoiceitemRequestTaxBehavior | (string & {}) | undefined;
   /** A [tax code](https://docs.stripe.com/tax/tax-categories) ID. */
   tax_code?: CreateInvoiceitemRequestTaxCode | undefined;
@@ -40732,7 +40700,7 @@ export type CreateInvoicesCreatePreviewRequestInvoiceItemsItemMetadata =
   | CreateInvoicesCreatePreviewRequestInvoiceItemsItemMetadataCase1;
 /** The period associated with this invoice item. When set to different values, the period will be rendered on the invoice. If you have [Stripe Revenue Recognition](https://docs.stripe.com/revenue-recognition) enabled, the period will be used to recognize and defer revenue. See the [Revenue Recognition documentation](https://docs.stripe.com/revenue-recognition/methodology/subscriptions-and-invoicing) for details. */
 export type CreateInvoicesCreatePreviewRequestInvoiceItemsItemPeriod = InvoiceLineItemPeriod;
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateInvoicesCreatePreviewRequestInvoiceItemsItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -40743,7 +40711,7 @@ export interface CreateInvoicesCreatePreviewRequestInvoiceItemsItemPriceData {
   currency: string;
   /** The ID of the [Product](https://docs.stripe.com/api/products) that this [Price](https://docs.stripe.com/api/prices) will belong to. */
   product: string;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?:
     | CreateInvoicesCreatePreviewRequestInvoiceItemsItemPriceDataTaxBehavior
     | (string & {})
@@ -40753,7 +40721,7 @@ export interface CreateInvoicesCreatePreviewRequestInvoiceItemsItemPriceData {
   /** Same as `unit_amount`, but accepts a decimal value in cents (or local equivalent) with at most 12 decimal places. Only one of `unit_amount` and `unit_amount_decimal` can be set. */
   unit_amount_decimal?: string | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateInvoicesCreatePreviewRequestInvoiceItemsItemTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -40794,7 +40762,7 @@ export interface CreateInvoicesCreatePreviewRequestInvoiceItemsItem {
   quantity?: number | undefined;
   /** Non-negative decimal with at most 12 decimal places. The quantity of units for the invoice item. */
   quantity_decimal?: string | undefined;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?:
     | CreateInvoicesCreatePreviewRequestInvoiceItemsItemTaxBehavior
     | (string & {})
@@ -41076,7 +41044,7 @@ export interface CreateInvoicesCreatePreviewRequestScheduleDetailsPhasesItemAddI
   /** Start of the invoice item period. */
   start: CreateInvoicesCreatePreviewRequestScheduleDetailsPhasesItemAddInvoiceItemsItemPeriodStart;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateInvoicesCreatePreviewRequestScheduleDetailsPhasesItemAddInvoiceItemsItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -41087,7 +41055,7 @@ export interface CreateInvoicesCreatePreviewRequestScheduleDetailsPhasesItemAddI
   currency: string;
   /** The ID of the [Product](https://docs.stripe.com/api/products) that this [Price](https://docs.stripe.com/api/prices) will belong to. */
   product: string;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?:
     | CreateInvoicesCreatePreviewRequestScheduleDetailsPhasesItemAddInvoiceItemsItemPriceDataTaxBehavior
     | (string & {})
@@ -41290,7 +41258,7 @@ export interface CreateInvoicesCreatePreviewRequestScheduleDetailsPhasesItemItem
   /** The number of intervals between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks). */
   interval_count?: number | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateInvoicesCreatePreviewRequestScheduleDetailsPhasesItemItemsItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -41303,7 +41271,7 @@ export interface CreateInvoicesCreatePreviewRequestScheduleDetailsPhasesItemItem
   product: string;
   /** The recurring components of a price such as `interval` and `interval_count`. */
   recurring: CreateInvoicesCreatePreviewRequestScheduleDetailsPhasesItemItemsItemPriceDataRecurring;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?:
     | CreateInvoicesCreatePreviewRequestScheduleDetailsPhasesItemItemsItemPriceDataTaxBehavior
     | (string & {})
@@ -41627,7 +41595,7 @@ export interface CreateInvoicesCreatePreviewRequestSubscriptionDetailsItemsItemP
   /** The number of intervals between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks). */
   interval_count?: number | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateInvoicesCreatePreviewRequestSubscriptionDetailsItemsItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -41640,7 +41608,7 @@ export interface CreateInvoicesCreatePreviewRequestSubscriptionDetailsItemsItemP
   product: string;
   /** The recurring components of a price such as `interval` and `interval_count`. */
   recurring: CreateInvoicesCreatePreviewRequestSubscriptionDetailsItemsItemPriceDataRecurring;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?:
     | CreateInvoicesCreatePreviewRequestSubscriptionDetailsItemsItemPriceDataTaxBehavior
     | (string & {})
@@ -41917,7 +41885,7 @@ export interface CreateInvoiceUpdateLineRequestLinesItemPriceDataProductData {
   /** A label that represents units of this product. When set, this will be included in customers' receipts, invoices, Checkout, and the customer portal. */
   unit_label?: string | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateInvoiceUpdateLineRequestLinesItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -41930,7 +41898,7 @@ export interface CreateInvoiceUpdateLineRequestLinesItemPriceData {
   product?: string | undefined;
   /** Data used to generate a new [Product](https://docs.stripe.com/api/products) object inline. One of `product` or `product_data` is required. */
   product_data?: CreateInvoiceUpdateLineRequestLinesItemPriceDataProductData | undefined;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?:
     | CreateInvoiceUpdateLineRequestLinesItemPriceDataTaxBehavior
     | (string & {})
@@ -46719,7 +46687,6 @@ export type CreatePaymentIntentRequestExcludedPaymentMethodTypesItem =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -47588,7 +47555,6 @@ export type CreatePaymentIntentRequestPaymentMethodDataType =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -47767,8 +47733,6 @@ export interface CreatePaymentIntentRequestPaymentMethodData {
   upi?: CreatePaymentIntentRequestPaymentMethodDataUpi | undefined;
   /** If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method. */
   us_bank_account?: CreatePaymentIntentRequestPaymentMethodDataUsBankAccount | undefined;
-  /** If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method. */
-  vipps?: unknown | undefined;
   /** If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method. */
   wechat_pay?: unknown | undefined;
   /** If this is a Wero PaymentMethod, this hash contains details about the Wero payment method. */
@@ -49781,27 +49745,6 @@ export type CreatePaymentIntentRequestPaymentMethodOptionsUsBankAccountCase1 = "
 export type CreatePaymentIntentRequestPaymentMethodOptionsUsBankAccount =
   | CreatePaymentIntentRequestPaymentMethodOptionsUsBankAccountCase0
   | CreatePaymentIntentRequestPaymentMethodOptionsUsBankAccountCase1;
-/** Controls when the funds are captured from the customer's account. If provided, this parameter overrides the behavior of the top-level [capture_method](/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type. If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type. */
-export type CreatePaymentIntentRequestPaymentMethodOptionsVippsCase0CaptureMethod = "" | "manual";
-/** Indicates that you intend to make future payments with this PaymentIntent's payment method. If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes. If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead. When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication). If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`. */
-export type CreatePaymentIntentRequestPaymentMethodOptionsVippsCase0SetupFutureUsage = "none";
-export interface CreatePaymentIntentRequestPaymentMethodOptionsVippsCase0 {
-  /** Controls when the funds are captured from the customer's account. If provided, this parameter overrides the behavior of the top-level [capture_method](/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type. If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type. */
-  capture_method?:
-    | CreatePaymentIntentRequestPaymentMethodOptionsVippsCase0CaptureMethod
-    | (string & {})
-    | undefined;
-  /** Indicates that you intend to make future payments with this PaymentIntent's payment method. If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes. If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead. When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication). If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`. */
-  setup_future_usage?:
-    | CreatePaymentIntentRequestPaymentMethodOptionsVippsCase0SetupFutureUsage
-    | (string & {})
-    | undefined;
-}
-export type CreatePaymentIntentRequestPaymentMethodOptionsVippsCase1 = "";
-/** If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options. */
-export type CreatePaymentIntentRequestPaymentMethodOptionsVipps =
-  | CreatePaymentIntentRequestPaymentMethodOptionsVippsCase0
-  | CreatePaymentIntentRequestPaymentMethodOptionsVippsCase1;
 /** The client type that the end customer will pay from */
 export type CreatePaymentIntentRequestPaymentMethodOptionsWechatPayCase0Client =
   | "android"
@@ -49970,8 +49913,6 @@ export interface CreatePaymentIntentRequestPaymentMethodOptions {
   upi?: CreatePaymentIntentRequestPaymentMethodOptionsUpi | undefined;
   /** If this is a `us_bank_account` PaymentMethod, this sub-hash contains details about the US bank account payment method options. */
   us_bank_account?: CreatePaymentIntentRequestPaymentMethodOptionsUsBankAccount | undefined;
-  /** If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options. */
-  vipps?: CreatePaymentIntentRequestPaymentMethodOptionsVipps | undefined;
   /** If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options. */
   wechat_pay?: CreatePaymentIntentRequestPaymentMethodOptionsWechatPay | undefined;
   /** If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options. */
@@ -50123,7 +50064,7 @@ export type CreatePaymentIntentApplyCustomerBalanceRequestExpandList = Array<str
 export interface CreatePaymentIntentApplyCustomerBalanceRequest {
   /** Unique identifier for the object. */
   intent: string;
-  /** Amount that you intend to apply to this PaymentIntent from the customer's cash balance. If the PaymentIntent was created by an Invoice, the full amount of the PaymentIntent is applied regardless of this parameter. A positive integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (for example, 100 cents to charge 1 USD or 100 to charge 100 JPY, a zero-decimal currency). The maximum amount is the amount of the PaymentIntent. When you omit the amount, it defaults to the remaining amount requested on the PaymentIntent. */
+  /** Amount that you intend to apply to this PaymentIntent from the customer's cash balance. If the PaymentIntent was created by an Invoice, the full amount of the PaymentIntent is applied regardless of this parameter. A positive integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (for example, 100 cents to charge 1 USD or 100 to charge 100 JPY, a zero-decimal currency). The maximum amount is the amount remaining on the PaymentIntent. When you omit the amount, it defaults to the remaining amount requested on the PaymentIntent. */
   amount?: number | undefined;
   /** Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies). */
   currency?: string | undefined;
@@ -50801,7 +50742,7 @@ export interface CreatePaymentIntentCaptureRequest {
   metadata?: CreatePaymentIntentCaptureRequestMetadata | undefined;
   /** Provides industry-specific information about the charge. */
   payment_details?: CreatePaymentIntentCaptureRequestPaymentDetails | undefined;
-  /** Text that appears on the customer's statement as the statement descriptor for a non-card charge. This value overrides the account's default statement descriptor. For information about requirements, including the 22-character limit, see [the Statement Descriptor docs](https://docs.stripe.com/get-started/account/statement-descriptors). Setting this value for a card charge returns an error. For card charges, set the [statement_descriptor_suffix](https://docs.stripe.com/get-started/account/statement-descriptors#dynamic) instead. */
+  /** For a non-card charge, text that appears on the customer's statement as the statement descriptor. This value overrides the account's default statement descriptor. For information about requirements, including the 22-character limit, see [the Statement Descriptor docs](https://docs.stripe.com/get-started/account/statement-descriptors). For a card charge, this value is ignored unless neither this request nor the PaymentIntent specifies a `statement_descriptor_suffix`, in which case this value is used as the suffix. */
   statement_descriptor?: string | undefined;
   /** Provides information about a card charge. Concatenated to the account's [statement descriptor prefix](https://docs.stripe.com/get-started/account/statement-descriptors#static) to form the complete statement descriptor that appears on the customer's statement. */
   statement_descriptor_suffix?: string | undefined;
@@ -51110,7 +51051,6 @@ export type CreatePaymentIntentConfirmRequestExcludedPaymentMethodTypesCase0Item
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -51946,7 +51886,6 @@ export type CreatePaymentIntentConfirmRequestPaymentMethodDataType =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -52125,8 +52064,6 @@ export interface CreatePaymentIntentConfirmRequestPaymentMethodData {
   upi?: CreatePaymentIntentConfirmRequestPaymentMethodDataUpi | undefined;
   /** If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method. */
   us_bank_account?: CreatePaymentIntentConfirmRequestPaymentMethodDataUsBankAccount | undefined;
-  /** If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method. */
-  vipps?: unknown | undefined;
   /** If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method. */
   wechat_pay?: unknown | undefined;
   /** If this is a Wero PaymentMethod, this hash contains details about the Wero payment method. */
@@ -54183,30 +54120,6 @@ export type CreatePaymentIntentConfirmRequestPaymentMethodOptionsUsBankAccountCa
 export type CreatePaymentIntentConfirmRequestPaymentMethodOptionsUsBankAccount =
   | CreatePaymentIntentConfirmRequestPaymentMethodOptionsUsBankAccountCase0
   | CreatePaymentIntentConfirmRequestPaymentMethodOptionsUsBankAccountCase1;
-/** Controls when the funds are captured from the customer's account. If provided, this parameter overrides the behavior of the top-level [capture_method](/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type. If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type. */
-export type CreatePaymentIntentConfirmRequestPaymentMethodOptionsVippsCase0CaptureMethod =
-  | ""
-  | "manual";
-/** Indicates that you intend to make future payments with this PaymentIntent's payment method. If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes. If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead. When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication). If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`. */
-export type CreatePaymentIntentConfirmRequestPaymentMethodOptionsVippsCase0SetupFutureUsage =
-  "none";
-export interface CreatePaymentIntentConfirmRequestPaymentMethodOptionsVippsCase0 {
-  /** Controls when the funds are captured from the customer's account. If provided, this parameter overrides the behavior of the top-level [capture_method](/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type. If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type. */
-  capture_method?:
-    | CreatePaymentIntentConfirmRequestPaymentMethodOptionsVippsCase0CaptureMethod
-    | (string & {})
-    | undefined;
-  /** Indicates that you intend to make future payments with this PaymentIntent's payment method. If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes. If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead. When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication). If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`. */
-  setup_future_usage?:
-    | CreatePaymentIntentConfirmRequestPaymentMethodOptionsVippsCase0SetupFutureUsage
-    | (string & {})
-    | undefined;
-}
-export type CreatePaymentIntentConfirmRequestPaymentMethodOptionsVippsCase1 = "";
-/** If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options. */
-export type CreatePaymentIntentConfirmRequestPaymentMethodOptionsVipps =
-  | CreatePaymentIntentConfirmRequestPaymentMethodOptionsVippsCase0
-  | CreatePaymentIntentConfirmRequestPaymentMethodOptionsVippsCase1;
 /** The client type that the end customer will pay from */
 export type CreatePaymentIntentConfirmRequestPaymentMethodOptionsWechatPayCase0Client =
   | "android"
@@ -54380,8 +54293,6 @@ export interface CreatePaymentIntentConfirmRequestPaymentMethodOptions {
   upi?: CreatePaymentIntentConfirmRequestPaymentMethodOptionsUpi | undefined;
   /** If this is a `us_bank_account` PaymentMethod, this sub-hash contains details about the US bank account payment method options. */
   us_bank_account?: CreatePaymentIntentConfirmRequestPaymentMethodOptionsUsBankAccount | undefined;
-  /** If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options. */
-  vipps?: CreatePaymentIntentConfirmRequestPaymentMethodOptionsVipps | undefined;
   /** If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options. */
   wechat_pay?: CreatePaymentIntentConfirmRequestPaymentMethodOptionsWechatPay | undefined;
   /** If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options. */
@@ -55003,7 +54914,7 @@ export interface CreatePaymentLinkRequestLineItemsItemPriceDataRecurring {
   /** The number of intervals between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks). */
   interval_count?: number | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreatePaymentLinkRequestLineItemsItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -55018,7 +54929,7 @@ export interface CreatePaymentLinkRequestLineItemsItemPriceData {
   product_data?: CreatePaymentLinkRequestLineItemsItemPriceDataProductData | undefined;
   /** The recurring components of a price such as `interval` and `interval_count`. */
   recurring?: CreatePaymentLinkRequestLineItemsItemPriceDataRecurring | undefined;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?:
     | CreatePaymentLinkRequestLineItemsItemPriceDataTaxBehavior
     | (string & {})
@@ -55194,7 +55105,6 @@ export type CreatePaymentLinkRequestPaymentMethodTypesItem =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -55937,7 +55847,6 @@ export type CreatePaymentMethodRequestType =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -56110,8 +56019,6 @@ export interface CreatePaymentMethodRequest {
   upi?: CreatePaymentMethodRequestUpi | undefined;
   /** If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method. */
   us_bank_account?: CreatePaymentMethodRequestUsBankAccount | undefined;
-  /** If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method. */
-  vipps?: unknown | undefined;
   /** If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method. */
   wechat_pay?: unknown | undefined;
   /** If this is a Wero PaymentMethod, this hash contains details about the Wero payment method. */
@@ -57258,24 +57165,6 @@ export interface CreatePaymentMethodConfigurationRequestUsBankAccount {
     | undefined;
 }
 /** The account's preference for whether or not to display this payment method. */
-export type CreatePaymentMethodConfigurationRequestVippsDisplayPreferencePreference =
-  | "none"
-  | "off"
-  | "on";
-/** Whether or not the payment method should be displayed. */
-export interface CreatePaymentMethodConfigurationRequestVippsDisplayPreference {
-  /** The account's preference for whether or not to display this payment method. */
-  preference?:
-    | CreatePaymentMethodConfigurationRequestVippsDisplayPreferencePreference
-    | (string & {})
-    | undefined;
-}
-/** Vipps is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) card wallet payment method used in Norway. It allows customers to [authenticate and approve](https://docs.stripe.com/payments/payment-methods#customer-actions) payments using the Vipps app. Check this [page](https://docs.stripe.com/payments/vipps) for more details. */
-export interface CreatePaymentMethodConfigurationRequestVipps {
-  /** Whether or not the payment method should be displayed. */
-  display_preference?: CreatePaymentMethodConfigurationRequestVippsDisplayPreference | undefined;
-}
-/** The account's preference for whether or not to display this payment method. */
 export type CreatePaymentMethodConfigurationRequestWechatPayDisplayPreferencePreference =
   | "none"
   | "off"
@@ -57458,8 +57347,6 @@ export interface CreatePaymentMethodConfigurationRequest {
   upi?: CreatePaymentMethodConfigurationRequestUpi | undefined;
   /** Stripe users in the United States can accept ACH direct debit payments from customers with a US bank account using the Automated Clearing House (ACH) payments system operated by Nacha. Check this [page](https://docs.stripe.com/payments/ach-direct-debit) for more details. */
   us_bank_account?: CreatePaymentMethodConfigurationRequestUsBankAccount | undefined;
-  /** Vipps is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) card wallet payment method used in Norway. It allows customers to [authenticate and approve](https://docs.stripe.com/payments/payment-methods#customer-actions) payments using the Vipps app. Check this [page](https://docs.stripe.com/payments/vipps) for more details. */
-  vipps?: CreatePaymentMethodConfigurationRequestVipps | undefined;
   /** WeChat, owned by Tencent, is China's leading mobile app with over 1 billion monthly active users. Chinese consumers can use WeChat Pay to pay for goods and services inside of businesses' apps and websites. WeChat Pay users buy most frequently in gaming, e-commerce, travel, online education, and food/nutrition. Check this [page](https://docs.stripe.com/payments/wechat-pay) for more details. */
   wechat_pay?: CreatePaymentMethodConfigurationRequestWechatPay | undefined;
   /** Wero is a pan-European payment method that enables secure and instant money transfers between bank accounts. Learn more about the [Wero](https://docs.stripe.com/payments/wero) payment method. */
@@ -57564,7 +57451,6 @@ export interface PaymentMethodConfiguration {
   twint?: PaymentMethodConfigResourcePaymentMethodProperties | undefined;
   upi?: PaymentMethodConfigResourcePaymentMethodProperties | undefined;
   us_bank_account?: PaymentMethodConfigResourcePaymentMethodProperties | undefined;
-  vipps?: PaymentMethodConfigResourcePaymentMethodProperties | undefined;
   wechat_pay?: PaymentMethodConfigResourcePaymentMethodProperties | undefined;
   wero?: PaymentMethodConfigResourcePaymentMethodProperties | undefined;
   zip?: PaymentMethodConfigResourcePaymentMethodProperties | undefined;
@@ -57868,7 +57754,7 @@ export interface CreatePaymentRecordReportPaymentAttemptInformationalRequest {
   /** A unique key (up to 255 characters, for example a V4 UUID) that makes a retry of this request safe: Stripe returns the first result for a repeated key instead of performing the operation twice. See https://docs.stripe.com/api/idempotent_requests. */
   idempotencyKey?: string | undefined;
 }
-/** A positive integer in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) representing how much of this payment to refund. Can refund only up to the remaining, unrefunded amount of the payment. */
+/** The amount to refund, as an object with `currency` and a positive integer `value` in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal). Can refund only up to the remaining, unrefunded amount of the payment. */
 export type CreatePaymentRecordReportRefundRequestAmount =
   PaymentsPrimitivesPaymentRecordsResourceAmount;
 /** Specifies which fields in the response should be expanded. */
@@ -57905,7 +57791,7 @@ export interface CreatePaymentRecordReportRefundRequestRefunded {
 export interface CreatePaymentRecordReportRefundRequest {
   /** The ID of the Payment Record. */
   id: string;
-  /** A positive integer in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) representing how much of this payment to refund. Can refund only up to the remaining, unrefunded amount of the payment. */
+  /** The amount to refund, as an object with `currency` and a positive integer `value` in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal). Can refund only up to the remaining, unrefunded amount of the payment. */
   amount?: PaymentsPrimitivesPaymentRecordsResourceAmount | undefined;
   /** Specifies which fields in the response should be expanded. */
   expand?: CreatePaymentRecordReportRefundRequestExpandList | undefined;
@@ -58117,7 +58003,7 @@ export interface CreatePlanRequestProductCase0TaxDetails {
   /** A [tax code](https://docs.stripe.com/tax/tax-categories) ID. */
   tax_code?: CreatePlanRequestProductCase0TaxDetailsTaxCode | undefined;
 }
-/** The product whose pricing the created plan will represent. This can either be the ID of an existing product, or a dictionary containing fields used to create a [service product](https://docs.stripe.com/api#product_object-type). */
+/** The product whose pricing the created plan will represent. This can either be the ID of an existing product, or a dictionary containing fields used to create a [product](https://docs.stripe.com/api/products/object). */
 export interface CreatePlanRequestProductCase0 {
   /** Whether the product is currently available for purchase. Defaults to `true`. */
   active?: boolean | undefined;
@@ -58165,7 +58051,7 @@ export interface CreatePlanRequestTransformUsage {
   /** After division, either round the result `up` or `down`. */
   round: CreatePlanRequestTransformUsageRound | (string & {});
 }
-/** Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` aggregates the total usage based on usage records. Defaults to `licensed`. */
+/** Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` bills the total usage reported for the period, such as meter events sent to the [meter](https://docs.stripe.com/api/billing/meter) attached to the price. Defaults to `licensed`. */
 export type CreatePlanRequestUsageType = "licensed" | "metered";
 export interface CreatePlanRequest {
   /** Whether the plan is currently available for new subscriptions. Defaults to `true`. */
@@ -58201,7 +58087,7 @@ export interface CreatePlanRequest {
   transform_usage?: CreatePlanRequestTransformUsage | undefined;
   /** Default number of trial days when subscribing a customer to this plan using [`trial_from_plan=true`](https://docs.stripe.com/api#create_subscription-trial_from_plan). */
   trial_period_days?: number | undefined;
-  /** Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` aggregates the total usage based on usage records. Defaults to `licensed`. */
+  /** Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` bills the total usage reported for the period, such as meter events sent to the [meter](https://docs.stripe.com/api/billing/meter) attached to the price. Defaults to `licensed`. */
   usage_type?: CreatePlanRequestUsageType | (string & {}) | undefined;
   /** A unique key (up to 255 characters, for example a V4 UUID) that makes a retry of this request safe: Stripe returns the first result for a repeated key instead of performing the operation twice. See https://docs.stripe.com/api/idempotent_requests. */
   idempotencyKey?: string | undefined;
@@ -58219,7 +58105,7 @@ export interface CreatePriceRequestCurrencyOptionsValueCustomUnitAmount {
   /** The starting unit amount which can be updated by the customer. */
   preset?: number | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreatePriceRequestCurrencyOptionsValueTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -58247,7 +58133,7 @@ export type CreatePriceRequestCurrencyOptionsValueTiersList =
 export interface CreatePriceRequestCurrencyOptionsValue {
   /** When set, provides configuration for the amount to be adjusted by the customer during Checkout Sessions and Payment Links. */
   custom_unit_amount?: CreatePriceRequestCurrencyOptionsValueCustomUnitAmount | undefined;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?: CreatePriceRequestCurrencyOptionsValueTaxBehavior | (string & {}) | undefined;
   /** Each element represents a pricing tier. This parameter requires `billing_scheme` to be set to `tiered`. See also the documentation for `billing_scheme`. */
   tiers?: CreatePriceRequestCurrencyOptionsValueTiersList | undefined;
@@ -58302,7 +58188,7 @@ export interface CreatePriceRequestProductData {
 }
 /** Specifies billing frequency. Either `day`, `week`, `month` or `year`. */
 export type CreatePriceRequestRecurringInterval = "day" | "month" | "week" | "year";
-/** Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` aggregates the total usage based on usage records. Defaults to `licensed`. */
+/** Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` bills the total usage reported for the period, such as meter events sent to the [meter](https://docs.stripe.com/api/billing/meter) attached to the price. Defaults to `licensed`. */
 export type CreatePriceRequestRecurringUsageType = "licensed" | "metered";
 /** The recurring components of a price such as `interval` and `usage_type`. */
 export interface CreatePriceRequestRecurring {
@@ -58314,10 +58200,10 @@ export interface CreatePriceRequestRecurring {
   meter?: string | undefined;
   /** Default number of trial days when subscribing a customer to this price using [`trial_from_plan=true`](https://docs.stripe.com/api#create_subscription-trial_from_plan). */
   trial_period_days?: number | undefined;
-  /** Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` aggregates the total usage based on usage records. Defaults to `licensed`. */
+  /** Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` bills the total usage reported for the period, such as meter events sent to the [meter](https://docs.stripe.com/api/billing/meter) attached to the price. Defaults to `licensed`. */
   usage_type?: CreatePriceRequestRecurringUsageType | (string & {}) | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreatePriceRequestTaxBehavior = "exclusive" | "inclusive" | "unspecified";
 export type CreatePriceRequestTiersItemUpToCase0 = "inf";
 /** Specifies the upper bound of this tier. The lower bound of a tier is the upper bound of the previous tier adding one. Use `inf` to define a fallback tier. */
@@ -58372,7 +58258,7 @@ export interface CreatePriceRequest {
   product_data?: CreatePriceRequestProductData | undefined;
   /** The recurring components of a price such as `interval` and `usage_type`. */
   recurring?: CreatePriceRequestRecurring | undefined;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?: CreatePriceRequestTaxBehavior | (string & {}) | undefined;
   /** Each element represents a pricing tier. This parameter requires `billing_scheme` to be set to `tiered`. See also the documentation for `billing_scheme`. */
   tiers?: CreatePriceRequestTiersList | undefined;
@@ -58392,7 +58278,7 @@ export interface CreatePriceRequest {
 /** When set, provides configuration for the amount to be adjusted by the customer during Checkout Sessions and Payment Links. */
 export type CreateProductRequestDefaultPriceDataCurrencyOptionsValueCustomUnitAmount =
   CreatePriceRequestCurrencyOptionsValueCustomUnitAmount;
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateProductRequestDefaultPriceDataCurrencyOptionsValueTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -58420,7 +58306,7 @@ export type CreateProductRequestDefaultPriceDataCurrencyOptionsValueTiersList =
 export interface CreateProductRequestDefaultPriceDataCurrencyOptionsValue {
   /** When set, provides configuration for the amount to be adjusted by the customer during Checkout Sessions and Payment Links. */
   custom_unit_amount?: CreatePriceRequestCurrencyOptionsValueCustomUnitAmount | undefined;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?:
     | CreateProductRequestDefaultPriceDataCurrencyOptionsValueTaxBehavior
     | (string & {})
@@ -58454,7 +58340,7 @@ export interface CreateProductRequestDefaultPriceDataRecurring {
   /** The number of intervals between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks). */
   interval_count?: number | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateProductRequestDefaultPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -58471,7 +58357,7 @@ export interface CreateProductRequestDefaultPriceData {
   metadata?: CreateProductRequestDefaultPriceDataMetadataMap | undefined;
   /** The recurring components of a price such as `interval` and `interval_count`. */
   recurring?: CreateProductRequestDefaultPriceDataRecurring | undefined;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?: CreateProductRequestDefaultPriceDataTaxBehavior | (string & {}) | undefined;
   /** A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. One of `unit_amount`, `unit_amount_decimal`, or `custom_unit_amount` is required. */
   unit_amount?: number | undefined;
@@ -58710,7 +58596,7 @@ export interface CreatePromotionCodeRequestRestrictions {
 export interface CreatePromotionCodeRequest {
   /** Whether the promotion code is currently active. */
   active?: boolean | undefined;
-  /** The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for a specific customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), and dashes (-). If left blank, we will generate one automatically. */
+  /** The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for a specific customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), dashes (-), and underscores (_). If left blank, we will generate one automatically. */
   code?: string | undefined;
   /** The customer who can use this promotion code. If not set, all customers can use the promotion code. */
   customer?: string | undefined;
@@ -58718,7 +58604,7 @@ export interface CreatePromotionCodeRequest {
   customer_account?: string | undefined;
   /** Specifies which fields in the response should be expanded. */
   expand?: CreatePromotionCodeRequestExpandList | undefined;
-  /** The timestamp at which this promotion code will expire. If the coupon has specified a `redeems_by`, then this value cannot be after the coupon's `redeems_by`. */
+  /** The timestamp at which this promotion code will expire. If the coupon has specified a `redeem_by`, then this value cannot be after the coupon's `redeem_by`. */
   expires_at?: number | undefined;
   /** A positive integer specifying the number of times the promotion code can be redeemed. If the coupon has specified a `max_redemptions`, then this value cannot be greater than the coupon's `max_redemptions`. */
   max_redemptions?: number | undefined;
@@ -58853,7 +58739,7 @@ export interface CreateQuoteRequestLineItemsItemPriceDataRecurring {
   /** The number of intervals between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks). */
   interval_count?: number | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateQuoteRequestLineItemsItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -58866,7 +58752,7 @@ export interface CreateQuoteRequestLineItemsItemPriceData {
   product: string;
   /** The recurring components of a price such as `interval` and `interval_count`. */
   recurring?: CreateQuoteRequestLineItemsItemPriceDataRecurring | undefined;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?: CreateQuoteRequestLineItemsItemPriceDataTaxBehavior | (string & {}) | undefined;
   /** A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. */
   unit_amount?: number | undefined;
@@ -60873,7 +60759,6 @@ export type CreateSetupIntentRequestExcludedPaymentMethodTypesItem =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -61199,7 +61084,6 @@ export type CreateSetupIntentRequestPaymentMethodDataType =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -61378,8 +61262,6 @@ export interface CreateSetupIntentRequestPaymentMethodData {
   upi?: CreateSetupIntentRequestPaymentMethodDataUpi | undefined;
   /** If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method. */
   us_bank_account?: CreateSetupIntentRequestPaymentMethodDataUsBankAccount | undefined;
-  /** If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method. */
-  vipps?: unknown | undefined;
   /** If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method. */
   wechat_pay?: unknown | undefined;
   /** If this is a Wero PaymentMethod, this hash contains details about the Wero payment method. */
@@ -62101,7 +61983,7 @@ export interface CreateSetupIntentRequestRadarOptions {
   /** Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status. */
   is_free_trial?: boolean | undefined;
 }
-/** If you populate this hash, this SetupIntent generates a `single_use` mandate after successful completion. Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `sepa_debit`, and `us_bank_account`. */
+/** If you populate this hash, this SetupIntent generates a `single_use` mandate after successful completion. Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `nz_bank_account`, `sepa_debit`, and `us_bank_account`. */
 export interface CreateSetupIntentRequestSingleUse {
   /** Amount the customer is granting permission to collect later. A positive integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (e.g., 100 cents to charge $1.00 or 100 to charge ¥100, a zero-decimal currency). The minimum amount is $0.50 US or [equivalent in charge currency](https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts). The amount value supports up to eight digits (e.g., a value of 99999999 for a USD charge of $999,999.99). */
   amount: number;
@@ -62139,7 +62021,7 @@ export interface CreateSetupIntentRequest {
   mandate_data?: CreateSetupIntentRequestMandateData | undefined;
   /** Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`. */
   metadata?: CreateSetupIntentRequestMetadataMap | undefined;
-  /** The Stripe account ID created for this SetupIntent. */
+  /** The Stripe account ID for which this SetupIntent is created. */
   on_behalf_of?: string | undefined;
   /** The ID of a PaymentMethod to attach to this SetupIntent. */
   payment_method?: string | undefined;
@@ -62153,7 +62035,7 @@ export interface CreateSetupIntentRequest {
   radar_options?: CreateSetupIntentRequestRadarOptions | undefined;
   /** The URL to redirect your customer back to after they authenticate or cancel their payment on the payment method's app or site. To redirect to a mobile application, you can alternatively supply an application URI scheme. This parameter can only be used with [`confirm=true`](https://docs.stripe.com/api/setup_intents/create#create_setup_intent-confirm). */
   return_url?: string | undefined;
-  /** If you populate this hash, this SetupIntent generates a `single_use` mandate after successful completion. Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `sepa_debit`, and `us_bank_account`. */
+  /** If you populate this hash, this SetupIntent generates a `single_use` mandate after successful completion. Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `nz_bank_account`, `sepa_debit`, and `us_bank_account`. */
   single_use?: CreateSetupIntentRequestSingleUse | undefined;
   /** Indicates how the payment method is intended to be used in the future. If not provided, this value defaults to `off_session`. */
   usage?: CreateSetupIntentRequestUsage | (string & {}) | undefined;
@@ -62619,7 +62501,6 @@ export type CreateSetupIntentConfirmRequestPaymentMethodDataType =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -62798,8 +62679,6 @@ export interface CreateSetupIntentConfirmRequestPaymentMethodData {
   upi?: CreateSetupIntentConfirmRequestPaymentMethodDataUpi | undefined;
   /** If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method. */
   us_bank_account?: CreateSetupIntentConfirmRequestPaymentMethodDataUsBankAccount | undefined;
-  /** If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method. */
-  vipps?: unknown | undefined;
   /** If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method. */
   wechat_pay?: unknown | undefined;
   /** If this is a Wero PaymentMethod, this hash contains details about the Wero payment method. */
@@ -64298,7 +64177,7 @@ export interface CreateSubscriptionRequestAddInvoiceItemsItemPeriod {
   /** Start of the invoice item period. */
   start: CreateSubscriptionRequestAddInvoiceItemsItemPeriodStart;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateSubscriptionRequestAddInvoiceItemsItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -64309,7 +64188,7 @@ export interface CreateSubscriptionRequestAddInvoiceItemsItemPriceData {
   currency: string;
   /** The ID of the [Product](https://docs.stripe.com/api/products) that this [Price](https://docs.stripe.com/api/prices) will belong to. */
   product: string;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?:
     | CreateSubscriptionRequestAddInvoiceItemsItemPriceDataTaxBehavior
     | (string & {})
@@ -64539,7 +64418,7 @@ export interface CreateSubscriptionRequestItemsItemPriceDataRecurring {
   /** The number of intervals between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks). */
   interval_count?: number | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateSubscriptionRequestItemsItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -64552,7 +64431,7 @@ export interface CreateSubscriptionRequestItemsItemPriceData {
   product: string;
   /** The recurring components of a price such as `interval` and `interval_count`. */
   recurring: CreateSubscriptionRequestItemsItemPriceDataRecurring;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?: CreateSubscriptionRequestItemsItemPriceDataTaxBehavior | (string & {}) | undefined;
   /** A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. */
   unit_amount?: number | undefined;
@@ -65265,7 +65144,7 @@ export interface CreateSubscriptionItemRequestPriceDataRecurring {
   /** The number of intervals between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks). */
   interval_count?: number | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateSubscriptionItemRequestPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -65278,7 +65157,7 @@ export interface CreateSubscriptionItemRequestPriceData {
   product: string;
   /** The recurring components of a price such as `interval` and `interval_count`. */
   recurring: CreateSubscriptionItemRequestPriceDataRecurring;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?: CreateSubscriptionItemRequestPriceDataTaxBehavior | (string & {}) | undefined;
   /** A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. */
   unit_amount?: number | undefined;
@@ -65804,7 +65683,7 @@ export interface CreateSubscriptionScheduleRequestPhasesItemAddInvoiceItemsItemP
   /** Start of the invoice item period. */
   start: CreateSubscriptionScheduleRequestPhasesItemAddInvoiceItemsItemPeriodStart;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateSubscriptionScheduleRequestPhasesItemAddInvoiceItemsItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -65815,7 +65694,7 @@ export interface CreateSubscriptionScheduleRequestPhasesItemAddInvoiceItemsItemP
   currency: string;
   /** The ID of the [Product](https://docs.stripe.com/api/products) that this [Price](https://docs.stripe.com/api/prices) will belong to. */
   product: string;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?:
     | CreateSubscriptionScheduleRequestPhasesItemAddInvoiceItemsItemPriceDataTaxBehavior
     | (string & {})
@@ -66012,7 +65891,7 @@ export interface CreateSubscriptionScheduleRequestPhasesItemItemsItemPriceDataRe
   /** The number of intervals between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks). */
   interval_count?: number | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type CreateSubscriptionScheduleRequestPhasesItemItemsItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -66025,7 +65904,7 @@ export interface CreateSubscriptionScheduleRequestPhasesItemItemsItemPriceData {
   product: string;
   /** The recurring components of a price such as `interval` and `interval_count`. */
   recurring: CreateSubscriptionScheduleRequestPhasesItemItemsItemPriceDataRecurring;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?:
     | CreateSubscriptionScheduleRequestPhasesItemItemsItemPriceDataTaxBehavior
     | (string & {})
@@ -72339,7 +72218,6 @@ export type CreateTestHelpersConfirmationTokenRequestPaymentMethodDataType =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -72524,8 +72402,6 @@ export interface CreateTestHelpersConfirmationTokenRequestPaymentMethodData {
   us_bank_account?:
     | CreateTestHelpersConfirmationTokenRequestPaymentMethodDataUsBankAccount
     | undefined;
-  /** If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method. */
-  vipps?: unknown | undefined;
   /** If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method. */
   wechat_pay?: unknown | undefined;
   /** If this is a Wero PaymentMethod, this hash contains details about the Wero payment method. */
@@ -72782,7 +72658,6 @@ export type ConfirmationTokensResourcePaymentMethodPreviewType =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -72852,7 +72727,6 @@ export interface ConfirmationTokensResourcePaymentMethodPreview {
   type: ConfirmationTokensResourcePaymentMethodPreviewType;
   upi?: PaymentMethodUpi | undefined;
   us_bank_account?: PaymentMethodUsBankAccount | undefined;
-  vipps?: unknown | undefined;
   wechat_pay?: unknown | undefined;
   wero?: unknown | undefined;
   zip?: unknown | undefined;
@@ -79008,6 +78882,7 @@ export interface DeleteAccountExternalAccountRequest {
 }
 export type DeleteAccountExternalAccountResponse = DeletedExternalAccount;
 export interface DeleteAccountPersonRequest {
+  /** The ID of the [account](/api/accounts) the person is associated with. */
   account: string;
   /** Unique identifier for the object. */
   person: string;
@@ -79517,6 +79392,7 @@ export interface GetAccountExternalAccountsResponse {
 }
 export type GetAccountPersonRequestExpandList = Array<string>;
 export interface GetAccountPersonRequest {
+  /** The ID of the [account](/api/accounts) the person is associated with. */
   account: string;
   /** Unique identifier for the object. */
   person: string;
@@ -79639,6 +79515,7 @@ export interface GetApplicationFeeRequest {
 }
 export type GetApplicationFeeRefundRequestExpandList = Array<string>;
 export interface GetApplicationFeeRefundRequest {
+  /** Unique identifier for the object. */
   fee: string;
   /** Unique identifier for the object. */
   id: string;
@@ -81332,7 +81209,6 @@ export type GetCustomerPaymentMethodsRequestType =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -83865,7 +83741,7 @@ export type GetPaymentIntentRequestExpandList = Array<string>;
 export interface GetPaymentIntentRequest {
   /** Unique identifier for the object. */
   intent: string;
-  /** The client secret of the PaymentIntent. We require it if you use a publishable key to retrieve the source. */
+  /** The client secret of the PaymentIntent. We require it if you use a publishable key to retrieve the PaymentIntent. */
   client_secret?: Redacted.Redacted<string> | undefined;
   /** Specifies which fields in the response should be expanded. */
   expand?: GetPaymentIntentRequestExpandList | undefined;
@@ -84149,7 +84025,6 @@ export type GetPaymentMethodsRequestType =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -85019,7 +84894,7 @@ export interface GetSetupIntentsRequest {
   created?: GetSetupIntentsRequestCreated | undefined;
   /** Only return SetupIntents for the customer specified by this customer ID. */
   customer?: string | undefined;
-  /** Only return SetupIntents for the account specified by this customer ID. */
+  /** Only return SetupIntents for the account representing the customer that this ID specifies. */
   customer_account?: string | undefined;
   /** A cursor for use in pagination. `ending_before` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with `obj_bar`, your subsequent call can include `ending_before=obj_bar` in order to fetch the previous page of the list. */
   ending_before?: string | undefined;
@@ -88201,6 +88076,7 @@ export type UpdateApplicationFeeRefundRequestMetadata =
   | UpdateApplicationFeeRefundRequestMetadataCase0Map
   | UpdateApplicationFeeRefundRequestMetadataCase1;
 export interface UpdateApplicationFeeRefundRequest {
+  /** Unique identifier for the object. */
   fee: string;
   /** Unique identifier for the object. */
   id: string;
@@ -88768,7 +88644,7 @@ export interface UpdateCheckoutSessionRequestLineItemsItemPriceDataRecurring {
   /** The number of intervals between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks). */
   interval_count?: number | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type UpdateCheckoutSessionRequestLineItemsItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -88783,7 +88659,7 @@ export interface UpdateCheckoutSessionRequestLineItemsItemPriceData {
   product_data?: UpdateCheckoutSessionRequestLineItemsItemPriceDataProductData | undefined;
   /** The recurring components of a price such as `interval` and `interval_count`. */
   recurring?: UpdateCheckoutSessionRequestLineItemsItemPriceDataRecurring | undefined;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?:
     | UpdateCheckoutSessionRequestLineItemsItemPriceDataTaxBehavior
     | (string & {})
@@ -92393,7 +92269,6 @@ export type UpdateInvoiceRequestPaymentSettingsPaymentMethodTypesCase0Item =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay";
 export type UpdateInvoiceRequestPaymentSettingsPaymentMethodTypesCase0List = Array<
   UpdateInvoiceRequestPaymentSettingsPaymentMethodTypesCase0Item | (string & {})
@@ -92665,7 +92540,7 @@ export type UpdateInvoiceitemRequestMetadata =
   | UpdateInvoiceitemRequestMetadataCase1;
 /** The period associated with this invoice item. When set to different values, the period will be rendered on the invoice. If you have [Stripe Revenue Recognition](https://docs.stripe.com/revenue-recognition) enabled, the period will be used to recognize and defer revenue. See the [Revenue Recognition documentation](https://docs.stripe.com/revenue-recognition/methodology/subscriptions-and-invoicing) for details. */
 export type UpdateInvoiceitemRequestPeriod = InvoiceLineItemPeriod;
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type UpdateInvoiceitemRequestPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -92676,7 +92551,7 @@ export interface UpdateInvoiceitemRequestPriceData {
   currency: string;
   /** The ID of the [Product](https://docs.stripe.com/api/products) that this [Price](https://docs.stripe.com/api/prices) will belong to. */
   product: string;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?: UpdateInvoiceitemRequestPriceDataTaxBehavior | (string & {}) | undefined;
   /** A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. */
   unit_amount?: number | undefined;
@@ -92685,7 +92560,7 @@ export interface UpdateInvoiceitemRequestPriceData {
 }
 /** The pricing information for the invoice item. */
 export type UpdateInvoiceitemRequestPricing = CreateInvoiceAddLineRequestLinesItemPricing;
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type UpdateInvoiceitemRequestTaxBehavior = "exclusive" | "inclusive" | "unspecified";
 export type UpdateInvoiceitemRequestTaxCodeCase1 = "";
 /** A [tax code](https://docs.stripe.com/tax/tax-categories) ID. */
@@ -92722,7 +92597,7 @@ export interface UpdateInvoiceitemRequest {
   quantity?: number | undefined;
   /** Non-negative decimal with at most 12 decimal places. The quantity of units for the line item. */
   quantity_decimal?: string | undefined;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?: UpdateInvoiceitemRequestTaxBehavior | (string & {}) | undefined;
   /** A [tax code](https://docs.stripe.com/tax/tax-categories) ID. */
   tax_code?: UpdateInvoiceitemRequestTaxCode | undefined;
@@ -92786,7 +92661,7 @@ export interface UpdateInvoiceLineRequestPriceDataProductData {
   /** A label that represents units of this product. When set, this will be included in customers' receipts, invoices, Checkout, and the customer portal. */
   unit_label?: string | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type UpdateInvoiceLineRequestPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -92799,7 +92674,7 @@ export interface UpdateInvoiceLineRequestPriceData {
   product?: string | undefined;
   /** Data used to generate a new [Product](https://docs.stripe.com/api/products) object inline. One of `product` or `product_data` is required. */
   product_data?: UpdateInvoiceLineRequestPriceDataProductData | undefined;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?: UpdateInvoiceLineRequestPriceDataTaxBehavior | (string & {}) | undefined;
   /** A non-negative integer in cents (or local equivalent) representing how much to charge. One of `unit_amount` or `unit_amount_decimal` is required. */
   unit_amount?: number | undefined;
@@ -96124,7 +95999,6 @@ export type UpdatePaymentIntentRequestExcludedPaymentMethodTypesCase0Item =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -96900,7 +96774,6 @@ export type UpdatePaymentIntentRequestPaymentMethodDataType =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -97079,8 +96952,6 @@ export interface UpdatePaymentIntentRequestPaymentMethodData {
   upi?: UpdatePaymentIntentRequestPaymentMethodDataUpi | undefined;
   /** If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method. */
   us_bank_account?: UpdatePaymentIntentRequestPaymentMethodDataUsBankAccount | undefined;
-  /** If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method. */
-  vipps?: unknown | undefined;
   /** If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method. */
   wechat_pay?: unknown | undefined;
   /** If this is a Wero PaymentMethod, this hash contains details about the Wero payment method. */
@@ -99079,27 +98950,6 @@ export type UpdatePaymentIntentRequestPaymentMethodOptionsUsBankAccountCase1 = "
 export type UpdatePaymentIntentRequestPaymentMethodOptionsUsBankAccount =
   | UpdatePaymentIntentRequestPaymentMethodOptionsUsBankAccountCase0
   | UpdatePaymentIntentRequestPaymentMethodOptionsUsBankAccountCase1;
-/** Controls when the funds are captured from the customer's account. If provided, this parameter overrides the behavior of the top-level [capture_method](/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type. If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type. */
-export type UpdatePaymentIntentRequestPaymentMethodOptionsVippsCase0CaptureMethod = "" | "manual";
-/** Indicates that you intend to make future payments with this PaymentIntent's payment method. If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes. If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead. When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication). If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`. */
-export type UpdatePaymentIntentRequestPaymentMethodOptionsVippsCase0SetupFutureUsage = "none";
-export interface UpdatePaymentIntentRequestPaymentMethodOptionsVippsCase0 {
-  /** Controls when the funds are captured from the customer's account. If provided, this parameter overrides the behavior of the top-level [capture_method](/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type. If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type. */
-  capture_method?:
-    | UpdatePaymentIntentRequestPaymentMethodOptionsVippsCase0CaptureMethod
-    | (string & {})
-    | undefined;
-  /** Indicates that you intend to make future payments with this PaymentIntent's payment method. If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes. If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead. When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication). If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`. */
-  setup_future_usage?:
-    | UpdatePaymentIntentRequestPaymentMethodOptionsVippsCase0SetupFutureUsage
-    | (string & {})
-    | undefined;
-}
-export type UpdatePaymentIntentRequestPaymentMethodOptionsVippsCase1 = "";
-/** If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options. */
-export type UpdatePaymentIntentRequestPaymentMethodOptionsVipps =
-  | UpdatePaymentIntentRequestPaymentMethodOptionsVippsCase0
-  | UpdatePaymentIntentRequestPaymentMethodOptionsVippsCase1;
 /** The client type that the end customer will pay from */
 export type UpdatePaymentIntentRequestPaymentMethodOptionsWechatPayCase0Client =
   | "android"
@@ -99268,8 +99118,6 @@ export interface UpdatePaymentIntentRequestPaymentMethodOptions {
   upi?: UpdatePaymentIntentRequestPaymentMethodOptionsUpi | undefined;
   /** If this is a `us_bank_account` PaymentMethod, this sub-hash contains details about the US bank account payment method options. */
   us_bank_account?: UpdatePaymentIntentRequestPaymentMethodOptionsUsBankAccount | undefined;
-  /** If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options. */
-  vipps?: UpdatePaymentIntentRequestPaymentMethodOptionsVipps | undefined;
   /** If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options. */
   wechat_pay?: UpdatePaymentIntentRequestPaymentMethodOptionsWechatPay | undefined;
   /** If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options. */
@@ -99836,7 +99684,6 @@ export type UpdatePaymentLinkRequestPaymentMethodTypesCase0Item =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -101527,24 +101374,6 @@ export interface UpdatePaymentMethodConfigurationRequestUsBankAccount {
     | undefined;
 }
 /** The account's preference for whether or not to display this payment method. */
-export type UpdatePaymentMethodConfigurationRequestVippsDisplayPreferencePreference =
-  | "none"
-  | "off"
-  | "on";
-/** Whether or not the payment method should be displayed. */
-export interface UpdatePaymentMethodConfigurationRequestVippsDisplayPreference {
-  /** The account's preference for whether or not to display this payment method. */
-  preference?:
-    | UpdatePaymentMethodConfigurationRequestVippsDisplayPreferencePreference
-    | (string & {})
-    | undefined;
-}
-/** Vipps is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) card wallet payment method used in Norway. It allows customers to [authenticate and approve](https://docs.stripe.com/payments/payment-methods#customer-actions) payments using the Vipps app. Check this [page](https://docs.stripe.com/payments/vipps) for more details. */
-export interface UpdatePaymentMethodConfigurationRequestVipps {
-  /** Whether or not the payment method should be displayed. */
-  display_preference?: UpdatePaymentMethodConfigurationRequestVippsDisplayPreference | undefined;
-}
-/** The account's preference for whether or not to display this payment method. */
 export type UpdatePaymentMethodConfigurationRequestWechatPayDisplayPreferencePreference =
   | "none"
   | "off"
@@ -101729,8 +101558,6 @@ export interface UpdatePaymentMethodConfigurationRequest {
   upi?: UpdatePaymentMethodConfigurationRequestUpi | undefined;
   /** Stripe users in the United States can accept ACH direct debit payments from customers with a US bank account using the Automated Clearing House (ACH) payments system operated by Nacha. Check this [page](https://docs.stripe.com/payments/ach-direct-debit) for more details. */
   us_bank_account?: UpdatePaymentMethodConfigurationRequestUsBankAccount | undefined;
-  /** Vipps is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) card wallet payment method used in Norway. It allows customers to [authenticate and approve](https://docs.stripe.com/payments/payment-methods#customer-actions) payments using the Vipps app. Check this [page](https://docs.stripe.com/payments/vipps) for more details. */
-  vipps?: UpdatePaymentMethodConfigurationRequestVipps | undefined;
   /** WeChat, owned by Tencent, is China's leading mobile app with over 1 billion monthly active users. Chinese consumers can use WeChat Pay to pay for goods and services inside of businesses' apps and websites. WeChat Pay users buy most frequently in gaming, e-commerce, travel, online education, and food/nutrition. Check this [page](https://docs.stripe.com/payments/wechat-pay) for more details. */
   wechat_pay?: UpdatePaymentMethodConfigurationRequestWechatPay | undefined;
   /** Wero is a pan-European payment method that enables secure and instant money transfers between bank accounts. Learn more about the [Wero](https://docs.stripe.com/payments/wero) payment method. */
@@ -101799,7 +101626,7 @@ export interface UpdatePlanRequest {
 /** When set, provides configuration for the amount to be adjusted by the customer during Checkout Sessions and Payment Links. */
 export type UpdatePriceRequestCurrencyOptionsCase0ValueCustomUnitAmount =
   CreatePriceRequestCurrencyOptionsValueCustomUnitAmount;
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type UpdatePriceRequestCurrencyOptionsCase0ValueTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -101827,7 +101654,7 @@ export type UpdatePriceRequestCurrencyOptionsCase0ValueTiersList =
 export interface UpdatePriceRequestCurrencyOptionsCase0Value {
   /** When set, provides configuration for the amount to be adjusted by the customer during Checkout Sessions and Payment Links. */
   custom_unit_amount?: CreatePriceRequestCurrencyOptionsValueCustomUnitAmount | undefined;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?: UpdatePriceRequestCurrencyOptionsCase0ValueTaxBehavior | (string & {}) | undefined;
   /** Each element represents a pricing tier. This parameter requires `billing_scheme` to be set to `tiered`. See also the documentation for `billing_scheme`. */
   tiers?: UpdatePriceRequestCurrencyOptionsCase0ValueTiersList | undefined;
@@ -101852,7 +101679,7 @@ export type UpdatePriceRequestMetadataCase1 = "";
 export type UpdatePriceRequestMetadata =
   | UpdatePriceRequestMetadataCase0Map
   | UpdatePriceRequestMetadataCase1;
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type UpdatePriceRequestTaxBehavior = "exclusive" | "inclusive" | "unspecified";
 export interface UpdatePriceRequest {
   /** Unique identifier for the object. */
@@ -101869,7 +101696,7 @@ export interface UpdatePriceRequest {
   metadata?: UpdatePriceRequestMetadata | undefined;
   /** A brief description of the price, hidden from customers. */
   nickname?: string | undefined;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?: UpdatePriceRequestTaxBehavior | (string & {}) | undefined;
   /** If set to true, will atomically remove the lookup key from the existing price, and assign it to this price. */
   transfer_lookup_key?: boolean | undefined;
@@ -102138,7 +101965,7 @@ export interface UpdateQuoteRequestLineItemsItemPriceDataRecurring {
   /** The number of intervals between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks). */
   interval_count?: number | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type UpdateQuoteRequestLineItemsItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -102151,7 +101978,7 @@ export interface UpdateQuoteRequestLineItemsItemPriceData {
   product: string;
   /** The recurring components of a price such as `interval` and `interval_count`. */
   recurring?: UpdateQuoteRequestLineItemsItemPriceDataRecurring | undefined;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?: UpdateQuoteRequestLineItemsItemPriceDataTaxBehavior | (string & {}) | undefined;
   /** A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. */
   unit_amount?: number | undefined;
@@ -102463,7 +102290,6 @@ export type UpdateSetupIntentRequestExcludedPaymentMethodTypesCase0Item =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -102772,7 +102598,6 @@ export type UpdateSetupIntentRequestPaymentMethodDataType =
   | "twint"
   | "upi"
   | "us_bank_account"
-  | "vipps"
   | "wechat_pay"
   | "wero"
   | "zip";
@@ -102951,8 +102776,6 @@ export interface UpdateSetupIntentRequestPaymentMethodData {
   upi?: UpdateSetupIntentRequestPaymentMethodDataUpi | undefined;
   /** If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method. */
   us_bank_account?: UpdateSetupIntentRequestPaymentMethodDataUsBankAccount | undefined;
-  /** If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method. */
-  vipps?: unknown | undefined;
   /** If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method. */
   wechat_pay?: unknown | undefined;
   /** If this is a Wero PaymentMethod, this hash contains details about the Wero payment method. */
@@ -103890,7 +103713,7 @@ export interface UpdateSubscriptionRequestAddInvoiceItemsItemPeriod {
   /** Start of the invoice item period. */
   start: UpdateSubscriptionRequestAddInvoiceItemsItemPeriodStart;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type UpdateSubscriptionRequestAddInvoiceItemsItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -103901,7 +103724,7 @@ export interface UpdateSubscriptionRequestAddInvoiceItemsItemPriceData {
   currency: string;
   /** The ID of the [Product](https://docs.stripe.com/api/products) that this [Price](https://docs.stripe.com/api/prices) will belong to. */
   product: string;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?:
     | UpdateSubscriptionRequestAddInvoiceItemsItemPriceDataTaxBehavior
     | (string & {})
@@ -104177,7 +104000,7 @@ export interface UpdateSubscriptionRequestItemsItemPriceDataRecurring {
   /** The number of intervals between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks). */
   interval_count?: number | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type UpdateSubscriptionRequestItemsItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -104190,7 +104013,7 @@ export interface UpdateSubscriptionRequestItemsItemPriceData {
   product: string;
   /** The recurring components of a price such as `interval` and `interval_count`. */
   recurring: UpdateSubscriptionRequestItemsItemPriceDataRecurring;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?: UpdateSubscriptionRequestItemsItemPriceDataTaxBehavior | (string & {}) | undefined;
   /** A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. */
   unit_amount?: number | undefined;
@@ -104923,7 +104746,7 @@ export interface UpdateSubscriptionItemRequestPriceDataRecurring {
   /** The number of intervals between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks). */
   interval_count?: number | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type UpdateSubscriptionItemRequestPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -104936,7 +104759,7 @@ export interface UpdateSubscriptionItemRequestPriceData {
   product: string;
   /** The recurring components of a price such as `interval` and `interval_count`. */
   recurring: UpdateSubscriptionItemRequestPriceDataRecurring;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?: UpdateSubscriptionItemRequestPriceDataTaxBehavior | (string & {}) | undefined;
   /** A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. */
   unit_amount?: number | undefined;
@@ -105349,7 +105172,7 @@ export interface UpdateSubscriptionScheduleRequestPhasesItemAddInvoiceItemsItemP
   /** Start of the invoice item period. */
   start: UpdateSubscriptionScheduleRequestPhasesItemAddInvoiceItemsItemPeriodStart;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type UpdateSubscriptionScheduleRequestPhasesItemAddInvoiceItemsItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -105360,7 +105183,7 @@ export interface UpdateSubscriptionScheduleRequestPhasesItemAddInvoiceItemsItemP
   currency: string;
   /** The ID of the [Product](https://docs.stripe.com/api/products) that this [Price](https://docs.stripe.com/api/prices) will belong to. */
   product: string;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?:
     | UpdateSubscriptionScheduleRequestPhasesItemAddInvoiceItemsItemPriceDataTaxBehavior
     | (string & {})
@@ -105562,7 +105385,7 @@ export interface UpdateSubscriptionScheduleRequestPhasesItemItemsItemPriceDataRe
   /** The number of intervals between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks). */
   interval_count?: number | undefined;
 }
-/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+/** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
 export type UpdateSubscriptionScheduleRequestPhasesItemItemsItemPriceDataTaxBehavior =
   | "exclusive"
   | "inclusive"
@@ -105575,7 +105398,7 @@ export interface UpdateSubscriptionScheduleRequestPhasesItemItemsItemPriceData {
   product: string;
   /** The recurring components of a price such as `interval` and `interval_count`. */
   recurring: UpdateSubscriptionScheduleRequestPhasesItemItemsItemPriceDataRecurring;
-  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
+  /** Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed. */
   tax_behavior?:
     | UpdateSubscriptionScheduleRequestPhasesItemItemsItemPriceDataTaxBehavior
     | (string & {})
@@ -116179,7 +116002,7 @@ export const GetPrice: API.OperationMethod<GetPriceRequest, Price, GetPriceError
   }));
 
 export type GetPricesError = StripeOpError;
-/** List all prices <p>Returns a list of your active prices, excluding <a href="/docs/products-prices/pricing-models#inline-pricing">inline prices</a>. For the list of inactive prices, set <code>active</code> to false.</p> */
+/** List all prices <p>Returns a list of your active prices, excluding <a href="/docs/products-prices/how-products-and-prices-work#inline-pricing">inline prices</a>. For the list of inactive prices, set <code>active</code> to false.</p> */
 export const GetPrices: API.OperationMethod<
   GetPricesRequest,
   GetPricesResponse,
@@ -121957,7 +121780,6 @@ function __c61(j: number): any {
           type: S.String,
           upi: S.optional(__S(2016, __c63, 0)),
           us_bank_account: S.optional(__S(1984, __c62, 0)),
-          vipps: S.optional(S.Unknown),
           wechat_pay: S.optional(S.Unknown),
           wero: S.optional(S.Unknown),
           zip: S.optional(S.Unknown),
@@ -122022,7 +121844,6 @@ function __c61(j: number): any {
           twint: S.optional(S.Unknown),
           upi: S.optional(S.Unknown),
           us_bank_account: S.optional(S.Unknown),
-          vipps: S.optional(S.Unknown),
           wechat_pay: S.optional(S.Unknown),
           wero: S.optional(S.Unknown),
           zip: S.optional(S.Unknown),
@@ -122423,7 +122244,6 @@ function __c68(j: number): any {
           type: S.String,
           upi: S.optional(__S(2016, __c63, 0)),
           us_bank_account: S.optional(__S(1984, __c62, 0)),
-          vipps: S.optional(S.Unknown),
           wechat_pay: S.optional(S.Unknown),
           wero: S.optional(S.Unknown),
           zip: S.optional(S.Unknown),
@@ -122488,7 +122308,6 @@ function __c68(j: number): any {
           twint: S.optional(S.Unknown),
           upi: S.optional(S.Unknown),
           us_bank_account: S.optional(S.Unknown),
-          vipps: S.optional(S.Unknown),
           wechat_pay: S.optional(S.Unknown),
           wero: S.optional(S.Unknown),
           zip: S.optional(S.Unknown),
@@ -123100,7 +122919,6 @@ function __c74(j: number): any {
           type: S.optional(S.String),
           upi: S.optional(__S(2016, __c63, 0)),
           us_bank_account: S.optional(__S(1984, __c62, 0)),
-          vipps: S.optional(S.Unknown),
           wechat_pay: S.optional(S.Unknown),
           wero: S.optional(S.Unknown),
           zip: S.optional(S.Unknown),
@@ -123222,7 +123040,6 @@ function __c77(j: number): any {
           twint: S.optional(__S(2529, __c79, 1)),
           upi: S.optional(__S(2529, __c79, 1)),
           us_bank_account: S.optional(__S(2529, __c79, 1)),
-          vipps: S.optional(__S(2529, __c79, 1)),
           wechat_pay: S.optional(__S(2529, __c79, 1)),
           wero: S.optional(__S(2529, __c79, 1)),
           zip: S.optional(__S(2529, __c79, 1)),
@@ -123326,7 +123143,6 @@ function __c78(j: number): any {
           twint: S.optional(__S(2497, __c78, 1)),
           upi: S.optional(__S(2497, __c78, 1)),
           us_bank_account: S.optional(__S(2497, __c78, 1)),
-          vipps: S.optional(__S(2497, __c78, 1)),
           wechat_pay: S.optional(__S(2497, __c78, 1)),
           wero: S.optional(__S(2497, __c78, 1)),
           zip: S.optional(__S(2497, __c78, 1)),
@@ -123841,9 +123657,8 @@ function __c88(j: number): any {
           type: S.String,
           upi: S.optional(__S(15972, __c499, 4)),
           us_bank_account: S.optional(__S(2834, __c88, 18)),
-          vipps: S.optional(__S(15723, __c491, 11)),
           wechat: S.optional(S.Unknown),
-          wechat_pay: S.optional(__S(15724, __c491, 12)),
+          wechat_pay: S.optional(__S(15723, __c491, 11)),
           wero: S.optional(S.Unknown),
           zip: S.optional(S.Unknown),
         }),
@@ -125819,7 +125634,6 @@ function __c137(j: number): any {
           type: S.String,
           upi: S.optional(__S(2016, __c63, 0)),
           us_bank_account: S.optional(__S(1984, __c62, 0)),
-          vipps: S.optional(S.Unknown),
           wechat_pay: S.optional(S.Unknown),
           wero: S.optional(S.Unknown),
           zip: S.optional(S.Unknown),
@@ -126263,7 +126077,6 @@ function __c143(j: number): any {
           type: S.String,
           upi: S.optional(__S(2016, __c63, 0)),
           us_bank_account: S.optional(__S(1984, __c62, 0)),
-          vipps: S.optional(S.Unknown),
           wechat_pay: S.optional(S.Unknown),
           wero: S.optional(S.Unknown),
           zip: S.optional(S.Unknown),
@@ -131687,7 +131500,6 @@ function __c259(j: number): any {
           type: S.String,
           upi: S.optional(__S(2016, __c63, 0)),
           us_bank_account: S.optional(__S(1984, __c62, 0)),
-          vipps: S.optional(S.Unknown),
           wechat_pay: S.optional(S.Unknown),
           wero: S.optional(S.Unknown),
           zip: S.optional(S.Unknown),
@@ -131847,7 +131659,6 @@ function __c260(j: number): any {
           type: S.String,
           upi: S.optional(__S(15972, __c499, 4)),
           us_bank_account: S.optional(__S(33021, __c1031, 29)),
-          vipps: S.optional(S.Unknown),
           wechat_pay: S.optional(S.Unknown),
           wero: S.optional(S.Unknown),
           zip: S.optional(S.Unknown),
@@ -136420,7 +136231,7 @@ function __c408(j: number): any {
           ending_before: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          relationship: S.optional(__S(13056, __c408, 0).pipe(T.Query())),
+          relationship: S.optional(__S(13056, __c408, 0).pipe(T.Query(), T.DeepObject())),
           starting_after: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -136746,7 +136557,7 @@ function __c421(j: number): any {
           ending_before: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          scope: __S(2688, __c84, 0).pipe(T.Query()),
+          scope: __S(2688, __c84, 0).pipe(T.Query(), T.DeepObject()),
           starting_after: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -136777,7 +136588,7 @@ function __c422(j: number): any {
         S.Struct({
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           name: S.String.pipe(T.Query()),
-          scope: __S(2688, __c84, 0).pipe(T.Query()),
+          scope: __S(2688, __c84, 0).pipe(T.Query(), T.DeepObject()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -137032,7 +136843,7 @@ function __c430(j: number): any {
           customer: S.optional(S.String.pipe(T.Query())),
           customer_account: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
-          filter: __S(13760, __c430, 0).pipe(T.Query()),
+          filter: __S(13760, __c430, 0).pipe(T.Query(), T.DeepObject()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -137613,7 +137424,7 @@ function __c452(j: number): any {
           created: S.optional(S.Unknown.pipe(T.Query())),
           customer: S.optional(S.String.pipe(T.Query())),
           customer_account: S.optional(S.String.pipe(T.Query())),
-          customer_details: S.optional(__S(14464, __c452, 0).pipe(T.Query())),
+          customer_details: S.optional(__S(14464, __c452, 0).pipe(T.Query(), T.DeepObject())),
           ending_before: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -138585,7 +138396,7 @@ function __c486(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(15584, __c487, 0).pipe(T.Query())),
+          created: S.optional(__S(15584, __c487, 0).pipe(T.Query(), T.DeepObject())),
           limit: S.optional(S.Number.pipe(T.Query())),
           object_id: S.optional(S.String.pipe(T.Query())),
           types: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
@@ -139054,13 +138865,6 @@ function __c491(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          card: S.NullOr(__S(15709, __c490, 29)),
-          reference: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "PaymentMethodDetailsVipps" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
           fingerprint: S.NullOr(S.String),
           location: S.optional(S.String),
           reader: S.optional(S.String),
@@ -139509,9 +139313,8 @@ function __c494(j: number): any {
           type: S.String,
           upi: S.optional(__S(15972, __c499, 4)),
           us_bank_account: S.optional(__S(15827, __c494, 19)),
-          vipps: S.optional(__S(15723, __c491, 11)),
           wechat: S.optional(S.Unknown),
-          wechat_pay: S.optional(__S(15724, __c491, 12)),
+          wechat_pay: S.optional(__S(15723, __c491, 11)),
           wero: S.optional(S.Unknown),
           zip: S.optional(S.Unknown),
         }),
@@ -140082,12 +139885,12 @@ function __c517(j: number): any {
           invoice: S.String.pipe(T.Query()),
           lines: S.optional(__S(16545, __c517, 1).pipe(T.Query())),
           memo: S.optional(S.String.pipe(T.Query())),
-          metadata: S.optional(__S(6528, __c204, 0).pipe(T.Query())),
+          metadata: S.optional(__S(6528, __c204, 0).pipe(T.Query(), T.DeepObject())),
           out_of_band_amount: S.optional(S.Number.pipe(T.Query())),
           reason: S.optional(S.String.pipe(T.Query())),
           refund_amount: S.optional(S.Number.pipe(T.Query())),
           refunds: S.optional(__S(30049, __c939, 1).pipe(T.Query())),
-          shipping_cost: S.optional(__S(30016, __c938, 0).pipe(T.Query())),
+          shipping_cost: S.optional(__S(30016, __c938, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -140131,12 +139934,12 @@ function __c518(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           lines: S.optional(__S(16577, __c518, 1).pipe(T.Query())),
           memo: S.optional(S.String.pipe(T.Query())),
-          metadata: S.optional(__S(6528, __c204, 0).pipe(T.Query())),
+          metadata: S.optional(__S(6528, __c204, 0).pipe(T.Query(), T.DeepObject())),
           out_of_band_amount: S.optional(S.Number.pipe(T.Query())),
           reason: S.optional(S.String.pipe(T.Query())),
           refund_amount: S.optional(S.Number.pipe(T.Query())),
           refunds: S.optional(__S(30049, __c939, 1).pipe(T.Query())),
-          shipping_cost: S.optional(__S(30016, __c938, 0).pipe(T.Query())),
+          shipping_cost: S.optional(__S(30016, __c938, 0).pipe(T.Query(), T.DeepObject())),
           starting_after: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -142938,7 +142741,7 @@ function __c601(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          account_holder: S.optional(__S(19232, __c601, 0).pipe(T.Query())),
+          account_holder: S.optional(__S(19232, __c601, 0).pipe(T.Query(), T.DeepObject())),
           ending_before: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -143042,7 +142845,7 @@ function __c606(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           transacted_at: S.optional(S.Unknown.pipe(T.Query())),
-          transaction_refresh: S.optional(__S(19392, __c606, 0).pipe(T.Query())),
+          transaction_refresh: S.optional(__S(19392, __c606, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -143097,7 +142900,7 @@ function __c608(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(19456, __c608, 0).pipe(T.Query())),
+          created: S.optional(__S(19456, __c608, 0).pipe(T.Query(), T.DeepObject())),
           ending_before: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -143468,7 +143271,7 @@ function __c620(j: number): any {
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           invoice: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          payment: S.optional(__S(19840, __c620, 0).pipe(T.Query())),
+          payment: S.optional(__S(19840, __c620, 0).pipe(T.Query(), T.DeepObject())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -145179,7 +144982,7 @@ function __c653(j: number): any {
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           lookup_keys: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
-          preferences: S.optional(__S(20896, __c653, 0).pipe(T.Query())),
+          preferences: S.optional(__S(20896, __c653, 0).pipe(T.Query(), T.DeepObject())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -145676,7 +145479,7 @@ function __c666(j: number): any {
       return S.suspend(() =>
         S.Struct({
           adjusted_flow: S.optional(S.String.pipe(T.Query())),
-          created: S.optional(__S(15584, __c487, 0).pipe(T.Query())),
+          created: S.optional(__S(15584, __c487, 0).pipe(T.Query(), T.DeepObject())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/money_management/adjustments", code: 200 })),
       ).annotate({ identifier: "GetMoneyManagementAdjustmentsRequest" });
@@ -145835,7 +145638,7 @@ function __c673(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(15584, __c487, 0).pipe(T.Query())),
+          created: S.optional(__S(15584, __c487, 0).pipe(T.Query(), T.DeepObject())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v2/money_management/inbound_transfers", code: 200 }),
@@ -145870,7 +145673,7 @@ function __c675(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(15584, __c487, 0).pipe(T.Query())),
+          created: S.optional(__S(15584, __c487, 0).pipe(T.Query(), T.DeepObject())),
           limit: S.optional(S.Number.pipe(T.Query())),
           recipient: S.optional(S.String.pipe(T.Query())),
           status: S.optional(__S(6784, __c212, 0).pipe(T.Query())),
@@ -146034,7 +145837,7 @@ function __c682(j: number): any {
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
-          usage_status: S.optional(__S(21824, __c682, 0).pipe(T.Query())),
+          usage_status: S.optional(__S(21824, __c682, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/money_management/payout_methods", code: 200 })),
       ).annotate({ identifier: "GetMoneyManagementPayoutMethodsRequest" });
     case 2:
@@ -146228,7 +146031,7 @@ function __c686(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(15584, __c487, 0).pipe(T.Query())),
+          created: S.optional(__S(15584, __c487, 0).pipe(T.Query(), T.DeepObject())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/money_management/received_credits", code: 200 })),
       ).annotate({ identifier: "GetMoneyManagementReceivedCreditsRequest" });
@@ -146344,7 +146147,7 @@ function __c691(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(15584, __c487, 0).pipe(T.Query())),
+          created: S.optional(__S(15584, __c487, 0).pipe(T.Query(), T.DeepObject())),
           limit: S.optional(S.Number.pipe(T.Query())),
           transaction: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -146409,7 +146212,7 @@ function __c694(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(15584, __c487, 0).pipe(T.Query())),
+          created: S.optional(__S(15584, __c487, 0).pipe(T.Query(), T.DeepObject())),
           financial_account: S.optional(S.String.pipe(T.Query())),
           flow: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -147125,7 +146928,7 @@ function __c725(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           lookup_keys: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           product: S.optional(S.String.pipe(T.Query())),
-          recurring: S.optional(__S(23200, __c725, 0).pipe(T.Query())),
+          recurring: S.optional(__S(23200, __c725, 0).pipe(T.Query(), T.DeepObject())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -148628,8 +148431,8 @@ function __c778(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          account_details: __S(24864, __c777, 0).pipe(T.Query()),
-          created: S.optional(__S(15584, __c487, 0).pipe(T.Query())),
+          account_details: __S(24864, __c777, 0).pipe(T.Query(), T.DeepObject()),
+          created: S.optional(__S(15584, __c487, 0).pipe(T.Query(), T.DeepObject())),
           latest_per_type: S.optional(S.Boolean.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           type: __S(6784, __c212, 0).pipe(T.Query()),
@@ -148934,7 +148737,7 @@ function __c787(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          automatic_tax: S.optional(__S(14560, __c455, 0).pipe(T.Query())),
+          automatic_tax: S.optional(__S(14560, __c455, 0).pipe(T.Query(), T.DeepObject())),
           collection_method: S.optional(S.String.pipe(T.Query())),
           created: S.optional(S.Unknown.pipe(T.Query())),
           current_period_end: S.optional(S.Unknown.pipe(T.Query())),
@@ -149225,7 +149028,7 @@ function __c798(j: number): any {
           ending_before: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          owner: S.optional(__S(32448, __c1014, 0).pipe(T.Query())),
+          owner: S.optional(__S(32448, __c1014, 0).pipe(T.Query(), T.DeepObject())),
           starting_after: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/tax_ids", code: 200, contentType: "form-urlencoded" }),
@@ -149865,7 +149668,7 @@ function __c825(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deployment_details: S.optional(__S(26400, __c825, 0).pipe(T.Query())),
+          deployment_details: S.optional(__S(26400, __c825, 0).pipe(T.Query(), T.DeepObject())),
           device_deploy_group: S.optional(S.String.pipe(T.Query())),
           device_type: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
@@ -150736,7 +150539,7 @@ function __c857(j: number): any {
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           financial_account: S.String.pipe(T.Query()),
           limit: S.optional(S.Number.pipe(T.Query())),
-          linked_flows: S.optional(__S(27424, __c857, 0).pipe(T.Query())),
+          linked_flows: S.optional(__S(27424, __c857, 0).pipe(T.Query(), T.DeepObject())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -150975,7 +150778,7 @@ function __c866(j: number): any {
           order_by: S.optional(S.String.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
-          status_transitions: S.optional(__S(27712, __c866, 0).pipe(T.Query())),
+          status_transitions: S.optional(__S(27712, __c866, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -153156,7 +152959,6 @@ function __c915(j: number): any {
           type: S.String,
           upi: S.optional(__S(2016, __c63, 0)),
           us_bank_account: S.optional(__S(1984, __c62, 0)),
-          vipps: S.optional(S.Unknown),
           wechat_pay: S.optional(S.Unknown),
           wero: S.optional(S.Unknown),
           zip: S.optional(S.Unknown),
@@ -153221,7 +153023,6 @@ function __c915(j: number): any {
           twint: S.optional(S.Unknown),
           upi: S.optional(S.Unknown),
           us_bank_account: S.optional(S.Unknown),
-          vipps: S.optional(S.Unknown),
           wechat_pay: S.optional(S.Unknown),
           wero: S.optional(S.Unknown),
           zip: S.optional(S.Unknown),
@@ -153532,7 +153333,6 @@ function __c918(j: number): any {
           twint: S.optional(__S(2529, __c79, 1)),
           upi: S.optional(__S(2529, __c79, 1)),
           us_bank_account: S.optional(__S(2529, __c79, 1)),
-          vipps: S.optional(__S(2529, __c79, 1)),
           wechat_pay: S.optional(__S(2529, __c79, 1)),
           wero: S.optional(__S(2529, __c79, 1)),
           zip: S.optional(__S(2529, __c79, 1)),
@@ -153999,7 +153799,6 @@ function __c931(j: number): any {
           type: S.String,
           upi: S.optional(__S(2016, __c63, 0)),
           us_bank_account: S.optional(__S(1984, __c62, 0)),
-          vipps: S.optional(S.Unknown),
           wechat_pay: S.optional(S.Unknown),
           wero: S.optional(S.Unknown),
           zip: S.optional(S.Unknown),
@@ -158424,7 +158223,6 @@ function __c1032(j: number): any {
           type: S.String,
           upi: S.optional(__S(15972, __c499, 4)),
           us_bank_account: S.optional(__S(33021, __c1031, 29)),
-          vipps: S.optional(S.Unknown),
           wechat_pay: S.optional(S.Unknown),
           wero: S.optional(S.Unknown),
           zip: S.optional(S.Unknown),
@@ -159331,7 +159129,6 @@ function __c1038(j: number): any {
           twint: S.optional(__S(17857, __c558, 1)),
           upi: S.optional(__S(17857, __c558, 1)),
           us_bank_account: S.optional(__S(33232, __c1038, 16)),
-          vipps: S.optional(__S(17859, __c558, 3)),
           wechat_pay: S.optional(__S(17869, __c558, 13)),
           wero: S.optional(__S(17857, __c558, 1)),
           zip: S.optional(__S(17857, __c558, 1)),

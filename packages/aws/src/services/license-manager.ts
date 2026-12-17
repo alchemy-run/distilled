@@ -1581,7 +1581,9 @@ export type CreateGrantError =
 /**
  * Creates a grant for the specified license. A grant shares the use of license
  * entitlements with a specific Amazon Web Services account, an organization, or an
- * organizational unit (OU). For more information, see Granted licenses in License Manager in the *License Manager User Guide*.
+ * organizational unit (OU). For more information, see Granted licenses in License Manager
+ * in the
+ * License Manager User Guide.
  *
  * Set the type of grant with the `GrantType` field:
  *
@@ -1635,7 +1637,9 @@ export type CreateGrantVersionError =
   | CommonErrors;
 /**
  * Creates a new version of the specified grant. For more information, see
- * Granted licenses in License Manager in the *License Manager User Guide*.
+ * Granted licenses in License Manager
+ * in the
+ * License Manager User Guide.
  */
 export const createGrantVersion: API.OperationMethod<
   CreateGrantVersionRequest & RegionInput,

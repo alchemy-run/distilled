@@ -3435,7 +3435,7 @@ export interface ConnectionConnectedAccountsPurpose {
 }
 /** Configure the connection to be used as a Requesting Application for Cross App Access. */
 export interface CrossAppAccessRequestingApp {
-  /** Set to `true` to enable the connection as a Requesting Application for Cross App Access. On `oidc` connections this requires `options.type` to be `back_channel`. Setting `false` is always accepted, so the role can be turned off even if the tenant or connection no longer supports it. */
+  /** Set to `true` to enable the connection as a Requesting Application for Cross App Access. On `oidc` connections this requires `options.type` to be `back_channel`. On `samlp` connections with `options.oidc_metadata`, this requires `options.oidc_metadata.token_endpoint`. Setting `false` is always accepted, so the role can be turned off even if the tenant or connection no longer supports it. */
   active: boolean;
 }
 /** Set to `enabled` to accept ID-JAGs from this connection's identity provider to issue access tokens to other connected applications. */
@@ -6124,6 +6124,7 @@ export type LogStreamFilterGroupNameEnum =
   | "agent_gateway.authentication.fail"
   | "agent_gateway.operation.fail"
   | "agent_gateway.operation.success"
+  | "experiment.notification"
   | "other";
 export interface LogStreamFilter {
   type?: LogStreamFilterTypeEnum | (string & {}) | undefined;
