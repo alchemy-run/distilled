@@ -1583,6 +1583,8 @@ export interface DecryptSecretkeyResponse {
 export interface DeleteAppRequest {
   /** Fly App Name */
   app_name: string;
+  /** Stop the App's running Machines first, then delete the App */
+  force?: boolean | undefined;
 }
 export interface DeleteAppResponse {}
 export interface DeleteAppAcmeCertificateRequest {
@@ -6449,6 +6451,7 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           app_name: S.String.pipe(T.Label()),
+          force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/apps/{app_name}", code: 200 })),
       ).annotate({ identifier: "DeleteAppRequest" });
   }
